@@ -22,7 +22,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 8
 		y = 0
-		cost = 10
+		cost = 2
 		completion_reward = {
 			set_country_flag = ION_coastal_watch_council_convened
 		}
@@ -36,7 +36,7 @@ focus_tree = {
 		relative_position_id = ION_convene_provincial_council
 		x = -6
 		y = 2
-		cost = 10
+		cost = 3
 		mutually_exclusive = {
 			focus = ION_irelia_emergency_charter
 			focus = ION_navori_unified_command
@@ -65,7 +65,7 @@ focus_tree = {
 		relative_position_id = ION_convene_provincial_council
 		x = -2
 		y = 2
-		cost = 10
+		cost = 3
 		mutually_exclusive = {
 			focus = ION_karma_provincial_charter
 			focus = ION_navori_unified_command
@@ -88,7 +88,7 @@ focus_tree = {
 		relative_position_id = ION_convene_provincial_council
 		x = 2
 		y = 2
-		cost = 10
+		cost = 4
 		mutually_exclusive = {
 			focus = ION_karma_provincial_charter
 			focus = ION_irelia_emergency_charter
@@ -111,7 +111,7 @@ focus_tree = {
 		relative_position_id = ION_convene_provincial_council
 		x = 6
 		y = 2
-		cost = 10
+		cost = 4
 		mutually_exclusive = {
 			focus = ION_karma_provincial_charter
 			focus = ION_irelia_emergency_charter
@@ -131,12 +131,10 @@ focus_tree = {
 		relative_position_id = ION_karma_provincial_charter
 		x = 0
 		y = 2
-		cost = 10
+		cost = 3
 		completion_reward = {
 			66 = { set_state_flag = { flag = ION_bahrl_concessions days = 180 } }
 			79 = { set_state_flag = { flag = ION_shon_xan_concessions days = 180 } }
-			66 = { add_to_variable = { var = ION_bahrl_provincial_loyalty value = 5 } add_to_variable = { var = ION_bahrl_provincial_autonomy value = 5 } clamp_variable = { var = ION_bahrl_provincial_loyalty min = 0 max = 100 } clamp_variable = { var = ION_bahrl_provincial_autonomy min = 0 max = 100 } }
-			79 = { add_to_variable = { var = ION_shon_xan_provincial_loyalty value = 5 } add_to_variable = { var = ION_shon_xan_provincial_autonomy value = 5 } clamp_variable = { var = ION_shon_xan_provincial_loyalty min = 0 max = 100 } clamp_variable = { var = ION_shon_xan_provincial_autonomy min = 0 max = 100 } }
 			66 = {
 				add_to_variable = { var = ION_bahrl_provincial_loyalty value = 10 }
 				add_to_variable = { var = ION_bahrl_provincial_autonomy value = 5 }
@@ -160,7 +158,7 @@ focus_tree = {
 		relative_position_id = ION_irelia_emergency_charter
 		x = 0
 		y = 2
-		cost = 10
+		cost = 4
 		completion_reward = {
 			66 = { set_state_flag = { flag = ION_bahrl_concessions days = 180 } }
 			79 = { set_state_flag = { flag = ION_shon_xan_concessions days = 180 } }
@@ -175,7 +173,7 @@ focus_tree = {
 		relative_position_id = ION_navori_unified_command
 		x = 0
 		y = 2
-		cost = 10
+		cost = 4
 		completion_reward = {
 			66 = { set_state_flag = { flag = ION_bahrl_concessions days = 180 } }
 			79 = { set_state_flag = { flag = ION_shon_xan_concessions days = 180 } }
@@ -190,97 +188,168 @@ focus_tree = {
 		relative_position_id = ION_zed_order_compact
 		x = 0
 		y = 2
-		cost = 10
+		cost = 4
 		completion_reward = { set_country_flag = ION_zed_volunteer_negotiations_open }
 		ai_will_do = { factor = 1 }
 	}
 
 	focus = {
-		id = ION_the_first_invasion
+		id = ION_witnesses_of_placidium
 		icon = GFX_goal_generic_political_pressure
-		x = 18
+		x = 19
 		y = 1
-		cost = 3
+		cost = 2
 		prerequisite = { focus = ION_convene_provincial_council }
+		available = { ION_campaign_council_seated = yes }
+		cancel_if_invalid = yes
 		completion_reward = {
-			country_event = { id = ionia_opening.1 }
+			if = {
+				limit = { NOT = { has_country_flag = ION_bahrl_witness_chosen } }
+				country_event = { id = ionia_bahrl.1 }
+			}
 		}
-		ai_will_do = { factor = 1 }
+		ai_will_do = { factor = 6 }
 	}
 
 	focus = {
 		id = ION_hear_the_provinces
 		icon = GFX_goal_generic_political_pressure
-		x = 18
+		x = 19
 		y = 3
 		cost = 3
-		prerequisite = { focus = ION_the_first_invasion }
-		available = {
-			has_country_flag = ION_invasion_testimony_heard
-		}
+		prerequisite = { focus = ION_witnesses_of_placidium }
+		available = { ION_campaign_council_seated = yes }
+		cancel_if_invalid = yes
 		completion_reward = {
-			set_country_flag = ION_hearings_open
-			add_political_power = 25
+			set_country_flag = ION_bahrl_docket_open
+			if = {
+				limit = {
+					ION_bahrl_hearing_site = yes
+					NOT = { has_country_flag = ION_bahrl_refuge_consent }
+				}
+				country_event = { id = ionia_bahrl.2 }
+			}
 		}
-		ai_will_do = { factor = 1 }
+		ai_will_do = { factor = 6 }
 	}
 
 	focus = {
-		id = ION_provision_the_refuges
-		icon = GFX_goal_generic_construction
+		id = ION_bahrl_open_the_ferry_halls
+		icon = GFX_goal_generic_construct_civ_factory
 		x = 16
 		y = 5
-		cost = 5
+		cost = 3
 		prerequisite = { focus = ION_hear_the_provinces }
 		available = {
-			ION_bahrl_hearing_site = yes
-			has_country_flag = ION_bahrl_refuge_consent
-			NOT = { has_country_flag = ION_bahrl_refuge_breached }
+			ION_bahrl_civilian_consent = yes
+			NOT = { has_country_flag = ION_bahrl_halls_open }
 		}
+		cancel_if_invalid = yes
+		bypass = { has_country_flag = ION_bahrl_halls_open }
 		completion_reward = {
-			set_country_flag = ION_public_refuge_undertaking
-			add_ideas = ION_bahrl_refuge_stores
-			add_stability = 0.025
 			if = {
-				limit = { has_country_flag = ION_testimony_households }
-				add_political_power = 20
+				limit = {
+					ION_bahrl_civilian_consent = yes
+					NOT = { has_country_flag = ION_bahrl_halls_open }
+				}
+				set_country_flag = ION_bahrl_halls_open
+				ION_bahrl_update_stores = yes
+				add_political_power = 15
+				if = {
+					limit = { has_country_flag = ION_bahrl_witness_ferrymen }
+					66 = {
+						add_to_variable = { var = ION_bahrl_provincial_loyalty value = 8 }
+						clamp_variable = { var = ION_bahrl_provincial_loyalty min = 0 max = 100 }
+					}
+				}
+				custom_effect_tooltip = ION_bahrl_halls_result_tt
 			}
 		}
-		ai_will_do = { factor = 1 }
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = ION_reopen_the_market_roads
 		icon = GFX_goal_generic_construction2
-		x = 20
+		x = 19
 		y = 5
-		cost = 5
+		cost = 3
 		prerequisite = { focus = ION_hear_the_provinces }
-		available = {
-			ION_campaign_council_seated = yes
-		}
+		available = { ION_campaign_council_seated = yes }
+		cancel_if_invalid = yes
 		completion_reward = {
-			85 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-			add_political_power = 15
 			if = {
-				limit = { has_country_flag = ION_testimony_schools }
-				add_stability = 0.02
+				limit = { ION_bahrl_available = yes }
+				66 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			else = {
+				85 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { has_country_flag = ION_bahrl_witness_artisans }
+				add_tech_bonus = { name = ION_bahrl_ferry_repairs bonus = 0.35 uses = 1 category = industry }
 			}
 		}
-		ai_will_do = { factor = 1 }
+		ai_will_do = { factor = 4 }
 	}
 
 	focus = {
-		id = ION_their_names_are_their_own
-		icon = GFX_goal_generic_political_pressure
+		id = ION_bahrl_relay_inland
+		icon = GFX_goal_generic_construction
+		x = 22
+		y = 5
+		cost = 3
+		prerequisite = { focus = ION_hear_the_provinces }
+		available = { ION_campaign_council_seated = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_country_flag = ION_bahrl_relief_routed_inland
+			add_stability = 0.02
+			add_equipment_to_stockpile = { type = support_equipment amount = 45 producer = ION }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 4
+				NOT = { ION_bahrl_civilian_consent = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ION_bahrl_hear_the_quartermasters
+		icon = GFX_goal_generic_army_artillery2
 		x = 16
 		y = 7
-		cost = 5
-		prerequisite = { focus = ION_provision_the_refuges }
+		cost = 2
+		prerequisite = { focus = ION_bahrl_open_the_ferry_halls }
+		available = { ION_bahrl_hearing_site = yes }
+		cancel_if_invalid = yes
 		completion_reward = {
-			set_country_flag = ION_bahrl_review_open
-			country_event = { id = ionia_opening.4 }
+			set_country_flag = ION_bahrl_quartermasters_heard
+			if = {
+				limit = {
+					ION_bahrl_can_requisition = yes
+				}
+				country_event = { id = ionia_bahrl.3 }
+			}
 		}
-		ai_will_do = { factor = 1 }
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = ION_bahrl_account_for_the_names
+		icon = GFX_goal_generic_political_pressure
+		x = 20
+		y = 9
+		cost = 2
+		prerequisite = { focus = ION_bahrl_open_the_ferry_halls focus = ION_bahrl_relay_inland }
+		prerequisite = { focus = ION_reopen_the_market_roads }
+		available = { ION_campaign_council_seated = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			country_event = { id = ionia_bahrl.6 }
+		}
+		ai_will_do = { factor = 3 }
 	}
 }

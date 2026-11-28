@@ -1,0 +1,81 @@
+ION_bahrl_stewardship = {
+	ION_bahrl_tables_the_seal = {
+		icon = generic_political_discourse
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			has_country_flag = ION_bahrl_docket_open
+			NOT = { has_country_flag = ION_bahrl_refuge_consent }
+		}
+		available = {
+			ION_bahrl_hearing_site = yes
+			NOT = { has_country_flag = ION_bahrl_refuge_consent }
+		}
+		complete_effect = { ION_bahrl_sign_civilian_seal = yes }
+		ai_will_do = { factor = 5 }
+	}
+
+	ION_bahrl_seize_in_an_emergency = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		fire_only_once = yes
+		visible = {
+			has_country_flag = ION_bahrl_quartermasters_heard
+			NOT = { has_country_flag = ION_bahrl_names_taken }
+		}
+		available = {
+			ION_bahrl_can_requisition = yes
+			has_defensive_war = yes
+		}
+		complete_effect = { ION_bahrl_requisition_names = yes }
+		ai_will_do = {
+			factor = 0.1
+			modifier = { factor = 4 has_country_flag = ION_navori_levy_platform }
+			modifier = { factor = 0 NOT = { surrender_progress > 0.2 } }
+		}
+	}
+
+	ION_bahrl_replace_the_grain = {
+		icon = generic_political_discourse
+		cost = 30
+		days_remove = 10
+		fire_only_once = no
+		visible = { has_country_flag = ION_bahrl_refuge_breached }
+		available = {
+			has_country_flag = ION_bahrl_refuge_breached
+			ION_bahrl_hearing_site = yes
+			NOT = { has_country_flag = ION_bahrl_restitution_pending }
+		}
+		complete_effect = { set_country_flag = ION_bahrl_restitution_pending }
+		cancel_trigger = {
+			NOT = { ION_bahrl_hearing_site = yes }
+		}
+		cancel_effect = {
+			if = {
+				limit = { has_country_flag = ION_bahrl_restitution_pending }
+				clr_country_flag = ION_bahrl_restitution_pending
+				add_political_power = 30
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_country_flag = ION_bahrl_restitution_pending }
+				clr_country_flag = ION_bahrl_restitution_pending
+				if = {
+					limit = {
+						ION_bahrl_hearing_site = yes
+						has_country_flag = ION_bahrl_refuge_breached
+					}
+					ION_bahrl_restore_civilian_custody = yes
+				}
+				else = {
+					add_political_power = 30
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 0.5 has_defensive_war = yes }
+		}
+	}
+}

@@ -1,0 +1,185 @@
+add_namespace = ionia_bahrl
+
+country_event = {
+	id = ionia_bahrl.1
+	is_triggered_only = yes
+	title = ionia_bahrl.1.t
+	desc = ionia_bahrl.1.d
+	picture = GFX_report_event_generic_read_write
+	trigger = {
+		ION_campaign_country = yes
+		NOT = { has_country_flag = ION_bahrl_witness_chosen }
+	}
+
+	option = {
+		name = ionia_bahrl.1.a
+		set_country_flag = ION_bahrl_witness_chosen
+		set_country_flag = ION_bahrl_witness_ferrymen
+		add_political_power = 10
+		custom_effect_tooltip = ION_bahrl_ferrymen_tt
+		ai_chance = { factor = 4 }
+	}
+	option = {
+		name = ionia_bahrl.1.b
+		set_country_flag = ION_bahrl_witness_chosen
+		set_country_flag = ION_bahrl_witness_veterans
+		army_experience = 10
+		custom_effect_tooltip = ION_bahrl_veterans_tt
+		ai_chance = { factor = 2 modifier = { factor = 3 has_defensive_war = yes } }
+	}
+	option = {
+		name = ionia_bahrl.1.c
+		set_country_flag = ION_bahrl_witness_chosen
+		set_country_flag = ION_bahrl_witness_artisans
+		add_equipment_to_stockpile = { type = support_equipment amount = 35 producer = ION }
+		custom_effect_tooltip = ION_bahrl_artisans_tt
+		ai_chance = { factor = 3 }
+	}
+}
+
+country_event = {
+	id = ionia_bahrl.2
+	is_triggered_only = yes
+	title = ionia_bahrl.2.t
+	desc = ionia_bahrl.2.d
+	picture = GFX_report_event_generic_read_write
+	trigger = {
+		has_country_flag = ION_bahrl_docket_open
+		ION_bahrl_hearing_site = yes
+		NOT = { has_country_flag = ION_bahrl_refuge_consent }
+	}
+
+	option = {
+		name = ionia_bahrl.2.a
+		trigger = {
+			ION_bahrl_hearing_site = yes
+			NOT = { has_country_flag = ION_bahrl_refuge_consent }
+		}
+		ION_bahrl_sign_civilian_seal = yes
+		ai_chance = { factor = 6 }
+	}
+	option = {
+		name = ionia_bahrl.2.b
+		custom_effect_tooltip = ION_bahrl_decline_result_tt
+		ai_chance = { factor = 0 }
+	}
+}
+
+country_event = {
+	id = ionia_bahrl.3
+	is_triggered_only = yes
+	title = ionia_bahrl.3.t
+	desc = {
+		trigger = { has_country_flag = ION_bahrl_witness_veterans }
+		text = ionia_bahrl.3.d_veterans
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = ION_bahrl_witness_veterans } }
+		text = ionia_bahrl.3.d
+	}
+	picture = GFX_report_event_generic_read_write
+	trigger = {
+		has_country_flag = ION_bahrl_quartermasters_heard
+		ION_bahrl_can_requisition = yes
+	}
+
+	option = {
+		name = ionia_bahrl.3.a
+		if = {
+			limit = { ION_bahrl_can_requisition = yes }
+			set_country_flag = ION_bahrl_seal_upheld
+			66 = {
+				add_to_variable = { var = ION_bahrl_provincial_loyalty value = 5 }
+				clamp_variable = { var = ION_bahrl_provincial_loyalty min = 0 max = 100 }
+			}
+		}
+		ai_chance = { factor = 7 }
+	}
+	option = {
+		name = ionia_bahrl.3.b
+		trigger = { ION_bahrl_can_requisition = yes }
+		ION_bahrl_requisition_names = yes
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 0
+				NAND = {
+					has_defensive_war = yes
+					has_country_flag = ION_navori_levy_platform
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = ionia_bahrl.4
+	is_triggered_only = yes
+	title = ionia_bahrl.4.t
+	desc = ionia_bahrl.4.d
+	picture = GFX_report_event_generic_read_write
+	trigger = { has_country_flag = ION_bahrl_refuge_breached }
+	option = { name = ionia_bahrl.4.a ai_chance = { factor = 1 } }
+}
+
+country_event = {
+	id = ionia_bahrl.5
+	is_triggered_only = yes
+	title = ionia_bahrl.5.t
+	desc = ionia_bahrl.5.d
+	picture = GFX_report_event_generic_read_write
+	trigger = { has_country_flag = ION_bahrl_restitution }
+	option = { name = ionia_bahrl.5.a ai_chance = { factor = 1 } }
+}
+
+country_event = {
+	id = ionia_bahrl.6
+	is_triggered_only = yes
+	title = ionia_bahrl.6.t
+	desc = {
+		trigger = { has_country_flag = ION_bahrl_refuge_breached }
+		text = ionia_bahrl.6.d_breach
+	}
+	desc = {
+		trigger = {
+			NOT = { has_country_flag = ION_bahrl_refuge_breached }
+			has_country_flag = ION_bahrl_restitution
+		}
+		text = ionia_bahrl.6.d_restitution
+	}
+	desc = {
+		trigger = {
+			ION_bahrl_civilian_consent = yes
+			has_country_flag = ION_bahrl_halls_open
+			NOT = { has_country_flag = ION_bahrl_restitution }
+		}
+		text = ionia_bahrl.6.d_kept
+	}
+	desc = {
+		trigger = {
+			NOT = { OR = { has_country_flag = ION_bahrl_refuge_breached has_country_flag = ION_bahrl_restitution } }
+			OR = {
+				NOT = { ION_bahrl_civilian_consent = yes }
+				NOT = { has_country_flag = ION_bahrl_halls_open }
+			}
+		}
+		text = ionia_bahrl.6.d_inland
+	}
+	picture = GFX_report_event_generic_read_write
+
+	option = {
+		name = ionia_bahrl.6.a
+		if = {
+			limit = { has_country_flag = ION_bahrl_refuge_breached }
+			add_political_power = 5
+		}
+		else = {
+			add_political_power = 15
+			if = {
+				limit = { has_country_flag = ION_bahrl_seal_upheld }
+				add_command_power = 5
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+}

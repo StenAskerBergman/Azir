@@ -2,6 +2,8 @@
 
 28 November 2026 · Runeterra Prime and the authored 990 scenario · [Focus graph](<../../Ionia Focus Graph.html>) · [Development ledger](<../../Ionia Development Ledger.md>)
 
+[The Epool Undertaking](<../../ION Bahrl Opening.md>) records the implemented chapter, the social institutions checked against the supplied references, and the branch and roster playtests.
+
 The invasion gives the Ionians a shared history and competing claims on the future. The prologue starts in 990 at Irelia's assembly. Witnesses of Placidium, Wuju and the occupied coast introduce the institutions that can actually answer each request. The player decides who gets material support, who holds the registers and which wartime responsibilities continue.
 
 ## Timeline for the campaign

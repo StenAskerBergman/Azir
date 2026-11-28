@@ -1,0 +1,107 @@
+ION_bahrl_sign_civilian_seal = {
+	if = {
+		limit = {
+			ION_bahrl_hearing_site = yes
+			NOT = { has_country_flag = ION_bahrl_refuge_consent }
+		}
+		set_country_flag = ION_bahrl_refuge_consent
+		66 = {
+			add_to_variable = { var = ION_bahrl_provincial_loyalty value = 5 }
+			clamp_variable = { var = ION_bahrl_provincial_loyalty min = 0 max = 100 }
+		}
+		custom_effect_tooltip = ION_bahrl_seal_result_tt
+	}
+}
+
+ION_bahrl_update_stores = {
+	if = {
+		limit = {
+			has_country_flag = ION_bahrl_halls_open
+			ION_bahrl_civilian_consent = yes
+		}
+		if = {
+			limit = { NOT = { has_idea = ION_bahrl_refuge_stores } }
+			add_ideas = ION_bahrl_refuge_stores
+		}
+	}
+	else_if = {
+		limit = { has_idea = ION_bahrl_refuge_stores }
+		remove_ideas = ION_bahrl_refuge_stores
+	}
+}
+
+ION_bahrl_requisition_names = {
+	if = {
+		limit = { ION_bahrl_can_requisition = yes }
+		set_country_flag = ION_bahrl_names_taken
+		set_country_flag = ION_bahrl_refuge_breached
+		clr_country_flag = ION_bahrl_restitution
+		ION_bahrl_update_stores = yes
+		add_ideas = ION_bahrl_empty_benches
+		add_manpower = 1800
+		add_command_power = 15
+		add_stability = -0.04
+		66 = {
+			add_to_variable = { var = ION_bahrl_provincial_loyalty value = -18 }
+			clamp_variable = { var = ION_bahrl_provincial_loyalty min = 0 max = 100 }
+		}
+		country_event = { id = ionia_bahrl.4 }
+	}
+}
+
+ION_bahrl_restore_civilian_custody = {
+	if = {
+		limit = {
+			ION_bahrl_hearing_site = yes
+			has_country_flag = ION_bahrl_refuge_breached
+		}
+		clr_country_flag = ION_bahrl_refuge_breached
+		set_country_flag = ION_bahrl_refuge_consent
+		set_country_flag = ION_bahrl_restitution
+		remove_ideas = ION_bahrl_empty_benches
+		ION_bahrl_update_stores = yes
+		add_stability = 0.02
+		66 = {
+			add_to_variable = { var = ION_bahrl_provincial_loyalty value = 8 }
+			clamp_variable = { var = ION_bahrl_provincial_loyalty min = 0 max = 100 }
+		}
+		country_event = { id = ionia_bahrl.5 }
+	}
+}
+
+# Old opening saves keep accepted custody, closed halls and records of a breach.
+# A queued draft hearing has no authority to begin a new hearing.
+ION_bahrl_migrate_opening = {
+	if = {
+		limit = { NOT = { has_country_flag = ION_bahrl_opening_migrated } }
+		set_country_flag = ION_bahrl_opening_migrated
+		if = {
+			limit = { has_completed_focus = ION_hear_the_provinces }
+			set_country_flag = ION_bahrl_docket_open
+		}
+		if = {
+			limit = { has_country_flag = ION_public_refuge_undertaking }
+			set_country_flag = ION_bahrl_halls_open
+			clr_country_flag = ION_public_refuge_undertaking
+		}
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = ION_bahrl_requisition_once
+					has_country_flag = ION_bahrl_refuge_breached
+					has_country_flag = ION_bahrl_restitution
+				}
+			}
+			set_country_flag = ION_bahrl_names_taken
+			clr_country_flag = ION_bahrl_requisition_once
+		}
+		if = {
+			limit = {
+				has_country_flag = ION_bahrl_refuge_breached
+				NOT = { has_idea = ION_bahrl_empty_benches }
+			}
+			add_ideas = ION_bahrl_empty_benches
+		}
+		ION_bahrl_update_stores = yes
+	}
+}
