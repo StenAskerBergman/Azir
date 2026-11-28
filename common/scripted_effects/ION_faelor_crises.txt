@@ -1,0 +1,357 @@
+ION_faelor_crises_pool_cleanup = {
+	clr_global_flag = ION_faelor_crises_pool_pending
+	clr_global_flag = ION_faelor_crises_pool_window
+	clr_global_flag = ION_faelor_crises_pool_origin_nio
+	clr_global_flag = ION_faelor_crises_pool_origin_ion
+	clr_global_flag = ION_faelor_crises_pool_pressure
+	clr_global_flag = ION_faelor_crises_pool_invite
+	clr_global_flag = ION_faelor_crises_pool_accepted
+	clr_global_flag = ION_faelor_crises_pool_sirik_act
+	clr_global_flag = ION_faelor_crises_pool_sirik_raid
+	clr_global_flag = ION_faelor_crises_pool_sirik_warned
+}
+ION_faelor_crises_pool_finish = {
+	if = {
+		limit = {
+			NOT = { ION_faelor_crises_pool_jurisdiction = yes }
+		}
+		ION_faelor_crises_pool_cleanup = yes
+		if = {
+			limit = {
+				country_exists = ION
+			}
+			ION = {
+				country_event = { id = ionia_faelor_crises.7 }
+			}
+		}
+		if = {
+			limit = {
+				country_exists = NIO
+			}
+			NIO = {
+				country_event = { id = ionia_faelor_crises.7 }
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				OR = {
+					has_global_flag = ION_faelor_crises_pool_pressure
+					AND = {
+						has_global_flag = ION_faelor_crises_pool_sirik_raid
+						country_exists = ION
+						ION = {
+							ION_campaign_council_seated = yes
+						}
+						ION_faelor_crises_pool_nio = yes
+					}
+				}
+			}
+			set_global_flag = ION_faelor_crises_pool_awakened
+			69 = {
+				damage_building = { type = infrastructure damage = 1 }
+			}
+			if = {
+				limit = {
+					ION_faelor_crises_pool_nio = yes
+				}
+				NIO = {
+					add_stability = -0.05
+					add_timed_idea = { idea = ION_faelor_crises_pool_breach days = 120 }
+				}
+			}
+			if = {
+				limit = {
+					ION_faelor_crises_pool_ion = yes
+				}
+				ION = {
+					add_stability = -0.05
+					add_timed_idea = { idea = ION_faelor_crises_pool_breach days = 120 }
+				}
+			}
+		}
+		else = {
+			set_global_flag = ION_faelor_crises_pool_contained
+			if = {
+				limit = {
+					ION_faelor_crises_pool_nio = yes
+				}
+				NIO = {
+					add_stability = 0.03
+					add_timed_idea = { idea = ION_faelor_crises_pool_watch days = 180 }
+				}
+			}
+			if = {
+				limit = {
+					ION_faelor_crises_pool_ion = yes
+				}
+				ION = {
+					add_stability = 0.03
+					add_timed_idea = { idea = ION_faelor_crises_pool_watch days = 180 }
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = ION_faelor_crises_pool_invite
+					has_global_flag = ION_faelor_crises_pool_accepted
+					ION_faelor_crises_peace = yes
+				}
+				ION = {
+					add_stability = 0.02
+					add_timed_idea = { idea = ION_faelor_crises_pool_watch days = 120 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				ION_faelor_crises_pool_nio = yes
+			}
+			if = {
+				limit = {
+					country_exists = NIO
+				}
+				NIO = {
+					country_event = { id = ionia_faelor_crises.6 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				ION_faelor_crises_pool_ion = yes
+			}
+			if = {
+				limit = {
+					country_exists = ION
+				}
+				ION = {
+					country_event = { id = ionia_faelor_crises.6 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = ION_faelor_crises_pool_origin_nio
+				OR = {
+					has_global_flag = ION_faelor_crises_pool_sirik_act
+					has_global_flag = ION_faelor_crises_pool_accepted
+				}
+			}
+			if = {
+				limit = {
+					country_exists = ION
+				}
+				ION = {
+					country_event = { id = ionia_faelor_crises.6 }
+				}
+			}
+		}
+		ION_faelor_crises_pool_cleanup = yes
+	}
+}
+ION_faelor_crises_blade_finish = {
+	if = {
+		limit = {
+			NOT = { ION_faelor_crises_transport = yes }
+		}
+		clr_global_flag = ION_faelor_crises_blade_transit
+		clr_global_flag = ION_faelor_crises_blade_transit_window
+		clr_global_flag = ION_faelor_crises_blade_escort
+		clr_global_flag = ION_faelor_crises_blade_intercept
+		set_global_flag = ION_faelor_crises_blade_returned
+		if = {
+			limit = {
+				country_exists = NIO
+			}
+			NIO = {
+				country_event = { id = ionia_faelor_crises.15 }
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = ION_faelor_crises_blade_ion_informed
+			}
+			if = {
+				limit = {
+					country_exists = ION
+				}
+				ION = {
+					country_event = { id = ionia_faelor_crises.15 }
+				}
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_global_flag = ION_faelor_crises_blade_intercept
+				ION_faelor_crises_interception = yes
+				NOT = { has_global_flag = ION_faelor_crises_blade_escort }
+			}
+			clr_global_flag = ION_faelor_crises_blade_transit
+			clr_global_flag = ION_faelor_crises_blade_transit_window
+			clr_global_flag = ION_faelor_crises_blade_escort
+			clr_global_flag = ION_faelor_crises_blade_intercept
+			set_global_flag = ION_faelor_crises_blade_captured
+			ION = {
+				set_global_flag = ION_faelor_crises_blade_kayn_review
+				set_global_flag = { flag = ION_faelor_crises_blade_response_window days = 14 }
+				country_event = { id = ionia_faelor_crises.13 }
+			}
+			if = {
+				limit = {
+					country_exists = NIO
+				}
+				NIO = {
+					country_event = { id = ionia_faelor_crises.14 }
+				}
+			}
+		}
+		else = {
+			clr_global_flag = ION_faelor_crises_blade_transit
+			clr_global_flag = ION_faelor_crises_blade_transit_window
+			clr_global_flag = ION_faelor_crises_blade_escort
+			clr_global_flag = ION_faelor_crises_blade_intercept
+			set_global_flag = ION_faelor_crises_blade_exported
+			NIO = {
+				add_political_power = 40
+			}
+			if = {
+				limit = {
+					country_exists = NIO
+				}
+				NIO = {
+					country_event = { id = ionia_faelor_crises.14 }
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = ION_faelor_crises_blade_ion_informed
+				}
+				if = {
+					limit = {
+						country_exists = ION
+					}
+					ION = {
+						country_event = { id = ionia_faelor_crises.15 }
+					}
+				}
+			}
+		}
+	}
+}
+ION_faelor_crises_custody_finish = {
+	if = {
+		limit = {
+			OR = {
+				NOT = { ION_faelor_crises_shadow = yes
+				ION = {
+					original_tag = ION
+				} }
+				AND = {
+					has_global_flag = ION_faelor_crises_blade_kayn_review
+					NOT = { has_global_flag = ION_faelor_crises_blade_response_window }
+				}
+			}
+		}
+		ION_faelor_crises_custody_cleanup = yes
+		set_global_flag = ION_faelor_crises_blade_secured
+		if = {
+			limit = {
+				country_exists = ION
+			}
+			ION = {
+				country_event = { id = ionia_faelor_crises.16 }
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_global_flag = ION_faelor_crises_blade_rhaast_risk
+			}
+			ION = {
+				add_stability = -0.08
+				add_timed_idea = { idea = ION_faelor_crises_rhaast_emerged days = 180 }
+			}
+			ION_faelor_crises_custody_cleanup = yes
+			set_global_flag = ION_faelor_crises_blade_rhaast
+			if = {
+				limit = {
+					country_exists = ION
+				}
+				ION = {
+					country_event = { id = ionia_faelor_crises.16 }
+				}
+			}
+		}
+		else = {
+			ION = {
+				army_experience = 15
+				add_timed_idea = { idea = ION_faelor_crises_kayn_resists days = 180 }
+			}
+			ION_faelor_crises_custody_cleanup = yes
+			set_global_flag = ION_faelor_crises_blade_kayn
+			if = {
+				limit = {
+					country_exists = ION
+				}
+				ION = {
+					country_event = { id = ionia_faelor_crises.16 }
+				}
+			}
+		}
+	}
+}
+ION_faelor_crises_custody_cleanup = {
+	clr_global_flag = ION_faelor_crises_blade_kayn_review
+	clr_global_flag = ION_faelor_crises_blade_response_window
+	clr_global_flag = ION_faelor_crises_blade_contest
+	clr_global_flag = ION_faelor_crises_blade_contest_window
+	clr_global_flag = ION_faelor_crises_blade_rhaast_risk
+}
+ION_faelor_crises_reconcile = {
+	if = {
+		limit = {
+			has_global_flag = ION_faelor_crises_pool_pending
+			OR = {
+				NOT = { has_global_flag = ION_faelor_crises_pool_window }
+				NOT = { ION_faelor_crises_pool_jurisdiction = yes }
+			}
+		}
+		ION_faelor_crises_pool_finish = yes
+	}
+	if = {
+		limit = {
+			has_global_flag = ION_faelor_crises_blade_transit
+			OR = {
+				NOT = { has_global_flag = ION_faelor_crises_blade_transit_window }
+				NOT = { ION_faelor_crises_transport = yes }
+			}
+		}
+		ION_faelor_crises_blade_finish = yes
+	}
+	if = {
+		limit = {
+			OR = {
+				has_global_flag = ION_faelor_crises_blade_kayn_review
+				has_global_flag = ION_faelor_crises_blade_contest
+			}
+			OR = {
+				NOT = { ION_faelor_crises_shadow = yes
+				ION = {
+					original_tag = ION
+				} }
+				AND = {
+					has_global_flag = ION_faelor_crises_blade_kayn_review
+					NOT = { has_global_flag = ION_faelor_crises_blade_response_window }
+				}
+				AND = {
+					has_global_flag = ION_faelor_crises_blade_contest
+					NOT = { has_global_flag = ION_faelor_crises_blade_contest_window }
+				}
+			}
+		}
+		ION_faelor_crises_custody_finish = yes
+	}
+}

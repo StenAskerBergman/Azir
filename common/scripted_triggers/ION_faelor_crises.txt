@@ -1,0 +1,62 @@
+ION_faelor_crises_pool_nio = {
+	country_exists = NIO
+	NIO = {
+		NIO_coast_government = yes
+	}
+	69 = { is_owned_and_controlled_by = NIO }
+}
+ION_faelor_crises_pool_ion = {
+	country_exists = ION
+	ION = {
+		ION_campaign_council_seated = yes
+	}
+	69 = { is_owned_and_controlled_by = ION }
+}
+ION_faelor_crises_peace = {
+	ION_coast_colony_dialogue = yes
+}
+ION_faelor_crises_transport = {
+	country_exists = NIO
+	country_exists = NOX
+	NIO = {
+		NIO_coast_government = yes
+		is_subject_of = NOX
+	}
+	NOX = {
+		NOX_coast_empire = yes
+	}
+	68 = { is_owned_and_controlled_by = NIO }
+}
+ION_faelor_crises_shadow = {
+	country_exists = ION
+	ION = {
+		ION_campaign_council_seated = yes
+		ION_orders_groves_shadow_site = yes
+		OR = {
+			has_country_flag = ION_orders_groves_shadow_public
+			has_country_flag = ION_orders_groves_shadow_covert
+		}
+	}
+}
+ION_faelor_crises_interception = {
+	ION_faelor_crises_shadow = yes
+	ION = {
+		OR = {
+			has_war_with = NIO
+			has_war_with = NOX
+			has_country_flag = ION_orders_groves_shadow_public
+		}
+	}
+}
+ION_faelor_crises_pool_jurisdiction = {
+	OR = {
+		AND = {
+			has_global_flag = ION_faelor_crises_pool_origin_nio
+			ION_faelor_crises_pool_nio = yes
+		}
+		AND = {
+			has_global_flag = ION_faelor_crises_pool_origin_ion
+			ION_faelor_crises_pool_ion = yes
+		}
+	}
+}

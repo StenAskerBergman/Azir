@@ -1,0 +1,346 @@
+ION_faelor_crises = {
+	ION_faelor_crises_inspect_returned_pool = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = {
+			NOT = { has_global_flag = ION_faelor_crises_pool_pending }
+			NOT = { OR = {
+				has_global_flag = ION_faelor_crises_pool_contained
+				has_global_flag = ION_faelor_crises_pool_awakened
+			} }
+			NOT = { has_country_flag = ION_faelor_crises_pool_setup }
+			69 = { is_owned_and_controlled_by = ION }
+		}
+		available = {
+			ION_faelor_crises_pool_ion = yes
+		}
+		ai_will_do = { factor = 7 }
+		complete_effect = {
+			set_country_flag = { flag = ION_faelor_crises_pool_setup days = 14 }
+			country_event = { id = ionia_faelor_crises.2 }
+		}
+	}
+
+	ION_faelor_crises_answer_kalan = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = {
+			has_global_flag = ION_faelor_crises_pool_pending
+			has_global_flag = ION_faelor_crises_pool_window
+			ION_faelor_crises_pool_jurisdiction = yes
+			has_global_flag = ION_faelor_crises_pool_origin_nio
+			has_global_flag = ION_faelor_crises_pool_invite
+			NOT = { has_global_flag = ION_faelor_crises_pool_accepted }
+		}
+		available = {
+			ION_campaign_council_seated = yes
+			ION_faelor_crises_peace = yes
+		}
+		ai_will_do = { factor = 8 }
+		complete_effect = {
+			set_global_flag = ION_faelor_crises_pool_accepted
+			country_event = { id = ionia_faelor_crises.3 }
+		}
+	}
+
+	ION_faelor_crises_hear_sirik = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = {
+			has_global_flag = ION_faelor_crises_pool_pending
+			has_global_flag = ION_faelor_crises_pool_window
+			ION_faelor_crises_pool_jurisdiction = yes
+			has_global_flag = ION_faelor_crises_pool_origin_nio
+			NOT = { has_global_flag = ION_faelor_crises_pool_sirik_act }
+		}
+		available = {
+			ION_campaign_council_seated = yes
+		}
+		ai_will_do = { factor = 7 }
+		complete_effect = {
+			set_global_flag = ION_faelor_crises_pool_sirik_act
+			country_event = { id = ionia_faelor_crises.4 }
+		}
+	}
+
+	ION_faelor_crises_intercept_blade = {
+		icon = generic_political_discourse
+		cost = 35
+		visible = {
+			has_global_flag = ION_faelor_crises_blade_transit
+			has_global_flag = ION_faelor_crises_blade_transit_window
+			NOT = { has_global_flag = ION_faelor_crises_blade_intercept }
+			ION_faelor_crises_shadow = yes
+		}
+		available = {
+			ION_campaign_council_seated = yes
+			ION_faelor_crises_transport = yes
+			ION_faelor_crises_interception = yes
+		}
+		ai_will_do = { factor = 7 }
+		complete_effect = {
+			set_global_flag = ION_faelor_crises_blade_intercept
+			set_global_flag = ION_faelor_crises_blade_ion_informed
+		}
+	}
+
+	ION_faelor_crises_stand_down_kayn = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = {
+			has_global_flag = ION_faelor_crises_blade_contest
+			has_global_flag = ION_faelor_crises_blade_contest_window
+		}
+		available = {
+			ION_campaign_council_seated = yes
+			ION_faelor_crises_shadow = yes
+			has_country_flag = ION_orders_groves_shadow_public
+		}
+		ai_will_do = { factor = 6 }
+		complete_effect = {
+			ION_faelor_crises_custody_cleanup = yes
+			set_global_flag = ION_faelor_crises_blade_secured
+			if = {
+				limit = {
+					country_exists = ION
+				}
+				ION = {
+					country_event = { id = ionia_faelor_crises.16 }
+				}
+			}
+		}
+	}
+}
+NIO_faelor_crises = {
+	ION_faelor_crises_inspect_pool = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = {
+			NOT = { has_global_flag = ION_faelor_crises_pool_pending }
+			NOT = { OR = {
+				has_global_flag = ION_faelor_crises_pool_contained
+				has_global_flag = ION_faelor_crises_pool_awakened
+			} }
+			NOT = { has_country_flag = ION_faelor_crises_pool_setup }
+		}
+		available = {
+			ION_faelor_crises_pool_nio = yes
+		}
+		ai_will_do = { factor = 9 }
+		complete_effect = {
+			set_country_flag = { flag = ION_faelor_crises_pool_setup days = 14 }
+			country_event = { id = ionia_faelor_crises.1 }
+		}
+	}
+
+	ION_faelor_crises_revoke_access = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			has_global_flag = ION_faelor_crises_pool_pending
+			has_global_flag = ION_faelor_crises_pool_window
+			ION_faelor_crises_pool_jurisdiction = yes
+			has_global_flag = ION_faelor_crises_pool_origin_nio
+			has_global_flag = ION_faelor_crises_pool_invite
+		}
+		available = {
+			ION_faelor_crises_pool_nio = yes
+		}
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			clr_global_flag = ION_faelor_crises_pool_invite
+			clr_global_flag = ION_faelor_crises_pool_accepted
+			if = {
+				limit = {
+					country_exists = ION
+				}
+				ION = {
+					country_event = { id = ionia_faelor_crises.5 }
+				}
+			}
+		}
+	}
+
+	ION_faelor_crises_withdraw_examiners = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = {
+			has_global_flag = ION_faelor_crises_pool_pending
+			has_global_flag = ION_faelor_crises_pool_window
+			ION_faelor_crises_pool_jurisdiction = yes
+			has_global_flag = ION_faelor_crises_pool_origin_nio
+			has_global_flag = ION_faelor_crises_pool_pressure
+			has_global_flag = ION_faelor_crises_pool_sirik_warned
+		}
+		available = {
+			ION_faelor_crises_pool_nio = yes
+		}
+		ai_will_do = { factor = 8 }
+		complete_effect = {
+			clr_global_flag = ION_faelor_crises_pool_pressure
+		}
+	}
+
+	ION_faelor_crises_catalog_blade = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = {
+			NOT = { has_global_flag = ION_faelor_crises_blade_found }
+		}
+		available = {
+			ION_faelor_crises_transport = yes
+		}
+		ai_will_do = { factor = 6 }
+		complete_effect = {
+			set_global_flag = ION_faelor_crises_blade_found
+			country_event = { id = ionia_faelor_crises.10 }
+		}
+	}
+
+	ION_faelor_crises_hold_blade = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = {
+			has_global_flag = ION_faelor_crises_blade_found
+			NOT = { OR = {
+				has_global_flag = ION_faelor_crises_blade_transit
+				OR = {
+					has_global_flag = ION_faelor_crises_blade_captured
+					has_global_flag = ION_faelor_crises_blade_exported
+					has_global_flag = ION_faelor_crises_blade_refused
+				}
+			} }
+			NOT = { has_global_flag = ION_faelor_crises_blade_held }
+		}
+		available = {
+			NIO_coast_government = yes
+			68 = { is_owned_and_controlled_by = NIO }
+		}
+		ai_will_do = { factor = 2 }
+		complete_effect = {
+			set_global_flag = ION_faelor_crises_blade_held
+			country_event = { id = ionia_faelor_crises.11 }
+		}
+	}
+
+	ION_faelor_crises_refuse_blade = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = {
+			has_global_flag = ION_faelor_crises_blade_found
+			NOT = { OR = {
+				has_global_flag = ION_faelor_crises_blade_transit
+				OR = {
+					has_global_flag = ION_faelor_crises_blade_captured
+					has_global_flag = ION_faelor_crises_blade_exported
+					has_global_flag = ION_faelor_crises_blade_refused
+				}
+			} }
+		}
+		available = {
+			NIO_coast_government = yes
+			68 = { is_owned_and_controlled_by = NIO }
+		}
+		ai_will_do = { factor = 2 }
+		complete_effect = {
+			clr_global_flag = ION_faelor_crises_blade_held
+			set_global_flag = ION_faelor_crises_blade_refused
+			add_stability = 0.025
+			country_event = { id = ionia_faelor_crises.11 }
+		}
+	}
+
+	ION_faelor_crises_dispatch_blade = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = {
+			has_global_flag = ION_faelor_crises_blade_found
+			NOT = { OR = {
+				has_global_flag = ION_faelor_crises_blade_transit
+				OR = {
+					has_global_flag = ION_faelor_crises_blade_captured
+					has_global_flag = ION_faelor_crises_blade_exported
+					has_global_flag = ION_faelor_crises_blade_refused
+				}
+			} }
+		}
+		available = {
+			ION_faelor_crises_transport = yes
+		}
+		ai_will_do = { factor = 8 }
+		complete_effect = {
+			clr_global_flag = ION_faelor_crises_blade_held
+			clr_global_flag = ION_faelor_crises_blade_returned
+			clr_global_flag = ION_faelor_crises_blade_ion_informed
+			set_global_flag = ION_faelor_crises_blade_transit
+			set_global_flag = { flag = ION_faelor_crises_blade_transit_window days = 21 }
+			if = {
+				limit = {
+					ION_faelor_crises_shadow = yes
+				}
+				set_global_flag = ION_faelor_crises_blade_ion_informed
+				if = {
+					limit = {
+						country_exists = ION
+					}
+					ION = {
+						country_event = { id = ionia_faelor_crises.12 }
+					}
+				}
+			}
+		}
+	}
+
+	ION_faelor_crises_escort_blade = {
+		icon = generic_political_discourse
+		cost = 35
+		visible = {
+			has_global_flag = ION_faelor_crises_blade_transit
+			has_global_flag = ION_faelor_crises_blade_transit_window
+			NOT = { has_global_flag = ION_faelor_crises_blade_escort }
+		}
+		available = {
+			ION_faelor_crises_transport = yes
+		}
+		ai_will_do = { factor = 2 }
+		complete_effect = {
+			set_global_flag = ION_faelor_crises_blade_escort
+		}
+	}
+
+	ION_faelor_crises_recall_blade = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = {
+			has_global_flag = ION_faelor_crises_blade_transit
+			has_global_flag = ION_faelor_crises_blade_transit_window
+		}
+		available = {
+			NIO_coast_government = yes
+			68 = { is_owned_and_controlled_by = NIO }
+		}
+		ai_will_do = { factor = 2 }
+		complete_effect = {
+			clr_global_flag = ION_faelor_crises_blade_transit
+			clr_global_flag = ION_faelor_crises_blade_transit_window
+			clr_global_flag = ION_faelor_crises_blade_escort
+			clr_global_flag = ION_faelor_crises_blade_intercept
+			set_global_flag = ION_faelor_crises_blade_returned
+			set_global_flag = ION_faelor_crises_blade_held
+			if = {
+				limit = {
+					has_global_flag = ION_faelor_crises_blade_ion_informed
+				}
+				if = {
+					limit = {
+						country_exists = ION
+					}
+					ION = {
+						country_event = { id = ionia_faelor_crises.15 }
+					}
+				}
+			}
+			country_event = { id = ionia_faelor_crises.15 }
+		}
+	}
+}
