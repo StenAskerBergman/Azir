@@ -22,6 +22,8 @@ This section records the production build following the architecture checkpoint.
 
 **Native acceptance still open.** Runeterra `3032467701` → Quarior `3297129305` → local Azir is the checked overlay. Verify the selected playset in the actual launch. A fresh `-Mode Fresh -Country ION` and `-Mode Fresh -Country NIO` preview resolved to the correct start tags. Multiplayer, AI pacing, ownership changes and normal play still need observation.
 
+**First native startup, `2fa2002`.** The debug log reached `0990.01.01.12`. It rejected the optional Shuriman invitation's `has_completed_focus = SHU_ionian_exchange` check. The existing Shuriman focus `SHU_example_ab_ionian` sets a country flag with that name. The invitation now uses the flag. Confirm the warning clears on the next startup.
+
 **Scope still open.** The proposed graph contains additional provincial policies, independent external partnerships and deeper endgames that can extend the implemented routes. There is no fixed date for Syndra's escape, the end of the Golden Demon case, Xin Zhao's involvement or any later Darkin victory. The older blanket-generic fallback is an architectural inventory. The production tree uses the existing Watch paths and the installed custom chapters.
 
 - [Visual focus graph](<Ionia Focus Graph.html>) shows every proposed node and its prerequisite groups, exclusions, availability and outcome. **Existing focus inventory** assigns KEEP, RESTORE, ADAPT, MERGE, CUT or DEFER to each of the 102 local or inherited focuses.
