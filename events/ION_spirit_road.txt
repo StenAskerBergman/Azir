@@ -1,0 +1,159 @@
+add_namespace = ionia_spirit_road
+
+country_event = {
+	id = ionia_spirit_road.1
+	title = ionia_spirit_road.1.t
+	desc = ionia_spirit_road.1.d
+	is_triggered_only = yes
+	trigger = {
+		tag = ION
+		has_country_flag = ION_spirit_road_blades_pending
+		NOT = { has_country_flag = ION_spirit_road_blades_resolved }
+	}
+	option = {
+		name = ionia_spirit_road.1.hearing
+		ai_chance = { factor = 3 }
+		clr_country_flag = ION_spirit_road_blades_pending
+		set_country_flag = ION_spirit_road_blades_resolved
+		set_country_flag = ION_spirit_road_blades_hearing
+		add_stability = 0.02
+		add_political_power = 15
+	}
+	option = {
+		name = ionia_spirit_road.1.lanterns
+		ai_chance = { factor = 2 }
+		clr_country_flag = ION_spirit_road_blades_pending
+		set_country_flag = ION_spirit_road_blades_resolved
+		set_country_flag = ION_spirit_road_blades_lanterns
+		add_timed_idea = { idea = ION_spirit_road_crossing_watch days = 180 }
+	}
+}
+
+country_event = {
+	id = ionia_spirit_road.2
+	title = ionia_spirit_road.2.t
+	desc = ionia_spirit_road.2.d
+	is_triggered_only = yes
+	trigger = {
+		tag = ION
+		has_country_flag = ION_spirit_road_garden_pending
+		NOT = { has_country_flag = ION_spirit_road_garden_resolved }
+	}
+	option = {
+		name = ionia_spirit_road.2.oral_history
+		trigger = {
+			has_country_flag = ION_orders_groves_hills_agreed
+		}
+		ai_chance = { factor = 3 }
+		clr_country_flag = ION_spirit_road_garden_pending
+		set_country_flag = ION_spirit_road_garden_resolved
+		set_country_flag = ION_spirit_road_garden_oral_history
+		add_stability = 0.025
+		add_political_power = 20
+	}
+	option = {
+		name = ionia_spirit_road.2.private_return
+		ai_chance = { factor = 2 }
+		clr_country_flag = ION_spirit_road_garden_pending
+		set_country_flag = ION_spirit_road_garden_resolved
+		set_country_flag = ION_spirit_road_garden_private_return
+		add_stability = 0.015
+		add_manpower = 1500
+	}
+}
+
+country_event = {
+	id = ionia_spirit_road.3
+	title = ionia_spirit_road.3.t
+	desc = ionia_spirit_road.3.d
+	is_triggered_only = yes
+	trigger = {
+		tag = ION
+		has_country_flag = ION_spirit_road_pallas_pending
+		NOT = { has_country_flag = ION_spirit_road_pallas_resolved }
+	}
+	option = {
+		name = ionia_spirit_road.3.hear_the_hosts
+		ai_chance = { factor = 3 }
+		clr_country_flag = ION_spirit_road_pallas_pending
+		set_country_flag = ION_spirit_road_pallas_resolved
+		set_country_flag = ION_spirit_road_pallas_hear_the_hosts
+		add_political_power = 35
+		add_stability = 0.01
+	}
+	option = {
+		name = ionia_spirit_road.3.deny_the_path
+		ai_chance = { factor = 2 }
+		clr_country_flag = ION_spirit_road_pallas_pending
+		set_country_flag = ION_spirit_road_pallas_resolved
+		set_country_flag = ION_spirit_road_pallas_deny_the_path
+		add_war_support = 0.025
+		add_timed_idea = { idea = ION_spirit_road_pallas_watch days = 240 }
+	}
+}
+
+country_event = {
+	id = ionia_spirit_road.4
+	title = ionia_spirit_road.4.t
+	desc = ionia_spirit_road.4.d
+	is_triggered_only = yes
+	trigger = {
+		tag = ION
+		has_country_flag = ION_spirit_road_twilight_pending
+		NOT = { has_country_flag = ION_spirit_road_twilight_resolved }
+	}
+	option = {
+		name = ionia_spirit_road.4.joint_custody
+		trigger = {
+			has_country_flag = ION_orders_groves_wards_active
+		}
+		ai_chance = { factor = 4 }
+		clr_country_flag = ION_spirit_road_twilight_pending
+		set_country_flag = ION_spirit_road_twilight_resolved
+		set_country_flag = ION_spirit_road_twilight_joint_custody
+		add_stability = 0.025
+		add_timed_idea = { idea = ION_spirit_road_temple_stewards days = 365 }
+	}
+	option = {
+		name = ionia_spirit_road.4.withdraw
+		ai_chance = { factor = 2 }
+		clr_country_flag = ION_spirit_road_twilight_pending
+		set_country_flag = ION_spirit_road_twilight_resolved
+		set_country_flag = ION_spirit_road_twilight_withdraw
+		add_political_power = 30
+		add_stability = 0.015
+		add_manpower = 1500
+	}
+}
+
+country_event = {
+	id = ionia_spirit_road.5
+	title = ionia_spirit_road.5.t
+	desc = ionia_spirit_road.5.d
+	is_triggered_only = yes
+	trigger = { tag = ION NOT = { has_country_flag = ION_spirit_road_legacy_resolved } }
+	option = {
+		name = ionia_spirit_road.5.civilian
+		ai_chance = { factor = 3 }
+		set_country_flag = ION_spirit_road_legacy_resolved
+		set_country_flag = ION_spirit_road_legacy_civilian
+		add_ideas = ION_spirit_road_civilian_waystations
+		if = {
+			limit = {
+				has_country_flag = ION_spirit_road_blades_hearing
+				has_country_flag = ION_spirit_road_garden_oral_history
+			}
+			add_stability = 0.02
+		}
+	}
+	option = {
+		name = ionia_spirit_road.5.wards
+		trigger = {
+			OR = { has_country_flag = ION_spirit_road_twilight_joint_custody has_country_flag = ION_spirit_road_pallas_deny_the_path has_country_flag = ION_spirit_road_blades_lanterns }
+		}
+		ai_chance = { factor = 2 }
+		set_country_flag = ION_spirit_road_legacy_resolved
+		set_country_flag = ION_spirit_road_legacy_wards
+		add_ideas = ION_spirit_road_warded_waystations
+	}
+}

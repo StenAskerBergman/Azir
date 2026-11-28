@@ -1,0 +1,50 @@
+NIO_charter_subject_eligible = {
+	country_exists = NIO
+	country_exists = NOX
+	NIO = { NIO_coast_government = yes is_subject_of = NOX has_war = no }
+	NOX = { NOX_coast_empire = yes }
+	69 = { is_owned_and_controlled_by = NIO }
+}
+
+NIO_charter_war_eligible = {
+	NIO_charter_subject_eligible = yes
+	ION_coast_colony_dialogue = yes
+	NOX = { is_subject = no can_declare_war_on = ION NOT = { has_wargoal_against = ION } }
+}
+
+NIO_charter_release_eligible = {
+	NIO_charter_subject_eligible = yes
+	NOX = { has_war = no }
+}
+
+ION_coast_full_territorial_dialogue = {
+	ION_coast_colony_dialogue = yes
+	68 = { is_owned_and_controlled_by = NIO }
+	69 = { is_owned_and_controlled_by = NIO }
+	70 = { is_owned_and_controlled_by = NIO }
+	ION = { has_country_flag = ION_constitution_ratified has_war = no }
+	NIO = { has_war = no }
+}
+
+ION_coast_border_transfer_eligible = {
+	ION_coast_full_territorial_dialogue = yes
+	NIO = { is_subject = no }
+}
+
+ION_coast_faelor_transfer_eligible = {
+	ION_coast_colony_dialogue = yes
+	68 = { is_owned_and_controlled_by = ION }
+	70 = { is_owned_and_controlled_by = ION }
+	69 = { is_owned_and_controlled_by = NIO }
+	ION = { has_war = no }
+	NIO = { is_subject = no has_war = no }
+	NIO = { has_country_flag = NIO_reunification_first_transfer }
+}
+
+ION_coast_anti_imperial_eligible = {
+	ION_coast_colony_dialogue = yes
+	country_exists = NOX
+	69 = { is_owned_and_controlled_by = NIO }
+	NIO = { is_subject = no NOT = { is_in_faction_with = NOX } }
+	ION = { NOT = { is_in_faction_with = NOX } }
+}

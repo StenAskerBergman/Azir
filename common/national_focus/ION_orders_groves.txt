@@ -1,0 +1,202 @@
+shared_focus = {
+	id = ION_orders_groves_hear_the_orders
+	icon = GFX_goal_generic_political_pressure
+	x = 46
+	y = 3
+	cost = 4
+	available = {
+		ION_campaign_council_seated = yes
+		has_completed_focus = ION_hear_the_provinces
+	}
+	completion_reward = {
+		set_country_flag = ION_orders_groves_opened
+		country_event = { id = ionia_orders_groves.1 }
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_orders_groves_independent_wards
+	icon = GFX_goal_generic_defence
+	x = 43
+	y = 5
+	cost = 4
+	prerequisite = { focus = ION_orders_groves_hear_the_orders }
+	available = {
+		ION_campaign_council_seated = yes
+		ION_orders_groves_kinkou_site = yes
+	}
+	completion_reward = {
+		country_event = { id = ionia_orders_groves.2 }
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_orders_groves_shadow_terms
+	icon = GFX_goal_generic_intelligence_exchange
+	x = 49
+	y = 5
+	cost = 4
+	prerequisite = { focus = ION_orders_groves_hear_the_orders }
+	available = {
+		ION_campaign_council_seated = yes
+		ION_orders_groves_shadow_site = yes
+	}
+	completion_reward = {
+		country_event = { id = ionia_orders_groves.3 }
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_orders_groves_golden_docket
+	icon = GFX_goal_generic_intelligence_exchange
+	x = 46
+	y = 5
+	cost = 4
+	prerequisite = { focus = ION_orders_groves_hear_the_orders }
+	available = {
+		ION_campaign_council_seated = yes
+	}
+	completion_reward = {
+		country_event = { id = ionia_orders_groves.4 }
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_orders_groves_protect_the_witnesses
+	icon = GFX_goal_generic_national_unity
+	x = 46
+	y = 7
+	cost = 4
+	prerequisite = { focus = ION_orders_groves_golden_docket }
+	available = {
+		ION_campaign_council_seated = yes
+		custom_trigger_tooltip = {
+			tooltip = ION_orders_groves_docket_closed_tt
+			OR = {
+				has_country_flag = ION_orders_groves_docket_public
+				has_country_flag = ION_orders_groves_docket_sealed
+			}
+		}
+	}
+	completion_reward = {
+		add_ideas = ION_orders_groves_witness_network
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_orders_groves_unlit_council
+	icon = GFX_goal_generic_intelligence_exchange
+	x = 46
+	y = 9
+	cost = 5
+	prerequisite = { focus = ION_orders_groves_protect_the_witnesses }
+	prerequisite = { focus = ION_orders_groves_independent_wards }
+	prerequisite = { focus = ION_orders_groves_shadow_terms }
+	allow_branch = { has_country_flag = ION_orders_groves_council_revealed }
+	available = {
+		ION_campaign_council_seated = yes
+		custom_trigger_tooltip = {
+			tooltip = ION_orders_groves_joint_participants_tt
+			ION_orders_groves_joint_participants = yes
+		}
+	}
+	completion_reward = {
+		country_event = { id = ionia_orders_groves.19 }
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_orders_groves_hear_the_groves
+	icon = GFX_goal_generic_national_unity
+	x = 56
+	y = 3
+	cost = 4
+	available = {
+		ION_campaign_council_seated = yes
+		has_completed_focus = ION_hear_the_provinces
+	}
+	completion_reward = {
+		set_country_flag = ION_orders_groves_groves_open
+		country_event = { id = ionia_orders_groves.10 }
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_orders_groves_first_quinlon
+	icon = GFX_goal_generic_construction
+	x = 54
+	y = 5
+	cost = 4
+	prerequisite = { focus = ION_orders_groves_hear_the_groves }
+	available = {
+		ION_campaign_council_seated = yes
+		ION_orders_groves_hills_site = yes
+	}
+	completion_reward = {
+		set_country_flag = ION_orders_groves_hills_pending
+		country_event = { id = ionia_orders_groves.11 days = 14 }
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_orders_groves_second_quinlon
+	icon = GFX_goal_generic_construction
+	x = 56
+	y = 7
+	cost = 4
+	prerequisite = { focus = ION_orders_groves_first_quinlon }
+	available = {
+		ION_campaign_council_seated = yes
+		ION_orders_groves_hills_site = yes
+		ION_orders_groves_retreat_site = yes
+		custom_trigger_tooltip = {
+			tooltip = ION_orders_groves_hills_precedent_tt
+			has_country_flag = ION_orders_groves_hills_agreed
+		}
+	}
+	completion_reward = {
+		set_country_flag = ION_orders_groves_retreat_pending
+		country_event = { id = ionia_orders_groves.13 days = 21 }
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_orders_groves_wuju
+	icon = GFX_goal_generic_construction2
+	x = 59
+	y = 5
+	cost = 4
+	prerequisite = { focus = ION_orders_groves_hear_the_groves }
+	available = {
+		ION_campaign_council_seated = yes
+	}
+	completion_reward = {
+		country_event = { id = ionia_orders_groves.17 }
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_orders_groves_faelor
+	icon = GFX_goal_generic_intelligence_exchange
+	x = 61
+	y = 5
+	cost = 4
+	prerequisite = { focus = ION_orders_groves_hear_the_groves }
+	available = {
+		ION_campaign_council_seated = yes
+	}
+	completion_reward = {
+		country_event = { id = ionia_orders_groves.18 days = 12 }
+	}
+	ai_will_do = { factor = 1 }
+}

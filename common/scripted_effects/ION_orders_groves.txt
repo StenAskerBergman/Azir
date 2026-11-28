@@ -1,0 +1,85 @@
+ION_orders_groves_reconcile_dispute = {
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = ION_orders_groves_hills_disputed
+				has_country_flag = ION_orders_groves_retreat_disputed
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_idea = ION_orders_groves_grove_dispute }
+			}
+			add_ideas = ION_orders_groves_grove_dispute
+		}
+	}
+	else = {
+		remove_ideas = ION_orders_groves_grove_dispute
+	}
+}
+
+ION_orders_groves_site_reconcile = {
+	if = {
+		limit = {
+			has_idea = ION_orders_groves_joint_watch
+			NOT = { ION_orders_groves_joint_participants = yes }
+		}
+		remove_ideas = ION_orders_groves_joint_watch
+	}
+	if = {
+		limit = {
+			has_country_flag = ION_orders_groves_wards_active
+			NOT = { ION_orders_groves_kinkou_site = yes }
+		}
+		clr_country_flag = ION_orders_groves_wards_active
+		remove_ideas = ION_orders_groves_wards
+		set_country_flag = ION_orders_groves_wards_withdrawn
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = ION_orders_groves_shadow_covert
+				has_country_flag = ION_orders_groves_shadow_public
+			}
+			NOT = { ION_orders_groves_shadow_site = yes }
+		}
+		clr_country_flag = ION_orders_groves_shadow_covert
+		clr_country_flag = ION_orders_groves_shadow_public
+		remove_ideas = ION_orders_groves_shadow_secrecy
+		remove_ideas = ION_orders_groves_shadow_patrols
+		add_ideas = ION_orders_groves_shadow_refused
+		set_country_flag = ION_orders_groves_shadow_withdrawn
+	}
+	if = {
+		limit = {
+			has_country_flag = ION_orders_groves_hills_agreed
+			NOT = { ION_orders_groves_hills_site = yes }
+		}
+		clr_country_flag = ION_orders_groves_hills_agreed
+		remove_ideas = ION_orders_groves_hills_joint
+		remove_ideas = ION_orders_groves_hills_access
+		set_country_flag = ION_orders_groves_hills_suspended
+	}
+	if = {
+		limit = {
+			has_country_flag = ION_orders_groves_retreat_agreed
+			OR = {
+				NOT = { ION_orders_groves_retreat_site = yes }
+				NOT = { has_country_flag = ION_orders_groves_hills_agreed }
+			}
+		}
+		clr_country_flag = ION_orders_groves_retreat_agreed
+		remove_ideas = ION_orders_groves_retreat_joint
+		set_country_flag = ION_orders_groves_retreat_suspended
+	}
+	if = {
+		limit = {
+			has_country_flag = ION_orders_groves_wuju_school_active
+			NOT = { ION_orders_groves_wuju_site = yes }
+		}
+		remove_ideas = ION_orders_groves_wuju_school
+		add_ideas = ION_orders_groves_wuju_exile
+		clr_country_flag = ION_orders_groves_wuju_school_active
+		set_country_flag = ION_orders_groves_wuju_exiled
+	}
+}

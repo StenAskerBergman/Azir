@@ -1,0 +1,67 @@
+ION_constitution_debates = {
+	ION_review_contributions = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = { has_country_flag = ION_constitution_ratified }
+		available = { ION_campaign_council_seated = yes NOT = { has_country_flag = ION_accounts_reviewed_recently } }
+		complete_effect = {
+			set_country_flag = { flag = ION_accounts_reviewed_recently days = 270 }
+			add_stability = 0.02
+			if = {
+				limit = { has_country_flag = ION_constitution_compact }
+				add_political_power = 10
+			}
+			if = {
+				limit = { has_country_flag = ION_constitution_assembly }
+				army_experience = 10
+			}
+			if = {
+				limit = { has_country_flag = ION_constitution_vastayan }
+				add_command_power = 10
+			}
+		}
+		ai_will_do = { factor = 0.5 modifier = { factor = 0.5 has_war = yes } }
+	}
+
+	ION_resolve_a_provincial_walkout = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { has_country_flag = ION_mandate_extended has_country_flag = ION_bahrl_refuge_breached NOT = { has_country_flag = ION_walkout_heard } }
+		available = { ION_campaign_council_seated = yes 79 = { is_owned_by = ION is_controlled_by = ION } }
+		complete_effect = {
+			set_country_flag = ION_walkout_heard
+			add_ideas = ION_unresolved_rolls
+			country_event = { id = ionia_constitution.11 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	ION_mediate_the_walkout = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { has_idea = ION_unresolved_rolls }
+		available = { ION_campaign_council_seated = yes NOT = { has_country_flag = ION_bahrl_refuge_breached } }
+		complete_effect = {
+			remove_ideas = ION_unresolved_rolls
+			remove_ideas = ION_mandate_requisition
+			add_ideas = ION_mandate_rotation
+			clr_country_flag = ION_mandate_reprisals
+			set_country_flag = ION_walkout_repaired
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	ION_force_the_delegations_to_answer = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { has_idea = ION_unresolved_rolls has_country_flag = ION_bahrl_refuge_breached }
+		available = { ION_campaign_council_seated = yes has_war = no has_government = mages 79 = { is_owned_by = ION is_controlled_by = ION } }
+		complete_effect = {
+			remove_ideas = ION_unresolved_rolls
+			set_country_flag = ION_walkout_civil_war
+			start_civil_war = { ideology = chiefdom size = 0.22 states = { 79 } keep_all_characters = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

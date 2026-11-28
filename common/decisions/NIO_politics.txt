@@ -1,0 +1,76 @@
+NIO_settlement_administration = {
+	NIO_faelor_harbor_hearing = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { 69 = { is_owned_and_controlled_by = NIO } NOT = { has_country_flag = NIO_faelor_hearing_held } }
+		available = { 69 = { is_owned_and_controlled_by = NIO } }
+		complete_effect = {
+			set_country_flag = NIO_faelor_hearing_held
+			country_event = niopolitics.3
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	NIO_displaced_harbor_households = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { NOT = { has_country_flag = NIO_displaced_households_aided } }
+		available = { NOT = { 69 = { is_owned_and_controlled_by = NIO } } }
+		complete_effect = {
+			set_country_flag = NIO_displaced_households_aided
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	NIO_lease_civilian_carriers = {
+		icon = generic_political_discourse
+		cost = 35
+		visible = { has_completed_focus = NIO_repair_crews NOT = { has_country_flag = NIO_carrier_lease_cooldown } }
+		available = { has_capitulated = no }
+		complete_effect = {
+			set_country_flag = { flag = NIO_carrier_lease_cooldown days = 120 }
+			add_timed_idea = { idea = NIO_relief_contracts days = 90 }
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = NIO }
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 3 has_war = yes } }
+	}
+
+	NIO_open_reserve_register = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = { has_completed_focus = NIO_separate_the_payroll NOT = { has_country_flag = NIO_reserve_register_used } }
+		available = { has_capitulated = no }
+		complete_effect = {
+			set_country_flag = NIO_reserve_register_used
+			add_stability = -0.025
+			add_manpower = 1000
+		}
+		ai_will_do = { factor = 2 modifier = { factor = 3 has_war = yes } }
+	}
+
+	NIO_use_patron_funds = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { has_completed_focus = NIO_write_the_closed_ledger NOT = { has_country_flag = NIO_patron_funds_drawn } }
+		available = { has_capitulated = no }
+		complete_effect = {
+			set_country_flag = NIO_patron_funds_drawn
+			add_political_power = 55
+			add_stability = -0.035
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	NIO_compensate_garrison_requisitions = {
+		icon = generic_political_discourse
+		cost = 35
+		visible = { has_completed_focus = NIO_guarantee_households NOT = { has_country_flag = NIO_requisitions_compensated } }
+		available = { has_capitulated = no }
+		complete_effect = {
+			set_country_flag = NIO_requisitions_compensated
+			add_stability = 0.04
+		}
+		ai_will_do = { factor = 3 }
+	}
+}

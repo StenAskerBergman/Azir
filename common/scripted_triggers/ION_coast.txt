@@ -1,0 +1,81 @@
+NIO_coast_government = {
+	tag = NIO
+	original_tag = NIO
+	has_capitulated = no
+	has_civil_war = no
+}
+
+NOX_coast_empire = {
+	tag = NOX
+	original_tag = NOX
+	has_capitulated = no
+	has_civil_war = no
+}
+
+ION_coast_colony_dialogue = {
+	country_exists = ION
+	country_exists = NIO
+	ION = { ION_campaign_council_seated = yes is_subject = no NOT = { OR = { has_war_with = NIO has_war_with = NOX } } }
+	NIO = { NIO_coast_government = yes OR = { is_subject = no is_subject_of = NOX } }
+}
+
+ION_coast_empire_dialogue = {
+	country_exists = ION
+	country_exists = NOX
+	ION = { ION_campaign_council_seated = yes is_subject = no NOT = { has_war_with = NOX } }
+	NOX = { NOX_coast_empire = yes }
+}
+
+ION_coast_passage_eligible = {
+	ION_coast_colony_dialogue = yes
+	68 = { is_owned_and_controlled_by = NIO }
+	ION = { ION_bahrl_civilian_consent = yes }
+}
+
+ION_coast_prisoners_eligible = {
+	ION_coast_colony_dialogue = yes
+	70 = { is_owned_and_controlled_by = NIO }
+	79 = { is_owned_and_controlled_by = ION }
+}
+
+ION_coast_trade_eligible = {
+	ION_coast_colony_dialogue = yes
+	68 = { is_owned_and_controlled_by = NIO }
+	79 = { is_owned_and_controlled_by = ION }
+}
+
+ION_coast_legacy_passage_eligible = {
+	ION_coast_empire_dialogue = yes
+	68 = { is_owned_and_controlled_by = NOX }
+	ION = { ION_bahrl_civilian_consent = yes }
+}
+
+ION_coast_colonial_liberation_available = {
+	country_exists = NIO
+	can_declare_war_on = NIO
+	NOT = { has_wargoal_against = NIO }
+	OR = {
+		68 = { is_owned_and_controlled_by = NIO }
+		69 = { is_owned_and_controlled_by = NIO }
+		70 = { is_owned_and_controlled_by = NIO }
+	}
+}
+
+ION_coast_imperial_liberation_available = {
+	country_exists = NOX
+	can_declare_war_on = NOX
+	NOT = { has_wargoal_against = NOX }
+	OR = {
+		68 = { is_owned_and_controlled_by = NOX }
+		69 = { is_owned_and_controlled_by = NOX }
+		70 = { is_owned_and_controlled_by = NOX }
+	}
+}
+
+ION_coast_shuriman_exchange_eligible = {
+	country_exists = ION
+	country_exists = SHU
+	79 = { is_owned_and_controlled_by = ION }
+	ION = { ION_campaign_council_seated = yes is_subject = no NOT = { has_war_with = SHU } }
+	SHU = { original_tag = SHU has_completed_focus = SHU_ionian_exchange has_capitulated = no has_civil_war = no }
+}

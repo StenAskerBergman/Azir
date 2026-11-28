@@ -1,0 +1,164 @@
+add_namespace = ionia_frontier_incidents
+
+country_event = {
+	id = ionia_frontier_incidents.1
+	is_triggered_only = yes
+	title = ionia_frontier_incidents.1.t
+	desc = ionia_frontier_incidents.1.d
+	picture = GFX_report_event_generic_read_write
+	option = {
+		name = ionia_frontier_incidents.1.a
+		ai_chance = { factor = 4 }
+		add_political_power = -10
+		NIO = {
+			country_event = { id = ionia_frontier_incidents.2 }
+		}
+	}
+	option = {
+		name = ionia_frontier_incidents.1.b
+		ai_chance = { factor = 3 }
+		add_war_support = 0.02
+		add_timed_idea = { idea = ION_coast_patrol_readiness days = 75 }
+	}
+}
+
+country_event = {
+	id = ionia_frontier_incidents.2
+	is_triggered_only = yes
+	title = ionia_frontier_incidents.2.t
+	desc = ionia_frontier_incidents.2.d
+	picture = GFX_report_event_generic_read_write
+	trigger = { ION_coast_incident_site = yes }
+	option = {
+		name = ionia_frontier_incidents.2.a
+		ai_chance = { factor = 4 }
+		remove_ideas = NIO_frontier_patrol_service
+		add_stability = 0.017
+		ION = {
+			clr_country_flag = ION_coast_incident_patrol_warning
+			add_stability = 0.018
+		}
+	}
+	option = {
+		name = ionia_frontier_incidents.2.b
+		ai_chance = { factor = 2 modifier = { factor = 4 has_country_flag = NIO_military_directorate } }
+		ION = {
+			add_war_support = 0.01
+		}
+	}
+}
+
+country_event = {
+	id = ionia_frontier_incidents.3
+	is_triggered_only = yes
+	title = ionia_frontier_incidents.3.t
+	desc = ionia_frontier_incidents.3.d
+	picture = GFX_report_event_generic_read_write
+	trigger = { ION_coast_incident_site = yes
+ION = { has_country_flag = ION_coast_incident_guide_report } }
+	option = {
+		name = ionia_frontier_incidents.3.a
+		ai_chance = { factor = 4 }
+		add_political_power = -15
+		add_timed_idea = { idea = NIO_frontier_local_relief days = 180 }
+		ION = {
+			clr_country_flag = ION_coast_incident_guide_report
+			set_country_flag = ION_coast_incident_guide_network
+			add_stability = 0.03
+			country_event = { id = ionia_frontier_incidents.5 }
+		}
+	}
+	option = {
+		name = ionia_frontier_incidents.3.b
+		ai_chance = { factor = 2 modifier = { factor = 3 has_country_flag = NIO_military_directorate } }
+		add_timed_idea = { idea = NIO_frontier_patrol_service days = 90 }
+		add_stability = -0.025
+		ION = {
+			clr_country_flag = ION_coast_incident_guide_report
+			set_country_flag = ION_coast_incident_guide_repressed
+			add_war_support = 0.025
+			country_event = { id = ionia_frontier_incidents.6 }
+		}
+	}
+}
+
+country_event = {
+	id = ionia_frontier_incidents.4
+	is_triggered_only = yes
+	title = ionia_frontier_incidents.4.t
+	desc = ionia_frontier_incidents.4.d
+	picture = GFX_report_event_generic_read_write
+	trigger = { ION_coast_incident_site = yes
+ION = { has_country_flag = ION_coast_incident_shadow_report } }
+	option = {
+		name = ionia_frontier_incidents.4.a
+		ai_chance = { factor = 4 }
+		add_political_power = -15
+		add_timed_idea = { idea = NIO_frontier_patrol_service days = 90 }
+		ION = {
+			clr_country_flag = ION_coast_incident_shadow_report
+			set_country_flag = ION_coast_incident_shadow_blocked
+			country_event = { id = ionia_frontier_incidents.7 }
+		}
+	}
+	option = {
+		name = ionia_frontier_incidents.4.b
+		ai_chance = { factor = 2 }
+		add_stability = 0.018
+		ION = {
+			clr_country_flag = ION_coast_incident_shadow_report
+			set_country_flag = ION_coast_incident_shadow_report_done
+			add_timed_idea = { idea = ION_coast_patrol_readiness days = 180 }
+			army_experience = 15
+			country_event = { id = ionia_frontier_incidents.8 }
+		}
+	}
+}
+
+country_event = {
+	id = ionia_frontier_incidents.5
+	is_triggered_only = yes
+	title = ionia_frontier_incidents.5.t
+	desc = ionia_frontier_incidents.5.d
+	picture = GFX_report_event_generic_read_write
+	option = {
+		name = ionia_frontier_incidents.5.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = ionia_frontier_incidents.6
+	is_triggered_only = yes
+	title = ionia_frontier_incidents.6.t
+	desc = ionia_frontier_incidents.6.d
+	picture = GFX_report_event_generic_read_write
+	option = {
+		name = ionia_frontier_incidents.6.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = ionia_frontier_incidents.7
+	is_triggered_only = yes
+	title = ionia_frontier_incidents.7.t
+	desc = ionia_frontier_incidents.7.d
+	picture = GFX_report_event_generic_read_write
+	option = {
+		name = ionia_frontier_incidents.7.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = ionia_frontier_incidents.8
+	is_triggered_only = yes
+	title = ionia_frontier_incidents.8.t
+	desc = ionia_frontier_incidents.8.d
+	picture = GFX_report_event_generic_read_write
+	option = {
+		name = ionia_frontier_incidents.8.a
+		ai_chance = { factor = 1 }
+	}
+}

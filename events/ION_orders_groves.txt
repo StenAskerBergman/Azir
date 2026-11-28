@@ -1,0 +1,733 @@
+add_namespace = ionia_orders_groves
+
+country_event = {
+	id = ionia_orders_groves.1
+	title = ionia_orders_groves.1.t
+	desc = ionia_orders_groves.1.d
+	is_triggered_only = yes
+	option = {
+		name = ionia_orders_groves.1.o_a
+		trigger = {
+			ION_campaign_council_seated = yes
+		}
+		ai_chance = {
+			factor = 1
+		}
+		add_political_power = 15
+	}
+	option = {
+		name = ionia_orders_groves.1.o_b
+		trigger = {
+			NOT = { ION_campaign_council_seated = yes }
+		}
+		ai_chance = {
+			factor = 1
+		}
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = ionia_orders_groves.2
+	title = ionia_orders_groves.2.t
+	desc = ionia_orders_groves.2.d
+	is_triggered_only = yes
+	option = {
+		name = ionia_orders_groves.2.o_a
+		trigger = {
+			ION_campaign_country = yes
+			ION_orders_groves_kinkou_site = yes
+		}
+		ai_chance = {
+			factor = 9
+		}
+		clr_country_flag = ION_orders_groves_wards_withdrawn
+		set_country_flag = ION_orders_groves_wards_active
+		add_ideas = ION_orders_groves_wards
+	}
+	option = {
+		name = ionia_orders_groves.2.o_b
+		trigger = {
+			ION_campaign_country = yes
+			ION_orders_groves_kinkou_site = yes
+		}
+		ai_chance = {
+			factor = 1
+		}
+		set_country_flag = ION_orders_groves_wards_withdrawn
+		add_political_power = 25
+	}
+	option = {
+		name = ionia_orders_groves.2.o_c
+		trigger = {
+			NOT = { ION_orders_groves_kinkou_site = yes }
+		}
+		ai_chance = {
+			factor = 1
+		}
+		set_country_flag = ION_orders_groves_wards_withdrawn
+	}
+}
+
+country_event = {
+	id = ionia_orders_groves.3
+	title = ionia_orders_groves.3.t
+	desc = ionia_orders_groves.3.d
+	is_triggered_only = yes
+	option = {
+		name = ionia_orders_groves.3.o_a
+		trigger = {
+			ION_orders_groves_shadow_site = yes
+		}
+		ai_chance = {
+			factor = 8
+		}
+		clr_country_flag = ION_orders_groves_shadow_withdrawn
+		clr_country_flag = ION_orders_groves_shadow_covert
+		remove_ideas = ION_orders_groves_shadow_secrecy
+		remove_ideas = ION_orders_groves_shadow_refused
+		set_country_flag = ION_orders_groves_shadow_public
+		add_ideas = ION_orders_groves_shadow_patrols
+		custom_effect_tooltip = ION_orders_groves_shadow_witness_tt
+	}
+	option = {
+		name = ionia_orders_groves.3.o_b
+		trigger = {
+			ION_orders_groves_shadow_site = yes
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 3
+				has_war = yes
+			}
+		}
+		set_country_flag = ION_orders_groves_shadow_covert
+		add_ideas = ION_orders_groves_shadow_secrecy
+	}
+	option = {
+		name = ionia_orders_groves.3.o_c
+		trigger = {
+			ION_orders_groves_shadow_site = yes
+		}
+		ai_chance = {
+			factor = 1
+		}
+		set_country_flag = ION_orders_groves_shadow_withdrawn
+		add_political_power = 15
+	}
+	option = {
+		name = ionia_orders_groves.3.o_d
+		trigger = {
+			NOT = { ION_orders_groves_shadow_site = yes }
+		}
+		ai_chance = {
+			factor = 1
+		}
+		set_country_flag = ION_orders_groves_shadow_withdrawn
+	}
+}
+
+country_event = {
+	id = ionia_orders_groves.4
+	title = ionia_orders_groves.4.t
+	desc = ionia_orders_groves.4.d
+	is_triggered_only = yes
+	option = {
+		name = ionia_orders_groves.4.o_a
+		trigger = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_kinkou_site = yes
+			ION_orders_groves_shadow_site = yes
+			has_country_flag = ION_orders_groves_wards_active
+			has_country_flag = ION_orders_groves_shadow_public
+		}
+		ai_chance = {
+			factor = 8
+		}
+		set_country_flag = ION_orders_groves_docket_joint
+		set_country_flag = ION_orders_groves_docket_pending
+		country_event = { id = ionia_orders_groves.5 days = 21 }
+		custom_effect_tooltip = ION_orders_groves_docket_ready_tt
+	}
+	option = {
+		name = ionia_orders_groves.4.o_b
+		trigger = {
+			ION_campaign_country = yes
+		}
+		ai_chance = {
+			factor = 6
+		}
+		set_country_flag = ION_orders_groves_docket_akali
+		set_country_flag = ION_orders_groves_docket_pending
+		country_event = { id = ionia_orders_groves.5 days = 21 }
+		custom_effect_tooltip = ION_orders_groves_docket_ready_tt
+	}
+	option = {
+		name = ionia_orders_groves.4.o_c
+		trigger = {
+			ION_campaign_country = yes
+		}
+		ai_chance = {
+			factor = 1
+		}
+		set_country_flag = ION_orders_groves_docket_pending
+		country_event = { id = ionia_orders_groves.5 days = 21 }
+		custom_effect_tooltip = ION_orders_groves_docket_ready_tt
+	}
+	option = {
+		name = ionia_orders_groves.4.o_d
+		trigger = {
+			NOT = { ION_campaign_country = yes }
+		}
+		ai_chance = {
+			factor = 1
+		}
+		set_country_flag = ION_orders_groves_docket_lost
+	}
+}
+
+country_event = {
+	id = ionia_orders_groves.5
+	title = ionia_orders_groves.5.t
+	desc = ionia_orders_groves.5.d
+	is_triggered_only = yes
+	option = {
+		name = ionia_orders_groves.5.o_a
+		trigger = {
+			ION_campaign_council_seated = yes
+			OR = {
+				has_country_flag = ION_orders_groves_docket_akali
+				AND = {
+					has_country_flag = ION_orders_groves_docket_joint
+					ION_campaign_council_seated = yes
+					ION_orders_groves_kinkou_site = yes
+					ION_orders_groves_shadow_site = yes
+					has_country_flag = ION_orders_groves_wards_active
+					has_country_flag = ION_orders_groves_shadow_public
+				}
+			}
+		}
+		ai_chance = {
+			factor = 6
+		}
+		clr_country_flag = ION_orders_groves_docket_pending
+		clr_country_flag = ION_orders_groves_docket_lost
+		set_country_flag = ION_orders_groves_docket_public
+		add_political_power = -20
+		add_stability = 0.04
+	}
+	option = {
+		name = ionia_orders_groves.5.o_b
+		trigger = {
+			ION_campaign_council_seated = yes
+			OR = {
+				has_country_flag = ION_orders_groves_docket_akali
+				AND = {
+					has_country_flag = ION_orders_groves_docket_joint
+					ION_campaign_council_seated = yes
+					ION_orders_groves_kinkou_site = yes
+					ION_orders_groves_shadow_site = yes
+					has_country_flag = ION_orders_groves_wards_active
+					has_country_flag = ION_orders_groves_shadow_public
+				}
+			}
+		}
+		ai_chance = {
+			factor = 4
+		}
+		clr_country_flag = ION_orders_groves_docket_pending
+		clr_country_flag = ION_orders_groves_docket_lost
+		set_country_flag = ION_orders_groves_docket_sealed
+		army_experience = 10
+		add_stability = 0.02
+	}
+	option = {
+		name = ionia_orders_groves.5.o_c
+		trigger = {
+			NOT = { ION_campaign_council_seated = yes
+			OR = {
+				has_country_flag = ION_orders_groves_docket_akali
+				AND = {
+					has_country_flag = ION_orders_groves_docket_joint
+					ION_campaign_council_seated = yes
+					ION_orders_groves_kinkou_site = yes
+					ION_orders_groves_shadow_site = yes
+					has_country_flag = ION_orders_groves_wards_active
+					has_country_flag = ION_orders_groves_shadow_public
+				}
+			} }
+		}
+		ai_chance = {
+			factor = 10
+		}
+		clr_country_flag = ION_orders_groves_docket_pending
+		set_country_flag = ION_orders_groves_docket_lost
+		add_stability = -0.015
+	}
+}
+
+country_event = {
+	id = ionia_orders_groves.6
+	title = ionia_orders_groves.6.t
+	desc = ionia_orders_groves.6.d
+	is_triggered_only = yes
+	option = {
+		name = ionia_orders_groves.6.o_a
+		trigger = {
+			ION_orders_groves_shadow_site = yes
+		}
+		ai_chance = {
+			factor = 8
+		}
+		clr_country_flag = ION_orders_groves_shadow_withdrawn
+		clr_country_flag = ION_orders_groves_shadow_covert
+		remove_ideas = ION_orders_groves_shadow_secrecy
+		remove_ideas = ION_orders_groves_shadow_refused
+		set_country_flag = ION_orders_groves_shadow_public
+		add_ideas = ION_orders_groves_shadow_patrols
+		custom_effect_tooltip = ION_orders_groves_shadow_witness_tt
+	}
+	option = {
+		name = ionia_orders_groves.6.o_b
+		trigger = {
+			ION_orders_groves_shadow_site = yes
+		}
+		ai_chance = {
+			factor = 1
+		}
+		clr_country_flag = ION_orders_groves_shadow_covert
+		clr_country_flag = ION_orders_groves_shadow_public
+		remove_ideas = ION_orders_groves_shadow_secrecy
+		remove_ideas = ION_orders_groves_shadow_patrols
+		add_ideas = ION_orders_groves_shadow_refused
+		set_country_flag = ION_orders_groves_shadow_withdrawn
+		add_political_power = 15
+	}
+	option = {
+		name = ionia_orders_groves.6.o_c
+		trigger = {
+			NOT = { ION_orders_groves_shadow_site = yes }
+		}
+		ai_chance = {
+			factor = 1
+		}
+		clr_country_flag = ION_orders_groves_shadow_covert
+		clr_country_flag = ION_orders_groves_shadow_public
+		remove_ideas = ION_orders_groves_shadow_secrecy
+		remove_ideas = ION_orders_groves_shadow_patrols
+		add_ideas = ION_orders_groves_shadow_refused
+		set_country_flag = ION_orders_groves_shadow_withdrawn
+	}
+}
+
+country_event = {
+	id = ionia_orders_groves.10
+	title = ionia_orders_groves.10.t
+	desc = ionia_orders_groves.10.d
+	is_triggered_only = yes
+	option = {
+		name = ionia_orders_groves.10.o_a
+		trigger = {
+			ION_campaign_country = yes
+		}
+		ai_chance = {
+			factor = 8
+		}
+		set_country_flag = ION_orders_groves_grove_funded
+		add_political_power = -25
+	}
+	option = {
+		name = ionia_orders_groves.10.o_b
+		trigger = {
+			ION_campaign_country = yes
+		}
+		ai_chance = {
+			factor = 2
+		}
+		add_political_power = 10
+	}
+	option = {
+		name = ionia_orders_groves.10.o_c
+		trigger = {
+			NOT = { ION_campaign_country = yes }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = {
+	id = ionia_orders_groves.11
+	title = ionia_orders_groves.11.t
+	desc = ionia_orders_groves.11.d
+	is_triggered_only = yes
+	option = {
+		name = ionia_orders_groves.11.o_a
+		trigger = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_hills_site = yes
+			OR = {
+				has_country_flag = ION_orders_groves_grove_funded
+				AND = {
+					ION_orders_groves_kinkou_site = yes
+					has_country_flag = ION_orders_groves_wards_active
+				}
+			}
+		}
+		ai_chance = {
+			factor = 8
+		}
+		clr_country_flag = ION_orders_groves_hills_pending
+		clr_country_flag = ION_orders_groves_hills_disputed
+		clr_country_flag = ION_orders_groves_hills_suspended
+		set_country_flag = ION_orders_groves_hills_agreed
+		add_ideas = ION_orders_groves_hills_joint
+		ION_orders_groves_reconcile_dispute = yes
+		custom_effect_tooltip = ION_orders_groves_hills_signed_tt
+	}
+	option = {
+		name = ionia_orders_groves.11.o_b
+		trigger = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_hills_site = yes
+		}
+		ai_chance = {
+			factor = 5
+		}
+		clr_country_flag = ION_orders_groves_hills_pending
+		add_political_power = -35
+		clr_country_flag = ION_orders_groves_hills_disputed
+		clr_country_flag = ION_orders_groves_hills_suspended
+		set_country_flag = ION_orders_groves_hills_agreed
+		add_ideas = ION_orders_groves_hills_access
+		ION_orders_groves_reconcile_dispute = yes
+		custom_effect_tooltip = ION_orders_groves_hills_signed_tt
+	}
+	option = {
+		name = ionia_orders_groves.11.o_c
+		trigger = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_hills_site = yes
+		}
+		ai_chance = {
+			factor = 1
+		}
+		clr_country_flag = ION_orders_groves_hills_pending
+		set_country_flag = ION_orders_groves_hills_disputed
+		ION_orders_groves_reconcile_dispute = yes
+		add_political_power = 15
+	}
+	option = {
+		name = ionia_orders_groves.11.o_d
+		trigger = {
+			NOT = { ION_campaign_council_seated = yes
+			ION_orders_groves_hills_site = yes }
+		}
+		ai_chance = {
+			factor = 1
+		}
+		clr_country_flag = ION_orders_groves_hills_pending
+		set_country_flag = ION_orders_groves_hills_suspended
+	}
+}
+
+country_event = {
+	id = ionia_orders_groves.12
+	title = ionia_orders_groves.12.t
+	desc = ionia_orders_groves.12.d
+	is_triggered_only = yes
+	option = {
+		clr_country_flag = ION_orders_groves_hills_repair_called
+		name = ionia_orders_groves.12.o_a
+		trigger = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_hills_site = yes
+		}
+		ai_chance = {
+			factor = 9
+		}
+		clr_country_flag = ION_orders_groves_hills_disputed
+		clr_country_flag = ION_orders_groves_hills_suspended
+		set_country_flag = ION_orders_groves_hills_agreed
+		add_ideas = ION_orders_groves_hills_joint
+		ION_orders_groves_reconcile_dispute = yes
+		custom_effect_tooltip = ION_orders_groves_hills_signed_tt
+	}
+	option = {
+		clr_country_flag = ION_orders_groves_hills_repair_called
+		name = ionia_orders_groves.12.o_b
+		trigger = {
+			NOT = { ION_campaign_council_seated = yes
+			ION_orders_groves_hills_site = yes }
+		}
+		ai_chance = {
+			factor = 1
+		}
+		set_country_flag = ION_orders_groves_hills_suspended
+	}
+}
+
+country_event = {
+	id = ionia_orders_groves.13
+	title = ionia_orders_groves.13.t
+	desc = ionia_orders_groves.13.d
+	is_triggered_only = yes
+	option = {
+		name = ionia_orders_groves.13.o_a
+		trigger = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_hills_site = yes
+			has_country_flag = ION_orders_groves_hills_agreed
+			ION_orders_groves_retreat_site = yes
+		}
+		ai_chance = {
+			factor = 9
+		}
+		clr_country_flag = ION_orders_groves_retreat_pending
+		clr_country_flag = ION_orders_groves_retreat_disputed
+		clr_country_flag = ION_orders_groves_retreat_suspended
+		set_country_flag = ION_orders_groves_retreat_agreed
+		add_ideas = ION_orders_groves_retreat_joint
+		ION_orders_groves_reconcile_dispute = yes
+		custom_effect_tooltip = ION_orders_groves_retreat_signed_tt
+	}
+	option = {
+		name = ionia_orders_groves.13.o_b
+		trigger = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_hills_site = yes
+			has_country_flag = ION_orders_groves_hills_agreed
+			ION_orders_groves_retreat_site = yes
+		}
+		ai_chance = {
+			factor = 1
+		}
+		clr_country_flag = ION_orders_groves_retreat_pending
+		set_country_flag = ION_orders_groves_retreat_disputed
+		ION_orders_groves_reconcile_dispute = yes
+		add_political_power = 15
+	}
+	option = {
+		name = ionia_orders_groves.13.o_c
+		trigger = {
+			NOT = { ION_campaign_council_seated = yes
+			ION_orders_groves_hills_site = yes
+			has_country_flag = ION_orders_groves_hills_agreed
+			ION_orders_groves_retreat_site = yes }
+		}
+		ai_chance = {
+			factor = 1
+		}
+		clr_country_flag = ION_orders_groves_retreat_pending
+		set_country_flag = ION_orders_groves_retreat_suspended
+	}
+}
+
+country_event = {
+	id = ionia_orders_groves.14
+	title = ionia_orders_groves.14.t
+	desc = ionia_orders_groves.14.d
+	is_triggered_only = yes
+	option = {
+		clr_country_flag = ION_orders_groves_retreat_repair_called
+		name = ionia_orders_groves.14.o_a
+		trigger = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_hills_site = yes
+			has_country_flag = ION_orders_groves_hills_agreed
+			ION_orders_groves_retreat_site = yes
+		}
+		ai_chance = {
+			factor = 9
+		}
+		clr_country_flag = ION_orders_groves_retreat_disputed
+		clr_country_flag = ION_orders_groves_retreat_suspended
+		set_country_flag = ION_orders_groves_retreat_agreed
+		add_ideas = ION_orders_groves_retreat_joint
+		ION_orders_groves_reconcile_dispute = yes
+		custom_effect_tooltip = ION_orders_groves_retreat_signed_tt
+	}
+	option = {
+		clr_country_flag = ION_orders_groves_retreat_repair_called
+		name = ionia_orders_groves.14.o_b
+		trigger = {
+			NOT = { ION_campaign_council_seated = yes
+			ION_orders_groves_hills_site = yes
+			has_country_flag = ION_orders_groves_hills_agreed
+			ION_orders_groves_retreat_site = yes }
+		}
+		ai_chance = {
+			factor = 1
+		}
+		set_country_flag = ION_orders_groves_retreat_suspended
+	}
+}
+
+country_event = {
+	id = ionia_orders_groves.15
+	title = ionia_orders_groves.15.t
+	desc = ionia_orders_groves.15.d
+	is_triggered_only = yes
+	option = {
+		name = ionia_orders_groves.15.o_a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = {
+	id = ionia_orders_groves.16
+	title = ionia_orders_groves.16.t
+	desc = ionia_orders_groves.16.d
+	is_triggered_only = yes
+	option = {
+		clr_country_flag = ION_orders_groves_docket_recovery_called
+		name = ionia_orders_groves.16.o_a
+		trigger = {
+			ION_campaign_council_seated = yes
+		}
+		ai_chance = {
+			factor = 8
+		}
+		clr_country_flag = ION_orders_groves_docket_pending
+		clr_country_flag = ION_orders_groves_docket_lost
+		set_country_flag = ION_orders_groves_docket_public
+		add_stability = 0.035
+	}
+	option = {
+		clr_country_flag = ION_orders_groves_docket_recovery_called
+		name = ionia_orders_groves.16.o_b
+		trigger = {
+			ION_campaign_council_seated = yes
+		}
+		ai_chance = {
+			factor = 4
+		}
+		clr_country_flag = ION_orders_groves_docket_pending
+		clr_country_flag = ION_orders_groves_docket_lost
+		set_country_flag = ION_orders_groves_docket_sealed
+		army_experience = 8
+	}
+	option = {
+		clr_country_flag = ION_orders_groves_docket_recovery_called
+		name = ionia_orders_groves.16.o_c
+		trigger = {
+			NOT = { ION_campaign_council_seated = yes }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = {
+	id = ionia_orders_groves.17
+	title = ionia_orders_groves.17.t
+	desc = ionia_orders_groves.17.d
+	is_triggered_only = yes
+	option = {
+		name = ionia_orders_groves.17.o_a
+		trigger = {
+			ION_campaign_country = yes
+			ION_orders_groves_wuju_site = yes
+		}
+		ai_chance = {
+			factor = 8
+		}
+		set_country_flag = ION_orders_groves_wuju_school_active
+		add_ideas = ION_orders_groves_wuju_school
+		add_political_power = -25
+		army_experience = 12
+	}
+	option = {
+		name = ionia_orders_groves.17.o_b
+		trigger = {
+			ION_campaign_country = yes
+		}
+		ai_chance = {
+			factor = 5
+		}
+		set_country_flag = ION_orders_groves_wuju_exiled
+		add_ideas = ION_orders_groves_wuju_exile
+		army_experience = 5
+	}
+	option = {
+		name = ionia_orders_groves.17.o_c
+		trigger = {
+			NOT = { ION_campaign_country = yes }
+		}
+		ai_chance = {
+			factor = 1
+		}
+		set_country_flag = ION_orders_groves_wuju_exiled
+		add_ideas = ION_orders_groves_wuju_exile
+	}
+}
+
+country_event = {
+	id = ionia_orders_groves.18
+	title = ionia_orders_groves.18.t
+	desc = ionia_orders_groves.18.d
+	is_triggered_only = yes
+	option = {
+		name = ionia_orders_groves.18.o_a
+		trigger = {
+			ION_campaign_country = yes
+		}
+		ai_chance = {
+			factor = 8
+		}
+		set_country_flag = ION_orders_groves_faelor_relief
+		add_political_power = -20
+		add_ideas = ION_orders_groves_faelor_host_villages
+	}
+	option = {
+		name = ionia_orders_groves.18.o_b
+		trigger = {
+			ION_campaign_country = yes
+		}
+		ai_chance = {
+			factor = 3
+		}
+		set_country_flag = ION_orders_groves_faelor_sealed
+		add_political_power = 10
+	}
+	option = {
+		name = ionia_orders_groves.18.o_c
+		trigger = {
+			NOT = { ION_campaign_country = yes }
+		}
+		ai_chance = {
+			factor = 1
+		}
+		set_country_flag = ION_orders_groves_faelor_sealed
+	}
+}
+
+country_event = {
+	id = ionia_orders_groves.19
+	title = ionia_orders_groves.19.t
+	desc = ionia_orders_groves.19.d
+	is_triggered_only = yes
+	option = {
+		name = ionia_orders_groves.19.o_a
+		trigger = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_joint_participants = yes
+		}
+		ai_chance = { factor = 8 }
+		add_timed_idea = {
+			idea = ION_orders_groves_joint_watch
+			days = 180
+		}
+		army_experience = 10
+	}
+	option = {
+		name = ionia_orders_groves.19.o_b
+		ai_chance = { factor = 2 }
+		add_political_power = 20
+	}
+}

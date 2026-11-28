@@ -1,0 +1,433 @@
+ION_frontier_settlement = {
+	ION_coast_invite_reunification = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = {
+			has_country_flag = ION_coast_peaceful_conference
+			NOT = { has_country_flag = ION_coast_territory_invite }
+			NOT = { has_country_flag = ION_coast_territory_invite_cooldown }
+			NOT = { NIO = { has_country_flag = NIO_sought_reunification } }
+		}
+		available = {
+			ION_coast_full_territorial_dialogue = yes
+		}
+		complete_effect = {
+			set_country_flag = { flag = ION_coast_territory_invite days = 30 }
+			set_country_flag = { flag = ION_coast_territory_invite_cooldown days = 70 }
+			NIO = {
+				country_event = { id = ionia_frontier_settlement.10 }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ION_coast_accept_border = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			has_country_flag = ION_coast_territory_border_pending
+		}
+		available = {
+			ION_coast_border_transfer_eligible = yes
+		}
+		complete_effect = {
+			clr_country_flag = ION_coast_territory_border_pending
+			68 = { transfer_state_to = ION }
+			70 = { transfer_state_to = ION }
+			set_country_flag = ION_coast_first_coastal_transfer
+			NIO = {
+				set_country_flag = NIO_reunification_first_transfer
+				add_stability = 0.015
+			}
+			add_stability = 0.035
+			country_event = { id = ionia_frontier_settlement.12 }
+			if = {
+				limit = { country_exists = NIO }
+				NIO = {
+					country_event = { id = ionia_frontier_settlement.12 }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	ION_coast_decline_border = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			has_country_flag = ION_coast_territory_border_pending
+		}
+		available = {
+			ION_campaign_country = yes
+		}
+		complete_effect = {
+			clr_country_flag = ION_coast_territory_border_pending
+			if = {
+				limit = { country_exists = NIO }
+				NIO = {
+					country_event = { id = ionia_frontier_settlement.13 }
+				}
+			}
+		}
+		ai_will_do = { factor = 0.4 }
+	}
+
+	ION_coast_accept_faelor = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			has_country_flag = ION_coast_territory_faelor_pending
+		}
+		available = {
+			ION_coast_faelor_transfer_eligible = yes
+		}
+		complete_effect = {
+			clr_country_flag = ION_coast_territory_faelor_pending
+			set_country_flag = ION_coast_peaceful_reunification
+			if = {
+				limit = { NIO = { NOT = { any_owned_state = { NOT = { state = 69 } } } } }
+				annex_country = { target = NIO transfer_troops = no }
+			}
+			else = { 69 = { transfer_state_to = ION } }
+			add_stability = 0.045
+			country_event = { id = ionia_frontier_settlement.16 }
+			if = {
+				limit = { country_exists = NIO }
+				NIO = {
+					country_event = { id = ionia_frontier_settlement.16 }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	ION_coast_decline_faelor = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			has_country_flag = ION_coast_territory_faelor_pending
+		}
+		available = {
+			ION_campaign_country = yes
+		}
+		complete_effect = {
+			clr_country_flag = ION_coast_territory_faelor_pending
+			if = {
+				limit = { country_exists = NIO }
+				NIO = {
+					country_event = { id = ionia_frontier_settlement.17 }
+				}
+			}
+		}
+		ai_will_do = { factor = 0.4 }
+	}
+
+	ION_coast_adopt_compact = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = {
+			NIO = { has_country_flag = NIO_charter_compact_pending }
+		}
+		available = {
+			ION_coast_anti_imperial_eligible = yes
+		}
+		complete_effect = {
+			set_country_flag = ION_coast_compact_concluded
+			give_guarantee = NIO
+			give_military_access = NIO
+			NIO = {
+				clr_country_flag = NIO_charter_compact_pending
+				set_country_flag = NIO_ionian_compact_concluded
+				give_guarantee = ION
+				give_military_access = ION
+				country_event = { id = ionia_frontier_settlement.20 }
+			}
+			country_event = { id = ionia_frontier_settlement.20 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	ION_coast_refuse_compact = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			NIO = { has_country_flag = NIO_charter_compact_pending }
+		}
+		available = {
+			ION_campaign_country = yes
+		}
+		complete_effect = {
+			NIO = {
+				clr_country_flag = NIO_charter_compact_pending
+				country_event = { id = ionia_frontier_settlement.21 }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
+
+NIO_frontier_settlement = {
+	NIO_charter_submit_war = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = {
+			has_country_flag = NIO_sought_imperial_war
+			NOT = { has_country_flag = NIO_charter_war_cooldown }
+		}
+		available = {
+			NIO_charter_war_eligible = yes
+		}
+		complete_effect = {
+			set_country_flag = NIO_charter_war_attempted
+			set_country_flag = { flag = NIO_charter_war_pending days = 30 }
+			set_country_flag = { flag = NIO_charter_war_cooldown days = 85 }
+			NOX = {
+				country_event = { id = ionia_frontier_settlement.1 }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	NIO_charter_submit_release = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = {
+			has_country_flag = NIO_sought_independence
+			is_subject_of = NOX
+			NOT = { has_country_flag = NIO_charter_release_cooldown }
+		}
+		available = {
+			NIO_charter_release_eligible = yes
+		}
+		complete_effect = {
+			set_country_flag = NIO_charter_release_attempted
+			set_country_flag = { flag = NIO_charter_release_pending days = 30 }
+			set_country_flag = { flag = NIO_charter_release_cooldown days = 85 }
+			NOX = {
+				country_event = { id = ionia_frontier_settlement.5 }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	NIO_charter_proclaim_independence = {
+		icon = generic_political_discourse
+		cost = 55
+		visible = {
+			has_country_flag = NIO_sought_independence
+			OR = { has_country_flag = NIO_charter_release_refused AND = { has_country_flag = NIO_charter_release_attempted NOT = { has_country_flag = NIO_charter_release_pending } } }
+			is_subject_of = NOX
+		}
+		available = {
+			NIO_charter_subject_eligible = yes
+		}
+		complete_effect = {
+			NIO_charter_become_independent = yes
+			set_country_flag = NIO_elected_separation
+			add_stability = -0.04
+			NOX = {
+				country_event = { id = ionia_frontier_settlement.8 }
+			}
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0.5 is_historical_focus_on = yes } }
+	}
+
+	NIO_coast_take_up_the_territorial_invitation = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_territory_invite }
+		}
+		available = {
+			ION_coast_full_territorial_dialogue = yes
+			has_country_flag = NIO_settlement_council
+			NOT = { has_country_flag = NIO_imperial_campaign_authorized }
+		}
+		complete_effect = {
+			ION = {
+				clr_country_flag = ION_coast_territory_invite
+			}
+			set_country_flag = NIO_sought_reunification
+		}
+		ai_will_do = { factor = 3 modifier = { factor = 0.1 has_country_flag = NIO_imperial_charter } }
+	}
+
+	NIO_charter_seek_release_for_settlement = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = {
+			has_country_flag = NIO_sought_reunification
+			NOT = { has_country_flag = NIO_sought_independence }
+			is_subject_of = NOX
+		}
+		available = {
+			NIO_charter_release_eligible = yes
+		}
+		complete_effect = {
+			set_country_flag = NIO_sought_independence
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	NIO_coast_propose_border = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = {
+			NIO = { has_country_flag = NIO_sought_reunification }
+			NOT = { has_country_flag = NIO_reunification_first_transfer }
+			NOT = { ION = { has_country_flag = ION_coast_territory_border_cooldown } }
+		}
+		available = {
+			ION_coast_border_transfer_eligible = yes
+		}
+		complete_effect = {
+			ION = {
+				set_country_flag = { flag = ION_coast_territory_border_pending days = 30 }
+				set_country_flag = { flag = ION_coast_territory_border_cooldown days = 70 }
+				country_event = { id = ionia_frontier_settlement.11 }
+			}
+		}
+		ai_will_do = { factor = 2 modifier = { factor = 0.1 has_country_flag = NIO_imperial_charter } }
+	}
+
+	NIO_coast_propose_faelor = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = {
+			has_country_flag = NIO_reunification_first_transfer
+			NOT = { ION = { has_country_flag = ION_coast_peaceful_reunification } }
+			NOT = { ION = { has_country_flag = ION_coast_territory_faelor_cooldown } }
+		}
+		available = {
+			ION_coast_faelor_transfer_eligible = yes
+		}
+		complete_effect = {
+			ION = {
+				set_country_flag = { flag = ION_coast_territory_faelor_pending days = 30 }
+				set_country_flag = { flag = ION_coast_territory_faelor_cooldown days = 70 }
+				country_event = { id = ionia_frontier_settlement.15 }
+			}
+		}
+		ai_will_do = { factor = 2 modifier = { factor = 0.1 has_country_flag = NIO_imperial_charter } }
+	}
+
+	NIO_coast_submit_compact = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = {
+			has_country_flag = NIO_sought_ionian_compact
+			NOT = { has_country_flag = NIO_ionian_compact_concluded }
+			NOT = { has_country_flag = NIO_charter_compact_cooldown }
+		}
+		available = {
+			ION_coast_anti_imperial_eligible = yes
+		}
+		complete_effect = {
+			set_country_flag = { flag = NIO_charter_compact_cooldown days = 70 }
+			set_country_flag = { flag = NIO_charter_compact_pending days = 30 }
+			ION = {
+				country_event = { id = ionia_frontier_settlement.19 }
+			}
+		}
+		ai_will_do = { factor = 4 }
+	}
+}
+
+NOX_frontier_settlement = {
+	NOX_charter_approve_war = {
+		icon = generic_political_discourse
+		cost = 40
+		visible = {
+			NIO = { has_country_flag = NIO_charter_war_pending }
+		}
+		available = {
+			NIO_charter_war_eligible = yes
+		}
+		complete_effect = {
+			NIO = {
+				clr_country_flag = NIO_charter_war_pending
+				clr_country_flag = NIO_charter_war_refused
+			}
+			create_wargoal = { type = annex_everything target = ION }
+			NIO = {
+				if = {
+					limit = { NOT = { has_country_flag = NIO_imperial_campaign_authorized } }
+					set_country_flag = NIO_imperial_campaign_authorized
+					add_equipment_to_stockpile = { type = infantry_equipment amount = 600 producer = NOX }
+					army_experience = 15
+				}
+			}
+			ION = {
+				country_event = { id = ionia_frontier_settlement.22 }
+			}
+			NIO = {
+				country_event = { id = ionia_frontier_settlement.2 }
+			}
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 4 NIO = { has_country_flag = NIO_military_directorate } } modifier = { factor = 0.5 is_historical_focus_on = yes } }
+	}
+
+	NOX_charter_refuse_war = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			NIO = { has_country_flag = NIO_charter_war_pending }
+		}
+		available = {
+			NIO_charter_subject_eligible = yes
+		}
+		complete_effect = {
+			NIO = {
+				clr_country_flag = NIO_charter_war_pending
+				set_country_flag = NIO_charter_war_refused
+				country_event = { id = ionia_frontier_settlement.3 }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	NOX_charter_approve_release = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			NIO = { has_country_flag = NIO_charter_release_pending }
+		}
+		available = {
+			NIO_charter_release_eligible = yes
+		}
+		complete_effect = {
+			NIO = {
+				clr_country_flag = NIO_charter_release_pending
+				clr_country_flag = NIO_charter_release_refused
+			}
+			NIO = {
+				NIO_charter_become_independent = yes
+				set_country_flag = NIO_independence_recognized
+				add_stability = 0.03
+			}
+			NIO = {
+				country_event = { id = ionia_frontier_settlement.6 }
+			}
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 5 NIO = { has_country_flag = NIO_settlement_council } } }
+	}
+
+	NOX_charter_refuse_release = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			NIO = { has_country_flag = NIO_charter_release_pending }
+		}
+		available = {
+			NIO_charter_subject_eligible = yes
+		}
+		complete_effect = {
+			NIO = {
+				clr_country_flag = NIO_charter_release_pending
+				set_country_flag = NIO_charter_release_refused
+				country_event = { id = ionia_frontier_settlement.7 }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+}

@@ -1,0 +1,102 @@
+shared_focus = {
+	id = ION_spirit_road_open_the_waystations
+	icon = GFX_goal_generic_political_pressure
+	x = 72
+	y = 0
+	cost = 5
+	available = {
+		ION_campaign_council_seated = yes
+		has_completed_focus = ION_hear_the_provinces
+	}
+	completion_reward = {
+		add_political_power = 15
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_spirit_road_listen_at_the_crossings
+	icon = GFX_goal_generic_intelligence_exchange
+	x = 70
+	y = 2
+	cost = 4
+	prerequisite = { focus = ION_spirit_road_open_the_waystations }
+	available = {
+		ION_campaign_council_seated = yes
+	}
+	completion_reward = {
+		set_country_flag = ION_spirit_road_listen_at_the_crossings_authorized
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_spirit_road_keep_the_garden_open
+	icon = GFX_goal_generic_scientific_exchange
+	x = 74
+	y = 2
+	cost = 4
+	prerequisite = { focus = ION_spirit_road_open_the_waystations }
+	available = {
+		ION_campaign_council_seated = yes
+	}
+	completion_reward = {
+		set_country_flag = ION_spirit_road_keep_the_garden_open_authorized
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_spirit_road_reopen_the_pallas_path
+	icon = GFX_goal_generic_defence
+	x = 72
+	y = 4
+	cost = 5
+	prerequisite = { focus = ION_spirit_road_listen_at_the_crossings }
+	prerequisite = { focus = ION_spirit_road_keep_the_garden_open }
+	available = {
+		ION_campaign_council_seated = yes
+		has_country_flag = ION_constitution_ratified
+		has_country_flag = ION_spirit_road_blades_resolved
+		has_country_flag = ION_spirit_road_garden_resolved
+	}
+	completion_reward = {
+		set_country_flag = ION_spirit_road_reopen_the_pallas_path_authorized
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_spirit_road_watch_the_twilight_gate
+	icon = GFX_goal_generic_defence
+	x = 72
+	y = 6
+	cost = 5
+	prerequisite = { focus = ION_spirit_road_reopen_the_pallas_path }
+	available = {
+		ION_campaign_council_seated = yes
+		has_country_flag = ION_spirit_road_pallas_resolved
+		date > 991.6.30
+	}
+	completion_reward = {
+		set_country_flag = ION_spirit_road_watch_the_twilight_gate_authorized
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_spirit_road_the_long_witness
+	icon = GFX_goal_generic_political_pressure
+	x = 72
+	y = 8
+	cost = 5
+	prerequisite = { focus = ION_spirit_road_watch_the_twilight_gate }
+	available = {
+		ION_campaign_council_seated = yes
+		has_country_flag = ION_spirit_road_twilight_resolved
+	}
+	completion_reward = {
+		country_event = { id = ionia_spirit_road.5 }
+	}
+	ai_will_do = { factor = 1 }
+}

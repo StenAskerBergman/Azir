@@ -1,0 +1,111 @@
+shared_focus = {
+	id = ION_letters_across_the_frontier
+	icon = GFX_goal_generic_improve_relations
+	x = 40
+	y = 3
+	cost = 4
+	available = {
+		has_completed_focus = ION_hear_the_provinces
+		ION_campaign_council_seated = yes
+	}
+	completion_reward = {
+		set_country_flag = ION_coast_delegates
+		add_political_power = 20
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_the_peace_on_the_wharves
+	icon = GFX_goal_generic_trade
+	x = 39
+	y = 6
+	cost = 5
+	prerequisite = { focus = ION_letters_across_the_frontier }
+	available = {
+		OR = { has_country_flag = ION_coast_passage_concluded has_country_flag = ION_coast_prisoners_concluded has_country_flag = ION_coast_trade_concluded has_country_flag = ION_coast_legacy_crossing_concluded }
+	}
+	completion_reward = {
+		add_ideas = ION_coast_frontier_delegates
+		add_political_power = 30
+		set_country_flag = ION_coast_peaceful_conference
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_prepare_the_coastal_campaign
+	icon = GFX_goal_generic_position_armies
+	x = 43
+	y = 6
+	cost = 5
+	prerequisite = { focus = ION_letters_across_the_frontier }
+	available = {
+		ION_campaign_council_seated = yes
+	}
+	completion_reward = {
+		set_country_flag = ION_coast_military_plans
+		army_experience = 30
+		add_war_support = 0.035
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_repair_the_returned_harbours
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = 43
+	y = 9
+	cost = 7
+	cancel_if_invalid = yes
+	prerequisite = { focus = ION_the_peace_on_the_wharves focus = ION_prepare_the_coastal_campaign }
+	available = {
+		68 = { is_owned_and_controlled_by = ION }
+		69 = { is_owned_and_controlled_by = ION }
+		70 = { is_owned_and_controlled_by = ION }
+	}
+	completion_reward = {
+		68 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		set_country_flag = ION_coast_returned_harbours
+		country_event = { id = ionia_coast.50 }
+	}
+	ai_will_do = { factor = 1 }
+}
+
+shared_focus = {
+	id = ION_local_coasting_licenses
+	icon = GFX_goal_generic_build_navy
+	x = 38
+	y = 8
+	cost = 6
+	cancel_if_invalid = yes
+	prerequisite = { focus = ION_letters_across_the_frontier }
+	available = {
+		has_completed_focus = ION_reopen_the_market_roads
+		79 = { is_owned_and_controlled_by = ION }
+	}
+	completion_reward = {
+		79 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = dockyard level = 1 instant_build = yes }
+		}
+		add_equipment_to_stockpile = { type = convoy amount = 10 producer = ION }
+	}
+	ai_will_do = { factor = 2 }
+}
+
+shared_focus = {
+	id = ION_the_first_lands_at_sea
+	icon = GFX_goal_generic_navy_cruiser
+	x = 39
+	y = 11
+	cost = 7
+	prerequisite = { focus = ION_the_peace_on_the_wharves focus = ION_repair_the_returned_harbours focus = ION_local_coasting_licenses }
+	available = {
+		has_country_flag = ION_constitution_ratified
+	}
+	completion_reward = {
+		country_event = { id = ionia_coast.51 }
+	}
+	ai_will_do = { factor = 1 }
+}

@@ -1,0 +1,78 @@
+add_namespace = niopolitics
+
+country_event = {
+	id = niopolitics.1
+	title = niopolitics.1.t
+	desc = niopolitics.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = niopolitics.1.a
+		ai_chance = { factor = 35 modifier = { factor = 3 has_war = yes } }
+		add_war_support = 0.035
+		army_experience = 8
+	}
+
+	option = {
+		name = niopolitics.1.b
+		ai_chance = { factor = 35 }
+		add_stability = 0.035
+	}
+
+	option = {
+		name = niopolitics.1.c
+		ai_chance = { factor = 30 }
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 250 producer = NIO }
+	}
+}
+
+country_event = {
+	id = niopolitics.2
+	title = niopolitics.2.t
+	desc = niopolitics.2.d
+	is_triggered_only = yes
+
+	option = {
+		name = niopolitics.2.a
+		ai_chance = { factor = 55 }
+		add_political_power = 45
+		add_stability = -0.045
+	}
+
+	option = {
+		name = niopolitics.2.b
+		ai_chance = { factor = 45 }
+		army_experience = 15
+		add_war_support = -0.02
+	}
+}
+
+country_event = {
+	id = niopolitics.3
+	title = niopolitics.3.t
+	desc = niopolitics.3.d
+	is_triggered_only = yes
+
+	option = {
+		name = niopolitics.3.a
+		trigger = { 69 = { is_owned_and_controlled_by = NIO } }
+		ai_chance = { factor = 65 }
+		add_stability = 0.04
+		add_war_support = -0.02
+	}
+
+	option = {
+		name = niopolitics.3.b
+		trigger = { 69 = { is_owned_and_controlled_by = NIO } }
+		ai_chance = { factor = 35 modifier = { factor = 3 has_war = yes } }
+		add_equipment_to_stockpile = { type = convoy_1 amount = 8 producer = NIO }
+		add_stability = -0.02
+	}
+
+	option = {
+		name = niopolitics.3.c
+		trigger = { NOT = { 69 = { is_owned_and_controlled_by = NIO } } }
+		ai_chance = { factor = 100 }
+		add_political_power = 10
+	}
+}

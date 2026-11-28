@@ -1,0 +1,25 @@
+on_actions = {
+	on_weekly_ION = {
+		effect = {
+			if = {
+				limit = {
+					tag = ION
+					OR = {
+						has_country_flag = ION_orders_groves_opened
+						has_country_flag = ION_orders_groves_groves_open
+					}
+				}
+				ION_orders_groves_site_reconcile = yes
+				if = {
+					limit = {
+						NOT = { has_country_flag = ION_orders_groves_council_revealed }
+						has_completed_focus = ION_orders_groves_protect_the_witnesses
+						ION_orders_groves_joint_participants = yes
+					}
+					set_country_flag = ION_orders_groves_council_revealed
+					mark_focus_tree_layout_dirty = yes
+				}
+			}
+		}
+	}
+}

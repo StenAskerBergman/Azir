@@ -1,0 +1,228 @@
+add_namespace = ionia_coast
+
+country_event = {
+	id = ionia_coast.52
+	is_triggered_only = yes
+	title = ionia_coast.52.t
+	desc = ionia_coast.52.d
+	picture = GFX_report_event_generic_handshake
+	trigger = {
+		ION_coast_shuriman_exchange_eligible = yes
+		ION = { has_country_flag = ION_coast_shuriman_offer }
+	}
+	option = {
+		name = ionia_coast.52.a
+		ai_chance = { factor = 3 }
+		if = {
+			limit = {
+				ION_coast_shuriman_exchange_eligible = yes
+				ION = { has_country_flag = ION_coast_shuriman_offer }
+			}
+			add_timed_idea = { idea = ION_coast_foreign_workshop_exchange days = 300 }
+			ION = {
+				clr_country_flag = ION_coast_shuriman_offer
+				set_country_flag = ION_coast_shuriman_workshops
+				add_timed_idea = { idea = ION_coast_foreign_workshop_exchange days = 300 }
+				country_event = { id = ionia_coast.53 }
+			}
+		}
+	}
+	option = {
+		name = ionia_coast.52.b
+		ai_chance = { factor = 1 }
+		if = {
+			limit = { country_exists = ION ION = { has_country_flag = ION_coast_shuriman_offer } }
+			ION = {
+				clr_country_flag = ION_coast_shuriman_offer
+				country_event = { id = ionia_coast.54 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = ionia_coast.53
+	is_triggered_only = yes
+	title = ionia_coast.53.t
+	desc = ionia_coast.53.d
+	picture = GFX_report_event_generic_handshake
+	option = { name = ionia_coast.53.a }
+}
+
+country_event = {
+	id = ionia_coast.54
+	is_triggered_only = yes
+	title = ionia_coast.54.t
+	desc = ionia_coast.54.d
+	picture = GFX_report_event_generic_read_write
+	option = { name = ionia_coast.54.a }
+}
+
+country_event = {
+	id = ionia_coast.1
+	is_triggered_only = yes
+	title = ionia_coast.1.t
+	desc = ionia_coast.1.d
+	picture = GFX_report_event_generic_handshake
+	option = {
+		name = ionia_coast.1.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = ionia_coast.2
+	is_triggered_only = yes
+	hidden = yes
+	trigger = { has_country_flag = ION_coast_passage_active }
+	immediate = {
+		ION_coast_passage_settle = yes
+		clr_country_flag = ION_coast_passage_active
+	}
+}
+
+country_event = {
+	id = ionia_coast.3
+	is_triggered_only = yes
+	title = ionia_coast.3.t
+	desc = ionia_coast.3.d
+	picture = GFX_report_event_generic_handshake
+	option = {
+		name = ionia_coast.3.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = ionia_coast.4
+	is_triggered_only = yes
+	title = ionia_coast.4.t
+	desc = ionia_coast.4.d
+	picture = GFX_report_event_generic_read_write
+	option = {
+		name = ionia_coast.4.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = ionia_coast.10
+	is_triggered_only = yes
+	title = ionia_coast.10.t
+	desc = ionia_coast.10.d
+	picture = GFX_report_event_generic_handshake
+	option = {
+		name = ionia_coast.10.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = ionia_coast.12
+	is_triggered_only = yes
+	title = ionia_coast.12.t
+	desc = ionia_coast.12.d
+	picture = GFX_report_event_generic_handshake
+	option = {
+		name = ionia_coast.12.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = ionia_coast.13
+	is_triggered_only = yes
+	title = ionia_coast.13.t
+	desc = ionia_coast.13.d
+	picture = GFX_report_event_generic_read_write
+	option = {
+		name = ionia_coast.13.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = ionia_coast.20
+	is_triggered_only = yes
+	title = ionia_coast.20.t
+	desc = ionia_coast.20.d
+	picture = GFX_report_event_generic_handshake
+	option = {
+		name = ionia_coast.20.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = ionia_coast.22
+	is_triggered_only = yes
+	title = ionia_coast.22.t
+	desc = ionia_coast.22.d
+	picture = GFX_report_event_generic_handshake
+	option = {
+		name = ionia_coast.22.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = ionia_coast.23
+	is_triggered_only = yes
+	title = ionia_coast.23.t
+	desc = ionia_coast.23.d
+	picture = GFX_report_event_generic_read_write
+	option = {
+		name = ionia_coast.23.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = ionia_coast.40
+	is_triggered_only = yes
+	title = ionia_coast.40.t
+	desc = ionia_coast.40.d
+	picture = GFX_report_event_generic_read_write
+	option = {
+		name = ionia_coast.40.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = ionia_coast.50
+	is_triggered_only = yes
+	title = ionia_coast.50.t
+	desc = ionia_coast.50.d
+	picture = GFX_report_event_generic_read_write
+	option = {
+		name = ionia_coast.50.a
+		ai_chance = { factor = 4 }
+		add_stability = 0.045
+		add_political_power = 20
+	}
+	option = {
+		name = ionia_coast.50.b
+		ai_chance = { factor = 3 }
+		navy_experience = 35
+		add_war_support = 0.04
+	}
+}
+
+country_event = {
+	id = ionia_coast.51
+	is_triggered_only = yes
+	title = ionia_coast.51.t
+	desc = ionia_coast.51.d
+	picture = GFX_report_event_generic_read_write
+	option = {
+		name = ionia_coast.51.a
+		ai_chance = { factor = 4 }
+		add_ideas = ION_coast_shipyard_network
+	}
+	option = {
+		name = ionia_coast.51.b
+		ai_chance = { factor = 3 modifier = { factor = 3 has_war = yes } }
+		add_ideas = ION_coast_convoy_watch
+	}
+}

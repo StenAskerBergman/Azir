@@ -1,0 +1,508 @@
+ION_coast = {
+	ION_coast_offer_passage = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = {
+			has_country_flag = ION_coast_delegates
+			country_exists = NIO
+			ION = { NOT = { OR = { has_country_flag = ION_coast_passage_offer has_country_flag = ION_coast_passage_cooldown has_country_flag = ION_coast_passage_concluded has_country_flag = ION_coast_passage_active } } }
+		}
+		available = {
+			ION_coast_passage_eligible = yes
+		}
+		complete_effect = {
+			clr_country_flag = ION_coast_passage_from_colony
+			set_country_flag = ION_coast_passage_from_ion
+			set_country_flag = { flag = ION_coast_passage_cooldown days = 70 }
+			set_country_flag = { flag = ION_coast_passage_offer days = 30 }
+			NIO = {
+				country_event = { id = ionia_coast.1 }
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	ION_coast_accept_passage = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_passage_offer has_country_flag = ION_coast_passage_from_colony }
+		}
+		available = {
+			ION_coast_passage_eligible = yes
+		}
+		complete_effect = {
+			clr_country_flag = ION_coast_passage_offer
+			set_country_flag = { flag = ION_coast_passage_active days = 15 }
+			country_event = { id = ionia_coast.2 days = 14 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	ION_coast_refuse_passage = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_passage_offer has_country_flag = ION_coast_passage_from_colony }
+		}
+		available = {
+			ION_campaign_country = yes
+		}
+		complete_effect = {
+			clr_country_flag = ION_coast_passage_offer
+			NIO = {
+				country_event = { id = ionia_coast.4 }
+			}
+		}
+		ai_will_do = { factor = 0.5 modifier = { factor = 4 has_war = yes } }
+	}
+
+	ION_coast_suspend_passage = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_passage_active }
+		}
+		available = {
+			ION_campaign_country = yes
+		}
+		complete_effect = {
+			ION = { clr_country_flag = ION_coast_passage_active }
+			NIO = {
+				country_event = { id = ionia_coast.4 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ION_coast_offer_prisoners = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = {
+			has_country_flag = ION_coast_delegates
+			country_exists = NIO
+			ION = { NOT = { OR = { has_country_flag = ION_coast_prisoners_offer has_country_flag = ION_coast_prisoners_cooldown has_country_flag = ION_coast_prisoners_concluded } } }
+		}
+		available = {
+			ION_coast_prisoners_eligible = yes
+		}
+		complete_effect = {
+			clr_country_flag = ION_coast_prisoners_from_colony
+			set_country_flag = ION_coast_prisoners_from_ion
+			set_country_flag = { flag = ION_coast_prisoners_cooldown days = 70 }
+			set_country_flag = { flag = ION_coast_prisoners_offer days = 30 }
+			NIO = {
+				country_event = { id = ionia_coast.10 }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	ION_coast_accept_prisoners = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_prisoners_offer has_country_flag = ION_coast_prisoners_from_colony }
+		}
+		available = {
+			ION_coast_prisoners_eligible = yes
+		}
+		complete_effect = {
+			ION_coast_prisoners_settle = yes
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	ION_coast_refuse_prisoners = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_prisoners_offer has_country_flag = ION_coast_prisoners_from_colony }
+		}
+		available = {
+			ION_campaign_country = yes
+		}
+		complete_effect = {
+			clr_country_flag = ION_coast_prisoners_offer
+			NIO = {
+				country_event = { id = ionia_coast.13 }
+			}
+		}
+		ai_will_do = { factor = 0.5 modifier = { factor = 4 has_war = yes } }
+	}
+
+	ION_coast_offer_trade = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = {
+			has_country_flag = ION_coast_delegates
+			country_exists = NIO
+			ION = { NOT = { OR = { has_country_flag = ION_coast_trade_offer has_country_flag = ION_coast_trade_cooldown has_country_flag = ION_coast_trade_concluded } } }
+		}
+		available = {
+			ION_coast_trade_eligible = yes
+		}
+		complete_effect = {
+			clr_country_flag = ION_coast_trade_from_colony
+			set_country_flag = ION_coast_trade_from_ion
+			set_country_flag = { flag = ION_coast_trade_cooldown days = 70 }
+			set_country_flag = { flag = ION_coast_trade_offer days = 30 }
+			NIO = {
+				country_event = { id = ionia_coast.20 }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	ION_coast_accept_trade = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_trade_offer has_country_flag = ION_coast_trade_from_colony }
+		}
+		available = {
+			ION_coast_trade_eligible = yes
+		}
+		complete_effect = {
+			ION_coast_trade_settle = yes
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ION_coast_refuse_trade = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_trade_offer has_country_flag = ION_coast_trade_from_colony }
+		}
+		available = {
+			ION_campaign_country = yes
+		}
+		complete_effect = {
+			clr_country_flag = ION_coast_trade_offer
+			NIO = {
+				country_event = { id = ionia_coast.23 }
+			}
+		}
+		ai_will_do = { factor = 0.5 modifier = { factor = 4 has_war = yes } }
+	}
+
+	ION_coast_ask_imperial_gate = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = {
+			has_country_flag = ION_coast_delegates
+			68 = { is_owned_and_controlled_by = NOX }
+			NOT = { OR = { has_country_flag = ION_coast_legacy_offer has_country_flag = ION_coast_legacy_cooldown has_country_flag = ION_coast_legacy_crossing_concluded } }
+		}
+		available = {
+			ION_coast_legacy_passage_eligible = yes
+		}
+		complete_effect = {
+			set_country_flag = { flag = ION_coast_legacy_offer days = 30 }
+			set_country_flag = { flag = ION_coast_legacy_cooldown days = 70 }
+			NOX = {
+				country_event = { id = ionia_coast.40 }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ION_coast_seek_liberation = {
+		icon = generic_prepare_civil_war
+		cost = 35
+		visible = {
+			has_country_flag = ION_coast_military_plans
+		}
+		available = {
+			ION_campaign_council_seated = yes is_subject = no
+			NOT = { has_country_flag = ION_coast_liberation_cooldown }
+			OR = {
+				ION_coast_colonial_liberation_available = yes
+				ION_coast_imperial_liberation_available = yes
+			}
+		}
+		complete_effect = {
+			set_country_flag = { flag = ION_coast_liberation_cooldown days = 90 }
+			if = {
+				limit = { ION_coast_colonial_liberation_available = yes }
+				create_wargoal = { type = take_core_state target = NIO }
+			}
+			if = {
+				limit = { ION_coast_imperial_liberation_available = yes }
+				create_wargoal = { type = take_core_state target = NOX }
+			}
+		}
+		ai_will_do = { factor = 0.25 modifier = { factor = 4 has_country_flag = ION_mandate_reprisals } }
+	}
+
+	ION_coast_invite_shuriman_shipwrights = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = {
+			has_completed_focus = ION_the_first_lands_at_sea
+			NOT = {
+				OR = {
+					has_country_flag = ION_coast_shuriman_workshops
+					has_country_flag = ION_coast_shuriman_cooldown
+				}
+			}
+		}
+		available = { ION_coast_shuriman_exchange_eligible = yes }
+		complete_effect = {
+			set_country_flag = { flag = ION_coast_shuriman_cooldown days = 120 }
+			set_country_flag = { flag = ION_coast_shuriman_offer days = 30 }
+			SHU = { country_event = { id = ionia_coast.52 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+}
+
+NIO_coast = {
+	NIO_coast_offer_passage = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = {
+			NIO_coast_government = yes
+			country_exists = ION
+			ION = { NOT = { OR = { has_country_flag = ION_coast_passage_offer has_country_flag = ION_coast_passage_cooldown has_country_flag = ION_coast_passage_concluded has_country_flag = ION_coast_passage_active } } }
+		}
+		available = {
+			ION_coast_passage_eligible = yes
+		}
+		complete_effect = {
+			ION = {
+				clr_country_flag = ION_coast_passage_from_ion
+				set_country_flag = ION_coast_passage_from_colony
+				set_country_flag = { flag = ION_coast_passage_cooldown days = 70 }
+				set_country_flag = { flag = ION_coast_passage_offer days = 30 }
+			}
+			ION = {
+				country_event = { id = ionia_coast.1 }
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	NIO_coast_accept_passage = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_passage_offer has_country_flag = ION_coast_passage_from_ion }
+		}
+		available = {
+			ION_coast_passage_eligible = yes
+		}
+		complete_effect = {
+			ION = {
+				clr_country_flag = ION_coast_passage_offer
+				set_country_flag = { flag = ION_coast_passage_active days = 15 }
+				country_event = { id = ionia_coast.2 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	NIO_coast_refuse_passage = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_passage_offer has_country_flag = ION_coast_passage_from_ion }
+		}
+		available = {
+			NIO_coast_government = yes
+		}
+		complete_effect = {
+			ION = {
+				clr_country_flag = ION_coast_passage_offer
+			}
+			ION = {
+				country_event = { id = ionia_coast.4 }
+			}
+		}
+		ai_will_do = { factor = 0.5 modifier = { factor = 4 has_war = yes } }
+	}
+
+	NIO_coast_suspend_passage = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_passage_active }
+		}
+		available = {
+			NIO_coast_government = yes
+		}
+		complete_effect = {
+			ION = { clr_country_flag = ION_coast_passage_active }
+			ION = {
+				country_event = { id = ionia_coast.4 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	NIO_coast_offer_prisoners = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = {
+			NIO_coast_government = yes
+			country_exists = ION
+			ION = { NOT = { OR = { has_country_flag = ION_coast_prisoners_offer has_country_flag = ION_coast_prisoners_cooldown has_country_flag = ION_coast_prisoners_concluded } } }
+		}
+		available = {
+			ION_coast_prisoners_eligible = yes
+		}
+		complete_effect = {
+			ION = {
+				clr_country_flag = ION_coast_prisoners_from_ion
+				set_country_flag = ION_coast_prisoners_from_colony
+				set_country_flag = { flag = ION_coast_prisoners_cooldown days = 70 }
+				set_country_flag = { flag = ION_coast_prisoners_offer days = 30 }
+			}
+			ION = {
+				country_event = { id = ionia_coast.10 }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	NIO_coast_accept_prisoners = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_prisoners_offer has_country_flag = ION_coast_prisoners_from_ion }
+		}
+		available = {
+			ION_coast_prisoners_eligible = yes
+		}
+		complete_effect = {
+			ION = {
+				ION_coast_prisoners_settle = yes
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	NIO_coast_refuse_prisoners = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_prisoners_offer has_country_flag = ION_coast_prisoners_from_ion }
+		}
+		available = {
+			NIO_coast_government = yes
+		}
+		complete_effect = {
+			ION = {
+				clr_country_flag = ION_coast_prisoners_offer
+			}
+			ION = {
+				country_event = { id = ionia_coast.13 }
+			}
+		}
+		ai_will_do = { factor = 0.5 modifier = { factor = 4 has_war = yes } }
+	}
+
+	NIO_coast_offer_trade = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = {
+			NIO_coast_government = yes
+			country_exists = ION
+			ION = { NOT = { OR = { has_country_flag = ION_coast_trade_offer has_country_flag = ION_coast_trade_cooldown has_country_flag = ION_coast_trade_concluded } } }
+		}
+		available = {
+			ION_coast_trade_eligible = yes
+		}
+		complete_effect = {
+			ION = {
+				clr_country_flag = ION_coast_trade_from_ion
+				set_country_flag = ION_coast_trade_from_colony
+				set_country_flag = { flag = ION_coast_trade_cooldown days = 70 }
+				set_country_flag = { flag = ION_coast_trade_offer days = 30 }
+			}
+			ION = {
+				country_event = { id = ionia_coast.20 }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	NIO_coast_accept_trade = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_trade_offer has_country_flag = ION_coast_trade_from_ion }
+		}
+		available = {
+			ION_coast_trade_eligible = yes
+		}
+		complete_effect = {
+			ION = {
+				ION_coast_trade_settle = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	NIO_coast_refuse_trade = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_trade_offer has_country_flag = ION_coast_trade_from_ion }
+		}
+		available = {
+			NIO_coast_government = yes
+		}
+		complete_effect = {
+			ION = {
+				clr_country_flag = ION_coast_trade_offer
+			}
+			ION = {
+				country_event = { id = ionia_coast.23 }
+			}
+		}
+		ai_will_do = { factor = 0.5 modifier = { factor = 4 has_war = yes } }
+	}
+}
+
+NOX_coast = {
+	NOX_coast_accept_imperial_crossing = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_legacy_offer }
+		}
+		available = {
+			ION_coast_legacy_passage_eligible = yes
+		}
+		complete_effect = {
+			ION = {
+				clr_country_flag = ION_coast_legacy_offer
+				set_country_flag = ION_coast_legacy_crossing_concluded
+				add_stability = 0.025
+				country_event = { id = ionia_coast.3 }
+			}
+			add_political_power = 15
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	NOX_coast_refuse_imperial_crossing = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			ION = { has_country_flag = ION_coast_legacy_offer }
+		}
+		available = {
+			NOX_coast_empire = yes
+		}
+		complete_effect = {
+			ION = {
+				clr_country_flag = ION_coast_legacy_offer
+				country_event = { id = ionia_coast.4 }
+			}
+		}
+		ai_will_do = { factor = 2 modifier = { factor = 3 has_war = yes } }
+	}
+}

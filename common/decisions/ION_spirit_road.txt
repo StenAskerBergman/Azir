@@ -1,0 +1,185 @@
+ION_spirit_road_category = {
+    ION_spirit_road_blades_commission = {
+        visible = {
+            has_country_flag = ION_spirit_road_listen_at_the_crossings_authorized
+            NOT = { has_country_flag = ION_spirit_road_blades_resolved }
+        }
+        available = {
+            ION_campaign_council_seated = yes
+            85 = { is_owned_and_controlled_by = ION }
+            NOR = {
+                has_country_flag = ION_spirit_road_blades_pending
+                has_country_flag = ION_spirit_road_blades_resolved
+                has_country_flag = ION_spirit_road_blades_cooldown
+            }
+        }
+        cost = 20
+        days_remove = 21
+        fire_only_once = no
+        cancel_trigger = {
+            OR = {
+                NOT = { ION_campaign_council_seated = yes }
+                NOT = { 85 = { is_owned_and_controlled_by = ION } }
+            }
+        }
+        complete_effect = { set_country_flag = ION_spirit_road_blades_pending }
+        cancel_effect = {
+            clr_country_flag = ION_spirit_road_blades_pending
+            set_country_flag = { flag = ION_spirit_road_blades_cooldown days = 14 }
+        }
+        remove_effect = {
+            if = {
+                limit = {
+                    has_country_flag = ION_spirit_road_blades_pending
+                    NOT = { has_country_flag = ION_spirit_road_blades_resolved }
+                    ION_campaign_council_seated = yes
+                    85 = { is_owned_and_controlled_by = ION }
+                }
+                country_event = { id = ionia_spirit_road.1 }
+            }
+            else = {
+                clr_country_flag = ION_spirit_road_blades_pending
+                set_country_flag = { flag = ION_spirit_road_blades_cooldown days = 14 }
+            }
+        }
+        ai_will_do = { factor = 4 }
+    }
+
+    ION_spirit_road_garden_commission = {
+        visible = {
+            has_country_flag = ION_spirit_road_keep_the_garden_open_authorized
+            NOT = { has_country_flag = ION_spirit_road_garden_resolved }
+        }
+        available = {
+            ION_campaign_council_seated = yes
+            77 = { is_owned_and_controlled_by = ION }
+            NOR = {
+                has_country_flag = ION_spirit_road_garden_pending
+                has_country_flag = ION_spirit_road_garden_resolved
+                has_country_flag = ION_spirit_road_garden_cooldown
+            }
+        }
+        cost = 25
+        days_remove = 25
+        fire_only_once = no
+        cancel_trigger = {
+            OR = {
+                NOT = { ION_campaign_council_seated = yes }
+                NOT = { 77 = { is_owned_and_controlled_by = ION } }
+            }
+        }
+        complete_effect = { set_country_flag = ION_spirit_road_garden_pending }
+        cancel_effect = {
+            clr_country_flag = ION_spirit_road_garden_pending
+            set_country_flag = { flag = ION_spirit_road_garden_cooldown days = 14 }
+        }
+        remove_effect = {
+            if = {
+                limit = {
+                    has_country_flag = ION_spirit_road_garden_pending
+                    NOT = { has_country_flag = ION_spirit_road_garden_resolved }
+                    ION_campaign_council_seated = yes
+                    77 = { is_owned_and_controlled_by = ION }
+                }
+                country_event = { id = ionia_spirit_road.2 }
+            }
+            else = {
+                clr_country_flag = ION_spirit_road_garden_pending
+                set_country_flag = { flag = ION_spirit_road_garden_cooldown days = 14 }
+            }
+        }
+        ai_will_do = { factor = 4 }
+    }
+
+    ION_spirit_road_pallas_commission = {
+        visible = {
+            has_country_flag = ION_spirit_road_reopen_the_pallas_path_authorized
+            NOT = { has_country_flag = ION_spirit_road_pallas_resolved }
+        }
+        available = {
+            ION_campaign_council_seated = yes
+            57 = { is_owned_and_controlled_by = ION }
+            NOR = {
+                has_country_flag = ION_spirit_road_pallas_pending
+                has_country_flag = ION_spirit_road_pallas_resolved
+                has_country_flag = ION_spirit_road_pallas_cooldown
+            }
+        }
+        cost = 35
+        days_remove = 30
+        fire_only_once = no
+        cancel_trigger = {
+            OR = {
+                NOT = { ION_campaign_council_seated = yes }
+                NOT = { 57 = { is_owned_and_controlled_by = ION } }
+            }
+        }
+        complete_effect = { set_country_flag = ION_spirit_road_pallas_pending }
+        cancel_effect = {
+            clr_country_flag = ION_spirit_road_pallas_pending
+            set_country_flag = { flag = ION_spirit_road_pallas_cooldown days = 14 }
+        }
+        remove_effect = {
+            if = {
+                limit = {
+                    has_country_flag = ION_spirit_road_pallas_pending
+                    NOT = { has_country_flag = ION_spirit_road_pallas_resolved }
+                    ION_campaign_council_seated = yes
+                    57 = { is_owned_and_controlled_by = ION }
+                }
+                country_event = { id = ionia_spirit_road.3 }
+            }
+            else = {
+                clr_country_flag = ION_spirit_road_pallas_pending
+                set_country_flag = { flag = ION_spirit_road_pallas_cooldown days = 14 }
+            }
+        }
+        ai_will_do = { factor = 4 }
+    }
+
+    ION_spirit_road_twilight_commission = {
+        visible = {
+            has_country_flag = ION_spirit_road_watch_the_twilight_gate_authorized
+            NOT = { has_country_flag = ION_spirit_road_twilight_resolved }
+        }
+        available = {
+            ION_campaign_council_seated = yes
+            85 = { is_owned_and_controlled_by = ION }
+            NOR = {
+                has_country_flag = ION_spirit_road_twilight_pending
+                has_country_flag = ION_spirit_road_twilight_resolved
+                has_country_flag = ION_spirit_road_twilight_cooldown
+            }
+        }
+        cost = 40
+        days_remove = 35
+        fire_only_once = no
+        cancel_trigger = {
+            OR = {
+                NOT = { ION_campaign_council_seated = yes }
+                NOT = { 85 = { is_owned_and_controlled_by = ION } }
+            }
+        }
+        complete_effect = { set_country_flag = ION_spirit_road_twilight_pending }
+        cancel_effect = {
+            clr_country_flag = ION_spirit_road_twilight_pending
+            set_country_flag = { flag = ION_spirit_road_twilight_cooldown days = 14 }
+        }
+        remove_effect = {
+            if = {
+                limit = {
+                    has_country_flag = ION_spirit_road_twilight_pending
+                    NOT = { has_country_flag = ION_spirit_road_twilight_resolved }
+                    ION_campaign_council_seated = yes
+                    85 = { is_owned_and_controlled_by = ION }
+                }
+                country_event = { id = ionia_spirit_road.4 }
+            }
+            else = {
+                clr_country_flag = ION_spirit_road_twilight_pending
+                set_country_flag = { flag = ION_spirit_road_twilight_cooldown days = 14 }
+            }
+        }
+        ai_will_do = { factor = 4 }
+    }
+}

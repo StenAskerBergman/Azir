@@ -1,0 +1,75 @@
+ION_coast_passage_settle = {
+	if = {
+		limit = {
+			ION_coast_passage_eligible = yes
+			has_country_flag = ION_coast_passage_active
+			NOT = { has_country_flag = ION_coast_passage_concluded }
+		}
+		set_country_flag = ION_coast_passage_concluded
+		clr_country_flag = ION_coast_passage_offer
+		clr_country_flag = ION_coast_passage_active
+		clr_country_flag = ION_coast_passage_from_ion
+		clr_country_flag = ION_coast_passage_from_colony
+		add_stability = 0.025
+		add_political_power = 10
+		NIO = {
+			set_country_flag = ION_coast_passage_concluded
+			add_political_power = 20
+			add_stability = 0.015
+		}
+		country_event = { id = ionia_coast.3 }
+		NIO = {
+			country_event = { id = ionia_coast.3 }
+		}
+	}
+}
+
+ION_coast_prisoners_settle = {
+	if = {
+		limit = {
+			ION_coast_prisoners_eligible = yes
+			has_country_flag = ION_coast_prisoners_offer
+			NOT = { has_country_flag = ION_coast_prisoners_concluded }
+		}
+		set_country_flag = ION_coast_prisoners_concluded
+		clr_country_flag = ION_coast_prisoners_offer
+		clr_country_flag = ION_coast_prisoners_from_ion
+		clr_country_flag = ION_coast_prisoners_from_colony
+		add_political_power = 15
+		add_war_support = 0.025
+		NIO = {
+			set_country_flag = ION_coast_prisoners_concluded
+			add_political_power = 15
+			add_war_support = 0.025
+		}
+		country_event = { id = ionia_coast.12 }
+		NIO = {
+			country_event = { id = ionia_coast.12 }
+		}
+	}
+}
+
+ION_coast_trade_settle = {
+	if = {
+		limit = {
+			ION_coast_trade_eligible = yes
+			has_country_flag = ION_coast_trade_offer
+			NOT = { has_country_flag = ION_coast_trade_concluded }
+		}
+		set_country_flag = ION_coast_trade_concluded
+		clr_country_flag = ION_coast_trade_offer
+		clr_country_flag = ION_coast_trade_from_ion
+		clr_country_flag = ION_coast_trade_from_colony
+		add_timed_idea = { idea = ION_coast_harbour_contracts days = 365 }
+		add_equipment_to_stockpile = { type = convoy amount = 10 }
+		NIO = {
+			set_country_flag = ION_coast_trade_concluded
+			add_timed_idea = { idea = ION_coast_harbour_contracts days = 365 }
+			add_equipment_to_stockpile = { type = convoy amount = 10 }
+		}
+		country_event = { id = ionia_coast.22 }
+		NIO = {
+			country_event = { id = ionia_coast.22 }
+		}
+	}
+}

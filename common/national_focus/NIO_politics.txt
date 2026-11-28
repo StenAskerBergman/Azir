@@ -1,0 +1,490 @@
+focus_tree = {
+	id = NIO_politics
+	country = {
+		factor = 0
+		modifier = { add = 100 original_tag = NIO }
+	}
+	default = no
+
+	focus = {
+		id = NIO_audit_the_settlements
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 0
+		cost = 3
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 35
+			set_country_flag = NIO_settlement_audit
+			country_event = niopolitics.1
+		}
+	}
+
+	focus = {
+		id = NIO_repair_crews
+		icon = GFX_goal_generic_construction
+		x = -13
+		y = 2
+		cost = 5
+		prerequisite = { focus = NIO_audit_the_settlements }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			add_ideas = NIO_local_procurement
+		}
+	}
+
+	focus = {
+		id = NIO_municipal_workshops
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -13
+		y = 3
+		cost = 5
+		prerequisite = { focus = NIO_repair_crews }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = NIO_bulk_purchase
+		icon = GFX_goal_generic_small_arms
+		x = -13
+		y = 4
+		cost = 5
+		prerequisite = { focus = NIO_municipal_workshops }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 500 producer = NIO }
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = NIO_remuster_garrison
+		icon = GFX_goal_generic_allies_build_infantry
+		x = -10
+		y = 2
+		cost = 5
+		prerequisite = { focus = NIO_audit_the_settlements }
+		ai_will_do = { factor = 2 modifier = { factor = 3 has_war = yes } }
+		completion_reward = {
+			add_manpower = 1200
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = NIO_build_interior_stores
+		icon = GFX_goal_generic_defence
+		x = -10
+		y = 3
+		cost = 5
+		prerequisite = { focus = NIO_remuster_garrison }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			add_ideas = NIO_interior_stores
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = NIO_supply_officer_school
+		icon = GFX_goal_generic_army_doctrines
+		x = -10
+		y = 4
+		cost = 5
+		prerequisite = { focus = NIO_build_interior_stores }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 25
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = NIO_retain_imperial_charter
+		icon = GFX_goal_generic_stable_government
+		x = -6
+		y = 2
+		cost = 7
+		prerequisite = { focus = NIO_audit_the_settlements }
+		mutually_exclusive = { focus = NIO_instate_military_directorate focus = NIO_admit_rose_patronage focus = NIO_seat_settlement_council }
+		available = { is_subject_of = NOX }
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			set_country_flag = NIO_imperial_charter
+			add_ideas = NIO_imperial_commissariat
+			add_war_support = 0.025
+		}
+	}
+
+	focus = {
+		id = NIO_prove_the_commissariat
+		icon = GFX_goal_generic_military_deal
+		x = -6
+		y = 3
+		cost = 5
+		prerequisite = { focus = NIO_retain_imperial_charter }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_war_support = 0.03
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 400 producer = NIO }
+		}
+	}
+
+	focus = {
+		id = NIO_hold_the_existing_posts
+		icon = GFX_goal_generic_fortify_city
+		x = -8
+		y = 4
+		cost = 5
+		prerequisite = { focus = NIO_prove_the_commissariat }
+		mutually_exclusive = { focus = NIO_petition_for_renewed_campaign }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_ideas = NIO_permanent_garrison
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = NIO_petition_for_renewed_campaign
+		icon = GFX_goal_generic_major_war
+		x = -5
+		y = 4
+		cost = 7
+		prerequisite = { focus = NIO_prove_the_commissariat }
+		mutually_exclusive = { focus = NIO_hold_the_existing_posts }
+		available = { is_subject_of = NOX country_exists = ION NOT = { has_war_with = ION } }
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 1 modifier = { factor = 8 has_war_support > 0.55 } }
+		completion_reward = {
+			add_ideas = NIO_expeditionary_stores
+			set_country_flag = NIO_sought_imperial_war
+			custom_effect_tooltip = NIO_sought_imperial_war_tt
+			add_war_support = 0.05
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = NIO_instate_military_directorate
+		icon = GFX_goal_generic_position_armies
+		x = -2
+		y = 2
+		cost = 7
+		prerequisite = { focus = NIO_audit_the_settlements }
+		mutually_exclusive = { focus = NIO_retain_imperial_charter focus = NIO_admit_rose_patronage focus = NIO_seat_settlement_council }
+		ai_will_do = { factor = 2 modifier = { factor = 3 has_defensive_war = yes } }
+		completion_reward = {
+			set_country_flag = NIO_military_directorate
+			add_ideas = NIO_officers_directorate
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = NIO_separate_the_payroll
+		icon = GFX_goal_generic_military_sphere
+		x = -2
+		y = 3
+		cost = 5
+		prerequisite = { focus = NIO_instate_military_directorate }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = NIO_shore_reserve
+			add_manpower = 800
+		}
+	}
+
+	focus = {
+		id = NIO_garrison_courts
+		icon = GFX_goal_generic_political_pressure
+		x = -3
+		y = 4
+		cost = 5
+		prerequisite = { focus = NIO_separate_the_payroll }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 55
+			add_war_support = 0.03
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = NIO_admit_rose_patronage
+		icon = GFX_goal_generic_secret_weapon
+		x = 2
+		y = 2
+		cost = 7
+		prerequisite = { focus = NIO_audit_the_settlements }
+		mutually_exclusive = { focus = NIO_retain_imperial_charter focus = NIO_instate_military_directorate focus = NIO_seat_settlement_council }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			set_country_flag = NIO_rose_directorate
+			add_ideas = NIO_sealed_appointments
+			country_event = niopolitics.2
+		}
+	}
+
+	focus = {
+		id = NIO_write_the_closed_ledger
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 2
+		y = 3
+		cost = 5
+		prerequisite = { focus = NIO_admit_rose_patronage }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = NIO_closed_ledger
+			add_political_power = 40
+		}
+	}
+
+	focus = {
+		id = NIO_limit_the_countersignature
+		icon = GFX_goal_generic_stable_government
+		x = 3
+		y = 4
+		cost = 5
+		prerequisite = { focus = NIO_write_the_closed_ledger }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = -25
+			add_stability = 0.06
+		}
+	}
+
+	focus = {
+		id = NIO_seat_settlement_council
+		icon = GFX_goal_generic_national_unity
+		x = 6
+		y = 2
+		cost = 7
+		prerequisite = { focus = NIO_audit_the_settlements }
+		mutually_exclusive = { focus = NIO_retain_imperial_charter focus = NIO_instate_military_directorate focus = NIO_admit_rose_patronage }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			set_country_flag = NIO_settlement_council
+			add_ideas = NIO_municipal_council
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = NIO_guarantee_households
+		icon = GFX_goal_generic_improve_relations
+		x = 6
+		y = 3
+		cost = 5
+		prerequisite = { focus = NIO_seat_settlement_council }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = NIO_protected_households
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = NIO_propose_reunification
+		icon = GFX_goal_generic_forceful_treaty
+		x = 6
+		y = 5
+		cost = 7
+		prerequisite = { focus = NIO_guarantee_households }
+		mutually_exclusive = { focus = NIO_propose_ionian_compact focus = NIO_petition_for_independence }
+		available = { country_exists = ION NOT = { has_war_with = ION } }
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			set_country_flag = NIO_sought_reunification
+			custom_effect_tooltip = NIO_sought_reunification_tt
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = NIO_propose_ionian_compact
+		icon = GFX_goal_generic_alliance
+		x = 9
+		y = 5
+		cost = 7
+		prerequisite = { focus = NIO_guarantee_households }
+		mutually_exclusive = { focus = NIO_propose_reunification }
+		available = { country_exists = ION NOT = { has_war_with = ION } }
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			set_country_flag = NIO_sought_ionian_compact
+			custom_effect_tooltip = NIO_sought_ionian_compact_tt
+			add_manpower = 500
+		}
+	}
+
+	focus = {
+		id = NIO_fund_local_administration
+		icon = GFX_goal_generic_trade
+		x = 0
+		y = 5
+		cost = 5
+		prerequisite = { focus = NIO_separate_the_payroll focus = NIO_write_the_closed_ledger focus = NIO_guarantee_households }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = NIO_domestic_revenue
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = NIO_petition_for_independence
+		icon = GFX_goal_generic_demand_territory
+		x = 0
+		y = 6
+		cost = 7
+		prerequisite = { focus = NIO_fund_local_administration }
+		mutually_exclusive = { focus = NIO_propose_reunification }
+		available = { is_subject_of = NOX }
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			set_country_flag = NIO_sought_independence
+			custom_effect_tooltip = NIO_sought_independence_tt
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = NIO_keep_the_payroll_running
+		icon = GFX_goal_generic_construction2
+		x = 3
+		y = 6
+		cost = 5
+		prerequisite = { focus = NIO_fund_local_administration }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			add_manpower = 600
+			add_stability = 0.03
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 250 producer = NIO }
+		}
+	}
+
+	focus = {
+		id = NIO_assemble_expeditionary_command
+		icon = GFX_goal_generic_army_doctrines
+		x = -5
+		y = 5
+		cost = 5
+		prerequisite = { focus = NIO_petition_for_renewed_campaign }
+		available = { is_subject_of = NOX has_country_flag = NIO_imperial_campaign_authorized }
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_ideas = NIO_expeditionary_command
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = NIO_ratify_separate_charter
+		icon = GFX_goal_generic_stable_government
+		x = 0
+		y = 7
+		cost = 5
+		prerequisite = { focus = NIO_petition_for_independence }
+		available = { is_subject = no OR = { has_country_flag = NIO_independence_recognized has_country_flag = NIO_elected_separation } }
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_ideas = NIO_separate_charter
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = NIO_coordinate_coastal_defence
+		icon = GFX_goal_generic_defence
+		x = 9
+		y = 6
+		cost = 5
+		prerequisite = { focus = NIO_propose_ionian_compact }
+		available = { country_exists = ION has_country_flag = NIO_ionian_compact_concluded NOT = { has_war_with = ION } }
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_ideas = NIO_compact_liaison
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = NIO_settle_disputed_claims
+		icon = GFX_goal_generic_improve_relations
+		x = 6
+		y = 6
+		cost = 5
+		prerequisite = { focus = NIO_propose_reunification }
+		available = { country_exists = ION has_country_flag = NIO_reunification_first_transfer NOT = { has_war_with = ION } }
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_stability = 0.04
+			add_political_power = -20
+		}
+	}
+
+	focus = {
+		id = NIO_inspect_faelor_harbor
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 11
+		y = 2
+		cost = 5
+		prerequisite = { focus = NIO_audit_the_settlements }
+		available = { 69 = { is_owned_and_controlled_by = NIO } }
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			69 = {
+				if = {
+					limit = { is_owned_and_controlled_by = NIO }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+			}
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = NIO_expand_convoy_patrols
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 11
+		y = 3
+		cost = 5
+		prerequisite = { focus = NIO_inspect_faelor_harbor }
+		available = { 69 = { is_owned_and_controlled_by = NIO } }
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			add_ideas = NIO_convoy_patrols
+			add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = NIO }
+		}
+	}
+}

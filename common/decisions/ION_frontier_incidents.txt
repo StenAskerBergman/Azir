@@ -1,0 +1,69 @@
+ION_frontier_incidents = {
+	ION_frontier_back_the_local_guides = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = {
+			has_country_flag = ION_orders_groves_hills_agreed
+			NOT = { has_country_flag = ION_coast_incident_guide_cooldown }
+			NOT = { has_country_flag = ION_coast_incident_guide_network }
+		}
+		available = {
+			ION_coast_incident_site = yes
+			ION_bahrl_civilian_consent = yes NOT = { has_country_flag = ION_orders_groves_hills_suspended }
+		}
+		complete_effect = {
+			set_country_flag = { flag = ION_coast_incident_guide_cooldown days = 150 }
+			set_country_flag = { flag = ION_coast_incident_guide_report days = 30 }
+			NIO = {
+				country_event = { id = ionia_frontier_incidents.3 }
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	ION_frontier_seek_outpost_intelligence = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = {
+			has_country_flag = ION_orders_groves_shadow_covert
+			NOT = { has_country_flag = ION_coast_incident_shadow_cooldown }
+			NOT = { has_country_flag = ION_coast_incident_shadow_report_done }
+		}
+		available = {
+			ION_coast_incident_site = yes
+			NOT = { has_country_flag = ION_orders_groves_shadow_withdrawn }
+		}
+		complete_effect = {
+			set_country_flag = { flag = ION_coast_incident_shadow_cooldown days = 150 }
+			set_country_flag = { flag = ION_coast_incident_shadow_report days = 30 }
+			NIO = {
+				country_event = { id = ionia_frontier_incidents.4 }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
+
+NIO_frontier_incidents = {
+	NIO_frontier_rotate_patrols = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = {
+			has_country_flag = NIO_settlement_audit
+			NOT = { has_country_flag = ION_coast_incident_patrol_cooldown }
+		}
+		available = {
+			ION_coast_incident_site = yes
+			ION = { has_country_flag = ION_coastal_watch_council_convened }
+		}
+		complete_effect = {
+			set_country_flag = { flag = ION_coast_incident_patrol_cooldown days = 120 }
+			add_timed_idea = { idea = NIO_frontier_patrol_service days = 90 }
+			ION = {
+				set_country_flag = { flag = ION_coast_incident_patrol_warning days = 45 }
+				country_event = { id = ionia_frontier_incidents.1 }
+			}
+		}
+		ai_will_do = { factor = 0.4 modifier = { factor = 3 has_country_flag = NIO_military_directorate } }
+	}
+}

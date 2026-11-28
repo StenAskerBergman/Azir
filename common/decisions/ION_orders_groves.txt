@@ -1,0 +1,191 @@
+ION_orders_groves_chapter = {
+	ION_orders_groves_redress_wards = {
+		icon = generic_political_discourse
+		cost = 35
+		visible = {
+			has_country_flag = ION_orders_groves_wards_withdrawn
+		}
+		available = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_kinkou_site = yes
+		}
+		complete_effect = {
+			clr_country_flag = ION_orders_groves_wards_withdrawn
+			set_country_flag = ION_orders_groves_wards_active
+			add_ideas = ION_orders_groves_wards
+		}
+		ai_will_do = {
+			factor = 7
+		}
+	}
+
+	ION_orders_groves_reopen_shadow = {
+		icon = generic_political_discourse
+		cost = 35
+		visible = {
+			has_country_flag = ION_orders_groves_shadow_withdrawn
+		}
+		available = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_shadow_site = yes
+		}
+		complete_effect = {
+			clr_country_flag = ION_orders_groves_shadow_withdrawn
+			clr_country_flag = ION_orders_groves_shadow_covert
+			remove_ideas = ION_orders_groves_shadow_secrecy
+			remove_ideas = ION_orders_groves_shadow_refused
+			set_country_flag = ION_orders_groves_shadow_public
+			add_ideas = ION_orders_groves_shadow_patrols
+			custom_effect_tooltip = ION_orders_groves_shadow_witness_tt
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+
+	ION_orders_groves_review_shadow = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = {
+			has_country_flag = ION_orders_groves_shadow_covert
+			NOT = { has_country_flag = ION_orders_groves_shadow_review_called }
+		}
+		available = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_shadow_site = yes
+		}
+		complete_effect = {
+			set_country_flag = ION_orders_groves_shadow_review_called
+			country_event = { id = ionia_orders_groves.6 }
+		}
+		ai_will_do = {
+			factor = 4
+		}
+		fire_only_once = yes
+	}
+
+	ION_orders_groves_recover_docket = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = {
+			has_country_flag = ION_orders_groves_docket_lost
+			NOT = { has_country_flag = ION_orders_groves_docket_recovery_called }
+		}
+		available = {
+			ION_campaign_council_seated = yes
+		}
+		complete_effect = {
+			set_country_flag = ION_orders_groves_docket_recovery_called
+			country_event = { id = ionia_orders_groves.16 }
+		}
+		ai_will_do = {
+			factor = 9
+		}
+	}
+
+	ION_orders_groves_hills_redress = {
+		icon = generic_political_discourse
+		cost = 45
+		visible = {
+			OR = {
+				has_country_flag = ION_orders_groves_hills_disputed
+				has_country_flag = ION_orders_groves_hills_suspended
+			}
+			NOT = { has_country_flag = ION_orders_groves_hills_repair_called }
+			NOT = { has_country_flag = ION_orders_groves_hills_agreed }
+		}
+		available = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_hills_site = yes
+		}
+		complete_effect = {
+			set_country_flag = ION_orders_groves_hills_repair_called
+			country_event = { id = ionia_orders_groves.12 }
+		}
+		ai_will_do = {
+			factor = 9
+		}
+	}
+
+	ION_orders_groves_retreat_redress = {
+		icon = generic_political_discourse
+		cost = 35
+		visible = {
+			OR = {
+				has_country_flag = ION_orders_groves_retreat_disputed
+				has_country_flag = ION_orders_groves_retreat_suspended
+			}
+			NOT = { has_country_flag = ION_orders_groves_retreat_repair_called }
+			NOT = { has_country_flag = ION_orders_groves_retreat_agreed }
+		}
+		available = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_hills_site = yes
+			has_country_flag = ION_orders_groves_hills_agreed
+			ION_orders_groves_retreat_site = yes
+		}
+		complete_effect = {
+			set_country_flag = ION_orders_groves_retreat_repair_called
+			country_event = { id = ionia_orders_groves.14 }
+		}
+		ai_will_do = {
+			factor = 9
+		}
+	}
+
+	ION_orders_groves_requisition_keys = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			has_country_flag = ION_orders_groves_hills_agreed
+		}
+		available = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_hills_site = yes
+		}
+		complete_effect = {
+			clr_country_flag = ION_orders_groves_hills_agreed
+			remove_ideas = ION_orders_groves_hills_joint
+			remove_ideas = ION_orders_groves_hills_access
+			set_country_flag = ION_orders_groves_hills_disputed
+			if = {
+				limit = {
+					has_country_flag = ION_orders_groves_retreat_agreed
+				}
+				clr_country_flag = ION_orders_groves_retreat_agreed
+				remove_ideas = ION_orders_groves_retreat_joint
+				set_country_flag = ION_orders_groves_retreat_disputed
+			}
+			ION_orders_groves_reconcile_dispute = yes
+			add_political_power = 35
+			army_experience = 15
+			custom_effect_tooltip = ION_orders_groves_break_groves_tt
+			country_event = { id = ionia_orders_groves.15 }
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = yes
+	}
+
+	ION_orders_groves_seat_wuju_pupils = {
+		icon = generic_political_discourse
+		cost = 40
+		visible = {
+			has_country_flag = ION_orders_groves_wuju_exiled
+		}
+		available = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_wuju_site = yes
+		}
+		complete_effect = {
+			clr_country_flag = ION_orders_groves_wuju_exiled
+			remove_ideas = ION_orders_groves_wuju_exile
+			set_country_flag = ION_orders_groves_wuju_school_active
+			add_ideas = ION_orders_groves_wuju_school
+		}
+		ai_will_do = {
+			factor = 8
+		}
+	}
+}

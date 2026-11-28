@@ -1,0 +1,23 @@
+on_actions = {
+	on_weekly_ION = {
+		effect = {
+			if = {
+				limit = { has_country_flag = ION_coast_passage_active NOT = { ION_coast_passage_eligible = yes } }
+				clr_country_flag = ION_coast_passage_active
+			}
+			if = {
+				limit = { has_idea = ION_coast_harbour_contracts NOT = { ION_coast_trade_eligible = yes } }
+				remove_ideas = ION_coast_harbour_contracts
+				if = { limit = { country_exists = NIO } NIO = { remove_ideas = ION_coast_harbour_contracts } }
+			}
+		}
+	}
+	on_weekly_NIO = {
+		effect = {
+			if = {
+				limit = { has_idea = ION_coast_harbour_contracts NOT = { ION_coast_trade_eligible = yes } }
+				remove_ideas = ION_coast_harbour_contracts
+			}
+		}
+	}
+}
