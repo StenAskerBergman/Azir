@@ -31,6 +31,20 @@
 - **Force costs and cleanup.** The current state machine records 6,000 committed manpower after an effect call. That field does not establish what the engine charges or refunds. Verify template locks, spawned division location, actual manpower/stockpile changes, destruction in battle, peace and civil-war cleanup. Confirm the fixed province IDs are eligible locations. Check AI against construction and PP opportunity cost instead of using these nominal accounting fields as proof.
 - **Trello and historical inputs.** The regional plan records paused Shuriman cards #50–57 and the domestic scope of the existing compact. The current board was accessible. A scoped title/text search for Ionia returned no additional matches. Read-only chat review recovered the original Coastal Watch checkpoint and the wider architecture reference discussion. [Board](https://trello.com/b/kCzJIYNA/runeterra-shurima) · [Coastal Watch exchange](codex://threads/01a21fe6-6d00-79f0-9d3e-f4391d7e75c7) · [Reference discussion](codex://threads/01a21ff9-ca83-7240-85f3-f78ad5c28731)
 
+### Opening work added during review
+
+Five new focuses appeared in the shared checkout after the preserved baseline. The inventory tab represents the preserved revision. The table below classifies the additions observed during final verification. The draft also wires five events, a hearings category and decisions, a refuge spirit, triggers, effects, and English text. Use the draft as the first source for implementation after the architecture decision. Check it against the approved opening and retain its IDs where the roles match.
+
+| In-progress focus | Disposition in the proposed architecture |
+| --- | --- |
+| `ION_the_first_invasion` | **ADAPT** into Witnesses of the Placidium. Preserve its event entry and carry the memory into postwar circumstances. |
+| `ION_hear_the_provinces` | **MERGE** with The Unfinished Resistance and the Bahrl hearing in the architecture. Preserve the decision access and verify the opening can proceed after a refusal or timeout. |
+| `ION_provision_the_refuges` | **ADAPT** into Shelter on This Side of the Line. Keep the consent-based benefit and find the existing point for a separate relief option after refusal or loss of Bahrl. |
+| `ION_reopen_the_market_roads` | **ADAPT** into Accounts of the Living Land. Preserve the existing reconstruction payoff and the schools' remembered contribution. |
+| `ION_their_names_are_their_own` | **KEEP** as the named promise review. Use its event and outcomes as the first implementation of the later promise payoff shown across the graph. |
+
+The checkout had the draft focus entries in `common/national_focus/ION_coastal_watch.txt` and new files at `events/ION_opening.txt` and `common/decisions/ION_provincial_hearings.txt` when checked.
+
 ## What the references establish
 
 | Comparison | Observed design | Ionian application |
