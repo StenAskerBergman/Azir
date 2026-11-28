@@ -5,6 +5,7 @@ ION_temple_appointments = {
 		fire_only_once = no
 		visible = {
 			has_character = ION_shen
+			ION_shen = { has_advisor_role = political_advisor }
 			NOT = { has_country_flag = ION_temple_shen_escort_commission }
 		}
 		available = {
@@ -31,7 +32,10 @@ ION_temple_appointments = {
 	ION_temple_appoint_kennen = {
 		icon = generic_political_discourse
 		cost = 40
-		visible = { NOT = { has_character = ION_kennen } }
+		visible = {
+			has_character = ION_kennen
+			ION_kennen = { NOT = { is_unit_leader = yes } }
+		}
 		available = {
 			ION_campaign_council_seated = yes
 			custom_trigger_tooltip = {
@@ -45,7 +49,16 @@ ION_temple_appointments = {
 			}
 		}
 		complete_effect = {
-			recruit_character = ION_kennen
+			add_field_marshal_role = {
+				character = ION_kennen
+				skill = 4
+				attack_skill = 2
+				defense_skill = 4
+				planning_skill = 4
+				logistics_skill = 3
+				traits = { defensive_doctrine }
+				legacy_id = -1
+			}
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -53,7 +66,10 @@ ION_temple_appointments = {
 	ION_temple_invite_wukong = {
 		icon = generic_political_discourse
 		cost = 25
-		visible = { NOT = { has_character = ION_wukong } }
+		visible = {
+			has_character = ION_wukong
+			ION_wukong = { NOT = { is_unit_leader = yes } }
+		}
 		available = {
 			ION_campaign_council_seated = yes
 			custom_trigger_tooltip = {
@@ -61,10 +77,20 @@ ION_temple_appointments = {
 				ION_orders_groves_wuju_site = yes
 				has_country_flag = ION_orders_groves_wuju_school_active
 				has_character = ION_master_yi
+				ION_master_yi = { is_unit_leader = yes }
 			}
 		}
 		complete_effect = {
-			recruit_character = ION_wukong
+			add_corps_commander_role = {
+				character = ION_wukong
+				skill = 3
+				attack_skill = 4
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 1
+				traits = { ambusher }
+				legacy_id = -1
+			}
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -72,7 +98,10 @@ ION_temple_appointments = {
 	ION_temple_invite_lee_sin = {
 		icon = generic_political_discourse
 		cost = 25
-		visible = { NOT = { has_character = ION_lee_sin } }
+		visible = {
+			has_character = ION_lee_sin
+			ION_lee_sin = { NOT = { has_advisor_role = army_chief } }
+		}
 		available = {
 			ION_campaign_council_seated = yes
 			custom_trigger_tooltip = {
@@ -82,7 +111,16 @@ ION_temple_appointments = {
 			}
 		}
 		complete_effect = {
-			recruit_character = ION_lee_sin
+			add_advisor_role = {
+				character = ION_lee_sin
+				advisor = {
+					slot = army_chief
+					idea_token = ION_lee_sin
+					ledger = army
+					cost = 100
+					traits = { army_chief_defensive_2 }
+				}
+			}
 		}
 		ai_will_do = { factor = 3 }
 	}

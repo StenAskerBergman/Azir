@@ -29,9 +29,19 @@ country_event = {
 		name = ionia_visiting_champions.2.a
 		trigger = {
 			ION_campaign_council_seated = yes
-			NOT = { has_character = ION_riven }
+			has_character = ION_riven
+			ION_riven = { is_unit_leader = no }
 		}
-		recruit_character = ION_riven
+		add_corps_commander_role = {
+			character = ION_riven
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { infantry_officer }
+			legacy_id = -1
+		}
 		ai_chance = { factor = 3 }
 	}
 	option = {
@@ -98,9 +108,9 @@ country_event = {
 	option = {
 		name = ionia_visiting_champions.4.b
 		trigger = {
-			NAND = {
-				has_country_flag = ION_visiting_xin_zhao_pending
-				ION_visiting_xin_zhao_terms = yes
+			OR = {
+				NOT = { has_country_flag = ION_visiting_xin_zhao_pending }
+				NOT = { ION_visiting_xin_zhao_terms = yes }
 			}
 		}
 		clr_country_flag = ION_visiting_xin_zhao_pending

@@ -1,40 +1,68 @@
 ION_roster_install_karma = {
 	if = {
-		limit = { NOT = { has_character = ION_karma } }
-		recruit_character = ION_karma
+		limit = { has_character = ION_karma }
+		promote_character = { character = ION_karma ideology = spiritualGuidance }
 	}
-	promote_character = { character = ION_karma ideology = spiritualGuidance }
 }
 
 ION_roster_install_irelia = {
-	promote_character = { character = ION_irelia ideology = spiritualGuidance }
+	if = {
+		limit = { has_character = ION_irelia }
+		promote_character = { character = ION_irelia ideology = spiritualGuidance }
+	}
 }
 
 ION_roster_install_shaito = {
 	if = {
-		limit = { NOT = { has_character = ION_shaito } }
-		recruit_character = ION_shaito
+		limit = {
+			has_character = ION_shaito
+			ION_shaito = { is_unit_leader = no }
+		}
+		add_corps_commander_role = {
+			character = ION_shaito
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 4
+			traits = { organizer }
+			legacy_id = -1
+		}
 	}
-	promote_character = { character = ION_shaito ideology = spiritualGuidance }
+	if = {
+		limit = { has_character = ION_shaito }
+		promote_character = { character = ION_shaito ideology = spiritualGuidance }
+	}
+}
+
+ION_roster_commission_xayah = {
+	if = {
+		limit = {
+			has_character = ION_xayah
+			ION_xayah = { is_unit_leader = no }
+		}
+		add_corps_commander_role = {
+			character = ION_xayah
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			traits = { commando }
+			legacy_id = -1
+		}
+	}
 }
 
 ION_roster_install_xayah = {
+	ION_roster_commission_xayah = yes
 	if = {
-		limit = { NOT = { has_character = ION_xayah } }
-		recruit_character = ION_xayah
+		limit = { has_character = ION_xayah }
+		promote_character = { character = ION_xayah ideology = spiritualGuidance }
 	}
-	promote_character = { character = ION_xayah ideology = spiritualGuidance }
 }
 
 ION_roster_initialize = {
-	if = {
-		limit = { NOT = { has_character = ION_irelia } }
-		recruit_character = ION_irelia
-	}
-	if = {
-		limit = { NOT = { has_character = ION_karma } }
-		recruit_character = ION_karma
-	}
 	if = {
 		limit = { NOT = { has_country_flag = ION_roster_updated } }
 		set_country_flag = ION_roster_updated

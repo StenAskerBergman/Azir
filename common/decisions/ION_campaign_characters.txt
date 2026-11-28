@@ -4,7 +4,8 @@ ION_campaign_roster = {
 		cost = 25
 		visible = {
 			tag = ION
-			NOT = { has_character = ION_shen }
+			has_character = ION_shen
+			ION_shen = { NOT = { has_advisor_role = political_advisor } }
 		}
 		available = {
 			ION_campaign_council_seated = yes
@@ -12,7 +13,16 @@ ION_campaign_roster = {
 			ION_orders_groves_kinkou_site = yes
 		}
 		complete_effect = {
-			recruit_character = ION_shen
+			add_advisor_role = {
+				character = ION_shen
+				advisor = {
+					slot = political_advisor
+					idea_token = ION_shen
+					ledger = civilian
+					cost = 100
+					traits = { silent_workhorse }
+				}
+			}
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -22,14 +32,24 @@ ION_campaign_roster = {
 		cost = 25
 		visible = {
 			tag = ION
-			NOT = { has_character = ION_zed }
+			has_character = ION_zed
+			ION_zed = { NOT = { is_unit_leader = yes } }
 		}
 		available = {
 			ION_campaign_council_seated = yes
 			ION_orders_groves_shadow_service_terms = yes
 		}
 		complete_effect = {
-			recruit_character = ION_zed
+			add_corps_commander_role = {
+				character = ION_zed
+				skill = 4
+				attack_skill = 4
+				defense_skill = 2
+				planning_skill = 5
+				logistics_skill = 2
+				traits = { commando ambusher }
+				legacy_id = -1
+			}
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -39,7 +59,8 @@ ION_campaign_roster = {
 		cost = 25
 		visible = {
 			tag = ION
-			NOT = { has_character = ION_xayah }
+			has_character = ION_xayah
+			ION_xayah = { NOT = { is_unit_leader = yes } }
 		}
 		available = {
 			ION_campaign_council_seated = yes
@@ -47,7 +68,7 @@ ION_campaign_roster = {
 			ION_orders_groves_hills_site = yes
 		}
 		complete_effect = {
-			recruit_character = ION_xayah
+			ION_roster_commission_xayah = yes
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -57,7 +78,8 @@ ION_campaign_roster = {
 		cost = 25
 		visible = {
 			tag = ION
-			NOT = { has_character = ION_rakan }
+			has_character = ION_rakan
+			ION_rakan = { NOT = { has_advisor_role = political_advisor } }
 		}
 		available = {
 			ION_campaign_council_seated = yes
@@ -65,7 +87,16 @@ ION_campaign_roster = {
 			ION_orders_groves_hills_site = yes
 		}
 		complete_effect = {
-			recruit_character = ION_rakan
+			add_advisor_role = {
+				character = ION_rakan
+				advisor = {
+					slot = political_advisor
+					idea_token = ION_rakan
+					ledger = civilian
+					cost = 100
+					traits = { popular_figurehead }
+				}
+			}
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -75,7 +106,8 @@ ION_campaign_roster = {
 		cost = 25
 		visible = {
 			tag = ION
-			NOT = { has_character = ION_akali }
+			has_character = ION_akali
+			ION_akali = { NOT = { is_unit_leader = yes } }
 		}
 		available = {
 			ION_campaign_council_seated = yes
@@ -83,7 +115,16 @@ ION_campaign_roster = {
 			has_completed_focus = ION_orders_groves_protect_the_witnesses
 		}
 		complete_effect = {
-			recruit_character = ION_akali
+			add_corps_commander_role = {
+				character = ION_akali
+				skill = 2
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 3
+				logistics_skill = 1
+				traits = { commando }
+				legacy_id = -1
+			}
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -93,7 +134,8 @@ ION_campaign_roster = {
 		cost = 25
 		visible = {
 			tag = ION
-			NOT = { has_character = ION_master_yi }
+			has_character = ION_master_yi
+			ION_master_yi = { NOT = { is_unit_leader = yes } }
 		}
 		available = {
 			ION_campaign_council_seated = yes
@@ -101,7 +143,16 @@ ION_campaign_roster = {
 			ION_orders_groves_wuju_site = yes
 		}
 		complete_effect = {
-			recruit_character = ION_master_yi
+			add_corps_commander_role = {
+				character = ION_master_yi
+				skill = 3
+				attack_skill = 3
+				defense_skill = 4
+				planning_skill = 3
+				logistics_skill = 2
+				traits = { infantry_officer organizer }
+				legacy_id = -1
+			}
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -111,7 +162,8 @@ ION_campaign_roster = {
 		cost = 25
 		visible = {
 			tag = ION
-			NOT = { has_character = ION_kayn }
+			has_character = ION_kayn
+			ION_kayn = { NOT = { is_unit_leader = yes } }
 		}
 		available = {
 			ION_campaign_council_seated = yes
@@ -119,7 +171,16 @@ ION_campaign_roster = {
 			OR = { has_global_flag = ION_faelor_crises_blade_kayn has_global_flag = ION_faelor_crises_blade_secured }
 		}
 		complete_effect = {
-			recruit_character = ION_kayn
+			add_corps_commander_role = {
+				character = ION_kayn
+				skill = 3
+				attack_skill = 4
+				defense_skill = 2
+				planning_skill = 4
+				logistics_skill = 2
+				traits = { commando }
+				legacy_id = -1
+			}
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -129,7 +190,8 @@ ION_campaign_roster = {
 		cost = 25
 		visible = {
 			tag = ION
-			NOT = { has_character = ION_yasuo }
+			has_character = ION_yasuo
+			ION_yasuo = { NOT = { is_unit_leader = yes } }
 		}
 		available = {
 			ION_campaign_council_seated = yes
@@ -137,7 +199,16 @@ ION_campaign_roster = {
 			has_completed_focus = ION_spirit_road_listen_at_the_crossings
 		}
 		complete_effect = {
-			recruit_character = ION_yasuo
+			add_corps_commander_role = {
+				character = ION_yasuo
+				skill = 3
+				attack_skill = 4
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 2
+				traits = { infantry_officer }
+				legacy_id = -1
+			}
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -146,7 +217,7 @@ ION_campaign_roster = {
 		icon = generic_political_discourse
 		cost = 35
 		visible = { has_country_flag = ION_constitution_mandate has_country_flag = ION_zed_order_platform NOT = { has_country_flag = ION_zed_executive } }
-		available = { ION_campaign_council_seated = yes has_government = mages has_character = ION_zed ION_orders_groves_shadow_service_terms = yes }
+		available = { ION_campaign_council_seated = yes has_government = mages has_character = ION_zed ION_zed = { is_unit_leader = yes } ION_orders_groves_shadow_service_terms = yes }
 		complete_effect = {
 			set_country_flag = ION_zed_executive
 			promote_character = { character = ION_zed ideology = spiritualGuidance }
