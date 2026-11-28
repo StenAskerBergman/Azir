@@ -1,0 +1,146 @@
+IXT_prepare_split = {
+    set_country_flag = IXT_gate_closed
+    IXT_close_city_access = yes
+    clr_country_flag = IXT_vigilance_active
+    IXT_cancel_challenge = yes
+    if = {
+        limit = { has_active_mission = IXT_crackdown_warning }
+        remove_mission = IXT_crackdown_warning
+    }
+}
+
+# Keep the inherited IXT slot under the player. The other mandate uses the
+# native civil-war tag. The sides keep the same territories in either choice.
+IXT_play_as_skarner = {
+    IXT_prepare_split = yes
+    set_capital = { state = 35 remember_old_capital = no }
+    start_civil_war = {
+        ideology = mages
+        ruling_party = mages
+        capital = 40
+        states = all
+        states_filter = {
+            IXT_split_state_available = yes
+            IXT_prefectural_side_state = yes
+        }
+        size = 0.44
+        army_ratio = 0.44
+        navy_ratio = 0.44
+        air_ratio = 0.44
+        keep_all_characters = yes
+    }
+    IXT_set_up_skarner_camp = yes
+    random_other_country = {
+        limit = { original_tag = IXT has_war_with = IXT }
+        save_event_target_as = IXT_splinter
+        IXT = { IXT_qiyana = { set_nationality = event_target:IXT_splinter } }
+        IXT_prepare_splinter = yes
+        IXT_set_up_qiyana_camp = yes
+    }
+}
+
+IXT_play_as_qiyana = {
+    IXT_prepare_split = yes
+    set_capital = { state = 40 remember_old_capital = no }
+    start_civil_war = {
+        ideology = mages
+        ruling_party = mages
+        capital = 35
+        states = all
+        states_filter = {
+            IXT_split_state_available = yes
+            NOT = { IXT_prefectural_side_state = yes }
+        }
+        size = 0.56
+        army_ratio = 0.56
+        navy_ratio = 0.56
+        air_ratio = 0.56
+        keep_all_characters = yes
+    }
+    IXT_set_up_qiyana_camp = yes
+    random_other_country = {
+        limit = { original_tag = IXT has_war_with = IXT }
+        save_event_target_as = IXT_splinter
+        IXT = { IXT_skarner = { set_nationality = event_target:IXT_splinter } }
+        IXT_prepare_splinter = yes
+        IXT_set_up_skarner_camp = yes
+    }
+}
+
+IXT_prepare_splinter = {
+    load_focus_tree = { tree = IXT_focus keep_completed = yes }
+    if = {
+        limit = { NOT = { has_completed_focus = IXT_convene_yun_tal } }
+        complete_national_focus = IXT_convene_yun_tal
+    }
+    if = {
+        limit = { NOT = { has_completed_focus = IXT_hear_the_prefectures } }
+        complete_national_focus = IXT_hear_the_prefectures
+    }
+    if = {
+        limit = { NOT = { has_completed_focus = IXT_qiyana_challenge } }
+        complete_national_focus = IXT_qiyana_challenge
+    }
+    if = {
+        limit = { IXT = { has_country_flag = IXT_field_crews_authorized } }
+        set_country_flag = IXT_field_crews_authorized
+        if = {
+            limit = { NOT = { has_completed_focus = IXT_qualify_field_crews } }
+            complete_national_focus = IXT_qualify_field_crews
+        }
+    }
+    if = {
+        limit = { IXT = { has_country_flag = IXT_quarry_crews_qualified } }
+        set_country_flag = IXT_quarry_crews_qualified
+    }
+    if = {
+        limit = { IXT = { has_country_flag = IXT_elemental_research_authorized } }
+        set_country_flag = IXT_elemental_research_authorized
+        if = {
+            limit = { NOT = { has_completed_focus = IXT_elemental_engineering } }
+            complete_national_focus = IXT_elemental_engineering
+        }
+    }
+}
+
+IXT_set_up_qiyana_camp = {
+    set_country_flag = IXT_war_active
+    set_country_flag = IXT_gate_closed
+    set_country_flag = IXT_qiyana_camp
+    IXT_cancel_challenge = yes
+    remove_ideas = IXT_restricted_council
+    set_cosmetic_tag = IXT_QIYANA
+    IXT_install_qiyana = yes
+}
+
+IXT_set_up_skarner_camp = {
+    set_country_flag = IXT_war_active
+    set_country_flag = IXT_gate_closed
+    set_country_flag = IXT_skarner_camp
+    IXT_cancel_challenge = yes
+    set_cosmetic_tag = IXT_SKARNER
+    IXT_install_skarner = yes
+}
+
+IXT_resolve_civil_war = {
+    if = {
+        limit = { has_country_flag = IXT_war_active }
+        set_country_flag = IXT_reunified_after_war
+        drop_cosmetic_tag = yes
+        if = {
+            limit = { owns_state = 35 controls_state = 35 }
+            set_capital = { state = 35 remember_old_capital = no }
+        }
+        if = {
+            limit = { has_country_flag = IXT_qiyana_camp }
+            IXT_confirm_qiyana = yes
+            country_event = { id = IXT_yun_tal.12 }
+        }
+        else = {
+            IXT_confirm_isolation = yes
+            country_event = { id = IXT_yun_tal.13 }
+        }
+        clr_country_flag = IXT_qiyana_camp
+        clr_country_flag = IXT_skarner_camp
+    }
+}

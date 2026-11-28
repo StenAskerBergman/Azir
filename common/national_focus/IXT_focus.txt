@@ -1,0 +1,444 @@
+focus_tree = {
+    id = IXT_focus
+
+    country = {
+        factor = 0
+        modifier = { add = 100 original_tag = IXT }
+    }
+
+    default = no
+    reset_on_civilwar = no
+    initial_show_position = { focus = IXT_convene_yun_tal }
+
+    shared_focus = industrial_effort
+    shared_focus = army_effort
+    shared_focus = aviation_effort
+
+    focus = {
+        id = IXT_convene_yun_tal
+        icon = GFX_goal_generic_political_pressure
+        x = 26
+        y = 0
+        cost = 3
+        available = { tag = IXT has_civil_war = no }
+        completion_reward = {
+            if = {
+                limit = { tag = IXT }
+                if = {
+                    limit = { NOT = { has_country_flag = IXT_crisis_resolved } }
+                    if = {
+                        limit = { NOT = { has_country_flag = IXT_vigilance_active } }
+                        set_variable = { IXT_vigilance = 45 }
+                        set_country_flag = IXT_vigilance_active
+                    }
+                    set_country_flag = IXT_petitions_open
+                    custom_effect_tooltip = IXT_petitions_open_tt
+                }
+                add_political_power = 25
+            }
+        }
+        ai_will_do = { factor = 24 }
+    }
+
+    focus = {
+        id = IXT_qualify_field_crews
+        icon = GFX_goal_generic_construction
+        relative_position_id = IXT_convene_yun_tal
+        x = -6
+        y = 1
+        cost = 3
+        prerequisite = { focus = IXT_convene_yun_tal }
+        available = { tag = IXT has_civil_war = no }
+        completion_reward = {
+            set_country_flag = IXT_field_crews_authorized
+            custom_effect_tooltip = IXT_field_crews_authorized_tt
+        }
+        ai_will_do = { factor = 14 }
+    }
+
+    focus = {
+        id = IXT_elemental_engineering
+        icon = GFX_goal_generic_construct_infrastructure
+        relative_position_id = IXT_qualify_field_crews
+        x = 0
+        y = 1
+        cost = 3
+        prerequisite = { focus = IXT_qualify_field_crews }
+        available = {
+            tag = IXT
+            has_civil_war = no
+            custom_trigger_tooltip = {
+                tooltip = IXT_need_qualified_crews_tt
+                has_country_flag = IXT_quarry_crews_qualified
+            }
+        }
+        completion_reward = {
+            set_country_flag = IXT_elemental_research_authorized
+            custom_effect_tooltip = IXT_elemental_research_authorized_tt
+        }
+        ai_will_do = { factor = 18 }
+    }
+
+    focus = {
+        id = IXT_supply_field_crews
+        icon = GFX_goal_generic_construct_mil_factory
+        relative_position_id = IXT_elemental_engineering
+        x = 0
+        y = 1
+        cost = 4
+        prerequisite = { focus = IXT_elemental_engineering }
+        available = {
+            has_tech = IXT_elemental_engineering_design
+            has_civil_war = no
+            owns_state = 35
+            controls_state = 35
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            35 = {
+                if = {
+                    limit = { is_owned_and_controlled_by = ROOT }
+                    add_extra_state_shared_building_slots = 1
+                    add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+                }
+            }
+        }
+        ai_will_do = { factor = 16 }
+    }
+
+    focus = {
+        id = IXT_terms_of_entry
+        icon = GFX_goal_generic_trade
+        relative_position_id = IXT_convene_yun_tal
+        x = -3
+        y = 1
+        cost = 3
+        prerequisite = { focus = IXT_convene_yun_tal }
+        available = { tag = IXT has_civil_war = no }
+        completion_reward = {
+            set_temp_variable = { IXT_vigilance_delta = -8 }
+            IXT_change_vigilance = yes
+            add_political_power = 20
+            custom_effect_tooltip = IXT_terms_of_entry_tt
+        }
+        ai_will_do = {
+            factor = 5
+            modifier = { factor = 0.2 has_country_flag = IXT_tikras_razed }
+        }
+    }
+
+    focus = {
+        id = IXT_consult_kumangra
+        icon = GFX_goal_generic_improve_relations
+        relative_position_id = IXT_terms_of_entry
+        x = 0
+        y = 1
+        cost = 3
+        prerequisite = { focus = IXT_terms_of_entry }
+        available = { tag = IXT has_civil_war = no }
+        completion_reward = { IXT_request_kumangra_route = yes }
+        ai_will_do = { factor = 3 }
+    }
+
+    focus = {
+        id = IXT_close_inner_routes
+        icon = GFX_goal_generic_construct_infrastructure
+        relative_position_id = IXT_convene_yun_tal
+        x = 0
+        y = 1
+        cost = 3
+        prerequisite = { focus = IXT_convene_yun_tal }
+        available = {
+            IXT_petitions_available = yes
+            custom_trigger_tooltip = {
+                tooltip = IXT_wardens_case_tt
+                OR = {
+                    IXT_vigilance_high = yes
+                    has_country_flag = IXT_crackdown_enforced
+                    has_country_flag = IXT_challenge_withdrawn
+                }
+            }
+        }
+        bypass = { has_country_flag = IXT_wardens_mandate }
+        completion_reward = {
+            IXT_close_inner_routes_effect = yes
+            custom_effect_tooltip = IXT_gate_closed_tt
+        }
+        ai_will_do = {
+            factor = 5
+            modifier = { factor = 5 has_country_flag = IXT_tikras_razed }
+            modifier = { factor = 3 IXT_vigilance_high = yes }
+        }
+    }
+
+    focus = {
+        id = IXT_reassert_isolation
+        icon = GFX_goal_generic_construct_infrastructure
+        relative_position_id = IXT_close_inner_routes
+        x = 0
+        y = 3
+        cost = 4
+        prerequisite = { focus = IXT_close_inner_routes focus = IXT_rally_the_wardens }
+        bypass = {
+            has_country_flag = IXT_isolation_reasserted
+            has_country_flag = IXT_reunified_after_war
+        }
+        available = {
+            IXT_petitions_available = yes
+            has_country_flag = IXT_wardens_mandate
+            custom_trigger_tooltip = {
+                tooltip = IXT_no_committed_challenge_tt
+                NOT = { has_country_flag = IXT_prefectural_backing }
+                NOT = { has_country_flag = IXT_challenge_pending }
+            }
+        }
+        completion_reward = {
+            IXT_confirm_isolation = yes
+            custom_effect_tooltip = IXT_gate_closed_tt
+        }
+        ai_will_do = { factor = 18 }
+    }
+
+    focus = {
+        id = IXT_guard_the_cardinal_arcology
+        icon = GFX_goal_generic_fortify_city
+        relative_position_id = IXT_reassert_isolation
+        x = 0
+        y = 1
+        cost = 4
+        prerequisite = { focus = IXT_reassert_isolation }
+        available = {
+            has_country_flag = IXT_isolation_reasserted
+            has_civil_war = no
+            owns_state = 35
+            controls_state = 35
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            35 = {
+                if = {
+                    limit = { is_owned_and_controlled_by = ROOT }
+                    add_building_construction = { type = bunker level = 1 province = 4753 instant_build = yes }
+                }
+            }
+        }
+        ai_will_do = { factor = 18 }
+    }
+
+    focus = {
+        id = IXT_hear_the_prefectures
+        icon = GFX_goal_generic_improve_relations
+        relative_position_id = IXT_convene_yun_tal
+        x = 6
+        y = 1
+        cost = 3
+        prerequisite = { focus = IXT_convene_yun_tal }
+        available = { IXT_petitions_available = yes }
+        completion_reward = {
+            set_temp_variable = { IXT_vigilance_delta = -15 }
+            IXT_change_vigilance = yes
+            custom_effect_tooltip = IXT_prefectural_petition_tt
+        }
+        ai_will_do = {
+            factor = 12
+            modifier = { factor = 0.05 has_country_flag = IXT_tikras_razed }
+            modifier = { factor = 0.1 has_country_flag = IXT_wardens_mandate }
+        }
+    }
+
+    focus = {
+        id = IXT_qiyana_challenge
+        icon = GFX_goal_generic_political_pressure
+        relative_position_id = IXT_hear_the_prefectures
+        x = 0
+        y = 1
+        cost = 3
+        prerequisite = { focus = IXT_hear_the_prefectures }
+        available = {
+            IXT_petitions_available = yes
+            custom_trigger_tooltip = {
+                tooltip = IXT_prefectural_backing_tt
+                has_country_flag = IXT_prefectural_backing
+            }
+        }
+        completion_reward = { IXT_open_challenge = yes }
+        ai_will_do = {
+            factor = 12
+            modifier = { factor = 0 IXT_can_prepare_peacetime_challenge = no }
+        }
+    }
+
+    focus = {
+        id = IXT_ratify_yun_tal_accord
+        icon = GFX_goal_generic_improve_relations
+        relative_position_id = IXT_qiyana_challenge
+        x = 0
+        y = 1
+        cost = 3
+        prerequisite = { focus = IXT_qiyana_challenge }
+        bypass = { has_country_flag = IXT_accord_ratified }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = IXT_accord_window_tt
+                IXT_can_hold_final_hearing = yes
+                has_active_mission = IXT_final_hearing
+            }
+        }
+        completion_reward = {
+            set_country_flag = IXT_accord_terms_prepared
+            IXT_present_accord = yes
+            custom_effect_tooltip = IXT_accord_prepared_tt
+        }
+        ai_will_do = { factor = 45 }
+    }
+
+    focus = {
+        id = IXT_aid_the_prefectures
+        icon = GFX_goal_generic_construct_infrastructure
+        relative_position_id = IXT_ratify_yun_tal_accord
+        x = 0
+        y = 1
+        cost = 4
+        prerequisite = { focus = IXT_ratify_yun_tal_accord }
+        available = { has_country_flag = IXT_accord_ratified }
+        completion_reward = {
+            add_timed_idea = { idea = IXT_prefectural_relief days = 180 }
+        }
+        ai_will_do = { factor = 22 }
+    }
+
+    focus = {
+        id = IXT_rally_the_wardens
+        icon = GFX_goal_generic_allies_build_infantry
+        relative_position_id = IXT_qiyana_challenge
+        x = -3
+        y = 1
+        cost = 2
+        prerequisite = { focus = IXT_qiyana_challenge }
+        bypass = {
+            has_country_flag = IXT_isolation_reasserted
+            has_country_flag = IXT_reunified_after_war
+        }
+        available = {
+            has_country_flag = IXT_war_active
+            has_country_flag = IXT_skarner_camp
+            has_civil_war = yes
+        }
+        completion_reward = {
+            add_war_support = 0.06
+            add_command_power = 15
+        }
+        ai_will_do = { factor = 60 }
+    }
+
+    focus = {
+        id = IXT_hold_the_inner_passes
+        icon = GFX_goal_generic_fortify_city
+        relative_position_id = IXT_rally_the_wardens
+        x = 0
+        y = 1
+        cost = 2
+        prerequisite = { focus = IXT_rally_the_wardens }
+        available = {
+            has_country_flag = IXT_war_active
+            has_country_flag = IXT_skarner_camp
+            has_civil_war = yes
+            owns_state = 35
+            controls_state = 35
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_timed_idea = { idea = IXT_warden_defence days = 90 }
+        }
+        ai_will_do = { factor = 28 }
+    }
+
+    focus = {
+        id = IXT_muster_the_prefectures
+        icon = GFX_goal_generic_allies_build_infantry
+        relative_position_id = IXT_qiyana_challenge
+        x = 3
+        y = 1
+        cost = 2
+        prerequisite = { focus = IXT_qiyana_challenge }
+        bypass = { has_country_flag = IXT_qiyana_in_power }
+        available = {
+            has_country_flag = IXT_war_active
+            has_country_flag = IXT_qiyana_camp
+            has_civil_war = yes
+        }
+        completion_reward = {
+            army_experience = 10
+            add_command_power = 20
+        }
+        ai_will_do = { factor = 60 }
+    }
+
+    focus = {
+        id = IXT_supply_prefectural_columns
+        icon = GFX_goal_generic_construct_mil_factory
+        relative_position_id = IXT_muster_the_prefectures
+        x = 3
+        y = 1
+        cost = 2
+        prerequisite = { focus = IXT_muster_the_prefectures }
+        available = {
+            has_country_flag = IXT_war_active
+            has_country_flag = IXT_qiyana_camp
+            has_civil_war = yes
+            owns_state = 40
+            controls_state = 40
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 300 producer = ROOT }
+        }
+        ai_will_do = { factor = 28 }
+    }
+
+    focus = {
+        id = IXT_open_on_ixtals_terms
+        icon = GFX_goal_generic_trade
+        relative_position_id = IXT_muster_the_prefectures
+        x = 0
+        y = 1
+        cost = 4
+        prerequisite = { focus = IXT_muster_the_prefectures }
+        available = {
+            has_country_flag = IXT_qiyana_in_power
+            has_civil_war = no
+        }
+        completion_reward = {
+            clr_country_flag = IXT_gate_closed
+            add_ideas = IXT_frontier_mandate
+            add_political_power = 50
+            custom_effect_tooltip = IXT_gate_open_tt
+        }
+        ai_will_do = { factor = 25 }
+    }
+
+    focus = {
+        id = IXT_supply_frontier_escorts
+        icon = GFX_goal_generic_construct_infrastructure
+        relative_position_id = IXT_open_on_ixtals_terms
+        x = 0
+        y = 1
+        cost = 4
+        prerequisite = { focus = IXT_open_on_ixtals_terms }
+        available = {
+            has_country_flag = IXT_qiyana_in_power
+            owns_state = 40
+            controls_state = 40
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            40 = {
+                if = {
+                    limit = { is_owned_and_controlled_by = ROOT }
+                    add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+                }
+            }
+        }
+        ai_will_do = { factor = 16 }
+    }
+}

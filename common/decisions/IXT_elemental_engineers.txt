@@ -1,0 +1,20 @@
+IXT_field_engineering = {
+    IXT_qualify_quarry_crews = {
+        icon = generic_construction
+        allowed = { IXT_is_elemental_engineering_owner = yes }
+        available = { IXT_quarry_qualification_ready = yes }
+        cost = 25
+        days_remove = 45
+        cancel_trigger = { IXT_quarry_qualification_ready = no }
+
+        remove_effect = {
+            if = {
+                limit = { IXT_quarry_qualification_ready = yes }
+                set_country_flag = IXT_quarry_crews_qualified
+                custom_effect_tooltip = IXT_quarry_crews_qualified_tt
+            }
+        }
+
+        ai_will_do = { factor = 1 }
+    }
+}

@@ -1,0 +1,277 @@
+add_namespace = IXT_yun_tal
+
+country_event = {
+    id = IXT_yun_tal.1
+    title = IXT_yun_tal.1.t
+    desc = IXT_yun_tal.1.d
+    is_triggered_only = yes
+    option = { name = IXT_yun_tal_acknowledge }
+}
+
+country_event = {
+    id = IXT_yun_tal.2
+    title = IXT_yun_tal.2.t
+    desc = IXT_yun_tal.2.d
+    is_triggered_only = yes
+    option = { name = IXT_yun_tal_acknowledge }
+}
+
+country_event = {
+    id = IXT_yun_tal.3
+    title = IXT_yun_tal.3.t
+    desc = IXT_yun_tal.3.d
+    is_triggered_only = yes
+    option = { name = IXT_yun_tal_acknowledge }
+}
+
+country_event = {
+    id = IXT_yun_tal.4
+    title = IXT_yun_tal.4.t
+    desc = IXT_yun_tal.4.d
+    is_triggered_only = yes
+    timeout_days = 7
+    trigger = { IXT_can_ratify_accord = yes has_country_flag = IXT_accord_vote_pending }
+
+    option = {
+        name = IXT_adjourn_accord_vote
+        IXT_end_accord_vote = yes
+        ai_chance = { factor = 0 }
+    }
+    option = {
+        name = IXT_yun_tal.4.a
+        IXT_reject_accord = yes
+        ai_chance = { factor = 1 }
+    }
+    option = {
+        name = IXT_yun_tal.4.b
+        trigger = { IXT_can_ratify_accord = yes has_country_flag = IXT_accord_vote_pending }
+        if = {
+            limit = { IXT_can_ratify_accord = yes has_country_flag = IXT_accord_vote_pending }
+            set_country_flag = IXT_guardian_signed
+            country_event = { id = IXT_yun_tal.5 }
+        }
+        else = { IXT_end_accord_vote = yes }
+        ai_chance = {
+            factor = 10
+            modifier = { factor = 0.3 has_country_flag = IXT_tikras_razed }
+        }
+    }
+}
+
+country_event = {
+    id = IXT_yun_tal.5
+    title = IXT_yun_tal.5.t
+    desc = IXT_yun_tal.5.d
+    is_triggered_only = yes
+    timeout_days = 7
+    trigger = {
+        IXT_can_ratify_accord = yes
+        has_country_flag = IXT_guardian_signed
+        has_country_flag = IXT_accord_vote_pending
+    }
+
+    option = {
+        name = IXT_adjourn_accord_vote
+        IXT_end_accord_vote = yes
+        ai_chance = { factor = 0 }
+    }
+    option = {
+        name = IXT_yun_tal.5.a
+        IXT_reject_accord = yes
+        ai_chance = {
+            factor = 1
+            modifier = { factor = 3 num_divisions > 23 }
+        }
+    }
+    option = {
+        name = IXT_yun_tal.5.b
+        trigger = {
+            IXT_can_ratify_accord = yes
+            has_country_flag = IXT_guardian_signed
+            has_country_flag = IXT_accord_vote_pending
+        }
+        IXT_accept_accord = yes
+        IXT_end_accord_vote = yes
+        ai_chance = {
+            factor = 12
+            modifier = { factor = 3 num_divisions < 16 }
+        }
+    }
+}
+
+country_event = {
+    id = IXT_yun_tal.6
+    title = IXT_yun_tal.6.t
+    desc = IXT_yun_tal.6.d
+    is_triggered_only = yes
+    timeout_days = 14
+    trigger = { has_country_flag = IXT_split_offer }
+
+    option = {
+        name = IXT_yun_tal.6.a
+        if = {
+            limit = { has_country_flag = IXT_split_offer }
+            IXT_withdraw_qiyana = yes
+        }
+        ai_chance = {
+            factor = 2
+            modifier = { factor = 10 num_divisions < 16 }
+        }
+    }
+    option = {
+        name = IXT_yun_tal.6.b
+        trigger = { has_country_flag = IXT_split_offer IXT_can_split = yes }
+        if = {
+            limit = { has_country_flag = IXT_split_offer IXT_can_split = yes }
+            IXT_play_as_skarner = yes
+        }
+        ai_chance = {
+            factor = 5
+            modifier = { factor = 5 has_country_flag = IXT_crackdown_enforced }
+            modifier = { factor = 3 has_country_flag = IXT_tikras_razed }
+        }
+    }
+    option = {
+        name = IXT_yun_tal.6.c
+        trigger = { has_country_flag = IXT_split_offer IXT_can_split = yes }
+        if = {
+            limit = { has_country_flag = IXT_split_offer IXT_can_split = yes }
+            IXT_play_as_qiyana = yes
+        }
+        ai_chance = {
+            factor = 8
+            modifier = { factor = 2 IXT_vigilance_low = yes }
+            modifier = { factor = 0.2 has_country_flag = IXT_tikras_razed }
+        }
+    }
+}
+
+country_event = {
+    id = IXT_yun_tal.7
+    title = IXT_yun_tal.7.t
+    desc = IXT_yun_tal.7.d
+    is_triggered_only = yes
+    option = { name = IXT_yun_tal_acknowledge }
+}
+
+country_event = {
+    id = IXT_yun_tal.8
+    title = IXT_yun_tal.8.t
+    desc = { trigger = { has_country_flag = IXT_tikras_withdrawn } text = IXT_yun_tal.8.withdrawn }
+    desc = { trigger = { has_country_flag = IXT_tikras_compensated } text = IXT_yun_tal.8.compensated }
+    desc = { trigger = { has_country_flag = IXT_tikras_bypassed } text = IXT_yun_tal.8.bypassed }
+    desc = { trigger = { has_country_flag = IXT_tikras_razed } text = IXT_yun_tal.8.razed }
+    picture = GFX_PIL_tikras_jungle
+    is_triggered_only = yes
+    trigger = { IXT_petitions_available = yes }
+    timeout_days = 14
+
+    option = {
+        name = IXT_yun_tal.8.a
+        if = {
+            limit = { IXT_petitions_available = yes }
+            add_stability = 0.02
+            set_temp_variable = { IXT_vigilance_delta = -10 }
+            IXT_change_vigilance = yes
+            custom_effect_tooltip = IXT_vigilance_decrease_tt
+        }
+        ai_chance = { factor = 8 }
+    }
+    option = {
+        name = IXT_yun_tal.8.b
+        trigger = {
+            IXT_petitions_available = yes
+            OR = {
+                has_country_flag = IXT_tikras_bypassed
+                has_country_flag = IXT_tikras_razed
+            }
+        }
+        if = {
+            limit = { IXT_petitions_available = yes }
+            add_command_power = 10
+            set_temp_variable = { IXT_vigilance_delta = 10 }
+            IXT_change_vigilance = yes
+            custom_effect_tooltip = IXT_vigilance_increase_tt
+        }
+        ai_chance = {
+            factor = 5
+            modifier = { factor = 3 has_country_flag = IXT_tikras_razed }
+        }
+    }
+}
+
+country_event = {
+    id = IXT_yun_tal.9
+    title = IXT_yun_tal.9.t
+    desc = IXT_yun_tal.9.d
+    is_triggered_only = yes
+    timeout_days = 14
+    trigger = { tag = KUM country_exists = IXT }
+
+    option = {
+        name = IXT_yun_tal.9.a
+        if = {
+            limit = { country_exists = IXT }
+            IXT = { IXT_receive_domestic_route = yes }
+        }
+        ai_chance = { factor = 3 }
+    }
+    option = {
+        name = IXT_yun_tal.9.b
+        trigger = {
+            country_exists = IXT
+            IXT = {
+                has_country_flag = IXT_kumangra_route_pending
+                IXT_kumangra_route_available = yes
+            }
+        }
+        if = {
+            limit = {
+                country_exists = IXT
+                IXT = {
+                    has_country_flag = IXT_kumangra_route_pending
+                    IXT_kumangra_route_available = yes
+                }
+            }
+            add_political_power = 10
+            IXT = {
+                clr_country_flag = IXT_kumangra_route_pending
+                army_experience = 8
+                country_event = { id = IXT_yun_tal.10 }
+            }
+        }
+        ai_chance = { factor = 7 }
+    }
+}
+
+country_event = {
+    id = IXT_yun_tal.10
+    title = IXT_yun_tal.10.t
+    desc = IXT_yun_tal.10.d
+    is_triggered_only = yes
+    option = { name = IXT_yun_tal_acknowledge }
+}
+
+country_event = {
+    id = IXT_yun_tal.11
+    title = IXT_yun_tal.11.t
+    desc = IXT_yun_tal.11.d
+    is_triggered_only = yes
+    option = { name = IXT_yun_tal_acknowledge }
+}
+
+country_event = {
+    id = IXT_yun_tal.12
+    title = IXT_yun_tal.12.t
+    desc = IXT_yun_tal.12.d
+    is_triggered_only = yes
+    option = { name = IXT_yun_tal_acknowledge }
+}
+
+country_event = {
+    id = IXT_yun_tal.13
+    title = IXT_yun_tal.13.t
+    desc = IXT_yun_tal.13.d
+    is_triggered_only = yes
+    option = { name = IXT_yun_tal_acknowledge }
+}

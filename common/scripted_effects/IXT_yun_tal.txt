@@ -1,0 +1,237 @@
+IXT_change_vigilance = {
+    if = {
+        limit = { IXT_yun_tal_active = yes }
+        add_to_variable = { IXT_vigilance = IXT_vigilance_delta }
+        clamp_variable = { var = IXT_vigilance min = 0 max = 100 }
+    }
+}
+
+IXT_access_granted = {
+    set_temp_variable = { IXT_vigilance_delta = 10 }
+    IXT_change_vigilance = yes
+}
+
+IXT_access_refused = {
+    set_temp_variable = { IXT_vigilance_delta = 5 }
+    IXT_change_vigilance = yes
+}
+
+IXT_tikras_withdrawal = {
+    if = {
+        limit = { IXT_yun_tal_active = yes }
+        set_temp_variable = { IXT_vigilance_delta = -4 }
+        IXT_tikras_record = yes
+        set_country_flag = IXT_tikras_withdrawn
+    }
+}
+
+IXT_tikras_compensation = {
+    if = {
+        limit = { IXT_yun_tal_active = yes }
+        set_temp_variable = { IXT_vigilance_delta = -8 }
+        IXT_tikras_record = yes
+        set_country_flag = IXT_tikras_compensated
+    }
+}
+
+IXT_tikras_bypass = {
+    if = {
+        limit = { IXT_yun_tal_active = yes }
+        set_temp_variable = { IXT_vigilance_delta = 12 }
+        IXT_tikras_record = yes
+        set_country_flag = IXT_tikras_bypassed
+    }
+}
+
+IXT_tikras_reprisal = {
+    if = {
+        limit = { IXT_yun_tal_active = yes }
+        set_temp_variable = { IXT_vigilance_delta = 25 }
+        IXT_tikras_record = yes
+        set_country_flag = IXT_tikras_razed
+    }
+}
+
+IXT_tikras_record = {
+    clr_country_flag = IXT_tikras_withdrawn
+    clr_country_flag = IXT_tikras_compensated
+    clr_country_flag = IXT_tikras_bypassed
+    clr_country_flag = IXT_tikras_razed
+    set_country_flag = IXT_tikras_report_ready
+    IXT_change_vigilance = yes
+}
+
+IXT_close_inner_routes_effect = {
+    set_country_flag = IXT_gate_closed
+    set_country_flag = IXT_wardens_mandate
+    IXT_close_city_access = yes
+}
+
+IXT_enforce_crackdown = {
+    set_country_flag = IXT_crackdown_enforced
+    add_political_power = -25
+    add_stability = -0.06
+    add_ideas = IXT_restricted_council
+    IXT_close_inner_routes_effect = yes
+    set_temp_variable = { IXT_vigilance_delta = -10 }
+    IXT_change_vigilance = yes
+    country_event = { id = IXT_yun_tal.2 }
+    if = {
+        limit = { IXT_can_hold_final_hearing = yes }
+        IXT_close_final_hearing = yes
+    }
+}
+
+IXT_open_challenge = {
+    if = {
+        limit = { IXT_petitions_available = yes has_country_flag = IXT_prefectural_backing }
+        set_country_flag = IXT_challenge_pending
+        clr_country_flag = IXT_challenge_withdrawn
+        clr_country_flag = IXT_accord_rejected
+        country_event = { id = IXT_yun_tal.3 }
+        activate_mission = IXT_final_hearing
+    }
+}
+
+IXT_cancel_challenge = {
+    clr_country_flag = IXT_challenge_pending
+    clr_country_flag = IXT_split_offer
+    IXT_end_accord_vote = yes
+}
+
+IXT_end_accord_vote = {
+    clr_country_flag = IXT_guardian_signed
+    clr_country_flag = IXT_accord_vote_pending
+}
+
+IXT_present_accord = {
+    if = {
+        limit = { IXT_can_present_accord = yes }
+        set_country_flag = IXT_accord_vote_pending
+        country_event = { id = IXT_yun_tal.4 }
+    }
+}
+
+IXT_reject_accord = {
+    if = {
+        limit = {
+            IXT_can_hold_final_hearing = yes
+            has_country_flag = IXT_accord_vote_pending
+        }
+        set_country_flag = IXT_accord_rejected
+    }
+    IXT_end_accord_vote = yes
+}
+
+IXT_withdraw_qiyana = {
+    IXT_cancel_challenge = yes
+    clr_country_flag = IXT_prefectural_backing
+    set_country_flag = IXT_challenge_withdrawn
+    set_temp_variable = { IXT_vigilance_delta = -10 }
+    IXT_change_vigilance = yes
+    if = {
+        limit = { has_active_mission = IXT_final_hearing }
+        remove_mission = IXT_final_hearing
+    }
+}
+
+IXT_close_final_hearing = {
+    if = {
+        limit = { IXT_can_hold_final_hearing = yes }
+        if = {
+            limit = { IXT_can_split = yes }
+            set_country_flag = IXT_split_offer
+            IXT_end_accord_vote = yes
+            if = {
+                limit = { has_active_mission = IXT_final_hearing }
+                remove_mission = IXT_final_hearing
+            }
+            country_event = { id = IXT_yun_tal.6 }
+        }
+        else = {
+            IXT_withdraw_qiyana = yes
+            country_event = { id = IXT_yun_tal.7 }
+        }
+    }
+}
+
+IXT_finish_crisis = {
+    set_country_flag = IXT_crisis_resolved
+    clr_country_flag = IXT_vigilance_active
+    clr_country_flag = IXT_war_active
+    clr_country_flag = IXT_prefectural_backing
+    clr_country_flag = IXT_petitions_open
+    IXT_cancel_challenge = yes
+    remove_ideas = IXT_restricted_council
+    remove_ideas = IXT_warden_defence
+    if = {
+        limit = { has_active_mission = IXT_final_hearing }
+        remove_mission = IXT_final_hearing
+    }
+    if = {
+        limit = { has_active_mission = IXT_crackdown_warning }
+        remove_mission = IXT_crackdown_warning
+    }
+}
+
+IXT_accept_accord = {
+    if = {
+        limit = { IXT_can_ratify_accord = yes has_country_flag = IXT_guardian_signed }
+        IXT_finish_crisis = yes
+        set_country_flag = IXT_accord_ratified
+        clr_country_flag = IXT_gate_closed
+        add_ideas = IXT_yun_tal_settlement
+        add_stability = 0.04
+    }
+}
+
+IXT_confirm_isolation = {
+    if = {
+        limit = { NOT = { has_country_flag = IXT_isolation_reasserted } }
+        IXT_finish_crisis = yes
+        set_country_flag = IXT_isolation_reasserted
+        IXT_close_inner_routes_effect = yes
+        IXT_install_skarner = yes
+        add_ideas = IXT_sealed_arcologies
+    }
+}
+
+IXT_confirm_qiyana = {
+    if = {
+        limit = { NOT = { has_country_flag = IXT_qiyana_in_power } }
+        IXT_finish_crisis = yes
+        set_country_flag = IXT_qiyana_in_power
+        IXT_install_qiyana = yes
+    }
+}
+
+IXT_install_qiyana = {
+    promote_character = { character = IXT_qiyana ideology = axiomata }
+    set_politics = { ruling_party = mages elections_allowed = no }
+}
+
+IXT_install_skarner = {
+    promote_character = { character = IXT_skarner ideology = axiomata }
+    set_politics = { ruling_party = mages elections_allowed = no }
+}
+
+IXT_request_kumangra_route = {
+    if = {
+        limit = { IXT_kumangra_route_available = yes }
+        set_country_flag = IXT_kumangra_route_pending
+        KUM = { country_event = { id = IXT_yun_tal.9 } }
+    }
+    else = {
+        army_experience = 3
+        custom_effect_tooltip = IXT_domestic_route_tt
+    }
+}
+
+IXT_receive_domestic_route = {
+    if = {
+        limit = { has_country_flag = IXT_kumangra_route_pending }
+        clr_country_flag = IXT_kumangra_route_pending
+        army_experience = 3
+        country_event = { id = IXT_yun_tal.11 }
+    }
+}

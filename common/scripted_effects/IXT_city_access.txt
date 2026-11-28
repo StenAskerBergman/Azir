@@ -1,0 +1,49 @@
+# Called from IXT when it closes the gate. The cities own their pending offers
+# and agreements. Retire those records before notifying the negotiators.
+IXT_close_city_access = {
+    if = {
+        limit = {
+            country_exists = PLT
+            PLT = {
+                OR = {
+                    has_country_flag = PIL_ix_survey_pending
+                    has_country_flag = PIL_ix_survey_agreement
+                    has_decision = PIL_study_kumungu_designs
+                }
+            }
+        }
+        PLT = {
+            clr_country_flag = PIL_ix_survey_pending
+            clr_country_flag = PIL_ix_survey_accepted
+            PIL_end_ix_survey_agreement = yes
+            country_event = { id = PIL_regional.5 }
+        }
+    }
+    if = {
+        limit = {
+            country_exists = ZAU
+            ZAU = {
+                OR = {
+                    has_country_flag = ZAU_ixt_offer_pending
+                    has_country_flag = ZAU_ixt_agreement
+                    has_country_flag = ZAU_ixt_delivery_complete
+                    has_active_mission = ZAU_ixt_delivery
+                }
+            }
+        }
+        ZAU = {
+            clr_country_flag = ZAU_ixt_offer_pending
+            clr_country_flag = ZAU_ixt_reply_accepted
+            ZAU_clear_ixt_agreement = yes
+            if = {
+                limit = { has_active_mission = ZAU_ixt_delivery }
+                remove_mission = ZAU_ixt_delivery
+            }
+            country_event = { id = ZAU_regional.5 }
+        }
+    }
+    if = {
+        limit = { has_idea = ZAU_ixt_filtration_service }
+        remove_ideas = ZAU_ixt_filtration_service
+    }
+}

@@ -1,0 +1,89 @@
+IXT_yun_tal_active = {
+    tag = IXT
+    original_tag = IXT
+    has_country_flag = IXT_vigilance_active
+    has_civil_war = no
+}
+
+IXT_petitions_available = {
+    IXT_yun_tal_active = yes
+    has_country_flag = IXT_petitions_open
+    is_subject = no
+    NOT = { has_country_flag = IXT_split_offer }
+}
+
+IXT_vigilance_low = { check_variable = { IXT_vigilance < 35 } }
+IXT_vigilance_high = { check_variable = { IXT_vigilance > 64 } }
+
+IXT_can_organize_prefectures = {
+    IXT_petitions_available = yes
+    OR = {
+        IXT_vigilance_low = yes
+        has_country_flag = IXT_crackdown_enforced
+    }
+}
+
+IXT_can_hold_final_hearing = {
+    IXT_petitions_available = yes
+    has_country_flag = IXT_challenge_pending
+    has_country_flag = IXT_prefectural_backing
+}
+
+IXT_can_ratify_accord = {
+    IXT_can_hold_final_hearing = yes
+    has_active_mission = IXT_final_hearing
+    IXT_vigilance_high = no
+    has_stability > 0.40
+}
+
+IXT_can_present_accord = {
+    IXT_can_ratify_accord = yes
+    OR = {
+        has_country_flag = IXT_accord_terms_prepared
+        has_completed_focus = IXT_ratify_yun_tal_accord
+    }
+    NOT = { has_country_flag = IXT_accord_vote_pending }
+    NOT = { has_country_flag = IXT_accord_rejected }
+}
+
+# The state groups model the mandates won in the campaign, not canonical borders.
+IXT_prefectural_side_state = {
+    OR = {
+        state = 36
+        state = 37
+        state = 39
+        state = 40
+        state = 41
+        state = 42
+        state = 43
+    }
+}
+
+IXT_split_state_available = {
+    is_owned_by = IXT
+    is_fully_controlled_by = IXT
+    is_core_of = IXT
+}
+
+IXT_can_prepare_peacetime_challenge = {
+    is_subject = no
+    has_war = no
+    num_divisions > 5
+    34 = { IXT_split_state_available = yes }
+    35 = { IXT_split_state_available = yes }
+    39 = { IXT_split_state_available = yes }
+    40 = { IXT_split_state_available = yes }
+}
+
+IXT_can_split = {
+    IXT_yun_tal_active = yes
+    has_country_flag = IXT_challenge_pending
+    has_country_flag = IXT_prefectural_backing
+    IXT_can_prepare_peacetime_challenge = yes
+}
+
+IXT_kumangra_route_available = {
+    country_exists = KUM
+    NOT = { has_war_with = KUM }
+    31 = { is_owned_and_controlled_by = KUM }
+}

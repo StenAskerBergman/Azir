@@ -1,0 +1,63 @@
+on_actions = {
+    on_weekly_IXT = {
+        effect = {
+            if = {
+                limit = {
+                    IXT_petitions_available = yes
+                    IXT_vigilance_high = yes
+                    NOT = { has_country_flag = IXT_crackdown_enforced }
+                    NOT = { has_active_mission = IXT_crackdown_warning }
+                }
+                activate_mission = IXT_crackdown_warning
+                country_event = { id = IXT_yun_tal.1 }
+            }
+            if = {
+                limit = {
+                    has_country_flag = IXT_kumangra_route_pending
+                    IXT_kumangra_route_available = no
+                }
+                IXT_receive_domestic_route = yes
+            }
+        }
+    }
+
+    on_civil_war_end = {
+        effect = {
+            if = {
+                limit = {
+                    original_tag = IXT
+                    has_country_flag = IXT_war_active
+                    FROM = { original_tag = IXT }
+                }
+                IXT_resolve_civil_war = yes
+            }
+        }
+    }
+
+    # Recover only after both seats are held and the opposing camp is gone.
+    on_weekly = {
+        effect = {
+            35 = {
+                owner = {
+                    if = {
+                        limit = {
+                            original_tag = IXT
+                            has_country_flag = IXT_war_active
+                            has_civil_war = no
+                            controls_state = 35
+                            owns_state = 40
+                            controls_state = 40
+                            NOT = {
+                                any_other_country = {
+                                    original_tag = IXT
+                                    has_country_flag = IXT_war_active
+                                }
+                            }
+                        }
+                        IXT_resolve_civil_war = yes
+                    }
+                }
+            }
+        }
+    }
+}
