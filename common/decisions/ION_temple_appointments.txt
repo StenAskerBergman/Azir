@@ -1,0 +1,89 @@
+ION_temple_appointments = {
+	ION_temple_commission_shen_escorts = {
+		icon = generic_political_discourse
+		cost = 30
+		fire_only_once = no
+		visible = {
+			has_character = ION_shen
+			NOT = { has_country_flag = ION_temple_shen_escort_commission }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ION_temple_shen_escort_terms_tt
+				ION_temple_shen_escort_terms = yes
+			}
+		}
+		complete_effect = {
+			set_country_flag = ION_temple_shen_escort_commission
+			add_corps_commander_role = {
+				character = ION_shen
+				skill = 3
+				attack_skill = 2
+				defense_skill = 4
+				planning_skill = 4
+				logistics_skill = 2
+				traits = { organizer }
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	ION_temple_appoint_kennen = {
+		icon = generic_political_discourse
+		cost = 40
+		visible = { NOT = { has_character = ION_kennen } }
+		available = {
+			ION_campaign_council_seated = yes
+			custom_trigger_tooltip = {
+				tooltip = ION_temple_kennen_terms_tt
+				ION_orders_groves_kinkou_site = yes
+				has_country_flag = ION_orders_groves_wards_active
+				OR = {
+					has_idea = ION_orders_groves_joint_watch
+					has_country_flag = ION_spirit_road_twilight_joint_custody
+				}
+			}
+		}
+		complete_effect = {
+			recruit_character = ION_kennen
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ION_temple_invite_wukong = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { NOT = { has_character = ION_wukong } }
+		available = {
+			ION_campaign_council_seated = yes
+			custom_trigger_tooltip = {
+				tooltip = ION_temple_wukong_terms_tt
+				ION_orders_groves_wuju_site = yes
+				has_country_flag = ION_orders_groves_wuju_school_active
+				has_character = ION_master_yi
+			}
+		}
+		complete_effect = {
+			recruit_character = ION_wukong
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ION_temple_invite_lee_sin = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { NOT = { has_character = ION_lee_sin } }
+		available = {
+			ION_campaign_council_seated = yes
+			custom_trigger_tooltip = {
+				tooltip = ION_temple_lee_sin_terms_tt
+				71 = { is_owned_by = ION is_controlled_by = ION }
+				has_completed_focus = ION_spirit_road_open_the_waystations
+			}
+		}
+		complete_effect = {
+			recruit_character = ION_lee_sin
+		}
+		ai_will_do = { factor = 3 }
+	}
+}

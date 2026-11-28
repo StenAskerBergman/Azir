@@ -1,0 +1,23 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = ION }
+				ION = { if = { limit = { original_tag = ION has_civil_war = no } ION_roster_initialize = yes } }
+			}
+		}
+	}
+	on_weekly_ION = {
+		effect = {
+			if = {
+				limit = { ION_campaign_country = yes NOT = { has_country_flag = ION_roster_updated } }
+				ION_roster_initialize = yes
+			}
+			if = {
+				limit = { ION_campaign_country = yes has_government = mages has_country_flag = ION_zed_executive NOT = { ION_orders_groves_shadow_service_terms = yes } }
+				clr_country_flag = ION_zed_executive
+				ION_roster_install_shaito = yes
+			}
+		}
+	}
+}

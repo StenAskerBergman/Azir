@@ -1,0 +1,143 @@
+add_namespace = ionia_visiting_champions
+
+country_event = {
+	id = ionia_visiting_champions.1
+	title = ionia_visiting_champions.1.t
+	desc = ionia_visiting_champions.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = ionia_visiting_champions.1.a
+		trigger = { ION_campaign_council_seated = yes }
+		set_country_flag = ION_visiting_riven_protection
+		add_stability = 0.01
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ionia_visiting_champions.1.b
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = ionia_visiting_champions.2
+	title = ionia_visiting_champions.2.t
+	desc = ionia_visiting_champions.2.d
+	is_triggered_only = yes
+
+	option = {
+		name = ionia_visiting_champions.2.a
+		trigger = {
+			ION_campaign_council_seated = yes
+			NOT = { has_character = ION_riven }
+		}
+		recruit_character = ION_riven
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ionia_visiting_champions.2.b
+		trigger = { ION_campaign_council_seated = yes }
+		army_experience = 15
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ionia_visiting_champions.2.c
+		trigger = { NOT = { ION_campaign_council_seated = yes } }
+	}
+}
+
+country_event = {
+	id = ionia_visiting_champions.3
+	title = ionia_visiting_champions.3.t
+	desc = ionia_visiting_champions.3.d
+	is_triggered_only = yes
+
+	option = {
+		name = ionia_visiting_champions.3.a
+		trigger = {
+			tag = DEM
+			ION = {
+				ION_visiting_xin_zhao_terms = yes
+				has_country_flag = ION_visiting_xin_zhao_pending
+			}
+		}
+		ION = {
+			set_country_flag = ION_visiting_xin_zhao_approved
+			country_event = { id = ionia_visiting_champions.4 }
+		}
+		ai_chance = {
+			factor = 3
+			modifier = { factor = 0.2 has_war = yes }
+		}
+	}
+	option = {
+		name = ionia_visiting_champions.3.b
+		if = {
+			limit = { ION = { has_country_flag = ION_visiting_xin_zhao_pending } }
+			ION = { country_event = { id = ionia_visiting_champions.5 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = ionia_visiting_champions.4
+	title = ionia_visiting_champions.4.t
+	desc = ionia_visiting_champions.4.d
+	is_triggered_only = yes
+
+	option = {
+		name = ionia_visiting_champions.4.a
+		trigger = {
+			has_country_flag = ION_visiting_xin_zhao_pending
+			ION_visiting_xin_zhao_terms = yes
+		}
+		clr_country_flag = ION_visiting_xin_zhao_pending
+		add_timed_idea = { idea = ION_visiting_xin_zhao_instruction days = 120 }
+	}
+	option = {
+		name = ionia_visiting_champions.4.b
+		trigger = {
+			NAND = {
+				has_country_flag = ION_visiting_xin_zhao_pending
+				ION_visiting_xin_zhao_terms = yes
+			}
+		}
+		clr_country_flag = ION_visiting_xin_zhao_pending
+	}
+}
+
+country_event = {
+	id = ionia_visiting_champions.5
+	title = ionia_visiting_champions.5.t
+	desc = ionia_visiting_champions.5.d
+	is_triggered_only = yes
+
+	immediate = { clr_country_flag = ION_visiting_xin_zhao_pending }
+	option = { name = ionia_visiting_champions.5.a }
+}
+
+country_event = {
+	id = ionia_visiting_champions.6
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = ION_visiting_xin_zhao_pending
+				NOT = { has_country_flag = ION_visiting_xin_zhao_approved }
+			}
+			country_event = { id = ionia_visiting_champions.7 }
+		}
+	}
+}
+
+country_event = {
+	id = ionia_visiting_champions.7
+	title = ionia_visiting_champions.7.t
+	desc = ionia_visiting_champions.7.d
+	is_triggered_only = yes
+
+	immediate = { clr_country_flag = ION_visiting_xin_zhao_pending }
+	option = { name = ionia_visiting_champions.7.a }
+}

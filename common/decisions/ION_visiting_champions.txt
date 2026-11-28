@@ -1,0 +1,45 @@
+ION_spirit_road_category = {
+	ION_visiting_riven_testimony = {
+		visible = {
+			has_country_flag = ION_spirit_road_blades_hearing
+			NOT = { has_country_flag = ION_visiting_riven_hearing_started }
+		}
+		available = { ION_campaign_council_seated = yes }
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = ION_visiting_riven_hearing_started
+			country_event = { id = ionia_visiting_champions.1 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	ION_visiting_riven_service = {
+		visible = {
+			has_country_flag = ION_visiting_riven_protection
+			has_country_flag = ION_constitution_ratified
+		}
+		available = { ION_campaign_council_seated = yes }
+		cost = 30
+		fire_only_once = yes
+		complete_effect = { country_event = { id = ionia_visiting_champions.2 } }
+		ai_will_do = { factor = 2 }
+	}
+
+	ION_visiting_request_xin_zhao = {
+		visible = {
+			has_country_flag = ION_spirit_road_twilight_joint_custody
+			NOT = { has_country_flag = ION_visiting_xin_zhao_requested }
+		}
+		available = { ION_visiting_xin_zhao_terms = yes }
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = ION_visiting_xin_zhao_requested
+			set_country_flag = ION_visiting_xin_zhao_pending
+			DEM = { country_event = { id = ionia_visiting_champions.3 } }
+			country_event = { id = ionia_visiting_champions.6 days = 45 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+}

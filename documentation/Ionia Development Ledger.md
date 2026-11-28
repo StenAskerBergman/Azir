@@ -1,8 +1,24 @@
 # Ionia development ledger
 
-28 November 2026 · Architecture for review · 990.1.1.12
+28 November 2026 · Approved architecture and playable opening · 990.1.1.12
 
 ## Implementation record · 28 November 2026
+
+### The Epool Undertaking
+
+The author approved the architecture and requested a fresh Bahrl opening. The new chapter uses the Epool crossing, witness testimony and a civilian seal. A signed seal opens local shelter stores. The quartermasters can take the names even at peace, giving Ionia an immediate reserve and leaving Bahrl with an enforceable grievance. A 10-day restitution process restores consent and keeps the breach in the record. The inland route and chapter review continue when the seal is declined. The established NIO or NOX reply controls only the crossing. The earlier opening events, decisions and prose have been retired. The downstream hearing and market-road IDs remain valid. [The Epool Undertaking](<ION Bahrl Opening.md>)
+
+The 16 local council, levy and Bahrl focuses now take 14–28 days. The scoped graph check found 58 Ionian focuses and no node collisions with the new opening. The scripted checks covered the peace-time seizure, duplicate handling, interruption refund and restitution retry. Normal progression, native option display and reload remain to be verified.
+
+### Playable character roster
+
+Ionia now recruits Irelia and Karma in the 990 country history. Irelia keeps the inherited starting leadership and can command an army. Karma can be hired as a political adviser. The Provincial Compact seats Karma, the Joint Assembly keeps Irelia in office, the National Mandate seats Shaito, and the Covenant of the Groves seats Xayah after the Hills agreement. The Shadow route can appoint Zed under the National Mandate and returns the office to Shaito if cooperation ends. The offices for Shaito, Xayah and Zed are alternate campaign outcomes. [Karma](https://universe.leagueoflegends.com/en_US/story/champion/karma/) · [Navori Conspirator art](https://dd.b.pvp.net/latest/set1/en_us/img/cards/01IO044-full.png) · [Xayah](https://universe.leagueoflegends.com/en_US/story/champion/xayah/) · [Zed](https://universe.leagueoflegends.com/en_US/story/champion/zed/)
+
+The Ionian Appointments category recruits Shen and Rakan as advisers, and Zed, Xayah, Akali, Master Yi, Kayn and Yasuo as assignable commanders when their route permits service. The colony can hire Kalan if it owns and controls Fae'lor. He keeps his state governorship. Irelia retains her existing portrait. The other Ionian appointments use local portraits made from Riot's default character art and the Navori Conspirator card. Kalan uses the game's generic portrait.
+
+Temple Appointments adds Kennen as a field marshal, Wukong as a Wuju corps commander, and Lee Sin as a defensive Army Chief. It can commission Shen to command ward escorts while the joint watch and wards are active. His army commission withdraws when those terms cease. Riven can give testimony and accept a corps command or train watch volunteers after ratification. Xin Zhao's temporary instruction mission requires Demacian agreement and ongoing cooperation with the Kinkou. He keeps his Demacian posting. The local ION roster contains 15 recruitable characters. Portrait DDS files added for character roles are kept in the local graphics tree. [Appointment outcomes and tests](<ION Bahrl Opening.md>) · [Visiting champions](ION_visiting_champions.md)
+
+Verify a fresh ION game by assigning Irelia to an army and locating Karma in the political adviser picker. Branch from a save before constitutional ratification to check Karma, Irelia, Shaito and Xayah in the political panel. Complete the public or covert Shadow charter, recruit Zed in Decisions, and check his army command and the optional executive appointment. A save reload must preserve the appointed leader and each recruited officer. The already-running PT-035 session preceded the roster changes.
 
 This section records the production build following the architecture checkpoint. The visual graph below describes the proposal reviewed in the companion Ionia chat.
 

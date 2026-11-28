@@ -1,0 +1,65 @@
+ION_roster_install_karma = {
+	if = {
+		limit = { NOT = { has_character = ION_karma } }
+		recruit_character = ION_karma
+	}
+	promote_character = { character = ION_karma ideology = spiritualGuidance }
+}
+
+ION_roster_install_irelia = {
+	promote_character = { character = ION_irelia ideology = spiritualGuidance }
+}
+
+ION_roster_install_shaito = {
+	if = {
+		limit = { NOT = { has_character = ION_shaito } }
+		recruit_character = ION_shaito
+	}
+	promote_character = { character = ION_shaito ideology = spiritualGuidance }
+}
+
+ION_roster_install_xayah = {
+	if = {
+		limit = { NOT = { has_character = ION_xayah } }
+		recruit_character = ION_xayah
+	}
+	promote_character = { character = ION_xayah ideology = spiritualGuidance }
+}
+
+ION_roster_initialize = {
+	if = {
+		limit = { NOT = { has_character = ION_irelia } }
+		recruit_character = ION_irelia
+	}
+	if = {
+		limit = { NOT = { has_character = ION_karma } }
+		recruit_character = ION_karma
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ION_roster_updated } }
+		set_country_flag = ION_roster_updated
+		if = {
+			limit = { has_government = mages }
+			if = {
+				limit = { has_country_flag = ION_constitution_compact }
+				ION_roster_install_karma = yes
+			}
+			else_if = {
+				limit = { has_country_flag = ION_constitution_assembly }
+				ION_roster_install_irelia = yes
+			}
+			else_if = {
+				limit = { has_country_flag = ION_constitution_mandate }
+				ION_roster_install_shaito = yes
+			}
+			else_if = {
+				limit = { has_country_flag = ION_constitution_vastayan }
+				ION_roster_install_xayah = yes
+			}
+			else_if = {
+				limit = { has_country_leader = { name = "Irelia" } }
+				ION_roster_install_irelia = yes
+			}
+		}
+	}
+}
