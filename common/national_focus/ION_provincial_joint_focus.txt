@@ -1,0 +1,84 @@
+shared_focus = {
+	id = ION_provinces_joint_root
+	icon = GFX_goal_generic_military_sphere
+	x = 12
+	y = 0
+	cost = 4
+	available = { ION_pj_joint_available = yes }
+	bypass = { ION_pj_charter_already_ratified = yes }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 4 }
+	completion_reward = {
+		add_political_power = 40
+		add_stability = 0.03
+	}
+}
+
+joint_focus = {
+	id = ION_pj_connect_the_watchposts
+	icon = GFX_goal_generic_defence
+	prerequisite = { focus = ION_provinces_joint_root }
+	x = -2
+	y = 1
+	relative_position_id = ION_provinces_joint_root
+	cost = 3
+	available = { ION_pj_joint_available = yes }
+	joint_trigger = { ION_pj_joint_available = yes }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 3 }
+	completion_reward = {
+		add_timed_idea = { idea = ION_pj_watch_network days = 180 }
+	}
+}
+
+joint_focus = {
+	id = ION_pj_open_the_provincial_roads
+	icon = GFX_goal_generic_construct_infrastructure
+	prerequisite = { focus = ION_provinces_joint_root }
+	x = 2
+	y = 1
+	relative_position_id = ION_provinces_joint_root
+	cost = 3
+	available = { ION_pj_joint_available = yes }
+	joint_trigger = { ION_pj_joint_available = yes }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 3 }
+	completion_reward = {
+		capital_scope = {
+			if = {
+				limit = {
+					is_owned_and_controlled_by = PREV
+					free_building_slots = { building = infrastructure size > 0 }
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+}
+
+joint_focus = {
+	id = ION_pj_joint_field_exercises
+	icon = GFX_goal_generic_army_doctrines
+	prerequisite = { focus = ION_pj_connect_the_watchposts }
+	prerequisite = { focus = ION_pj_open_the_provincial_roads }
+	x = 0
+	y = 2
+	relative_position_id = ION_provinces_joint_root
+	cost = 4
+	available = { ION_pj_joint_available = yes }
+	joint_trigger = { ION_pj_joint_available = yes }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 3 }
+	completion_reward = {
+		army_experience = 15
+		add_command_power = 10
+	}
+}

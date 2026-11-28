@@ -1,0 +1,26 @@
+BHL_province_local_council = {
+	tag = BHL
+	original_tag = BHL
+	has_capitulated = no
+	has_civil_war = no
+	66 = { is_owned_and_controlled_by = BHL }
+}
+
+BHL_province_passage_eligible = {
+	country_exists = BHL
+	country_exists = NIO
+	68 = { is_owned_and_controlled_by = NIO }
+	BHL = {
+		BHL_province_local_council = yes
+		has_idea = BHL_province_shelter_network
+		NOT = { has_war_with = NIO }
+		NOT = { has_war_with = NOX }
+	}
+	NIO = { NIO_coast_government = yes }
+}
+
+BHL_province_passage_acceptance_valid = {
+	tag = NIO
+	BHL_province_passage_eligible = yes
+	BHL = { has_country_flag = BHL_province_passage_pending }
+}

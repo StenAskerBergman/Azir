@@ -1,0 +1,113 @@
+ION_pj_is_province = {
+	OR = { tag = ION tag = BHL tag = SXN }
+}
+
+ION_pj_province_ready = {
+	ION_pj_is_province = yes
+	is_subject = no
+	has_capitulated = no
+	has_civil_war = no
+	OR = {
+		has_country_flag = ION_province_defensive_charter
+		has_country_flag = ION_province_command_charter
+	}
+	NOT = {
+		AND = {
+			has_country_flag = ION_province_defensive_charter
+			has_country_flag = ION_province_command_charter
+		}
+	}
+}
+
+ION_pj_charter_matches_prev = {
+	OR = {
+		AND = {
+			has_country_flag = ION_province_defensive_charter
+			PREV = { has_country_flag = ION_province_defensive_charter }
+		}
+		AND = {
+			has_country_flag = ION_province_command_charter
+			PREV = { has_country_flag = ION_province_command_charter }
+		}
+	}
+}
+
+ION_pj_is_faction_founder = {
+	ION_pj_is_province = yes
+	has_country_flag = ION_pj_founded_faction
+	is_in_faction = yes
+}
+
+ION_pj_is_member = {
+	ION_pj_province_ready = yes
+	is_in_faction = yes
+	has_country_flag = ION_pj_admitted_to_faction
+	OR = {
+		ION_pj_is_faction_founder = yes
+		ION = { ION_pj_is_faction_founder = yes is_in_faction_with = PREV }
+		BHL = { ION_pj_is_faction_founder = yes is_in_faction_with = PREV }
+		SXN = { ION_pj_is_faction_founder = yes is_in_faction_with = PREV }
+	}
+}
+
+ION_pj_eligible_partner = {
+	NOT = { tag = PREV }
+	is_in_faction_with = PREV
+	ION_pj_is_member = yes
+	ION_pj_charter_matches_prev = yes
+}
+
+ION_pj_joint_available = {
+	custom_trigger_tooltip = {
+		tooltip = ION_pj_two_provinces_required_tt
+		ION_pj_is_member = yes
+		OR = {
+			ION = { ION_pj_eligible_partner = yes }
+			BHL = { ION_pj_eligible_partner = yes }
+			SXN = { ION_pj_eligible_partner = yes }
+		}
+	}
+}
+
+ION_pj_partner_ratified = {
+	ION_pj_eligible_partner = yes
+	has_completed_focus = ION_provinces_joint_root
+}
+
+ION_pj_charter_already_ratified = {
+	ION_pj_is_member = yes
+	OR = {
+		ION = { ION_pj_partner_ratified = yes }
+		BHL = { ION_pj_partner_ratified = yes }
+		SXN = { ION_pj_partner_ratified = yes }
+	}
+}
+
+ION_pj_can_invite = {
+	ION_pj_province_ready = yes
+	OR = {
+		is_in_faction = no
+		AND = {
+			is_faction_leader = yes
+			ION_pj_is_member = yes
+		}
+	}
+}
+
+# Current country is the recipient. PREV is the sender.
+ION_pj_invitation_target_ready = {
+	NOT = { tag = PREV }
+	ION_pj_province_ready = yes
+	is_in_faction = no
+	ION_pj_charter_matches_prev = yes
+	NOT = { has_war_with = PREV }
+	PREV = {
+		ION_pj_can_invite = yes
+		if = {
+			limit = { is_in_faction = yes }
+			NOT = {
+				any_allied_country = { has_war_with = PREV.PREV }
+			}
+		}
+	}
+}

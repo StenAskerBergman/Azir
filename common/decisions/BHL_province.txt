@@ -1,0 +1,77 @@
+BHL_province_stewardship = {
+	BHL_province_propose_civilian_passage = {
+		icon = generic_political_discourse
+		cost = 15
+		fire_only_once = yes
+		visible = { country_exists = NIO }
+		available = { BHL_province_passage_eligible = yes }
+		complete_effect = {
+			set_country_flag = BHL_province_passage_pending
+			NIO = { country_event = { id = BHL_province.1 } }
+			country_event = { id = BHL_province.2 days = 30 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	BHL_province_requisition_register = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		fire_only_once = yes
+		visible = { has_country_flag = ION_province_command_charter }
+		available = {
+			BHL_province_local_council = yes
+			has_idea = BHL_province_shelter_network
+		}
+		complete_effect = {
+			set_country_flag = BHL_province_register_breached
+			set_country_flag = BHL_province_register_taken
+			remove_ideas = BHL_province_shelter_network
+			add_ideas = BHL_province_shuttered_halls
+			add_manpower = 600
+			add_command_power = 10
+			add_stability = -0.04
+		}
+		ai_will_do = {
+			factor = 0.5
+			modifier = { factor = 0 has_defensive_war = no }
+			modifier = { factor = 0 NOT = { surrender_progress > 0.2 } }
+		}
+	}
+
+	BHL_province_restore_register = {
+		icon = generic_political_discourse
+		cost = 30
+		days_remove = 10
+		fire_only_once = no
+		visible = { has_country_flag = BHL_province_register_breached }
+		available = {
+			BHL_province_local_council = yes
+			NOT = { has_country_flag = BHL_province_restitution_pending }
+		}
+		complete_effect = { set_country_flag = BHL_province_restitution_pending }
+		cancel_trigger = { NOT = { BHL_province_local_council = yes } }
+		cancel_effect = {
+			if = {
+				limit = { has_country_flag = BHL_province_restitution_pending }
+				clr_country_flag = BHL_province_restitution_pending
+				add_political_power = 30
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_country_flag = BHL_province_restitution_pending }
+				clr_country_flag = BHL_province_restitution_pending
+				if = {
+					limit = { BHL_province_local_council = yes }
+					clr_country_flag = BHL_province_register_breached
+					set_country_flag = BHL_province_register_restitution
+					remove_ideas = BHL_province_shuttered_halls
+					add_ideas = BHL_province_shelter_network
+					add_stability = 0.02
+				}
+				else = { add_political_power = 30 }
+			}
+		}
+		ai_will_do = { factor = 4 }
+	}
+}

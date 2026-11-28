@@ -1,0 +1,82 @@
+add_namespace = ION_provincial_joint
+
+country_event = {
+	id = ION_provincial_joint.1
+	title = ION_pj_invitation_title
+	desc = ION_pj_invitation_desc
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	timeout_days = 14
+
+	option = {
+		name = ION_pj_invitation_decline
+		ai_chance = { base = 5 }
+		clr_country_flag = ION_pj_invitation_pending
+		FROM = {
+			clr_country_flag = ION_pj_invitation_pending
+			country_event = { id = ION_provincial_joint.3 }
+		}
+	}
+
+	option = {
+		name = ION_pj_invitation_accept
+		trigger = { FROM = { ROOT = { ION_pj_invitation_target_ready = yes } } }
+		ai_chance = { base = 95 }
+
+		clr_country_flag = ION_pj_invitation_pending
+		FROM = {
+			clr_country_flag = ION_pj_invitation_pending
+			if = {
+				limit = { ROOT = { ION_pj_invitation_target_ready = yes } }
+				if = {
+					limit = { is_in_faction = no }
+					if = {
+						limit = { has_country_flag = ION_province_defensive_charter }
+						create_faction = ION_pj_defensive_faction_name
+					}
+					else = { create_faction = ION_pj_command_faction_name }
+					if = {
+						limit = { is_faction_leader = yes }
+						set_country_flag = ION_pj_founded_faction
+						set_country_flag = ION_pj_admitted_to_faction
+					}
+				}
+				if = {
+					limit = { is_faction_leader = yes ION_pj_is_member = yes }
+					add_to_faction = ROOT
+				}
+			}
+		}
+		if = {
+			limit = { is_in_faction_with = FROM }
+			set_country_flag = ION_pj_admitted_to_faction
+			if = {
+				limit = {
+					NOT = { has_completed_focus = ION_provinces_joint_root }
+					ION_pj_charter_already_ratified = yes
+				}
+				complete_national_focus = ION_provinces_joint_root
+			}
+			FROM = { country_event = { id = ION_provincial_joint.2 } }
+		}
+		else = { FROM = { country_event = { id = ION_provincial_joint.3 } } }
+	}
+}
+
+country_event = {
+	id = ION_provincial_joint.2
+	title = ION_pj_success_title
+	desc = ION_pj_success_desc
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = ION_pj_close_response }
+}
+
+country_event = {
+	id = ION_provincial_joint.3
+	title = ION_pj_no_agreement_title
+	desc = ION_pj_no_agreement_desc
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = ION_pj_close_response }
+}

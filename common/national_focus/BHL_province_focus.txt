@@ -1,0 +1,124 @@
+focus_tree = {
+	id = BHL_province_focus
+	country = {
+		factor = 0
+		modifier = { add = 60 tag = BHL }
+	}
+	reset_on_civilwar = no
+	initial_show_position = { focus = BHL_province_council }
+	continuous_focus_position = { x = 0 y = 950 }
+	shared_focus = ION_provinces_joint_root
+
+	focus = {
+		id = BHL_province_council
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 0
+		cost = 2
+		available = { BHL_province_local_council = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 35
+			66 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = BHL_province_open_shelters
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = BHL_province_council }
+		x = 4
+		y = 1
+		cost = 3
+		available = { BHL_province_local_council = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			66 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = BHL_province_civilian_register
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = BHL_province_open_shelters }
+		x = 4
+		y = 2
+		cost = 2
+		available = { BHL_province_local_council = yes }
+		completion_reward = {
+			add_ideas = BHL_province_shelter_network
+			custom_effect_tooltip = BHL_province_passage_decision_tt
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = BHL_province_defensive_charter
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = BHL_province_civilian_register }
+		mutually_exclusive = { focus = BHL_province_command_charter }
+		x = 2
+		y = 3
+		cost = 3
+		available = { BHL_province_local_council = yes }
+		completion_reward = {
+			set_country_flag = ION_province_defensive_charter
+			add_stability = 0.04
+			add_war_support = 0.02
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BHL_province_command_charter
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = BHL_province_civilian_register }
+		mutually_exclusive = { focus = BHL_province_defensive_charter }
+		x = 6
+		y = 3
+		cost = 3
+		available = { BHL_province_local_council = yes }
+		completion_reward = {
+			set_country_flag = ION_province_command_charter
+			add_command_power = 20
+			army_experience = 12
+			custom_effect_tooltip = BHL_province_breach_decision_tt
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 2 has_defensive_war = yes }
+		}
+	}
+
+	focus = {
+		id = BHL_province_keep_the_halls_open
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = BHL_province_defensive_charter focus = BHL_province_command_charter }
+		x = 4
+		y = 4
+		cost = 4
+		available = {
+			BHL_province_local_council = yes
+			NOT = { has_country_flag = BHL_province_register_breached }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 30
+			if = {
+				limit = { NOT = { has_country_flag = BHL_province_register_taken } }
+				add_political_power = 10
+			}
+			else_if = {
+				limit = { has_country_flag = BHL_province_register_restitution }
+				custom_effect_tooltip = BHL_province_restitution_record_tt
+			}
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 5 }
+	}
+}

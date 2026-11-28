@@ -2,7 +2,20 @@ on_actions = {
 	on_startup = {
 		effect = {
 			if = {
-				limit = { country_exists = ION }
+				limit = {
+					country_exists = ION
+					ION = {
+						has_country_flag = ION_navori_province
+						NOT = { has_focus_tree = ION_navori_focus }
+					}
+				}
+				ION = { load_focus_tree = { tree = ION_navori_focus keep_completed = yes } }
+			}
+			if = {
+				limit = {
+					country_exists = ION
+					ION = { NOT = { has_country_flag = ION_navori_province } }
+				}
 				ION = {
 					ION_initialize_coastal_watch = yes
 					if = {

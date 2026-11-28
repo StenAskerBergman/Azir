@@ -1,0 +1,37 @@
+ION_pj_provincial_diplomacy = {
+	ION_pj_invite_province = {
+		icon = generic_decision
+		targets = { ION BHL SXN }
+		target_root_trigger = { ION_pj_can_invite = yes }
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				ION_pj_is_province = yes
+			}
+		}
+		visible = { FROM = { ION_pj_invitation_target_ready = yes } }
+		available = {
+			FROM = { ION_pj_invitation_target_ready = yes }
+			NOT = { has_country_flag = ION_pj_invitation_pending }
+			FROM = { NOT = { has_country_flag = ION_pj_invitation_pending } }
+		}
+		fire_only_once = no
+		days_re_enable = 45
+		cost = 20
+		complete_effect = {
+			if = {
+				limit = {
+					FROM = { ION_pj_invitation_target_ready = yes }
+					NOT = { has_country_flag = ION_pj_invitation_pending }
+					FROM = { NOT = { has_country_flag = ION_pj_invitation_pending } }
+				}
+				set_country_flag = { flag = ION_pj_invitation_pending days = 16 value = 1 }
+				FROM = {
+					set_country_flag = { flag = ION_pj_invitation_pending days = 16 value = 1 }
+					country_event = { id = ION_provincial_joint.1 }
+				}
+			}
+		}
+		ai_will_do = { factor = 4 }
+	}
+}

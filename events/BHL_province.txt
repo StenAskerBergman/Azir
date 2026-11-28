@@ -1,0 +1,69 @@
+add_namespace = BHL_province
+
+country_event = {
+	id = BHL_province.1
+	is_triggered_only = yes
+	title = BHL_province.1.t
+	desc = BHL_province.1.d
+	picture = GFX_report_event_generic_read_write
+	option = {
+		name = BHL_province.1.a
+		trigger = { BHL_province_passage_acceptance_valid = yes }
+		ai_chance = {
+			factor = 3
+			modifier = { factor = 0.25 has_country_flag = NIO_military_directorate }
+		}
+		if = {
+			limit = { BHL_province_passage_acceptance_valid = yes }
+			add_stability = 0.01
+			BHL = {
+				clr_country_flag = BHL_province_passage_pending
+				add_stability = 0.025
+				country_event = { id = BHL_province.3 }
+			}
+		}
+	}
+	option = {
+		name = BHL_province.1.b
+		ai_chance = { factor = 2 }
+		if = {
+			limit = {
+				tag = NIO
+				BHL = { has_country_flag = BHL_province_passage_pending }
+			}
+			BHL = {
+				clr_country_flag = BHL_province_passage_pending
+				country_event = { id = BHL_province.4 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = BHL_province.2
+	is_triggered_only = yes
+	trigger = { tag = BHL has_country_flag = BHL_province_passage_pending }
+	title = BHL_province.2.t
+	desc = BHL_province.2.d
+	picture = GFX_report_event_generic_read_write
+	immediate = { clr_country_flag = BHL_province_passage_pending }
+	option = { name = BHL_province.passage_acknowledge }
+}
+
+country_event = {
+	id = BHL_province.3
+	is_triggered_only = yes
+	title = BHL_province.3.t
+	desc = BHL_province.3.d
+	picture = GFX_report_event_generic_read_write
+	option = { name = BHL_province.passage_acknowledge }
+}
+
+country_event = {
+	id = BHL_province.4
+	is_triggered_only = yes
+	title = BHL_province.4.t
+	desc = BHL_province.4.d
+	picture = GFX_report_event_generic_read_write
+	option = { name = BHL_province.passage_acknowledge }
+}

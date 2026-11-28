@@ -4,6 +4,20 @@
 
 ## Implementation record · 28 November 2026
 
+### The three Ionian provinces
+
+The author approved playable Navori, Bahrl and Shon-Xan at the 990 start with short local trees and a Nordic-style joint tree. Each province selects a defensive charter or a standing command charter. These commitments define compatibility across the starting game ideologies. Eligible provinces must agree to membership, hold the same Ionian faction, and have at least one compatible participant before contributing to a joint focus. [Installed Nordic focus example](<E:/SteamLibrary/steamapps/common/Hearts of Iron IV/common/national_focus/nordic_shared.txt#L376>)
+
+| Polity | Opening setup and priorities |
+| --- | --- |
+| Navori (`ION`) | Irelia continues at the Placidium. Navori holds the remaining 27 previously Ionian states for this first split, including outlying provinces that may receive a later settlement. Its local tree can develop civilian supply and trade or equip the resistance under common command. |
+| Bahrl (`BHL`) | Owns Epool, Bahrl and Wuju (65–67). The council controls its own budget, muster policy and relief. The passage offer goes to Noxian Ionia at Bahrli Outpost. A refusal leaves local recovery and the charter open. |
+| Shon-Xan (`SXN`) | Owns the two named Shon-Xan states (78–79). The moot can fund village grain reserves or train and equip a standing command. |
+
+The existing 34 Ionian divisions were redistributed by their existing locations, 28 to Navori and three each to Bahrl and Shon-Xan. The 225 convoys are now 160, 35 and 30, respectively. The five transferred states retain their existing Ionian cores and gain their province's core. Noxian Ionia keeps 68–70. The unified Ionia route remains available to saves that began with its original setup. The new map boundaries apply on a fresh start.
+
+Native checks should begin in the first day as each tag, confirm the selected tree and OOB, then create the defensive faction with two consenting provinces. Confirm the incompatible third province sees the political block. Complete each joint project, check that both eligible provinces receive their scripted rewards, and test the third province joining late with the matching charter from a separate checkpoint. Verify membership and project completion across reload, and test that leaving the faction stops access. Run Bahrl's domestic closing after a real passage refusal. The new flag graphics are local to the checkout.
+
 ### The Epool Undertaking
 
 The author approved the architecture and requested a fresh Bahrl opening. The new chapter uses the Epool crossing, witness testimony and a civilian seal. A signed seal opens local shelter stores. The quartermasters can take the names even at peace, giving Ionia an immediate reserve and leaving Bahrl with an enforceable grievance. A 10-day restitution process restores consent and keeps the breach in the record. The inland route and chapter review continue when the seal is declined. The established NIO or NOX reply controls only the crossing. The earlier opening events, decisions and prose have been retired. The downstream hearing and market-road IDs remain valid. [The Epool Undertaking](<ION Bahrl Opening.md>)

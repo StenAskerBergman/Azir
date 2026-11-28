@@ -1,0 +1,122 @@
+focus_tree = {
+    id = SXN_province_focus
+    country = {
+        factor = 0
+        modifier = { add = 80 tag = SXN }
+    }
+    reset_on_civilwar = no
+    initial_show_position = { focus = SXN_province_provincial_moot }
+    continuous_focus_position = { x = 0 y = 650 }
+    shared_focus = ION_provinces_joint_root
+
+    focus = {
+        id = SXN_province_provincial_moot
+        icon = GFX_goal_generic_political_pressure
+        x = 4
+        y = 0
+        cost = 2
+        available = { 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            79 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+            add_political_power = 25
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = SXN_province_provincial_charter
+        icon = GFX_goal_generic_defence
+        x = 2
+        y = 1
+        cost = 2
+        prerequisite = { focus = SXN_province_provincial_moot }
+        mutually_exclusive = { focus = SXN_province_command_charter }
+        completion_reward = {
+            set_country_flag = ION_province_defensive_charter
+            add_stability = 0.04
+        }
+        ai_will_do = { factor = 4 }
+    }
+
+    focus = {
+        id = SXN_province_command_charter
+        icon = GFX_goal_generic_forceful_treaty
+        x = 6
+        y = 1
+        cost = 2
+        prerequisite = { focus = SXN_province_provincial_moot }
+        mutually_exclusive = { focus = SXN_province_provincial_charter }
+        completion_reward = {
+            set_country_flag = ION_province_command_charter
+            add_command_power = 15
+            add_war_support = 0.04
+        }
+        ai_will_do = { factor = 1 modifier = { factor = 4 has_defensive_war = yes } }
+    }
+
+    focus = {
+        id = SXN_province_grain_moots
+        icon = GFX_goal_generic_construct_civ_factory
+        x = 2
+        y = 2
+        cost = 3
+        prerequisite = { focus = SXN_province_provincial_charter }
+        available = { 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            78 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+            add_equipment_to_stockpile = { type = support_equipment amount = 50 producer = SXN }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = SXN_province_practice_yards
+        icon = GFX_goal_generic_construct_mil_factory
+        x = 6
+        y = 2
+        cost = 3
+        prerequisite = { focus = SXN_province_command_charter }
+        available = { 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            79 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+            army_experience = 15
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = SXN_province_highland_relays
+        icon = GFX_goal_generic_construction2
+        x = 4
+        y = 2
+        cost = 2
+        prerequisite = { focus = SXN_province_provincial_moot }
+        available = { 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            78 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+            add_equipment_to_stockpile = { type = infantry_equipment amount = 200 producer = SXN }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = SXN_province_settlement_review
+        icon = GFX_goal_generic_political_pressure
+        x = 4
+        y = 3
+        cost = 3
+        prerequisite = { focus = SXN_province_grain_moots focus = SXN_province_practice_yards focus = SXN_province_highland_relays }
+        available = { 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_tech_bonus = { name = SXN_province_settlement_review bonus = 0.50 uses = 1 category = industry }
+            add_stability = 0.02
+            add_political_power = 20
+        }
+        ai_will_do = { factor = 2 }
+    }
+}
