@@ -15,6 +15,7 @@ country_event = {
         ai_chance = {
             factor = 2
             modifier = { factor = 8 ZAU = { has_idea = ZAU_priority_freight } }
+            modifier = { factor = 4 IXT_yun_tal_active = yes IXT_vigilance_high = yes }
         }
         if = {
             limit = { country_exists = ZAU ZAU = { has_country_flag = ZAU_ixt_offer_pending } }
@@ -29,6 +30,7 @@ country_event = {
             factor = 2
             modifier = { factor = 3 ZAU = { has_completed_focus = ZAU_ward_compact } }
             modifier = { factor = 0 ZAU_ixt_offer_valid = no }
+            modifier = { factor = 0.25 IXT_yun_tal_active = yes IXT_vigilance_high = yes }
         }
         if = {
             limit = { ZAU_ixt_offer_valid = yes }
@@ -70,10 +72,27 @@ country_event = {
                 limit = { ZAU_freight_operating = yes }
                 activate_mission = ZAU_ixt_delivery
             }
+            IXT = { IXT_access_granted = yes }
+        }
+        else_if = {
+            limit = {
+                NOT = { has_country_flag = ZAU_ixt_reply_accepted }
+                ZAU_ixt_offer_valid = yes
+            }
+            IXT = { IXT_access_refused = yes }
         }
         else = { clr_country_flag = ZAU_ixt_reply_accepted }
         clr_country_flag = ZAU_ixt_offer_pending
     }
+    option = { name = ZAU_regional.2.a }
+}
+
+country_event = {
+    id = ZAU_regional.5
+    title = ZAU_regional.5.t
+    desc = ZAU_regional.5.d
+    picture = GFX_PIL_ZAU_air
+    is_triggered_only = yes
     option = { name = ZAU_regional.2.a }
 }
 

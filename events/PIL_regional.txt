@@ -23,6 +23,7 @@ country_event = {
         ai_chance = {
             factor = 2
             modifier = { factor = 5 PLT = { PIL_bridge_coercive = yes } }
+            modifier = { factor = 4 IXT_yun_tal_active = yes IXT_vigilance_high = yes }
         }
         if = {
             limit = { PIL_ix_survey_valid = yes PLT = { has_country_flag = PIL_ix_survey_pending } }
@@ -39,6 +40,7 @@ country_event = {
             modifier = { factor = 0 PLT = { NOT = { has_country_flag = PIL_ix_survey_pending } } }
             modifier = { factor = 3 PLT = { has_completed_focus = PIL_warrants } }
             modifier = { factor = 0.2 PLT = { PIL_bridge_coercive = yes } }
+            modifier = { factor = 0.25 IXT_yun_tal_active = yes IXT_vigilance_high = yes }
         }
         if = {
             limit = { PIL_ix_survey_valid = yes PLT = { has_country_flag = PIL_ix_survey_pending } }
@@ -67,6 +69,7 @@ country_event = {
                 PIL_ix_survey_valid = yes
             }
             set_country_flag = PIL_ix_survey_refused
+            IXT = { IXT_access_refused = yes }
         }
         if = {
             limit = {
@@ -75,11 +78,21 @@ country_event = {
                 PIL_ix_survey_valid = yes
             }
             set_country_flag = PIL_ix_survey_agreement
+            IXT = { IXT_access_granted = yes }
         }
         else = { clr_country_flag = PIL_ix_survey_accepted }
         clr_country_flag = PIL_ix_survey_pending
     }
 
+    option = { name = PIL_regional_acknowledge }
+}
+
+country_event = {
+    id = PIL_regional.5
+    title = PIL_regional.5.t
+    desc = PIL_regional.5.d
+    picture = GFX_PIL_ZAU_paper
+    is_triggered_only = yes
     option = { name = PIL_regional_acknowledge }
 }
 

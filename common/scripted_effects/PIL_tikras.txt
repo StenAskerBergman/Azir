@@ -10,6 +10,17 @@ PIL_tikras_close = {
     set_country_flag = PIL_tikras_resolved
 }
 
+PIL_tikras_withdraw = {
+    if = {
+        limit = { has_country_flag = PIL_tikras_pending }
+        PIL_tikras_close = yes
+        if = {
+            limit = { country_exists = IXT }
+            IXT = { IXT_tikras_withdrawal = yes }
+        }
+    }
+}
+
 PIL_tikras_destroy = {
     set_global_flag = PIL_tikras_destroyed
     if = {
@@ -23,6 +34,7 @@ PIL_tikras_destroy = {
     IXT = {
         add_stability = -0.03
         add_opinion_modifier = { target = ROOT modifier = PIL_tikras_grievance }
+        IXT_tikras_reprisal = yes
         country_event = { id = PIL_tikras.5 }
     }
     country_event = { id = PIL_tikras.4 }

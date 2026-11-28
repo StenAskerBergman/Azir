@@ -30,7 +30,7 @@ country_event = {
     }
     option = {
         name = PIL_tikras.1.b
-        PIL_tikras_close = yes
+        PIL_tikras_withdraw = yes
         ai_chance = { factor = 40 }
     }
 }
@@ -57,13 +57,16 @@ country_event = {
             NOT = { has_country_flag = PIL_tikras_wartime }
         }
         add_political_power = -15
-        IXT = { add_opinion_modifier = { target = ROOT modifier = PIL_tikras_compensation } }
         PIL_tikras_close = yes
+        IXT = {
+            add_opinion_modifier = { target = ROOT modifier = PIL_tikras_compensation }
+            IXT_tikras_compensation = yes
+        }
         ai_chance = { factor = 35 }
     }
     option = {
         name = PIL_tikras.2.c
-        PIL_tikras_close = yes
+        PIL_tikras_withdraw = yes
         ai_chance = { factor = 20 }
     }
 }
@@ -79,7 +82,7 @@ country_event = {
     # The first option is selected when the player lets this event expire.
     option = {
         name = PIL_tikras.3.c
-        PIL_tikras_close = yes
+        PIL_tikras_withdraw = yes
         ai_chance = { factor = 55 }
     }
 
@@ -94,6 +97,7 @@ country_event = {
         trigger = { PIL_tikras_scene_live = yes has_country_flag = PIL_tikras_wartime }
         army_experience = 5
         PIL_tikras_close = yes
+        IXT = { IXT_tikras_bypass = yes }
         ai_chance = { factor = 45 }
     }
 }
