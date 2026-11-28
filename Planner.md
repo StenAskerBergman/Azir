@@ -1258,3 +1258,8 @@ The existing validator and a focused static check passed for project eligibility
 ## Runeterra research in 990 — 26 November 2026
 
 The author chose to replace existing research lines first, keeping stockpiles and production paths compatible. Consider structural changes where a specific country or encounter needs them. The [world coverage map, shared replacement catalog and first playable-country reviews](documentation/technology-990/README.md) record this decision. The first English infantry-arms pass covers seven existing nodes and their four equipment models. Timing, effects and production IDs follow the existing scripts. The country matrix and remaining proposed titles are design evidence for review. Native interface, campaign and multiplayer verification remain open.
+
+
+## Project timeline and prime characters — 27 November 2026
+
+The author established a Runeterra Prime-based project continuity centered on the existing 990 opening, allowing recognizable prime character appearances and capabilities to coexist despite source chronology. Yasuo’s familiar prime presentation is the motivating example. Aging should not affect normal matches; possible aging and differential growth in exceptionally long matches remain undesigned. See [Runeterra Campaign Timeline](documentation/Master%20Lore%20Collection/Runeterra%20Campaign%20Timeline.md) for the decision, scope and open questions. This records design intent, not an implementation or a blanket character rewrite.
