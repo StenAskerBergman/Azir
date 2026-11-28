@@ -1,0 +1,229 @@
+focus_tree = {
+	id = ION_council_focus
+	country = {
+		factor = 50
+		tag = ION
+	}
+	reset_on_civilwar = no
+	initial_show_position = { focus = ION_convene_provincial_council }
+	continuous_focus_position = { x = 0 y = 10 }
+
+	# Preserve the five inherited Quarior generic branches. The new political
+	# branch supplements those shared focuses instead of replacing them.
+	shared_focus = industrial_effort
+	shared_focus = army_effort
+	shared_focus = aviation_effort
+	shared_focus = naval_effort
+	shared_focus = political_effort
+
+	shortcut = {
+		name = political_effort
+		target = political_effort
+		scroll_wheel_factor = 0.8
+		trigger = { always = yes }
+	}
+	shortcut = {
+		name = industrial_effort
+		target = industrial_effort
+		scroll_wheel_factor = 0.8
+		trigger = { always = yes }
+	}
+	shortcut = {
+		name = naval_effort
+		target = naval_effort
+		scroll_wheel_factor = 0.8
+		trigger = { always = yes }
+	}
+	shortcut = {
+		name = aviation_effort
+		target = aviation_effort
+		scroll_wheel_factor = 0.8
+		trigger = { always = yes }
+	}
+	shortcut = {
+		name = army_effort
+		target = army_effort
+		scroll_wheel_factor = 0.8
+		trigger = { always = yes }
+	}
+
+	focus = {
+		id = ION_convene_provincial_council
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = political_effort }
+		relative_position_id = political_effort
+		x = 0
+		y = 2
+		cost = 10
+		completion_reward = {
+			set_country_flag = ION_coastal_watch_council_convened
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_karma_provincial_charter
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = ION_convene_provincial_council }
+		relative_position_id = ION_convene_provincial_council
+		x = -6
+		y = 2
+		cost = 10
+		mutually_exclusive = {
+			focus = ION_irelia_emergency_charter
+			focus = ION_navori_unified_command
+			focus = ION_zed_order_compact
+		}
+		completion_reward = {
+			set_country_flag = ION_karma_levy_platform
+			add_political_power = 20
+			66 = {
+				if = { limit = { check_variable = { var = ION_bahrl_provincial_loyalty value = 90 compare = less_than } } add_to_variable = { var = ION_bahrl_provincial_loyalty value = 10 } }
+			}
+			79 = {
+				if = { limit = { check_variable = { var = ION_shon_xan_provincial_loyalty value = 90 compare = less_than } } add_to_variable = { var = ION_shon_xan_provincial_loyalty value = 10 } }
+			}
+		}
+		ai_will_do = {
+			factor = 1.5
+			modifier = { factor = 2 has_war = no }
+		}
+	}
+
+	focus = {
+		id = ION_irelia_emergency_charter
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = ION_convene_provincial_council }
+		relative_position_id = ION_convene_provincial_council
+		x = -2
+		y = 2
+		cost = 10
+		mutually_exclusive = {
+			focus = ION_karma_provincial_charter
+			focus = ION_navori_unified_command
+			focus = ION_zed_order_compact
+		}
+		completion_reward = {
+			set_country_flag = ION_irelia_levy_platform
+			add_political_power = 25
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 4 has_defensive_war = yes }
+		}
+	}
+
+	focus = {
+		id = ION_navori_unified_command
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = ION_convene_provincial_council }
+		relative_position_id = ION_convene_provincial_council
+		x = 2
+		y = 2
+		cost = 10
+		mutually_exclusive = {
+			focus = ION_karma_provincial_charter
+			focus = ION_irelia_emergency_charter
+			focus = ION_zed_order_compact
+		}
+		completion_reward = {
+			set_country_flag = ION_navori_levy_platform
+			add_political_power = 40
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 2 check_variable = { var = ION_government_authority value = 60 compare = greater_than_or_equals } }
+		}
+	}
+
+	focus = {
+		id = ION_zed_order_compact
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = ION_convene_provincial_council }
+		relative_position_id = ION_convene_provincial_council
+		x = 6
+		y = 2
+		cost = 10
+		mutually_exclusive = {
+			focus = ION_karma_provincial_charter
+			focus = ION_irelia_emergency_charter
+			focus = ION_navori_unified_command
+		}
+		completion_reward = {
+			set_country_flag = ION_zed_order_platform
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_secure_local_muster_rolls
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = ION_karma_provincial_charter }
+		relative_position_id = ION_karma_provincial_charter
+		x = 0
+		y = 2
+		cost = 10
+		completion_reward = {
+			66 = { set_state_flag = { flag = ION_bahrl_concessions days = 180 } }
+			79 = { set_state_flag = { flag = ION_shon_xan_concessions days = 180 } }
+			66 = { add_to_variable = { var = ION_bahrl_provincial_loyalty value = 5 } add_to_variable = { var = ION_bahrl_provincial_autonomy value = 5 } clamp_variable = { var = ION_bahrl_provincial_loyalty min = 0 max = 100 } clamp_variable = { var = ION_bahrl_provincial_autonomy min = 0 max = 100 } }
+			79 = { add_to_variable = { var = ION_shon_xan_provincial_loyalty value = 5 } add_to_variable = { var = ION_shon_xan_provincial_autonomy value = 5 } clamp_variable = { var = ION_shon_xan_provincial_loyalty min = 0 max = 100 } clamp_variable = { var = ION_shon_xan_provincial_autonomy min = 0 max = 100 } }
+			66 = {
+				add_to_variable = { var = ION_bahrl_provincial_loyalty value = 10 }
+				add_to_variable = { var = ION_bahrl_provincial_autonomy value = 5 }
+				clamp_variable = { var = ION_bahrl_provincial_loyalty min = 0 max = 100 }
+				clamp_variable = { var = ION_bahrl_provincial_autonomy min = 0 max = 100 }
+			}
+			79 = {
+				add_to_variable = { var = ION_shon_xan_provincial_loyalty value = 10 }
+				add_to_variable = { var = ION_shon_xan_provincial_autonomy value = 5 }
+				clamp_variable = { var = ION_shon_xan_provincial_loyalty min = 0 max = 100 }
+				clamp_variable = { var = ION_shon_xan_provincial_autonomy min = 0 max = 100 }
+			}
+		}
+		ai_will_do = { factor = 0.25 }
+	}
+
+	focus = {
+		id = ION_prepare_defensive_callups
+		icon = GFX_goal_generic_army_artillery2
+		prerequisite = { focus = ION_irelia_emergency_charter }
+		relative_position_id = ION_irelia_emergency_charter
+		x = 0
+		y = 2
+		cost = 10
+		completion_reward = {
+			66 = { set_state_flag = { flag = ION_bahrl_concessions days = 180 } }
+			79 = { set_state_flag = { flag = ION_shon_xan_concessions days = 180 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_authority_of_the_brotherhood
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = ION_navori_unified_command }
+		relative_position_id = ION_navori_unified_command
+		x = 0
+		y = 2
+		cost = 10
+		completion_reward = {
+			66 = { set_state_flag = { flag = ION_bahrl_concessions days = 180 } }
+			79 = { set_state_flag = { flag = ION_shon_xan_concessions days = 180 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_order_volunteer_terms
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = ION_zed_order_compact }
+		relative_position_id = ION_zed_order_compact
+		x = 0
+		y = 2
+		cost = 10
+		completion_reward = { set_country_flag = ION_zed_volunteer_negotiations_open }
+		ai_will_do = { factor = 1 }
+	}
+}

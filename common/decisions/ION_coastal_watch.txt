@@ -1,0 +1,391 @@
+ION_coastal_watch = {
+	ION_declare_national_emergency = {
+		icon = generic_prepare_civil_war
+		cost = 50
+		visible = { ION_coastal_watch_authority = yes }
+		available = {
+			NOT = { has_country_flag = ION_national_emergency_cooldown }
+			OR = {
+				has_defensive_war = yes
+				66 = { check_variable = { var = ION_bahrl_threat_perception value = 65 compare = greater_than_or_equals } }
+				79 = { check_variable = { var = ION_shon_xan_threat_perception value = 65 compare = greater_than_or_equals } }
+			}
+		}
+		complete_effect = {
+			set_country_flag = { flag = ION_national_emergency days = 30 }
+			set_country_flag = { flag = ION_national_emergency_cooldown days = 90 }
+		}
+		ai_will_do = { factor = 0.5 modifier = { factor = 2 has_defensive_war = yes } }
+	}
+
+	# Each offer changes the authority record only. It never modifies a unit or
+	# mobilization variable, even when a formation is already in the field.
+	ION_negotiate_bahrl_veto = {
+		icon = generic_prepare_civil_war
+		cost = 20
+		visible = { ION_coastal_watch_authority = yes ION_bahrl_available = yes }
+		available = {
+			66 = { NOT = { check_variable = { var = ION_bahrl_levy_policy value = 0 } } }
+			OR = {
+				66 = { check_variable = { var = ION_bahrl_provincial_loyalty value = 45 compare = greater_than_or_equals } }
+				66 = { check_variable = { var = ION_bahrl_provincial_autonomy value = 70 compare = greater_than_or_equals } }
+				66 = { check_variable = { var = ION_bahrl_threat_perception value = 70 compare = greater_than_or_equals } }
+				has_country_flag = ION_karma_levy_platform
+				66 = { has_state_flag = ION_bahrl_concessions }
+			}
+		}
+		complete_effect = { ION_apply_bahrl_veto = yes }
+		ai_will_do = { factor = 0.5 modifier = { factor = 4 has_country_flag = ION_karma_levy_platform } }
+	}
+
+	ION_negotiate_bahrl_emergency = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		visible = { ION_coastal_watch_authority = yes ION_bahrl_available = yes }
+		available = {
+			66 = { NOT = { check_variable = { var = ION_bahrl_levy_policy value = 1 } } }
+			OR = {
+				66 = { check_variable = { var = ION_bahrl_provincial_loyalty value = 55 compare = greater_than_or_equals } }
+				66 = { check_variable = { var = ION_bahrl_threat_perception value = 50 compare = greater_than_or_equals } }
+				has_country_flag = ION_irelia_levy_platform
+				66 = { has_state_flag = ION_bahrl_concessions }
+			}
+		}
+		complete_effect = { ION_apply_bahrl_emergency = yes }
+		ai_will_do = { factor = 1 modifier = { factor = 4 has_country_flag = ION_irelia_levy_platform } }
+	}
+
+	ION_negotiate_bahrl_permanent = {
+		icon = generic_prepare_civil_war
+		cost = 40
+		visible = { ION_coastal_watch_authority = yes ION_bahrl_available = yes }
+		available = {
+			66 = { NOT = { check_variable = { var = ION_bahrl_levy_policy value = 2 } } }
+			OR = {
+				66 = { check_variable = { var = ION_bahrl_provincial_loyalty value = 75 compare = greater_than_or_equals } }
+				66 = { check_variable = { var = ION_bahrl_threat_perception value = 80 compare = greater_than_or_equals } }
+				66 = { check_variable = { var = ION_bahrl_provincial_autonomy value = 60 compare = less_than_or_equals } }
+				has_country_flag = ION_navori_levy_platform
+				66 = { has_state_flag = ION_bahrl_concessions }
+			}
+		}
+		complete_effect = { ION_apply_bahrl_permanent = yes }
+		ai_will_do = { factor = 0.25 modifier = { factor = 5 has_country_flag = ION_navori_levy_platform } }
+	}
+
+	ION_negotiate_shon_xan_veto = {
+		icon = generic_prepare_civil_war
+		cost = 20
+		visible = { ION_coastal_watch_authority = yes ION_shon_xan_available = yes }
+		available = {
+			79 = { NOT = { check_variable = { var = ION_shon_xan_levy_policy value = 0 } } }
+			OR = {
+				79 = { check_variable = { var = ION_shon_xan_provincial_loyalty value = 45 compare = greater_than_or_equals } }
+				79 = { check_variable = { var = ION_shon_xan_provincial_autonomy value = 70 compare = greater_than_or_equals } }
+				79 = { check_variable = { var = ION_shon_xan_threat_perception value = 70 compare = greater_than_or_equals } }
+				has_country_flag = ION_karma_levy_platform
+				79 = { has_state_flag = ION_shon_xan_concessions }
+			}
+		}
+		complete_effect = { ION_apply_shon_xan_veto = yes }
+		ai_will_do = { factor = 0.5 modifier = { factor = 4 has_country_flag = ION_karma_levy_platform } }
+	}
+
+	ION_negotiate_shon_xan_emergency = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		visible = { ION_coastal_watch_authority = yes ION_shon_xan_available = yes }
+		available = {
+			79 = { NOT = { check_variable = { var = ION_shon_xan_levy_policy value = 1 } } }
+			OR = {
+				79 = { check_variable = { var = ION_shon_xan_provincial_loyalty value = 55 compare = greater_than_or_equals } }
+				79 = { check_variable = { var = ION_shon_xan_threat_perception value = 50 compare = greater_than_or_equals } }
+				has_country_flag = ION_irelia_levy_platform
+				79 = { has_state_flag = ION_shon_xan_concessions }
+			}
+		}
+		complete_effect = { ION_apply_shon_xan_emergency = yes }
+		ai_will_do = { factor = 1 modifier = { factor = 4 has_country_flag = ION_irelia_levy_platform } }
+	}
+
+	ION_negotiate_shon_xan_permanent = {
+		icon = generic_prepare_civil_war
+		cost = 40
+		visible = { ION_coastal_watch_authority = yes ION_shon_xan_available = yes }
+		available = {
+			79 = { NOT = { check_variable = { var = ION_shon_xan_levy_policy value = 2 } } }
+			OR = {
+				79 = { check_variable = { var = ION_shon_xan_provincial_loyalty value = 75 compare = greater_than_or_equals } }
+				79 = { check_variable = { var = ION_shon_xan_threat_perception value = 80 compare = greater_than_or_equals } }
+				79 = { check_variable = { var = ION_shon_xan_provincial_autonomy value = 60 compare = less_than_or_equals } }
+				has_country_flag = ION_navori_levy_platform
+				79 = { has_state_flag = ION_shon_xan_concessions }
+			}
+		}
+		complete_effect = { ION_apply_shon_xan_permanent = yes }
+		ai_will_do = { factor = 0.25 modifier = { factor = 5 has_country_flag = ION_navori_levy_platform } }
+	}
+
+	ION_offer_bahrl_concessions = {
+		icon = generic_prepare_civil_war
+		cost = 40
+		visible = { ION_coastal_watch_authority = yes ION_bahrl_available = yes }
+		available = {
+			66 = {
+				NOT = { has_state_flag = ION_bahrl_concessions }
+				check_variable = { var = ION_bahrl_provincial_loyalty value = 70 compare = less_than_or_equals }
+			}
+		}
+		complete_effect = {
+			66 = {
+				if = { limit = { check_variable = { var = ION_bahrl_provincial_loyalty value = 85 compare = less_than } } add_to_variable = { var = ION_bahrl_provincial_loyalty value = 15 } }
+				if = { limit = { check_variable = { var = ION_bahrl_provincial_autonomy value = 90 compare = less_than } } add_to_variable = { var = ION_bahrl_provincial_autonomy value = 10 } }
+				clamp_variable = { var = ION_bahrl_provincial_loyalty min = 0 max = 100 }
+				clamp_variable = { var = ION_bahrl_provincial_autonomy min = 0 max = 100 }
+				set_state_flag = { flag = ION_bahrl_concessions days = 180 }
+			}
+		}
+		ai_will_do = { factor = 0.3 }
+	}
+
+	ION_offer_shon_xan_concessions = {
+		icon = generic_prepare_civil_war
+		cost = 40
+		visible = { ION_coastal_watch_authority = yes ION_shon_xan_available = yes }
+		available = {
+			79 = {
+				NOT = { has_state_flag = ION_shon_xan_concessions }
+				check_variable = { var = ION_shon_xan_provincial_loyalty value = 70 compare = less_than_or_equals }
+			}
+		}
+		complete_effect = {
+			79 = {
+				if = { limit = { check_variable = { var = ION_shon_xan_provincial_loyalty value = 85 compare = less_than } } add_to_variable = { var = ION_shon_xan_provincial_loyalty value = 15 } }
+				if = { limit = { check_variable = { var = ION_shon_xan_provincial_autonomy value = 90 compare = less_than } } add_to_variable = { var = ION_shon_xan_provincial_autonomy value = 10 } }
+				clamp_variable = { var = ION_shon_xan_provincial_loyalty min = 0 max = 100 }
+				clamp_variable = { var = ION_shon_xan_provincial_autonomy min = 0 max = 100 }
+				set_state_flag = { flag = ION_shon_xan_concessions days = 180 }
+			}
+		}
+		ai_will_do = { factor = 0.3 }
+	}
+
+	ION_coerce_bahrl_veto = {
+		icon = generic_prepare_civil_war
+		cost = 50
+		visible = { ION_coastal_watch_authority = yes ION_bahrl_available = yes }
+		available = { check_variable = { var = ION_government_authority value = 15 compare = greater_than_or_equals } 66 = { NOT = { check_variable = { var = ION_bahrl_levy_policy value = 0 } } } }
+		complete_effect = { ION_coerce_bahrl_policy = yes 66 = { set_variable = { var = ION_bahrl_levy_policy value = 0 } add_dynamic_modifier = { modifier = ION_provincial_veto } } }
+		ai_will_do = { factor = 0 }
+	}
+	ION_coerce_bahrl_emergency = {
+		icon = generic_prepare_civil_war
+		cost = 50
+		visible = { ION_coastal_watch_authority = yes ION_bahrl_available = yes }
+		available = { check_variable = { var = ION_government_authority value = 15 compare = greater_than_or_equals } 66 = { NOT = { check_variable = { var = ION_bahrl_levy_policy value = 1 } } } }
+		complete_effect = { ION_coerce_bahrl_policy = yes 66 = { set_variable = { var = ION_bahrl_levy_policy value = 1 } add_dynamic_modifier = { modifier = ION_emergency_authority } } }
+		ai_will_do = { factor = 0 }
+	}
+	ION_coerce_bahrl_permanent = {
+		icon = generic_prepare_civil_war
+		cost = 50
+		visible = { ION_coastal_watch_authority = yes ION_bahrl_available = yes }
+		available = { check_variable = { var = ION_government_authority value = 15 compare = greater_than_or_equals } 66 = { NOT = { check_variable = { var = ION_bahrl_levy_policy value = 2 } } } }
+		complete_effect = { ION_coerce_bahrl_policy = yes 66 = { set_variable = { var = ION_bahrl_levy_policy value = 2 } add_dynamic_modifier = { modifier = ION_permanent_delegation } } }
+		ai_will_do = { factor = 0 }
+	}
+
+	ION_coerce_shon_xan_veto = {
+		icon = generic_prepare_civil_war
+		cost = 50
+		visible = { ION_coastal_watch_authority = yes ION_shon_xan_available = yes }
+		available = { check_variable = { var = ION_government_authority value = 15 compare = greater_than_or_equals } 79 = { NOT = { check_variable = { var = ION_shon_xan_levy_policy value = 0 } } } }
+		complete_effect = { ION_coerce_shon_xan_policy = yes 79 = { set_variable = { var = ION_shon_xan_levy_policy value = 0 } add_dynamic_modifier = { modifier = ION_provincial_veto } } }
+		ai_will_do = { factor = 0 }
+	}
+	ION_coerce_shon_xan_emergency = {
+		icon = generic_prepare_civil_war
+		cost = 50
+		visible = { ION_coastal_watch_authority = yes ION_shon_xan_available = yes }
+		available = { check_variable = { var = ION_government_authority value = 15 compare = greater_than_or_equals } 79 = { NOT = { check_variable = { var = ION_shon_xan_levy_policy value = 1 } } } }
+		complete_effect = { ION_coerce_shon_xan_policy = yes 79 = { set_variable = { var = ION_shon_xan_levy_policy value = 1 } add_dynamic_modifier = { modifier = ION_emergency_authority } } }
+		ai_will_do = { factor = 0 }
+	}
+	ION_coerce_shon_xan_permanent = {
+		icon = generic_prepare_civil_war
+		cost = 50
+		visible = { ION_coastal_watch_authority = yes ION_shon_xan_available = yes }
+		available = { check_variable = { var = ION_government_authority value = 15 compare = greater_than_or_equals } 79 = { NOT = { check_variable = { var = ION_shon_xan_levy_policy value = 2 } } } }
+		complete_effect = { ION_coerce_shon_xan_policy = yes 79 = { set_variable = { var = ION_shon_xan_levy_policy value = 2 } add_dynamic_modifier = { modifier = ION_permanent_delegation } } }
+		ai_will_do = { factor = 0 }
+	}
+
+	ION_revoke_bahrl_delegation = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		visible = { ION_coastal_watch_authority = yes ION_bahrl_available = yes 66 = { check_variable = { var = ION_bahrl_levy_policy value = 2 } } }
+		available = { 66 = { check_variable = { var = ION_bahrl_provincial_loyalty value = 40 compare = less_than_or_equals } } }
+		complete_effect = { ION_apply_bahrl_emergency = yes }
+		ai_will_do = { factor = 0.3 }
+	}
+	ION_revoke_shon_xan_delegation = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		visible = { ION_coastal_watch_authority = yes ION_shon_xan_available = yes 79 = { check_variable = { var = ION_shon_xan_levy_policy value = 2 } } }
+		available = { 79 = { check_variable = { var = ION_shon_xan_provincial_loyalty value = 40 compare = less_than_or_equals } } }
+		complete_effect = { ION_apply_shon_xan_emergency = yes }
+		ai_will_do = { factor = 0.3 }
+	}
+
+	ION_request_bahrl_levy = {
+		icon = generic_prepare_civil_war
+		cost = 10
+		visible = { ION_coastal_watch_authority = yes ION_bahrl_available = yes }
+		available = {
+			66 = { check_variable = { var = ION_bahrl_mobilization_state value = 0 } NOT = { has_state_flag = ION_bahrl_cooldown } }
+			OR = {
+				66 = { check_variable = { var = ION_bahrl_levy_policy value = 0 } }
+				66 = { check_variable = { var = ION_bahrl_levy_policy value = 2 } }
+				66 = { check_variable = { var = ION_bahrl_levy_policy value = 1 } }
+				has_defensive_war = yes
+				has_country_flag = ION_national_emergency
+			}
+		}
+		complete_effect = {
+			66 = { set_variable = { var = ION_bahrl_mobilization_state value = 1 } }
+			if = { limit = { ION_bahrl_auto_authority = yes } 66 = { set_variable = { var = ION_bahrl_mobilization_state value = 2 } set_state_flag = ION_bahrl_approval_current } }
+			if = { limit = { 66 = { check_variable = { var = ION_bahrl_levy_policy value = 2 } } } 66 = { set_variable = { var = ION_bahrl_mobilization_state value = 2 } set_state_flag = ION_bahrl_approval_current } }
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 3 has_defensive_war = yes } }
+	}
+	ION_approve_bahrl_callup = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		visible = { ION_coastal_watch_authority = yes 66 = { check_variable = { var = ION_bahrl_mobilization_state value = 1 } } }
+		complete_effect = { 66 = { set_variable = { var = ION_bahrl_mobilization_state value = 2 } set_state_flag = ION_bahrl_approval_current } }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 4 66 = { check_variable = { var = ION_bahrl_provincial_loyalty value = 55 compare = greater_than_or_equals } } }
+			modifier = { factor = 3 66 = { check_variable = { var = ION_bahrl_threat_perception value = 65 compare = greater_than_or_equals } } }
+		}
+	}
+	ION_reject_bahrl_callup = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		visible = { ION_coastal_watch_authority = yes 66 = { check_variable = { var = ION_bahrl_mobilization_state value = 1 } } }
+		complete_effect = { 66 = { set_variable = { var = ION_bahrl_mobilization_state value = 7 } set_variable = { var = ION_bahrl_provincial_loyalty value = 70 } } }
+		ai_will_do = { factor = 0.5 modifier = { factor = 4 66 = { check_variable = { var = ION_bahrl_provincial_autonomy value = 80 compare = greater_than_or_equals } } } }
+	}
+	ION_begin_bahrl_mobilization = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		visible = { ION_coastal_watch_authority = yes ION_bahrl_available = yes 66 = { check_variable = { var = ION_bahrl_mobilization_state value = 2 } has_state_flag = ION_bahrl_approval_current } }
+		complete_effect = { ION_start_bahrl_mobilization = yes }
+		ai_will_do = { factor = 2 modifier = { factor = 2 has_defensive_war = yes } }
+	}
+	ION_demobilize_bahrl = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		visible = { ION_coastal_watch_authority = yes 66 = { check_variable = { var = ION_bahrl_mobilization_state value = 4 } } }
+		complete_effect = { ION_start_bahrl_demobilization = yes }
+		ai_will_do = { factor = 0.5 }
+	}
+
+	ION_request_shon_xan_levy = {
+		icon = generic_prepare_civil_war
+		cost = 10
+		visible = { ION_coastal_watch_authority = yes ION_shon_xan_available = yes }
+		available = {
+			79 = { check_variable = { var = ION_shon_xan_mobilization_state value = 0 } NOT = { has_state_flag = ION_shon_xan_cooldown } }
+			OR = {
+				79 = { check_variable = { var = ION_shon_xan_levy_policy value = 2 } }
+				79 = { check_variable = { var = ION_shon_xan_levy_policy value = 1 } }
+				has_defensive_war = yes
+				has_country_flag = ION_national_emergency
+			}
+		}
+		complete_effect = {
+			79 = { set_variable = { var = ION_shon_xan_mobilization_state value = 1 } }
+			if = { limit = { ION_shon_xan_auto_authority = yes } 79 = { set_variable = { var = ION_shon_xan_mobilization_state value = 2 } set_state_flag = ION_shon_xan_approval_current } }
+			if = { limit = { 79 = { check_variable = { var = ION_shon_xan_levy_policy value = 2 } } } 79 = { set_variable = { var = ION_shon_xan_mobilization_state value = 2 } set_state_flag = ION_shon_xan_approval_current } }
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 3 has_defensive_war = yes } }
+	}
+	ION_approve_shon_xan_callup = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		visible = { ION_coastal_watch_authority = yes 79 = { check_variable = { var = ION_shon_xan_mobilization_state value = 1 } } }
+		complete_effect = { 79 = { set_variable = { var = ION_shon_xan_mobilization_state value = 2 } set_state_flag = ION_shon_xan_approval_current } }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 4 79 = { check_variable = { var = ION_shon_xan_provincial_loyalty value = 55 compare = greater_than_or_equals } } }
+			modifier = { factor = 3 79 = { check_variable = { var = ION_shon_xan_threat_perception value = 65 compare = greater_than_or_equals } } }
+		}
+	}
+	ION_reject_shon_xan_callup = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		visible = { ION_coastal_watch_authority = yes 79 = { check_variable = { var = ION_shon_xan_mobilization_state value = 1 } } }
+		complete_effect = { 79 = { set_variable = { var = ION_shon_xan_mobilization_state value = 7 } set_variable = { var = ION_shon_xan_provincial_loyalty value = 65 } } }
+		ai_will_do = { factor = 0.5 modifier = { factor = 4 79 = { check_variable = { var = ION_shon_xan_provincial_autonomy value = 80 compare = greater_than_or_equals } } } }
+	}
+	ION_begin_shon_xan_mobilization = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		visible = { ION_coastal_watch_authority = yes ION_shon_xan_available = yes 79 = { check_variable = { var = ION_shon_xan_mobilization_state value = 2 } has_state_flag = ION_shon_xan_approval_current } }
+		complete_effect = { ION_start_shon_xan_mobilization = yes }
+		ai_will_do = { factor = 2 modifier = { factor = 2 has_defensive_war = yes } }
+	}
+	ION_demobilize_shon_xan = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		visible = { ION_coastal_watch_authority = yes 79 = { check_variable = { var = ION_shon_xan_mobilization_state value = 4 } } }
+		complete_effect = { ION_start_shon_xan_demobilization = yes }
+		ai_will_do = { factor = 0.5 }
+	}
+
+	ION_negotiate_zed_volunteer_authority = {
+		icon = generic_prepare_civil_war
+		cost = 50
+		visible = { ION_coastal_watch_authority = yes has_country_flag = ION_zed_volunteer_negotiations_open }
+		available = {
+			NOT = { has_country_flag = ION_zed_volunteer_authority }
+			OR = {
+				check_variable = { var = ION_government_authority value = 50 compare = greater_than_or_equals }
+				has_defensive_war = yes
+			}
+		}
+		complete_effect = { set_country_flag = ION_zed_volunteer_authority }
+		ai_will_do = { factor = 0.5 modifier = { factor = 4 has_country_flag = ION_zed_order_platform } }
+	}
+	ION_call_order_volunteers = {
+		icon = generic_prepare_civil_war
+		cost = 10
+		visible = { ION_coastal_watch_authority = yes has_country_flag = ION_zed_volunteer_authority }
+		available = {
+			check_variable = { var = ION_zed_mobilization_state value = 0 }
+			NOT = { has_country_flag = ION_zed_volunteers_cooldown }
+			85 = { is_owned_by = ION is_controlled_by = ION }
+		}
+		complete_effect = {
+			ION_start_zed_volunteer_mobilization = yes
+		}
+		ai_will_do = { factor = 0.5 modifier = { factor = 2 has_defensive_war = yes } }
+	}
+	ION_demobilize_order_volunteers = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		visible = { ION_coastal_watch_authority = yes check_variable = { var = ION_zed_mobilization_state value = 4 } }
+		complete_effect = {
+			ION_start_zed_volunteer_demobilization = yes
+		}
+		ai_will_do = { factor = 0.5 }
+	}
+	ION_revoke_zed_volunteer_authority = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		visible = { ION_coastal_watch_authority = yes has_country_flag = ION_zed_volunteer_authority }
+		complete_effect = { clr_country_flag = ION_zed_volunteer_authority }
+		ai_will_do = { factor = 0.1 }
+	}
+}

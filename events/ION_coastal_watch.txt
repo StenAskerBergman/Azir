@@ -1,0 +1,116 @@
+add_namespace = ionia_coastal_watch
+
+country_event = {
+	id = ionia_coastal_watch.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_civil_war = yes }
+			if = { limit = { 66 = { check_variable = { var = ION_bahrl_mobilization_state value = 3 } } } 66 = { set_variable = { var = ION_bahrl_mobilization_state value = 7 } } }
+			if = { limit = { 79 = { check_variable = { var = ION_shon_xan_mobilization_state value = 3 } } } 79 = { set_variable = { var = ION_shon_xan_mobilization_state value = 7 } } }
+			if = { limit = { check_variable = { var = ION_zed_mobilization_state value = 3 } } set_variable = { var = ION_zed_mobilization_state value = 7 } }
+		}
+		if = {
+			limit = {
+				original_tag = ION
+				has_civil_war = no
+				66 = { check_variable = { var = ION_bahrl_mobilization_state value = 3 } has_state_flag = ION_bahrl_approval_current is_owned_by = ION is_controlled_by = ION }
+				OR = {
+					66 = { NOT = { has_state_flag = ION_bahrl_emergency_callup } }
+					OR = { has_defensive_war = yes has_country_flag = ION_national_emergency }
+				}
+			}
+			create_unit = {
+				division = "name = \"Bahrl Coastal Watch\" division_template = \"Bahrl Coastal Watch\" start_experience_factor = 0.1 start_equipment_factor = 0.8"
+				owner = ION
+				prioritize_location = 6860
+			}
+			66 = {
+				set_variable = { var = ION_bahrl_mobilization_state value = 4 }
+				set_variable = { var = ION_bahrl_committed_manpower value = 6000 }
+			}
+		}
+		if = {
+			limit = {
+				original_tag = ION
+				has_civil_war = no
+				79 = { check_variable = { var = ION_shon_xan_mobilization_state value = 3 } has_state_flag = ION_shon_xan_approval_current is_owned_by = ION is_controlled_by = ION }
+				OR = {
+					79 = { NOT = { has_state_flag = ION_shon_xan_emergency_callup } }
+					OR = { has_defensive_war = yes has_country_flag = ION_national_emergency }
+				}
+			}
+			create_unit = {
+				division = "name = \"Shon-Xan Coastal Watch\" division_template = \"Shon-Xan Coastal Watch\" start_experience_factor = 0.1 start_equipment_factor = 0.8"
+				owner = ION
+				prioritize_location = 3330
+			}
+			79 = {
+				set_variable = { var = ION_shon_xan_mobilization_state value = 4 }
+				set_variable = { var = ION_shon_xan_committed_manpower value = 6000 }
+			}
+		}
+		if = {
+			limit = {
+				original_tag = ION
+				has_civil_war = no
+				has_country_flag = ION_zed_order_approval_current
+				check_variable = { var = ION_zed_mobilization_state value = 3 }
+				85 = { is_owned_by = ION is_controlled_by = ION }
+			}
+			create_unit = {
+				division = "name = \"Order of Shadow Volunteers\" division_template = \"Order of Shadow Volunteers\" start_experience_factor = 0.2 start_equipment_factor = 0.8"
+				owner = ION
+				prioritize_location = 5247
+			}
+			set_variable = { var = ION_zed_mobilization_state value = 4 }
+			set_variable = { var = ION_zed_committed_manpower value = 6000 }
+		}
+	}
+}
+
+country_event = {
+	id = ionia_coastal_watch.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_civil_war = no }
+		if = {
+			limit = { check_variable = { var = ION_zed_mobilization_state value = 5 } }
+			delete_unit = { division_template = "Order of Shadow Volunteers" disband = yes }
+			set_variable = { var = ION_zed_committed_manpower value = 0 }
+			set_variable = { var = ION_zed_mobilization_state value = 6 }
+			set_country_flag = { flag = ION_zed_volunteers_cooldown days = 30 }
+			clr_country_flag = ION_zed_order_approval_current
+		}
+		if = {
+			limit = { 66 = { check_variable = { var = ION_bahrl_mobilization_state value = 5 } } }
+			delete_unit = { division_template = "Bahrl Coastal Watch" disband = yes }
+			66 = {
+				set_variable = { var = ION_bahrl_committed_manpower value = 0 }
+				set_variable = { var = ION_bahrl_mobilization_state value = 6 }
+				set_state_flag = { flag = ION_bahrl_cooldown days = 30 }
+				clr_state_flag = ION_bahrl_approval_current
+				clr_state_flag = ION_bahrl_defensive_callup
+				clr_state_flag = ION_bahrl_emergency_callup
+			}
+		}
+		if = {
+			limit = { 79 = { check_variable = { var = ION_shon_xan_mobilization_state value = 5 } } }
+			delete_unit = { division_template = "Shon-Xan Coastal Watch" disband = yes }
+			79 = {
+				set_variable = { var = ION_shon_xan_committed_manpower value = 0 }
+				set_variable = { var = ION_shon_xan_mobilization_state value = 6 }
+				set_state_flag = { flag = ION_shon_xan_cooldown days = 30 }
+				clr_state_flag = ION_shon_xan_approval_current
+				clr_state_flag = ION_shon_xan_defensive_callup
+				clr_state_flag = ION_shon_xan_emergency_callup
+			}
+		}
+		}
+	}
+}

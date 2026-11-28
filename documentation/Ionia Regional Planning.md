@@ -4,7 +4,7 @@
 
 **One country merits a packet.** Ionia starts with an army, a leader and a capital. Its first political problem is who can speak for families on both sides of the Noxian occupation. At Bahrli Outpost the history files put two Trifarian formations on land cored by Ionia. This gives a Noxian player a reason to care about an Ionian petition and an Ionian player something to do even if the garrison refuses it.
 
-**Decision for the author.** Should the coastal assemblies be able to delegate a standing levy to a joint command? The packet proposes that they can. That makes a lasting coastal watch one possible ending. Requiring the assemblies to reauthorize every call-up would instead leave final authority in each province, even on the military route. This question affects the second endgame and its repeal. The opening petition, civilian passage contract and research provenance can be reviewed independently. All new choices and balance values below are proposals.
+**Author decision · Coastal Watch authority and mobilization.** On 28 November 2026, the author directed that Bahrl (state 66) and Shon-Xan (state 79) keep independent levy agreements, starting with Emergency Authority. Provincial Veto, Emergency Authority and Permanent Delegation are mutually exclusive per state, and each can be reached through negotiation, concessions or coercion. Karma, Irelia, the Navori Brotherhood and Zed's Order each influence negotiation terms and acceptance; a focus does not itself impose a policy. Zed's permanent authority applies to a distinct Order volunteer formation under a separate agreement. **Levy policy and mobilization are independent saved data:** policy changes alone never create, replenish or destroy formations. Only explicit call-up/stand-down actions change levy units; a valid emergency expiring may trigger stand-down for emergency-authorized units. This supersedes the older packet's proposal for a permanent joint levy charter. Numerical values remain implementation balance constants, not lore claims.
 
 ## The campaign in the checkout
 
@@ -58,9 +58,28 @@ The current [League Wiki regional index](https://wiki.leagueoflegends.com/en-us/
 
 The Caliver and Carbine companies have shared counter sprites. The local graphical inventory lists their four model-specific medium equipment pictures as unresolved. The separately researchable Bramble Crawler and Sumpworks Recovery Company have dedicated mesh/entity bindings. Zaun's excavator takeover explicitly grants `PIL_bramble_crawler_design` through its decision. This exceptional transfer has an identifiable caller. A passage agreement grants only the service specified in that agreement. [Graphical inventory](Twin%20Cities%20Graphical%20Binding%20Inventory.md) · [Research and subunits](../common/technologies/azir_runeterra_theme_replacements.txt) · [Takeover grant](../common/decisions/PIL_tikras.txt)
 
+## Coastal Watch implementation checkpoint · 28 November 2026
+
+ION now has a country-specific focus tree that reuses Quarior's five generic branches and their shortcuts, then adds the provincial council and mutually exclusive Karma, Irelia, Navori Brotherhood and Zed routes. The focuses set negotiation preferences, concessions and one-time political-power rebates; they never set a province's policy or create a unit. Zed's route opens a separate agreement for one locked Order volunteer formation.
+
+| Tunable value | Initial implementation |
+| --- | --- |
+| Province records | Bahrl state 66 and Shon-Xan state 79; each owns an independent policy enum, mobilization enum, 6,000 capacity/committed-manpower fields, loyalty, autonomy, threat and one-call approval flag. |
+| Starting policy and trust | Both start at Emergency Authority. Bahrl: loyalty 65, autonomy 75, threat 65. Shon-Xan: loyalty 60, autonomy 75, threat 40. A defensive war adds 20 threat until it ends. Central government authority starts at 60. |
+| State modifier | Provincial Veto: +5% local manpower; Emergency Authority: +10%; Permanent Delegation: +15%. A breached agreement applies −10% local manpower until a negotiated reform clears it. |
+| Negotiation | Provincial Veto / Emergency / Permanent cost 20 / 25 / 40 PP, with loyalty and threat thresholds; Karma, Irelia and Navori platform flags ease their preferred terms. Concessions cost 40 PP and last 180 days. Coercion costs 50 PP, costs 25 loyalty and autonomy, and reduces central authority by 15. Successful negotiation restores 5 central authority. |
+| Call-up and release | Six-infantry-battalion templates are locked and capped at one division each. Permanent call-ups muster in 3 days, automatic Emergency call-ups in 7, and call-ups requiring provincial approval in 14. Rejects and releases enter a 30-day cooldown. No standalone manpower reward is granted. |
+| National emergency | 50 PP, lasts 30 days, and has a 90-day cooldown. Emergency-authorized levies stand down after the emergency and any defensive war end. |
+| Zed's separate agreement | The focus route opens a 50 PP negotiation for one 6,000-person Order volunteer formation. Its authority and mobilization variables do not share either province's agreement or call-up state. |
+| Lifecycle values | Inactive 0, Requested 1, Approved 2, Mobilizing 3, Mobilized 4, Demobilizing 5, Cooldown 6, Rejected 7. Bahrl and Shon-Xan state values remain separate; combined Watch strength is recalculated from those state records. |
+
+The state transition and policy changes are separate: changing or coercing a policy only updates the agreement, social variables and state modifier. A requested call-up snapshots approval; a later policy change does not create, replenish or remove its formation. Stand-down is a separate decision, except for emergency-authorized levies when their valid emergency ends. The 34 starting Ionia divisions and shared `Kinkou` template are untouched.
+
+Static validation passed with `python -B tools/validate_hoi4_mod.py` on 28 November 2026 (focus rewards, layout references and English localization). Native parser startup, decision progression, civil-war unit ownership, save/reload, peace settlement and multiplayer behavior remain unverified; no runtime acceptance is claimed.
+
 ## Review and verification order
 
-1. **Author review.** Settle the watch’s levy mandate. Review the compact and Irelia’s proposed return of the roll alongside it. Neither Irelia’s national office nor a faction’s sovereignty needs revision to make these choices playable.
+1. **Author review.** The levy mandate and Zed's designated formations are settled as recorded above. The compact and Irelia's proposed return of the roll remain separate proposals; they are not requirements for the levy system.
 2. **First playable slice if commissioned.** Deliver the domestic Bahrl hearing. A player must see what the council agreed to, what it withheld and where the cost fell. The packet specifies the entry and outcomes.
 3. **Bilateral slice.** Exercise the Bahrli offer with two human players, including refusal, withdrawal and war during passage. Compare ownership before and after. Then exercise both domestic endings with the border closed.
 4. **Research slice.** Prove consent, training, ordinary research, field use, foreign exclusion and save persistence separately. The static launcher preview selected a fresh ION game with `-start_tag=ION`. This audit contains source and loose-asset evidence only. Native startup, map rendering, route progression, reload and multiplayer remain unverified.

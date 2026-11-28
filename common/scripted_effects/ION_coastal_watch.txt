@@ -1,0 +1,461 @@
+ION_initialize_coastal_watch = {
+	if = {
+		limit = { NOT = { has_country_flag = ION_coastal_watch_initialized } }
+		set_country_flag = ION_coastal_watch_initialized
+		set_variable = { var = ION_government_authority value = 60 }
+		set_variable = { var = ION_coastal_watch_strength value = 0 }
+		set_variable = { var = ION_zed_mobilization_state value = 0 }
+		set_variable = { var = ION_zed_committed_manpower value = 0 }
+		set_variable = { var = ION_zed_levy_capacity value = 6000 }
+		66 = {
+			if = { limit = { NOT = { has_variable = ION_bahrl_levy_policy } } set_variable = { var = ION_bahrl_levy_policy value = 1 } }
+			if = { limit = { NOT = { has_variable = ION_bahrl_mobilization_state } } set_variable = { var = ION_bahrl_mobilization_state value = 0 } }
+			if = { limit = { NOT = { has_variable = ION_bahrl_levy_capacity } } set_variable = { var = ION_bahrl_levy_capacity value = 6000 } }
+			if = { limit = { NOT = { has_variable = ION_bahrl_committed_manpower } } set_variable = { var = ION_bahrl_committed_manpower value = 0 } }
+			if = { limit = { NOT = { has_variable = ION_bahrl_provincial_loyalty } } set_variable = { var = ION_bahrl_provincial_loyalty value = 65 } }
+			if = { limit = { NOT = { has_variable = ION_bahrl_provincial_autonomy } } set_variable = { var = ION_bahrl_provincial_autonomy value = 75 } }
+			if = { limit = { NOT = { has_variable = ION_bahrl_threat_perception } } set_variable = { var = ION_bahrl_threat_perception value = 65 } }
+			if = {
+				limit = { check_variable = { var = ION_bahrl_levy_policy value = 0 } }
+				set_state_flag = ION_bahrl_agreement_active
+				add_dynamic_modifier = { modifier = ION_provincial_veto }
+			}
+			else_if = {
+				limit = { check_variable = { var = ION_bahrl_levy_policy value = 1 } }
+				set_state_flag = ION_bahrl_agreement_active
+				add_dynamic_modifier = { modifier = ION_emergency_authority }
+			}
+			else_if = {
+				limit = { check_variable = { var = ION_bahrl_levy_policy value = 2 } }
+				set_state_flag = ION_bahrl_agreement_active
+				add_dynamic_modifier = { modifier = ION_permanent_delegation }
+			}
+		}
+		79 = {
+			if = { limit = { NOT = { has_variable = ION_shon_xan_levy_policy } } set_variable = { var = ION_shon_xan_levy_policy value = 1 } }
+			if = { limit = { NOT = { has_variable = ION_shon_xan_mobilization_state } } set_variable = { var = ION_shon_xan_mobilization_state value = 0 } }
+			if = { limit = { NOT = { has_variable = ION_shon_xan_levy_capacity } } set_variable = { var = ION_shon_xan_levy_capacity value = 6000 } }
+			if = { limit = { NOT = { has_variable = ION_shon_xan_committed_manpower } } set_variable = { var = ION_shon_xan_committed_manpower value = 0 } }
+			if = { limit = { NOT = { has_variable = ION_shon_xan_provincial_loyalty } } set_variable = { var = ION_shon_xan_provincial_loyalty value = 60 } }
+			if = { limit = { NOT = { has_variable = ION_shon_xan_provincial_autonomy } } set_variable = { var = ION_shon_xan_provincial_autonomy value = 75 } }
+			if = { limit = { NOT = { has_variable = ION_shon_xan_threat_perception } } set_variable = { var = ION_shon_xan_threat_perception value = 40 } }
+			if = {
+				limit = { check_variable = { var = ION_shon_xan_levy_policy value = 0 } }
+				set_state_flag = ION_shon_xan_agreement_active
+				add_dynamic_modifier = { modifier = ION_provincial_veto }
+			}
+			else_if = {
+				limit = { check_variable = { var = ION_shon_xan_levy_policy value = 1 } }
+				set_state_flag = ION_shon_xan_agreement_active
+				add_dynamic_modifier = { modifier = ION_emergency_authority }
+			}
+			else_if = {
+				limit = { check_variable = { var = ION_shon_xan_levy_policy value = 2 } }
+				set_state_flag = ION_shon_xan_agreement_active
+				add_dynamic_modifier = { modifier = ION_permanent_delegation }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Bahrl Coastal Watch" } }
+		division_template = {
+			name = "Bahrl Coastal Watch"
+			division_cap = 1
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Shon-Xan Coastal Watch" } }
+		division_template = {
+			name = "Shon-Xan Coastal Watch"
+			division_cap = 1
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Order of Shadow Volunteers" } }
+		division_template = {
+			name = "Order of Shadow Volunteers"
+			division_cap = 1
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+			}
+		}
+	}
+	set_division_template_lock = { division_template = "Bahrl Coastal Watch" is_locked = yes }
+	set_division_template_lock = { division_template = "Shon-Xan Coastal Watch" is_locked = yes }
+	set_division_template_lock = { division_template = "Order of Shadow Volunteers" is_locked = yes }
+}
+
+ION_apply_bahrl_veto = {
+	66 = {
+		remove_dynamic_modifier = { modifier = ION_provincial_veto }
+		remove_dynamic_modifier = { modifier = ION_emergency_authority }
+		remove_dynamic_modifier = { modifier = ION_permanent_delegation }
+		remove_dynamic_modifier = { modifier = ION_agreement_breach }
+		set_variable = { var = ION_bahrl_levy_policy value = 0 }
+		if = { limit = { check_variable = { var = ION_bahrl_provincial_loyalty value = 85 compare = less_than } } add_to_variable = { var = ION_bahrl_provincial_loyalty value = 15 } }
+		if = { limit = { check_variable = { var = ION_bahrl_provincial_autonomy value = 85 compare = less_than } } add_to_variable = { var = ION_bahrl_provincial_autonomy value = 15 } }
+		clamp_variable = { var = ION_bahrl_provincial_loyalty min = 0 max = 100 }
+		clamp_variable = { var = ION_bahrl_provincial_autonomy min = 0 max = 100 }
+		set_state_flag = ION_bahrl_agreement_active
+		clr_state_flag = ION_bahrl_agreement_breached
+		add_dynamic_modifier = { modifier = ION_provincial_veto }
+	}
+	add_to_variable = { var = ION_government_authority value = 5 }
+	clamp_variable = { var = ION_government_authority min = 0 max = 100 }
+}
+
+ION_apply_bahrl_emergency = {
+	66 = {
+		remove_dynamic_modifier = { modifier = ION_provincial_veto }
+		remove_dynamic_modifier = { modifier = ION_emergency_authority }
+		remove_dynamic_modifier = { modifier = ION_permanent_delegation }
+		remove_dynamic_modifier = { modifier = ION_agreement_breach }
+		set_variable = { var = ION_bahrl_levy_policy value = 1 }
+		set_state_flag = ION_bahrl_agreement_active
+		clr_state_flag = ION_bahrl_agreement_breached
+		add_dynamic_modifier = { modifier = ION_emergency_authority }
+	}
+	add_to_variable = { var = ION_government_authority value = 5 }
+	clamp_variable = { var = ION_government_authority min = 0 max = 100 }
+}
+
+ION_apply_bahrl_permanent = {
+	66 = {
+		remove_dynamic_modifier = { modifier = ION_provincial_veto }
+		remove_dynamic_modifier = { modifier = ION_emergency_authority }
+		remove_dynamic_modifier = { modifier = ION_permanent_delegation }
+		remove_dynamic_modifier = { modifier = ION_agreement_breach }
+		set_variable = { var = ION_bahrl_levy_policy value = 2 }
+		if = { limit = { check_variable = { var = ION_bahrl_provincial_loyalty value = 15 compare = greater_than } } subtract_from_variable = { var = ION_bahrl_provincial_loyalty value = 15 } }
+		if = { limit = { check_variable = { var = ION_bahrl_provincial_autonomy value = 20 compare = greater_than } } subtract_from_variable = { var = ION_bahrl_provincial_autonomy value = 20 } }
+		clamp_variable = { var = ION_bahrl_provincial_loyalty min = 0 max = 100 }
+		clamp_variable = { var = ION_bahrl_provincial_autonomy min = 0 max = 100 }
+		set_state_flag = ION_bahrl_agreement_active
+		clr_state_flag = ION_bahrl_agreement_breached
+		add_dynamic_modifier = { modifier = ION_permanent_delegation }
+	}
+	add_to_variable = { var = ION_government_authority value = 5 }
+	clamp_variable = { var = ION_government_authority min = 0 max = 100 }
+}
+
+ION_apply_shon_xan_veto = {
+	79 = {
+		remove_dynamic_modifier = { modifier = ION_provincial_veto }
+		remove_dynamic_modifier = { modifier = ION_emergency_authority }
+		remove_dynamic_modifier = { modifier = ION_permanent_delegation }
+		remove_dynamic_modifier = { modifier = ION_agreement_breach }
+		set_variable = { var = ION_shon_xan_levy_policy value = 0 }
+		if = { limit = { check_variable = { var = ION_shon_xan_provincial_loyalty value = 85 compare = less_than } } add_to_variable = { var = ION_shon_xan_provincial_loyalty value = 15 } }
+		if = { limit = { check_variable = { var = ION_shon_xan_provincial_autonomy value = 85 compare = less_than } } add_to_variable = { var = ION_shon_xan_provincial_autonomy value = 15 } }
+		clamp_variable = { var = ION_shon_xan_provincial_loyalty min = 0 max = 100 }
+		clamp_variable = { var = ION_shon_xan_provincial_autonomy min = 0 max = 100 }
+		set_state_flag = ION_shon_xan_agreement_active
+		clr_state_flag = ION_shon_xan_agreement_breached
+		add_dynamic_modifier = { modifier = ION_provincial_veto }
+	}
+	add_to_variable = { var = ION_government_authority value = 5 }
+	clamp_variable = { var = ION_government_authority min = 0 max = 100 }
+}
+
+ION_apply_shon_xan_emergency = {
+	79 = {
+		remove_dynamic_modifier = { modifier = ION_provincial_veto }
+		remove_dynamic_modifier = { modifier = ION_emergency_authority }
+		remove_dynamic_modifier = { modifier = ION_permanent_delegation }
+		remove_dynamic_modifier = { modifier = ION_agreement_breach }
+		set_variable = { var = ION_shon_xan_levy_policy value = 1 }
+		set_state_flag = ION_shon_xan_agreement_active
+		clr_state_flag = ION_shon_xan_agreement_breached
+		add_dynamic_modifier = { modifier = ION_emergency_authority }
+	}
+	add_to_variable = { var = ION_government_authority value = 5 }
+	clamp_variable = { var = ION_government_authority min = 0 max = 100 }
+}
+
+ION_apply_shon_xan_permanent = {
+	79 = {
+		remove_dynamic_modifier = { modifier = ION_provincial_veto }
+		remove_dynamic_modifier = { modifier = ION_emergency_authority }
+		remove_dynamic_modifier = { modifier = ION_permanent_delegation }
+		remove_dynamic_modifier = { modifier = ION_agreement_breach }
+		set_variable = { var = ION_shon_xan_levy_policy value = 2 }
+		if = { limit = { check_variable = { var = ION_shon_xan_provincial_loyalty value = 15 compare = greater_than } } subtract_from_variable = { var = ION_shon_xan_provincial_loyalty value = 15 } }
+		if = { limit = { check_variable = { var = ION_shon_xan_provincial_autonomy value = 20 compare = greater_than } } subtract_from_variable = { var = ION_shon_xan_provincial_autonomy value = 20 } }
+		clamp_variable = { var = ION_shon_xan_provincial_loyalty min = 0 max = 100 }
+		clamp_variable = { var = ION_shon_xan_provincial_autonomy min = 0 max = 100 }
+		set_state_flag = ION_shon_xan_agreement_active
+		clr_state_flag = ION_shon_xan_agreement_breached
+		add_dynamic_modifier = { modifier = ION_permanent_delegation }
+	}
+	add_to_variable = { var = ION_government_authority value = 5 }
+	clamp_variable = { var = ION_government_authority min = 0 max = 100 }
+}
+
+ION_coerce_bahrl_policy = {
+	66 = {
+		if = { limit = { has_state_flag = ION_bahrl_agreement_active } set_state_flag = ION_bahrl_agreement_breached }
+		if = { limit = { check_variable = { var = ION_bahrl_provincial_loyalty value = 25 compare = greater_than } } subtract_from_variable = { var = ION_bahrl_provincial_loyalty value = 25 } }
+		if = { limit = { check_variable = { var = ION_bahrl_provincial_autonomy value = 25 compare = greater_than } } subtract_from_variable = { var = ION_bahrl_provincial_autonomy value = 25 } }
+		clamp_variable = { var = ION_bahrl_provincial_loyalty min = 0 max = 100 }
+		clamp_variable = { var = ION_bahrl_provincial_autonomy min = 0 max = 100 }
+		remove_dynamic_modifier = { modifier = ION_provincial_veto }
+		remove_dynamic_modifier = { modifier = ION_emergency_authority }
+		remove_dynamic_modifier = { modifier = ION_permanent_delegation }
+		add_dynamic_modifier = { modifier = ION_agreement_breach }
+		set_state_flag = ION_bahrl_agreement_active
+	}
+	add_to_variable = { var = ION_government_authority value = -15 }
+	clamp_variable = { var = ION_government_authority min = 0 max = 100 }
+}
+
+ION_coerce_shon_xan_policy = {
+	79 = {
+		if = { limit = { has_state_flag = ION_shon_xan_agreement_active } set_state_flag = ION_shon_xan_agreement_breached }
+		if = { limit = { check_variable = { var = ION_shon_xan_provincial_loyalty value = 25 compare = greater_than } } subtract_from_variable = { var = ION_shon_xan_provincial_loyalty value = 25 } }
+		if = { limit = { check_variable = { var = ION_shon_xan_provincial_autonomy value = 25 compare = greater_than } } subtract_from_variable = { var = ION_shon_xan_provincial_autonomy value = 25 } }
+		clamp_variable = { var = ION_shon_xan_provincial_loyalty min = 0 max = 100 }
+		clamp_variable = { var = ION_shon_xan_provincial_autonomy min = 0 max = 100 }
+		remove_dynamic_modifier = { modifier = ION_provincial_veto }
+		remove_dynamic_modifier = { modifier = ION_emergency_authority }
+		remove_dynamic_modifier = { modifier = ION_permanent_delegation }
+		add_dynamic_modifier = { modifier = ION_agreement_breach }
+		set_state_flag = ION_shon_xan_agreement_active
+	}
+	add_to_variable = { var = ION_government_authority value = -15 }
+	clamp_variable = { var = ION_government_authority min = 0 max = 100 }
+}
+
+ION_start_bahrl_mobilization = {
+	66 = {
+		set_variable = { var = ION_bahrl_mobilization_state value = 3 }
+		clr_state_flag = ION_bahrl_defensive_callup
+		clr_state_flag = ION_bahrl_emergency_callup
+	}
+	if = { limit = { 66 = { check_variable = { var = ION_bahrl_levy_policy value = 1 } } has_defensive_war = yes } 66 = { set_state_flag = ION_bahrl_defensive_callup } }
+	if = { limit = { 66 = { check_variable = { var = ION_bahrl_levy_policy value = 1 } } has_country_flag = ION_national_emergency } 66 = { set_state_flag = ION_bahrl_emergency_callup } }
+	if = {
+		limit = { 66 = { check_variable = { var = ION_bahrl_levy_policy value = 2 } } }
+		country_event = { id = ionia_coastal_watch.1 days = 3 }
+	}
+	else_if = {
+		limit = { ION_bahrl_auto_authority = yes }
+		country_event = { id = ionia_coastal_watch.1 days = 7 }
+	}
+	else = { country_event = { id = ionia_coastal_watch.1 days = 14 } }
+}
+
+ION_start_shon_xan_mobilization = {
+	79 = {
+		set_variable = { var = ION_shon_xan_mobilization_state value = 3 }
+		clr_state_flag = ION_shon_xan_defensive_callup
+		clr_state_flag = ION_shon_xan_emergency_callup
+	}
+	if = { limit = { 79 = { check_variable = { var = ION_shon_xan_levy_policy value = 1 } } has_defensive_war = yes } 79 = { set_state_flag = ION_shon_xan_defensive_callup } }
+	if = { limit = { 79 = { check_variable = { var = ION_shon_xan_levy_policy value = 1 } } has_country_flag = ION_national_emergency } 79 = { set_state_flag = ION_shon_xan_emergency_callup } }
+	if = {
+		limit = { 79 = { check_variable = { var = ION_shon_xan_levy_policy value = 2 } } }
+		country_event = { id = ionia_coastal_watch.1 days = 3 }
+	}
+	else_if = {
+		limit = { ION_shon_xan_auto_authority = yes }
+		country_event = { id = ionia_coastal_watch.1 days = 7 }
+	}
+	else = { country_event = { id = ionia_coastal_watch.1 days = 14 } }
+}
+
+ION_start_bahrl_demobilization = {
+	66 = { set_variable = { var = ION_bahrl_mobilization_state value = 5 } set_state_flag = { flag = ION_bahrl_demobilization_pending days = 7 } }
+	country_event = { id = ionia_coastal_watch.2 days = 3 }
+}
+
+ION_start_shon_xan_demobilization = {
+	79 = { set_variable = { var = ION_shon_xan_mobilization_state value = 5 } set_state_flag = { flag = ION_shon_xan_demobilization_pending days = 7 } }
+	country_event = { id = ionia_coastal_watch.2 days = 3 }
+}
+
+ION_start_zed_volunteer_mobilization = {
+	set_variable = { var = ION_zed_mobilization_state value = 3 }
+	set_country_flag = ION_zed_order_approval_current
+	country_event = { id = ionia_coastal_watch.1 days = 7 }
+}
+
+ION_start_zed_volunteer_demobilization = {
+	set_variable = { var = ION_zed_mobilization_state value = 5 }
+	set_country_flag = { flag = ION_zed_demobilization_pending days = 7 }
+	country_event = { id = ionia_coastal_watch.2 days = 3 }
+}
+
+ION_reconcile_coastal_watch = {
+	set_variable = { var = ION_coastal_watch_strength value = 0 }
+	if = {
+		limit = { 66 = { check_variable = { var = ION_bahrl_mobilization_state value = 4 } } }
+		add_to_variable = { var = ION_coastal_watch_strength value = 6000 }
+	}
+	else_if = {
+		limit = { 66 = { check_variable = { var = ION_bahrl_mobilization_state value = 5 } } }
+		add_to_variable = { var = ION_coastal_watch_strength value = 6000 }
+	}
+	if = {
+		limit = { 79 = { check_variable = { var = ION_shon_xan_mobilization_state value = 4 } } }
+		add_to_variable = { var = ION_coastal_watch_strength value = 6000 }
+	}
+	else_if = {
+		limit = { 79 = { check_variable = { var = ION_shon_xan_mobilization_state value = 5 } } }
+		add_to_variable = { var = ION_coastal_watch_strength value = 6000 }
+	}
+	if = {
+		limit = { has_defensive_war = yes 66 = { NOT = { has_state_flag = ION_bahrl_threat_raised } } }
+		66 = { add_to_variable = { var = ION_bahrl_threat_perception value = 20 } clamp_variable = { var = ION_bahrl_threat_perception min = 0 max = 100 } set_state_flag = ION_bahrl_threat_raised }
+	}
+	if = {
+		limit = { has_defensive_war = yes 79 = { NOT = { has_state_flag = ION_shon_xan_threat_raised } } }
+		79 = { add_to_variable = { var = ION_shon_xan_threat_perception value = 20 } clamp_variable = { var = ION_shon_xan_threat_perception min = 0 max = 100 } set_state_flag = ION_shon_xan_threat_raised }
+	}
+	if = {
+		limit = { has_defensive_war = no 66 = { has_state_flag = ION_bahrl_threat_raised } }
+		66 = { subtract_from_variable = { var = ION_bahrl_threat_perception value = 20 } clamp_variable = { var = ION_bahrl_threat_perception min = 0 max = 100 } clr_state_flag = ION_bahrl_threat_raised }
+	}
+	if = {
+		limit = { has_defensive_war = no 79 = { has_state_flag = ION_shon_xan_threat_raised } }
+		79 = { subtract_from_variable = { var = ION_shon_xan_threat_perception value = 20 } clamp_variable = { var = ION_shon_xan_threat_perception min = 0 max = 100 } clr_state_flag = ION_shon_xan_threat_raised }
+	}
+	if = {
+		limit = {
+			66 = { check_variable = { var = ION_bahrl_mobilization_state value = 3 } has_state_flag = ION_bahrl_emergency_callup }
+			NOT = { has_defensive_war = yes }
+			NOT = { has_country_flag = ION_national_emergency }
+		}
+		66 = { set_variable = { var = ION_bahrl_mobilization_state value = 7 } }
+	}
+	if = {
+		limit = {
+			79 = { check_variable = { var = ION_shon_xan_mobilization_state value = 3 } has_state_flag = ION_shon_xan_emergency_callup }
+			NOT = { has_defensive_war = yes }
+			NOT = { has_country_flag = ION_national_emergency }
+		}
+		79 = { set_variable = { var = ION_shon_xan_mobilization_state value = 7 } }
+	}
+	if = {
+		limit = {
+			check_variable = { var = ION_zed_mobilization_state value = 3 }
+			NOT = { 85 = { is_owned_by = ION is_controlled_by = ION } }
+		}
+		set_variable = { var = ION_zed_mobilization_state value = 7 }
+	}
+	if = {
+		limit = {
+			66 = { check_variable = { var = ION_bahrl_mobilization_state value = 5 } NOT = { has_state_flag = ION_bahrl_demobilization_pending } }
+		}
+		66 = { set_state_flag = { flag = ION_bahrl_demobilization_pending days = 7 } }
+		country_event = { id = ionia_coastal_watch.2 days = 1 }
+	}
+	if = {
+		limit = {
+			79 = { check_variable = { var = ION_shon_xan_mobilization_state value = 5 } NOT = { has_state_flag = ION_shon_xan_demobilization_pending } }
+		}
+		79 = { set_state_flag = { flag = ION_shon_xan_demobilization_pending days = 7 } }
+		country_event = { id = ionia_coastal_watch.2 days = 1 }
+	}
+	if = {
+		limit = { check_variable = { var = ION_zed_mobilization_state value = 5 } NOT = { has_country_flag = ION_zed_demobilization_pending } }
+		set_country_flag = { flag = ION_zed_demobilization_pending days = 7 }
+		country_event = { id = ionia_coastal_watch.2 days = 1 }
+	}
+	if = {
+		limit = { 66 = { check_variable = { var = ION_bahrl_mobilization_state value = 3 } } ION_bahrl_available = no }
+		66 = { set_variable = { var = ION_bahrl_mobilization_state value = 7 } }
+	}
+	if = {
+		limit = { 79 = { check_variable = { var = ION_shon_xan_mobilization_state value = 3 } } ION_shon_xan_available = no }
+		79 = { set_variable = { var = ION_shon_xan_mobilization_state value = 7 } }
+	}
+	if = {
+		limit = {
+			66 = {
+				check_variable = { var = ION_bahrl_mobilization_state value = 4 }
+				has_state_flag = ION_bahrl_defensive_callup
+			}
+			NOT = { has_defensive_war = yes }
+			NOT = { has_country_flag = ION_national_emergency }
+		}
+		ION_start_bahrl_demobilization = yes
+	}
+	if = {
+		limit = {
+			79 = {
+				check_variable = { var = ION_shon_xan_mobilization_state value = 4 }
+				has_state_flag = ION_shon_xan_defensive_callup
+			}
+			NOT = { has_defensive_war = yes }
+			NOT = { has_country_flag = ION_national_emergency }
+		}
+		ION_start_shon_xan_demobilization = yes
+	}
+	if = {
+		limit = {
+			66 = {
+				check_variable = { var = ION_bahrl_mobilization_state value = 4 }
+				has_state_flag = ION_bahrl_emergency_callup
+			}
+			NOT = { has_country_flag = ION_national_emergency }
+			NOT = { has_defensive_war = yes }
+		}
+		ION_start_bahrl_demobilization = yes
+	}
+	if = {
+		limit = {
+			79 = {
+				check_variable = { var = ION_shon_xan_mobilization_state value = 4 }
+				has_state_flag = ION_shon_xan_emergency_callup
+			}
+			NOT = { has_country_flag = ION_national_emergency }
+			NOT = { has_defensive_war = yes }
+		}
+		ION_start_shon_xan_demobilization = yes
+	}
+	if = {
+		limit = { 66 = { check_variable = { var = ION_bahrl_mobilization_state value = 7 } NOT = { has_state_flag = ION_bahrl_cooldown } } }
+		66 = { set_variable = { var = ION_bahrl_mobilization_state value = 6 } set_state_flag = { flag = ION_bahrl_cooldown days = 30 } }
+	}
+	if = {
+		limit = { 79 = { check_variable = { var = ION_shon_xan_mobilization_state value = 7 } NOT = { has_state_flag = ION_shon_xan_cooldown } } }
+		79 = { set_variable = { var = ION_shon_xan_mobilization_state value = 6 } set_state_flag = { flag = ION_shon_xan_cooldown days = 30 } }
+	}
+	if = {
+		limit = { 66 = { check_variable = { var = ION_bahrl_mobilization_state value = 6 } NOT = { has_state_flag = ION_bahrl_cooldown } } }
+		66 = { set_variable = { var = ION_bahrl_mobilization_state value = 0 } clr_state_flag = ION_bahrl_approval_current clr_state_flag = ION_bahrl_defensive_callup clr_state_flag = ION_bahrl_emergency_callup }
+	}
+	if = {
+		limit = { 79 = { check_variable = { var = ION_shon_xan_mobilization_state value = 6 } NOT = { has_state_flag = ION_shon_xan_cooldown } } }
+		79 = { set_variable = { var = ION_shon_xan_mobilization_state value = 0 } clr_state_flag = ION_shon_xan_approval_current clr_state_flag = ION_shon_xan_defensive_callup clr_state_flag = ION_shon_xan_emergency_callup }
+	}
+	if = {
+		limit = {
+			check_variable = { var = ION_zed_mobilization_state value = 6 }
+			NOT = { has_country_flag = ION_zed_volunteers_cooldown }
+		}
+		set_variable = { var = ION_zed_mobilization_state value = 0 }
+	clr_country_flag = ION_zed_order_approval_current
+	}
+}

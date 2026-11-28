@@ -1,0 +1,25 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = ION }
+				ION = {
+					ION_initialize_coastal_watch = yes
+					if = {
+						limit = { NOT = { has_focus_tree = ION_council_focus } has_civil_war = no original_tag = ION }
+						load_focus_tree = { tree = ION_council_focus keep_completed = yes }
+					}
+				}
+			}
+		}
+	}
+	on_weekly_ION = {
+		effect = {
+			if = {
+				limit = { ION_coastal_watch_authority = yes }
+				ION_initialize_coastal_watch = yes
+				ION_reconcile_coastal_watch = yes
+			}
+		}
+	}
+}

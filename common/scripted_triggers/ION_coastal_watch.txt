@@ -1,0 +1,52 @@
+ION_coastal_watch_authority = {
+	AND = {
+		tag = ION
+		original_tag = ION
+		has_civil_war = no
+		NOT = { has_country_flag = ION_coastal_watch_suspended }
+	}
+}
+
+ION_bahrl_available = {
+	66 = { is_owned_by = ION is_controlled_by = ION }
+}
+
+ION_shon_xan_available = {
+	79 = { is_owned_by = ION is_controlled_by = ION }
+}
+
+ION_bahrl_auto_authority = {
+	AND = {
+		66 = { check_variable = { var = ION_bahrl_levy_policy value = 1 } }
+		OR = {
+			has_defensive_war = yes
+			has_country_flag = ION_national_emergency
+		}
+	}
+}
+
+ION_shon_xan_auto_authority = {
+	AND = {
+		79 = { check_variable = { var = ION_shon_xan_levy_policy value = 1 } }
+		OR = {
+			has_defensive_war = yes
+			has_country_flag = ION_national_emergency
+		}
+	}
+}
+
+ION_bahrl_can_mobilize = {
+	OR = {
+		66 = { check_variable = { var = ION_bahrl_levy_policy value = 2 } }
+		ION_bahrl_auto_authority = yes
+		66 = { has_state_flag = ION_bahrl_approval_current }
+	}
+}
+
+ION_shon_xan_can_mobilize = {
+	OR = {
+		79 = { check_variable = { var = ION_shon_xan_levy_policy value = 2 } }
+		ION_shon_xan_auto_authority = yes
+		79 = { has_state_flag = ION_shon_xan_approval_current }
+	}
+}
