@@ -1,0 +1,20 @@
+# Noxian Ionia at the 990 start
+
+Noxian Ionia is the playable colonial administration (`NIO`) at 990.1.1.12. It governs Bahrli Outpost (68), Fae'lor (69), and Southern Boundary (70) as a subject of Noxus. Fae'lor is its capital. Ionia (`ION`) retains its inherited cores in all three states. Fae'lor has an additional colonial core to give the administration a core capital and victory point for surrender calculations. The other two holdings remain non-core to the colony.
+
+The government represents the administration across all three holdings. Kalan appears only on Fae'lor's state panel as its governor. The posting applies while Noxian Ionia owns and controls the state. It carries no state bonuses. The administration uses the empire's flag at all three UI sizes and a generic leader silhouette. The map gives it a distinct shade.
+
+## Runeterra Prime and the 990 premise
+
+In Riot's *The Dreaming Pool*, Kalan pledges himself to Swain at the Placidium. He chooses the governorship of Fae'lor so he can guard Syndra's prison. His choice follows a seer's warning about his children and costs his place among his people. The story takes place many seasons after the war and ends with Syndra imprisoning him. The 990 start uses his governorship before that escape, with no date or outcome scripted for Syndra's later story. [Riot Universe](https://universe.leagueoflegends.com/en_US/story/the-dreaming-pool/) · [Story text mirror](https://therune.lol/lore/stories/the-dreaming-pool/) · [League of Legends Wiki, Fae'lor](https://wiki.leagueoflegends.com/en-us/Universe%3AFae%27lor)
+
+The three-state colonial government, its charter under Noxus, and its opening political and economic values are campaign adaptations. The inherited map establishes the three Noxian-held states. The Riot story gives Kalan a specific office on Fae'lor. Neither the map nor the story supplies the colonial administration as a named government. The setup assigns no office to Kalan in the two other states.
+
+## Implementation and verification
+
+- State history in Azir overrides the installed Quarior paths for 68, 69 and 70. Quarior declares `replace_path="history/states"`, so its `69-Fae_lor.txt` supersedes Runeterra's `69-Fae'lor.txt` in the intended stack. Each colonial state has one effective definition in that stack.
+- The opening initializer requires the history marker, the opening day, an independent NIO owning and controlling all three holdings, and a valid NOX overlord. It applies `autonomy_colony` when available and uses the standard puppet effect as a fallback. It consumes the history marker and records completion. Existing saves with direct NOX ownership keep their stored map. The initializer performs no territorial transfers, and its completion marker protects later independence on reload.
+- The same six inherited Trifarian divisions now initialize for NIO at their original provinces. The local NOX order of battle removes just those six records from Quarior's 41. The other 35 remain under NOX. This preserves placements and readiness across the two tags, with operational command of the coastal garrisons passing to the colony.
+- The author directed that the three NIO flags stay local. The playable checkout has all three sizes under the ignored `gfx/flags` paths. A multiplayer or distribution package needs those local files alongside the committed setup.
+- Later frontier diplomacy should resolve the actual owner and controller of the target state at each stage. At the fresh start the local counterpart in all three holdings is NIO, while NOX supplies imperial authority. A save with direct Noxian holdings can still identify NOX as the local counterpart.
+- Static checks cover tag registration, the stated dependency overlay, OOB conservation, retained cores and existing data references. An in-game check still needs to confirm the NIO and ION multiplayer selections, initial puppet status, both autonomy branches where available, the state governor tooltip, and an older save that retains its direct NOX ownership.
