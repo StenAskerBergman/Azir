@@ -1,0 +1,188 @@
+focus_tree = {
+    id = HJO_province_focus
+    country = {
+        factor = 0
+        modifier = { add = 80 tag = HJO }
+    }
+    reset_on_civilwar = no
+    initial_show_position = { focus = HJO_province_houhjo_council }
+    continuous_focus_position = { x = 0 y = 750 }
+    shared_focus = ION_provinces_joint_root
+
+    focus = {
+        id = HJO_province_houhjo_council
+        icon = GFX_goal_generic_political_pressure
+        x = 4
+        y = 0
+        cost = 2
+        available = { 59 = { is_owned_and_controlled_by = HJO } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            59 = {
+                if = {
+                    limit = { free_building_slots = { building = infrastructure size > 0 } }
+                    add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+                }
+            }
+            add_political_power = 25
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_province_defensive_charter
+        icon = GFX_goal_generic_defence
+        x = 2
+        y = 1
+        cost = 2
+        prerequisite = { focus = HJO_province_houhjo_council }
+        mutually_exclusive = { focus = HJO_province_command_charter }
+        completion_reward = {
+            set_country_flag = ION_province_defensive_charter
+            add_stability = 0.04
+        }
+        ai_will_do = { factor = 4 }
+    }
+
+    focus = {
+        id = HJO_province_command_charter
+        icon = GFX_goal_generic_forceful_treaty
+        x = 6
+        y = 1
+        cost = 2
+        prerequisite = { focus = HJO_province_houhjo_council }
+        mutually_exclusive = { focus = HJO_province_defensive_charter }
+        completion_reward = {
+            set_country_flag = ION_province_command_charter
+            add_command_power = 15
+            add_war_support = 0.04
+        }
+        ai_will_do = { factor = 1 modifier = { factor = 4 has_defensive_war = yes } }
+    }
+
+    focus = {
+        id = HJO_province_serpentleaf_healers
+        icon = GFX_goal_generic_consumer_goods
+        x = 2
+        y = 2
+        cost = 3
+        prerequisite = { focus = HJO_province_defensive_charter }
+        completion_reward = {
+            add_ideas = HJO_serpentleaf_poultices
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_province_sudaro_ferries
+        icon = GFX_goal_generic_construct_naval_dockyard
+        x = 4
+        y = 2
+        cost = 3
+        prerequisite = { focus = HJO_province_houhjo_council }
+        available = { 56 = { is_owned_and_controlled_by = HJO } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            56 = {
+                if = {
+                    limit = { free_building_slots = { building = infrastructure size > 0 } }
+                    add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+                }
+            }
+            add_ideas = HJO_island_ferries
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_province_remember_pallas
+        icon = GFX_goal_generic_fortify_city
+        x = 6
+        y = 2
+        cost = 3
+        prerequisite = { focus = HJO_province_command_charter }
+        completion_reward = {
+            add_ideas = HJO_pallas_veterans
+            army_experience = 10
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_province_rebuild_sudaro
+        icon = GFX_goal_generic_construct_civ_factory
+        x = 2
+        y = 3
+        cost = 3
+        prerequisite = { focus = HJO_province_serpentleaf_healers }
+        available = { 56 = { is_owned_and_controlled_by = HJO } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            56 = {
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_province_ghetu_caravans
+        icon = GFX_goal_generic_construct_infrastructure
+        x = 4
+        y = 3
+        cost = 3
+        prerequisite = { focus = HJO_province_sudaro_ferries }
+        available = { 58 = { is_owned_and_controlled_by = HJO } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            58 = {
+                if = {
+                    limit = { free_building_slots = { building = infrastructure size > 0 } }
+                    add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+                }
+            }
+            add_tech_bonus = { name = HJO_province_ghetu_caravans bonus = 0.50 uses = 1 category = industry }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_province_nistaram_hunters
+        icon = GFX_goal_generic_construct_mil_factory
+        x = 6
+        y = 3
+        cost = 3
+        prerequisite = { focus = HJO_province_remember_pallas }
+        available = { 59 = { is_owned_and_controlled_by = HJO } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            59 = {
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_province_houhjo_accord
+        icon = GFX_goal_generic_national_unity
+        x = 4
+        y = 4
+        cost = 4
+        prerequisite = { focus = HJO_province_rebuild_sudaro focus = HJO_province_nistaram_hunters }
+        prerequisite = { focus = HJO_province_ghetu_caravans }
+        available = { 59 = { is_owned_and_controlled_by = HJO } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = {
+                limit = { has_idea = HJO_two_island_councils }
+                swap_ideas = { remove_idea = HJO_two_island_councils add_idea = HJO_houhjo_accord }
+            }
+            else = { add_ideas = HJO_houhjo_accord }
+            add_stability = 0.02
+        }
+        ai_will_do = { factor = 3 }
+    }
+}
