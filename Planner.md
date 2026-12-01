@@ -1276,3 +1276,16 @@ The author established a Runeterra Prime-based project continuity centered on th
 - Housekeeping: `GFX_focus_SHU_we_remember_shurima_shine` needs `legacy_lazy_load = no`; two sprites are defined twice in `focus-SHU_customicons.gfx`.
 
 Evidence: static only — every reference resolves, all 32 textures are 100 × 88, the new GFX file's braces balance, and a contact sheet was inspected visually. In-game rendering, shine and multiplayer are unverified. Nothing is committed.
+
+## Targon unified tree — 1 December 2026
+
+The whole design in `documentation/Targon Unified Tree - Inventory.md` and `- Narrative.md` is now live: 62 focuses at the inventory's coordinates, with its prerequisites and exclusions. The previous 19-focus tree is the prologue and settlement layer; the October 2024 Solari tree supplies the five routes. Deferred and archived items are not built.
+
+- **Files.** Rewritten: `common/national_focus/targon_focus.txt`. New: `events/TAR_unified_events.txt` (namespace `tar_unified`), `common/decisions/TAR_unified_missions.txt` (three missions plus their decisions, in `TAR_main_cat`), `common/scripted_triggers/TAR_00_unified_triggers.txt` (named to load before `TAR_eclipse.txt`, which uses it), `common/ideas/TAR_unified_ideas.txt`, `localisation/english/TAR_unified_l_english.yml`.
+- **Changed legacy scenes.** `targon.3` gains "seal the record" and no longer fires `targon.10`. `targon.10` is Enforce Solar Law: tolerance, arrest mandate or war demand. `targon.20` names a commission only; promotion and government change move to Give Your Word (`tar_unified.2`). `TAR_eclipse.1` "adjourn" withdraws every recorded cause. The council decision and `TAR_can_begin_eclipse` now require Prepare for Eclipse plus a recorded cause, not Remember Us. Stale focus names and descriptions were corrected in place in `_targon_l_english.yml`.
+- **Now uncalled.** `targon.9` and `TAR_reformers.1` are kept but no longer fired.
+- **Shared rules.** `TAR_route_resolved`, `TAR_domestic_crisis_pending`, `TAR_eclipse_cause_recorded` and `TAR_reform_pledges_fulfilled` gate Rebuild Targon, the council and Honor the Accord. Cause flags are `TAR_eclipse_cause_*`.
+- **Pre-existing missing sprites, not fixed.** `GFX_report_event_Lunari_Uprising` (used by `targon.101`, which Shadow Uprising now fires), `GFX_event_TAR_leona_speech`, `GFX_decision_rakkor_tenacity` and `GFX_decision_celestial_pilgrimage`.
+- **Simplified.** Diana's reply, the Solari answer to Recognize the Moon and the clans' answers are player choices or flag checks, not random rolls. Many record-only flags are set for later scenes and the closing report.
+
+Evidence: static only. The checker, which is kept outside the repo, confirms: braces balance in every touched file; 62 focuses with no overlaps; every prerequisite exists and sits above its focus; exclusions are symmetric; every event, idea, character, scripted trigger or effect, mission and sprite reference resolves, apart from the four sprites above; every focus, event, decision and tooltip key has English text, with no duplicate keys. `tools/validate_hoi4_mod.py` reports only the untracked `DEM.txt`/`MRE.txt`. In-game loading, the missions' timers, AI route choice and multiplayer are unverified. Nothing is committed.

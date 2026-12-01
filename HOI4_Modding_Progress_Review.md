@@ -189,50 +189,24 @@ All documentation files are available in both **Markdown (.md)** and **HTML (.ht
 
 ### 1.3 Mount Targon Focus Tree (`targon_focus.txt`)
 
-**Status:** Partially Complete - Foundation Established  
+**Status:** Unified tree built, 1 December 2026 (static checks only; not yet played)  
 **File Location:** `common/national_focus/targon_focus.txt`  
-**Total Focuses:** 20+ focuses with three major paths
+**Total Focuses:** 62 active focuses: prologue, five routes, one Eclipse crisis, one reconstruction  
+**Design:** `documentation/Targon Unified Tree - Inventory.md` and `- Narrative.md`
 
-#### Core Themes:
-- **Rakkor Origins:** Historical foundation setting
-- **Three Paths:** Reform, Purity (Solari), Rejectors (Lunari)
-- **Leader Selection:** Pantheon, Leona, Rahvun, Diana, Kayle paths
-- **Solari Order:** Solar militarization and order
-- **Lunari Suppression vs Reconciliation:** Paths for handling Lunari
-- **Pantheon's Warrior Resurgence:** Warrior-focused path
-- **Cosmic Intervention:** Branches involving Bard or celestial intervention
+#### Structure:
+- **Prologue:** Our Past → Our Origins (`targon.3`, now with a "seal the record" option) → The Summit Decides (`targon.20` names a commission: Leona, Rahvun, Diana by safe-conduct summons, Atreus or Taric) → Give Your Word (`tar_unified.2` commits one route and seats the ruler)
+- **The Unclouded Sun (Purists):** Enforce Solar Law (`targon.10`: tolerance, arrest mandate or war demand) and Find the Heretics, a 30-day arrest-warrant mission
+- **One Sky, Two Lights (Reform):** Leona's pledge hearing with 60-day warning, 90-day breach and 30-day cure; Open the Temples, Free the Prisoners, The Road to Diana, Honor the Accord
+- **Return of the Lunari:** Remember Us remembrance chain, cells, clan alliance, Aphelios's two operations, Shadow Uprising, Recognize the Moon
+- **Pantheon's Demands (Rakkor):** 30-day handover mission with village assemblies and pass-company oversight; Rakkor Sovereignty or Split Summits → Rise of Pantheon
+- **Path of Mending:** 30-day neutral relief corridor mission, Taric's Shield, Soraka's Gift, Rakkor Mediation, Celestial Alliance, Balance Restored
+- **One Eclipse:** each route can record a cause; Prepare for Eclipse opens the existing council (`TAR_eclipse.1`), which can now adjourn and withdraw the cause
+- **Reconstruction:** Rebuild Targon needs a resolved route and no pending crisis; four exclusive settlements, the three charters, Beyond the Passes, Crusade of Light (terms only, no automatic war) and a closing report
 
-#### Key Branches:
-
-**Opening Sequence:**
-- `TAR_our_past` → `TAR_our_origins` → `TAR_our_leader`
-- Leader selection determines available paths
-
-**Reform Path:**
-- `TAR_reform` → Victory Speech → Integrate Opposition
-- Reconciliation between Solari and Lunari
-
-**Purity Path (Solari):**
-- `TAR_purity` → Remember Summit → Purge Opposition
-- Requires PuristPathTrue flag and Rahvun/Leona leader
-- Special forces cap bonuses
-
-**Rejectors Path (Lunari):**
-- `TAR_rejectors` → Remember Us → Help Our Allies
-- Requires PuristPathFalse flag
-- Lunari endurance ideas
-
-#### Notable Features:
-- Conditional path availability based on leader selection
-- Flag-based path locking (PuristPathTrue/False)
-- Event-driven leader promotion system
-- Integration with Targon events (`targon.1`, `targon.3`, `targon.20`)
-
-#### Implementation Status:
-- Basic structure complete
-- Some branches commented out (Solari Priests, Protectors of Humanity)
-- Event integration partially complete
-- Cosmic branches planned but not implemented
+#### Not implemented (deferred by the design):
+- Celestial Intervention/Reform, The Divided Mountain, The Coalition Breaks, Fall of Pantheon, Righteous Judgment, Pilgrimage Tax
+- Random safe-conduct breaches, deliberate reversal of a kept pledge, and Eclipse pairings other than Diana against Rahvun
 
 ---
 
@@ -690,7 +664,7 @@ every_country = {
 ### 8.2 Partially Complete
 
 ⚠️ **Xerath Focus Tree:** Structure complete, many focuses need completion rewards  
-⚠️ **Targon Focus Tree:** Foundation established, some branches commented out  
+⚠️ **Targon Focus Tree:** Unified 62-focus tree built; needs an in-game and multiplayer pass  
 ⚠️ **Event Integration:** Events planned but not fully implemented  
 ⚠️ **Shared Focuses:** `SHU_XER_shared.txt` exists but needs expansion  
 
@@ -702,7 +676,6 @@ every_country = {
 ❌ **Noxian Focus Tree:** Referenced but not created  
 ❌ **Full Event Integration:** Many focuses reference events that need creation  
 ❌ **General Unscripted Events:** Nazumah "Happenings" (Our Path/Theirs Path, Together/On Our Own) need implementation  
-❌ **Pantheon Warrior Path:** Mentioned for Targon but not fully implemented  
 ❌ **Kayle Path:** Referenced for Targon but not implemented  
 
 ---
@@ -778,9 +751,8 @@ every_country = {
    - Create shared focuses for other faction pairs
 
 2. **Targon Branches:**
-   - Implement commented-out branches
-   - Cosmic intervention paths
-   - Pantheon warrior path
+   - Play-test the unified tree, all five routes and the Eclipse
+   - Deferred celestial and coalition branches, once designed
 
 3. **Noxian Content:**
    - Create Noxian focus tree

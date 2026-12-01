@@ -1,0 +1,81 @@
+# Targon unified focus tree: shared route, pledge and crisis checks.
+# Design: documentation/Targon Unified Tree - Narrative.md and - Inventory.md.
+
+# The Summit named a commission and its holder is ready to give their word.
+TAR_has_commission = {
+	OR = {
+		has_country_flag = TAR_commission_leona
+		has_country_flag = TAR_commission_rahvun
+		has_country_flag = TAR_commission_diana
+		has_country_flag = TAR_commission_atreus
+		has_country_flag = TAR_commission_taric
+	}
+	NOT = { has_country_flag = TAR_awaiting_diana }
+}
+
+# Every pledge Leona actually made at One Sky, Two Lights has been delivered.
+TAR_reform_pledges_fulfilled = {
+	has_country_flag = TAR_pledge_hearing_done
+	NOT = {
+		AND = {
+			has_country_flag = TAR_pledge_worship
+			NOT = { has_country_flag = TAR_pledge_worship_kept }
+		}
+	}
+	NOT = {
+		AND = {
+			has_country_flag = TAR_pledge_release
+			NOT = { has_country_flag = TAR_pledge_release_kept }
+		}
+	}
+}
+
+# A route test has produced a cause the Eclipse council can hear.
+TAR_eclipse_cause_recorded = {
+	OR = {
+		has_country_flag = TAR_eclipse_cause_failed_arrest
+		has_country_flag = TAR_eclipse_cause_war_demand
+		has_country_flag = TAR_eclipse_cause_breach
+		has_country_flag = TAR_eclipse_cause_lunari_challenge
+		has_country_flag = TAR_eclipse_cause_ultimatum
+		has_country_flag = TAR_eclipse_cause_corridor
+	}
+}
+
+# The chosen route has reached a peaceful or wartime resolution that Rebuild Targon accepts.
+TAR_route_resolved = {
+	OR = {
+		# Purists: tolerance agreed, the warrant closed, or a war demand withdrawn.
+		AND = {
+			has_country_flag = TAR_mandate_purity
+			OR = {
+				has_country_flag = TAR_purist_tolerance_agreed
+				has_country_flag = TAR_warrant_closed
+				has_country_flag = TAR_war_demand_withdrawn
+			}
+		}
+		has_country_flag = TAR_accord_ratified
+		has_country_flag = TAR_moon_recognized
+		has_country_flag = TAR_rakkor_sovereignty_ratified
+		has_country_flag = TAR_balance_ratified
+		has_completed_focus = TAR_eclipse_settled
+	}
+}
+
+# Something still has to be resolved before the mountain can rebuild.
+TAR_domestic_crisis_pending = {
+	OR = {
+		has_civil_war = yes
+		has_country_flag = TAR_eclipse_council_open
+		has_country_flag = TAR_eclipse_rally_underway
+		has_country_flag = TAR_pledge_cure_open
+		has_country_flag = TAR_remembrance_underway
+		has_active_mission = TAR_arrest_warrant
+		has_active_mission = TAR_rakkor_handover
+		has_active_mission = TAR_relief_corridor
+		AND = {
+			TAR_eclipse_cause_recorded = yes
+			NOT = { has_completed_focus = TAR_eclipse_settled }
+		}
+	}
+}

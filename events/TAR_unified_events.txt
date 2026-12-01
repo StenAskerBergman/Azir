@@ -1,0 +1,1018 @@
+###########################################################################
+# Targon unified focus tree: commission, route, mission and closing scenes.
+# Design: documentation/Targon Unified Tree - Narrative.md
+# Legacy scenes kept in Targon_events.txt: targon.1, targon.3, targon.10,
+# targon.20, targon.101, targon.16-18 (remembrance) and TAR_eclipse.1-2.
+###########################################################################
+
+add_namespace = tar_unified
+
+###########################################################################
+# Prologue
+###########################################################################
+
+# Diana answers the safe-conduct summons.
+country_event = {
+	id = tar_unified.1
+	title = tar_unified.1.t
+	desc = tar_unified.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = { tag = TAR has_country_flag = TAR_awaiting_diana }
+
+	option = { # Guarantee her terms
+		name = tar_unified.1.a
+		trigger = { has_character = TAR_diana }
+		custom_effect_tooltip = tar_unified.1.a.tt
+		clr_country_flag = TAR_awaiting_diana
+		ai_chance = { factor = 70 }
+	}
+	option = { # The terms cannot be met: reopen the commissions
+		name = tar_unified.1.b
+		custom_effect_tooltip = tar_unified.1.b.tt
+		clr_country_flag = TAR_awaiting_diana
+		clr_country_flag = TAR_commission_diana
+		set_country_flag = TAR_diana_summons_refused
+		country_event = { id = targon.20 days = 1 }
+		ai_chance = { factor = 30 }
+	}
+}
+
+# Give Your Word: the commission holder commits to one route.
+country_event = {
+	id = tar_unified.2
+	title = tar_unified.2.t
+	desc = tar_unified.2.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	trigger = { tag = TAR }
+
+	immediate = {
+		hidden_effect = {
+			remove_ideas = TAR_tolerance_policy
+			remove_ideas = purist_policy
+		}
+	}
+
+	option = { # Leona: The Unclouded Sun
+		name = tar_unified.2.leona_purity
+		trigger = { has_country_flag = TAR_commission_leona has_character = TAR_leona }
+		custom_effect_tooltip = tar_unified.2.purity.tt
+		set_country_flag = TAR_mandate_purity
+		set_country_flag = TAR_purity_path
+		set_politics = { ruling_party = theocracy elections_allowed = no }
+		promote_character = TAR_leona
+		TAR_leona = {
+			if = {
+				limit = { NOT = { has_trait = TAR_purists } }
+				add_country_leader_trait = TAR_purists
+			}
+		}
+		add_power_balance_value = { id = TAR_balance_of_power value = -0.05 tooltip_side = TAR_solari_side }
+		ai_chance = { factor = 30 }
+	}
+	option = { # Rahvun: The Unclouded Sun
+		name = tar_unified.2.rahvun_purity
+		trigger = { has_country_flag = TAR_commission_rahvun has_character = TAR_rahvun }
+		custom_effect_tooltip = tar_unified.2.purity.tt
+		set_country_flag = TAR_mandate_purity
+		set_country_flag = TAR_purity_path
+		if = {
+			limit = { has_character = TAR_leona }
+			TAR_leona = { remove_country_leader_role = { ideology = solari } }
+		}
+		add_popularity = { ideology = theocracy popularity = 0.25 }
+		set_politics = { ruling_party = theocracy elections_allowed = no }
+		promote_character = TAR_rahvun
+		set_cosmetic_tag = TAR_solari
+		add_power_balance_value = { id = TAR_balance_of_power value = -0.10 tooltip_side = TAR_solari_side }
+		ai_chance = { factor = 30 }
+	}
+	option = { # Leona: One Sky, Two Lights
+		name = tar_unified.2.reform
+		trigger = { has_country_flag = TAR_commission_leona has_character = TAR_leona }
+		custom_effect_tooltip = tar_unified.2.reform.tt
+		set_country_flag = TAR_mandate_reform
+		set_country_flag = TAR_reformation_path
+		set_politics = { ruling_party = theocracy elections_allowed = no }
+		promote_character = TAR_leona
+		ai_chance = { factor = 30 }
+	}
+	option = { # Diana: Return of the Lunari
+		name = tar_unified.2.rejectors
+		trigger = { has_country_flag = TAR_commission_diana has_character = TAR_diana }
+		custom_effect_tooltip = tar_unified.2.rejectors.tt
+		set_country_flag = TAR_mandate_rejectors
+		set_country_flag = TAR_diana_mandate
+		remove_ideas = TAR_zealous_crusader
+		set_politics = { ruling_party = oligarchy elections_allowed = no }
+		add_popularity = { ideology = oligarchy popularity = 0.15 }
+		promote_character = TAR_diana
+		add_power_balance_value = { id = TAR_balance_of_power value = 0.25 tooltip_side = TAR_lunari_side }
+		ai_chance = { factor = 40 }
+	}
+	option = { # Atreus: Pantheon's Demands
+		name = tar_unified.2.rakkor
+		trigger = { has_country_flag = TAR_commission_atreus has_character = TAR_pantheon }
+		custom_effect_tooltip = tar_unified.2.rakkor.tt
+		set_country_flag = TAR_mandate_rakkor
+		set_country_flag = TAR_atreus_mandate
+		add_popularity = { ideology = absolutists popularity = 0.25 }
+		set_politics = { ruling_party = absolutists elections_allowed = no }
+		promote_character = TAR_pantheon
+		ai_chance = { factor = 40 }
+	}
+	option = { # Leona backs the relief commission: Path of Mending
+		name = tar_unified.2.leona_mending
+		trigger = {
+			has_country_flag = TAR_commission_leona
+			has_character = TAR_leona
+			has_character = TAR_soraka
+		}
+		custom_effect_tooltip = tar_unified.2.mending.tt
+		set_country_flag = TAR_mandate_mending
+		set_politics = { ruling_party = theocracy elections_allowed = no }
+		promote_character = TAR_leona
+		ai_chance = { factor = 10 }
+	}
+	option = { # Taric leads the relief commission: Path of Mending
+		name = tar_unified.2.taric_mending
+		trigger = {
+			has_country_flag = TAR_commission_taric
+			has_character = TAR_taric
+			has_character = TAR_soraka
+		}
+		custom_effect_tooltip = tar_unified.2.mending.tt
+		set_country_flag = TAR_mandate_mending
+		add_popularity = { ideology = absolutists popularity = 0.25 }
+		set_politics = { ruling_party = absolutists elections_allowed = no }
+		promote_character = TAR_taric
+		ai_chance = { factor = 40 }
+	}
+	option = { # No offer this commission can keep: the Summit sits again.
+		name = tar_unified.2.reconvene
+		trigger = {
+			NOT = {
+				OR = {
+					AND = { has_country_flag = TAR_commission_leona has_character = TAR_leona }
+					AND = { has_country_flag = TAR_commission_rahvun has_character = TAR_rahvun }
+					AND = { has_country_flag = TAR_commission_diana has_character = TAR_diana }
+					AND = { has_country_flag = TAR_commission_atreus has_character = TAR_pantheon }
+					AND = {
+						has_country_flag = TAR_commission_taric
+						has_character = TAR_taric
+						has_character = TAR_soraka
+					}
+				}
+			}
+		}
+		custom_effect_tooltip = tar_unified.2.reconvene.tt
+		clr_country_flag = TAR_commission_leona
+		clr_country_flag = TAR_commission_rahvun
+		clr_country_flag = TAR_commission_diana
+		clr_country_flag = TAR_commission_atreus
+		clr_country_flag = TAR_commission_taric
+		country_event = { id = targon.20 days = 1 }
+	}
+}
+
+###########################################################################
+# 1. The Unclouded Sun
+###########################################################################
+
+country_event = { # Side With the Rakkor
+	id = tar_unified.10
+	title = tar_unified.10.t
+	desc = tar_unified.10.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.10.a
+		custom_effect_tooltip = tar_unified.10.a.tt
+		set_country_flag = TAR_rakkor_pledge_solari
+		add_manpower = 1500
+		ai_chance = { factor = 70 }
+	}
+	option = {
+		name = tar_unified.10.b
+		custom_effect_tooltip = tar_unified.10.b.tt
+		set_country_flag = TAR_rakkor_neutral
+		add_political_power = 25
+		ai_chance = { factor = 30 }
+	}
+}
+
+country_event = { # Hold the Light
+	id = tar_unified.11
+	title = tar_unified.11.t
+	desc = tar_unified.11.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.11.a
+		set_country_flag = TAR_local_protection
+		add_stability = 0.05
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = tar_unified.11.b
+		set_country_flag = TAR_temple_levy
+		add_manpower = 2000
+		add_stability = -0.03
+		ai_chance = { factor = 50 }
+	}
+}
+
+country_event = { # Daylight's Spear
+	id = tar_unified.12
+	title = tar_unified.12.t
+	desc = tar_unified.12.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.12.a
+		set_country_flag = TAR_rahvun_restraint
+		add_stability = 0.05
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = tar_unified.12.b
+		set_country_flag = TAR_rahvun_hardline
+		add_war_support = 0.05
+		add_stability = -0.03
+		ai_chance = { factor = 50 }
+	}
+}
+
+country_event = { # Leona's Dawn
+	id = tar_unified.13
+	title = tar_unified.13.t
+	desc = tar_unified.13.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.13.a
+		trigger = { has_country_flag = TAR_purist_tolerance_agreed }
+		set_country_flag = TAR_leona_owns_tolerance
+		add_stability = 0.05
+	}
+	option = {
+		name = tar_unified.13.b
+		trigger = { NOT = { has_country_flag = TAR_purist_tolerance_agreed } }
+		set_country_flag = TAR_leona_owns_crackdown
+		add_war_support = 0.05
+	}
+}
+
+country_event = { # Divine Mandate
+	id = tar_unified.14
+	title = tar_unified.14.t
+	desc = tar_unified.14.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.14.a
+		set_country_flag = TAR_priesthood_bound
+	}
+}
+
+country_event = { # The warrant expired
+	id = tar_unified.15
+	title = tar_unified.15.t
+	desc = tar_unified.15.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.15.a
+		add_stability = -0.05
+	}
+}
+
+country_event = { # Targeted inquiry result
+	id = tar_unified.16
+	title = tar_unified.16.t
+	desc = tar_unified.16.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = { tag = TAR }
+
+	option = { # Negotiated surrender
+		name = tar_unified.16.a
+		clr_country_flag = TAR_inquiry_underway
+		set_country_flag = TAR_warrant_surrender
+		set_country_flag = TAR_warrant_closed
+		add_stability = 0.05
+		ai_chance = { factor = 60 }
+	}
+	option = { # Supervised arrest
+		name = tar_unified.16.b
+		clr_country_flag = TAR_inquiry_underway
+		set_country_flag = TAR_warrant_arrest_made
+		set_country_flag = TAR_warrant_closed
+		add_war_support = 0.05
+		ai_chance = { factor = 40 }
+	}
+}
+
+###########################################################################
+# 2. One Sky, Two Lights
+###########################################################################
+
+# Leona's pledge hearing. Deadlines start here.
+country_event = {
+	id = tar_unified.20
+	title = tar_unified.20.t
+	desc = tar_unified.20.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = { # Worship, then release
+		name = tar_unified.20.a
+		custom_effect_tooltip = tar_unified.20.a.tt
+		set_country_flag = TAR_pledge_worship
+		set_country_flag = TAR_pledge_release
+		set_country_flag = TAR_pledge_hearing_done
+		add_power_balance_value = { id = TAR_balance_of_power value = 0.10 tooltip_side = TAR_lunari_side }
+		hidden_effect = {
+			country_event = { id = tar_unified.21 days = 60 }
+			country_event = { id = tar_unified.22 days = 90 }
+		}
+		ai_chance = { factor = 40 }
+	}
+	option = { # Worship only
+		name = tar_unified.20.b
+		custom_effect_tooltip = tar_unified.20.b.tt
+		set_country_flag = TAR_pledge_worship
+		set_country_flag = TAR_pledge_hearing_done
+		add_power_balance_value = { id = TAR_balance_of_power value = 0.05 tooltip_side = TAR_lunari_side }
+		hidden_effect = {
+			country_event = { id = tar_unified.21 days = 60 }
+			country_event = { id = tar_unified.22 days = 90 }
+		}
+		ai_chance = { factor = 30 }
+	}
+	option = { # Release only
+		name = tar_unified.20.c
+		custom_effect_tooltip = tar_unified.20.c.tt
+		set_country_flag = TAR_pledge_release
+		set_country_flag = TAR_pledge_hearing_done
+		add_power_balance_value = { id = TAR_balance_of_power value = 0.05 tooltip_side = TAR_lunari_side }
+		hidden_effect = {
+			country_event = { id = tar_unified.21 days = 60 }
+			country_event = { id = tar_unified.22 days = 90 }
+		}
+		ai_chance = { factor = 30 }
+	}
+}
+
+# Day 60: 30-day warning for any pledge still outstanding.
+country_event = {
+	id = tar_unified.21
+	title = tar_unified.21.t
+	desc = tar_unified.21.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = { tag = TAR NOT = { TAR_reform_pledges_fulfilled = yes } }
+
+	option = {
+		name = tar_unified.21.a
+		if = {
+			limit = {
+				has_country_flag = TAR_pledge_worship
+				NOT = { has_country_flag = TAR_pledge_worship_kept }
+			}
+			custom_effect_tooltip = TAR_pledge_worship_outstanding_tt
+		}
+		if = {
+			limit = {
+				has_country_flag = TAR_pledge_release
+				NOT = { has_country_flag = TAR_pledge_release_kept }
+			}
+			custom_effect_tooltip = TAR_pledge_release_outstanding_tt
+		}
+	}
+}
+
+# Day 90: breach. Penalty once per pledge, then one 30-day cure.
+country_event = {
+	id = tar_unified.22
+	title = tar_unified.22.t
+	desc = tar_unified.22.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = { tag = TAR NOT = { TAR_reform_pledges_fulfilled = yes } }
+
+	option = {
+		name = tar_unified.22.a
+		if = {
+			limit = {
+				has_country_flag = TAR_pledge_worship
+				NOT = { has_country_flag = TAR_pledge_worship_kept }
+				NOT = { has_country_flag = TAR_pledge_worship_breached }
+			}
+			set_country_flag = TAR_pledge_worship_breached
+			add_stability = -0.05
+			add_war_support = -0.05
+		}
+		if = {
+			limit = {
+				has_country_flag = TAR_pledge_release
+				NOT = { has_country_flag = TAR_pledge_release_kept }
+				NOT = { has_country_flag = TAR_pledge_release_breached }
+			}
+			set_country_flag = TAR_pledge_release_breached
+			add_stability = -0.05
+			add_war_support = -0.05
+		}
+		custom_effect_tooltip = TAR_pledge_cure_tt
+		set_country_flag = TAR_pledge_cure_open
+		hidden_effect = { country_event = { id = tar_unified.23 days = 30 } }
+	}
+}
+
+# End of the cure period.
+country_event = {
+	id = tar_unified.23
+	title = tar_unified.23.t
+	desc = tar_unified.23.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+	trigger = { tag = TAR has_country_flag = TAR_pledge_cure_open }
+
+	option = {
+		name = tar_unified.23.a
+		clr_country_flag = TAR_pledge_cure_open
+		if = {
+			limit = { NOT = { TAR_reform_pledges_fulfilled = yes } }
+			custom_effect_tooltip = TAR_eclipse_cause_breach_tt
+			set_country_flag = TAR_eclipse_cause_breach
+		}
+	}
+}
+
+country_event = { # Open the Temples
+	id = tar_unified.24
+	title = tar_unified.24.t
+	desc = tar_unified.24.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.24.a
+		custom_effect_tooltip = tar_unified.24.a.tt
+		set_country_flag = TAR_pledge_worship_kept
+		set_country_flag = TAR_lunari_endorsement
+		add_political_power = -25
+		add_stability = 0.05
+		add_power_balance_value = { id = TAR_balance_of_power value = 0.05 tooltip_side = TAR_lunari_side }
+		if = {
+			limit = { TAR_reform_pledges_fulfilled = yes }
+			clr_country_flag = TAR_pledge_cure_open
+		}
+	}
+}
+
+country_event = { # Free the Prisoners
+	id = tar_unified.25
+	title = tar_unified.25.t
+	desc = tar_unified.25.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.25.a
+		custom_effect_tooltip = tar_unified.25.a.tt
+		set_country_flag = TAR_pledge_release_kept
+		set_country_flag = TAR_lunari_endorsement
+		add_manpower = 1000
+		add_stability = 0.03
+		add_power_balance_value = { id = TAR_balance_of_power value = 0.05 tooltip_side = TAR_lunari_side }
+		if = {
+			limit = { TAR_reform_pledges_fulfilled = yes }
+			clr_country_flag = TAR_pledge_cure_open
+		}
+	}
+}
+
+country_event = { # The Road to Diana
+	id = tar_unified.26
+	title = tar_unified.26.t
+	desc = tar_unified.26.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+
+	option = { # Atreus carries the terms
+		name = tar_unified.26.a
+		custom_effect_tooltip = tar_unified.26.a.tt
+		add_political_power = -25
+		if = {
+			limit = { TAR_reform_pledges_fulfilled = yes }
+			set_country_flag = TAR_lunari_endorsement
+			set_country_flag = TAR_diana_reform_delegate
+		}
+		else = {
+			set_country_flag = TAR_diana_awaits_terms
+		}
+		ai_chance = { factor = 70 }
+	}
+	option = { # Return with her testimony by proxy
+		name = tar_unified.26.b
+		set_country_flag = TAR_diana_testimony_proxy
+		add_political_power = 10
+		ai_chance = { factor = 30 }
+	}
+}
+
+country_event = { # Honor the Accord
+	id = tar_unified.27
+	title = tar_unified.27.t
+	desc = tar_unified.27.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.27.a
+		set_country_flag = TAR_accord_ratified
+		add_stability = 0.10
+		add_political_power = 50
+	}
+}
+
+###########################################################################
+# 3. Return of the Lunari
+###########################################################################
+
+country_event = { # Into the Shadows
+	id = tar_unified.30
+	title = tar_unified.30.t
+	desc = tar_unified.30.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.30.a
+		trigger = { has_character = TAR_cygnus }
+		set_country_flag = TAR_cygnus_cells
+		army_experience = 10
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = tar_unified.30.b
+		set_country_flag = TAR_cells_isolated
+		add_stability = 0.05
+		ai_chance = { factor = 40 }
+	}
+}
+
+country_event = { # Lunari-Rakkor Alliance
+	id = tar_unified.31
+	title = tar_unified.31.t
+	desc = tar_unified.31.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = { # Ask for troops
+		name = tar_unified.31.a
+		custom_effect_tooltip = tar_unified.31.a.tt
+		set_country_flag = TAR_clans_pledge_troops
+		set_country_flag = TAR_eclipse_rakkor_support
+		add_manpower = 2500
+		ai_chance = { factor = 50 }
+	}
+	option = { # Ask for recognition
+		name = tar_unified.31.b
+		custom_effect_tooltip = tar_unified.31.b.tt
+		set_country_flag = TAR_clans_recognize_lunari
+		add_stability = 0.05
+		ai_chance = { factor = 50 }
+	}
+}
+
+country_event = { # Aphelios and Alune report
+	id = tar_unified.32
+	title = tar_unified.32.t
+	desc = {
+		trigger = { has_country_flag = TAR_aphelios_silent }
+		text = tar_unified.32.d_silent
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = TAR_aphelios_silent } }
+		text = tar_unified.32.d_strike
+	}
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = { name = tar_unified.32.a }
+}
+
+country_event = { # Recognize the Moon
+	id = tar_unified.33
+	title = tar_unified.33.t
+	desc = tar_unified.33.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = { # The Solari stand down
+		name = tar_unified.33.a
+		trigger = {
+			OR = {
+				has_country_flag = TAR_clans_recognize_lunari
+				has_country_flag = TAR_solari_defectors_sheltered
+				NOT = { has_character = TAR_rahvun }
+			}
+		}
+		custom_effect_tooltip = tar_unified.33.a.tt
+		set_country_flag = TAR_moon_recognized
+		clr_country_flag = TAR_eclipse_cause_lunari_challenge
+		add_power_balance_value = { id = TAR_balance_of_power value = 0.10 tooltip_side = TAR_lunari_side }
+		add_stability = 0.05
+	}
+	option = { # The Solari refuse
+		name = tar_unified.33.b
+		trigger = {
+			NOT = { has_country_flag = TAR_clans_recognize_lunari }
+			NOT = { has_country_flag = TAR_solari_defectors_sheltered }
+			has_character = TAR_rahvun
+		}
+		custom_effect_tooltip = tar_unified.33.b.tt
+		set_country_flag = TAR_solari_refused_recognition
+	}
+}
+
+###########################################################################
+# 4. Pantheon's Demands
+###########################################################################
+
+country_event = {
+	id = tar_unified.40
+	title = tar_unified.40.t
+	desc = tar_unified.40.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = { # Guarantee the shrines' worship
+		name = tar_unified.40.a
+		set_country_flag = TAR_shrines_guaranteed
+		add_stability = 0.05
+		ai_chance = { factor = 60 }
+	}
+	option = { # Make no promise to the shrines
+		name = tar_unified.40.b
+		add_war_support = 0.05
+		ai_chance = { factor = 40 }
+	}
+}
+
+country_event = { # Both orders accept the terms
+	id = tar_unified.41
+	title = tar_unified.41.t
+	desc = tar_unified.41.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = { name = tar_unified.41.a add_stability = 0.05 }
+}
+
+country_event = { # An order refuses the terms
+	id = tar_unified.42
+	title = tar_unified.42.t
+	desc = tar_unified.42.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.42.a
+		custom_effect_tooltip = tar_unified.42.a.tt
+		if = {
+			limit = { has_country_flag = TAR_eclipse_cause_ultimatum }
+			custom_effect_tooltip = TAR_eclipse_cause_ultimatum_tt
+		}
+	}
+}
+
+country_event = { # Rise of Pantheon
+	id = tar_unified.44
+	title = tar_unified.44.t
+	desc = tar_unified.44.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = { # Ready the defenders
+		name = tar_unified.44.a
+		army_experience = 15
+		ai_chance = { factor = 50 }
+	}
+	option = { # Return to negotiation
+		name = tar_unified.44.b
+		custom_effect_tooltip = tar_unified.44.b.tt
+		add_political_power = 25
+		ai_chance = { factor = 50 }
+	}
+}
+
+###########################################################################
+# 5. Path of Mending
+###########################################################################
+
+country_event = {
+	id = tar_unified.50
+	title = tar_unified.50.t
+	desc = tar_unified.50.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = { name = tar_unified.50.a add_political_power = 10 }
+}
+
+country_event = { # The corridor held
+	id = tar_unified.51
+	title = tar_unified.51.t
+	desc = tar_unified.51.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = { name = tar_unified.51.a add_stability = 0.05 }
+}
+
+country_event = { # The corridor lapsed
+	id = tar_unified.52
+	title = tar_unified.52.t
+	desc = tar_unified.52.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.52.a
+		custom_effect_tooltip = tar_unified.52.a.tt
+		add_stability = -0.05
+	}
+}
+
+country_event = { # Rakkor Mediation
+	id = tar_unified.53
+	title = tar_unified.53.t
+	desc = tar_unified.53.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = { # Both faiths seat witnesses
+		name = tar_unified.53.a
+		set_country_flag = TAR_mediation_accepted
+		clr_country_flag = TAR_mediation_refused
+		add_stability = 0.05
+		ai_chance = { factor = 80 }
+	}
+	option = { # Hold the corridor open without a council
+		name = tar_unified.53.b
+		custom_effect_tooltip = tar_unified.53.b.tt
+		set_country_flag = TAR_mediation_refused
+		ai_chance = { factor = 20 }
+	}
+	option = { # Repudiate the corridor and demand war
+		name = tar_unified.53.c
+		custom_effect_tooltip = TAR_eclipse_cause_corridor_tt
+		set_country_flag = TAR_mediation_refused
+		set_country_flag = TAR_eclipse_cause_corridor
+		add_stability = -0.05
+		add_war_support = 0.10
+		ai_chance = { factor = 0 }
+	}
+}
+
+###########################################################################
+# One Eclipse
+###########################################################################
+
+country_event = { # Prepare for Eclipse
+	id = tar_unified.60
+	title = tar_unified.60.t
+	desc = tar_unified.60.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.60.a
+		if = {
+			limit = { has_country_flag = TAR_eclipse_cause_failed_arrest }
+			custom_effect_tooltip = TAR_cause_failed_arrest_tt
+		}
+		if = {
+			limit = { has_country_flag = TAR_eclipse_cause_war_demand }
+			custom_effect_tooltip = TAR_cause_war_demand_tt
+		}
+		if = {
+			limit = { has_country_flag = TAR_eclipse_cause_breach }
+			custom_effect_tooltip = TAR_cause_breach_tt
+		}
+		if = {
+			limit = { has_country_flag = TAR_eclipse_cause_lunari_challenge }
+			custom_effect_tooltip = TAR_cause_lunari_challenge_tt
+		}
+		if = {
+			limit = { has_country_flag = TAR_eclipse_cause_ultimatum }
+			custom_effect_tooltip = TAR_cause_ultimatum_tt
+		}
+		if = {
+			limit = { has_country_flag = TAR_eclipse_cause_corridor }
+			custom_effect_tooltip = TAR_cause_corridor_tt
+		}
+		custom_effect_tooltip = TAR_eclipse_council_qualified_tt
+	}
+}
+
+###########################################################################
+# Foreign
+###########################################################################
+
+# Beyond the Passes: sent to a neighbouring country.
+country_event = {
+	id = tar_unified.70
+	title = tar_unified.70.t
+	desc = tar_unified.70.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = { # Accept transit and mutual protection
+		name = tar_unified.70.a
+		give_military_access = FROM
+		FROM = { country_event = { id = tar_unified.71 } }
+		ai_chance = { factor = 60 }
+	}
+	option = { # Refuse
+		name = tar_unified.70.b
+		FROM = { country_event = { id = tar_unified.72 } }
+		ai_chance = { factor = 40 }
+	}
+}
+
+country_event = {
+	id = tar_unified.71
+	title = tar_unified.71.t
+	desc = tar_unified.71.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.71.a
+		set_country_flag = TAR_passes_partner_accepted
+		add_stability = 0.05
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = tar_unified.72
+	title = tar_unified.72.t
+	desc = tar_unified.72.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.72.a
+		set_country_flag = TAR_passes_partner_refused
+	}
+}
+
+# Crusade of Light: terms offered before any escalation.
+country_event = {
+	id = tar_unified.75
+	title = tar_unified.75.t
+	desc = tar_unified.75.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = { # Accept the Solari escorts
+		name = tar_unified.75.a
+		give_military_access = FROM
+		FROM = { country_event = { id = tar_unified.76 } }
+		ai_chance = { factor = 40 }
+	}
+	option = { # Refuse
+		name = tar_unified.75.b
+		FROM = { country_event = { id = tar_unified.77 } }
+		ai_chance = { factor = 60 }
+	}
+}
+
+country_event = {
+	id = tar_unified.76
+	title = tar_unified.76.t
+	desc = tar_unified.76.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.76.a
+		set_country_flag = TAR_crusade_terms_accepted
+		army_experience = 15
+	}
+}
+
+country_event = {
+	id = tar_unified.77
+	title = tar_unified.77.t
+	desc = tar_unified.77.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.77.a
+		custom_effect_tooltip = tar_unified.77.a.tt
+		set_country_flag = TAR_crusade_terms_refused
+		add_war_support = 0.05
+	}
+}
+
+# The Other Side of the Mountain: the closing report reads the campaign record.
+country_event = {
+	id = tar_unified.80
+	title = tar_unified.80.t
+	desc = {
+		trigger = { has_completed_focus = TAR_integrate_opposition }
+		text = tar_unified.80.d_reconciled
+	}
+	desc = {
+		trigger = { has_completed_focus = TAR_purge_opposition }
+		text = tar_unified.80.d_solari
+	}
+	desc = {
+		trigger = { has_completed_focus = TAR_lunari_settlement }
+		text = tar_unified.80.d_lunari
+	}
+	desc = {
+		trigger = { has_completed_focus = TAR_rakkor_settlement }
+		text = tar_unified.80.d_rakkor
+	}
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = tar_unified.80.a
+		if = {
+			limit = { has_country_flag = TAR_pledge_worship_kept }
+			custom_effect_tooltip = TAR_report_worship_kept_tt
+		}
+		if = {
+			limit = { has_country_flag = TAR_pledge_release_kept }
+			custom_effect_tooltip = TAR_report_release_kept_tt
+		}
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = TAR_pledge_worship_breached
+					has_country_flag = TAR_pledge_release_breached
+				}
+			}
+			custom_effect_tooltip = TAR_report_pledge_breached_tt
+		}
+		if = {
+			limit = { has_country_flag = TAR_warrant_arrest_made }
+			custom_effect_tooltip = TAR_report_arrest_tt
+		}
+		if = {
+			limit = { has_country_flag = TAR_warrant_surrender }
+			custom_effect_tooltip = TAR_report_surrender_tt
+		}
+		if = {
+			limit = { has_country_flag = TAR_warrant_recalled }
+			custom_effect_tooltip = TAR_report_recalled_tt
+		}
+		if = {
+			limit = { has_country_flag = TAR_solari_defectors_sheltered }
+			custom_effect_tooltip = TAR_report_defectors_sheltered_tt
+		}
+		if = {
+			limit = { has_country_flag = TAR_solari_defectors_exiled }
+			custom_effect_tooltip = TAR_report_defectors_exiled_tt
+		}
+		if = {
+			limit = { has_country_flag = TAR_moon_recognized }
+			custom_effect_tooltip = TAR_report_moon_recognized_tt
+		}
+		if = {
+			limit = { has_country_flag = TAR_rakkor_sovereignty_ratified }
+			custom_effect_tooltip = TAR_report_sovereignty_tt
+		}
+		if = {
+			limit = { has_country_flag = TAR_balance_ratified }
+			custom_effect_tooltip = TAR_report_balance_tt
+		}
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = TAR_eclipse_solari_victory
+					has_country_flag = TAR_eclipse_lunari_victory
+				}
+			}
+			custom_effect_tooltip = TAR_report_eclipse_fought_tt
+		}
+		add_stability = 0.05
+		add_political_power = 50
+	}
+}

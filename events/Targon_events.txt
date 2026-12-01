@@ -97,9 +97,15 @@ country_event = {
         add_ideas = purist_policy
         add_war_support = 0.10
         set_country_flag = PuristPathTrue
-        country_event = {
-            id = targon.10
-        }
+    }
+
+    option = {
+        name = targon.3.c
+        # Keep the hearing private until the Summit sits
+        ai_chance = { factor = 10 }
+        custom_effect_tooltip = targon.3.c.tt
+        add_political_power = 10
+        set_country_flag = TAR_origins_sealed
     }
 }
 
@@ -151,11 +157,12 @@ country_event = {
     }
 }
 
-# Eradicate the Heretics (Solari Purist Path)
+# Enforce Solar Law (The Unclouded Sun). Fired by TAR_enforce_solar_law.
 country_event = {
     id = targon.10
     title = targon.10.t
     desc = targon.10.d
+    picture = GFX_report_event_generic_parliament
 
     is_triggered_only = yes
 
@@ -165,21 +172,33 @@ country_event = {
     }
 
     option = {
-        name = targon.10.a
-        custom_effect_tooltip = targon.10.a.tt
-        #targon.10.a.tt
-        add_ideas = TAR_zealous_crusader # Adds zealotry for purists
-        set_country_flag = TAR_purge_success
-        add_stability = -0.10
-        add_war_support = 0.15
+        name = targon.10.b
+        # Limited tolerance: worshippers may remain; the temple stands down.
+        ai_chance = { factor = 30 }
+        custom_effect_tooltip = targon.10.b.tt
+        set_country_flag = TAR_purist_tolerance_agreed
+        set_country_flag = TAR_purge_failure
+        add_stability = 0.05
     }
 
     option = {
-        name = targon.10.b
-        custom_effect_tooltip = targon.10.b.tt
-        #targon.10.b.tt
-        set_country_flag = TAR_purge_failure
-        add_stability = 0.05
+        name = targon.10.c
+        # Bounded arrest mandate: opens Find the Heretics.
+        ai_chance = { factor = 50 }
+        custom_effect_tooltip = targon.10.c.tt
+        set_country_flag = TAR_arrest_mandate
+        add_war_support = 0.05
+    }
+
+    option = {
+        name = targon.10.a
+        # Explicit war demand: records an Eclipse cause; no war starts here.
+        ai_chance = { factor = 20 }
+        custom_effect_tooltip = targon.10.a.tt
+        add_ideas = TAR_zealous_crusader
+        set_country_flag = TAR_eclipse_cause_war_demand
+        add_stability = -0.10
+        add_war_support = 0.15
     }
 }
 
@@ -198,112 +217,59 @@ country_event = {
         tag = TAR
     }
 
-    # Leona Remain's - Default
+    # Leona remains in office
     option = {
         name = TAR_LEONA_NAME
-        trigger = {
-            has_character = TAR_leona
-        }
-        set_politics = {
-            ruling_party = theocracy
-            elections_allowed = no
-        }
-        promote_character = TAR_leona
-        TAR_leona = {
-            add_country_leader_trait = {
-                trait = TAR_purists
-            }
-        }
-        country_event = { id = targon.9 }
-
-        ai_chance = { factor = 45 }
-    }
-
-    option = {
-        name = TAR_DIANA_NAME
-        trigger = { has_character = TAR_diana }
-        set_country_flag = TAR_diana_mandate
-        remove_ideas = purist_policy
-        remove_ideas = TAR_zealous_crusader
-        set_politics = { ruling_party = oligarchy elections_allowed = no }
-        add_popularity = { ideology = oligarchy popularity = 0.15 }
-        promote_character = TAR_diana
-        add_power_balance_value = { id = TAR_balance_of_power value = 0.25 tooltip_side = TAR_lunari_side }
+        trigger = { has_character = TAR_leona }
+        custom_effect_tooltip = targon.20.leona.tt
+        set_country_flag = TAR_commission_leona
+        add_political_power = 10
         ai_chance = { factor = 40 }
     }
 
-    # Rahvun Leader Path
+    # Rahvun receives the temple mandate
     option = {
         name = TAR_RAHVUN_NAME
-        trigger = {
-            has_character = TAR_rahvun
-        }
-        custom_effect_tooltip = targon.20.b.tt
-
-        if = {
-            limit = {
-                has_character = TAR_leona
-            }
-            TAR_leona = {
-                remove_country_leader_role = {
-                    ideology = solari
-                }
-            }
-        }
-        add_popularity = {
-            ideology = theocracy
-            popularity = 0.25
-        }
-        set_politics = {
-            ruling_party = theocracy
-            elections_allowed = no
-        }
-        promote_character = TAR_rahvun
-        set_cosmetic_tag = TAR_solari
-        ai_chance = {
-            factor = 5
-        }
-
-        country_event = { id = targon.9 }
+        trigger = { has_character = TAR_rahvun }
+        custom_effect_tooltip = targon.20.rahvun.tt
+        set_country_flag = TAR_commission_rahvun
+        add_war_support = 0.10
+        ai_chance = { factor = 10 }
     }
 
+    # Diana receives a safe-conduct summons
+    option = {
+        name = TAR_DIANA_NAME
+        trigger = {
+            has_character = TAR_diana
+            NOT = { has_country_flag = TAR_diana_summons_refused }
+        }
+        custom_effect_tooltip = targon.20.diana.tt
+        set_country_flag = TAR_commission_diana
+        set_country_flag = TAR_awaiting_diana
+        add_political_power = -25
+        hidden_effect = { country_event = { id = tar_unified.1 days = 7 } }
+        ai_chance = { factor = 30 }
+    }
+
+    # Atreus receives the captains' mandate
     option = {
         name = TAR_PANTHEON_NAME
-        ai_chance = { factor = 35 }
-        trigger = {
-            has_character = TAR_pantheon
-        }
-        add_popularity = {
-            ideology = absolutists
-            popularity = 0.25
-        }
-        set_politics = {
-            ruling_party = absolutists
-            elections_allowed = no
-        }
-        promote_character = TAR_pantheon
-        set_country_flag = TAR_atreus_mandate
-        set_country_flag = TAR_reformation_path
-        country_event = { id = TAR_reformers.1 }
+        trigger = { has_character = TAR_pantheon }
+        custom_effect_tooltip = targon.20.atreus.tt
+        set_country_flag = TAR_commission_atreus
+        add_command_power = 10
+        ai_chance = { factor = 15 }
     }
 
+    # Taric is appointed protector and Soraka is heard
     option = {
         name = TAR_TARIC_NAME
+        trigger = { has_character = TAR_taric }
+        custom_effect_tooltip = targon.20.taric.tt
+        set_country_flag = TAR_commission_taric
+        add_stability = 0.05
         ai_chance = { factor = 5 }
-        trigger = {
-            has_character = TAR_taric
-        }
-        add_popularity = {
-            ideology = absolutists
-            popularity = 0.25
-        }
-        set_politics = {
-            ruling_party = absolutists
-            elections_allowed = no
-        }
-        promote_character = TAR_taric
-        set_country_flag = TAR_reformation_path
-        country_event = { id = TAR_reformers.1 }
     }
 }
 
@@ -773,7 +739,26 @@ country_event = {
     }
     option = {
         name = TAR_eclipse.1.leave
+        custom_effect_tooltip = TAR_eclipse.1.leave.tt
         clr_country_flag = TAR_eclipse_council_open
+        if = {
+            limit = { has_country_flag = TAR_eclipse_cause_war_demand }
+            set_country_flag = TAR_war_demand_withdrawn
+            remove_ideas = TAR_zealous_crusader
+        }
+        if = {
+            limit = { has_country_flag = TAR_eclipse_cause_failed_arrest }
+            set_country_flag = TAR_warrant_closed
+        }
+        hidden_effect = {
+            set_country_flag = TAR_eclipse_adjourned
+            clr_country_flag = TAR_eclipse_cause_failed_arrest
+            clr_country_flag = TAR_eclipse_cause_war_demand
+            clr_country_flag = TAR_eclipse_cause_breach
+            clr_country_flag = TAR_eclipse_cause_lunari_challenge
+            clr_country_flag = TAR_eclipse_cause_ultimatum
+            clr_country_flag = TAR_eclipse_cause_corridor
+        }
         ai_chance = { factor = 1 }
     }
 }

@@ -1,0 +1,283 @@
+# Targon unified focus tree: timed route tests and their decisions.
+# Missions are started only by activate_mission from focuses or decisions here.
+
+TAR_main_cat = {
+
+	#####################################################################
+	# Purists: Find the Heretics (30-day arrest warrant)
+	#####################################################################
+
+	TAR_arrest_warrant = {
+		icon = generic_prepare_civil_war
+		allowed = { original_tag = TAR }
+		available = { has_country_flag = TAR_warrant_closed }
+		days_mission_timeout = 30
+		is_good = no
+		fire_only_once = no
+		activation = { always = no }
+		complete_effect = {
+			custom_effect_tooltip = TAR_arrest_warrant_closed_tt
+		}
+		timeout_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = TAR_inquiry_underway } }
+				custom_effect_tooltip = TAR_eclipse_cause_failed_arrest_tt
+				set_country_flag = TAR_eclipse_cause_failed_arrest
+				country_event = { id = tar_unified.15 }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	TAR_warrant_targeted_inquiry = {
+		icon = generic_decision
+		allowed = { original_tag = TAR }
+		visible = {
+			has_active_mission = TAR_arrest_warrant
+			NOT = { has_country_flag = TAR_inquiry_underway }
+		}
+		cost = 25
+		fire_only_once = yes
+		days_remove = 10
+		complete_effect = {
+			set_country_flag = TAR_inquiry_underway
+		}
+		remove_effect = {
+			country_event = { id = tar_unified.16 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	TAR_warrant_broad_sweep = {
+		icon = generic_prepare_civil_war
+		allowed = { original_tag = TAR }
+		visible = {
+			has_active_mission = TAR_arrest_warrant
+			NOT = { has_country_flag = TAR_inquiry_underway }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = TAR_warrant_sweep_used
+			set_country_flag = TAR_warrant_arrest_made
+			set_country_flag = TAR_warrant_closed
+			add_war_support = 0.10
+			add_stability = -0.05
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	TAR_warrant_recall = {
+		icon = generic_decision
+		allowed = { original_tag = TAR }
+		visible = {
+			has_active_mission = TAR_arrest_warrant
+			NOT = { has_country_flag = TAR_inquiry_underway }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = TAR_warrant_recall_tt
+			set_country_flag = TAR_warrant_recalled
+			set_country_flag = TAR_warrant_closed
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	#####################################################################
+	# Lunari: offer the Solari terms again after a refusal
+	#####################################################################
+
+	TAR_reopen_moon_terms = {
+		icon = generic_decision
+		allowed = { original_tag = TAR }
+		visible = {
+			has_completed_focus = TAR_recognize_the_moon
+			has_country_flag = TAR_solari_refused_recognition
+			NOT = { has_country_flag = TAR_moon_recognized }
+		}
+		available = {
+			has_civil_war = no
+			NOT = { has_global_flag = TAR_eclipse_started }
+			NOT = { has_country_flag = TAR_eclipse_council_open }
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 30
+		complete_effect = {
+			clr_country_flag = TAR_solari_refused_recognition
+			country_event = { id = tar_unified.33 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	#####################################################################
+	# Rakkor: the 30-day handover of levy rolls and pass stations
+	#####################################################################
+
+	TAR_rakkor_handover = {
+		icon = generic_decision
+		allowed = { original_tag = TAR }
+		available = {
+			check_variable = { TAR_village_pledges > 1 }
+			has_country_flag = TAR_pass_company_overseen
+		}
+		days_mission_timeout = 30
+		is_good = yes
+		fire_only_once = no
+		activation = { always = no }
+		complete_effect = {
+			set_country_flag = TAR_orders_accept_terms
+			clr_country_flag = TAR_orders_refused
+			clr_country_flag = TAR_eclipse_cause_ultimatum
+			country_event = { id = tar_unified.41 }
+		}
+		timeout_effect = {
+			set_country_flag = TAR_orders_refused
+			if = {
+				limit = { has_country_flag = TAR_handover_ultimatum }
+				set_country_flag = TAR_eclipse_cause_ultimatum
+			}
+			country_event = { id = tar_unified.42 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	TAR_convene_village_assembly = {
+		icon = generic_decision
+		allowed = { original_tag = TAR }
+		visible = {
+			has_completed_focus = TAR_pantheon_demands
+			NOT = { has_country_flag = TAR_orders_accept_terms }
+			NOT = { check_variable = { TAR_village_pledges > 2 } }
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 7
+		complete_effect = {
+			custom_effect_tooltip = TAR_village_pledge_tt
+			add_to_variable = { TAR_village_pledges = 1 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	TAR_pass_company_oversight = {
+		icon = generic_decision
+		allowed = { original_tag = TAR }
+		visible = {
+			has_active_mission = TAR_rakkor_handover
+			NOT = { has_country_flag = TAR_pass_company_overseen }
+		}
+		available = { check_variable = { TAR_village_pledges > 0 } }
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = TAR_pass_company_overseen
+			add_war_support = -0.02
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# Restore the disputed post and reopen the handover after a refusal.
+	TAR_reopen_handover = {
+		icon = generic_decision
+		allowed = { original_tag = TAR }
+		visible = {
+			has_country_flag = TAR_orders_refused
+			NOT = { has_country_flag = TAR_orders_accept_terms }
+			NOT = { has_active_mission = TAR_rakkor_handover }
+		}
+		available = {
+			has_civil_war = no
+			NOT = { has_global_flag = TAR_eclipse_started }
+		}
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = TAR_reopen_handover_tt
+			clr_country_flag = TAR_orders_refused
+			clr_country_flag = TAR_eclipse_cause_ultimatum
+			activate_mission = TAR_rakkor_handover
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	#####################################################################
+	# Mending: the 30-day neutral relief corridor
+	#####################################################################
+
+	TAR_relief_corridor = {
+		icon = generic_decision
+		allowed = { original_tag = TAR }
+		available = { check_variable = { TAR_corridor_deliveries > 1 } }
+		days_mission_timeout = 30
+		is_good = yes
+		fire_only_once = no
+		activation = { always = no }
+		complete_effect = {
+			set_country_flag = TAR_corridor_protected
+			clr_country_flag = TAR_corridor_lapsed
+			country_event = { id = tar_unified.51 }
+		}
+		timeout_effect = {
+			set_country_flag = TAR_corridor_lapsed
+			set_variable = { TAR_corridor_deliveries = 0 }
+			country_event = { id = tar_unified.52 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	TAR_relief_delivery = {
+		icon = generic_decision
+		allowed = { original_tag = TAR }
+		visible = { has_active_mission = TAR_relief_corridor }
+		cost = 0
+		fire_only_once = no
+		days_remove = 7
+		complete_effect = {
+			custom_effect_tooltip = TAR_relief_delivery_tt
+		}
+		remove_effect = {
+			add_to_variable = { TAR_corridor_deliveries = 1 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	TAR_reopen_relief_corridor = {
+		icon = generic_decision
+		allowed = { original_tag = TAR }
+		visible = {
+			has_country_flag = TAR_corridor_lapsed
+			NOT = { has_country_flag = TAR_corridor_protected }
+			NOT = { has_active_mission = TAR_relief_corridor }
+		}
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			activate_mission = TAR_relief_corridor
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	TAR_reconvene_mediation = {
+		icon = generic_decision
+		allowed = { original_tag = TAR }
+		visible = {
+			has_completed_focus = TAR_rakkor_mediation
+			has_country_flag = TAR_mediation_refused
+			NOT = { has_country_flag = TAR_mediation_accepted }
+		}
+		available = {
+			has_country_flag = TAR_corridor_protected
+			has_civil_war = no
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 30
+		complete_effect = {
+			clr_country_flag = TAR_eclipse_cause_corridor
+			country_event = { id = tar_unified.53 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
