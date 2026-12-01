@@ -1,0 +1,478 @@
+# Ursine | Volibear - generated from Freljord_990_Focus_Trees.zip (focus_graph.json).
+# Structure, durations, prerequisites and exclusions follow the spec. Rewards, route
+# gates and historical-AI rules follow the v2 handoff (events/URS_freljord_events.txt).
+focus_tree = {
+	id = URS_freljord_focus
+
+	country = {
+		factor = 0
+		modifier = { add = 10 original_tag = URS }
+	}
+
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = URS_thousand_pierced_oath }
+	continuous_focus_position = { x = 50 y = 1200 }
+
+	focus = {
+		id = URS_thousand_pierced_oath
+		icon = GFX_goal_generic_national_unity
+		x = 9
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 50 }
+	}
+
+	focus = {
+		id = URS_ashes_of_hearth_home
+		icon = GFX_goal_generic_national_unity
+		x = 9
+		y = 1
+		cost = 5
+		prerequisite = { focus = URS_thousand_pierced_oath }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_stability = 0.02 custom_effect_tooltip = URS_fixed_history_tt }
+	}
+
+	focus = {
+		id = URS_the_old_ways
+		icon = GFX_goal_generic_national_unity
+		x = 9
+		y = 2
+		cost = 5
+		prerequisite = { focus = URS_ashes_of_hearth_home }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = urs_freljord.1 }
+	}
+
+	focus = {
+		id = URS_the_forgotten_shrines
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 1
+		y = 3
+		cost = 5
+		prerequisite = { focus = URS_the_old_ways }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = urs_freljord.2 }
+	}
+
+	focus = {
+		id = URS_gather_the_ursine
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 1
+		y = 4
+		cost = 5
+		prerequisite = { focus = URS_the_forgotten_shrines }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_ideas = URS_storm_followers
+			if = {
+				limit = {
+					has_country_flag = URS_pledge_followers
+					NOT = { has_country_flag = URS_promise_kept }
+				}
+				country_event = { id = urs_freljord.200 }
+			}
+		}
+	}
+
+	focus = {
+		id = URS_the_price_of_the_storm
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 0
+		y = 5
+		cost = 5
+		prerequisite = { focus = URS_gather_the_ursine }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_war_support = 0.05 add_stability = -0.02 }
+	}
+
+	focus = {
+		id = URS_call_of_the_wild_storm
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 0
+		y = 6
+		cost = 5
+		prerequisite = { focus = URS_the_price_of_the_storm }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = { unlock_decision_tooltip = URS_call_the_storm army_experience = 10 }
+	}
+
+	focus = {
+		id = URS_the_hunt_and_the_horde
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 2
+		y = 5
+		cost = 5
+		prerequisite = { focus = URS_gather_the_ursine }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = urs_freljord.3 }
+	}
+
+	focus = {
+		id = URS_the_claimed_wilderness
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 2
+		y = 6
+		cost = 5
+		prerequisite = { focus = URS_the_hunt_and_the_horde }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = URS_the_claimed_wilderness
+				bonus = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			if = {
+				limit = {
+					has_country_flag = URS_pledge_wilds
+					NOT = { has_country_flag = URS_promise_kept }
+				}
+				country_event = { id = urs_freljord.200 }
+			}
+		}
+	}
+
+	focus = {
+		id = URS_the_thunder_host
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 1
+		y = 7
+		cost = 10
+		prerequisite = { focus = URS_call_of_the_wild_storm }
+		prerequisite = { focus = URS_the_claimed_wilderness }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			division_template = {
+				name = "Thunder Host"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 0 y = 3 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+				}
+			}
+			add_ideas = URS_thunder_host_idea
+		}
+	}
+
+	focus = {
+		id = URS_the_river_city_bargain
+		icon = GFX_goal_generic_improve_relations
+		x = 5
+		y = 3
+		cost = 5
+		prerequisite = { focus = URS_the_old_ways }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			set_country_flag = URS_listening
+			if = {
+				limit = { has_country_flag = URS_river_bargain_kept }
+				add_political_power = 50
+				add_war_support = 0.03
+			}
+			else = { add_stability = 0.02 custom_effect_tooltip = URS_river_wait_tt }
+		}
+	}
+
+	focus = {
+		id = URS_the_terms_of_the_bear
+		icon = GFX_goal_generic_improve_relations
+		x = 5
+		y = 4
+		cost = 5
+		prerequisite = { focus = URS_the_river_city_bargain }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = URS_river_bargain_kept }
+				army_experience = 25
+			}
+			else = { add_political_power = 50 }
+		}
+	}
+
+	focus = {
+		id = URS_the_stolen_cauldron
+		icon = GFX_goal_generic_improve_relations
+		x = 7
+		y = 3
+		cost = 5
+		prerequisite = { focus = URS_the_old_ways }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = URS_cauldron_state_tt
+			if = {
+				limit = { has_country_flag = URS_cauldron_guarded }
+				army_experience = 15
+			}
+			else = { add_stability = 0.03 }
+		}
+	}
+
+	focus = {
+		id = URS_the_ancient_debt
+		icon = GFX_goal_generic_improve_relations
+		x = 7
+		y = 4
+		cost = 5
+		prerequisite = { focus = URS_the_stolen_cauldron }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = URS_cauldron_lent }
+				add_political_power = 75
+			}
+			else = { add_stability = 0.03 add_war_support = 0.03 }
+			if = {
+				limit = {
+					has_country_flag = URS_pledge_restraint
+					NOT = { has_country_flag = URS_promise_kept }
+				}
+				country_event = { id = urs_freljord.200 }
+			}
+		}
+	}
+
+	focus = {
+		id = URS_the_spirit_walkers_warning
+		icon = GFX_goal_generic_dangerous_deal
+		x = 10
+		y = 3
+		cost = 5
+		prerequisite = { focus = URS_the_old_ways }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = urs_freljord.6 }
+	}
+
+	focus = {
+		id = URS_the_witch_between_worlds
+		icon = GFX_goal_generic_dangerous_deal
+		x = 10
+		y = 4
+		cost = 5
+		prerequisite = { focus = URS_the_spirit_walkers_warning }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = URS_aurora_mediation }
+				add_political_power = 50
+			}
+			else = {
+				add_tech_bonus = {
+					name = URS_the_witch_between_worlds
+					bonus = 0.5
+					uses = 1
+					category = land_doctrine
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = URS_the_forgotten_name
+		icon = GFX_goal_generic_dangerous_deal
+		x = 10
+		y = 5
+		cost = 5
+		prerequisite = { focus = URS_the_witch_between_worlds }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = URS_haestryr_tt
+			add_stability = 0.03
+			add_political_power = 25
+			if = {
+				limit = {
+					has_country_flag = URS_pledge_worship
+					NOT = { has_country_flag = URS_promise_kept }
+				}
+				country_event = { id = urs_freljord.200 }
+			}
+		}
+	}
+
+	focus = {
+		id = URS_what_the_bear_demands
+		icon = GFX_goal_generic_political_pressure
+		x = 14
+		y = 6
+		cost = 5
+		prerequisite = { focus = URS_the_price_of_the_storm }
+		prerequisite = { focus = URS_the_spirit_walkers_warning }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = urs_freljord.7 }
+	}
+
+	focus = {
+		id = URS_stormbringer_ascendant
+		icon = GFX_goal_generic_political_pressure
+		x = 13
+		y = 7
+		cost = 5
+		prerequisite = { focus = URS_what_the_bear_demands }
+		mutually_exclusive = { focus = URS_the_spirit_walkers_balance }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_country_flag = URS_route_storm }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_ideas = URS_stormbringer_idea }
+	}
+
+	focus = {
+		id = URS_the_spirit_walkers_balance
+		icon = GFX_goal_generic_political_pressure
+		x = 15
+		y = 7
+		cost = 5
+		prerequisite = { focus = URS_what_the_bear_demands }
+		mutually_exclusive = { focus = URS_stormbringer_ascendant }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_country_flag = URS_route_balance }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		completion_reward = { add_ideas = URS_wild_balance }
+	}
+
+	focus = {
+		id = URS_cast_down_the_walls
+		icon = GFX_goal_generic_political_pressure
+		x = 13
+		y = 8
+		cost = 5
+		prerequisite = { focus = URS_stormbringer_ascendant }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { army_experience = 25 custom_effect_tooltip = URS_no_forced_war_tt }
+	}
+
+	focus = {
+		id = URS_the_wild_over_the_weak
+		icon = GFX_goal_generic_political_pressure
+		x = 13
+		y = 9
+		cost = 5
+		prerequisite = { focus = URS_cast_down_the_walls }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_war_support = 0.05 army_experience = 10 }
+	}
+
+	focus = {
+		id = URS_stormbringer
+		icon = GFX_goal_generic_political_pressure
+		x = 13
+		y = 10
+		cost = 10
+		prerequisite = { focus = URS_the_wild_over_the_weak }
+		prerequisite = { focus = URS_the_thunder_host }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 50 army_experience = 25 }
+	}
+
+	focus = {
+		id = URS_the_sanctuaries_of_the_wild
+		icon = GFX_goal_generic_political_pressure
+		x = 15
+		y = 8
+		cost = 5
+		prerequisite = { focus = URS_the_spirit_walkers_balance }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_stability = 0.05 }
+	}
+
+	focus = {
+		id = URS_the_forge_and_the_storm
+		icon = GFX_goal_generic_political_pressure
+		x = 15
+		y = 9
+		cost = 5
+		prerequisite = { focus = URS_the_sanctuaries_of_the_wild }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = urs_freljord.8 }
+	}
+
+	focus = {
+		id = URS_the_pact_of_the_old_gods
+		icon = GFX_goal_generic_political_pressure
+		x = 15
+		y = 10
+		cost = 10
+		prerequisite = { focus = URS_the_forge_and_the_storm }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = URS_ornn_pact }
+				add_political_power = 75
+			}
+			else_if = {
+				limit = { has_country_flag = URS_ornn_boundary }
+				add_stability = 0.05
+			}
+			else = { add_stability = 0.03 }
+		}
+	}
+
+	focus = {
+		id = URS_the_mortal_frontier
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 18
+		y = 11
+		cost = 5
+		prerequisite = { focus = URS_stormbringer focus = URS_the_pact_of_the_old_gods }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = urs_freljord.9 }
+	}
+
+	focus = {
+		id = URS_the_wild_north
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 18
+		y = 12
+		cost = 10
+		prerequisite = { focus = URS_the_mortal_frontier }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_ideas = URS_wild_north_idea
+			if = {
+				limit = { has_country_flag = URS_route_storm }
+				add_war_support = 0.05
+			}
+			else = { add_stability = 0.05 }
+		}
+	}
+
+}

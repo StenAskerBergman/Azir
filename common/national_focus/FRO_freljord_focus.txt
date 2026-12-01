@@ -1,0 +1,615 @@
+# Frostguard | Lissandra - generated from Freljord_990_Focus_Trees.zip (focus_graph.json).
+# Structure, durations, prerequisites and exclusions follow the spec. Rewards, route
+# gates and historical-AI rules follow the v2 handoff (events/FRO_freljord_events.txt).
+focus_tree = {
+	id = FRO_freljord_focus
+
+	country = {
+		factor = 0
+		modifier = { add = 10 original_tag = FRO }
+	}
+
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = FRO_veil_of_the_three_sisters }
+	continuous_focus_position = { x = 250 y = 1350 }
+
+	focus = {
+		id = FRO_veil_of_the_three_sisters
+		icon = GFX_goal_generic_national_unity
+		x = 12
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 50
+			custom_effect_tooltip = FRO_seal_init_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = { has_variable = FRO_seal_integrity }
+					}
+					set_variable = { FRO_seal_integrity = 60 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRO_the_sisters_beneath_the_ice
+		icon = GFX_goal_generic_national_unity
+		x = 12
+		y = 1
+		cost = 5
+		prerequisite = { focus = FRO_veil_of_the_three_sisters }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = fro_freljord.1 }
+	}
+
+	focus = {
+		id = FRO_the_frostguard_oath
+		icon = GFX_goal_generic_national_unity
+		x = 12
+		y = 2
+		cost = 5
+		prerequisite = { focus = FRO_the_sisters_beneath_the_ice }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_stability = 0.03 unlock_decision_category_tooltip = FRO_true_ice_vigil_category }
+	}
+
+	focus = {
+		id = FRO_the_eye_in_the_abyss
+		icon = GFX_goal_generic_secret_weapon
+		x = 1
+		y = 3
+		cost = 5
+		prerequisite = { focus = FRO_the_frostguard_oath }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = fro_freljord.2 }
+	}
+
+	focus = {
+		id = FRO_walk_the_dreaming_ice
+		icon = GFX_goal_generic_secret_weapon
+		x = 1
+		y = 4
+		cost = 5
+		prerequisite = { focus = FRO_the_eye_in_the_abyss }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			unlock_decision_tooltip = FRO_dreamwalk_dec
+			custom_effect_tooltip = FRO_seal_tt_p5
+			hidden_effect = {
+				add_to_variable = { FRO_seal_integrity = 5 }
+				FRO_seal_update = yes
+			}
+		}
+	}
+
+	focus = {
+		id = FRO_the_price_of_the_seal
+		icon = GFX_goal_generic_secret_weapon
+		x = 1
+		y = 5
+		cost = 5
+		prerequisite = { focus = FRO_walk_the_dreaming_ice }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = fro_freljord.3 }
+	}
+
+	focus = {
+		id = FRO_reinforce_the_true_ice
+		icon = GFX_goal_generic_secret_weapon
+		x = 0
+		y = 6
+		cost = 10
+		prerequisite = { focus = FRO_the_price_of_the_seal }
+		mutually_exclusive = { focus = FRO_harvest_the_true_ice }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = { has_country_flag = FRO_route_reinforce }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			unlock_decision_tooltip = FRO_reinforce_prison_dec
+			custom_effect_tooltip = FRO_seal_tt_p15
+			hidden_effect = {
+				add_to_variable = { FRO_seal_integrity = 15 }
+				FRO_seal_update = yes
+			}
+		}
+	}
+
+	focus = {
+		id = FRO_harvest_the_true_ice
+		icon = GFX_goal_generic_secret_weapon
+		x = 2
+		y = 6
+		cost = 10
+		prerequisite = { focus = FRO_the_price_of_the_seal }
+		mutually_exclusive = { focus = FRO_reinforce_the_true_ice }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = { has_country_flag = FRO_route_harvest }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		completion_reward = {
+			unlock_decision_tooltip = FRO_harvest_true_ice_dec
+			add_timed_idea = { idea = FRO_true_ice_harvest days = 180 }
+			custom_effect_tooltip = FRO_seal_tt_m10
+			hidden_effect = {
+				add_to_variable = { FRO_seal_integrity = -10 }
+				FRO_seal_update = yes
+			}
+		}
+	}
+
+	focus = {
+		id = FRO_keep_the_watchers_asleep
+		icon = GFX_goal_generic_secret_weapon
+		x = 0
+		y = 7
+		cost = 5
+		prerequisite = { focus = FRO_reinforce_the_true_ice }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.03
+			custom_effect_tooltip = FRO_seal_tt_p10
+			hidden_effect = {
+				add_to_variable = { FRO_seal_integrity = 10 }
+				FRO_seal_update = yes
+			}
+		}
+	}
+
+	focus = {
+		id = FRO_the_edge_of_oblivion
+		icon = GFX_goal_generic_secret_weapon
+		x = 2
+		y = 7
+		cost = 5
+		prerequisite = { focus = FRO_harvest_the_true_ice }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = FRO_the_edge_of_oblivion
+				bonus = 0.5
+				uses = 2
+				category = infantry_weapons
+			}
+			custom_effect_tooltip = FRO_seal_tt_m5
+			hidden_effect = {
+				add_to_variable = { FRO_seal_integrity = -5 }
+				FRO_seal_update = yes
+			}
+		}
+	}
+
+	focus = {
+		id = FRO_the_last_reserve
+		icon = GFX_goal_generic_secret_weapon
+		x = 1
+		y = 8
+		cost = 5
+		prerequisite = { focus = FRO_keep_the_watchers_asleep focus = FRO_the_edge_of_oblivion }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+			custom_effect_tooltip = FRO_seal_tt_p10
+			hidden_effect = {
+				add_to_variable = { FRO_seal_integrity = 10 }
+				FRO_seal_update = yes
+			}
+			if = {
+				limit = {
+					has_country_flag = FRO_pledge_study
+					NOT = { has_country_flag = FRO_promise_kept }
+				}
+				country_event = { id = fro_freljord.200 }
+			}
+		}
+	}
+
+	focus = {
+		id = FRO_the_voice_of_the_frostpriests
+		icon = GFX_goal_generic_propaganda
+		x = 6
+		y = 3
+		cost = 5
+		prerequisite = { focus = FRO_the_frostguard_oath }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = fro_freljord.4 }
+	}
+
+	focus = {
+		id = FRO_the_veil_of_silence
+		icon = GFX_goal_generic_propaganda
+		x = 5
+		y = 4
+		cost = 5
+		prerequisite = { focus = FRO_the_voice_of_the_frostpriests }
+		mutually_exclusive = { focus = FRO_the_burden_of_truth }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_country_flag = FRO_policy_silence }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_ideas = FRO_veil_of_silence_idea }
+	}
+
+	focus = {
+		id = FRO_the_burden_of_truth
+		icon = GFX_goal_generic_propaganda
+		x = 7
+		y = 4
+		cost = 5
+		prerequisite = { focus = FRO_the_voice_of_the_frostpriests }
+		mutually_exclusive = { focus = FRO_the_veil_of_silence }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_country_flag = FRO_policy_truth }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		completion_reward = {
+			add_ideas = FRO_burden_of_truth_idea
+			custom_effect_tooltip = FRO_warning_sent_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						country_exists = AVA
+						NOT = { has_war_with = AVA }
+					}
+					AVA = { country_event = fro_freljord.40 }
+				}
+				if = {
+					limit = {
+						country_exists = WIN
+						NOT = { has_war_with = WIN }
+					}
+					WIN = { country_event = fro_freljord.40 }
+				}
+				if = {
+					limit = {
+						country_exists = URS
+						NOT = { has_war_with = URS }
+					}
+					URS = { country_event = fro_freljord.40 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRO_keepers_of_the_ancient_law
+		icon = GFX_goal_generic_propaganda
+		x = 6
+		y = 5
+		cost = 5
+		prerequisite = { focus = FRO_the_veil_of_silence focus = FRO_the_burden_of_truth }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+			if = {
+				limit = {
+					has_country_flag = FRO_pledge_secrecy
+					NOT = { has_country_flag = FRO_promise_kept }
+				}
+				country_event = { id = fro_freljord.200 }
+			}
+		}
+	}
+
+	focus = {
+		id = FRO_the_cold_council
+		icon = GFX_goal_generic_propaganda
+		x = 6
+		y = 6
+		cost = 5
+		prerequisite = { focus = FRO_keepers_of_the_ancient_law }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 75
+			if = {
+				limit = {
+					has_country_flag = FRO_pledge_order
+					NOT = { has_country_flag = FRO_promise_kept }
+				}
+				country_event = { id = fro_freljord.200 }
+			}
+		}
+	}
+
+	focus = {
+		id = FRO_sentinels_of_the_citadel
+		icon = GFX_goal_generic_army_doctrines
+		x = 11
+		y = 3
+		cost = 5
+		prerequisite = { focus = FRO_the_frostguard_oath }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = fro_freljord.5 }
+	}
+
+	focus = {
+		id = FRO_the_iceborn_guard
+		icon = GFX_goal_generic_army_doctrines
+		x = 10
+		y = 4
+		cost = 10
+		prerequisite = { focus = FRO_sentinels_of_the_citadel }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			division_template = {
+				name = "Iceborn Guard"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 0 y = 3 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+				}
+			}
+			army_experience = 10
+			if = {
+				limit = {
+					has_country_flag = FRO_pledge_readiness
+					NOT = { has_country_flag = FRO_promise_kept }
+				}
+				country_event = { id = fro_freljord.200 }
+			}
+		}
+	}
+
+	focus = {
+		id = FRO_the_watch_on_the_passes
+		icon = GFX_goal_generic_army_doctrines
+		x = 12
+		y = 4
+		cost = 5
+		prerequisite = { focus = FRO_sentinels_of_the_citadel }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					any_neighbor_state = {
+						NOT = { is_owned_by = ROOT }
+					}
+				}
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = { all_provinces = yes limit_to_border = yes }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = FRO_the_troll_kings_bargain
+		icon = GFX_goal_generic_army_doctrines
+		x = 13
+		y = 3
+		cost = 5
+		prerequisite = { focus = FRO_the_frostguard_oath }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = fro_freljord.6 }
+	}
+
+	focus = {
+		id = FRO_the_price_of_troll_aid
+		icon = GFX_goal_generic_army_doctrines
+		x = 14
+		y = 4
+		cost = 5
+		prerequisite = { focus = FRO_the_troll_kings_bargain }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = FRO_troll_aid }
+				add_political_power = -25
+				army_experience = 20
+			}
+			else = { army_experience = 15 add_manpower = 1500 }
+		}
+	}
+
+	focus = {
+		id = FRO_the_northern_garrisons
+		icon = GFX_goal_generic_army_doctrines
+		x = 12
+		y = 5
+		cost = 5
+		prerequisite = { focus = FRO_the_iceborn_guard }
+		prerequisite = { focus = FRO_the_watch_on_the_passes }
+		prerequisite = { focus = FRO_the_price_of_troll_aid }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					any_neighbor_state = {
+						NOT = { is_owned_by = ROOT }
+					}
+				}
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = { all_provinces = yes limit_to_border = yes }
+				}
+			}
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = FRO_the_notai_foundlings
+		icon = GFX_goal_generic_special_forces
+		x = 18
+		y = 3
+		cost = 5
+		prerequisite = { focus = FRO_the_frostguard_oath }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = fro_freljord.7 }
+	}
+
+	focus = {
+		id = FRO_a_song_beneath_the_ice
+		icon = GFX_goal_generic_special_forces
+		x = 17
+		y = 4
+		cost = 5
+		prerequisite = { focus = FRO_the_notai_foundlings }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = fro_freljord.8 }
+	}
+
+	focus = {
+		id = FRO_offer_the_child_sanctuary
+		icon = GFX_goal_generic_special_forces
+		x = 17
+		y = 5
+		cost = 5
+		prerequisite = { focus = FRO_a_song_beneath_the_ice }
+		mutually_exclusive = { focus = FRO_seize_the_heart_of_the_blue }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = { has_country_flag = FRO_nunu_sanctuary }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		completion_reward = { add_stability = 0.03 set_global_flag = FRE_nunu_sanctuary_by_FRO }
+	}
+
+	focus = {
+		id = FRO_seize_the_heart_of_the_blue
+		icon = GFX_goal_generic_special_forces
+		x = 19
+		y = 5
+		cost = 5
+		prerequisite = { focus = FRO_a_song_beneath_the_ice }
+		mutually_exclusive = { focus = FRO_offer_the_child_sanctuary }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = { has_country_flag = FRO_nunu_pursuit }
+		ai_will_do = { factor = 1 }
+		completion_reward = { army_experience = 10 set_global_flag = FRE_nunu_pursued_by_FRO custom_effect_tooltip = FRO_pursuit_tt }
+	}
+
+	focus = {
+		id = FRO_the_heart_revealed
+		icon = GFX_goal_generic_special_forces
+		x = 18
+		y = 6
+		cost = 5
+		prerequisite = { focus = FRO_offer_the_child_sanctuary focus = FRO_seize_the_heart_of_the_blue }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = FRO_nunu_pursuit }
+				country_event = fro_freljord.81
+			}
+			else = {
+				add_stability = 0.03
+				custom_effect_tooltip = AVA_nunu_free_tt
+				custom_effect_tooltip = FRO_seal_tt_p10
+				hidden_effect = {
+					add_to_variable = { FRO_seal_integrity = 10 }
+					FRO_seal_update = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRO_the_child_of_ancient_ice
+		icon = GFX_goal_generic_special_forces
+		x = 19
+		y = 4
+		cost = 5
+		prerequisite = { focus = FRO_the_eye_in_the_abyss }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = fro_freljord.9 }
+	}
+
+	focus = {
+		id = FRO_the_north_must_endure
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 23
+		y = 7
+		cost = 5
+		prerequisite = { focus = FRO_the_cold_council }
+		prerequisite = { focus = FRO_the_northern_garrisons }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = fro_freljord.10 }
+	}
+
+	focus = {
+		id = FRO_the_common_enemy
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 22
+		y = 9
+		cost = 5
+		prerequisite = { focus = FRO_the_north_must_endure }
+		prerequisite = { focus = FRO_the_last_reserve }
+		mutually_exclusive = { focus = FRO_the_frostguard_ascendant }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			NOT = { has_country_flag = FRO_route_ascendant }
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_ideas = FRO_common_enemy_idea }
+	}
+
+	focus = {
+		id = FRO_the_frostguard_ascendant
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 24
+		y = 9
+		cost = 10
+		prerequisite = { focus = FRO_the_north_must_endure }
+		prerequisite = { focus = FRO_the_last_reserve }
+		mutually_exclusive = { focus = FRO_the_common_enemy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_country_flag = FRO_route_ascendant }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		completion_reward = { add_ideas = FRO_frostguard_ascendant_idea add_war_support = 0.05 }
+	}
+
+}

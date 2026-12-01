@@ -1,0 +1,565 @@
+# Winter's Claw | Sejuani - generated from Freljord_990_Focus_Trees.zip (focus_graph.json).
+# Structure, durations, prerequisites and exclusions follow the spec. Rewards, route
+# gates and historical-AI rules follow the v2 handoff (events/WIN_freljord_events.txt).
+focus_tree = {
+	id = WIN_freljord_focus
+
+	country = {
+		factor = 0
+		modifier = { add = 10 original_tag = WIN }
+	}
+
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = WIN_seryldas_birthright }
+	continuous_focus_position = { x = 50 y = 1200 }
+
+	focus = {
+		id = WIN_seryldas_birthright
+		icon = GFX_goal_generic_national_unity
+		x = 12
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 50 army_experience = 10 }
+	}
+
+	focus = {
+		id = WIN_the_raid_that_made_us
+		icon = GFX_goal_generic_national_unity
+		x = 12
+		y = 1
+		cost = 5
+		prerequisite = { focus = WIN_seryldas_birthright }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = win_freljord.1 }
+	}
+
+	focus = {
+		id = WIN_no_one_starves_alone
+		icon = GFX_goal_generic_national_unity
+		x = 12
+		y = 2
+		cost = 5
+		prerequisite = { focus = WIN_the_raid_that_made_us }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_stability = 0.03 unlock_decision_category_tooltip = WIN_winter_survival_category }
+	}
+
+	focus = {
+		id = WIN_winter_stores
+		icon = GFX_goal_generic_consumer_goods
+		x = 0
+		y = 3
+		cost = 5
+		prerequisite = { focus = WIN_no_one_starves_alone }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = win_freljord.2 }
+	}
+
+	focus = {
+		id = WIN_the_wolfships
+		icon = GFX_goal_generic_consumer_goods
+		x = 2
+		y = 3
+		cost = 5
+		prerequisite = { focus = WIN_no_one_starves_alone }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			navy_experience = 25
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT is_coastal = yes }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = WIN_the_hunting_parties
+		icon = GFX_goal_generic_consumer_goods
+		x = 1
+		y = 4
+		cost = 5
+		prerequisite = { focus = WIN_winter_stores }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = { set_country_flag = WIN_hunt_prepared army_experience = 15 }
+	}
+
+	focus = {
+		id = WIN_the_failed_mammoth_hunt
+		icon = GFX_goal_generic_consumer_goods
+		x = 1
+		y = 6
+		cost = 5
+		prerequisite = { focus = WIN_the_hunting_parties }
+		prerequisite = { focus = WIN_the_price_of_the_bear }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = win_freljord.6 }
+	}
+
+	focus = {
+		id = WIN_a_death_knot
+		icon = GFX_goal_generic_consumer_goods
+		x = 1
+		y = 7
+		cost = 5
+		prerequisite = { focus = WIN_the_failed_mammoth_hunt }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			set_country_flag = WIN_kriek_testimony
+			if = {
+				limit = { has_country_flag = WIN_hunt_failed }
+				add_war_support = 0.05
+				army_experience = 15
+			}
+			else = { add_stability = 0.02 }
+		}
+	}
+
+	focus = {
+		id = WIN_the_cauldron_expedition
+		icon = GFX_goal_generic_consumer_goods
+		x = 0
+		y = 8
+		cost = 5
+		prerequisite = { focus = WIN_a_death_knot }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = win_freljord.7 }
+	}
+
+	focus = {
+		id = WIN_feed_the_warband
+		icon = GFX_goal_generic_consumer_goods
+		x = 2
+		y = 8
+		cost = 5
+		prerequisite = { focus = WIN_a_death_knot }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = {
+					OR = { has_country_flag = WIN_cauldron_success has_country_flag = WIN_relief_received }
+				}
+				add_political_power = 50
+				add_stability = 0.05
+			}
+			else = { add_stability = 0.03 }
+			army_experience = 10
+			if = {
+				limit = {
+					has_country_flag = WIN_pledge_stores
+					NOT = { has_country_flag = WIN_promise_kept }
+				}
+				country_event = { id = win_freljord.200 }
+			}
+		}
+	}
+
+	focus = {
+		id = WIN_glory_in_death
+		icon = GFX_goal_generic_army_doctrines
+		x = 5
+		y = 3
+		cost = 5
+		prerequisite = { focus = WIN_no_one_starves_alone }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = win_freljord.3 }
+	}
+
+	focus = {
+		id = WIN_voices_of_the_wild
+		icon = GFX_goal_generic_army_doctrines
+		x = 7
+		y = 3
+		cost = 5
+		prerequisite = { focus = WIN_no_one_starves_alone }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = win_freljord.4 }
+	}
+
+	focus = {
+		id = WIN_the_blooded_warriors
+		icon = GFX_goal_generic_army_doctrines
+		x = 5
+		y = 4
+		cost = 5
+		prerequisite = { focus = WIN_glory_in_death }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_ideas = WIN_blooded_warriors_idea
+			if = {
+				limit = { has_country_flag = WIN_olaf_sworn }
+				army_experience = 20
+			}
+			if = {
+				limit = {
+					has_country_flag = WIN_pledge_strength
+					NOT = { has_country_flag = WIN_promise_kept }
+				}
+				country_event = { id = win_freljord.200 }
+			}
+		}
+	}
+
+	focus = {
+		id = WIN_beasts_of_the_northern_host
+		icon = GFX_goal_generic_army_doctrines
+		x = 7
+		y = 4
+		cost = 5
+		prerequisite = { focus = WIN_glory_in_death }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = WIN_beasts_of_the_northern_host
+				bonus = 0.5
+				uses = 2
+				category = land_doctrine
+			}
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = WIN_dead_of_winter
+		icon = GFX_goal_generic_army_doctrines
+		x = 6
+		y = 5
+		cost = 10
+		prerequisite = { focus = WIN_voices_of_the_wild }
+		prerequisite = { focus = WIN_the_blooded_warriors }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_ideas = WIN_winter_warfare country_event = win_freljord.10 }
+	}
+
+	focus = {
+		id = WIN_blood_on_the_noxian_border
+		icon = GFX_goal_generic_army_doctrines
+		x = 6
+		y = 6
+		cost = 5
+		prerequisite = { focus = WIN_dead_of_winter }
+		prerequisite = { focus = WIN_the_wolfships }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = NOX
+					NOX = { is_neighbor_of = ROOT }
+					NOT = { is_in_faction_with = NOX }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 500 }
+				army_experience = 20
+				NOX = {
+					add_opinion_modifier = { target = ROOT modifier = FRE_winter_raid }
+					country_event = win_freljord.95
+				}
+			}
+			else = { custom_effect_tooltip = WIN_no_noxian_target_tt army_experience = 20 }
+		}
+	}
+
+	focus = {
+		id = WIN_silence_for_the_damned
+		icon = GFX_goal_generic_dangerous_deal
+		x = 10
+		y = 4
+		cost = 5
+		prerequisite = { focus = WIN_voices_of_the_wild }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = win_freljord.5 }
+	}
+
+	focus = {
+		id = WIN_the_price_of_the_bear
+		icon = GFX_goal_generic_dangerous_deal
+		x = 10
+		y = 5
+		cost = 5
+		prerequisite = { focus = WIN_silence_for_the_damned }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = { has_country_flag = WIN_river_resolved }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = WIN_river_accepted }
+				add_war_support = 0.05
+				add_political_power = 50
+			}
+			else = { add_stability = 0.03 add_political_power = 25 }
+		}
+	}
+
+	focus = {
+		id = WIN_the_old_gods_remember
+		icon = GFX_goal_generic_dangerous_deal
+		x = 10
+		y = 6
+		cost = 5
+		prerequisite = { focus = WIN_the_price_of_the_bear }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = WIN_bear_oath }
+				army_experience = 25
+				custom_effect_tooltip = WIN_oath_cost_tt
+			}
+			else = { add_stability = 0.03 add_political_power = 50 }
+			if = {
+				limit = {
+					has_country_flag = WIN_pledge_spirits
+					NOT = { has_country_flag = WIN_promise_kept }
+				}
+				country_event = { id = win_freljord.200 }
+			}
+		}
+	}
+
+	focus = {
+		id = WIN_the_warmothers_choice
+		icon = GFX_goal_generic_political_pressure
+		x = 15
+		y = 6
+		cost = 5
+		prerequisite = { focus = WIN_the_price_of_the_bear }
+		prerequisite = { focus = WIN_no_one_starves_alone }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = win_freljord.8 }
+	}
+
+	focus = {
+		id = WIN_the_raidbound_host
+		icon = GFX_goal_generic_political_pressure
+		x = 13
+		y = 7
+		cost = 5
+		prerequisite = { focus = WIN_the_warmothers_choice }
+		mutually_exclusive = { focus = WIN_the_spiritbound_host focus = WIN_the_hard_won_peace }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_country_flag = WIN_route_raidbound }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_ideas = WIN_raidbound_host_idea }
+	}
+
+	focus = {
+		id = WIN_the_spiritbound_host
+		icon = GFX_goal_generic_political_pressure
+		x = 15
+		y = 7
+		cost = 5
+		prerequisite = { focus = WIN_the_warmothers_choice }
+		mutually_exclusive = { focus = WIN_the_raidbound_host focus = WIN_the_hard_won_peace }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_country_flag = WIN_route_spiritbound }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		completion_reward = { add_ideas = WIN_spiritbound_host_idea }
+	}
+
+	focus = {
+		id = WIN_the_hard_won_peace
+		icon = GFX_goal_generic_political_pressure
+		x = 17
+		y = 7
+		cost = 5
+		prerequisite = { focus = WIN_the_warmothers_choice }
+		mutually_exclusive = { focus = WIN_the_raidbound_host focus = WIN_the_spiritbound_host }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_country_flag = WIN_route_peace }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		completion_reward = { add_ideas = WIN_hard_won_peace_idea }
+	}
+
+	focus = {
+		id = WIN_the_law_of_strength
+		icon = GFX_goal_generic_political_pressure
+		x = 13
+		y = 8
+		cost = 10
+		prerequisite = { focus = WIN_the_raidbound_host }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { army_experience = 25 add_war_support = 0.05 }
+	}
+
+	focus = {
+		id = WIN_balance_of_the_wild
+		icon = GFX_goal_generic_political_pressure
+		x = 15
+		y = 8
+		cost = 10
+		prerequisite = { focus = WIN_the_spiritbound_host }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_stability = 0.05 army_experience = 15 }
+	}
+
+	focus = {
+		id = WIN_terms_not_submission
+		icon = GFX_goal_generic_political_pressure
+		x = 17
+		y = 8
+		cost = 10
+		prerequisite = { focus = WIN_the_hard_won_peace }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = WIN_peace_accepted }
+				add_political_power = 75
+			}
+			else = { add_stability = 0.05 }
+		}
+	}
+
+	focus = {
+		id = WIN_the_winter_council
+		icon = GFX_goal_generic_political_pressure
+		x = 15
+		y = 9
+		cost = 5
+		prerequisite = { focus = WIN_the_law_of_strength focus = WIN_balance_of_the_wild focus = WIN_terms_not_submission }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 50 add_stability = 0.05 }
+	}
+
+	focus = {
+		id = WIN_a_stranger_in_chains
+		icon = GFX_goal_generic_improve_relations
+		x = 21
+		y = 6
+		cost = 5
+		prerequisite = { focus = WIN_dead_of_winter }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = win_freljord.9 }
+	}
+
+	focus = {
+		id = WIN_pact_of_the_unshackled
+		icon = GFX_goal_generic_improve_relations
+		x = 20
+		y = 7
+		cost = 5
+		prerequisite = { focus = WIN_a_stranger_in_chains }
+		mutually_exclusive = { focus = WIN_our_own_steel }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_country_flag = WIN_sylas_pact }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_ideas = WIN_unshackled_pact }
+	}
+
+	focus = {
+		id = WIN_our_own_steel
+		icon = GFX_goal_generic_improve_relations
+		x = 22
+		y = 7
+		cost = 5
+		prerequisite = { focus = WIN_a_stranger_in_chains }
+		mutually_exclusive = { focus = WIN_pact_of_the_unshackled }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			OR = { has_country_flag = WIN_sylas_refused has_country_flag = WIN_sylas_unavailable has_country_flag = WIN_sylas_declined }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 is_historical_focus_on = yes has_country_flag = WIN_sylas_refused }
+		}
+		completion_reward = {
+			add_ideas = WIN_our_own_steel_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = WIN_the_borders_we_choose
+		icon = GFX_goal_generic_improve_relations
+		x = 21
+		y = 10
+		cost = 5
+		prerequisite = { focus = WIN_the_winter_council }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = WIN_policy_defend }
+				every_owned_state = {
+					limit = {
+						is_core_of = ROOT
+						is_fully_controlled_by = ROOT
+						any_neighbor_state = {
+							NOT = { is_owned_by = ROOT }
+						}
+					}
+					add_building_construction = {
+						type = bunker
+						level = 1
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+				add_stability = 0.03
+			}
+			else = { add_war_support = 0.05 }
+			if = {
+				limit = {
+					has_country_flag = WIN_pledge_restraint
+					NOT = { has_country_flag = WIN_promise_kept }
+				}
+				country_event = { id = win_freljord.200 }
+			}
+		}
+	}
+
+	focus = {
+		id = WIN_survival_of_the_strongest
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 25
+		y = 11
+		cost = 10
+		prerequisite = { focus = WIN_the_borders_we_choose }
+		prerequisite = { focus = WIN_feed_the_warband }
+		prerequisite = { focus = WIN_dead_of_winter }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_ideas = WIN_survivors_of_winter
+			if = {
+				limit = { has_country_flag = WIN_route_peace }
+				add_stability = 0.05
+			}
+			else = { add_war_support = 0.05 }
+		}
+	}
+
+}

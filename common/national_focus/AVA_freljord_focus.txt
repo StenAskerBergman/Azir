@@ -1,0 +1,632 @@
+# Avarosans | Ashe - generated from Freljord_990_Focus_Trees.zip (focus_graph.json).
+# Structure, durations, prerequisites and exclusions follow the spec. Rewards, route
+# gates and historical-AI rules follow the v2 handoff (events/AVA_freljord_events.txt).
+focus_tree = {
+	id = AVA_freljord_focus
+
+	country = {
+		factor = 0
+		modifier = { add = 10 original_tag = AVA }
+	}
+
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = AVA_heir_of_avarosa }
+	continuous_focus_position = { x = 1750 y = 10 }
+
+	focus = {
+		id = AVA_heir_of_avarosa
+		icon = GFX_goal_generic_national_unity
+		x = 9
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 50 custom_effect_tooltip = AVA_heir_tt }
+	}
+
+	focus = {
+		id = AVA_remember_the_ebrataal
+		icon = GFX_goal_generic_national_unity
+		x = 9
+		y = 1
+		cost = 5
+		prerequisite = { focus = AVA_heir_of_avarosa }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = ava_freljord.1 }
+	}
+
+	focus = {
+		id = AVA_one_tribe_one_people
+		icon = GFX_goal_generic_national_unity
+		x = 9
+		y = 2
+		cost = 5
+		prerequisite = { focus = AVA_remember_the_ebrataal }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_stability = 0.03 set_country_flag = AVA_coalition_open unlock_decision_category_tooltip = AVA_hearth_compact_category }
+	}
+
+	focus = {
+		id = AVA_the_rakelstake_summit
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 3
+		cost = 5
+		prerequisite = { focus = AVA_one_tribe_one_people }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = ava_freljord.2 }
+	}
+
+	focus = {
+		id = AVA_mercy_at_rakelstake
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 4
+		cost = 5
+		prerequisite = { focus = AVA_the_rakelstake_summit }
+		mutually_exclusive = { focus = AVA_iron_justice }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_country_flag = AVA_ruling_mercy }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_ideas = AVA_mercy_of_rakelstake }
+	}
+
+	focus = {
+		id = AVA_iron_justice
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 4
+		cost = 5
+		prerequisite = { focus = AVA_the_rakelstake_summit }
+		mutually_exclusive = { focus = AVA_mercy_at_rakelstake }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_country_flag = AVA_ruling_iron }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		completion_reward = { add_ideas = AVA_iron_rule }
+	}
+
+	focus = {
+		id = AVA_adopt_not_conquer
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 5
+		cost = 5
+		prerequisite = { focus = AVA_mercy_at_rakelstake focus = AVA_iron_justice }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = ava_freljord.3
+			if = {
+				limit = { has_country_flag = AVA_ruling_iron }
+				add_war_support = 0.02
+			}
+			else = { add_stability = 0.02 }
+		}
+	}
+
+	focus = {
+		id = AVA_the_federated_clans
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 6
+		cost = 10
+		prerequisite = { focus = AVA_adopt_not_conquer }
+		mutually_exclusive = { focus = AVA_the_warmothers_council }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			OR = { has_country_flag = AVA_compact_voluntary has_country_flag = AVA_compact_subordination }
+			NOT = { has_country_flag = AVA_intent_council }
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_ideas = AVA_federated_clans_idea }
+	}
+
+	focus = {
+		id = AVA_the_warmothers_council
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 6
+		cost = 10
+		prerequisite = { focus = AVA_adopt_not_conquer }
+		mutually_exclusive = { focus = AVA_the_federated_clans }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			OR = { has_country_flag = AVA_compact_voluntary has_country_flag = AVA_compact_subordination }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 3 is_historical_focus_on = yes }
+		}
+		completion_reward = { add_ideas = AVA_warmothers_council_idea }
+	}
+
+	focus = {
+		id = AVA_the_law_of_the_hearth
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 7
+		cost = 5
+		prerequisite = { focus = AVA_the_federated_clans focus = AVA_the_warmothers_council }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.03
+			unlock_decision_tooltip = AVA_ratify_hearth_compact
+			if = {
+				limit = {
+					has_country_flag = AVA_pledge_hearth
+					NOT = { has_country_flag = AVA_promise_kept }
+				}
+				country_event = { id = ava_freljord.200 }
+			}
+		}
+	}
+
+	focus = {
+		id = AVA_the_tribal_assembly
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 8
+		cost = 5
+		prerequisite = { focus = AVA_the_law_of_the_hearth }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 75
+			if = {
+				limit = {
+					has_country_flag = AVA_pledge_council
+					NOT = { has_country_flag = AVA_promise_kept }
+				}
+				country_event = { id = ava_freljord.200 }
+			}
+		}
+	}
+
+	focus = {
+		id = AVA_southern_granaries
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 6
+		y = 3
+		cost = 5
+		prerequisite = { focus = AVA_one_tribe_one_people }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = AVA_shelter_for_the_displaced
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 5
+		y = 4
+		cost = 5
+		prerequisite = { focus = AVA_southern_granaries }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_manpower = 2500 add_stability = 0.02 }
+	}
+
+	focus = {
+		id = AVA_the_harvest_roads
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 7
+		y = 4
+		cost = 10
+		prerequisite = { focus = AVA_southern_granaries }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = AVA_a_seat_at_the_hearth
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 5
+		y = 5
+		cost = 5
+		prerequisite = { focus = AVA_shelter_for_the_displaced }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = ava_freljord.4 }
+	}
+
+	focus = {
+		id = AVA_the_southern_trade
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 7
+		y = 5
+		cost = 5
+		prerequisite = { focus = AVA_the_harvest_roads }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = DEM
+					NOT = { has_war_with = DEM }
+				}
+				set_country_flag = AVA_trade_pending
+				custom_effect_tooltip = AVA_trade_offer_tt
+				DEM = { country_event = ava_freljord.41 }
+				hidden_effect = {
+					country_event = { id = ava_freljord.49 days = 21 }
+				}
+				if = {
+					limit = { has_country_flag = AVA_trade_priority }
+					add_political_power = 25
+				}
+			}
+			else = {
+				custom_effect_tooltip = AVA_no_trade_partner_tt
+				random_owned_controlled_state = {
+					limit = { is_core_of = ROOT infrastructure < 5 }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = AVA_winter_reserves
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 6
+		y = 7
+		cost = 5
+		prerequisite = { focus = AVA_the_southern_trade }
+		prerequisite = { focus = AVA_a_seat_at_the_hearth }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			unlock_decision_tooltip = AVA_open_winter_stores
+			add_stability = 0.02
+			if = {
+				limit = {
+					has_country_flag = AVA_pledge_provision
+					NOT = { has_country_flag = AVA_promise_kept }
+				}
+				country_event = { id = ava_freljord.200 }
+			}
+		}
+	}
+
+	focus = {
+		id = AVA_the_bloodsworn_pact
+		icon = GFX_goal_generic_army_doctrines
+		x = 12
+		y = 3
+		cost = 5
+		prerequisite = { focus = AVA_one_tribe_one_people }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = ava_freljord.5 }
+	}
+
+	focus = {
+		id = AVA_defenders_of_the_weak
+		icon = GFX_goal_generic_army_doctrines
+		x = 11
+		y = 4
+		cost = 5
+		prerequisite = { focus = AVA_the_bloodsworn_pact }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = ava_freljord.6 }
+	}
+
+	focus = {
+		id = AVA_hearth_shield_militia
+		icon = GFX_goal_generic_army_doctrines
+		x = 12
+		y = 5
+		cost = 10
+		prerequisite = { focus = AVA_defenders_of_the_weak }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			division_template = {
+				name = "Hearth-Shield Militia"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 0 y = 3 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+				}
+			}
+			add_ideas = AVA_hearth_shield
+			if = {
+				limit = { has_country_flag = AVA_braum_teaches }
+				army_experience = 15
+			}
+		}
+	}
+
+	focus = {
+		id = AVA_bloodsworn_vanguard
+		icon = GFX_goal_generic_army_doctrines
+		x = 13
+		y = 4
+		cost = 10
+		prerequisite = { focus = AVA_the_bloodsworn_pact }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = AVA_bloodsworn_oath }
+				add_ideas = AVA_bloodsworn_vanguard_idea
+			}
+			else_if = {
+				limit = { has_country_flag = AVA_bloodsworn_auxiliary }
+				add_ideas = AVA_bloodsworn_auxiliaries
+			}
+			else = { army_experience = 25 }
+		}
+	}
+
+	focus = {
+		id = AVA_hold_the_passes
+		icon = GFX_goal_generic_army_doctrines
+		x = 12
+		y = 6
+		cost = 5
+		prerequisite = { focus = AVA_hearth_shield_militia }
+		prerequisite = { focus = AVA_the_harvest_roads }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					any_neighbor_state = {
+						NOT = { is_owned_by = ROOT }
+					}
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = { all_provinces = yes limit_to_border = yes }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = AVA_a_shield_for_the_north
+		icon = GFX_goal_generic_army_doctrines
+		x = 12
+		y = 7
+		cost = 5
+		prerequisite = { focus = AVA_hold_the_passes }
+		prerequisite = { focus = AVA_bloodsworn_vanguard }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = AVA_hearth_shield }
+				swap_ideas = { remove_idea = AVA_hearth_shield add_idea = AVA_shield_of_the_north }
+			}
+			else = { add_ideas = AVA_shield_of_the_north }
+			if = {
+				limit = {
+					has_country_flag = AVA_pledge_defence
+					NOT = { has_country_flag = AVA_promise_kept }
+				}
+				country_event = { id = ava_freljord.200 }
+			}
+		}
+	}
+
+	focus = {
+		id = AVA_songs_of_the_old_gods
+		icon = GFX_goal_generic_special_forces
+		x = 16
+		y = 3
+		cost = 5
+		prerequisite = { focus = AVA_one_tribe_one_people }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = ava_freljord.7 }
+	}
+
+	focus = {
+		id = AVA_cryophoenix_blessing
+		icon = GFX_goal_generic_special_forces
+		x = 16
+		y = 4
+		cost = 5
+		prerequisite = { focus = AVA_songs_of_the_old_gods }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = AVA_faith_vigil }
+				add_ideas = AVA_cryophoenix_vigil
+			}
+			else = { add_ideas = AVA_many_hearths }
+		}
+	}
+
+	focus = {
+		id = AVA_guard_the_caravans
+		icon = GFX_goal_generic_special_forces
+		x = 16
+		y = 6
+		cost = 5
+		prerequisite = { focus = AVA_adopt_not_conquer }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			set_country_flag = AVA_caravans_guarded
+			custom_effect_tooltip = AVA_no_notai_tt
+			army_experience = 10
+			add_political_power = 25
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = AVA_a_song_in_the_snow
+		icon = GFX_goal_generic_special_forces
+		x = 16
+		y = 7
+		cost = 5
+		prerequisite = { focus = AVA_guard_the_caravans }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = ava_freljord.8 }
+	}
+
+	focus = {
+		id = AVA_guardians_of_the_blue
+		icon = GFX_goal_generic_special_forces
+		x = 16
+		y = 8
+		cost = 5
+		prerequisite = { focus = AVA_a_song_in_the_snow }
+		prerequisite = { focus = AVA_defenders_of_the_weak }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = AVA_nunu_protected }
+				add_ideas = AVA_heart_of_the_blue
+			}
+			else = { add_stability = 0.03 army_experience = 10 }
+		}
+	}
+
+	focus = {
+		id = AVA_the_forge_beneath_the_mountain
+		icon = GFX_goal_generic_special_forces
+		x = 16
+		y = 5
+		cost = 5
+		prerequisite = { focus = AVA_cryophoenix_blessing }
+		prerequisite = { focus = AVA_the_harvest_roads }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = ava_freljord.9 }
+	}
+
+	focus = {
+		id = AVA_the_broken_oath
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 9
+		y = 10
+		cost = 5
+		prerequisite = { focus = AVA_the_tribal_assembly }
+	    prerequisite = { focus = AVA_winter_reserves }
+		prerequisite = { focus = AVA_a_shield_for_the_north }
+		prerequisite = { focus = AVA_guardians_of_the_blue }
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = ava_freljord.10 }
+	}
+
+	focus = {
+		id = AVA_a_peace_worth_keeping
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 8
+		y = 11
+		cost = 5
+		prerequisite = { focus = AVA_the_broken_oath }
+		mutually_exclusive = { focus = AVA_the_price_of_division }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_country_flag = AVA_route_peace }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_stability = 0.05 add_political_power = 50 }
+	}
+
+	focus = {
+		id = AVA_the_price_of_division
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 10
+		y = 11
+		cost = 5
+		prerequisite = { focus = AVA_the_broken_oath }
+		mutually_exclusive = { focus = AVA_a_peace_worth_keeping }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			OR = { has_country_flag = AVA_route_defence has_country_flag = AVA_peace_refused }
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_ideas = AVA_guarded_border }
+	}
+
+	focus = {
+		id = AVA_the_covenant_of_the_north
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 9
+		y = 12
+		cost = 10
+		prerequisite = { focus = AVA_a_peace_worth_keeping focus = AVA_the_price_of_division }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.05
+			if = {
+				limit = { has_country_flag = AVA_peace_accepted }
+				add_political_power = 50
+			}
+			unlock_decision_tooltip = AVA_ratify_hearth_compact
+		}
+	}
+
+	focus = {
+		id = AVA_federation_of_the_north
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 9
+		y = 13
+		cost = 10
+		prerequisite = { focus = AVA_the_covenant_of_the_north }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_ideas = AVA_federation_of_the_north_idea }
+	}
+
+}
