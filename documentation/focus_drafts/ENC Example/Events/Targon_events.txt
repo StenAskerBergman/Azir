@@ -1,0 +1,794 @@
+###########################
+# Targon Events
+###########################
+add_namespace = targon.lunari
+add_namespace = targon.solari
+add_namespace = targon.rakkor
+add_namespace = targon
+add_namespace = TAR_reformers
+add_namespace = TAR_doctrines
+add_namespace = TAR_eclipse
+###########################
+# Targon Events Checklist #
+###########################
+# Lunari Events
+# Solari Events
+# Rakkor Events
+# Targon Events
+###########################
+
+
+
+#  Our Past Event
+country_event = {
+    id = targon.1 # Our Past
+    title = targon.1.t
+    desc = targon.1.d
+    picture = GFX_report_event_generic_conference
+
+    trigger ={
+        # Origin Country
+        tag = TAR
+    }
+
+    is_triggered_only = yes
+
+    option = {
+
+        name = targon.1.a
+        # Effect for strengthening the political base
+        add_political_power = 50
+
+        # Add trait to leader
+        add_country_leader_trait = TAR_purists
+
+    }
+
+    option = {
+        name = targon.1.b
+        # Effect for promoting stability
+        add_stability = 0.05
+    }
+
+    option = {
+        name = targon.1.c
+        # Effect for future conflict preparation
+        army_experience = 25
+    }
+
+    option = {
+        name = targon.1.e
+        # Effect for increasing military command capabilities
+        add_command_power = 20
+    }
+}
+
+# Our Origins Event
+country_event = {
+    id = targon.3
+    title = targon.3.t
+    desc = targon.3.desc
+    picture = GFX_report_event_generic_parliament # Event illustration image
+    is_triggered_only = yes
+
+    trigger ={
+        # Origin Country
+        tag = TAR
+    }
+
+    option = {
+        name = targon.3.a
+        # Positive path with tolerance for the Lunari
+        ai_chance = { factor = 30 }
+        custom_effect_tooltip = targon.3.a.tt
+        add_stability = 0.05
+        add_political_power = 25
+        add_ideas = TAR_tolerance_policy
+        set_country_flag = PuristPathFalse
+    }
+
+    option = {
+        name = targon.3.b
+        # Purist path condemning the Lunari as heretics
+        ai_chance = { factor = 70 }
+        custom_effect_tooltip = targon.3.b.tt
+        add_stability = -0.05
+        add_political_power = 50
+        add_ideas = purist_policy
+        add_war_support = 0.10
+        set_country_flag = PuristPathTrue
+        country_event = {
+            id = targon.10
+        }
+    }
+}
+
+# Solari policy after choosing Leona or Rahvun
+country_event = {
+    id = targon.9
+    title = targon.9.t
+    desc = targon.9.d
+    picture = GFX_report_event_generic_parliament
+
+    is_triggered_only = yes
+
+    option = {
+        name = targon.9.a
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = targon.9.a.tt
+        # Choose Solari Purist path
+        set_country_flag = TAR_purity_path
+        add_power_balance_value = { id = TAR_balance_of_power value = -0.05 tooltip_side = TAR_solari_side }
+        add_ideas = TAR_solari_supremacy # Adds purist traits
+        add_stability = -0.05
+        add_war_support = 0.10
+    }
+
+    option = {
+        name = targon.9.b
+        ai_chance = { factor = 0 }
+        trigger = {
+            NOT = { has_country_leader = { character = TAR_rahvun ruling_only = yes } }
+        }
+        custom_effect_tooltip = targon.9.b.tt
+        # Choose Reformist path
+        set_country_flag = TAR_reformation_path
+        add_ideas = TAR_peaceful_reforms # Adds reformist traits
+        add_stability = 0.05
+        add_political_power = 20
+    }
+
+    option = {
+        name = targon.9.c
+        ai_chance = { factor = 0 }
+        trigger = {
+            NOT = { has_country_leader = { character = TAR_rahvun ruling_only = yes } }
+        }
+        custom_effect_tooltip = targon.9.c.tt
+        # Remain undecided
+        set_country_flag = TAR_neutral_path
+        add_political_power = 10
+    }
+}
+
+# Eradicate the Heretics (Solari Purist Path)
+country_event = {
+    id = targon.10
+    title = targon.10.t
+    desc = targon.10.d
+
+    is_triggered_only = yes
+
+    trigger ={
+        # Origin Country
+        tag = TAR
+    }
+
+    option = {
+        name = targon.10.a
+        custom_effect_tooltip = targon.10.a.tt
+        #targon.10.a.tt
+        add_ideas = TAR_zealous_crusader # Adds zealotry for purists
+        set_country_flag = TAR_purge_success
+        add_stability = -0.10
+        add_war_support = 0.15
+    }
+
+    option = {
+        name = targon.10.b
+        custom_effect_tooltip = targon.10.b.tt
+        #targon.10.b.tt
+        set_country_flag = TAR_purge_failure
+        add_stability = 0.05
+    }
+}
+
+
+# Pick your Leader ##########################################
+
+country_event = {
+    id = targon.20
+    title = targon.20.t
+    desc = targon.20.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+
+    trigger ={
+        # Origin Country
+        tag = TAR
+    }
+
+    # Leona Remain's - Default
+    option = {
+        name = TAR_LEONA_NAME
+        trigger = {
+            has_character = TAR_leona
+        }
+        set_politics = {
+            ruling_party = theocracy
+            elections_allowed = no
+        }
+        promote_character = TAR_leona
+        TAR_leona = {
+            add_country_leader_trait = {
+                trait = TAR_purists
+            }
+        }
+        country_event = { id = targon.9 }
+
+        ai_chance = { factor = 45 }
+    }
+
+    option = {
+        name = TAR_DIANA_NAME
+        trigger = { has_character = TAR_diana }
+        set_country_flag = TAR_diana_mandate
+        remove_ideas = purist_policy
+        remove_ideas = TAR_zealous_crusader
+        set_politics = { ruling_party = oligarchy elections_allowed = no }
+        add_popularity = { ideology = oligarchy popularity = 0.15 }
+        promote_character = TAR_diana
+        add_power_balance_value = { id = TAR_balance_of_power value = 0.25 tooltip_side = TAR_lunari_side }
+        ai_chance = { factor = 40 }
+    }
+
+    # Rahvun Leader Path
+    option = {
+        name = TAR_RAHVUN_NAME
+        trigger = {
+            has_character = TAR_rahvun
+        }
+        custom_effect_tooltip = targon.20.b.tt
+
+        if = {
+            limit = {
+                has_character = TAR_leona
+            }
+            TAR_leona = {
+                remove_country_leader_role = {
+                    ideology = solari
+                }
+            }
+        }
+        add_popularity = {
+            ideology = theocracy
+            popularity = 0.25
+        }
+        set_politics = {
+            ruling_party = theocracy
+            elections_allowed = no
+        }
+        promote_character = TAR_rahvun
+        set_cosmetic_tag = TAR_solari
+        ai_chance = {
+            factor = 5
+        }
+
+        country_event = { id = targon.9 }
+    }
+
+    option = {
+        name = TAR_PANTHEON_NAME
+        ai_chance = { factor = 35 }
+        trigger = {
+            has_character = TAR_pantheon
+        }
+        add_popularity = {
+            ideology = absolutists
+            popularity = 0.25
+        }
+        set_politics = {
+            ruling_party = absolutists
+            elections_allowed = no
+        }
+        promote_character = TAR_pantheon
+        set_country_flag = TAR_atreus_mandate
+        set_country_flag = TAR_reformation_path
+        country_event = { id = TAR_reformers.1 }
+    }
+
+    option = {
+        name = TAR_TARIC_NAME
+        ai_chance = { factor = 5 }
+        trigger = {
+            has_character = TAR_taric
+        }
+        add_popularity = {
+            ideology = absolutists
+            popularity = 0.25
+        }
+        set_politics = {
+            ruling_party = absolutists
+            elections_allowed = no
+        }
+        promote_character = TAR_taric
+        set_country_flag = TAR_reformation_path
+        country_event = { id = TAR_reformers.1 }
+    }
+}
+
+
+# Targonian Civil War Preparation (Triggers if Purge Fails)
+country_event = {
+    id = targon.11
+    title = targon.11.t
+    desc = targon.11.d
+
+    is_triggered_only = yes
+
+    trigger ={
+        # Origin Country
+        tag = TAR
+    }
+
+    option = {
+        name = targon.11.a
+        custom_effect_tooltip = targon.11.a.tt
+        set_country_flag = TAR_sided_with_purists
+        add_ideas = TAR_solari_supreme_commander
+        add_stability = -0.05
+    }
+
+    option = {
+        name = targon.11.b
+        custom_effect_tooltip = targon.11.b.tt
+        set_country_flag = TAR_sided_with_reformers
+        add_ideas = TAR_reformer_ally
+        add_stability = 0.05
+    }
+}
+
+# Reformation Scenario (Reformist Path)
+country_event = {
+    id = targon.12
+    title = targon.12.t
+    desc = targon.12.d
+
+    is_triggered_only = yes
+
+    option = {
+        name = targon.12.a
+        custom_effect_tooltip = targon.12.a.tt
+        add_ideas = TAR_solari_compromise
+        add_stability = 0.05
+        add_political_power = 10
+        set_country_flag = TAR_promised_solari
+    }
+
+    option = {
+        name = targon.12.b
+        custom_effect_tooltip = targon.12.b.tt
+        add_ideas = TAR_lunari_compromise
+        add_stability = 0.05
+        add_political_power = 10
+        set_country_flag = TAR_promised_lunari
+    }
+
+    option = {
+        name = targon.12.c
+        custom_effect_tooltip = targon.12.c.tt
+        add_stability = 0.10
+        set_country_flag = TAR_balanced_promises
+    }
+}
+
+# Diana’s Return to Lead the Lunari (Rejector Path)
+country_event = {
+    id = targon.13
+    title = targon.13.t
+    desc = targon.13.d
+
+    is_triggered_only = yes
+
+    option = {
+        name = targon.13.a
+        custom_effect_tooltip = targon.13.a.tt
+        add_ideas = TAR_lunari_reformation
+        set_country_flag = TAR_diana_reformer
+        add_stability = 0.05
+        add_war_support = 0.05
+    }
+
+    option = {
+        name = targon.13.b
+        custom_effect_tooltip = targon.13.b.tt
+        add_ideas = TAR_lunari_rejection
+        set_country_flag = TAR_diana_rejector
+        add_stability = -0.05
+        add_war_support = 0.10
+    }
+}
+
+
+# Uprising Event - Solari Perspective
+country_event = {
+    id = targon.102
+    title = targon.102.t
+    desc = targon.102.d
+    picture = GFX_report_event_Lunari_Uprising
+
+    is_triggered_only = yes
+
+    option = {
+        name = targon.102.a
+        add_war_support = 0.2
+        add_stability = -0.05
+        add_ideas = TAR_lunari_revolution
+    }
+}
+
+# Uprising Event - Lunari Perspective
+country_event = {
+    id = targon.101
+    title = targon.101.t
+    desc = targon.101.d
+    picture = GFX_report_event_Lunari_Uprising
+
+    is_triggered_only = yes
+
+    option = {
+        name = targon.101.a
+        add_war_support = 0.1
+        add_stability = -0.05
+        add_ideas = TAR_lunari_revolution
+    }
+}
+
+
+
+# Leona's Speech Event
+country_event = {
+	id = targon.100
+    title = TAR_leona_speech.t
+    desc = TAR_leona_speech.desc
+    picture = GFX_event_TAR_leona_speech # Image for Leona's speech event
+    is_triggered_only = yes
+
+    option = {
+        name = TAR_leona_speech.a
+        # Support Leona's balanced approach
+        ai_chance = { factor = 25 }
+        custom_effect_tooltip = TAR_leona_speech.a.tt
+        add_stability = 0.05
+        add_political_power = 20
+        set_country_flag = TAR_supported_balance
+    }
+
+    option = {
+        name = TAR_leona_speech.b
+        # Push for Solari supremacy
+        ai_chance = { factor = 25 }
+        custom_effect_tooltip = TAR_leona_speech.b.tt
+        add_war_support = 0.10
+        add_political_power = 15
+        set_country_flag = TAR_supported_supremacy
+    }
+
+    option = {
+        name = TAR_leona_speech.c
+        # Seek a peaceful path with the Lunari
+        ai_chance = { factor = 25 }
+        custom_effect_tooltip = TAR_leona_speech.c.tt
+        add_stability = 0.10
+        add_ideas = TAR_peaceful_path
+        set_country_flag = TAR_supported_peace
+    }
+
+    option = {
+        name = TAR_leona_speech.d
+        # Demand an aggressive expansion of Solari influence
+        ai_chance = { factor = 25 }
+        custom_effect_tooltip = TAR_leona_speech.d.tt
+        add_political_power = 30
+		army_experience = 5
+        set_country_flag = TAR_supported_aggression
+    }
+}
+
+
+country_event = {
+    id = TAR_reformers.1
+    title = TAR_reformers.1.t
+    desc = TAR_reformers.1.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+
+    option = {
+        name = TAR_reformers.1.a
+        custom_effect_tooltip = TAR_reformers.1.a.tt
+        add_ideas = TAR_reformers
+    }
+
+    option = {
+        name = TAR_reformers.1.b
+        custom_effect_tooltip = TAR_reformers.1.b.tt
+        add_ideas = TAR_challange
+    }
+
+    option = {
+        name = TAR_reformers.1.c
+        custom_effect_tooltip = TAR_reformers.1.c.tt
+        add_ideas = TAR_challange
+    }
+}
+
+country_event = {
+    id = targon.16
+    title = lunari.16.t
+    desc = lunari.16.d
+    is_triggered_only = yes
+    trigger = { tag = TAR has_country_flag = TAR_remembrance_underway }
+    immediate = { scoped_sound_effect = TAR_remembrance_alune }
+    option = {
+        name = lunari.16.a
+        country_event = { id = targon.17 days = 1 }
+    }
+}
+
+country_event = {
+    id = targon.17
+    title = lunari.17.t
+    desc = lunari.17.d
+    is_triggered_only = yes
+    trigger = { tag = TAR has_country_flag = TAR_remembrance_underway }
+    immediate = { scoped_sound_effect = TAR_remembrance_diana }
+    option = {
+        name = lunari.17.a
+        country_event = { id = targon.18 days = 1 }
+    }
+}
+
+country_event = {
+    id = targon.18
+    title = lunari.18.t
+    desc = lunari.18.d
+    is_triggered_only = yes
+    trigger = { tag = TAR has_country_flag = TAR_remembrance_underway }
+    option = {
+        name = lunari.18.shelter
+        set_country_flag = TAR_solari_defectors_sheltered
+        clr_country_flag = TAR_remembrance_underway
+        army_experience = 5
+        ai_chance = { factor = 1 }
+    }
+    option = {
+        name = lunari.18.exile
+        set_country_flag = TAR_solari_defectors_exiled
+        clr_country_flag = TAR_remembrance_underway
+        add_stability = 0.02
+        ai_chance = { factor = 1 }
+    }
+}
+
+################################################################################################################################
+# OLD EVENTS -> NOT IN USE
+################################################################################################################################
+
+# # Event: Divine Mandate Declaration
+# country_event = {
+#     id = targon.solari.1
+#     title = "The Divine Mandate of the Solari"
+#     desc = "Leona has declared a Divine Mandate, solidifying Solari's control over Targon."
+
+#     picture = GFX_event_solari_fanaticism
+
+#     trigger = {
+#         has_idea = TAR_divine_mandate
+#     }
+
+#     immediate = { log = "[GetDateText]: [Root.GetName]: Triggered targon.solari.1" }
+
+#     option = {
+#         name = "Impose a Pilgrimage Tax"
+#         add_stability = -0.05
+#         add_political_power = 100
+#     }
+#     option = {
+#         name = "Offer Religious Exemptions"
+#         add_stability = 0.05
+#         add_political_power = -50
+#     }
+# }
+
+# # Event: Solari Ascendancy Reactions
+# country_event = {
+#     id = targon.solari.2
+#     title = "The Solari Ascendancy"
+#     desc = "The Solari's influence over Targon has reached a peak, causing shifts within society."
+
+#     picture = GFX_event_solari_ascendancy
+
+#     trigger = {
+#         has_idea = TAR_solar_ascendancy
+#     }
+
+#     immediate = { log = "[GetDateText]: [Root.GetName]: Triggered targon.solari.2" }
+
+#     option = {
+#         name = "Increase Religious Zeal"
+#         add_stability = 0.05
+#         add_war_support = 0.10
+#     }
+#     option = {
+#         name = "Focus on Economic Growth"
+#         add_civilian_factory = 1
+#         add_stability = -0.05
+#     }
+# }
+
+# # Event: Military Expansion through Daylight’s Crusade
+# country_event = {
+#     id = targon.solari.3
+#     title = "Daylight’s Crusade"
+#     desc = "The Solari have called for a crusade to expand their influence beyond Targon."
+
+#     picture = GFX_event_solari_crusade
+
+#     trigger = {
+#         has_idea = TAR_daylights_crusade
+#     }
+
+#     immediate = { log = "[GetDateText]: [Root.GetName]: Triggered targon.solari.3" }
+
+#     option = {
+#         name = "Launch a Military Campaign"
+#         add_military_factory = 1
+#         add_recruitable_population_factor = 0.02
+#     }
+#     option = {
+#         name = "Prepare Defenses Instead"
+#         add_land_fort = 1
+#         add_political_power = 50
+#     }
+# }
+
+country_event = {
+    id = TAR_doctrines.1
+    title = TAR_doctrines.1.t
+    desc = TAR_doctrines.1.d
+    is_triggered_only = yes
+    trigger = {
+        OR = { tag = SHU tag = NAZ tag = XER }
+        FROM = { original_tag = TAR }
+    }
+    option = {
+        name = TAR_doctrines.1.a
+        trigger = {
+            is_neighbor_of = FROM
+            NOT = { has_war_with = FROM }
+            FROM = { has_idea = TAR_solari_law_spirit }
+        }
+        add_stability = 0.02
+        FROM = {
+            add_manpower = -160
+            add_war_support = 0.04
+        }
+        ai_chance = { factor = 75 }
+    }
+    option = {
+        name = TAR_doctrines.1.b
+        ai_chance = { factor = 25 }
+    }
+}
+
+country_event = {
+    id = TAR_doctrines.2
+    title = TAR_doctrines.2.t
+    desc = TAR_doctrines.2.d
+    is_triggered_only = yes
+    trigger = {
+        OR = { tag = SHU tag = NAZ tag = XER }
+        FROM = { original_tag = TAR }
+    }
+    option = {
+        name = TAR_doctrines.2.a
+        trigger = {
+            is_neighbor_of = FROM
+            NOT = { has_war_with = FROM }
+            FROM = { has_idea = TAR_lunari_law_spirit }
+        }
+        add_stability = 0.02
+        FROM = {
+            add_political_power = -25
+            add_stability = 0.05
+        }
+        ai_chance = { factor = 75 }
+    }
+    option = {
+        name = TAR_doctrines.2.b
+        ai_chance = { factor = 25 }
+    }
+}
+
+country_event = {
+    id = TAR_doctrines.3
+    title = TAR_doctrines.3.t
+    desc = TAR_doctrines.3.d
+    is_triggered_only = yes
+    trigger = {
+        OR = { tag = SHU tag = NAZ tag = XER }
+        FROM = { original_tag = TAR }
+    }
+    option = {
+        name = TAR_doctrines.3.a
+        trigger = {
+            is_neighbor_of = FROM
+            NOT = { has_war_with = FROM }
+            FROM = { has_idea = TAR_rakkor_law_spirit }
+        }
+        army_experience = 8
+        FROM = {
+            add_manpower = -100
+            army_experience = 15
+        }
+        ai_chance = { factor = 75 }
+    }
+    option = {
+        name = TAR_doctrines.3.b
+        ai_chance = { factor = 25 }
+    }
+}
+
+country_event = {
+    id = TAR_eclipse.1
+    title = TAR_eclipse.1.t
+    desc = TAR_eclipse.1.d
+    is_triggered_only = yes
+
+    option = {
+        name = TAR_eclipse.1.rally
+        trigger = {
+            TAR_can_begin_eclipse = yes
+            NOT = { has_country_flag = TAR_eclipse_rakkor_support }
+        }
+        custom_effect_tooltip = TAR_eclipse_rally_tt
+        clr_country_flag = TAR_eclipse_council_open
+        set_country_flag = TAR_eclipse_rakkor_support
+        set_country_flag = { flag = TAR_eclipse_rally_underway days = 30 value = 1 }
+        ai_chance = { factor = 0 }
+    }
+    option = {
+        name = TAR_eclipse.1.lunari
+        trigger = { TAR_can_begin_eclipse = yes }
+        custom_effect_tooltip = TAR_eclipse_lunari_tt
+        clr_country_flag = TAR_eclipse_council_open
+        hidden_effect = {
+            set_temp_variable = { TAR_eclipse_keep_solari = 0 }
+            set_temp_variable = { TAR_eclipse_rebel_share = 0.65 }
+            TAR_begin_eclipse = yes
+        }
+        ai_chance = { factor = 0 }
+    }
+    option = {
+        name = TAR_eclipse.1.solari
+        trigger = { TAR_can_begin_eclipse = yes }
+        custom_effect_tooltip = TAR_eclipse_solari_tt
+        clr_country_flag = TAR_eclipse_council_open
+        hidden_effect = {
+            set_temp_variable = { TAR_eclipse_keep_solari = 1 }
+            set_temp_variable = { TAR_eclipse_rebel_share = 0.35 }
+            TAR_begin_eclipse = yes
+        }
+        ai_chance = { factor = 0 }
+    }
+    option = {
+        name = TAR_eclipse.1.leave
+        clr_country_flag = TAR_eclipse_council_open
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = TAR_eclipse.2
+    title = TAR_eclipse.2.t
+    desc = {
+        trigger = { has_country_flag = TAR_eclipse_solari_victory }
+        text = TAR_eclipse.2.solari
+    }
+    desc = {
+        trigger = { has_country_flag = TAR_eclipse_lunari_victory }
+        text = TAR_eclipse.2.lunari
+    }
+    is_triggered_only = yes
+    option = { name = TAR_eclipse.2.a }
+}

@@ -61,6 +61,63 @@ Choose one concrete behavior per repair batch. Reproduce or trace it before chan
 - Correct the extra interface brace, isolate game-loaded drafts from release, and repair required GFX confirmed by active consumers or native logs.
 - Decide which disconnected shared focuses belong in the release. Paused drafts must not be imported automatically to inflate completion.
 
+### Faction gaps: Noxus, Demacia and Freljord - 1 December 2026
+
+Source trace across Runeterra, the Quarior patch, the separate Runeterra - Freljord mod (3475789614) and this checkout. Nothing has been changed or tested in game yet. Membership, rules and goals are the author's decisions; these lists record what is missing, not chosen designs.
+
+**Noxian Federation (NOX).** Its whole implementation is `common/on_actions/nox_on_actions.txt`: `Create_faction = "Noxian Federation"` plus `Add_to_faction = BLZ`. Nothing in the load order refers to it again. Missing:
+- [ ] Faction template `faction_template_NOX_federation` in `common/factions/templates/` (this folder is currently empty here). It needs a name key, icon, colour, manifest and short/medium/long goals from `common/factions/goals`. Pick `default_rules` for joining, call-to-war, leader change, dismissal and peace.
+- [ ] Startup rewrite: `create_faction_from_template` instead of the deprecated `create_faction`; a loc key instead of the hard-coded English string; lowercase effect names (check `error.log` for the current capitalised `Create_faction`/`Add_to_faction`).
+- [ ] Membership: only Bel'zhun is added. Quarior also makes DEL, TRS, UZR and WAR Noxian subjects, and NIO becomes one through `common/on_actions/NIO_startup.txt`. Decide which join, and add NIO only after it has been puppeted.
+- [ ] Localisation for the faction name, template, manifest, goals and any custom rules.
+- [ ] Icon: `GFX_faction_logo_NOX_*` and its `_miniature` in `interface/*.gfx`, with the DDS under `gfx/interface/` (git-ignored).
+- [ ] Ways to interact with it: bring conquered or puppeted countries in, let members leave or the faction break up, and hook up the designed but unscripted Xerath-Noxus alliance and betrayal chain (`HOI4_Modding_Progress_Review.md` sections 4.3 and 5.1; open item at line 701).
+- [ ] In-game check: faction screen (members, rules, icon, name) on a new 990 campaign, with `error.log` clean.
+- [ ] Separately, Noxus has no focus tree anywhere in the load order (generic tree). In this checkout it only has champion-unit decisions and its history override.
+
+**Demacian alliances (DEM).** `DEM_establish_a_strategic_alliance` creates `faction_template_DEM_1` ("The Demacian League"). The mutually exclusive `DEM_establish_an_antimage_alliance` creates `faction_template_DEM_2` ("Silver Veil Concord"). Both templates are in the Quarior patch (`runeterra-demacia.txt`), and their manifests, goals, rules, names and `GFX_faction_logo_DEM_1` all resolve; `generic.5` exists. Missing:
+- [ ] Members: each focus invites only one country (the League invites PLY; the Concord invites ARB). `DEM_peace_keeper_of_western_valoran` only guarantees PLY, KLS, RIJ, ARB, BLH, NOC and SKA. Decide whether those should be invited, and add focus or decision invites.
+- [ ] Concord icon: `faction_template_DEM_2` reuses `GFX_faction_logo_DEM_1`. Needs its own `GFX_faction_logo_DEM_2` plus miniature and DDS.
+- [ ] Check the loc for `faction_manifest_containment_of_magic`; only the rule keys were found in Quarior's `factions_l_english.yml`.
+- [ ] The Mage Rebellion (`MRE.txt`) only checks `is_in_faction_with = DEM` and asks WIN for help. It has no faction of its own; decide whether it should get one.
+- [ ] In-game check for both routes: the faction is created, the invitee accepts through `generic.5`, rules display and Concord dismissal of mage governments works.
+
+**Freljord factions (FRO, AVA, URS, WIN).** Here, `common/national_focus/freljord_no_generic_focus.txt` gives all four an empty tree (weight 5, which lets a dedicated weight-10 tree win), and their Quarior histories create no factions. The separate Runeterra - Freljord mod (not in `descriptor.mod` dependencies) has the Avarosan Coalition (AVA + STP, NBC, MGT, RSW), the Northern Claw (WIN + URS, BKT, FOC) and the Guardian Pact (FRO + ICC, DAV, FRT), plus `faction_name_URS_1` "Sons of the Storm". All nine member tags exist only in that mod. It uses the deprecated `create_faction` without templates or icons. Missing:
+- [ ] Author decision: keep Freljord as an optional companion mod, make it a dependency, or build Freljord factions here. The weight-5 empty tree suggests the companion-mod approach.
+- [ ] If they're built here: templates, rules, goals and manifests; a decision on the member tags (they don't exist under Quarior); localisation; icons; and focus or decision paths, since the Freljord powers currently have no focuses in this mod's load order.
+- [ ] If Freljord stays a companion mod: a combined-load test with Runeterra, Quarior, Azir and Freljord. Check that the dedicated trees beat the empty tree and that the three factions form on startup.
+
+### Nazumah focus tree TODO - audit 2026-12-01
+
+Source audit of `common/national_focus/nazumah_focus.txt` (81 focuses). All have name/description localisation and custom icons resolve. About 57 focuses are a port of vanilla `horn_of_africa.txt` (BBA), the economy, military and internal-politics branches; the Friend or Foe diplomacy branch (18) and the oasis/BOP branch (5) are original. Not verified in-game. Items marked *(author)* need the author's direction before repair.
+
+Dead or inherited Ethiopia references:
+- [ ] Regional Development Fund unlocks `ETH_promote_construction_development_in_from` / `ETH_promote_infrastructure_development_in_from`, defined nowhere (mod, Runeterra, vanilla). Focus has no effect. *(author: intended decisions)*
+- [ ] Improved Irrigation Systems writes BBA `ETH_state_development_*` variables, but no NAZ state carries the consuming dynamic modifier. Likely no effect.
+- [ ] Strengthen the Hunters adds to template "Special Hunter Division", which does not exist (NAZ OOB has "Hunters" / "Nazumah Hunters"). Only the irregulars idea applies.
+- [ ] Warfare from Afar adds to template "Eastern Hunters", which does not exist. Focus has no effect.
+- [ ] Lay Claim to the Lowlands and Secure the Shakkal use vanilla regions 273/274; the Runeterra map has 120 strategic regions. No claims or wargoals. *(author: target regions/states)*
+- [ ] Push for the Highlands uses region 17, which is Ixaocan (Ixtal) in Runeterra. Claims the wrong land. *(author: target regions/states)*
+- [ ] Crowning of the Hunter checks and transfers `ETH` cores; no state has ETH cores, so it is always available and does nothing. *(author: intended cores)*
+- [ ] Proclaim Kingdom of Nazumah only shows a tooltip for `form_the_empire_of_shurima`, which does not exist, and is gated behind By Blood Alone via `allow_branch`. *(author: intended formable/decision)*
+- [ ] Utilize Our Strengths still branches on vanilla warlord tags (AFA/TIG/SID/ORO/GBA/BEG/HAR/QEM); the production and research ideas are unreachable for NAZ. *(author: intended choice)*
+- [ ] The Steam Locomotive credits trains to `producer = ETH`.
+
+Duplicated or placeholder content:
+- [ ] Air Force, Navy Cooperation and Military Cooperation share the same reward (armour research bonus + 2 military factories); none matches its name. *(author: intended rewards)*
+- [ ] Recognize Sivir's Sovereignty copies Recognize Azir's reward verbatim, including `azirs_reign_recognized` and the "If Azirs is In Power" comment. *(author: Sivir-route flag/reward)*
+- [ ] Big Game: empty `available`, `resisted_the_void` check commented out, "make sure this is working" note, generic reward.
+- [ ] Oasis/BOP branch (Council Defense Hearings, Oasis Water Reserves, Train Oasis Reserves, Company Drills, Process Monster Materials) all use `GFX_azir_focus_oasis`, as does Develop Capital State. *(author: icons)*
+- [ ] Grand University and Capital School of Technology both give only one research slot (inherited from vanilla).
+- [ ] Nine vanilla `GFX_focus_ETH_*` icons remain in use. Keep unless the author asks to replace them.
+
+Minor structure issues:
+- [ ] Securing the Future has two `icon =` lines.
+- [ ] `NAZ_Military_Cooperation` and `NAZ_military_cooperation` differ only by case. Each has its own name/description in `focus_NAZ_nazumah_l_english.yml` (lines 205-206 and 278-279) with different descriptions but the same "Military Cooperation" title. Check in-game that each focus shows its own description.
+- [ ] Common Cause is positioned under Friend of Shurima but requires Foe of Shurima.
+- [ ] Exploit National Resources has a fully commented-out Ethiopian-province `available` block.
+- [ ] The tree's `country` weight is 0 unless the player owns Waking the Tiger, so Nazumah has no tree without that DLC. *(author: confirm intended)*
+
 ## Local layers and release evidence
 
 Recorded installation paths:
@@ -1289,3 +1346,22 @@ The whole design in `documentation/Targon Unified Tree - Inventory.md` and `- Na
 - **Simplified.** Diana's reply, the Solari answer to Recognize the Moon and the clans' answers are player choices or flag checks, not random rolls. Many record-only flags are set for later scenes and the closing report.
 
 Evidence: static only. The checker, which is kept outside the repo, confirms: braces balance in every touched file; 62 focuses with no overlaps; every prerequisite exists and sits above its focus; exclusions are symmetric; every event, idea, character, scripted trigger or effect, mission and sprite reference resolves, apart from the four sprites above; every focus, event, decision and tooltip key has English text, with no duplicate keys. `tools/validate_hoi4_mod.py` reports only the untracked `DEM.txt`/`MRE.txt`. In-game loading, the missions' timers, AI route choice and multiplayer are unverified. Nothing is committed.
+
+
+### Freljord v2 handoff implemented - 1 December 2026
+
+Built from `E:/Downloads/Freljord_990_Complete_Production_Handoff_v2.md`, inside Azir. Plan, interfaces and assumptions: [v2 Handoff Implementation Plan](<documentation/Freljord 990/v2 Handoff Implementation Plan.md>).
+
+- **Focus rewards:** the placeholder rewards in all 125 AVA/WIN/FRO/URS focuses now follow the handoff ledger. Each fork reads the route flag that its event records. Counterfactual branches and options get `factor = 0` under `is_historical_focus_on`. `FRO_the_common_enemy` and `FRO_the_frostguard_ascendant` are now mutually exclusive, as the handoff required.
+- **Focus text:** descriptions come from the handoff. Two titles changed: Warfare in the Dead of Winter, and Pursue the Heart of the Blue.
+- **Events:** new `events/{AVA,WIN,FRO,URS}_freljord_events.txt`, with namespaces `ava/win/fro/urs_freljord`, `WIN_winter` and `URS_winter`. They implement the 39 chains, pledge-kept events and recipient/callback events with 21-day expiry guards.
+- **Cross-country exchanges** use the agreed constants:
+  - WIN-URS: river bargain and counter; Cauldron approach, terms, a 25 PP + 100 equipment expedition and the 180-day loan.
+  - WIN-AVA: relief and peace with a 180-day observation.
+  - AVA-DEM: trade.
+  - WIN-MRE: the Sylas pact.
+  - FRO to AVA/WIN/URS: warning and common defence.
+- **New supporting files:** `common/ideas/FRE_freljord_route_ideas.txt`, `common/decisions/FRE_freljord_decisions.txt` (with categories), `common/opinion_modifiers/FRE_freljord_opinion_modifiers.txt` and `common/scripted_effects/FRE_freljord_effects.txt`. The seal is tracked by `FRO_seal_integrity`, with a crisis below 25 and recovery at 40. Localisation is in `localisation/english/FRE_freljord_events_l_english.yml`.
+- **Left out on purpose:** handoff A options with no approved action, such as forced unity, the war of submission, Nunu retention and the Watcher experiment. Troll, Notai, Ornn and Aurora are not countries, so their chains use domestic fallbacks or a bounded random reply for Ornn.
+- **Evidence (static only):** braces balance; every event, idea, decision, tooltip and opinion key is localised and defined; all called events exist; all pictures resolve; every checked flag is set somewhere; no duplicate loc keys. `tools/validate_hoi4_mod.py` reports nothing in the Freljord files; its 209 failures are pre-existing DEM/MRE missing loc.
+- **Still open:** custom focus icons and event banners, which still use generic vanilla sprites; `ai_strategy_plans`; reconciling with the 61-node WIN design; and native load, progression, save/reload and two-player tests.

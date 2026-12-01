@@ -1,0 +1,14 @@
+# Ixtal reflected-model comparison · prepared playtest
+
+Status: **prepared only; not sent or run**. Cross-chat contact requires the author's permission in this chat. The overlay is diagnostic and does not appoint characters or implement their normal recruitment.
+
+**Historical request:** the cougar baseline was later changed by a tangent-frame repair, so this older overlay no longer matches the current source. Use the [updated combined request](Ixtal%20Combined%20Model%20Comparison%20-%20Playtest%20Request.md), which identifies the refreshed archive, instead of running this version.
+
+`PT REQUEST: current local Azir checkout plus the isolated ixt-reflection-comparison-overlay-validated-2026-11-29.zip (SHA-256 92e069208bac36df67aa90bbb83e2ee25749d74fd3dc59110081f583ceb89fa6), with the exact current checkpoint and enabled dependencies revalidated — record HOI4 version/checksum — compare installed and reflected Ixtal model variants — intended Runeterra/Quoriar/Azir playset plus a temporary diagnostic overlay loaded after Azir; fresh 990 IXT with game debug, disposable save — one scheduled launch and one save/reload — character catalog work.`
+
+1. Confirm the active playset, overlay precedence and exact artifact hashes before launch. Do not overwrite the installed assets. Run `python -B tools/verify_ixt_reflection_probes.py --check` and `python -B tools/check_ixt_reflection_overlay.py <extracted-overlay>` against the same build. A launcher descriptor or supported-version mismatch must be recorded and resolved by the tester; the ZIP is not an already-installed playset.
+2. In the Azir Unit Tests category, use the existing baseline spawn and the corresponding new reflected-model spawn for Skarner, Malphite, Neeko, Milio, Nidalee human and Nidalee cougar. They are human-only debug decisions in a controlled IXT capital. Confirm each distinct division is created once and distinguish its name. These spawns do not test character recruitment or a normal gameplay formation.
+3. With comparable camera and lighting, inspect each pair for orientation, handedness, missing or inside-out faces, culling, materials, scale and idle motion. Exercise movement and combat; if a death state can be observed reliably, record it separately. Record which states were actually observed, including failures, rather than inferring them from an idle image.
+4. Save and reload once. Check the units and their models again and retain logs and any visual evidence with the build identifier. Record whether the overlay's dependency, asset paths and debug decisions loaded. Do not promote either variant based only on startup or a single still.
+
+The Qiyana split-ring overlay is a separate candidate and is not included in this six-model reflection comparison. Recruitment gates, departure behavior and model binding remain separate open work.

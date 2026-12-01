@@ -1,0 +1,7 @@
+# Xayah tangent and formation: prepared playtest request
+
+Status: **prepared only; not sent or run**. Cross-chat contact requires the author's explicit permission in this chat.
+
+PT REQUEST: current local Azir checkout with the repaired `gfx/models/units/ion_xayah/ION_xayah.mesh`, plus the registered Xayah and cape assets — record HOI4 version, checksum, active playset and load order — inspect Xayah's Grove Fighters model and its lighting after the one-vertex tangent repair — compatible Runeterra/Quarior/Azir playset and an ION save that has Xayah present and the existing grove-commander commission — one session, one save/reload — requester: character catalog task.
+
+Take **Organize Xayah's Grove Fighters** when eligible and train or convert the permitted division using normal resources. Record whether the decision appears, whether the division uses the expected body and attached cape, and whether visible shading has a conspicuous seam or black artifact while viewing the model under different angles and in idle, movement and combat states when possible. Save and reload once and inspect again. Record actual behavior, source/playset failures and screenshots or logs tied to the build. This is not proof of every vertex, animation frame, departure path or multiplayer behavior. The original mesh and corrected mesh are preserved in `output/xayah-zero-tangent-repair-2026-11-29.zip`; no baseline substitution is requested in the live playset.

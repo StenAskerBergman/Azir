@@ -665,6 +665,7 @@ every_country = {
 
 ⚠️ **Xerath Focus Tree:** Structure complete, many focuses need completion rewards  
 ⚠️ **Targon Focus Tree:** Unified 62-focus tree built; needs an in-game and multiplayer pass  
+⚠️ **Freljord Trees (AVA, WIN, FRO, URS):** 125 focuses with real rewards, 39 event chains, cross-country exchanges and decisions from the v2 handoff (1 Dec 2026); focus icons, event art and in-game testing outstanding  
 ⚠️ **Event Integration:** Events planned but not fully implemented  
 ⚠️ **Shared Focuses:** `SHU_XER_shared.txt` exists but needs expansion  
 

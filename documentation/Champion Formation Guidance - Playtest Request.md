@@ -1,0 +1,9 @@
+# Champion formation guidance: prepared playtest request
+
+Status: **prepared only; not sent or run**. Cross-chat contact requires the author's explicit permission in this chat.
+
+PT REQUEST: current local Azir checkout with `void_focus.txt`, Renekton and Void formation localization, and `NAZ_characters.txt` — record HOI4 version, checksum and actual playset/load order — inspect K'Sante's displayed name and Kha'Zix, Malzahar and Renekton formation guidance — compatible Runeterra/Quarior/Azir playset; suitable NAZ, original VOI and XER saves, or controlled starts satisfying each focus and character gate — one session, switching saves if practical — requester: character catalog task.
+
+1. Inspect the recruited Nazumah character display and the hunter formation text. Record the spelling and whether `NAZ_ksante` is actually recruited in the effective playset. If the formation is available, inspect the model for conspicuous shading artifacts; two body vertices have near-parallel normal/tangent frames in the source audit.
+2. Inspect the VOI Apex Hunter focus reward and its existing decision after the Embrace and character conditions are met. Confirm the text identifies the decision, and inspect Kha'Zix and Malzahar formation tooltips for the one-division cap. Record gates and actual template behavior separately.
+3. Inspect XER's Blood Pact focus tooltip and the existing **Organize Renekton's Warband** decision when its focus, character and technology conditions are met. Record whether the tooltip distinguishes the battalion from the template and whether the decision and model behave as expected. Also inspect the Xerath host decision's locked-template and one-division wording and, if fielded, the model's shading; one body vertex has a near-parallel normal/tangent frame. Report unavailable setups as untested; these observations do not verify departure behavior or all animation states.

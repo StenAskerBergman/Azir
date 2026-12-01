@@ -16,6 +16,25 @@ The author approved playable Navori, Bahrl and Shon-Xan at the 990 start with sh
 
 The existing 34 Ionian divisions were redistributed by their existing locations, 28 to Navori and three each to Bahrl and Shon-Xan. The 225 convoys are now 160, 35 and 30, respectively. The five transferred states retain their existing Ionian cores and gain their province's core. Noxian Ionia keeps 68–70. The unified Ionia route remains available to saves that began with its original setup. The new map boundaries apply on a fresh start.
 
+### Second split: Houhjo and Zhyun (1 December 2026)
+
+Requested by the author on 1 December 2026 and revised the same day for lore and color. The province list follows the League of Legends Universe wiki's Ionia location groupings ([Ionia](https://wiki.leagueoflegends.com/en-us/Universe:Ionia), [Zhyun](https://wiki.leagueoflegends.com/en-us/Universe:Zhyun), [Galrin](https://wiki.leagueoflegends.com/en-us/Universe:Galrin), [Raikkon](https://wiki.leagueoflegends.com/en-us/Universe:Raikkon), [Navori](https://wiki.leagueoflegends.com/en-us/Universe:Navori)). Raikkon is a settlement on Zhyun island and Swirl Rocks is in Zhyun, so both belong to Zhyun. Galrin and Sudaro are the two islands of the Houhjo region; the Ghetu Sea (a desert), the Nistaram Forest and Pallas are in Galrin.
+
+| Polity | Opening setup and priorities |
+| --- | --- |
+| Houhjo (`HJO`) | Owns Sudaro, Ghetu Seabed and Galrin (56, 58, 59), capital Galrin. Starts with Two Island Councils. Its tree covers serpentleaf healers, ferries between the islands, the Battle of Pallas, rebuilding Sudaro, the Ghetu Sea routes, the Nistaram hunters and the Houhjo Accord. |
+| Zhyun (`ZHY`) | Owns Zhyun, Swirl Rock, Zhyun's Pass, Raikkon and the First Hills (60–64), capital Zhyun. Starts with Shadow of the Golden Demon. Its tree covers the Council of Zhyun, the Spirit Blossom Festival, Raikkon berry trade, reform of the Tuula wardens, Xaolan groves, rebuilding Kotha and Nanthee, the Kashuri armories and The Council Restored. |
+
+Ionian provinces now use shades of Ionia's pink (245 140 238): Houhjo 236 118 172, Zhyun 196 92 160, Bahrl 214 104 190 and Shon-Xan 250 178 222. The Bahrl and Shon-Xan flag files were not changed.
+
+Each tree has 10 focuses with `shared_focus = ION_provinces_joint_root` and the existing `ION_province_*_charter` flags; both tags were added to the `ION_pj_*` triggers, the invitation targets and the 990 bookmark. Five divisions moved by location (two to Houhjo, three to Zhyun); Navori now has 23 and the total remains 34. Convoys: Navori 120, Houhjo 15, Zhyun 25. Flags for the new tags are plain pink placeholders in the ignored `gfx/flags` tree.
+
+Lore gaps kept for the author to decide: Nistaram (57), which lore places in Galrin and which contains Pallas, stays with Navori because the Spirit Road's Pallas decision requires Navori to own it. The wiki also lists Ralin (Hirana Monastery), Qaelin and Oulin as separate regions; the matching states (71–76) stay with Navori, and Hirana is needed by Lee Sin's appointment. "The First Hills" (64) and "Zhyun's Pass" (62) are map names that do not appear on the wiki pages read.
+
+Static checks passed: brace balance, 68 localization keys, idea and bookmark references, ownership, cores and division totals. The project validator reports no issues in these files (its 209 existing failures are in other countries). Native checks remain open.
+
+Already open before this split: `ION_orders_groves_wuju_site` requires ION to own Wuju (67), which Bahrl owns at a fresh start.
+
 Native checks should begin in the first day as each tag, confirm the selected tree and OOB, then create the defensive faction with two consenting provinces. Confirm the incompatible third province sees the political block. Complete each joint project, check that both eligible provinces receive their scripted rewards, and test the third province joining late with the matching charter from a separate checkpoint. Verify membership and project completion across reload, and test that leaving the faction stops access. Run Bahrl's domestic closing after a real passage refusal. The new flag graphics are local to the checkout.
 
 ### The Epool Undertaking
