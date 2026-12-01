@@ -1,0 +1,2445 @@
+focus_tree = {
+	id = mre
+	continuous_focus_position = { x = 0 y = 1050 }
+	
+	# SHARED FOCUS
+	shared_focus = DEM_a_demacian_military
+	shared_focus = DEM_growth_of_the_old_city
+	shared_focus = MRE_forallmages
+	
+	# FOCUS TREE SHORTCUTS
+	## It is reverse. The first will be in bottom, and the last in top
+	
+	shortcut = {
+		name = political_effort
+		target = MRE_forallmages
+		scroll_wheel_factor = 0.4 #Optional parameter, if left unset will use existing zoomlevel. Warning: there's no good way for this to respect client resolution.
+		trigger = {
+			always = yes
+			# If FALSE, this will not display. If true, it will not supercede allow conditions of target focus.
+		}
+	}
+	
+	shortcut = {
+		name = industrial_effort
+		target = DEM_growth_of_the_old_city
+		scroll_wheel_factor = 0.8 #Optional parameter, if left unset will use existing zoomlevel. Warning: there's no good way for this to respect client resolution.
+		trigger = {
+			always = yes
+			# If FALSE, this will not display. If true, it will not supercede allow conditions of target focus.
+		}
+	}
+	
+	shortcut = {
+		name = army_effort
+		target = DEM_a_demacian_military
+		scroll_wheel_factor = 0.8 #Optional parameter, if left unset will use existing zoomlevel. Warning: there's no good way for this to respect client resolution.
+		trigger = {
+			always = yes
+			# If FALSE, this will not display. If true, it will not supercede allow conditions of target focus.
+		}
+	}
+	
+	
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = MRE
+		}
+	}
+	
+	#Aid The Escape
+	focus = {
+		id = MRE_aid_the_escape
+		icon = GFX_focus_prc_infiltration
+		x = -1
+		y = 1
+		relative_position_id = MRE_forallmages
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = MRE_forallmages  }
+		available = {
+			has_war_with = DEM
+		}
+		completion_reward = {
+			MRE = {
+				hidden_effect = {	
+					#load_oob = "MRE_2Mages"
+					if = {
+						limit = {
+							NOT = {
+								has_country_flag = created_division_local_mages
+							}
+						}
+						set_country_flag = created_division_local_mages
+						division_template = {
+							name = "Local Mages"
+							is_locked = yes
+							force_allow_recruiting = yes
+							
+							regiments = {
+								infantry = { x = 0 y = 0 }
+								infantry = { x = 0 y = 1 }
+								infantry = { x = 1 y = 0 }
+								infantry = { x = 1 y = 1 }
+								infantry = { x = 2 y = 0 }
+								infantry = { x = 2 y = 1 }
+								artillery_brigade = { x = 3 y = 0 }
+							}
+							
+						}
+					}
+					random_owned_state = {
+						prioritize = { 219 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 2
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 5701
+							division = "name = \"Arcane Students\" division_template = \"Local Mages\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+				}
+				custom_effect_tooltip = MRE_2Mages
+				
+				country_event = {
+					id = magerebellion.16
+					days = 0
+				}
+			}
+			custom_effect_tooltip = DEM_luxNotice
+		}
+	}
+	
+	#Maintain Permanent Tunnels
+	focus = {
+		id = MRE_maintain_permanent_tunnels
+		icon = GFX_goal_generic_fortify_city
+		x = -1
+		y = 1
+		relative_position_id = MRE_aid_the_escape
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = MRE_aid_the_escape  }
+		available = {
+			has_war_with = DEM
+		}
+		completion_reward = {
+			MRE = {
+				country_event = {
+					id = magerebellion.17
+					days = 0
+				}
+			}
+			custom_effect_tooltip = DEM_luxNotice
+		}
+	}
+	
+	#Establish An Operating Base
+	focus = {
+		id = MRE_establish_an_operating_base
+		icon = GFX_DEM_establish_an_operating_base-262037
+		x = 1
+		y = 1
+		relative_position_id = MRE_forallmages
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = MRE_forallmages  }
+		available = {
+			MRE = {
+				controls_state = 219
+				controls_province = 5701
+				controls_province = 2309
+				controls_province = 7434
+				controls_province = 4320
+				controls_province = 7383
+			}
+		}
+		completion_reward = {
+			add_political_power = 100
+			219 = {
+				if = {
+					limit = {
+						is_fully_controlled_by = MRE
+					}
+					transfer_state_to = MRE
+				}
+				else = {
+					set_state_owner_to = MRE
+				}
+				add_core_of = MRE
+				MRE = {
+					set_capital = {
+						state = PREV
+						remember_old_capital = yes
+					}
+				}
+			}
+			219 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+				if = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 4
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 5
+					add_building_construction = {
+						type = industrial_complex
+						level = 5
+						instant_build = yes
+					}
+				}
+				if = {
+					limit = {
+						free_building_slots = {
+							building = arms_factory
+							size > 4
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 5
+					add_building_construction = {
+						type = arms_factory
+						level = 5
+						instant_build = yes
+					}
+				}
+			}
+			219 = {
+				add_building_construction = {
+					type = supply_node
+					level = 5
+					province = 5701
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 3
+					province = 5701
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = 2309
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = 7434
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = 4320
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = 7383
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	#Request help from Freljord
+	focus = {
+		id = MRE_request_help_frejord
+		icon = GFX_goal_generic_military_deal
+		x = 3
+		y = 1
+		relative_position_id = MRE_forallmages
+		cost = 7
+		search_filters = {
+			
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 0.5
+				surrender_progress < 0.5
+			}
+			modifier = {
+				factor = 3
+				surrender_progress > 0.5
+			}
+		}
+		prerequisite = {
+			focus = MRE_forallmages
+		}
+		available = {
+			has_war_with = DEM
+			OR = {
+				any_other_country = {
+					NOT = {
+						tag = DEM
+					}
+					has_war_with = ROOT
+				}
+				threat > 0.13
+			}
+			any_owned_state = {
+				is_controlled_by = ROOT
+				NOT = {
+					state = 216
+				}
+				NOT = {
+					state = 218
+				}
+			}
+			any_other_country = {
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					is_in_faction_with = DEM
+				}
+				NOT = {
+					is_subject_of = DEM
+				}
+				OR = {
+					tag = WIN
+					is_subject_of = WIN
+				}
+				any_owned_state = {
+					any_neighbor_state = {
+						is_controlled_by = ROOT
+						OR = {
+							state = 216
+							state = 218
+						}
+					}
+				}
+			}
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = {
+						WIN = {
+							NOT = {
+								has_war_with = ROOT
+							}
+							NOT = {
+								is_in_faction_with = DEM
+							}
+							NOT = {
+								is_subject_of = DEM
+							}
+							OR = {
+								tag = WIN
+								is_subject_of = WIN
+							}
+							any_owned_state = {
+								any_neighbor_state = {
+									is_controlled_by = ROOT
+									OR = {
+										state = 216
+										state = 218
+									}
+								}
+							}
+						}
+					}
+					WIN = {
+						set_temp_variable = {
+							temp_magerebellion_request_help_freljord = THIS
+						}
+					}
+				}
+				else = {
+					random_other_country = {
+						limit = {
+							NOT = {
+								has_war_with = ROOT
+							}
+							NOT = {
+								is_in_faction_with = DEM
+							}
+							NOT = {
+								is_subject_of = DEM
+							}
+							OR = {
+								tag = WIN
+								is_subject_of = WIN
+							}
+							any_owned_state = {
+								any_neighbor_state = {
+									is_controlled_by = ROOT
+									OR = {
+										state = 216
+										state = 218
+									}
+								}
+							}
+						}
+						THIS = {
+							set_temp_variable = {
+								temp_magerebellion_request_help_freljord = THIS
+							}
+						}
+					}
+				}
+			}
+			var:temp_magerebellion_request_help_freljord = {
+				country_event = {
+					id = magerebellion_request_help_freljord.1
+					days = 1
+					random_hours = 16
+				}
+				custom_effect_tooltip = if_they_accept
+				effect_tooltip = {
+					THIS = {
+						hidden_effect = {
+							set_country_flag = magerebellion_freljord_country
+							add_ai_strategy = {
+								type = befriend
+								id = ROOT
+								value = 5
+							}
+							add_ai_strategy = {
+								type = alliance
+								id = ROOT
+								value = 10
+							}
+							ROOT = {
+								add_ai_strategy = {
+									type = befriend
+									id = PREV
+									value = 5
+								}
+								add_ai_strategy = {
+									type = alliance
+									id = PREV
+									value = 10
+								}
+								set_variable = { magerebellion_request_help_freljord = PREV }
+							}
+						}
+						declare_war_on = {
+							target = DEM
+							type = take_claimed_state
+						}
+						diplomatic_relation = {
+							country = ROOT
+							relation = non_aggression_pact
+						}
+						diplomatic_relation = {
+							country = ROOT
+							relation = military_access
+						}
+						ROOT = {
+							diplomatic_relation = {
+								country = PREV
+								relation = military_access
+							}
+						}
+						every_state = {
+							limit = {
+								OR = {
+									state = 216
+									state = 218
+								}
+							}
+							remove_claim_by = ROOT
+							add_claim_by = PREV
+							if = {
+								limit = {
+									OR = {
+										is_controlled_by = ROOT
+										is_owned_by = ROOT
+										is_controlled_by = PREV
+										is_owned_by = PREV
+									}
+								}
+								add_to_array = {
+									array = ROOT.magerebellion_request_help_freljord_states
+									value = THIS
+								}
+								if = {
+									limit = {
+										OR = {
+											is_fully_controlled_by = ROOT
+											is_fully_controlled_by = PREV
+										}
+									}
+									transfer_state_to = PREV
+								}
+								else = {
+									set_state_owner_to = PREV
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		will_lead_to_war_with = DEM
+	}
+	
+	#Wrestle Control Over The Wildlife
+	focus = {
+		id = MRE_wrestle_control_over_the_wildlife
+		icon = GFX_goal_generic_wolf_pack
+		x = 1
+		y = 1
+		relative_position_id = MRE_establish_an_operating_base
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = MRE_establish_an_operating_base  }
+		available = {
+			has_idea = dangerous_wildlife
+		}
+		completion_reward = {
+			add_manpower = -25000
+			remove_ideas = dangerous_wildlife
+		}
+	}
+	
+	
+	#Seek The Boon Of The Veiled Lady
+	focus = {
+		id = MRE_seek_the_boon_of_the_veiled_lady
+		icon = GFX_DEM_seek_the_boon_of_the_veiled_lady-537837
+		x = 0
+		y = 2
+		relative_position_id = MRE_forallmages
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = MRE_forallmages  }
+		available = {
+			DEM = {
+				has_war_with = ROOT
+				casualties > 25000
+			}
+		}
+		bypass = {
+			NOT = {
+				has_war_with = DEM
+			}
+			is_puppet = no
+			NOT = { has_country_flag = noFighting }
+		}
+		completion_reward = {
+			add_ideas = boonOfVeiledLady
+			every_army_leader = {
+				add_logistics = 1
+				add_planning = 1
+				add_defense = 1
+				add_attack = 1
+			}
+			
+		}
+	}
+	
+	#Free Captured Mages
+	focus = {
+		id = MRE_free_captured_mages
+		icon = GFX_focus_mex_arrest_general_cedillo
+		x = -1
+		y = 1
+		relative_position_id = MRE_seek_the_boon_of_the_veiled_lady
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = MRE_seek_the_boon_of_the_veiled_lady  }
+		available = {
+			has_war_with = DEM
+		}
+		completion_reward = {
+			custom_effect_tooltip = MRE_6Mages
+			hidden_effect = {
+				MRE = {
+					#load_oob = "MRE_6Mages"
+					if = {
+						limit = {
+							NOT = {
+								has_country_flag = created_division_local_mages
+							}
+						}
+						set_country_flag = created_division_local_mages
+						division_template = {
+							name = "Local Mages"
+							is_locked = yes
+							force_allow_recruiting = yes
+							
+							regiments = {
+								infantry = { x = 0 y = 0 }
+								infantry = { x = 0 y = 1 }
+								infantry = { x = 1 y = 0 }
+								infantry = { x = 1 y = 1 }
+								infantry = { x = 2 y = 0 }
+								infantry = { x = 2 y = 1 }
+								artillery_brigade = { x = 3 y = 0 }
+							}
+							
+						}
+					}
+					random_owned_state = {
+						prioritize = { 219 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 5701
+							division = "name = \"Arcane Students\" division_template = \"Local Mages\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 219 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 3234
+							division = "name = \"Arcane Students\" division_template = \"Local Mages\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 219 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 83
+							division = "name = \"Arcane Students\" division_template = \"Local Mages\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 219 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 2309
+							division = "name = \"Arcane Students\" division_template = \"Local Mages\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 219 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 7434
+							division = "name = \"Arcane Students\" division_template = \"Local Mages\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 219 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 7383
+							division = "name = \"Arcane Students\" division_template = \"Local Mages\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+				}
+			}
+			add_stability = 0.1
+			if = {
+				limit = {
+					has_global_flag = luxJailed
+					NOT = {
+						has_global_flag = luxDead
+					}
+					DEM = {
+						has_character = luxx
+						NOT = {
+							has_country_flag = luxReconciled
+						}
+					}
+				}
+				clr_global_flag = luxJailed
+				DEM = {
+					luxx = {
+						set_nationality = MRE
+					}
+				}
+			}
+		}
+	}
+	
+	#The Laboratory Horrors
+	focus = {
+		id = MRE_the_laboratory_horrors
+		icon = GFX_focus_research
+		x = -1
+		y = 1
+		relative_position_id = MRE_free_captured_mages
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = MRE_free_captured_mages  }
+		available = {
+			has_war_with = DEM
+			DEM = {
+				surrender_progress > 0.15
+			}
+		}
+		completion_reward = {
+			add_research_slot = 1
+			DEM = {
+				set_country_flag = noExperiments
+			}
+			custom_effect_tooltip = MRE_noExperiments
+			
+		}
+	}
+	
+	#Feeding Off Our Fear
+	focus = {
+		id = MRE_feeding_off_our_fear
+		icon = GFX_DEM_feeding_off_our_fear-262065
+		x = 1
+		y = 1
+		relative_position_id = MRE_seek_the_boon_of_the_veiled_lady
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 4 }
+		prerequisite = { focus = MRE_seek_the_boon_of_the_veiled_lady  }
+		available = {
+			has_country_flag = found_demons
+		}
+		completion_reward = {
+			custom_effect_tooltip = MRE_ridDemon
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_flag = evelynn
+					}
+					add_days_mission_timeout  = {
+						mission = MREevelynnFound
+						days = -180
+					}
+				}
+				else_if = {
+					limit = {
+						has_country_flag = fiddle
+					}
+					add_days_mission_timeout  = {
+						mission = MREfiddleFound
+						days = -180
+					}
+				}
+				else_if = {
+					limit = {
+						has_country_flag = nocturne
+					}
+					add_days_mission_timeout  = {
+						mission = MREnocturneFound
+						days = -180
+					}
+				}
+				else = {
+					
+				}
+			}
+		}
+	}
+	
+	#Illuminating The Nation
+	focus = {
+		id = MRE_illuminating_the_nation
+		icon = GFX_focus_TUR_the_sun_language_theory
+		x = 1
+		y = 1
+		relative_position_id = MRE_feeding_off_our_fear
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 4 }
+		prerequisite = { focus = MRE_feeding_off_our_fear  }
+		available = {
+			NOT = { has_global_flag = luxDead }
+			NOT = { has_global_flag = luxJailed }
+			DEM = { NOT = { has_country_flag = luxReconciled } }
+			NOT = { has_global_flag = garenDead }
+		}
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.1
+			set_country_flag = noDemons
+			add_ideas = noDemons
+		}
+	}
+	
+	#Bring The Fight To Garen
+	focus = {
+		id = MRE_bring_the_fight_to_garen
+		icon = GFX_DEM_bring_the_fight_to_garen-537852
+		x = 0
+		y = 2
+		relative_position_id = MRE_seek_the_boon_of_the_veiled_lady
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = MRE_seek_the_boon_of_the_veiled_lady  }
+		available = {
+			DEM = {
+				has_war_with = ROOT
+				casualties > 75000
+			}
+		}
+		bypass = {
+			OR = {
+				AND = {
+					NOT = {
+						has_war_with = DEM
+					}
+					is_puppet = no
+					NOT = { has_country_flag = noFighting }
+				}
+				any_country = {
+					has_character = garen
+					OR = {
+						NOT = {
+							tag = DEM
+						}
+						AND = {
+							tag = DEM
+							garen = {
+								has_character_flag = resigns
+							}
+						}
+					}
+				}
+			}
+		}
+		completion_reward = {
+			MRE = {
+				country_event = {
+					id = magerebellion.18
+					days = 0
+				}
+			}
+		}
+	}
+	
+	#Rising Up
+	focus = {
+		id = MRE_rising_up
+		icon = GFX_focus_spr_torchbearers_of_tomorrow
+		x = -1
+		y = 1
+		relative_position_id = MRE_bring_the_fight_to_garen
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = { factor = 3 }
+		available = {
+			has_war_with = DEM
+		}
+		prerequisite = { focus = MRE_bring_the_fight_to_garen  }
+		completion_reward = {
+			add_manpower = 50000
+			add_ideas = risingUp
+			DEM = {
+				random_controlled_state = {
+					damage_building = {
+						type = infrastructure
+						damage = 0.15
+					}
+					damage_building = {
+						type = arms_factory
+						damage = 0.15
+					}
+					damage_building = {
+						type = industrial_complex
+						damage = 0.15
+					}
+				}
+				random_controlled_state = {
+					damage_building = {
+						type = infrastructure
+						damage = 0.15
+					}
+					damage_building = {
+						type = arms_factory
+						damage = 0.15
+					}
+					damage_building = {
+						type = industrial_complex
+						damage = 0.15
+					}
+				}
+				random_controlled_state = {
+					damage_building = {
+						type = infrastructure
+						damage = 0.15
+					}
+					damage_building = {
+						type = arms_factory
+						damage = 0.15
+					}
+					damage_building = {
+						type = industrial_complex
+						damage = 0.15
+					}
+				}
+			}
+		}
+	}
+	
+	#Calls Of The Nation
+	focus = {
+		id = MRE_calls_of_the_nation
+		icon = GFX_focus_rom_royal_dictatorship
+		x = -1
+		y = 1
+		relative_position_id = MRE_rising_up
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_FRA_POLITICAL_VIOLENCE
+		}
+		ai_will_do = { factor = 3 }
+		available = {
+			has_war_with = DEM
+			226 = {
+				is_owned_and_controlled_by = DEM
+			}
+		}
+		prerequisite = { focus = MRE_rising_up  }
+		completion_reward = {
+			DEM = {
+				country_event = {
+					id = demacia.37
+					days = 0
+				}
+			}
+		}
+	}
+	
+	#Breaking The System
+	focus = {
+		id = MRE_breaking_the_system
+		icon = GFX_focus_generic_support_the_left_right
+		x = 1
+		y = 1
+		relative_position_id = MRE_bring_the_fight_to_garen
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = { factor = 4 }
+		available = {
+			DEM = {
+				NOT = {
+					has_completed_focus = DEM_dominance_of_the_mageseekers
+				}
+			}
+		}
+		prerequisite = { focus = MRE_bring_the_fight_to_garen  }
+		completion_reward = {
+			add_war_support = 0.1
+			DEM = {
+				add_ideas = systemBroken
+			}
+			
+		}
+		bypass = {
+			DEM = {
+				has_country_flag = freeEffectsMageseeker
+			}
+		}
+	}
+	
+	#An Old Friend
+	focus = {
+		id = MRE_an_old_friend
+		icon = GFX_DEM_an_old_friend-537843
+		x = 1
+		y = 1
+		relative_position_id = MRE_breaking_the_system
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_FRA_POLITICAL_VIOLENCE
+		}
+		ai_will_do = { factor = 4 }
+		prerequisite = { focus = MRE_breaking_the_system  }
+		available = {
+			all_other_country = { NOT = { has_country_flag = solidifiedWisteria } }
+		}
+		bypass = {
+			has_country_flag = solidifiedWisteria
+		}
+		completion_reward = {
+			set_country_flag = solidifiedWisteria
+			if = {
+				limit = {
+					ROOT = {
+						NOT = {
+							has_character = DEM_wisteria
+						}
+					}
+					DEM = {
+						has_character = DEM_wisteria
+					}
+				}
+				DEM = {
+					DEM_wisteria = {
+						set_nationality = MRE
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					ROOT = {
+						NOT = {
+							has_character = DEM_wisteria
+						}
+					}
+				}
+				every_possible_country = {
+					limit = {
+						has_character = DEM_wisteria
+					}
+					DEM_wisteria = {
+						set_nationality = MRE
+					}
+				}
+			}
+			
+			if = {
+				limit = { 
+					ROOT = {
+						has_character = DEM_wisteria
+					}
+				}
+				custom_effect_tooltip = available_military_high_command
+				show_ideas_tooltip = wisteria
+			}
+			else = {
+				custom_effect_tooltip = DEM_wisteria_unavailable_tt
+			}
+			add_political_power = 50
+		}
+	}
+	
+	#Confront The Prince
+	focus = {
+		id = MRE_confront_the_prince
+		icon = GFX_DEM_confront_the_prince-537842
+		x = 0
+		y = 3
+		relative_position_id = MRE_bring_the_fight_to_garen
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_FRA_POLITICAL_VIOLENCE
+		}
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = MRE_bring_the_fight_to_garen  }
+		available = {
+			DEM = {
+				has_war_with = ROOT
+				casualties > 125000
+			}
+		}
+		bypass = {
+			OR = {
+				AND = {
+					NOT = {
+						has_war_with = DEM
+					}
+					is_puppet = no
+					NOT = { has_country_flag = noFighting }
+				}
+				any_country = {
+					has_character = jarvin4
+					OR = {
+						NOT = {
+							tag = DEM
+						}
+						AND = {
+							tag = DEM
+							jarvin4 = {
+								has_character_flag = resigns
+							}
+						}
+					}
+				}
+			}
+		}
+		completion_reward = {
+			MRE = {
+				country_event = {
+					id = magerebellion.19
+					days = 0
+				}
+			}
+		}
+	}
+	
+	#Negotiating The Means To An End
+	focus = {
+		id = MRE_negotiating_the_means_to_an_end
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = -3
+		y = 1
+		relative_position_id = MRE_confront_the_prince
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_FRA_POLITICAL_VIOLENCE
+		}
+		ai_will_do = { factor = 4 }
+		prerequisite = { focus = MRE_confront_the_prince  }
+		mutually_exclusive = { focus = MRE_itsnotovertillitsover  }
+		available = {
+			DEM = {
+				surrender_progress > 0.5
+			}
+		}
+		bypass = {
+			NOT = {
+				has_war_with = DEM
+			}
+			is_puppet = no
+			NOT = { has_country_flag = noFighting }
+		}
+		completion_reward = {
+			custom_effect_tooltip = DEM_MRE_peaceTreaty
+			DEM = {
+				activate_mission = MRE_peaceTreaty
+			}
+			MRE = {
+				activate_mission = MRE_peaceTreaty
+			}
+			if = {
+				limit = {
+					has_global_flag = DEM_MRE_civil_war_trigger
+				}
+				remove_civil_war_target = DEM
+			}
+		}
+	}
+	
+	#Ensure Future Mage Rights
+	focus = {
+		id = MRE_ensure_future_mage_rights
+		icon = GFX_goal_generic_improve_relations
+		x = -2
+		y = 1
+		relative_position_id = MRE_negotiating_the_means_to_an_end
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = MRE_negotiating_the_means_to_an_end  }
+		completion_reward = {
+			hidden_effect = {
+				DEM = {
+					add_days_mission_timeout  = {
+						mission = MRE_peaceTreaty
+						days = -50
+					}
+				}
+				MRE = {
+					add_days_mission_timeout  = {
+						mission = MRE_peaceTreaty
+						days = -50
+					}
+				}
+			}
+			custom_effect_tooltip = DEM_MRE_lower50Days
+			add_stability = 0.1
+			add_political_power = 100
+		}
+	}
+	
+	#Create A Friendly Mage State
+	focus = {
+		id = MRE_create_a_friendly_mage_state
+		icon = GFX_focus_generic_self_management
+		x = 0
+		y = 1
+		relative_position_id = MRE_ensure_future_mage_rights
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = MRE_ensure_future_mage_rights  }
+		bypass = {
+			DEM = {
+				has_government = mages
+			}
+		}
+		completion_reward = {
+			hidden_effect = {
+				DEM = {
+					add_days_mission_timeout  = {
+						mission = MRE_peaceTreaty
+						days = -50
+					}
+				}
+				MRE = {
+					add_days_mission_timeout  = {
+						mission = MRE_peaceTreaty
+						days = -50
+					}
+				}
+			}
+			custom_effect_tooltip = DEM_MRE_lower50Days
+			add_stability = 0.1
+			DEM = {
+				custom_effect_tooltip = DEM_terbisa
+			}
+			set_country_flag = terbisa
+			
+		}
+	}
+	
+	#Doom The Order
+	focus = {
+		id = MRE_doom_the_order
+		icon = GFX_focus_rom_parties_end
+		x = 0
+		y = 1
+		relative_position_id = MRE_negotiating_the_means_to_an_end
+		cost = 14
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = MRE_negotiating_the_means_to_an_end  }
+		bypass = {
+			DEM = {
+				has_country_flag = freeEffectsMageseeker
+			}
+		}
+		completion_reward = {
+			hidden_effect = {
+				DEM = {
+					add_days_mission_timeout  = {
+						mission = MRE_peaceTreaty
+						days = 150
+					}
+				}
+				MRE = {
+					add_days_mission_timeout  = {
+						mission = MRE_peaceTreaty
+						days = 150
+					}
+				}
+			}
+			custom_effect_tooltip = DEM_MRE_add150Days
+			add_political_power = -100
+			DEM = {
+				custom_effect_tooltip = DEM_freeEffects
+				set_country_flag = freeEffectsMageseeker
+			}
+		}
+	}
+	
+	#Demilitarize The Conflict
+	focus = {
+		id = MRE_demilitarize_the_conflict
+		icon = GFX_DEM_demilitarize_the_conflict-262050
+		x = 2
+		y = 1
+		relative_position_id = MRE_negotiating_the_means_to_an_end
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = MRE_negotiating_the_means_to_an_end  }
+		completion_reward = {
+			hidden_effect = {
+				DEM = {
+					add_days_mission_timeout  = {
+						mission = MRE_peaceTreaty
+						days = 50
+					}
+				}
+				MRE = {
+					add_days_mission_timeout  = {
+						mission = MRE_peaceTreaty
+						days = 50
+					}
+				}
+			}
+			custom_effect_tooltip = DEM_MRE_add50Days
+			DEM = {
+				delete_units = {
+					division_template = "Mageseeker Followers"
+				}
+			}
+			MRE = {
+				delete_units = {
+					division_template = "Local Mages"
+				}
+			}
+		}
+	}
+	
+	#Freeze The Fronts
+	focus = {
+		id = MRE_freeze_the_fronts
+		icon = GFX_focus_generic_provoke_border_clashes
+		x = 0
+		y = 1
+		relative_position_id = MRE_demilitarize_the_conflict
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = MRE_demilitarize_the_conflict  }
+		completion_reward = {
+			hidden_effect = {
+				DEM = {
+					add_days_mission_timeout  = {
+						mission = MRE_peaceTreaty
+						days = 50
+					}
+				}
+				MRE = {
+					add_days_mission_timeout  = {
+						mission = MRE_peaceTreaty
+						days = 50
+					}
+				}
+			}
+			custom_effect_tooltip = DEM_MRE_add50Days
+			add_ideas = freezeFrontsMRE
+			DEM = {
+				add_ideas = freezeFrontsDEM
+			}
+		}
+	}
+	
+	#We Stand United
+	focus = {
+		id = MRE_we_stand_united
+		icon = GFX_focus_hol_united_netherlands
+		x = -2
+		y = 1
+		relative_position_id = MRE_freeze_the_fronts
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION
+		}
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = MRE_create_a_friendly_mage_state  } prerequisite = { focus = MRE_freeze_the_fronts  }
+		available = {
+			NOT = {
+				has_war_with = DEM
+			}
+			226 = {
+				OR = {
+					is_owned_by = MRE
+					is_owned_by = DEM
+				}
+			}
+			NOT = { has_active_mission = MRE_peaceTreaty }
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					MRE = {
+						has_cosmetic_tag = MRE_GREAT_MAGE_REBELLION
+					}
+				}
+				MRE = {
+					drop_cosmetic_tag = yes
+				}
+			}
+			DEM = {
+				add_political_power = 100
+				add_stability = 0.1
+				remove_ideas = freezeFrontsDEM
+			}
+			MRE = {
+				remove_ideas = freezeFrontsMRE
+			}
+			if = {
+				limit = { 
+					DEM = { NOT ={ has_country_flag = freeEffectsMageseeker } }
+				}
+				add_ideas = mageseekersLoom
+			}
+			if = {
+				limit = { 
+					has_country_flag = terbisa
+					country_exists = DEM
+				}
+				DEM = {
+					annex_country = {
+						target = MRE
+						transfer_troops = no
+					}
+				}
+				every_state = {
+					limit = {
+						OWNER = {
+							OR = {
+								tag = DEM
+								tag = MRE
+							}
+						}
+						OR = {
+							state = 226
+							state = 228
+						}
+					}
+					add_core_of = TRB
+					transfer_state_to = TRB
+				}
+				MRE = {
+					set_temp_variable = {
+						from_country = THIS
+					}
+					transfer_navy = {
+						target = TRB
+					}
+					send_equipment_fraction = {
+						value = 1
+						target = TRB
+					}
+					every_core_state = {
+						add_core_of = DEM
+						remove_core_of = MRE
+					}
+					every_character = {
+						set_temp_variable = {
+							this_character = THIS
+						}
+						TRB = {
+							set_temp_variable = {
+								new_country = THIS
+							}
+							var:from_country = {
+								var:this_character = {
+									set_nationality = var:new_country
+								}
+							}
+							var:new_country = {
+								if = {
+									limit = {
+										var:this_character = {
+											can_be_country_leader = yes
+										}
+									}
+									var:this_character = {
+										promote_character = yes
+									}
+								}
+							}
+						}
+					}
+				}
+				TRB = {
+					add_political_power = 100
+					add_stability = 0.1
+					custom_effect_tooltip = MRE
+					inherit_technology = MRE
+					change_tag_from = MRE
+				}
+				DEM = {
+					if = {
+						limit = {
+							has_character = luxx
+							NOT = {
+								has_country_leader = {
+									character = luxx
+									ruling_only = yes
+								}
+							}
+							has_completed_focus = DEM_reconcile_with_lux
+						}
+						luxx = {
+							set_nationality = TRB
+						}
+					}
+				}
+				if = {
+					limit = {
+						TRB = {
+							has_character = luxx
+						}
+					}
+					TRB = {
+						luxx = {
+							if = {
+								limit = {
+									can_be_country_leader = no
+								}
+								add_country_leader_role = {
+									country_leader = {
+										ideology = sympathizers
+										traits = { mage_of_light }
+									}
+								}
+								add_country_leader_role = {
+									country_leader = {
+										ideology = illuminators
+										traits = { mage_of_light }
+									}
+								}
+							}
+							promote_character = sympathizers
+							promote_character = illuminators
+						}
+						set_country_leader_description = {
+							ideology = royalist
+							desc = POLITICS_LUX_DESC
+						}
+						set_country_leader_description = {
+							ideology = mages
+							desc = POLITICS_LUX_DESC
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						TRB = {
+							has_character = sylas
+						}
+					}
+					TRB = {
+						sylas = {
+							if = {
+								limit = {
+									can_be_country_leader = no
+								}
+								add_country_leader_role = {
+									country_leader = {
+										ideology = sympathizers
+										traits = {
+											the_unshackled
+										}
+									}
+								}
+								add_country_leader_role = {
+									country_leader = {
+										ideology = sympathizers
+										traits = {
+											the_unshackled
+										}
+									}
+								}
+							}
+							promote_character = sympathizers
+							promote_character = illuminators
+						}
+					}
+				}
+				DEM = {
+					puppet = TRB
+				}
+			}
+			else_if = {
+				limit = {
+					DEM = {
+						exists = yes
+						has_government = mages
+					}
+				}
+				MRE = {
+					add_political_power = 100
+					add_stability = 0.1
+					annex_country = {
+						target = DEM
+						transfer_troops = yes
+					}
+				}
+				DEM = {
+					set_temp_variable = {
+						from_country = THIS
+					}
+					transfer_navy = {
+						target = MRE
+					}
+					send_equipment_fraction = {
+						value = 1
+						target = MRE
+					}
+					every_core_state = {
+						add_core_of = MRE
+					}
+					every_character = {
+						set_temp_variable = {
+							this_character = THIS
+						}
+						MRE = {
+							set_temp_variable = {
+								new_country = THIS
+							}
+							var:from_country = {
+								var:this_character = {
+									set_nationality = var:new_country
+								}
+							}
+							var:new_country = {
+								if = {
+									limit = {
+										var:this_character = {
+											can_be_country_leader = yes
+										}
+									}
+									var:this_character = {
+										promote_character = yes
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			else = {
+				MRE = {
+					add_political_power = 100
+					add_stability = 0.1
+				}
+				
+				every_state = {
+					limit = {
+						OR = {
+							is_core_of = DEM
+							state = 215
+							state = 229
+							state = 214
+							state = 213
+							state = 212
+							state = 231
+							state = 225
+							state = 228
+							state = 224
+							state = 223
+							state = 227
+							state = 210
+							state = 211
+							state = 221
+							state = 230
+						}
+					}
+					add_core_of = MRE
+				}
+			}
+		}
+	}
+	
+	#It's Not Over Till It's Over
+	focus = {
+		id = MRE_itsnotovertillitsover
+		icon = GFX_focus_generic_strike_at_democracy2
+		x = 3
+		y = 1
+		relative_position_id = MRE_confront_the_prince
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_FRA_POLITICAL_VIOLENCE
+		}
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = MRE_confront_the_prince  }
+		mutually_exclusive = { focus = MRE_negotiating_the_means_to_an_end  }
+		available = {
+			DEM = {
+				surrender_progress > 0.5
+			}
+		}
+		bypass = {
+			NOT = {
+				has_war_with = DEM
+			}
+			is_puppet = no
+			NOT = { has_country_flag = noFighting }
+		}
+		completion_reward = {
+			add_ideas = onTheClock
+		}
+	}
+	
+	#Cutting Off The Snake's Head
+	focus = {
+		id = MRE_cuttingoffthesnakeshead
+		icon = GFX_DEM_cuttingoffthesnakeshead-537851
+		x = -2
+		y = 1
+		relative_position_id = MRE_itsnotovertillitsover
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = MRE_itsnotovertillitsover  }
+		available = {
+			controls_province = 2875
+		}
+		completion_reward = {
+			DEM = {
+				add_stability = -0.1
+				custom_effect_tooltip = DEM_subMageInf50
+				subtract_from_variable = { mageseeker_influence = 50 }
+				eldred = {
+					remove_trait = {
+						ideology = sympathizers
+						trait = politicalPuppeteer
+					}
+					add_trait = {
+						ideology = sympathizers
+						trait = unsureLeader
+					}
+				}
+			}
+		}
+	}
+	
+	#A Future Of Safety
+	focus = {
+		id = MRE_a_future_of_safety
+		icon = GFX_goal_generic_neutrality_focus
+		x = 0
+		y = 1
+		relative_position_id = MRE_cuttingoffthesnakeshead
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = MRE_cuttingoffthesnakeshead  }
+		completion_reward = {
+			DEM = {
+				country_event = {
+					id = demacia.40
+					days = 0
+				}
+			}
+			custom_effect_tooltip = DEM_freeEffects
+			DEM = {
+				set_country_flag = freeEffectsMageseeker
+			}
+		}
+	}
+	
+	#A Bloody Path
+	focus = {
+		id = MRE_a_bloody_path
+		icon = GFX_DEM_a_bloody_path-537850
+		x = 0
+		y = 1
+		relative_position_id = MRE_itsnotovertillitsover
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = { factor = 4 }
+		prerequisite = { focus = MRE_itsnotovertillitsover  }
+		available = {
+			DEM = {
+				surrender_progress > 0.7
+			}
+		}
+		bypass = {
+			NOT = {
+				has_war_with = DEM
+			}
+			is_puppet = no
+			NOT = { has_country_flag = noFighting }
+		}
+		completion_reward = {
+			DEM = {
+				every_controlled_state = { 
+					add_manpower = -150000
+					damage_building = {
+						type = infrastructure
+						damage = 0.15
+					}
+					damage_building = {
+						type = arms_factory
+						damage = 0.15
+					}
+					damage_building = {
+						type = industrial_complex
+						damage = 0.15
+					}
+				}
+			}
+			add_war_support = -0.05
+			add_stability = -0.05
+		}
+	}
+	
+	#Breaking Tradition
+	focus = {
+		id = MRE_breaking_tradition
+		icon = GFX_DEM_breaking_tradition-270
+		x = 0
+		y = 1
+		relative_position_id = MRE_a_bloody_path
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = { factor = 4 }
+		prerequisite = { focus = MRE_a_bloody_path  }
+		completion_reward = {
+			DEM = {
+				country_event = {
+					id = demacia.40
+					days = 0
+				}
+			}
+			every_controlled_state = {
+				add_manpower = 50000
+				add_resource = {
+					type = aluminium
+					amount = 8
+				}
+			}
+		}
+	}
+	
+	#Drain their resources
+	focus = {
+		id = MRE_drain_their_resources
+		icon = GFX_focus_NZL_bob_semple_tank
+		x = 2
+		y = 1
+		relative_position_id = MRE_itsnotovertillitsover
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = MRE_itsnotovertillitsover  }
+		available = {
+			DEM = {
+				casualties > 150000
+			}
+		}
+		bypass = {
+			NOT = {
+				has_war_with = DEM
+			}
+			is_puppet = no
+			NOT = { has_country_flag = noFighting }
+		}
+		completion_reward = {
+			DEM = {
+				delete_units = {
+					division_template = "Mageseeker Followers"
+				}
+			}
+			add_stability = 0.05
+		}
+	}
+	
+	#Invite The Prosecuted Back
+	focus = {
+		id = MRE_invite_the_prosecuted_back
+		icon = GFX_DEM_invite_the_prosecuted_back-262107
+		x = 0
+		y = 1
+		relative_position_id = MRE_drain_their_resources
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = MRE_drain_their_resources  }
+		completion_reward = {
+			DEM = {
+				country_event = {
+					id = demacia.40
+					days = 0
+				}
+			}
+			add_war_support = 0.1
+			add_manpower = 100000
+		}
+	}
+	
+	#Total Victory
+	focus = {
+		id = MRE_total_victory
+		icon = GFX_DEM_total_victory-537849
+		x = 0
+		y = 1
+		relative_position_id = MRE_breaking_tradition
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION
+		}
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = MRE_a_future_of_safety  focus = MRE_breaking_tradition  focus = MRE_invite_the_prosecuted_back  }
+		available = {
+			DEM = {
+				OR = {
+					exists = no
+					has_capitulated = yes
+					is_subject_of = MRE
+				}
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					MRE = {
+						has_cosmetic_tag = MRE_GREAT_MAGE_REBELLION
+					}
+				}
+				MRE = {
+					drop_cosmetic_tag = yes
+				}
+			}
+			add_stability = 0.15
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = DEM
+						state = 215
+						state = 229
+						state = 214
+						state = 213
+						state = 212
+						state = 231
+						state = 225
+						state = 228
+						state = 224
+						state = 223
+						state = 227
+						state = 210
+						state = 211
+						state = 221
+						state = 230
+					}
+				}
+				add_core_of = MRE
+			}
+			if = {
+				limit = {
+					DEM = {
+						is_subject_of = MRE
+					}
+				}
+				MRE = {
+					annex_country = {
+						target = DEM
+						transfer_troops = no
+					}
+				}
+			}
+			every_state = {
+				limit = {
+					CONTROLLER = {
+						OR = {
+							tag = MRE
+							AND = {
+								tag = DEM
+								is_subject_of = MRE
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	#A New Demacia
+	focus = {
+		id = MRE_a_new_demacia
+		icon = GFX_DEM_a_new_demacia-537848
+		x = 19
+		y = 12
+		allow_branch = {
+			tag = MRE
+		}
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = MRE_we_stand_united  focus = MRE_total_victory }
+		available = {
+			215 = {
+				is_fully_controlled_by = ROOT
+			}
+		}
+		completion_reward = {
+			add_ideas = {
+				aNewDemacia
+			}
+			set_capital = {state = 215}
+		}
+	}
+	
+	#Striking the freljord
+	focus = {
+		id = MRE_strike_freljord
+		icon = GFX_DEM_attack_freljord
+		x = 16
+		y = 13
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION
+		}
+		ai_will_do = { 
+			factor = 0.01
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+			modifier = {
+				has_war = yes
+				all_enemy_country = {
+					NOT = {
+						is_freljord_country = yes
+					}
+				}
+				factor = 0
+			}
+			modifier = {
+				has_war = yes
+				any_enemy_country = {
+					is_freljord_country = yes
+				}
+				add = 1
+			}
+		}
+		prerequisite = { focus = MRE_a_new_demacia }
+		available = {
+			is_subject = no
+			any_other_country = {
+				is_freljord_country = yes
+				NOT = {
+					is_subject_of = ROOT
+				}
+			}
+		}
+		completion_reward = {
+			every_other_country = {
+				limit = {
+					is_freljord_country = yes
+					NOT = {
+						is_subject_of = ROOT
+					}
+				}
+				ROOT = {
+					create_wargoal = {
+						type = puppet_wargoal_focus
+						target = PREV
+					}
+				}
+			}
+		}
+		will_lead_to_war_with = AVA
+		will_lead_to_war_with = WIN
+		will_lead_to_war_with = FRO
+		will_lead_to_war_with = URS
+	}
+	
+	#Striking the beaches
+	focus = {
+		id = MRE_strike_beaches
+		icon = GFX_DEM_attack_beaches
+		x = 18
+		y = 14
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION
+		}
+		ai_will_do = { 
+			factor = 0.01
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+			modifier = {
+				has_war = yes
+				all_enemy_country = {
+					NOT = {
+						original_tag = CQI
+						original_tag = AUR
+						original_tag = STO
+						original_tag = TRB
+						original_tag = PLY
+						original_tag = MRE
+						original_tag = DEM
+					}
+				}
+				factor = 0
+			}
+			modifier = {
+				has_war = yes
+				any_enemy_country = {
+					OR = {
+						original_tag = CQI
+						original_tag = AUR
+						original_tag = STO
+						original_tag = TRB
+						original_tag = PLY
+						original_tag = MRE
+						original_tag = DEM
+					}
+				}
+				add = 1
+			}
+		}
+		prerequisite = { focus = MRE_a_new_demacia }
+		available = {
+			is_subject = no
+			any_other_country = {
+				OR = {
+					original_tag = CQI
+					original_tag = AUR
+					original_tag = STO
+					original_tag = TRB
+					original_tag = PLY
+					original_tag = MRE
+					original_tag = DEM
+				}
+				NOT = {
+					is_subject_of = ROOT
+				}
+			}
+		}
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = TRB
+						is_core_of = PLY
+						is_core_of = MRE
+						is_core_of = DEM
+					}
+				}
+				add_claim_by = ROOT
+			}
+			every_other_country = {
+				display_individual_scopes = yes
+				limit = {
+					OR = {
+						original_tag = CQI
+						original_tag = AUR
+						original_tag = STO
+						original_tag = TRB
+						original_tag = PLY
+						original_tag = MRE
+						original_tag = DEM
+					}
+					NOT = {
+						is_subject_of = ROOT
+					}
+				}
+				ROOT = {
+					if = {
+						limit = {
+							PREV = {
+								OR = {
+									original_tag = TRB
+									original_tag = PLY
+									original_tag = MRE
+									original_tag = DEM
+								}
+							}
+						}
+						create_wargoal = {
+							type = annex_everything
+							target = PREV
+						}
+					}
+					else = {
+						create_wargoal = {
+							type = puppet_wargoal_focus
+							target = PREV
+						}
+					}
+				}
+			}
+		}
+		will_lead_to_war_with = CQI
+		will_lead_to_war_with = AUR
+		will_lead_to_war_with = STO
+		will_lead_to_war_with = TRB
+		will_lead_to_war_with = PLY
+		will_lead_to_war_with = MRE
+		will_lead_to_war_with = DEM
+	}
+	
+	#Striking the center
+	focus = {
+		id = MRE_strike_center
+		icon = GFX_DEM_attack_center
+		x = 20
+		y = 14
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION
+		}
+		ai_will_do = { 
+			factor = 0.01
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+			modifier = {
+				has_war = yes
+				all_enemy_country = {
+					NOT = {
+						original_tag = SKA
+						original_tag = NOC
+						original_tag = ARB
+						original_tag = RIJ
+						original_tag = KLS
+						original_tag = VAR
+						original_tag = TGC
+						original_tag = TOK
+						original_tag = BLH
+					}
+				}
+				factor = 0
+			}
+			modifier = {
+				has_war = yes
+				any_enemy_country = {
+					OR = {
+						original_tag = SKA
+						original_tag = NOC
+						original_tag = ARB
+						original_tag = RIJ
+						original_tag = KLS
+						original_tag = VAR
+						original_tag = TGC
+						original_tag = TOK
+						original_tag = BLH
+					}
+				}
+				add = 1
+			}
+		}
+		prerequisite = { focus = MRE_a_new_demacia }
+		available = {
+			is_subject = no
+			any_other_country = {
+				OR = {
+					original_tag = SKA
+					original_tag = NOC
+					original_tag = ARB
+					original_tag = RIJ
+					original_tag = KLS
+					original_tag = VAR
+					original_tag = TGC
+					original_tag = TOK
+					original_tag = BLH
+				}
+				NOT = {
+					is_subject_of = ROOT
+				}
+			}
+		}
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = ARB
+						is_core_of = RIJ
+						is_core_of = KLS
+						is_core_of = BLH
+						is_core_of = NOC
+					}
+				}
+				add_claim_by = ROOT
+			}
+			every_other_country = {
+				display_individual_scopes = yes
+				limit = {
+					OR = {
+						original_tag = SKA
+						original_tag = NOC
+						original_tag = ARB
+						original_tag = RIJ
+						original_tag = KLS
+						original_tag = VAR
+						original_tag = TGC
+						original_tag = TOK
+						original_tag = BLH
+					}
+					NOT = {
+						is_subject_of = ROOT
+					}
+				}
+				ROOT = {
+					if = {
+						limit = {
+							PREV = {
+								OR = {
+									original_tag = ARB
+									original_tag = RIJ
+									original_tag = KLS
+									original_tag = BLH
+									original_tag = NOC
+								}
+							}
+						}
+						create_wargoal = {
+							type = annex_everything
+							target = PREV
+						}
+					}
+					else = {
+						create_wargoal = {
+							type = puppet_wargoal_focus
+							target = PREV
+						}
+					}
+				}
+			}
+		}
+		will_lead_to_war_with = SKA
+		will_lead_to_war_with = NOC
+		will_lead_to_war_with = ARB
+		will_lead_to_war_with = RIJ
+		will_lead_to_war_with = KLS
+		will_lead_to_war_with = VAR
+		will_lead_to_war_with = TGC
+		will_lead_to_war_with = TOK
+		will_lead_to_war_with = BLH
+	}
+	
+	#Striking noxus
+	focus = {
+		id = MRE_strike_noxus
+		icon = GFX_DEM_attack_noxus
+		x = 22
+		y = 13
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION
+		}
+		ai_will_do = { 
+			factor = 0.01
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+			modifier = {
+				has_war = yes
+				all_enemy_country = {
+					NOT = {
+						original_tag = NOX
+						original_tag = WAR
+						original_tag = DEL
+					}
+				}
+				factor = 0
+			}
+			modifier = {
+				has_war = yes
+				any_enemy_country = {
+					OR = {
+						original_tag = NOX
+						original_tag = WAR
+						original_tag = DEL
+					}
+				}
+				add = 1
+			}
+		}
+		prerequisite = { focus = MRE_a_new_demacia }
+		available = {
+			is_subject = no
+			any_other_country = {
+				OR = {
+					original_tag = NOX
+					original_tag = WAR
+					original_tag = DEL
+				}
+				NOT = {
+					is_subject_of = ROOT
+				}
+			}
+		}
+		completion_reward = {
+			every_other_country = {
+				limit = {
+					OR = {
+						original_tag = NOX
+						original_tag = WAR
+						original_tag = DEL
+					}
+					NOT = {
+						is_subject_of = ROOT
+					}
+				}
+				ROOT = {
+					create_wargoal = {
+						type = puppet_wargoal_focus
+						target = PREV
+					}
+				}
+			}
+		}
+		will_lead_to_war_with = NOX
+		will_lead_to_war_with = WAR
+		will_lead_to_war_with = DEL
+	}
+	
+}
