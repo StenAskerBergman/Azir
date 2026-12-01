@@ -498,18 +498,7 @@ focus_tree = {
 	}
 
 
-	# Temporary display focus for comparison with Shuriman Legions.
-	focus = {
-		id = SHU_shuriman_legions_art_comparison
-		icon = GFX_focus_SHU_shuriman_legions_art_comparison
-		relative_position_id = SHU_shuriman_legions
-		x = 2
-		y = 0
-		cost = 5
-		available = { always = no }
-		ai_will_do = { factor = 0 }
-		completion_reward = { custom_effect_tooltip = SHU_shuriman_legions_art_comparison_tt }
-	}
+
 
 	# Shuriman Navy
 
@@ -3111,9 +3100,11 @@ completion_reward = {
 			focus = SHU_taliyahs_supervision
 		}
 
+		available = { owns_state = 118 controls_state = 118 }
+		cancel_if_invalid = yes
 		completion_reward = {
 			add_political_power = 50
-			random_owned_controlled_state = { add_resource = { type = tungsten amount = 8 } }
+			118 = { add_resource = { type = tungsten amount = 8 } }
 			set_country_flag = SHU_controls_crystal_scar
 		}
 	}
@@ -3133,9 +3124,11 @@ completion_reward = {
 			focus = SHU_our_crystal_scar
 		}
 
+		available = { owns_state = 118 controls_state = 118 }
+		cancel_if_invalid = yes
 		completion_reward = {
 			add_political_power = 50
-			random_owned_controlled_state = {
+			118 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
@@ -4886,7 +4879,11 @@ completion_reward = {
 	# Ascended Council
 	focus = {
 		id = SHU_ascended_god_warriors_council
-		icon = GFX_focus_god_warriors
+		dynamic = yes
+		icon = {
+			GFX_SHU_council_azir = { has_completed_focus = SHU_emperor }
+			GFX_SHU_council_locked = yes
+		}
 		x = -4
 		y = 1
 		relative_position_id = SHU_emperor
