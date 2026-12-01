@@ -260,6 +260,36 @@ country_event = {
     }
 }
 
+# Shurima.14 Broken/Fractured/Scattered/Apart -> United (Shurima Completely Conquered)
+# Fires once SHU owns and controls every state it has a core on,
+# so a fully reconquered Shurima no longer carries a fragmentation spirit.
+country_event = {
+    id = shurima.14
+    title = shurima.14.t
+    desc = shurima.14.desc
+    picture = GFX_report_event_shurima_broken
+
+    trigger = {
+        tag = SHU
+        OR = {
+            has_idea = Shurima_broken
+            has_idea = Shurima_fractured
+            has_idea = Shurima_scattered
+            has_idea = Shurima_apart
+        }
+        all_core_state = { is_owned_and_controlled_by = ROOT }
+    }
+
+    option = {
+        name = shurima.14.a
+        custom_effect_tooltip = SHU_reclaimed_to_united_tt
+        hidden_effect = {
+            SHU_remove_unity = yes
+            add_ideas = Shurima_united
+        }
+    }
+}
+
 
 # ! TODO: Set Later so it Checks every 4 months
 
