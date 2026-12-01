@@ -1,0 +1,28 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            if = {
+                limit = {
+                    date > 989.12.31
+                    date < 990.1.2
+                    NOT = { has_global_flag = CRY_ferros_colony_initialized }
+                    country_exists = PLT
+                    country_exists = CRY
+                    118 = { is_owned_and_controlled_by = CRY }
+                    CRY = { is_subject = no }
+                }
+                PLT = {
+                    if = {
+                        limit = { has_dlc = "Together for Victory" }
+                        set_autonomy = {
+                            target = CRY
+                            autonomy_state = autonomy_colony
+                        }
+                    }
+                    else = { puppet = CRY }
+                }
+                set_global_flag = CRY_ferros_colony_initialized
+            }
+        }
+    }
+}
