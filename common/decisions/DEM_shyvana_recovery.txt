@@ -1,0 +1,37 @@
+DEM_shyvana_recovery_category = {
+    DEM_complete_shyvana_call = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        fire_only_once = no
+        visible = {
+            tag = DEM
+            has_country_flag = DEM_shyvana_call_pending
+            NOT = { has_country_flag = shyvanaActive }
+            has_template = "Dragon"
+        }
+        available = {
+            any_owned_state = { is_fully_controlled_by = PREV }
+        }
+        complete_effect = {
+            custom_effect_tooltip = DEM_complete_shyvana_call_tt
+            hidden_effect = {
+                random_owned_state = {
+                    prioritize = { 223 }
+                    limit = { is_fully_controlled_by = PREV }
+                    create_unit = {
+                        owner = PREV
+                        count = 1
+                        allow_spawning_on_enemy_provs = no
+                        prioritize_location = 561
+                        division = "name = \"Shyvana\" division_template = \"Dragon\" start_experience_factor = 0.3 start_equipment_factor = 0.95"
+                    }
+                    PREV = {
+                        set_country_flag = shyvanaActive
+                        clr_country_flag = DEM_shyvana_call_pending
+                    }
+                }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+}

@@ -1,0 +1,3641 @@
+focus_tree = {
+	id = dem
+	continuous_focus_position = { x = 0 y = 1050 }
+	
+	# SHARED FOCUS
+	shared_focus = DEM_a_demacian_military
+	shared_focus = DEM_growth_of_the_old_city
+	shared_focus = MRE_forallmages
+	
+	# FOCUS TREE SHORTCUTS
+	## It is reverse. The first will be in bottom, and the last in top
+	
+	shortcut = {
+		name = political_effort
+		target = DEM_political_maneuvering
+		scroll_wheel_factor = 0.3 #Optional parameter, if left unset will use existing zoomlevel. Warning: there's no good way for this to respect client resolution.
+		trigger = {
+			always = yes
+			# If FALSE, this will not display. If true, it will not supercede allow conditions of target focus.
+		}
+	}
+	
+	
+	shortcut = {
+		name = industrial_effort
+		target = DEM_growth_of_the_old_city
+		scroll_wheel_factor = 0.8 #Optional parameter, if left unset will use existing zoomlevel. Warning: there's no good way for this to respect client resolution.
+		trigger = {
+			always = yes
+			# If FALSE, this will not display. If true, it will not supercede allow conditions of target focus.
+		}
+	}
+	
+	shortcut = {
+		name = army_effort
+		target = DEM_a_demacian_military
+		scroll_wheel_factor = 0.8 #Optional parameter, if left unset will use existing zoomlevel. Warning: there's no good way for this to respect client resolution.
+		trigger = {
+			always = yes
+			# If FALSE, this will not display. If true, it will not supercede allow conditions of target focus.
+		}
+	}
+	
+	
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = DEM
+		}
+	}
+	
+	#Political Maneuvering
+	focus = {
+		id = DEM_political_maneuvering
+		icon = GFX_goal_generic_propaganda
+		x = 22
+		y = 0
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_political_power = 100
+			custom_effect_tooltip = DEM_rebelNote
+			hidden_effect = {
+				MRE = {
+					every_core_state = {
+						add_to_array = {
+							array = global.rebelStates
+							value = THIS
+						}
+					}
+				}
+			}
+			set_country_flag = preWarFlag
+		}
+	}
+	
+	#Establish An Anti-Mage Alliance
+	focus = {
+		id = DEM_establish_an_antimage_alliance
+		icon = GFX_goal_generic_alliance
+		x = 5
+		y = 1
+		relative_position_id = DEM_political_maneuvering
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION
+		}
+		available = {
+			DEM = {
+				NOT = {
+					has_government = mages
+				}
+			}
+			ARB = {
+				NOT = {
+					has_government = mages
+				}
+			}
+		}
+		prerequisite = { focus = DEM_political_maneuvering  }
+		mutually_exclusive = { focus = DEM_establish_a_strategic_alliance  }
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			
+			if = {
+				limit = {
+					is_in_faction = no
+				}
+				create_faction_from_template = faction_template_DEM_2
+			}
+			
+			ARB = {
+				if = {
+					limit = {
+						NOT = {
+							is_in_faction_with = ROOT
+						}
+					}
+					
+					if = {
+						limit = {
+							ROOT = {
+								is_in_faction = yes
+								is_faction_leader = yes
+							}
+						}
+						country_event = generic.5
+					}
+					else = {
+						custom_effect_tooltip = invite_to_faction_tt
+					}
+				}
+			}
+		}
+	}
+	
+	#Peace Keeper Of Western Valoran
+	focus = {
+		id = DEM_peace_keeper_of_western_valoran
+		icon = GFX_goal_generic_major_alliance
+		x = 1
+		y = 1
+		relative_position_id = DEM_establish_an_antimage_alliance
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION
+		}
+		prerequisite = { focus = DEM_establish_a_strategic_alliance  focus = DEM_establish_an_antimage_alliance  }
+		completion_reward = {
+			give_guarantee = PLY
+			add_opinion_modifier = { target = PLY modifier = huge_increase }
+			give_guarantee = KLS
+			add_opinion_modifier = { target = KLS modifier = huge_increase }
+			give_guarantee = RIJ
+			add_opinion_modifier = { target = RIJ modifier = huge_increase }
+			give_guarantee = ARB
+			add_opinion_modifier = { target = ARB modifier = huge_increase }
+			give_guarantee = BLH
+			add_opinion_modifier = { target = BLH modifier = huge_increase }
+			give_guarantee = NOC
+			add_opinion_modifier = { target = NOC modifier = huge_increase }
+			give_guarantee = SKA
+			add_opinion_modifier = { target = SKA modifier = huge_increase }
+			
+			
+		}
+	}
+	
+	#Establish A Strategic Alliance
+	focus = {
+		id = DEM_establish_a_strategic_alliance
+		icon = GFX_goal_anschluss
+		x = 7
+		y = 1
+		relative_position_id = DEM_political_maneuvering
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION
+		}
+		prerequisite = { focus = DEM_political_maneuvering  }
+		mutually_exclusive = { focus = DEM_establish_an_antimage_alliance  }
+		available = {
+		}
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			
+			if = {
+				limit = {
+					is_in_faction = no
+				}
+				create_faction_from_template = faction_template_DEM_1
+			}
+			PLY = {
+				if = {
+					limit = {
+						NOT = {
+							is_in_faction_with = ROOT
+						}
+					}
+					
+					if = {
+						limit = {
+							ROOT = {
+								is_in_faction = yes
+								is_faction_leader = yes
+							}
+						}
+						country_event = generic.5
+					}
+					else = {
+						custom_effect_tooltip = invite_to_faction_tt
+					}
+				}
+			}
+		}
+	}
+	
+	#Request Aid From The Night Hunter
+	focus = {
+		id = DEM_request_aid_from_the_night_hunter
+		icon = GFX_DEM_request_aid_from_the_night_hunter-537831
+		x = 4
+		y = 4
+		relative_position_id = DEM_political_maneuvering
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		prerequisite = { focus = DEM_political_maneuvering  }
+		completion_reward = {
+			set_country_flag = vayne
+			add_stability = 0.05
+			custom_effect_tooltip = DEM_nightHunter
+			
+		}
+	}
+	
+	#Matters Of The High Council
+	focus = {
+		id = DEM_matters_of_the_high_council
+		icon = GFX_focus_generic_home_defense
+		x = 2
+		y = 1
+		relative_position_id = DEM_political_maneuvering
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = { focus = DEM_political_maneuvering  }
+		completion_reward = {
+			add_political_power = 100
+			
+			
+		}
+	}
+	
+	#Establish The Royal Guard
+	focus = {
+		id = DEM_establish_the_royal_guard
+		icon = GFX_DEM_establish_the_royal_guard-262051
+		x = -1
+		y = 1
+		relative_position_id = DEM_matters_of_the_high_council
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		prerequisite = { focus = DEM_matters_of_the_high_council  }
+		completion_reward = {
+			add_war_support = 0.05
+			for_each_scope_loop = {
+				array = global.rebelStates
+				tooltip = "Rebel States:"
+				add_resistance = -10
+			}
+		}
+	}
+	
+	#Hire A Strong Champion
+	focus = {
+		id = DEM_hire_a_strong_champion
+		icon = GFX_focus_GRE_reviving_the_spartan_warrior_spirit
+		x = 0
+		y = 1
+		relative_position_id = DEM_establish_the_royal_guard
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		prerequisite = { focus = DEM_establish_the_royal_guard  }
+		completion_reward = {
+			add_stability = 0.1
+			custom_effect_tooltip = available_military_high_command
+			show_ideas_tooltip = xinzhao
+			activate_advisor = xinzhao
+		}
+	}
+	
+	#Secure The King's Rule
+	focus = {
+		id = DEM_securethekingsrule
+		icon = GFX_focus_hun_elect_a_king
+		x = 1
+		y = 1
+		relative_position_id = DEM_matters_of_the_high_council
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		prerequisite = { focus = DEM_matters_of_the_high_council  }
+		completion_reward = {
+			if = {
+				limit = {
+					ROOT = {
+						has_country_flag = hasMageInfluence
+					}
+				}
+				custom_effect_tooltip = DEM_subMageInf5
+				add_to_variable = { mageseeker_influence = -5 }
+			}
+			jarvin3 = {
+				remove_trait = {
+					ideology = sympathizers
+					trait = influenceableKing
+				}
+				add_trait = {
+					ideology = sympathizers
+					trait = empoweredKing
+				}
+			}
+		}
+	}
+	
+	#Prepare The Prince
+	focus = {
+		id = DEM_prepare_the_prince
+		icon = GFX_focus_rom_royal_dictatorship
+		x = 0
+		y = 1
+		relative_position_id = DEM_securethekingsrule
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		prerequisite = { focus = DEM_securethekingsrule  }
+		completion_reward = {
+			add_stability = 0.05
+			set_country_flag = preparedPrince
+			custom_effect_tooltip = DEM_ifKingDies
+		}
+	}
+	
+	#Address The Mageseekers
+	focus = {
+		id = DEM_address_the_mageseekers
+		icon = GFX_DEM_address_the_mageseekers-537868
+		x = -3
+		y = 1
+		relative_position_id = DEM_political_maneuvering
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = DEM_political_maneuvering  }
+		completion_reward = {
+			activate_advisor = Mhesbeth
+			set_country_flag = hasMageInfluence
+			custom_effect_tooltip = DEM_activateMageseeker
+		}
+	}
+	
+	#Mage Hunts
+	focus = {
+		id = DEM_mage_hunts
+		icon = GFX_focus_usa_honor_the_confederacy_DEM
+		x = 0
+		y = 1
+		relative_position_id = DEM_address_the_mageseekers
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = { focus = DEM_address_the_mageseekers  }
+		completion_reward = {
+			DEM = {
+				country_event = {
+					id = demacia.14
+					days = 0
+				}
+				set_country_flag = {
+					flag = noEvents
+					days = 60
+				}
+			}
+		}
+	}
+	
+	#Promote Mageseeker Eldred
+	focus = {
+		id = DEM_promote_mageseeker_eldred
+		icon = GFX_DEM_promote_mageseeker_eldred-537864
+		x = -2
+		y = 1
+		relative_position_id = DEM_mage_hunts
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = { focus = DEM_mage_hunts  }
+		available = {
+			DEM = {
+				NOT = {
+					has_government = mages
+					has_country_flag = freeEffectsMageseeker
+				}
+			}
+		}
+		completion_reward = {
+			add_ideas = {
+				mageseeker_eldred
+			}
+		}
+	}
+	
+	#Censored Speech
+	focus = {
+		id = DEM_censored_speech
+		icon = GFX_focus_eng_concessions_to_the_trade_unions
+		x = 1
+		y = 1
+		relative_position_id = DEM_promote_mageseeker_eldred
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = { focus = DEM_promote_mageseeker_eldred  }
+		available = {
+			DEM = {
+				NOT = { has_idea = low_mageseeker_inf }
+				NOT = {
+					has_government = mages
+					has_country_flag = freeEffectsMageseeker
+				}
+				any_controlled_state = {
+					is_core_of = MRE
+				}
+			}
+		}
+		completion_reward = {
+			every_controlled_state = {
+				limit = {
+					is_core_of = MRE
+				}
+				add_resistance = -20
+			}
+		}
+	}
+	
+	#A Graymark In Every Home
+	focus = {
+		id = DEM_a_graymark_in_every_home
+		icon = GFX_DEM_a_graymark_in_every_home-262036
+		x = 0
+		y = 2
+		relative_position_id = DEM_promote_mageseeker_eldred
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = { focus = DEM_promote_mageseeker_eldred  }
+		available = {
+			
+			DEM = {
+				has_idea = high_mageseeker_inf
+				NOT = {
+					has_government = mages
+					has_country_flag = freeEffectsMageseeker
+				}
+			}
+			
+		}
+		completion_reward = {
+			custom_effect_tooltip = DEM_changeOccLawMilGov
+			DEM = { DEM = { set_occupation_law = military_governor_occupation } } 
+			
+			custom_effect_tooltip = DEM_GraymarkOOB
+			hidden_effect = {
+				DEM = {
+					#load_oob = "DEM_Graymark_In_Home"
+					if = {
+						limit = {
+							NOT = {
+								has_country_flag = created_division_demacian_elites
+							}
+						}
+						set_country_flag = created_division_demacian_elites
+						division_template = {
+							name = "Demacian Elites"
+							is_locked = yes
+							force_allow_recruiting = yes
+							
+							regiments = {
+								infantry = { x = 0 y = 0 }
+								infantry = { x = 0 y = 1 }
+								infantry = { x = 0 y = 2 }
+								infantry = { x = 1 y = 0 }
+								infantry = { x = 1 y = 1 }
+								infantry = { x = 1 y = 2 }
+								infantry = { x = 2 y = 0 }
+								infantry = { x = 2 y = 1 }
+								infantry = { x = 2 y = 2 }
+								infantry = { x = 2 y = 3 }
+								artillery_brigade = { x = 3 y = 0 }
+								artillery_brigade = { x = 3 y = 1 }
+								
+							}
+							support = {
+								engineer = { x = 0 y = 0 }
+							}
+							
+						}
+					}
+					random_owned_state = {
+						prioritize = { 215 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 2875
+							division = "name = \"Elite Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 213 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 2322
+							division = "name = \"Elite Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 212 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 143
+							division = "name = \"Elite Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 214 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 7632
+							division = "name = \"Elite Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 229 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 3393
+							division = "name = \"Elite Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	#Investigate Luxanna Crownguard
+	focus = {
+		id = DEM_investigate_luxanna_crownguard
+		icon = GFX_DEM_investigate_luxanna_crownguard-537833
+		x = -1
+		y = 1
+		relative_position_id = DEM_promote_mageseeker_eldred
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		prerequisite = { focus = DEM_promote_mageseeker_eldred  }
+		available = {
+			DEM = {
+				has_character = luxx
+				has_idea = high_mageseeker_inf
+				NOT = {
+					has_government = mages
+					has_country_flag = freeEffectsMageseeker
+				}
+				NOT = {
+					has_country_flag = luxReconciled
+				}
+				NOT = {
+					has_country_leader = {
+						character = luxx
+						ruling_only = yes
+					}
+				}
+			}
+		}
+		completion_reward = {
+			DEM = {
+				country_event = {
+					id = demacia.18
+					days = 0
+				}
+			}
+		}
+	}
+	
+	#Promote The Illuminators
+	focus = {
+		id = DEM_promote_the_illuminators
+		icon = GFX_DEM_promote_the_illuminators-537865
+		x = 2
+		y = 1
+		relative_position_id = DEM_mage_hunts
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = { focus = DEM_mage_hunts  }
+		available = {
+			has_character = luxx
+			NOT = {
+				has_global_flag = luxDead
+			}
+			NOT = {
+				has_global_flag = luxJailed
+			}
+		}
+		bypass = {
+			NOT = {
+				has_character = luxx
+			}
+		}
+		completion_reward = {
+			DEM = {
+				country_event = {
+					id = demacia.15
+					days = 0
+				}
+			}
+		}
+	}
+	
+	#Supported Communities
+	focus = {
+		id = DEM_supported_communities
+		icon = GFX_focus_generic_military_academy
+		x = -1
+		y = 1
+		relative_position_id = DEM_promote_the_illuminators
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_FRA_POLITICAL_VIOLENCE
+		}
+		prerequisite = { focus = DEM_promote_the_illuminators  }
+		available = {
+			
+			DEM = {
+				NOT = { has_idea = high_mageseeker_inf }
+				any_controlled_state = {
+					is_core_of = MRE
+				}
+			}
+		}
+		completion_reward = {
+			every_controlled_state = {
+				limit = {
+					is_core_of = MRE
+				}
+				add_compliance = 10
+			}
+		}
+	}
+	
+	#Turn To Local Support
+	focus = {
+		id = DEM_turn_to_local_support
+		icon = GFX_goal_generic_national_unity
+		x = 0
+		y = 2
+		relative_position_id = DEM_promote_the_illuminators
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_FRA_POLITICAL_VIOLENCE
+		}
+		prerequisite = { focus = DEM_promote_the_illuminators  }
+		available = {
+			DEM = {
+				OR = {
+					has_idea = low_mageseeker_inf
+					has_country_flag = freeEffectsMageseeker
+				}
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = DEM_changeOccLaw
+			DEM = { DEM = { set_occupation_law = foreign_civilian_oversight   } }
+			
+			set_country_flag = experiencedMagesArmy
+			custom_effect_tooltip = DEM_experiencedMDiv
+		}
+	}
+	
+	#Invite A Virtuoso
+	focus = {
+		id = DEM_invite_a_virtuoso
+		icon = GFX_DEM_invite_a_virtuoso-537832
+		x = 1
+		y = 1
+		relative_position_id = DEM_promote_the_illuminators
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = { focus = DEM_promote_the_illuminators  }
+		available = {
+			DEM = {
+				OR = {
+					has_idea = low_mageseeker_inf
+					has_country_flag = freeEffectsMageseeker
+				}
+			}
+		}
+		completion_reward = {
+			add_ideas = {
+				virtuoso
+			}
+		}
+	}
+	
+	#Shadows Emerge
+	focus = {
+		id = DEM_shadows_emerge
+		icon = GFX_focus_BUL_destroy_the_zveno
+		x = 0
+		y = 1
+		relative_position_id = DEM_mage_hunts
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_FRA_POLITICAL_VIOLENCE
+		}
+		prerequisite = { focus = DEM_mage_hunts  }
+		completion_reward = {
+			DEM = {
+				country_event = {
+					id = demacia.16
+					days = 0
+				}
+				set_country_flag = {
+					flag = noEvents
+					days = 60
+				}
+			}
+		}
+	}
+	
+	#Crowded Dungeons
+	focus = {
+		id = DEM_crowded_dungeons
+		icon = GFX_DEM_crowded_dungeons-59
+		x = 0
+		y = 2
+		relative_position_id = DEM_shadows_emerge
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_FRA_POLITICAL_VIOLENCE
+		}
+		prerequisite = { focus = DEM_shadows_emerge  }
+		completion_reward = {
+			DEM = {
+				country_event = {
+					id = demacia.17
+					days = 0
+				}
+				set_country_flag = {
+					flag = noEvents
+					days = 60
+				}
+			}
+		}
+	}
+	
+	#Ideas of Freedom
+	focus = {
+		id = DEM_ideas_of_freedom
+		icon = GFX_goal_continuous_restrict_freedom
+		x = 0
+		y = 1
+		relative_position_id = DEM_crowded_dungeons
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		prerequisite = { focus = DEM_crowded_dungeons  }
+		bypass = {
+			all_owned_state = {
+				NOT = {
+					is_core_of = MRE
+				}
+			}
+		}
+		completion_reward = {
+			DEM = {
+				country_event = {
+					id = demacia.19
+					days = 0
+				}
+				set_country_flag = {
+					flag = noEvents
+					days = 60
+				}
+			}
+			custom_effect_tooltip = DEM_compOver60
+			custom_effect_tooltip = DEM_resOver60
+		}
+	}
+	
+	#The Question Of Sylas
+	focus = {
+		id = DEM_the_question_of_sylas
+		icon = GFX_DEM_the_question_of_sylas-537867
+		x = 0
+		y = 1
+		relative_position_id = DEM_ideas_of_freedom
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = DEM_ideas_of_freedom  }
+		completion_reward = {
+			DEM = {
+				country_event = {
+					id = demacia.20
+					days = 0
+				}
+				set_country_flag = {
+					flag = noEvents
+					days = 60
+				}
+			}
+		}
+		bypass = {
+			any_country = {
+				has_character = sylas
+			}
+		}
+	}
+	
+	#For Demacia!
+	focus = {
+		id = DEM_fordemacia
+		icon = GFX_DEM_fordemacia-537835
+		x = -7
+		y = 1
+		relative_position_id = DEM_the_question_of_sylas
+		cost = 8
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = unlock_by_event
+				always = no
+			}
+		}
+		bypass = {
+			any_country = {
+				has_character = sylas
+			}
+			MRE = {
+				NOT = {
+					has_country_flag = noFighting
+				}
+				has_war_with = ROOT
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = { focus = DEM_the_question_of_sylas  }
+		mutually_exclusive = { focus = MRE_forallmages  } mutually_exclusive = { focus = DEM_mending_the_rift  }
+	}
+	
+	#Set Fire To The Countryside
+	focus = {
+		id = DEM_set_fire_to_the_countryside
+		icon = GFX_goal_generic_major_war
+		x = -1
+		y = 1
+		relative_position_id = DEM_fordemacia
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = { factor = 2 }
+		available = {
+			has_war_with = MRE
+		}
+		prerequisite = { focus = DEM_fordemacia  }
+		completion_reward = {
+			MRE = {
+				every_controlled_state = {
+					damage_building = {
+						type = arms_factory
+						damage = 0.15
+					}
+					damage_building = {
+						type = infrastructure
+						damage = 0.15
+					}
+				}
+			}
+			MRE = {
+				country_event = {
+					id = magerebellion.14
+					days = 1
+				}
+			}
+		}
+	}
+	
+	#Seize Open Stockpiles
+	focus = {
+		id = DEM_seize_open_stockpiles
+		icon = GFX_goal_generic_more_territorial_claims
+		x = -1
+		y = 1
+		relative_position_id = DEM_set_fire_to_the_countryside
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_FRA_POLITICAL_VIOLENCE
+		}
+		ai_will_do = { factor = 2 }
+		available = {
+			has_war_with = MRE
+		}
+		prerequisite = { focus = DEM_set_fire_to_the_countryside  }
+		completion_reward = {
+			DEM = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 1500
+					producer = DEM
+				}
+			}
+			MRE = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = -1500
+					producer = MRE
+				}
+			}
+		}
+	}
+	
+	#War Measures
+	focus = {
+		id = DEM_war_measures
+		icon = GFX_goal_generic_construct_military
+		x = 1
+		y = 1
+		relative_position_id = DEM_fordemacia
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = { factor = 2 }
+		available = {
+			has_war = yes
+			any_state = {
+				is_fully_controlled_by = ROOT
+				OR = {
+					state = 215
+					state = 213
+					state = 212
+					state = 229
+				}
+				any_neighbor_state = {
+					CONTROLLER = {
+						has_war_with = ROOT
+					}
+				}
+			}
+		}
+		prerequisite = { focus = DEM_fordemacia  }
+		completion_reward = {
+			add_manpower = 50000
+			add_war_support = 0.1
+			if = {
+				limit = {
+					215 = {
+						is_fully_controlled_by = ROOT
+					}
+				}
+				215 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 5026
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 2766
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 7538
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					213 = {
+						is_fully_controlled_by = ROOT
+					}
+				}
+				213 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 2322
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 1789
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					212 = {
+						is_fully_controlled_by = ROOT
+					}
+				}
+				212 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 5264
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 1509
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					229 = {
+						is_fully_controlled_by = ROOT
+					}
+				}
+				229 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 4169
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 7560
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 7575
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 7600
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 5167
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+	
+	#Squash This Rebellion
+	focus = {
+		id = DEM_squash_this_rebellion
+		icon = GFX_focus_spr_crush_the_revolution
+		x = 1
+		y = 1
+		relative_position_id = DEM_war_measures
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = { factor = 2 }
+		available = {
+			has_war_with = MRE
+		}
+		prerequisite = { focus = DEM_war_measures  }
+		completion_reward = {
+			add_timed_idea = {
+				idea = big_push
+				days = 60
+			}
+		}
+	}
+	
+	#Hand Over The Reigns
+	focus = {
+		id = DEM_hand_over_the_reigns
+		icon = GFX_goal_generic_cavalry
+		x = 0
+		y = 2
+		relative_position_id = DEM_fordemacia
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = DEM_fordemacia  }
+		available = {
+			ROOT = {
+				has_country_flag = assassinationAttempt
+			}
+		}
+		bypass = {
+			NOT = {
+				has_character = jarvin4
+			}
+		}
+		completion_reward = {
+			promote_character = jarvin4
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+	
+	#A Vengeful Prince
+	focus = {
+		id = DEM_a_vengeful_prince
+		icon = GFX_DEM_a_vengeful_prince-262079
+		x = 1
+		y = 1
+		relative_position_id = DEM_hand_over_the_reigns
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = { factor = 3 }
+		available = {
+			has_character = jarvin4
+		}
+		prerequisite = { focus = DEM_hand_over_the_reigns  }
+		completion_reward = {
+			add_war_support = 0.10
+			custom_effect_tooltip = available_corps_commander
+			show_unit_leaders_tooltip = jarvin4
+		}
+	}
+	
+	#A Hidden Interest
+	focus = {
+		id = DEM_a_hidden_interest
+		icon = GFX_focus_spa_eliminate_the_carlists
+		x = 1
+		y = 1
+		relative_position_id = DEM_a_vengeful_prince
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_FRA_POLITICAL_VIOLENCE
+		}
+		ai_will_do = { factor = 3 }
+		available = {
+			has_character = jarvin4
+		}
+		prerequisite = { focus = DEM_a_vengeful_prince  }
+		completion_reward = {
+			custom_effect_tooltip = DEM_shyvana_aid_option_tt
+			set_country_flag = dragonsHelp
+		}
+	}
+	
+	#Demand The Dragon's Help
+	focus = {
+		id = DEM_demandthedragonshelp
+		icon = GFX_DEM_demandthedragonshelp-537839
+		x = 1
+		y = 1
+		relative_position_id = DEM_a_hidden_interest
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		
+		prerequisite = { focus = DEM_a_hidden_interest  }
+		ai_will_do = { factor = 3 }
+		available = {
+			surrender_progress > 0.4
+			NOT = { has_country_flag = shyvanaActive }
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			custom_effect_tooltip = DEM_shyvana_call_preview_tt
+			hidden_effect = {
+				DEM = {
+					#load_oob = "DEM_Shyvana"
+					if = {
+						limit = {
+							NOT = {
+								has_country_flag = created_division_dragon
+							}
+						}
+						set_country_flag = created_division_dragon
+						division_template = {
+							name = "Dragon"
+							override_model = DEM_shyvana_dragon_champion_entity
+							division_cap = 1
+							is_locked = yes
+							force_allow_recruiting = yes
+							
+							regiments = {
+								mot_rocket_artillery_brigade = { x = 0 y = 0 }
+								mot_rocket_artillery_brigade = { x = 0 y = 1 }
+								mot_rocket_artillery_brigade = { x = 0 y = 2 }
+								mot_rocket_artillery_brigade = { x = 0 y = 3 }
+								mot_rocket_artillery_brigade = { x = 0 y = 4 }
+								mechanized = { x = 1 y = 0 }
+								mechanized = { x = 1 y = 1 }
+								mechanized = { x = 1 y = 2 }
+								mechanized = { x = 1 y = 3 }
+								mechanized = { x = 1 y = 4 }
+								mechanized = { x = 2 y = 0 }
+								mot_rocket_artillery_brigade = { x = 3 y = 0 }
+							}
+							support = {
+								engineer = { x = 0 y = 0 }
+								maintenance_company = { x = 0 y = 1 }
+								rocket_artillery = { x = 0 y = 2 }
+							}
+							
+						}
+						set_division_template_cap = { division_template = "Dragon" division_cap = 1 }
+					}
+					if = {
+						limit = { NOT = { has_country_flag = shyvanaActive } }
+						set_country_flag = DEM_shyvana_call_pending
+						random_owned_state = {
+							prioritize = { 223 }
+							limit = {
+								is_fully_controlled_by = PREV
+							}
+							create_unit = {
+								owner = PREV
+								count = 1
+								allow_spawning_on_enemy_provs = no
+								prioritize_location = 561
+								division = "name = \"Shyvana\" division_template = \"Dragon\" start_experience_factor = 0.3 start_equipment_factor = 0.95"
+							}
+							PREV = {
+								set_country_flag = shyvanaActive
+								clr_country_flag = DEM_shyvana_call_pending
+							}
+						}
+					}
+				}
+				
+				add_equipment_to_stockpile = {
+					type = mechanized_equipment
+					amount = 150
+				}
+				add_equipment_to_stockpile = {
+					type = motorized_rocket_equipment
+					amount = 300
+				}
+			}
+			if = {
+				limit = { has_country_flag = DEM_shyvana_call_pending }
+				custom_effect_tooltip = DEM_shyvana_call_pending_tt
+			}
+		}
+	}
+	
+	#Focused Fighting
+	focus = {
+		id = DEM_focused_fighting
+		icon = GFX_focus_focus_fra_maquis
+		x = 3
+		y = 1
+		relative_position_id = DEM_a_vengeful_prince
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = DEM_a_vengeful_prince  }
+		completion_reward = {
+			every_army_leader = {
+				add_logistics = 1
+				add_planning = 1
+			}
+			custom_effect_tooltip = DEM_focusedFight
+			if = {
+				limit = {
+					has_character = jarvin4
+				}
+				jarvin4={
+					add_logistics = 1
+					add_planning = 1
+					add_defense = 1
+					add_attack = 1
+				}
+			}
+		}
+	}
+	
+	#The Prince's Elite Guard
+	focus = {
+		id = DEM_theprinceseliteguard
+		icon = GFX_DEM_theprinceseliteguard-262099
+		x = 1
+		y = 1
+		relative_position_id = DEM_focused_fighting
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = { factor = 3 }
+		available = {
+			has_country_leader = {
+				character = jarvin4
+				ruling_only = yes
+			}
+		}
+		prerequisite = { focus = DEM_focused_fighting  }
+		completion_reward = {
+			custom_effect_tooltip = DEM_EliteGuardOOB
+			hidden_effect = {
+				DEM = {
+					#load_oob = "DEM_Prince_Guard"
+					if = {
+						limit = {
+							NOT = {
+								has_country_flag = created_division_demacian_elites
+							}
+						}
+						set_country_flag = created_division_demacian_elites
+						division_template = {
+							name = "Demacian Elites"
+							is_locked = yes
+							force_allow_recruiting = yes
+							
+							regiments = {
+								infantry = { x = 0 y = 0 }
+								infantry = { x = 0 y = 1 }
+								infantry = { x = 0 y = 2 }
+								infantry = { x = 1 y = 0 }
+								infantry = { x = 1 y = 1 }
+								infantry = { x = 1 y = 2 }
+								infantry = { x = 2 y = 0 }
+								infantry = { x = 2 y = 1 }
+								infantry = { x = 2 y = 2 }
+								infantry = { x = 2 y = 3 }
+								artillery_brigade = { x = 3 y = 0 }
+								artillery_brigade = { x = 3 y = 1 }
+								
+							}
+							support = {
+								engineer = { x = 0 y = 0 }
+							}
+							
+						}
+					}
+					random_owned_state = {
+						prioritize = { 215 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 4
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 2875
+							division = "name = \"The Prince's Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	#The Mageseekers...
+	focus = {
+		id = DEM_themageseekers
+		icon = GFX_focus_eng_concessions_to_the_trade_unions
+		x = -1
+		y = 2
+		relative_position_id = DEM_hand_over_the_reigns
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = DEM_hand_over_the_reigns  }
+		completion_reward = {
+			DEM = {
+				country_event = {
+					id = demacia.33
+					days = 0
+				}
+			}
+		}
+	}
+	
+	#Promote The Order
+	focus = {
+		id = DEM_promote_the_order
+		icon = GFX_DEM_promote_the_order-262006
+		x = -1
+		y = 1
+		relative_position_id = DEM_themageseekers
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = DEM_themageseekers  }
+		mutually_exclusive = { focus = DEM_take_back_control  }
+		available = {
+			
+			DEM = {
+				has_idea = high_mageseeker_inf
+				NOT = {
+					has_government = mages
+				}
+				NOT = {
+					has_country_flag = freeEffectsMageseeker
+				}
+			}
+			
+		}
+		completion_reward = {
+			add_stability = -0.1
+			custom_effect_tooltip = DEM_addMageInf10
+			add_to_variable = { mageseeker_influence = 10 }
+			
+		}
+	}
+	
+	#The Ascendency Of Eldred
+	focus = {
+		id = DEM_the_ascendency_of_eldred
+		icon = GFX_DEM_the_ascendency_of_eldred-537838
+		x = 0
+		y = 1
+		relative_position_id = DEM_promote_the_order
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_FRA_POLITICAL_VIOLENCE
+		}
+		available = {
+			
+		}
+		bypass = {
+			has_country_flag = freeEffectsMageseeker
+		}
+		prerequisite = { focus = DEM_promote_the_order  }
+		completion_reward = {
+			if = {
+				limit = {
+					has_character = eldred
+				}
+				promote_character = eldred
+			}
+			custom_effect_tooltip = DEM_subMageInf15
+			add_to_variable = { mageseeker_influence = -15 }
+			custom_effect_tooltip = DEM_MageInfStab
+			set_country_flag = MageInfStab
+		}
+	}
+	
+	#Elevate Wisteria
+	focus = {
+		id = DEM_elevate_wisteria
+		icon = GFX_DEM_elevate_wisteria-537845
+		x = -1
+		y = 1
+		relative_position_id = DEM_the_ascendency_of_eldred
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = DEM_the_ascendency_of_eldred  }
+		available = {
+			all_other_country = {NOT = { has_country_flag = solidifiedWisteria } }
+			NOT = {
+				has_idea = low_mageseeker_inf
+			}
+			NOT = {
+				has_country_flag = freeEffectsMageseeker
+			}
+		}
+		bypass = {
+			has_country_flag = solidifiedWisteria
+		}
+		completion_reward = {
+			custom_effect_tooltip = DEM_subMageInf5
+			add_to_variable = { mageseeker_influence = -5 }
+			set_country_flag = solidifiedWisteria
+			if = {
+				limit = {
+					ROOT = {
+						NOT = {
+							has_character = DEM_wisteria
+						}
+					}
+					DEM = {
+						has_character = DEM_wisteria
+					}
+				}
+				DEM = {
+					DEM_wisteria = {
+						set_nationality = ROOT
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					ROOT = {
+						NOT = {
+							has_character = DEM_wisteria
+						}
+					}
+				}
+				every_possible_country = {
+					limit = {
+						has_character = DEM_wisteria
+					}
+					DEM_wisteria = {
+						set_nationality = ROOT
+					}
+				}
+			}
+			
+			if = {
+				limit = { 
+					ROOT = {
+						has_character = DEM_wisteria
+					}
+				}
+				custom_effect_tooltip = available_military_high_command
+				show_ideas_tooltip = wisteria
+			}
+			else = {
+				custom_effect_tooltip = DEM_wisteria_unavailable_tt
+			}
+		}
+	}
+	
+	#Seek The Winged Protector
+	focus = {
+		id = DEM_seek_the_winged_protector
+		icon = GFX_DEM_seek_the_winged_protector-537841
+		x = 0
+		y = 1
+		relative_position_id = DEM_elevate_wisteria
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_FRA_POLITICAL_VIOLENCE
+		}
+		prerequisite = { focus = DEM_elevate_wisteria  }
+		available = {
+			surrender_progress > 0.7
+			has_war_with = MRE
+			NOT = {
+				has_country_flag = freeEffectsMageseeker
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = DEM_kayleNotice
+			DEM = {
+				country_event = {
+					id = demacia.34
+					days = 0
+				}
+			}
+		}
+	}
+	
+	#Weaponize The Sigil
+	focus = {
+		id = DEM_weaponize_the_sigil
+		icon = GFX_focus_generic_provoke_border_clashes
+		x = -3
+		y = 1
+		relative_position_id = DEM_promote_the_order
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = DEM_promote_the_order  }
+		available = {
+			NOT = {
+				has_idea = low_mageseeker_inf
+			}
+			NOT = {
+				has_country_flag = freeEffectsMageseeker
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = DEM_sigilOOB
+			DEM = {
+				#load_oob = "DEM_Sigil"
+				if = {
+					limit = {
+						NOT = {
+							has_country_flag = created_division_mageseeker_followers
+						}
+					}
+					set_country_flag = created_division_mageseeker_followers
+					division_template = {
+						name = "Mageseeker Followers"
+						is_locked = yes
+						force_allow_recruiting = yes
+						
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							
+						}
+						
+					}
+				}
+				random_owned_state = {
+					prioritize = { 223 }
+					limit = {
+						is_controlled_by = PREV
+					}
+					create_unit = {
+						owner = PREV
+						count = 4
+						allow_spawning_on_enemy_provs = no
+						prioritize_location = 7811
+						division = "name = \"Mage Hunters\" division_template = \"Mageseeker Followers\" start_experience_factor = 0.2 start_equipment_factor = 0.85"
+					}
+				}
+				random_owned_state = {
+					prioritize = { 210 }
+					limit = {
+						is_controlled_by = PREV
+					}
+					create_unit = {
+						owner = PREV
+						count = 4
+						allow_spawning_on_enemy_provs = no
+						prioritize_location = 4343
+						division = "name = \"Mage Hunters\" division_template = \"Mageseeker Followers\" start_experience_factor = 0.2 start_equipment_factor = 0.85"
+					}
+				}
+				random_owned_state = {
+					prioritize = { 227 }
+					limit = {
+						is_controlled_by = PREV
+					}
+					create_unit = {
+						owner = PREV
+						count = 4
+						allow_spawning_on_enemy_provs = no
+						prioritize_location = 5192
+						division = "name = \"Mage Hunters\" division_template = \"Mageseeker Followers\" start_experience_factor = 0.2 start_equipment_factor = 0.85"
+					}
+				}
+				random_owned_state = {
+					prioritize = { 227 }
+					limit = {
+						is_controlled_by = PREV
+					}
+					create_unit = {
+						owner = PREV
+						count = 4
+						allow_spawning_on_enemy_provs = no
+						prioritize_location = 7948
+						division = "name = \"Mage Hunters\" division_template = \"Mageseeker Followers\" start_experience_factor = 0.2 start_equipment_factor = 0.85"
+					}
+				}
+				random_owned_state = {
+					prioritize = { 227 }
+					limit = {
+						is_controlled_by = PREV
+					}
+					create_unit = {
+						owner = PREV
+						count = 4
+						allow_spawning_on_enemy_provs = no
+						prioritize_location = 988
+						division = "name = \"Mage Hunters\" division_template = \"Mageseeker Followers\" start_experience_factor = 0.2 start_equipment_factor = 0.85"
+					}
+				}
+				random_owned_state = {
+					prioritize = { 223 }
+					limit = {
+						is_controlled_by = PREV
+					}
+					create_unit = {
+						owner = PREV
+						count = 4
+						allow_spawning_on_enemy_provs = no
+						prioritize_location = 4580
+						division = "name = \"Mage Hunters\" division_template = \"Mageseeker Followers\" start_experience_factor = 0.2 start_equipment_factor = 0.85"
+					}
+				}
+				random_owned_state = {
+					prioritize = { 224 }
+					limit = {
+						is_controlled_by = PREV
+					}
+					create_unit = {
+						owner = PREV
+						count = 4
+						allow_spawning_on_enemy_provs = no
+						prioritize_location = 2005
+						division = "name = \"Mage Hunters\" division_template = \"Mageseeker Followers\" start_experience_factor = 0.2 start_equipment_factor = 0.85"
+					}
+				}
+				random_owned_state = {
+					prioritize = { 224 }
+					limit = {
+						is_controlled_by = PREV
+					}
+					create_unit = {
+						owner = PREV
+						count = 4
+						allow_spawning_on_enemy_provs = no
+						prioritize_location = 7760
+						division = "name = \"Mage Hunters\" division_template = \"Mageseeker Followers\" start_experience_factor = 0.2 start_equipment_factor = 0.85"
+					}
+				}
+				random_owned_state = {
+					prioritize = { 224 }
+					limit = {
+						is_controlled_by = PREV
+					}
+					create_unit = {
+						owner = PREV
+						count = 4
+						allow_spawning_on_enemy_provs = no
+						prioritize_location = 4011
+						division = "name = \"Mage Hunters\" division_template = \"Mageseeker Followers\" start_experience_factor = 0.2 start_equipment_factor = 0.85"
+					}
+				}
+				random_owned_state = {
+					prioritize = { 224 }
+					limit = {
+						is_controlled_by = PREV
+					}
+					create_unit = {
+						owner = PREV
+						count = 4
+						allow_spawning_on_enemy_provs = no
+						prioritize_location = 1227
+						division = "name = \"Mage Hunters\" division_template = \"Mageseeker Followers\" start_experience_factor = 0.2 start_equipment_factor = 0.85"
+					}
+				}
+			}
+		}
+	}
+	
+	#Pursue The Experiments
+	focus = {
+		id = DEM_pursue_the_experiments
+		icon = GFX_goal_tfv_generic_tech_sharing
+		x = 0
+		y = 1
+		relative_position_id = DEM_weaponize_the_sigil
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_FRA_POLITICAL_VIOLENCE
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = DEM_weaponize_the_sigil  }
+		available = {
+			NOT = {
+				has_idea = low_mageseeker_inf
+			}
+			NOT = {
+				has_country_flag = freeEffectsMageseeker
+			}
+			NOT = {
+				has_country_flag = noExperiments
+			}
+		}
+		completion_reward = {
+			set_country_flag = supply_experiments	
+			custom_effect_tooltip = DEM_supply_experiments
+			add_political_power = -50
+		}
+	}
+	
+	#Unleash The Horrors
+	focus = {
+		id = DEM_unleash_the_horrors
+		icon = GFX_focus_research2
+		x = 0
+		y = 1
+		relative_position_id = DEM_pursue_the_experiments
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = DEM_pursue_the_experiments  }
+		available = {
+			NOT = {
+				has_idea = low_mageseeker_inf
+			}
+			NOT = {
+				has_country_flag = freeEffectsMageseeker
+			}
+			NOT = {
+				has_country_flag = noExperiments
+			}
+		}
+		completion_reward = {
+			add_political_power = -50
+			custom_effect_tooltip = DEM_horrorsOOB
+			hidden_effect = {
+				DEM = {
+					#load_oob = "DEM_1Monster"
+					if = {
+						limit = {
+							NOT = {
+								has_country_flag = created_division_demacian_monster
+							}
+						}
+						set_country_flag = created_division_demacian_monster
+						division_template = {
+							name = "Demacian Monster"
+							is_locked = yes
+							force_allow_recruiting = no
+							
+							regiments = {
+								light_sp_artillery_brigade = { x = 0 y = 0 }
+								light_sp_artillery_brigade = { x = 0 y = 1 }
+								light_sp_artillery_brigade = { x = 0 y = 2 }
+								light_sp_artillery_brigade = { x = 0 y = 3 }
+								light_sp_artillery_brigade = { x = 0 y = 4 }
+								motorized = { x = 1 y = 0 }
+								motorized = { x = 1 y = 1 }
+								motorized = { x = 1 y = 2 }
+								motorized = { x = 1 y = 3 }
+							}
+							support = {
+								engineer = { x = 0 y = 0 }
+								mot_recon = { x = 0 y = 1 }
+								signal_company = { x = 0 y = 2 }
+							}
+							
+						}
+					}
+					random_owned_state = {
+						prioritize = { 214 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 7632
+							division = "name = \"Lab Horror\" division_template = \"Demacian Monster\" start_experience_factor = 0.4 start_equipment_factor = 0.10"
+						}
+					}
+				}
+			}
+			
+		}
+	}
+	
+	#True Demacian Monsters
+	focus = {
+		id = DEM_true_demacian_monsters
+		icon = GFX_DEM_true_demacian_monsters-262043
+		x = 7
+		y = 17
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = DEM_unleash_the_horrors  }
+		available = {
+			NOT = {
+				has_idea = low_mageseeker_inf
+			}
+			NOT = {
+				has_country_flag = freeEffectsMageseeker
+			}
+			NOT = {
+				has_country_flag = noExperiments
+			}
+		}
+		completion_reward = {
+			set_country_flag = lab_horrors
+			custom_effect_tooltip = DEM_lab_horrors
+			add_political_power = -50
+		}
+	}
+	
+	#Utilize Our Influence
+	focus = {
+		id = DEM_utilize_our_influence
+		icon = GFX_goal_generic_propaganda
+		x = 1
+		y = 1
+		relative_position_id = DEM_the_ascendency_of_eldred
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = DEM_the_ascendency_of_eldred  }
+		bypass = {
+			has_country_flag = freeEffectsMageseeker
+		}
+		bypass_effect = {
+			remove_ideas = turmoil_nation
+			hidden_effect = {	
+				remove_ideas = turmoil_nation2
+				remove_ideas = turmoil_nation3
+			}
+		}
+		completion_reward = {
+			add_political_power = 100
+			custom_effect_tooltip = DEM_subMageInf5
+			add_to_variable = { mageseeker_influence = -5 }
+			remove_ideas = turmoil_nation
+			hidden_effect = {	
+				remove_ideas = turmoil_nation2
+				remove_ideas = turmoil_nation3
+			}
+		}
+	}
+	
+	#Military Oversight
+	focus = {
+		id = DEM_military_oversight
+		icon = GFX_goal_generic_forceful_treaty
+		x = 0
+		y = 1
+		relative_position_id = DEM_utilize_our_influence
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = DEM_utilize_our_influence  }
+		available = {
+			NOT = {
+				has_idea = low_mageseeker_inf
+			}
+			NOT = {
+				has_country_flag = freeEffectsMageseeker
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = DEM_militaryOversight
+			set_country_flag = milOversight
+		}
+	}
+	
+	#Infiltrate The Enemy
+	focus = {
+		id = DEM_infiltrate_the_enemy
+		icon = GFX_focus_prc_infiltration
+		x = 0
+		y = 1
+		relative_position_id = DEM_military_oversight
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = DEM_military_oversight  }
+		available = {
+			NOT = {
+				has_idea = low_mageseeker_inf
+			}
+			NOT = {
+				has_country_flag = freeEffectsMageseeker
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = DEM_subMageInf5
+			add_to_variable = { mageseeker_influence = -5 }
+			MRE = {
+				add_ideas = enemy_infiltrated
+			}
+		}
+	}
+	
+	#Total Annihilation
+	focus = {
+		id = DEM_total_annihilation
+		icon = GFX_goal_generic_CAS
+		x = 0
+		y = 1
+		relative_position_id = DEM_infiltrate_the_enemy
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = DEM_infiltrate_the_enemy  }
+		available = {
+			NOT = {
+				has_idea = low_mageseeker_inf
+			}
+			NOT = {
+				has_country_flag = freeEffectsMageseeker
+			}
+			MRE = {
+				surrender_progress > 0.5
+			}
+		}
+		bypass = {
+			NOT = {
+				has_idea = low_mageseeker_inf
+			}
+			NOT = {
+				has_country_flag = freeEffectsMageseeker
+			}
+			NOT = {
+				has_war_with = MRE
+			}
+			is_puppet = no
+			NOT = { has_country_flag = noFighting }
+		}
+		completion_reward = {
+			MRE = {
+				add_war_support = -0.1
+				every_controlled_state = { 
+					add_manpower = -500000
+				}
+			}
+		}
+	}
+	
+	#Dominance Of The Mageseekers
+	focus = {
+		id = DEM_dominance_of_the_mageseekers
+		icon = GFX_DEM_dominance_of_the_mageseekers-262135
+		x = 0
+		y = 1
+		relative_position_id = DEM_total_annihilation
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 4 }
+		prerequisite = { focus = DEM_total_annihilation  }
+		available = {
+			has_idea = high_mageseeker_inf
+			NOT = {
+				has_country_flag = freeEffectsMageseeker
+			}
+			MRE = {
+				OR = {
+					exists = no
+					has_capitulated = yes
+					is_subject_of = DEM
+				}
+			}
+		}
+		completion_reward = {
+			remove_ideas = systemBroken
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = MRE
+						state = 222
+						state = 220
+						state = 221
+						state = 217
+						state = 219
+						state = 216
+						state = 218
+						state = 233
+						state = 232
+						state = 234
+						state = 230
+					}
+				}
+				add_core_of = ROOT
+			}
+			if = {
+				limit = {
+					MRE = {
+						is_subject_of = DEM
+					}
+				}
+				DEM = {
+					annex_country = {
+						target = MRE
+						transfer_troops = no
+					}
+				}
+			}
+			custom_effect_tooltip = DEM_addMageInf10
+			add_to_variable = { mageseeker_influence = 10 }
+			add_political_power = 150
+			if = {
+				limit = { has_country_flag = revengeNoxus }
+				create_wargoal = {
+					type = annex_everything
+					target = NOX
+				}
+			}
+		}
+	}
+	
+	#Take Back Control
+	focus = {
+		id = DEM_take_back_control
+		icon = GFX_focus_generic_monarchy_1
+		x = 1
+		y = 1
+		relative_position_id = DEM_themageseekers
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = DEM_themageseekers  }
+		mutually_exclusive = { focus = DEM_promote_the_order  }
+		available = {
+			DEM = {
+				has_idea = low_mageseeker_inf 
+			}
+		}
+		completion_reward = {
+			add_stability = 0.1
+			custom_effect_tooltip = DEM_subMageInf15
+			add_to_variable = { mageseeker_influence = -15 }
+			
+		}
+	}
+	
+	#Royal Restructuring
+	focus = {
+		id = DEM_royal_restructuring
+		icon = GFX_focus_rom_royal_dictatorship
+		x = 6
+		y = 1
+		relative_position_id = DEM_take_back_control
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = DEM_take_back_control focus = DEM_mending_the_rift  }
+		completion_reward = {
+			add_political_power = 150
+			deactivate_advisor = Mhesbeth
+			custom_effect_tooltip = DEM_subMageInf10
+			add_to_variable = { mageseeker_influence = -10 }
+		}
+	}
+	
+	#Strong-arm The Order For Good
+	focus = {
+		id = DEM_strongarm_the_order_for_good
+		icon = GFX_focus_generic_support_the_left_right
+		x = 0
+		y = 1
+		relative_position_id = DEM_royal_restructuring
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = DEM_royal_restructuring  }
+		completion_reward = {
+			add_stability = -0.1
+			custom_effect_tooltip = DEM_subMageInf15
+			add_to_variable = { mageseeker_influence = -15 }
+			add_ideas = systemBroken
+			remove_ideas = turmoil_nation
+			hidden_effect = {	
+				remove_ideas = turmoil_nation2
+				remove_ideas = turmoil_nation3
+			}
+			
+		}
+	}
+	
+	#Higher Standards
+	focus = {
+		id = DEM_higher_standards
+		icon = GFX_goal_tfv_sever_ties_with_uk
+		x = 1
+		y = 1
+		relative_position_id = DEM_take_back_control
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = DEM_take_back_control  }
+		completion_reward = {
+			custom_effect_tooltip = DEM_subMageInf10
+			add_to_variable = { mageseeker_influence = -10 }
+			custom_effect_tooltip = DEM_doubledEffects
+			set_country_flag = doubledEffects
+		}
+	}
+	
+	#Banish Those With The Sigil
+	focus = {
+		id = DEM_banish_those_with_the_sigil
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 0
+		y = 1
+		relative_position_id = DEM_higher_standards
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = DEM_higher_standards  }
+		available = {
+			has_war_with = MRE
+		}
+		completion_reward = {
+			custom_effect_tooltip = DEM_subMageInf10
+			add_to_variable = { mageseeker_influence = -10 }
+			custom_effect_tooltip = DEM_ExiledOOB
+			hidden_effect = {
+				# DEM = { load_oob = "DEM_Exiled" }
+				MRE = {
+					random_owned_state = {
+						prioritize = { 216 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						add_state_modifier = {
+							modifier = {
+								local_supplies = 1.0
+							}
+						}
+						create_unit = {
+							owner = DEM
+							count = 1
+							allow_spawning_on_enemy_provs = yes
+							prioritize_location = 2769
+							division = "name = \"Mage Hunters\" division_template = \"Mageseeker Followers\" start_experience_factor = 0.2 start_equipment_factor = 0.85"
+						}
+						create_unit = {
+							owner = DEM
+							count = 1
+							allow_spawning_on_enemy_provs = yes
+							prioritize_location = 7166
+							division = "name = \"Mage Hunters\" division_template = \"Mageseeker Followers\" start_experience_factor = 0.2 start_equipment_factor = 0.85"
+						}
+						create_unit = {
+							owner = DEM
+							count = 1
+							allow_spawning_on_enemy_provs = yes
+							prioritize_location = 739
+							division = "name = \"Mage Hunters\" division_template = \"Mageseeker Followers\" start_experience_factor = 0.2 start_equipment_factor = 0.85"
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	#Mending The Rift
+	focus = {
+		id = DEM_mending_the_rift
+		icon = GFX_goal_generic_major_alliance
+		x = 0
+		y = 1
+		relative_position_id = DEM_the_question_of_sylas
+		cost = 8
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = unlock_by_event
+				always = no
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		bypass = {
+			any_country = {
+				has_character = sylas
+			}
+			MRE = {
+				NOT = {
+					has_country_flag = noFighting
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = DEM_subMageInf15
+			add_to_variable = { mageseeker_influence = -15 }
+			for_each_scope_loop = {
+				array = global.rebelStates
+				tooltip = "Rebel States:"
+				add_compliance = 50
+				add_resistance = -50
+			}
+		}
+		prerequisite = { focus = DEM_the_question_of_sylas  }
+		mutually_exclusive = { focus = DEM_fordemacia  } mutually_exclusive = { focus = MRE_forallmages  }
+	}
+
+	#Downfall Of The Mageseekers
+	focus = {
+		id = DEM_downfall_of_the_mageseekers
+		icon = GFX_DEM_downfall_of_the_mageseekers-59
+		x = -1
+		y = 8
+		relative_position_id = DEM_mending_the_rift
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { 
+			focus = DEM_strongarm_the_order_for_good
+			focus = DEM_banish_those_with_the_sigil
+			focus = DEM_utilize_our_influence
+		}
+		available = {
+			NOT = {
+				has_idea = high_mageseeker_inf
+			}
+			NOT = {
+				has_completed_focus = DEM_dominance_of_the_mageseekers
+			}
+			custom_trigger_tooltip = {
+				tooltip = DEM_downfallNote
+				check_variable = { mageseeker_influence < 25 }
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					has_character = eldred
+				}
+				eldred = {
+					remove_country_leader_role = {
+						ideology = sympathizers
+					}
+				}
+			}
+			remove_ideas = {
+				mageseeker_eldred
+			}
+			add_ideas = {
+				better_state
+			}
+			custom_effect_tooltip = DEM_freeEffects
+			set_country_flag = freeEffectsMageseeker
+			remove_ideas = systemBroken
+			clr_country_flag = MageInfStab
+			if = {
+				limit = {
+					has_completed_focus = DEM_promote_the_order
+				}
+				deactivate_advisor = Mhesbeth
+			}
+		}
+	}
+	
+	#Reconcile With Lux
+	focus = {
+		id = DEM_reconcile_with_lux
+		icon = GFX_DEM_reconcile_with_lux-537847
+		x = -3
+		y = 1
+		relative_position_id = DEM_downfall_of_the_mageseekers
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = { factor = 3 }
+		available = {
+			has_character = luxx
+			NOT = {
+				has_global_flag = luxDead
+			}
+		}
+		prerequisite = { focus = DEM_downfall_of_the_mageseekers  }
+		completion_reward = {
+			add_war_support = 0.1
+			set_country_flag = luxReconciled
+			clr_global_flag = luxJailed
+			custom_effect_tooltip = DEM_luxReconciled
+			add_popularity = {
+				ideology = mages
+				popularity = 0.15
+			}
+			MRE = {
+				remove_ideas = luxAidEscape
+				remove_ideas = luxMaintainTunnels
+				clr_country_flag = noDemons
+				remove_ideas = noDemons
+			}
+		}
+	}
+	
+	#Call on The Colossus
+	focus = {
+		id = DEM_call_on_the_colossus
+		icon = GFX_DEM_call_on_the_colossus-537840
+		x = 0
+		y = 1
+		relative_position_id = DEM_reconcile_with_lux
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = DEM_reconcile_with_lux  }
+		completion_reward = {
+			custom_effect_tooltip = DEM_galio_call_preview_tt
+			hidden_effect = {	
+				DEM = {
+					#load_oob = "DEM_Galio"
+					if = {
+						limit = {
+							NOT = {
+								has_country_flag = created_division_stone_protector
+							}
+						}
+						set_country_flag = created_division_stone_protector
+						division_template = {
+							name = "Stone Protector"
+							override_model = DEM_galio_champion_entity
+							division_cap = 1
+							is_locked = yes
+							force_allow_recruiting = yes
+							
+							regiments = {
+								heavy_armor = { x = 0 y = 0 }
+								heavy_armor = { x = 0 y = 1 }
+								heavy_armor = { x = 0 y = 2 }
+								heavy_armor = { x = 0 y = 3 }
+								heavy_armor = { x = 0 y = 4 }
+								mechanized = { x = 1 y = 0 }
+								mechanized = { x = 1 y = 1 }
+								mechanized = { x = 1 y = 2 }
+								mechanized = { x = 1 y = 3 }
+								mechanized = { x = 1 y = 4 }
+								mechanized = { x = 2 y = 0 }
+								mechanized = { x = 2 y = 1 }
+								mechanized = { x = 2 y = 2 } 
+							}
+							support = {
+								engineer = { x = 0 y = 0 }
+								maintenance_company = { x = 0 y = 1 }
+								mot_recon = { x = 0 y = 2 }
+								logistics_company = { x = 0 y = 3 }
+							}
+							
+						}
+						set_division_template_cap = { division_template = "Stone Protector" division_cap = 1 }
+					}
+					set_country_flag = DEM_galio_call_pending
+					random_owned_state = {
+						prioritize = { 223 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 561
+							division = "name = \"Galio\" division_template = \"Stone Protector\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+						}
+						PREV = {
+							set_country_flag = DEM_galio_active
+							clr_country_flag = DEM_galio_call_pending
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = mechanized_equipment
+					amount = 150
+				}
+				add_equipment_to_stockpile = {
+					type = heavy_tank_equipment_1
+					amount = 300
+				}
+			}
+			if = {
+				limit = { has_country_flag = DEM_galio_call_pending }
+				custom_effect_tooltip = DEM_galio_call_pending_tt
+			}
+		}
+	}
+	
+	#Enter Negotiations
+	focus = {
+		id = DEM_enter_negotiations
+		icon = GFX_focus_generic_treaty
+		x = -1
+		y = 1
+		relative_position_id = DEM_downfall_of_the_mageseekers
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { 
+			factor = 2
+			modifier = {
+				factor = 2
+				is_historical_focus_on = yes
+			}
+			modifier = {
+				factor = 2
+				has_idea = systemBroken
+			}
+		}
+		prerequisite = { focus = DEM_downfall_of_the_mageseekers  }
+		mutually_exclusive = { focus = DEM_demacian_might_till_the_end  }
+		bypass = {
+			has_completed_focus = DEM_mending_the_rift
+		}
+		completion_reward = {
+			custom_effect_tooltip = DEM_MRE_peaceTreaty
+			DEM = {
+				activate_mission = DEM_peaceTreaty
+			}
+			MRE = {
+				activate_mission = DEM_peaceTreaty
+			}
+			add_political_power = -100
+			custom_effect_tooltip = DEM_stabilityProg
+			add_stability = surrender_progress
+			custom_effect_tooltip = DEM_offerState
+			MRE = {
+				random_controlled_state = {
+					transfer_state_to = DEM
+					set_demilitarized_zone = yes
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = DEM_MRE_civil_war_trigger
+				}
+				remove_civil_war_target = MRE
+			}
+		}
+	}
+	
+	#Grant Concessions
+	focus = {
+		id = DEM_grant_concessions
+		icon = GFX_focus_generic_concessions
+		x = 0
+		y = 1
+		relative_position_id = DEM_enter_negotiations
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_FRA_POLITICAL_VIOLENCE
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = DEM_enter_negotiations  }
+		available = {
+			MRE = {
+				surrender_progress > 0.5
+			}
+		}
+		bypass = {
+			OR = {
+				has_completed_focus = DEM_mending_the_rift
+				AND = {
+					NOT = {
+						has_war_with = MRE
+					}
+					is_puppet = no
+					NOT = { has_country_flag = noFighting }
+				}
+			}
+		}
+		completion_reward = {
+			hidden_effect = {
+				DEM = {
+					add_days_mission_timeout  = {
+						mission = DEM_peaceTreaty
+						days = -50
+					}
+				}
+				MRE = {
+					add_days_mission_timeout  = {
+						mission = DEM_peaceTreaty
+						days = -50
+					}
+				}
+			}
+			custom_effect_tooltip = DEM_MRE_lower50Days
+			add_stability = -0.1
+			add_war_support = -0.1
+			custom_effect_tooltip = DEM_offerState
+			MRE = {
+				random_controlled_state = {
+					transfer_state_to = DEM
+					set_demilitarized_zone = yes
+				}
+			}
+			custom_effect_tooltip = DEM_terbisa
+			set_country_flag = terbisa
+		}
+		bypass_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_completed_focus = DEM_mending_the_rift
+					}
+					NOT = {
+						has_government = mages
+					}
+					NOT = {
+						has_country_leader = {
+							character = luxx
+							ruling_only = yes
+						}
+					}
+				}
+				custom_effect_tooltip = DEM_terbisa
+				set_country_flag = terbisa
+			}
+		}
+	}
+	
+	#Demacian Might Till The End
+	focus = {
+		id = DEM_demacian_might_till_the_end
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 1
+		relative_position_id = DEM_downfall_of_the_mageseekers
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = DEM_downfall_of_the_mageseekers  }
+		mutually_exclusive = { focus = DEM_enter_negotiations  }
+		completion_reward = {
+			MRE = {
+				add_war_support = -0.2
+			}
+			custom_effect_tooltip = DEM_DmightOOB
+			hidden_effect = {	
+				DEM = {
+					#load_oob = "DEM_Graymark_In_Home"
+					if = {
+						limit = {
+							NOT = {
+								has_country_flag = created_division_demacian_elites
+							}
+						}
+						set_country_flag = created_division_demacian_elites
+						division_template = {
+							name = "Demacian Elites"
+							is_locked = yes
+							force_allow_recruiting = yes
+							
+							regiments = {
+								infantry = { x = 0 y = 0 }
+								infantry = { x = 0 y = 1 }
+								infantry = { x = 0 y = 2 }
+								infantry = { x = 1 y = 0 }
+								infantry = { x = 1 y = 1 }
+								infantry = { x = 1 y = 2 }
+								infantry = { x = 2 y = 0 }
+								infantry = { x = 2 y = 1 }
+								infantry = { x = 2 y = 2 }
+								infantry = { x = 2 y = 3 }
+								artillery_brigade = { x = 3 y = 0 }
+								artillery_brigade = { x = 3 y = 1 }
+								
+							}
+							support = {
+								engineer = { x = 0 y = 0 }
+							}
+							
+						}
+					}
+					random_owned_state = {
+						prioritize = { 215 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 2875
+							division = "name = \"Elite Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 213 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 2322
+							division = "name = \"Elite Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 212 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 143
+							division = "name = \"Elite Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 214 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 7632
+							division = "name = \"Elite Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 229 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = PREV
+							count = 1
+							allow_spawning_on_enemy_provs = no
+							prioritize_location = 3393
+							division = "name = \"Elite Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	#Strike At Their Heart
+	focus = {
+		id = DEM_strike_at_their_heart
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 0
+		y = 1
+		relative_position_id = DEM_demacian_might_till_the_end
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = { factor = 2 }
+		prerequisite = { focus = DEM_demacian_might_till_the_end  }
+		available = {
+			MRE = {
+				surrender_progress > 0.5
+			}
+		}
+		bypass = {
+			NOT = {
+				has_war_with = MRE
+			}
+			is_puppet = no
+			NOT = { has_country_flag = noFighting }
+		}
+		completion_reward = {
+			custom_effect_tooltip = DEM_infOOB
+			hidden_effect = {
+				#load_oob = "DEM_Infiltrators"
+				if = {
+					limit = {
+						NOT = {
+							has_country_flag = created_division_demacian_elites
+						}
+					}
+					set_country_flag = created_division_demacian_elites
+					division_template = {
+						name = "Demacian Elites"
+						is_locked = yes
+						force_allow_recruiting = yes
+						
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+							infantry = { x = 2 y = 3 }
+							artillery_brigade = { x = 3 y = 0 }
+							artillery_brigade = { x = 3 y = 1 }
+							
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+						}
+						
+					}
+				}
+				MRE = {
+					random_owned_state = {
+						prioritize = { 216 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = DEM
+							count = 1
+							allow_spawning_on_enemy_provs = yes
+							prioritize_location = 8
+							division = "name = \"Elite Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 218 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = DEM
+							count = 1
+							allow_spawning_on_enemy_provs = yes
+							prioritize_location = 2023
+							division = "name = \"Elite Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 219 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = DEM
+							count = 1
+							allow_spawning_on_enemy_provs = yes
+							prioritize_location = 7329
+							division = "name = \"Elite Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 217 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = DEM
+							count = 1
+							allow_spawning_on_enemy_provs = yes
+							prioritize_location = 7231
+							division = "name = \"Elite Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+					random_owned_state = {
+						prioritize = { 217 }
+						limit = {
+							is_controlled_by = PREV
+						}
+						create_unit = {
+							owner = DEM
+							count = 1
+							allow_spawning_on_enemy_provs = yes
+							prioritize_location = 1566
+							division = "name = \"Elite Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+						}
+					}
+				}
+			}
+			add_ideas = infiltrators
+		}
+	}
+	
+	#A More Free Demacia
+	focus = {
+		id = DEM_a_more_free_demacia
+		icon = GFX_focus_TUR_reform_the_balkan_pact
+		x = -1
+		y = 1
+		relative_position_id = DEM_strike_at_their_heart
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = DEM_strike_at_their_heart  focus = DEM_grant_concessions  }
+		available = {
+			NOT = {
+				has_war_with = MRE
+			}
+			226 = {
+				OR = {
+					is_owned_by = ROOT
+					is_owned_by = MRE
+				}
+			}
+			NOT = { has_active_mission = DEM_peaceTreaty }
+		}
+		completion_reward = {
+			add_stability = 0.15
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = MRE
+						state = 222
+						state = 220
+						state = 221
+						state = 217
+						state = 219
+						state = 216
+						state = 218
+						state = 233
+						state = 232
+						state = 234
+						state = 230
+					}
+				}
+				add_core_of = ROOT
+			}
+			annex_country = {
+				target = MRE
+				transfer_troops = no
+			}
+			every_state = {
+				limit = {
+					OWNER = {
+						OR = {
+							tag = ROOT
+							tag = MRE
+						}
+					}
+					OR = {
+						is_core_of = MRE
+						state = 222
+						state = 220
+						state = 221
+						state = 217
+						state = 219
+						state = 216
+						state = 218
+						state = 233
+						state = 232
+						state = 234
+						state = 230
+					}
+				}
+				add_manpower = 250000
+			}
+			if = {
+				limit = { has_country_flag = revengeNoxus }
+				create_wargoal = {
+					type = annex_everything
+					target = NOX
+				}
+			}
+			if = {
+				limit = { has_country_flag = terbisa }
+				every_state = {
+					limit = {
+						OWNER = {
+							OR = {
+								tag = DEM
+								tag = MRE
+							}
+						}
+						OR = {
+							state = 226
+						}
+					}
+					add_core_of = TRB
+					transfer_state_to = TRB
+				}
+				MRE = {
+					set_temp_variable = {
+						from_country = THIS
+					}
+					transfer_navy = {
+						target = DEM
+					}
+					send_equipment_fraction = {
+						value = 1
+						target = TRB
+					}
+					every_core_state = {
+						add_core_of = DEM
+						remove_core_of = MRE
+					}
+					every_character = {
+						set_temp_variable = {
+							this_character = THIS
+						}
+						TRB = {
+							set_temp_variable = {
+								new_country = THIS
+							}
+							var:from_country = {
+								var:this_character = {
+									set_nationality = var:new_country
+								}
+							}
+							var:new_country = {
+								if = {
+									limit = {
+										var:this_character = {
+											can_be_country_leader = yes
+										}
+									}
+									var:this_character = {
+										promote_character = yes
+									}
+								}
+							}
+						}
+					}
+				}
+				TRB = {
+					inherit_technology = MRE
+					custom_effect_tooltip = MRE
+					change_tag_from = MRE
+				}
+				DEM = {
+					if = {
+						limit = {
+							has_character = luxx
+							NOT = {
+								has_country_leader = {
+									character = luxx
+									ruling_only = yes
+								}
+							}
+							has_completed_focus = DEM_reconcile_with_lux
+						}
+						luxx = {
+							set_nationality = TRB
+						}
+					}
+				}
+				if = {
+					limit = {
+						TRB = {
+							has_character = luxx
+						}
+					}
+					TRB = {
+						luxx = {
+							if = {
+								limit = {
+									can_be_country_leader = no
+								}
+								add_country_leader_role = {
+									country_leader = {
+										ideology = sympathizers
+										traits = { mage_of_light }
+									}
+								}
+								add_country_leader_role = {
+									country_leader = {
+										ideology = illuminators
+										traits = { mage_of_light }
+									}
+								}
+							}
+							promote_character = sympathizers
+							promote_character = illuminators
+						}
+						set_country_leader_description = {
+							ideology = royalist
+							desc = POLITICS_LUX_DESC
+						}
+						set_country_leader_description = {
+							ideology = mages
+							desc = POLITICS_LUX_DESC
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						TRB = {
+							has_character = sylas
+						}
+					}
+					TRB = {
+						sylas = {
+							if = {
+								limit = {
+									can_be_country_leader = no
+								}
+								add_country_leader_role = {
+									country_leader = {
+										ideology = sympathizers
+										traits = {
+											the_unshackled
+										}
+									}
+								}
+								add_country_leader_role = {
+									country_leader = {
+										ideology = unshackled
+										traits = {
+											the_unshackled
+										}
+									}
+								}
+							}
+							promote_character = sympathizers
+							promote_character = unshackled
+						}
+					}
+				}
+				DEM = {
+					puppet = TRB
+				}
+			}
+			
+		}
+	}
+	
+	#A New Demacia
+	focus = {
+		id = DEM_a_new_demacia
+		icon = GFX_DEM_a_new_demacia-537848
+		x = -4
+		y = 1
+		relative_position_id = MRE_we_stand_united
+		allow_branch = {
+			tag = DEM
+		}
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = MRE_we_stand_united  focus = MRE_total_victory   focus = DEM_dominance_of_the_mageseekers  focus = DEM_a_more_free_demacia  }
+		available = {
+			215 = {
+				is_fully_controlled_by = ROOT
+			}
+		}
+		completion_reward = {
+			add_ideas = {
+				aNewDemacia
+			}
+			set_capital = {state = 215}
+		}
+	}
+	
+	#Striking the Freljord
+	focus = {
+		id = DEM_strike_freljord
+		icon = GFX_DEM_attack_freljord
+		x = -3
+		y = 1
+		relative_position_id = DEM_a_new_demacia
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION
+		}
+		ai_will_do = { 
+			factor = 0.01
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+			modifier = {
+				has_war = yes
+				all_enemy_country = {
+					NOT = {
+						is_freljord_country = yes
+					}
+				}
+				factor = 0
+			}
+			modifier = {
+				has_war = yes
+				any_enemy_country = {
+					is_freljord_country = yes
+				}
+				add = 1
+			}
+		}
+		prerequisite = { focus = DEM_a_new_demacia }
+		available = {
+			is_subject = no
+			any_other_country = {
+				is_freljord_country = yes
+				NOT = {
+					is_subject_of = ROOT
+				}
+			}
+		}
+		completion_reward = {
+			every_other_country = {
+				limit = {
+					is_freljord_country = yes
+					NOT = {
+						is_subject_of = ROOT
+					}
+				}
+				ROOT = {
+					create_wargoal = {
+						type = puppet_wargoal_focus
+						target = PREV
+					}
+				}
+			}
+		}
+		will_lead_to_war_with = AVA
+		will_lead_to_war_with = WIN
+		will_lead_to_war_with = FRO
+		will_lead_to_war_with = URS
+	}
+	
+	#Striking the beaches
+	focus = {
+		id = DEM_strike_beaches
+		icon = GFX_DEM_attack_beaches
+		x = -1
+		y = 2
+		relative_position_id = DEM_a_new_demacia
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION
+		}
+		ai_will_do = { 
+			factor = 0.01
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+			modifier = {
+				has_war = yes
+				all_enemy_country = {
+					NOT = {
+						original_tag = CQI
+						original_tag = AUR
+						original_tag = STO
+						original_tag = TRB
+						original_tag = PLY
+						original_tag = MRE
+						original_tag = DEM
+					}
+				}
+				factor = 0
+			}
+			modifier = {
+				has_war = yes
+				any_enemy_country = {
+					OR = {
+						original_tag = CQI
+						original_tag = AUR
+						original_tag = STO
+						original_tag = TRB
+						original_tag = PLY
+						original_tag = MRE
+						original_tag = DEM
+					}
+				}
+				add = 1
+			}
+		}
+		prerequisite = { focus = DEM_a_new_demacia }
+		available = {
+			is_subject = no
+			any_other_country = {
+				OR = {
+					original_tag = CQI
+					original_tag = AUR
+					original_tag = STO
+					original_tag = TRB
+					original_tag = PLY
+					original_tag = MRE
+					original_tag = DEM
+				}
+				NOT = {
+					is_subject_of = ROOT
+				}
+			}
+		}
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = TRB
+						is_core_of = PLY
+						is_core_of = MRE
+						is_core_of = DEM
+					}
+				}
+				add_claim_by = ROOT
+			}
+			every_other_country = {
+				display_individual_scopes = yes
+				limit = {
+					OR = {
+						original_tag = CQI
+						original_tag = AUR
+						original_tag = STO
+						original_tag = TRB
+						original_tag = PLY
+						original_tag = MRE
+						original_tag = DEM
+					}
+					NOT = {
+						is_subject_of = ROOT
+					}
+				}
+				ROOT = {
+					if = {
+						limit = {
+							PREV = {
+								OR = {
+									original_tag = TRB
+									original_tag = PLY
+									original_tag = MRE
+									original_tag = DEM
+								}
+							}
+						}
+						create_wargoal = {
+							type = annex_everything
+							target = PREV
+						}
+					}
+					else = {
+						create_wargoal = {
+							type = puppet_wargoal_focus
+							target = PREV
+						}
+					}
+				}
+			}
+		}
+		will_lead_to_war_with = CQI
+		will_lead_to_war_with = AUR
+		will_lead_to_war_with = STO
+		will_lead_to_war_with = TRB
+		will_lead_to_war_with = PLY
+		will_lead_to_war_with = MRE
+		will_lead_to_war_with = DEM
+	}
+	
+	#Striking the center
+	focus = {
+		id = DEM_strike_center
+		icon = GFX_DEM_attack_center
+		x = 1
+		y = 2
+		relative_position_id = DEM_a_new_demacia
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION
+		}
+		ai_will_do = { 
+			factor = 0.01
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+			modifier = {
+				has_war = yes
+				all_enemy_country = {
+					NOT = {
+						original_tag = SKA
+						original_tag = NOC
+						original_tag = ARB
+						original_tag = RIJ
+						original_tag = KLS
+						original_tag = VAR
+						original_tag = TGC
+						original_tag = TOK
+						original_tag = BLH
+					}
+				}
+				factor = 0
+			}
+			modifier = {
+				has_war = yes
+				any_enemy_country = {
+					OR = {
+						original_tag = SKA
+						original_tag = NOC
+						original_tag = ARB
+						original_tag = RIJ
+						original_tag = KLS
+						original_tag = VAR
+						original_tag = TGC
+						original_tag = TOK
+						original_tag = BLH
+					}
+				}
+				add = 1
+			}
+		}
+		prerequisite = { focus = DEM_a_new_demacia }
+		available = {
+			is_subject = no
+			any_other_country = {
+				OR = {
+					original_tag = SKA
+					original_tag = NOC
+					original_tag = ARB
+					original_tag = RIJ
+					original_tag = KLS
+					original_tag = VAR
+					original_tag = TGC
+					original_tag = TOK
+					original_tag = BLH
+				}
+				NOT = {
+					is_subject_of = ROOT
+				}
+			}
+		}
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = ARB
+						is_core_of = RIJ
+						is_core_of = KLS
+						is_core_of = BLH
+						is_core_of = NOC
+					}
+				}
+				add_claim_by = ROOT
+			}
+			every_other_country = {
+				display_individual_scopes = yes
+				limit = {
+					OR = {
+						original_tag = SKA
+						original_tag = NOC
+						original_tag = ARB
+						original_tag = RIJ
+						original_tag = KLS
+						original_tag = VAR
+						original_tag = TGC
+						original_tag = TOK
+						original_tag = BLH
+					}
+					NOT = {
+						is_subject_of = ROOT
+					}
+				}
+				ROOT = {
+					if = {
+						limit = {
+							PREV = {
+								OR = {
+									original_tag = ARB
+									original_tag = RIJ
+									original_tag = KLS
+									original_tag = BLH
+									original_tag = NOC
+								}
+							}
+						}
+						create_wargoal = {
+							type = annex_everything
+							target = PREV
+						}
+					}
+					else = {
+						create_wargoal = {
+							type = puppet_wargoal_focus
+							target = PREV
+						}
+					}
+				}
+			}
+		}
+		will_lead_to_war_with = SKA
+		will_lead_to_war_with = NOC
+		will_lead_to_war_with = ARB
+		will_lead_to_war_with = RIJ
+		will_lead_to_war_with = KLS
+		will_lead_to_war_with = VAR
+		will_lead_to_war_with = TGC
+		will_lead_to_war_with = TOK
+		will_lead_to_war_with = BLH
+	}
+	
+	#Striking noxus
+	focus = {
+		id = DEM_strike_noxus
+		icon = GFX_DEM_attack_noxus
+		x = 3
+		y = 1
+		relative_position_id = DEM_a_new_demacia
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION
+		}
+		ai_will_do = { 
+			factor = 0.01
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+			modifier = {
+				has_war = yes
+				all_enemy_country = {
+					NOT = {
+						original_tag = NOX
+						original_tag = WAR
+						original_tag = DEL
+					}
+				}
+				factor = 0
+			}
+			modifier = {
+				has_war = yes
+				any_enemy_country = {
+					OR = {
+						original_tag = NOX
+						original_tag = WAR
+						original_tag = DEL
+					}
+				}
+				add = 1
+			}
+		}
+		prerequisite = { focus = DEM_a_new_demacia }
+		available = {
+			is_subject = no
+			any_other_country = {
+				OR = {
+					original_tag = NOX
+					original_tag = WAR
+					original_tag = DEL
+				}
+				NOT = {
+					is_subject_of = ROOT
+				}
+			}
+		}
+		completion_reward = {
+			every_other_country = {
+				limit = {
+					OR = {
+						original_tag = NOX
+						original_tag = WAR
+						original_tag = DEL
+					}
+					NOT = {
+						is_subject_of = ROOT
+					}
+				}
+				ROOT = {
+					create_wargoal = {
+						type = puppet_wargoal_focus
+						target = PREV
+					}
+				}
+			}
+		}
+		will_lead_to_war_with = NOX
+		will_lead_to_war_with = WAR
+		will_lead_to_war_with = DEL
+	}
+	
+}
