@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Icathia branch reveal prototype</title>
+<style>
+body { background:#17131b; color:#eee1cb; font:18px system-ui; max-width:760px; margin:3rem auto; padding:0 1rem }
+button { font:inherit; padding:.5rem 1rem; cursor:pointer }
+#tree { margin:2rem 0; display:grid; grid-template-columns:1fr 1fr; gap:1rem }
+#root { grid-column:span 2; text-align:center }
+.route { padding:1rem; border:1px solid #554654; min-height:220px }
+.node { position:relative; margin:.7rem 0; padding:.65rem; border:1px solid #786446; background:#272032 }
+.node:not(:first-child)::before { content:''; position:absolute; height:.7rem; width:1px; background:#786446; left:50%; bottom:100% }
+.reveal { position:relative; isolation:isolate }
+#cover { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+</style>
+<h1>Icathia branch reveal prototype</h1>
+<p>Browser simulation of the focus tree and its route event.</p>
+<button id="complete">Complete The Void’s Influence</button>
+<button id="reset">Reset</button>
+<section id="choice" hidden>
+  <h2>The Remnants of a Void World</h2>
+  <button data-route="resist">Resist the Void</button>
+  <button data-route="embrace">Embrace the Void</button>
+</section>
+<p id="status" role="status">The route event has yet to fire.</p>
+<section id="tree">
+  <strong id="root">The Void’s Influence</strong>
+  <section class="route"><strong>Resist the Void</strong><div class="reveal" id="resist"></div></section>
+  <section class="route"><strong>Embrace the Void</strong><div class="reveal" id="embrace"></div></section>
+</section>
+<script>
+const complete = document.querySelector('#complete');
+const choice = document.querySelector('#choice');
+const status = document.querySelector('#status');
+const branches = {
+  resist: ['Resist the Void', 'Icathian recovery', 'Restore Icathia'],
+  embrace: ['Embrace the Void', 'Void Prophet', 'Voidborn Soldiers']
+};
+let frame;
+
+complete.onclick = () => {
+  complete.disabled = true;
+  choice.hidden = false;
+  status.textContent = 'Choose the route in the event.';
+  choice.querySelector('button').focus();
+};
+
+for (const option of choice.querySelectorAll('button')) {
+  option.onclick = () => reveal(option.dataset.route);
+}
+
+function reveal(route) {
+  choice.hidden = true;
+  const area = document.getElementById(route);
+  const [title, ...followUps] = branches[route];
+  status.textContent = title + ' chosen. Revealing consequences.';
+  for (const name of followUps) {
+    const node = document.createElement('div');
+    node.className = 'node';
+    node.textContent = name;
+    node.inert = true;
+    area.append(node);
+  }
+
+  const cover = document.createElement('canvas');
+  cover.id = 'cover';
+  cover.setAttribute('aria-hidden', 'true');
+  const width = cover.width = area.clientWidth;
+  const height = cover.height = area.clientHeight;
+  area.append(cover);
+  const paint = cover.getContext('2d');
+  const start = performance.now();
+  const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1900;
+
+  function burn(now) {
+    const progress = duration ? Math.min(1, (now - start) / duration) : 1;
+    if (progress === 1) {
+      cover.remove();
+      for (const node of area.children) node.inert = false;
+      status.textContent = title + ' follow-up focuses revealed.';
+      return;
+    }
+
+    const front = -22 + (width + 44) * progress;
+    paint.clearRect(0, 0, width, height);
+    paint.fillStyle = '#c6a572';
+    paint.strokeStyle = '#ff811c';
+    paint.lineWidth = 7;
+    paint.shadowColor = '#ff4320';
+    paint.shadowBlur = 14;
+    paint.beginPath();
+    for (let y = 0; y <= height + 4; y += 4) {
+      const x = front + 7 * Math.sin(y / 9 + now / 85) + 4 * Math.sin(y / 3 - now / 48);
+      if (y === 0) paint.moveTo(x, y);
+      else paint.lineTo(x, y);
+    }
+    paint.stroke();
+    paint.shadowBlur = 0;
+    paint.lineTo(width + 25, height + 4);
+    paint.lineTo(width + 25, 0);
+    paint.closePath();
+    paint.fill();
+    frame = requestAnimationFrame(burn);
+  }
+  burn(start);
+}
+
+document.querySelector('#reset').onclick = () => {
+  cancelAnimationFrame(frame);
+  for (const area of document.querySelectorAll('.reveal')) area.replaceChildren();
+  complete.disabled = false;
+  choice.hidden = true;
+  status.textContent = 'The route event has yet to fire.';
+  complete.focus();
+};
+</script>
+</html>

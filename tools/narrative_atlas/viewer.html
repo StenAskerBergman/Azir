@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Runeterra · Narrative atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#242d2a;font:15px/1.5 "Segoe UI",sans-serif}header{background:#163c36;color:#fff;padding:18px 4vw;display:flex;align-items:baseline;gap:22px}header strong{font:26px Georgia,serif}header span,.muted,small{font-size:13px}header span{color:#d4e1d8}.layout{display:grid;grid-template-columns:minmax(230px,25%) 1fr;max-width:1600px;margin:auto}aside{padding:24px 18px;border-right:1px solid #c9cbbf}main{min-width:0;padding:26px clamp(16px,4vw,60px)}h1,h2,h3{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(28px,4vw,48px);margin:10px 0}h2{margin:24px 0 10px}input,select,button{font:inherit;color:inherit}input,select{padding:8px;width:100%;border:1px solid #adb9ad;background:white;border-radius:5px;margin:4px 0 8px}button,summary{cursor:pointer}button{background:#fffdf7;border:1px solid #bdc8bd;border-radius:5px;text-align:left;padding:8px 12px}button:hover,button:focus-visible{background:#e0eee4}button[aria-current=true]{border-color:#287361;background:#e1ede4}small,.muted{color:#52625c;overflow-wrap:anywhere}#results{max-height:66vh;overflow:auto}#results button{display:block;width:100%;margin:4px 0}#results small,.route small{display:block}#trail{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.story{font:18px/1.55 Georgia,serif;max-width:78ch}.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;align-items:start}.card{border-top:3px solid #a68343;background:#fffdf7;padding:14px 16px;min-width:0}.card h3{margin:2px 0 12px;font-size:20px}.route{position:relative;display:block;margin:7px 0 7px 10px;border-left:3px solid #36806e;width:calc(100% - 10px)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospace;background:#edece3;padding:12px}details{margin:10px 0}label{display:block;font-weight:600}.summary{padding:10px 0;border-bottom:1px solid #c9cbbf}.source{overflow-wrap:anywhere}@media(max-width:720px){.layout{display:block}aside{border-bottom:1px solid #bbb}#results{max-height:140px}}
+
+.map{background:#e8ede4;border:1px solid #c3cebf;border-radius:6px;padding:12px 16px;margin:18px 0}.map>summary{font-weight:650}.tree{border-left:2px solid #a7b8a8;padding-left:14px;margin:10px 0 12px 6px}.tree button{margin:3px 0}.tree details{margin:5px 0}.branch-label{font-weight:600;margin-top:10px}.ref{background:transparent;border:1px dashed #9ca99c}.route small{font-weight:400}.tree summary{color:#285548}
+</style>
+<header><strong>Runeterra</strong><span>Narrative atlas · 990 campaign</span></header>
+<div class="layout"><aside><label for="search">Find a storyline</label><input id="search" placeholder="Title, country tag, ID or filename"><label for="kind">Script type</label><select id="kind"><option value="">All types</option></select><small id="count"></small><div id="results"></div><button id="more" hidden>Show more results</button><details><summary>Coverage and timing</summary><p id="scope"></p><p>Follows script references in mod events, focuses, decisions, on-actions and scripted effects. A condition link can open or close a route. Check scopes, flags, other prerequisites and exclusions at its destination.</p><p>Elapsed time adds explicit event delivery delays from your chosen starting point. Player waits, focus completion, decision timers and conditional references can make the elapsed time unknown. See the script for those timers. The atlas does not simulate AI, wars, variable substitutions, or base-game and DLC scripts.</p></details></aside>
+<main><label>Explored timeline</label><nav id="trail" aria-label="Explored timeline"></nav><section id="detail"></section></main></div>
+<script id="dataset" type="application/json">/*ATLAS_DATA*/null</script><script>
+const data=JSON.parse(document.querySelector('#dataset').textContent), nodes=data.nodes;
+const el=id=>document.getElementById(id);
+function add(parent,tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;parent.append(e);return e}
+function button(p,txt,fn,cls){const b=add(p,'button',txt,cls);b.onclick=fn;return b}
+function fold(p,title,raw){const d=add(p,'details');add(d,'summary',title);add(d,'pre',raw);return d}
+const incoming=nodes.map(()=>[]);
+nodes.forEach((n,i)=>n.groups.forEach(g=>g.edges.forEach(([j,type])=>{if(j>=0)incoming[j].push([i,g.name,type])})));
+let start=nodes.findIndex(n=>n.id==='shurima_moonstone.2'),path=[],limit=60;
+function reset(i){path=[{i,lo:0,hi:0}];render()}
+function time(lo,hi){if(lo===null)return 'Timing depends on play';const unit=(v)=>v%24?v+'h':v/24+'d';return '+'+unit(lo)+(hi===lo?'':' to +'+unit(hi))}
+function interval(type,delay){if(!['Event call','Scripted effect','complete_national_focus'].includes(type))return null;
+let lo=0,hi=0;for(const part of delay.split(' ').filter(Boolean)){const [unit,v]=part.split('=');if(!/^\d+$/.test(v))return null;const h=Number(v)*(unit.endsWith('days')?24:1);hi+=h;if(!unit.startsWith('random'))lo+=h}return [lo,hi]}
+function results(){const q=el('search').value.toLowerCase().trim(),type=el('kind').value;
+const list=nodes.map((n,i)=>[n,i]).filter(([n])=>(!type||type===n.kind)&&[n.title,n.id,n.file.split(/[\\/]/).pop()].some(s=>s.toLowerCase().includes(q)));
+el('results').replaceChildren();el('count').textContent=list.length.toLocaleString()+' definitions';el('more').hidden=list.length<=limit;
+list.slice(0,limit).forEach(([n,i])=>{const b=button(el('results'),n.title,()=>reset(i));add(b,'small',n.kind+' · '+n.id);b.setAttribute('aria-current',i===path.at(-1)?.i)})}
+function nextStep(last,g,e){
+const dt=interval(e[1],e[3]);return {i:e[0],lo:last.lo===null||!dt?null:last.lo+dt[0],hi:last.hi===null||!dt?null:last.hi+dt[1],via:g.name,delay:e[3]}}
+function mapLevel(parent,steps,depth){
+const n=nodes[steps.at(-1).i],line=add(parent,'div',undefined,'tree');
+for(const g of n.groups){
+add(line,'div',g.name,'branch-label');
+if(!g.edges.length){fold(line,'Outcome effects',g.raw);continue}
+for(const e of g.edges){
+const [j,type,ctx,delay]=e;
+if(j<0){add(line,'small',type+' '+ctx);continue}
+const step=nextStep(steps.at(-1),g,e),route=[...steps,step];
+const b=button(line,nodes[j].title+' · '+(delay||type),()=>{path=route;render()},type==='Condition references flag'?'ref':'');
+b.title=[type,ctx,delay].filter(Boolean).join(' · ');
+if(steps.some(old=>old.i===j)){add(line,'small',' ↩ returns to an earlier step');add(line,'br');continue}
+const d=add(line,'details');add(d,'summary','Follow '+nodes[j].title);
+let built=false;const expand=()=>{if(!built){built=true;mapLevel(d,route,depth+1)}};
+d.ontoggle=()=>{if(d.open)expand()};if(depth===0&&type==='Event call'&&g.edges.length<8){expand();d.open=true}
+}}
+if(!n.groups.length)add(line,'small','See definition for conditions and effects.')
+}
+function render(){const last=path.at(-1),n=nodes[last.i],trail=el('trail'),d=el('detail');trail.replaceChildren();d.replaceChildren();
+path.forEach((step,k)=>{if(k)add(trail,'span','→');const b=button(trail,time(step.lo,step.hi)+' · '+(nodes[step.i].title),()=>{path=path.slice(0,k+1);render()});if(step.via)add(b,'small',' · '+step.via+(step.delay?' · '+step.delay.replaceAll('=',' '):''))});
+add(d,'p',n.kind+'  /  '+n.id,'muted');add(d,'h1',n.title);if(n.desc)add(d,'p',n.desc,'story');if(n.timers.length)add(d,'p',n.timers.join(' · '),'summary');
+const evidence=fold(d,'Conditions, timing and full script',n.raw);add(evidence,'small',n.file+' · line '+n.line,'source');
+const map=add(d,'details',undefined,'map');add(map,'summary','Branch map · expand alternate futures');let drawn=false;
+map.ontoggle=()=>{if(map.open&&!drawn){drawn=true;mapLevel(map,path,0)}};
+if(n.id==='shurima_moonstone.2')map.open=true;
+add(d,'h2','Branches and consequences');const cards=add(d,'div',undefined,'branches');
+n.groups.forEach(g=>{const c=add(cards,'article',undefined,'card');add(c,'h3',g.name);const script=fold(c,'Choice conditions and effects',g.raw);if(!g.edges.length)script.open=true;
+g.edges.forEach(([j,type,ctx,delay])=>{if(j<0){add(c,'p',type+' · '+ctx);return}
+const b=button(c,nodes[j].title,()=>{path.push(nextStep(last,g,[j,type,ctx,delay]));render()},type==='Condition references flag'?'route ref':'route');
+add(b,'small',[type,ctx,delay?delay.replaceAll('=',' '):''].filter(Boolean).join(' · '))})});
+if(!n.groups.length)add(cards,'p','No outgoing outcomes indexed here. Inspect the full script for behavior.');
+if(incoming[last.i].length){const f=add(d,'details');add(f,'summary','Earlier references ('+incoming[last.i].length+')');incoming[last.i].forEach(([i,choice,type])=>button(f,nodes[i].title+' · '+choice+' · '+type,()=>reset(i),'route'))}results()}
+for(const type of [...new Set(nodes.map(n=>n.kind))].sort())add(el('kind'),'option',type);
+el('search').oninput=el('kind').onchange=()=>{limit=60;results()};el('more').onclick=()=>{limit+=60;results()};
+el('scope').textContent='Indexed '+nodes.length.toLocaleString()+' definitions. Layers in launcher order: '+data.layers.join(' → ')+'.';
+if(nodes.length)reset(Math.max(start,0));else el('detail').textContent='No supported definitions found in the selected playset.';
+</script></html>

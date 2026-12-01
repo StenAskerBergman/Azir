@@ -1,0 +1,100 @@
+<style>
+body{margin:0;background:#151e20;color:#eef3eb;font-family:"Segoe UI",sans-serif}body>header,body>.layout{display:none}#atlas{max-width:1920px;margin:auto;padding:20px clamp(14px,3vw,56px) 30px}#atlas button,dialog button{background:#263537;color:#ebf1e8;border:1px solid #506161;border-radius:4px;padding:7px 12px;font:600 13px "Segoe UI",sans-serif;cursor:pointer}#atlas button:hover,dialog button:hover{background:#385052}#atlas .top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #475653;padding-bottom:13px;gap:12px}.brand{color:#c8bc91;letter-spacing:.12em;font-weight:650;font-size:13px}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.intro{display:flex;justify-content:space-between;gap:24px;align-items:end;margin:22px 0 16px}#atlas h1{font:500 clamp(26px,3.4vw,48px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:0}.intro p{margin:8px 0 0;color:#afbfba}.key{white-space:nowrap;color:#b7c7c0;font-size:12px}.board{overflow:auto;border:1px solid #455352;border-radius:6px;background:#1a2527;max-height:78vh}.board svg{display:block}.board text{font-family:"Segoe UI",sans-serif;fill:#e6eee8}.board .heading{fill:#c3cfca;font-size:12px;letter-spacing:1px;font-weight:650}.board .lane{font:600 18px Georgia,serif}.board .sub{fill:#afc1ba;font-size:11px}.station{cursor:pointer}.station:focus{outline:none}.station:hover .plate,.station:focus .plate{stroke:white;stroke-width:2}.plate{fill:#202e31}.board .caption{font-size:13px;font-weight:600}.board .meta{font-size:10px;letter-spacing:.35px}.foot{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#acbcb5;margin:10px 0}.sheet{background:#202c2e;color:#eef2ea;border:1px solid #687871;border-radius:8px;padding:22px;width:min(620px,93vw);max-height:85vh}.sheet::backdrop{background:#081012b8}.sheet h2{margin:12px 0}.sheet small{color:#bacbc4}.sheet pre{background:#142023;color:#d9e4da}.sheet .close{float:right}.sheet input,.sheet select{background:#152124;color:white;border-color:#516361}.matches{max-height:52vh;overflow:auto}.matches button{width:100%;display:block;margin:5px 0}.sheet .route{width:auto;display:inline-block;margin:4px}#atlas button:disabled{opacity:.45;cursor:default}@media(max-width:820px){.intro{display:block}.key{display:block;margin-top:10px}.top{flex-wrap:wrap}}
+#focusTools{margin:0 0 12px}#focusTools button{margin-right:8px}.board .bandLabel{font:600 14px Georgia,serif}.board .focusName{font-size:12px;font-weight:600}.board .gateBadge{font:bold 10px Consolas,monospace;fill:#f5cd83;paint-order:stroke;stroke:#202e31;stroke-width:3}
+</style>
+<div id="atlas"><div class="top"><div class="brand">RUNETERRA PRIME &nbsp; / &nbsp; 990 AN</div><div class="tools"><button id="overview">Campaign overview</button><button id="trees">Country focus trees</button><button id="lookup">Find a storyline</button><button id="zoomout" aria-label="Zoom out">−</button><span id="scale">100%</span><button id="zoomin" aria-label="Zoom in">+</button></div></div>
+<div class="intro"><div><h1 id="graphTitle">Campaign timelines</h1><p id="subtitle"></p></div><div class="key">● Event &nbsp; ◇ Choice &nbsp; ▪ Result &nbsp; ┄ Conditional link</div></div><div id="focusTools" hidden></div><div class="board" id="board" tabindex="0"></div><div class="foot"><span id="coverage"></span><span>Sequence runs left to right · dates depend on play</span></div></div>
+<dialog class="sheet" id="treePicker"><button class="close">Close</button><h2>Country focus trees</h2><div class="matches" id="treeList"></div></dialog><dialog class="sheet" id="picker"><button class="close" autofocus>Close</button><h2>Find a storyline</h2><input id="query" aria-label="Search storylines" placeholder="Country tag, title, script ID or filename"><select id="filter" aria-label="Definition type"><option value="">All definition types</option></select><div class="matches" id="matches"></div><button id="nextMatches">Show more</button></dialog>
+<dialog class="sheet" id="inspect"><button class="close" autofocus>Close</button><small id="origin"></small><h2 id="nodeTitle"></h2><p id="storyText"></p><div id="actions"></div><details><summary>Script and source</summary><pre id="evidence"></pre><small id="location"></small></details></dialog>
+<script>
+(()=>{
+const byId=new Map(nodes.map((n,i)=>[n.id,i]));
+const colors=['#e9bb66','#7bb2d8','#9cc999','#d9a0bc','#b39ed9'];
+// Coordinates are narrative stages. Each station points to its defining event,
+// decision or individual option. The last index selects the option in source order.
+const lanes=[
+{country:'Shurima',partner:'Targon · Marai',theme:'The Moonstone',steps:[
+['shurima_moonstone.2','Nami seeks the Moonstone',0,1],
+['shurima_moonstone.3','Diana receives the petition',1,0,'2 days after petition'],
+['shurima_moonstone.5','Targon refuses',2,1,'1 day after refusal'],
+['SHU_seek_lunari_exiles','Seek the Lunari exiles',3,1,'Player decision'],
+['shurima_moonstone.4','Diana renews the accord',4,0,'1 day after acceptance'],
+['shurima_moonstone.6','Exiles restore the rite',4,1,'30 days after decision'],
+['shurima_moonstone.7','Petition goes unanswered',2,2,'Weekly validity check']],
+links:[[0,1],[0,3,1],[1,2],[1,4],[2,3,1],[3,5],[0,6,1],[6,3,1]]},
+{country:'Nazumah',partner:'Current overlord',theme:'Independence',steps:[
+['nazumah.401','Demand for freedom',0,1],['nazumah.402','Overlord hears the demand',1,0],
+['nazumah.401','Hold the claim for now',4,2,'Claim deferred',1],
+['nazumah.400','Independence recognized',4,0,'Autonomy restored'],
+['nazumah.403','Recognition refused',4,1,'Subject status continues']],links:[[0,1],[0,2],[1,3],[1,4]]},
+{country:'Ixtal',partner:'Skarner · Qiyana',theme:'Frontier mandate',steps:[
+['IXT_yun_tal.4','Terms for the Guardian',0,1],['IXT_yun_tal.4','Adjourn the sitting',1,0,'Council choice',0],
+['IXT_yun_tal.4','Skarner refuses',1,2,'Council choice',1],['IXT_yun_tal.5','Qiyana gives her answer',2,1,'If Skarner signs'],
+['IXT_yun_tal.5','Adjourn the sitting',4,0,'Vote deferred',0],['IXT_yun_tal.5','Reject the settlement',4,1,'Qiyana refuses',1],['IXT_yun_tal.5','Accept the mandate',4,2,'Qiyana signs',2]],links:[[0,1],[0,2],[0,3],[3,4],[3,5],[3,6]]},
+{country:'Piltover / Zaun',partner:'Tikras · Ixtal',theme:'The expedition',steps:[
+['PIL_tikras.1','The first cut',0,1],['PIL_tikras.1','Call off the expedition',1,0,'Withdraw',1],
+['PIL_tikras.2','A prefect for Tikras',1,1,'2 days after pursuit'],['PIL_tikras.2','Compensate and turn back',2,0,'Prospecting in peace',1],
+['PIL_tikras.2','Bring the crews home',2,2,'Withdraw',2],['PIL_tikras.3','Orders at the tree line',3,1,'1 day after advancing'],
+['PIL_tikras.3','Spare the village',4,0,'Stand down',0],['PIL_tikras.3','Level Tikras',4,1,'Destruction',1],['PIL_tikras.3','Bypass Tikras',4,2,'Wartime route',2]],links:[[0,1],[0,2],[2,3],[2,4],[2,5],[5,6],[5,7],[5,8]]}
+];
+const board=el('board');let zoom=1,width=1300,height=0,svg,root=null,maxMatches=70;
+function shape(tag,attrs,parent=svg,txt=''){const o=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))o.setAttribute(k,v);if(txt)o.textContent=txt;parent.append(o);return o}
+function words(t,len){const rows=[''];for(const w of t.split(/\s+/)){let i=rows.length-1;if(rows[i]&&rows[i].length+w.length>=len)rows.push(w);else rows[i]+=(rows[i]?' ':'')+w}return rows}
+function size(){if(svg){svg.style.width=Math.max(1010,board.clientWidth)*zoom*(width/1300)+'px';svg.style.height='auto'}el('scale').textContent=Math.round(zoom*100)+'%'}
+function base(w,h,headers){width=w;height=h;board.classList.remove('focusboard');el('focusTools').hidden=true;document.querySelector('.key').textContent='● Event   ◇ Choice   ▪ Result   ┄ Conditional link';document.querySelector('.foot span:last-child').textContent='Sequence runs left to right · dates depend on play';board.replaceChildren();svg=shape('svg',{viewBox:'0 0 '+w+' '+h,role:'group','aria-label':el('graphTitle').textContent},board);shape('rect',{width:w,height:44,fill:'#293638'});headers.forEach(([x,t])=>shape('text',{x,y:27,class:'heading'},svg,t));size()}
+function link(a,b,color,dashed=false){let x=a.x+172,y=a.y,u=b.x-10,v=b.y;const mid=x+(u-x)*.54;let d='M'+x+' '+y+' C'+mid+' '+y+' '+mid+' '+v+' '+u+' '+v;
+if(root===null && u-x>230){const rail=v+(v<=y?-28:28);d='M'+x+' '+y+' C'+(x+15)+' '+y+' '+(x+15)+' '+rail+' '+(x+31)+' '+rail+' H'+(u-29)+' C'+(u-12)+' '+rail+' '+(u-14)+' '+v+' '+u+' '+v}
+shape('path',{d,stroke:color,'stroke-width':2.8,fill:'none','stroke-dasharray':dashed?'6 5':'none',opacity:.85})}
+function inspect(i,heading,group){const n=nodes[i];el('origin').textContent=n.kind+'  /  '+n.id;el('nodeTitle').textContent=heading||n.title;el('storyText').textContent=n.desc||n.title;el('evidence').textContent=group?.raw||n.raw;el('location').textContent=n.file+' · line '+n.line;el('actions').replaceChildren();if(n.kind==='Focus'){const name=id=>nodes[byId.get(id)]?.title||id;for(const group of n.requires)add(el('actions'),'p',(group.length>1?'Requires one of · ':'Requires · ')+group.map(name).join(' / '));if(n.excludes.length)add(el('actions'),'p','Mutually exclusive · '+n.excludes.map(name).join(' / '));if(n.timers.length)add(el('actions'),'small',n.timers.join(' · ')+'  ')}button(el('actions'),'Open connected graph',()=>{el('inspect').close();connected(i)});el('inspect').querySelector('details').open=!!group;el('inspect').showModal()}
+function station(s,color){const g=shape('g',{class:'station',tabindex:0,role:'button','aria-label':s.label},svg);const rows=words(s.label,24);const cut=rows.length>2;const title=rows.slice(0,2);if(cut)title[1]=title[1].slice(0,22)+'…';
+const labelTop=s.y-12-(title.length-1)*7;
+shape('title',{},g,s.label+' · '+s.meta);shape('rect',{x:s.x-11,y:s.y-24,width:183,height:49,rx:4,class:'plate',stroke:color,'stroke-opacity':.46},g);
+if(s.type==='result')shape('rect',{x:s.x-4,y:s.y-4,width:9,height:9,fill:color},g);
+else if(s.type==='choice')shape('path',{d:'M'+s.x+' '+(s.y-6)+'l6 6 -6 6 -6 -6z',fill:color},g);
+else shape('circle',{cx:s.x,cy:s.y,r:4.8,fill:color},g);
+title.forEach((t,j)=>shape('text',{x:s.x+13,y:labelTop+10+j*14,class:'caption'},g,t));
+shape('text',{x:s.x+13,y:labelTop+24+(title.length-1)*14,class:'meta',style:'fill:'+color},g,s.meta.slice(0,30));
+const open=()=>inspect(s.i,s.label,s.group);g.onclick=open;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}}
+function overview(){root=null;const live=lanes.filter(l=>l.steps.every(s=>byId.has(s[0])));el('graphTitle').textContent='Campaign timelines';el('subtitle').textContent='Four regional storylines, from the opening choice to its consequences.';el('coverage').textContent='Selected campaign routes · Search all '+nodes.length.toLocaleString()+' indexed definitions';
+const X=c=>190+c*224;const H=188;base(1300,44+live.length*H,[[18,'PARTICIPANTS'],...['OPENING','FIRST RESPONSE','TURNING POINT','FOLLOW-THROUGH','OUTCOMES'].map((t,c)=>[X(c)-10,t])]);
+live.forEach((l,k)=>{const top=44+k*H,C=colors[k];shape('rect',{x:0,y:top,width:1300,height:H,fill:k%2?'#202c2e':'#1b2628'});shape('rect',{x:0,y:top,width:4,height:H,fill:C});shape('line',{x1:0,x2:1300,y1:top+H-1,y2:top+H-1,stroke:'#435150'});
+shape('text',{x:18,y:top+H/2-14,class:'lane',style:'fill:'+C},svg,l.country);shape('text',{x:18,y:top+H/2+7,class:'sub'},svg,l.partner);shape('text',{x:18,y:top+H/2+32,class:'sub'},svg,l.theme);
+for(let c=0;c<5;c++)shape('line',{x1:X(c)-23,x2:X(c)-23,y1:top,y2:top+H,stroke:'#354243','stroke-dasharray':'3 6'});
+const ss=l.steps.map(([id,label,c,r,meta,opt])=>{const i=byId.get(id);return {i,label,x:X(c),y:top+38+r*55,meta:meta||nodes[i].kind,type:c===4?'result':opt!==undefined||c===0?'choice':'event',group:opt!==undefined?nodes[i].groups.filter(g=>/^option\s*=/.test(g.raw))[opt]:null}});
+l.links.forEach(([a,b,d])=>link(ss[a],ss[b],C,d));ss.forEach(s=>station(s,C))});board.scrollTo(0,0)}
+// The connected view keeps distinct choices even when their destinations converge.
+function connected(i){
+root=i;const n=nodes[i],C=colors[0],groups=n.groups;
+el('graphTitle').textContent=n.title;el('subtitle').textContent=n.kind+' · '+n.id;
+el('coverage').textContent='Select a destination and open its connected graph to continue. Flag references indicate conditional eligibility.';
+const destinations=new Map(),branches=[],arcs=[];let row=0;
+for(const group of groups){
+const entries=group.edges.length?group.edges:[null],first=row;
+for(const e of entries){
+if(!e||e[0]<0){row++;continue}
+const [target,type,ctx,delay]=e;
+// Preserve parallel links with different scopes or timers.
+const key=JSON.stringify([target,type,ctx,delay]);
+if(!destinations.has(key)){destinations.set(key,{i:target,label:nodes[target].title,meta:delay.replaceAll('=',' ')||ctx||type,x:930,y:90+row*66,type:'event'});row++}
+arcs.push([branches.length,key,type==='Condition references flag']);
+}
+const y=90+(first+Math.max(first,row-1))*33;
+branches.push({i,label:group.name,meta:group.edges.some(e=>e[0]<0)?'Includes unresolved reference':group.edges.length?'Follow script links':'Inspect outcome effects',group,x:525,y,type:group.edges.length?'choice':'result'});
+row=Math.max(row,first+1);
+}
+const h=Math.max(260,120+row*66);base(1300,h,[[65,'STARTING POINT'],[515,'CHOICES & EFFECTS'],[920,'LINKED CONSEQUENCES']]);
+const start={i,label:n.title,meta:n.kind,x:75,y:Math.max(90,(branches[0]?.y+branches.at(-1)?.y)/2||95),type:'event'};
+branches.forEach((b,j)=>link(start,b,colors[j%colors.length]));arcs.forEach(([j,key,d])=>link(branches[j],destinations.get(key),colors[j%colors.length],d));station(start,C);branches.forEach((b,j)=>station(b,colors[j%colors.length]));destinations.forEach(s=>station(s,colors[1]));
+if(!groups.length)shape('text',{x:525,y:100,class:'sub'},svg,'No outgoing script links indexed. Select the starting point for its source.');
+board.scrollTo(0,0)}
+function matches(){const q=el('query').value.toLowerCase().trim(),type=el('filter').value;
+const found=nodes.map((n,i)=>[n,i]).filter(([n])=>(!type||n.kind===type)&&[n.title,n.id,n.file.split(/[\\/]/).pop()].some(t=>t.toLowerCase().includes(q)));
+el('matches').replaceChildren();found.slice(0,maxMatches).forEach(([n,i])=>button(el('matches'),n.title+' · '+n.kind+' / '+n.id,()=>{el('picker').close();connected(i)}));if(!found.length)add(el('matches'),'p','No matching definitions.');el('nextMatches').hidden=found.length<=maxMatches}
+/*FOCUS_VIEW*/
+el('trees').onclick=()=>{el('treeList').replaceChildren();data.trees.filter(t=>t.members.length).sort((a,b)=>a.name.localeCompare(b.name)).forEach(t=>button(el('treeList'),t.name.replace(/_/g,' ')+' · '+t.members.length+' focuses',()=>{el('treePicker').close();focusTree(t)}));el('treePicker').showModal()};
+document.querySelectorAll('.sheet .close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+for(const t of [...new Set(nodes.map(n=>n.kind))].sort())add(el('filter'),'option',t);
+el('lookup').onclick=()=>{matches();el('picker').showModal();el('query').focus()};el('query').oninput=el('filter').onchange=()=>{maxMatches=70;matches()};el('nextMatches').onclick=()=>{maxMatches+=70;matches()};
+el('overview').onclick=overview;el('zoomout').onclick=()=>{zoom=Math.max(.5,zoom-.1);size()};el('zoomin').onclick=()=>{zoom=Math.min(2.5,zoom+.1);size()};new ResizeObserver(size).observe(board);const initial=data.trees.find(t=>location.hash==='#focus/'+encodeURIComponent(t.name));if(initial)focusTree(initial);else overview()
+})()
+</script>
