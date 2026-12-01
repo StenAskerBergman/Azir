@@ -1,0 +1,466 @@
+# FRO Freljord v2 event chains. Generated from the Freljord 990 v2 handoff; see
+# documentation/Freljord 990/v2 Handoff Implementation Plan.md for interfaces and limits.
+add_namespace = fro_freljord
+
+country_event = {
+	id = fro_freljord.1
+	title = fro_freljord.1.t
+	desc = fro_freljord.1.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.1.a
+		set_country_flag = FRO_pledge_secrecy
+		add_ideas = FRO_pledge_secrecy
+		add_political_power = 25
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = fro_freljord.1.b
+		set_country_flag = FRO_pledge_readiness
+		add_ideas = FRO_pledge_readiness
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = fro_freljord.1.c
+		set_country_flag = FRO_pledge_study
+		add_ideas = FRO_pledge_study
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = fro_freljord.1.d
+		set_country_flag = FRO_pledge_order
+		add_ideas = FRO_pledge_order
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+}
+
+country_event = {
+	id = fro_freljord.2
+	title = fro_freljord.2.t
+	desc = fro_freljord.2.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.2.a
+		trigger = {
+			has_country_leader = { character = FRO_lissandra ruling_only = yes }
+		}
+		custom_effect_tooltip = FRO_seal_tt_p15
+		hidden_effect = {
+			add_to_variable = { FRO_seal_integrity = 15 }
+			FRO_seal_update = yes
+		}
+		add_stability = -0.02
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = fro_freljord.2.b
+		custom_effect_tooltip = FRO_seal_tt_p10
+		hidden_effect = {
+			add_to_variable = { FRO_seal_integrity = 10 }
+			FRO_seal_update = yes
+		}
+		add_manpower = -1500
+		add_political_power = -25
+		ai_chance = { base = 5 }
+	}
+}
+
+country_event = {
+	id = fro_freljord.3
+	title = fro_freljord.3.t
+	desc = fro_freljord.3.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.3.a
+		set_country_flag = FRO_route_reinforce
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = fro_freljord.3.b
+		set_country_flag = FRO_route_harvest
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = fro_freljord.3.c
+		trigger = {
+			check_variable = { FRO_seal_integrity < 30 }
+		}
+		custom_effect_tooltip = FRO_suspend_tt
+		custom_effect_tooltip = FRO_seal_tt_p20
+		hidden_effect = {
+			add_to_variable = { FRO_seal_integrity = 20 }
+			FRO_seal_update = yes
+		}
+		add_political_power = -50
+		country_event = { id = fro_freljord.3 days = 30 }
+		ai_chance = { base = 3 }
+	}
+}
+
+country_event = {
+	id = fro_freljord.4
+	title = fro_freljord.4.t
+	desc = fro_freljord.4.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.4.a
+		set_country_flag = FRO_policy_silence
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = fro_freljord.4.b
+		set_country_flag = FRO_policy_truth
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+}
+
+country_event = {
+	id = fro_freljord.40
+	title = fro_freljord.40.t
+	desc = fro_freljord.40.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.40.a
+		custom_effect_tooltip = FRE_dismiss_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = fro_freljord.5
+	title = fro_freljord.5.t
+	desc = fro_freljord.5.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.5.a
+		set_country_flag = FRO_garrison_static
+		capital_scope = {
+			add_building_construction = {
+				type = bunker
+				level = 2
+				instant_build = yes
+				province = { all_provinces = yes }
+			}
+		}
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = fro_freljord.5.b
+		set_country_flag = FRO_garrison_mobile
+		army_experience = 20
+		ai_chance = { base = 5 }
+	}
+}
+
+country_event = {
+	id = fro_freljord.6
+	title = fro_freljord.6.t
+	desc = fro_freljord.6.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.6.a
+		trigger = { has_character = FRO_trundle }
+		set_country_flag = FRO_troll_aid
+		add_timed_idea = { idea = FRO_troll_auxiliaries days = 365 }
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = fro_freljord.6.b
+		trigger = { has_character = FRO_trundle }
+		set_country_flag = FRO_troll_aid
+		add_political_power = -50
+		add_timed_idea = { idea = FRO_troll_auxiliaries days = 730 }
+		ai_chance = { base = 3 }
+	}
+	option = {
+		name = fro_freljord.6.c
+		trigger = {
+			NOT = { has_character = FRO_trundle }
+		}
+		set_country_flag = FRO_troll_none
+		add_manpower = 2000
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = fro_freljord.7
+	title = fro_freljord.7.t
+	desc = fro_freljord.7.d
+	picture = GFX_report_event_long_march
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.7.a
+		set_country_flag = FRO_nunu_inquiry
+		add_political_power = 25
+		custom_effect_tooltip = FRO_seal_tt_p5
+		hidden_effect = {
+			add_to_variable = { FRO_seal_integrity = 5 }
+			FRO_seal_update = yes
+		}
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = fro_freljord.7.b
+		set_country_flag = FRO_nunu_shelter_offered
+		add_stability = 0.02
+		ai_chance = { base = 3 }
+	}
+	option = {
+		name = fro_freljord.7.c
+		set_country_flag = FRO_nunu_unfound
+		add_political_power = 25
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = fro_freljord.8
+	title = fro_freljord.8.t
+	desc = fro_freljord.8.d
+	picture = GFX_report_event_long_march
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.8.a
+		custom_effect_tooltip = FRO_pursuit_tt
+		set_country_flag = FRO_nunu_pursuit
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = fro_freljord.8.b
+		set_country_flag = FRO_nunu_sanctuary
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+}
+
+country_event = {
+	id = fro_freljord.81
+	title = fro_freljord.81.t
+	desc = fro_freljord.81.d
+	picture = GFX_report_event_long_march
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.81.a
+		set_global_flag = FRE_nunu_released
+		add_political_power = 50
+		custom_effect_tooltip = FRO_seal_tt_p15
+		hidden_effect = {
+			add_to_variable = { FRO_seal_integrity = 15 }
+			FRO_seal_update = yes
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = fro_freljord.9
+	title = fro_freljord.9.t
+	desc = fro_freljord.9.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.9.a
+		army_experience = 10
+		add_political_power = 25
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = fro_freljord.9.b
+		custom_effect_tooltip = FRO_gnar_tt
+		random_list = {
+			50 = {
+				add_timed_idea = { idea = FRO_prehistoric_fury days = 180 }
+			}
+			50 = { add_manpower = -1000 }
+		}
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+}
+
+country_event = {
+	id = fro_freljord.10
+	title = fro_freljord.10.t
+	desc = fro_freljord.10.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.10.a
+		set_country_flag = FRO_route_compact
+		custom_effect_tooltip = FRO_seal_tt_p15
+		hidden_effect = {
+			add_to_variable = { FRO_seal_integrity = 15 }
+			FRO_seal_update = yes
+		}
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = fro_freljord.10.b
+		custom_effect_tooltip = FRO_compact_offer_tt
+		set_country_flag = FRO_route_compact
+		if = {
+			limit = {
+				country_exists = AVA
+				NOT = { has_war_with = AVA }
+			}
+			AVA = { country_event = fro_freljord.100 }
+		}
+		if = {
+			limit = {
+				country_exists = WIN
+				NOT = { has_war_with = WIN }
+			}
+			WIN = { country_event = fro_freljord.100 }
+		}
+		if = {
+			limit = {
+				country_exists = URS
+				NOT = { has_war_with = URS }
+			}
+			URS = { country_event = fro_freljord.100 }
+		}
+		ai_chance = { base = 5 }
+	}
+	option = {
+		name = fro_freljord.10.c
+		set_country_flag = FRO_route_ascendant
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+}
+
+country_event = {
+	id = fro_freljord.100
+	title = fro_freljord.100.t
+	desc = fro_freljord.100.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.100.a
+		set_country_flag = FRE_common_defence
+		add_opinion_modifier = { target = FROM modifier = FRE_common_enemy }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = FRE_common_enemy }
+			country_event = fro_freljord.102
+		}
+		ai_chance = { base = 6 }
+	}
+	option = {
+		name = fro_freljord.100.b
+		FROM = { country_event = fro_freljord.103 }
+		ai_chance = { base = 4 }
+	}
+}
+
+country_event = {
+	id = fro_freljord.102
+	title = fro_freljord.102.t
+	desc = fro_freljord.102.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.102.a
+		custom_effect_tooltip = FRE_dismiss_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = fro_freljord.103
+	title = fro_freljord.103.t
+	desc = fro_freljord.103.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.103.a
+		custom_effect_tooltip = FRE_dismiss_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = fro_freljord.110
+	title = fro_freljord.110.t
+	desc = fro_freljord.110.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.110.a
+		custom_effect_tooltip = FRO_seal_critical_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = fro_freljord.111
+	title = fro_freljord.111.t
+	desc = fro_freljord.111.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.111.a
+		custom_effect_tooltip = FRE_dismiss_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = fro_freljord.200
+	title = fro_freljord.200.t
+	desc = fro_freljord.200.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = fro_freljord.200.a
+		set_country_flag = FRO_promise_kept
+		if = {
+			limit = { has_idea = FRO_pledge_secrecy }
+			remove_ideas = FRO_pledge_secrecy
+		}
+		if = {
+			limit = { has_idea = FRO_pledge_readiness }
+			remove_ideas = FRO_pledge_readiness
+		}
+		if = {
+			limit = { has_idea = FRO_pledge_study }
+			remove_ideas = FRO_pledge_study
+		}
+		if = {
+			limit = { has_idea = FRO_pledge_order }
+			remove_ideas = FRO_pledge_order
+		}
+		add_ideas = FRO_promise_kept
+		add_political_power = 50
+		ai_chance = { base = 10 }
+	}
+}
+

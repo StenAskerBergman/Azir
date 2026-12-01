@@ -1,0 +1,117 @@
+AVA_hearth_compact_category = {
+	AVA_ratify_hearth_compact = {
+		icon = generic_civil_support
+		cost = 75
+		days_remove = 120
+		visible = { OR = { has_completed_focus = AVA_the_law_of_the_hearth has_completed_focus = AVA_the_covenant_of_the_north } }
+		available = { any_owned_state = { NOT = { is_core_of = ROOT } is_fully_controlled_by = ROOT } }
+		remove_effect = {
+			random_owned_controlled_state = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT set_state_flag = AVA_compact_ratified }
+			add_stability = 0.01
+		}
+		ai_will_do = { factor = 1 }
+	}
+	AVA_open_winter_stores = {
+		icon = generic_construction
+		cost = 30
+		days_re_enable = 240
+		visible = { has_completed_focus = AVA_winter_reserves }
+		available = { NOT = { has_idea = AVA_open_stores } }
+		complete_effect = { add_timed_idea = { idea = AVA_open_stores days = 120 } }
+		ai_will_do = { factor = 1 }
+	}
+}
+
+WIN_winter_survival_category = {
+	WIN_take_stance_bear = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		visible = { has_country_flag = WIN_udyr_counsel }
+		available = { NOT = { has_country_flag = WIN_stance_cooldown } }
+		complete_effect = { set_country_flag = { flag = WIN_stance_cooldown days = 120 value = 1 } add_timed_idea = { idea = WIN_stance_bear days = 60 } }
+		ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { has_war = yes } } }
+	}
+	WIN_take_stance_tiger = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		visible = { has_country_flag = WIN_udyr_counsel }
+		available = { NOT = { has_country_flag = WIN_stance_cooldown } }
+		complete_effect = { set_country_flag = { flag = WIN_stance_cooldown days = 120 value = 1 } add_timed_idea = { idea = WIN_stance_tiger days = 60 } }
+		ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { has_war = yes } } }
+	}
+	WIN_take_stance_turtle = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		visible = { has_country_flag = WIN_udyr_counsel }
+		available = { NOT = { has_country_flag = WIN_stance_cooldown } }
+		complete_effect = { set_country_flag = { flag = WIN_stance_cooldown days = 120 value = 1 } add_timed_idea = { idea = WIN_stance_turtle days = 60 } }
+		ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { has_war = yes } } }
+	}
+	WIN_take_stance_phoenix = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		visible = { has_country_flag = WIN_udyr_counsel }
+		available = { NOT = { has_country_flag = WIN_stance_cooldown } }
+		complete_effect = { set_country_flag = { flag = WIN_stance_cooldown days = 120 value = 1 } add_timed_idea = { idea = WIN_stance_phoenix days = 60 } }
+		ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { has_war = yes } } }
+	}
+	WIN_launch_winter_raid = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		days_re_enable = 120
+		visible = { has_country_flag = WIN_policy_raid }
+		target_trigger = {
+			FROM = { is_neighbor_of = ROOT NOT = { is_in_faction_with = ROOT } NOT = { is_subject_of = ROOT } NOT = { ROOT = { is_subject_of = PREV } } }
+		}
+		available = { has_manpower > 999 }
+		complete_effect = {
+			add_manpower = -500
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 300 }
+			army_experience = 5
+			FROM = { add_stability = -0.02 add_opinion_modifier = { target = ROOT modifier = FRE_winter_raid } country_event = win_freljord.95 }
+		}
+		ai_will_do = { factor = 0.5 }
+	}
+}
+
+FRO_true_ice_vigil_category = {
+	FRO_dreamwalk_dec = {
+		icon = generic_research
+		cost = 50
+		days_re_enable = 120
+		visible = { has_completed_focus = FRO_walk_the_dreaming_ice }
+		available = { has_country_leader = { character = FRO_lissandra ruling_only = yes } }
+		complete_effect = { custom_effect_tooltip = FRO_seal_tt_p12 hidden_effect = { add_to_variable = { FRO_seal_integrity = 12 } FRO_seal_update = yes } }
+		ai_will_do = { factor = 1 modifier = { factor = 3 check_variable = { FRO_seal_integrity < 40 } } }
+	}
+	FRO_reinforce_prison_dec = {
+		icon = generic_construction
+		cost = 35
+		days_re_enable = 90
+		visible = { has_completed_focus = FRO_reinforce_the_true_ice }
+		available = { has_manpower > 999 }
+		complete_effect = { add_manpower = -1000 custom_effect_tooltip = FRO_seal_tt_p10 hidden_effect = { add_to_variable = { FRO_seal_integrity = 10 } FRO_seal_update = yes } }
+		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { FRO_seal_integrity > 80 } } }
+	}
+	FRO_harvest_true_ice_dec = {
+		icon = generic_industry
+		cost = 25
+		days_re_enable = 120
+		visible = { has_completed_focus = FRO_harvest_the_true_ice }
+		available = { NOT = { has_country_flag = FRO_seal_critical } }
+		complete_effect = { add_timed_idea = { idea = FRO_true_ice_harvest days = 120 } custom_effect_tooltip = FRO_seal_tt_m10 hidden_effect = { add_to_variable = { FRO_seal_integrity = -10 } FRO_seal_update = yes } }
+		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { FRO_seal_integrity < 50 } } }
+	}
+}
+
+URS_storm_category = {
+	URS_call_the_storm = {
+		icon = generic_prepare_civil_war
+		cost = 40
+		days_re_enable = 150
+		visible = { has_completed_focus = URS_call_of_the_wild_storm }
+		available = { NOT = { has_idea = URS_storm_rite } }
+		complete_effect = { add_timed_idea = { idea = URS_storm_rite days = 60 } }
+		ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { has_war = yes } } }
+	}
+}

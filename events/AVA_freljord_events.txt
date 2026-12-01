@@ -1,0 +1,568 @@
+# AVA Freljord v2 event chains. Generated from the Freljord 990 v2 handoff; see
+# documentation/Freljord 990/v2 Handoff Implementation Plan.md for interfaces and limits.
+add_namespace = ava_freljord
+
+country_event = {
+	id = ava_freljord.1
+	title = ava_freljord.1.t
+	desc = ava_freljord.1.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.1.a
+		set_country_flag = AVA_pledge_hearth
+		add_ideas = AVA_pledge_hearth
+		add_stability = 0.02
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = ava_freljord.1.b
+		set_country_flag = AVA_pledge_provision
+		add_ideas = AVA_pledge_provision
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = ava_freljord.1.c
+		set_country_flag = AVA_pledge_defence
+		add_ideas = AVA_pledge_defence
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = ava_freljord.1.d
+		set_country_flag = AVA_pledge_council
+		add_ideas = AVA_pledge_council
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+}
+
+country_event = {
+	id = ava_freljord.2
+	title = ava_freljord.2.t
+	desc = ava_freljord.2.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.2.a
+		set_country_flag = AVA_ruling_mercy
+		add_stability = 0.05
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = ava_freljord.2.b
+		set_country_flag = AVA_ruling_iron
+		add_war_support = 0.05
+		add_stability = -0.03
+		add_political_power = 50
+		ai_chance = {
+			base = 3
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = ava_freljord.2.c
+		custom_effect_tooltip = AVA_summit_deferred_tt
+		add_political_power = 25
+		country_event = { id = ava_freljord.2 days = 30 }
+		ai_chance = { base = 0 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.3
+	title = ava_freljord.3.t
+	desc = ava_freljord.3.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.3.a
+		set_country_flag = AVA_compact_voluntary
+		add_stability = 0.03
+		unlock_decision_tooltip = AVA_ratify_hearth_compact
+		ai_chance = { base = 6 }
+	}
+	option = {
+		name = ava_freljord.3.b
+		custom_effect_tooltip = AVA_intent_council_tt
+		set_country_flag = AVA_compact_voluntary
+		set_country_flag = AVA_intent_council
+		add_political_power = 25
+		ai_chance = { base = 8 }
+	}
+	option = {
+		name = ava_freljord.3.c
+		trigger = { has_country_flag = AVA_ruling_iron }
+		set_country_flag = AVA_compact_subordination
+		add_war_support = 0.03
+		add_stability = -0.02
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = ava_freljord.3.d
+		custom_effect_tooltip = AVA_admission_deferred_tt
+		country_event = { id = ava_freljord.3 days = 45 }
+		ai_chance = { base = 0 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.4
+	title = ava_freljord.4.t
+	desc = ava_freljord.4.d
+	picture = GFX_report_event_excelent_harvest
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.4.a
+		set_country_flag = AVA_stores_shared
+		add_stability = 0.03
+		add_manpower = 2000
+		add_political_power = -25
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = ava_freljord.4.b
+		custom_effect_tooltip = AVA_trade_priority_tt
+		set_country_flag = AVA_trade_priority
+		add_political_power = 25
+		ai_chance = { base = 5 }
+	}
+	option = {
+		name = ava_freljord.4.c
+		set_country_flag = AVA_stores_reserved
+		add_timed_idea = { idea = AVA_rationed_stores days = 180 }
+		ai_chance = { base = 3 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.5
+	title = ava_freljord.5.t
+	desc = ava_freljord.5.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.5.a
+		trigger = { has_character = AVA_tryndamere }
+		set_country_flag = AVA_bloodsworn_oath
+		army_experience = 15
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = ava_freljord.5.b
+		trigger = { has_character = AVA_tryndamere }
+		set_country_flag = AVA_bloodsworn_auxiliary
+		add_manpower = 1500
+		ai_chance = { base = 2 }
+	}
+	option = {
+		name = ava_freljord.5.c
+		trigger = {
+			NOT = { has_character = AVA_tryndamere }
+		}
+		set_country_flag = AVA_bloodsworn_absent
+		army_experience = 10
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.6
+	title = ava_freljord.6.t
+	desc = ava_freljord.6.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.6.a
+		trigger = { has_character = AVA_braum }
+		set_country_flag = AVA_braum_teaches
+		army_experience = 20
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = ava_freljord.6.b
+		trigger = { has_character = AVA_braum }
+		set_country_flag = AVA_braum_relief
+		add_timed_idea = { idea = AVA_braum_relief days = 180 }
+		ai_chance = { base = 4 }
+	}
+	option = {
+		name = ava_freljord.6.c
+		trigger = {
+			NOT = { has_character = AVA_braum }
+		}
+		set_country_flag = AVA_local_defenders
+		army_experience = 10
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.7
+	title = ava_freljord.7.t
+	desc = ava_freljord.7.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.7.a
+		set_country_flag = AVA_faith_vigil
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = ava_freljord.7.b
+		set_country_flag = AVA_faith_plural
+		add_stability = 0.03
+		ai_chance = { base = 3 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.8
+	title = ava_freljord.8.t
+	desc = ava_freljord.8.d
+	picture = GFX_report_event_long_march
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.8.a
+		custom_effect_tooltip = AVA_nunu_free_tt
+		set_country_flag = AVA_nunu_protected
+		set_global_flag = FRE_nunu_protected_by_AVA
+		add_stability = 0.02
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = ava_freljord.8.b
+		custom_effect_tooltip = AVA_nunu_free_tt
+		set_country_flag = AVA_nunu_watch
+		add_political_power = 25
+		ai_chance = { base = 4 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.9
+	title = ava_freljord.9.t
+	desc = ava_freljord.9.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.9.a
+		custom_effect_tooltip = AVA_ornn_request_tt
+		set_country_flag = AVA_ornn_request
+		hidden_effect = {
+			country_event = { id = ava_freljord.90 days = 14 }
+		}
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = ava_freljord.9.b
+		add_tech_bonus = {
+			name = AVA_the_forge_beneath_the_mountain
+			bonus = 0.5
+			uses = 1
+			category = industry
+		}
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+		}
+		ai_chance = { base = 5 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.90
+	hidden = yes
+	is_triggered_only = yes
+	option = {
+		random_list = {
+			55 = { country_event = ava_freljord.91 }
+			45 = { country_event = ava_freljord.92 }
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.91
+	title = ava_freljord.91.t
+	desc = ava_freljord.91.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.91.a
+		set_country_flag = AVA_ornn_aid
+		add_tech_bonus = {
+			name = AVA_the_forge_beneath_the_mountain
+			bonus = 1
+			uses = 2
+			category = industry
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.92
+	title = ava_freljord.92.t
+	desc = ava_freljord.92.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.92.a
+		add_tech_bonus = {
+			name = AVA_the_forge_beneath_the_mountain
+			bonus = 0.5
+			uses = 1
+			category = industry
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.10
+	title = ava_freljord.10.t
+	desc = ava_freljord.10.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.10.a
+		trigger = {
+			country_exists = WIN
+			NOT = { has_war_with = WIN }
+			has_political_power > 29
+		}
+		custom_effect_tooltip = AVA_offer_pending_tt
+		set_country_flag = AVA_route_peace
+		set_country_flag = AVA_peace_pending
+		add_political_power = -30
+		WIN = { country_event = ava_freljord.50 }
+		hidden_effect = {
+			country_event = { id = ava_freljord.59 days = 21 }
+		}
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = ava_freljord.10.b
+		set_country_flag = AVA_route_defence
+		add_war_support = 0.05
+		ai_chance = { base = 4 }
+	}
+	option = {
+		name = ava_freljord.10.c
+		trigger = {
+			NOT = { country_exists = WIN }
+		}
+		set_country_flag = AVA_route_peace
+		set_country_flag = AVA_peace_unopposed
+		add_stability = 0.05
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.50
+	title = ava_freljord.50.t
+	desc = ava_freljord.50.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.50.a
+		add_opinion_modifier = { target = FROM modifier = FRE_hard_won_peace }
+		FROM = {
+			clr_country_flag = AVA_peace_pending
+			set_country_flag = AVA_peace_accepted
+			add_opinion_modifier = { target = ROOT modifier = FRE_hard_won_peace }
+			country_event = ava_freljord.51
+			country_event = { id = ava_freljord.53 days = 180 }
+		}
+		ai_chance = { base = 6 }
+	}
+	option = {
+		name = ava_freljord.50.b
+		FROM = { clr_country_flag = AVA_peace_pending set_country_flag = AVA_peace_refused country_event = ava_freljord.52 }
+		ai_chance = { base = 4 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.51
+	title = ava_freljord.51.t
+	desc = ava_freljord.51.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.51.a
+		custom_effect_tooltip = FRE_dismiss_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.52
+	title = ava_freljord.52.t
+	desc = ava_freljord.52.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.52.a
+		custom_effect_tooltip = AVA_peace_refused_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.53
+	title = ava_freljord.53.t
+	desc = ava_freljord.53.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.53.a
+		trigger = {
+			country_exists = WIN
+			NOT = { has_war_with = WIN }
+		}
+		custom_effect_tooltip = AVA_sisters_coda_tt
+		set_country_flag = AVA_peace_kept
+		add_stability = 0.05
+		add_political_power = 50
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = ava_freljord.53.b
+		trigger = {
+			OR = {
+				NOT = { country_exists = WIN }
+				has_war_with = WIN
+			}
+		}
+		add_war_support = 0.03
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.59
+	hidden = yes
+	is_triggered_only = yes
+	option = {
+		if = {
+			limit = { has_country_flag = AVA_peace_pending }
+			clr_country_flag = AVA_peace_pending
+			set_country_flag = AVA_peace_refused
+			country_event = ava_freljord.52
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.41
+	title = ava_freljord.41.t
+	desc = ava_freljord.41.d
+	picture = GFX_report_event_harvest_sale
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.41.a
+		add_political_power = 25
+		add_opinion_modifier = { target = FROM modifier = FRE_trade_partner }
+		FROM = {
+			clr_country_flag = AVA_trade_pending
+			set_country_flag = AVA_trade_accepted
+			add_opinion_modifier = { target = ROOT modifier = FRE_trade_partner }
+			add_timed_idea = { idea = AVA_southern_grain days = 365 }
+			country_event = ava_freljord.42
+		}
+		ai_chance = { base = 6 }
+	}
+	option = {
+		name = ava_freljord.41.b
+		FROM = { clr_country_flag = AVA_trade_pending country_event = ava_freljord.43 }
+		ai_chance = { base = 4 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.42
+	title = ava_freljord.42.t
+	desc = ava_freljord.42.d
+	picture = GFX_report_event_harvest_sale
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.42.a
+		custom_effect_tooltip = FRE_dismiss_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.43
+	title = ava_freljord.43.t
+	desc = ava_freljord.43.d
+	picture = GFX_report_event_bad_harvest
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.43.a
+		add_stability = 0.01
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.49
+	hidden = yes
+	is_triggered_only = yes
+	option = {
+		if = {
+			limit = { has_country_flag = AVA_trade_pending }
+			clr_country_flag = AVA_trade_pending
+			country_event = ava_freljord.43
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = ava_freljord.200
+	title = ava_freljord.200.t
+	desc = ava_freljord.200.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = ava_freljord.200.a
+		set_country_flag = AVA_promise_kept
+		if = {
+			limit = { has_idea = AVA_pledge_hearth }
+			remove_ideas = AVA_pledge_hearth
+		}
+		if = {
+			limit = { has_idea = AVA_pledge_provision }
+			remove_ideas = AVA_pledge_provision
+		}
+		if = {
+			limit = { has_idea = AVA_pledge_defence }
+			remove_ideas = AVA_pledge_defence
+		}
+		if = {
+			limit = { has_idea = AVA_pledge_council }
+			remove_ideas = AVA_pledge_council
+		}
+		add_ideas = AVA_promise_kept
+		add_political_power = 50
+		ai_chance = { base = 10 }
+	}
+}
+

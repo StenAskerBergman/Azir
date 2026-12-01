@@ -1,0 +1,286 @@
+# URS Freljord v2 event chains. Generated from the Freljord 990 v2 handoff; see
+# documentation/Freljord 990/v2 Handoff Implementation Plan.md for interfaces and limits.
+add_namespace = urs_freljord
+
+country_event = {
+	id = urs_freljord.1
+	title = urs_freljord.1.t
+	desc = urs_freljord.1.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = urs_freljord.1.a
+		set_country_flag = URS_pledge_worship
+		add_ideas = URS_pledge_worship
+		add_stability = 0.02
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = urs_freljord.1.b
+		set_country_flag = URS_pledge_followers
+		add_ideas = URS_pledge_followers
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = urs_freljord.1.c
+		set_country_flag = URS_pledge_wilds
+		add_ideas = URS_pledge_wilds
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = urs_freljord.1.d
+		set_country_flag = URS_pledge_restraint
+		add_ideas = URS_pledge_restraint
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+}
+
+country_event = {
+	id = urs_freljord.2
+	title = urs_freljord.2.t
+	desc = urs_freljord.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = urs_freljord.2.a
+		set_country_flag = URS_followers_free
+		add_manpower = 3000
+		add_political_power = -25
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = urs_freljord.2.b
+		custom_effect_tooltip = URS_staged_tt
+		set_country_flag = URS_followers_staged
+		add_manpower = 1500
+		country_event = { id = urs_freljord.21 days = 60 }
+		ai_chance = { base = 4 }
+	}
+}
+
+country_event = {
+	id = urs_freljord.21
+	title = urs_freljord.21.t
+	desc = urs_freljord.21.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = urs_freljord.21.a
+		add_manpower = 1500
+		add_stability = 0.02
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = urs_freljord.3
+	title = urs_freljord.3.t
+	desc = urs_freljord.3.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = urs_freljord.3.a
+		set_country_flag = URS_host_mobile
+		army_experience = 15
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = urs_freljord.3.b
+		set_country_flag = URS_host_local
+		add_ideas = URS_hunting_grounds
+		ai_chance = { base = 4 }
+	}
+}
+
+country_event = {
+	id = urs_freljord.6
+	title = urs_freljord.6.t
+	desc = urs_freljord.6.d
+	picture = GFX_report_event_long_march
+	is_triggered_only = yes
+	option = {
+		name = urs_freljord.6.a
+		set_country_flag = URS_aurora_free
+		add_political_power = 25
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = urs_freljord.6.b
+		custom_effect_tooltip = URS_mediation_tt
+		set_country_flag = URS_aurora_mediation
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = urs_freljord.6.c
+		set_country_flag = URS_shrines_closed
+		add_stability = 0.03
+		ai_chance = { base = 5 }
+	}
+}
+
+country_event = {
+	id = urs_freljord.7
+	title = urs_freljord.7.t
+	desc = urs_freljord.7.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = urs_freljord.7.a
+		custom_effect_tooltip = URS_no_forced_war_tt
+		set_country_flag = URS_route_storm
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = urs_freljord.7.b
+		set_country_flag = URS_route_balance
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+}
+
+country_event = {
+	id = urs_freljord.8
+	title = urs_freljord.8.t
+	desc = urs_freljord.8.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = urs_freljord.8.a
+		custom_effect_tooltip = AVA_ornn_request_tt
+		set_country_flag = URS_ornn_request
+		hidden_effect = {
+			country_event = { id = urs_freljord.80 days = 14 }
+		}
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = urs_freljord.8.b
+		set_country_flag = URS_ornn_boundary
+		add_political_power = 50
+		ai_chance = { base = 5 }
+	}
+}
+
+country_event = {
+	id = urs_freljord.80
+	hidden = yes
+	is_triggered_only = yes
+	option = {
+		random_list = {
+			50 = { country_event = urs_freljord.81 }
+			50 = { country_event = urs_freljord.82 }
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = urs_freljord.81
+	title = urs_freljord.81.t
+	desc = urs_freljord.81.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = urs_freljord.81.a
+		set_country_flag = URS_ornn_pact
+		add_ideas = URS_fire_below_the_mountain
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = urs_freljord.82
+	title = urs_freljord.82.t
+	desc = urs_freljord.82.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = urs_freljord.82.a
+		add_stability = 0.03
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = urs_freljord.9
+	title = urs_freljord.9.t
+	desc = urs_freljord.9.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = urs_freljord.9.a
+		set_country_flag = URS_frontier_guard
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				any_neighbor_state = {
+					NOT = { is_owned_by = ROOT }
+				}
+			}
+			add_building_construction = {
+				type = bunker
+				level = 1
+				instant_build = yes
+				province = { all_provinces = yes limit_to_border = yes }
+			}
+		}
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = urs_freljord.9.b
+		trigger = { has_country_flag = URS_route_balance }
+		set_country_flag = URS_frontier_treaty
+		add_stability = 0.05
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+}
+
+country_event = {
+	id = urs_freljord.200
+	title = urs_freljord.200.t
+	desc = urs_freljord.200.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = urs_freljord.200.a
+		set_country_flag = URS_promise_kept
+		if = {
+			limit = { has_idea = URS_pledge_worship }
+			remove_ideas = URS_pledge_worship
+		}
+		if = {
+			limit = { has_idea = URS_pledge_followers }
+			remove_ideas = URS_pledge_followers
+		}
+		if = {
+			limit = { has_idea = URS_pledge_wilds }
+			remove_ideas = URS_pledge_wilds
+		}
+		if = {
+			limit = { has_idea = URS_pledge_restraint }
+			remove_ideas = URS_pledge_restraint
+		}
+		add_ideas = URS_promise_kept
+		add_political_power = 50
+		ai_chance = { base = 10 }
+	}
+}
+

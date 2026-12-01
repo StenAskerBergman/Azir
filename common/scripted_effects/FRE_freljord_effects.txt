@@ -1,0 +1,15 @@
+FRO_seal_update = {
+	clamp_variable = { var = FRO_seal_integrity min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { FRO_seal_integrity < 25 } NOT = { has_country_flag = FRO_seal_critical } }
+		set_country_flag = FRO_seal_critical
+		add_ideas = FRO_seal_crisis
+		country_event = fro_freljord.110
+	}
+	else_if = {
+		limit = { check_variable = { FRO_seal_integrity > 39 } has_country_flag = FRO_seal_critical }
+		clr_country_flag = FRO_seal_critical
+		remove_ideas = FRO_seal_crisis
+		country_event = fro_freljord.111
+	}
+}

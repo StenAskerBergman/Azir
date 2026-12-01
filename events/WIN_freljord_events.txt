@@ -1,0 +1,1108 @@
+# WIN Freljord v2 event chains. Generated from the Freljord 990 v2 handoff; see
+# documentation/Freljord 990/v2 Handoff Implementation Plan.md for interfaces and limits.
+add_namespace = win_freljord
+add_namespace = WIN_winter
+add_namespace = URS_winter
+
+country_event = {
+	id = win_freljord.1
+	title = win_freljord.1.t
+	desc = win_freljord.1.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = win_freljord.1.a
+		set_country_flag = WIN_pledge_strength
+		add_ideas = WIN_pledge_strength
+		add_war_support = 0.02
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = win_freljord.1.b
+		set_country_flag = WIN_pledge_stores
+		add_ideas = WIN_pledge_stores
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = win_freljord.1.c
+		set_country_flag = WIN_pledge_spirits
+		add_ideas = WIN_pledge_spirits
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = win_freljord.1.d
+		set_country_flag = WIN_pledge_restraint
+		add_ideas = WIN_pledge_restraint
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+}
+
+country_event = {
+	id = win_freljord.2
+	title = win_freljord.2.t
+	desc = win_freljord.2.d
+	picture = GFX_report_event_bad_harvest
+	is_triggered_only = yes
+	option = {
+		name = win_freljord.2.a
+		set_country_flag = WIN_hunt_prepared
+		add_manpower = -1000
+		army_experience = 10
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = win_freljord.2.b
+		set_country_flag = WIN_rationed
+		add_timed_idea = { idea = WIN_rationing days = 120 }
+		ai_chance = { base = 4 }
+	}
+	option = {
+		name = win_freljord.2.c
+		trigger = {
+			country_exists = AVA
+			NOT = { has_war_with = AVA }
+			has_political_power > 24
+		}
+		custom_effect_tooltip = WIN_relief_offer_tt
+		set_country_flag = WIN_relief_pending
+		add_political_power = -25
+		AVA = { country_event = WIN_winter.10 }
+		hidden_effect = {
+			country_event = { id = WIN_winter.19 days = 21 }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.10
+	title = WIN_winter.10.t
+	desc = WIN_winter.10.d
+	picture = GFX_report_event_bad_harvest
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.10.a
+		trigger = {
+			has_equipment = { support_equipment > 19 }
+		}
+		add_equipment_to_stockpile = { type = support_equipment amount = -20 }
+		FROM = {
+			clr_country_flag = WIN_relief_pending
+			set_country_flag = WIN_relief_received
+			add_opinion_modifier = { target = ROOT modifier = FRE_relief_given }
+			add_timed_idea = { idea = WIN_avarosan_relief days = 120 }
+			country_event = WIN_winter.11
+		}
+		ai_chance = { base = 6 }
+	}
+	option = {
+		name = WIN_winter.10.b
+		FROM = { clr_country_flag = WIN_relief_pending set_country_flag = WIN_relief_refused country_event = WIN_winter.12 }
+		ai_chance = { base = 4 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.11
+	title = WIN_winter.11.t
+	desc = WIN_winter.11.d
+	picture = GFX_report_event_excelent_harvest
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.11.a
+		custom_effect_tooltip = FRE_dismiss_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.12
+	title = WIN_winter.12.t
+	desc = WIN_winter.12.d
+	picture = GFX_report_event_bad_harvest
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.12.a
+		custom_effect_tooltip = WIN_domestic_survival_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.19
+	hidden = yes
+	is_triggered_only = yes
+	option = {
+		if = {
+			limit = { has_country_flag = WIN_relief_pending }
+			clr_country_flag = WIN_relief_pending
+			set_country_flag = WIN_relief_refused
+			country_event = WIN_winter.12
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = win_freljord.3
+	title = win_freljord.3.t
+	desc = win_freljord.3.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = win_freljord.3.a
+		trigger = { has_character = WIN_olaf }
+		set_country_flag = WIN_olaf_sworn
+		army_experience = 15
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = win_freljord.3.b
+		trigger = { has_character = WIN_olaf }
+		set_country_flag = WIN_olaf_ally
+		add_manpower = 1000
+		ai_chance = { base = 3 }
+	}
+	option = {
+		name = win_freljord.3.c
+		trigger = {
+			NOT = { has_character = WIN_olaf }
+		}
+		army_experience = 10
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = win_freljord.4
+	title = win_freljord.4.t
+	desc = win_freljord.4.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = win_freljord.4.a
+		trigger = { has_character = WIN_udyr }
+		set_country_flag = WIN_udyr_counsel
+		add_ideas = WIN_spirit_counsel
+		unlock_decision_tooltip = WIN_take_stance_bear
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = win_freljord.4.b
+		trigger = { has_character = WIN_udyr }
+		set_country_flag = WIN_udyr_training
+		army_experience = 25
+		ai_chance = { base = 3 }
+	}
+	option = {
+		name = win_freljord.4.c
+		trigger = {
+			NOT = { has_character = WIN_udyr }
+		}
+		add_stability = 0.02
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = win_freljord.5
+	title = win_freljord.5.t
+	desc = win_freljord.5.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = win_freljord.5.a
+		trigger = {
+			country_exists = URS
+			NOT = { has_war_with = URS }
+		}
+		custom_effect_tooltip = WIN_river_offer_tt
+		set_country_flag = WIN_river_pending
+		set_country_flag = WIN_river_offer_limited
+		URS = { country_event = WIN_winter.30 }
+		hidden_effect = {
+			country_event = { id = WIN_winter.39 days = 21 }
+		}
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = win_freljord.5.b
+		trigger = {
+			country_exists = URS
+			NOT = { has_war_with = URS }
+		}
+		custom_effect_tooltip = WIN_river_offer_tt
+		set_country_flag = WIN_river_pending
+		set_country_flag = WIN_river_offer_oath
+		URS = { country_event = WIN_winter.30 }
+		hidden_effect = {
+			country_event = { id = WIN_winter.39 days = 21 }
+		}
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = win_freljord.5.c
+		trigger = {
+			country_exists = URS
+			NOT = { has_war_with = URS }
+		}
+		set_country_flag = WIN_river_refused
+		set_country_flag = WIN_river_resolved
+		add_war_support = 0.03
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = win_freljord.5.d
+		trigger = {
+			NOT = {
+				country_exists = URS
+				NOT = { has_war_with = URS }
+			}
+		}
+		set_country_flag = WIN_river_unavailable
+		set_country_flag = WIN_river_resolved
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.30
+	title = WIN_winter.30.t
+	desc = WIN_winter.30.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.30.a
+		set_country_flag = URS_river_bargain_kept
+		add_political_power = 25
+		add_opinion_modifier = { target = FROM modifier = FRE_river_bargain }
+		FROM = {
+			clr_country_flag = WIN_river_pending
+			set_country_flag = WIN_river_accepted
+			set_country_flag = WIN_river_resolved
+			add_timed_idea = { idea = WIN_river_crossing days = 90 }
+			if = {
+				limit = { has_country_flag = WIN_river_offer_oath }
+				add_ideas = WIN_bear_oath
+			}
+			add_opinion_modifier = { target = ROOT modifier = FRE_river_bargain }
+			country_event = WIN_winter.31
+		}
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = WIN_winter.30.b
+		trigger = {
+			FROM = {
+				NOT = { has_country_flag = WIN_river_offer_oath }
+			}
+		}
+		custom_effect_tooltip = WIN_counter_tt
+		FROM = { country_event = WIN_winter.36 }
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = WIN_winter.30.c
+		add_opinion_modifier = { target = FROM modifier = FRE_river_refused }
+		FROM = {
+			clr_country_flag = WIN_river_pending
+			set_country_flag = WIN_river_refused
+			set_country_flag = WIN_river_resolved
+			country_event = WIN_winter.32
+		}
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+}
+
+country_event = {
+	id = WIN_winter.31
+	title = WIN_winter.31.t
+	desc = WIN_winter.31.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.31.a
+		custom_effect_tooltip = FRE_dismiss_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.32
+	title = WIN_winter.32.t
+	desc = WIN_winter.32.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.32.a
+		custom_effect_tooltip = WIN_domestic_survival_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.36
+	title = WIN_winter.36.t
+	desc = WIN_winter.36.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.36.a
+		clr_country_flag = WIN_river_pending
+		set_country_flag = WIN_river_accepted
+		set_country_flag = WIN_river_resolved
+		add_ideas = WIN_bear_oath
+		add_timed_idea = { idea = WIN_river_crossing days = 90 }
+		FROM = { country_event = WIN_winter.37 }
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = WIN_winter.36.b
+		clr_country_flag = WIN_river_pending
+		set_country_flag = WIN_river_refused
+		set_country_flag = WIN_river_resolved
+		FROM = { country_event = WIN_winter.38 }
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.37
+	title = WIN_winter.37.t
+	desc = WIN_winter.37.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.37.a
+		custom_effect_tooltip = FRE_dismiss_tt
+		set_country_flag = URS_river_bargain_kept
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.38
+	title = WIN_winter.38.t
+	desc = WIN_winter.38.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.38.a
+		custom_effect_tooltip = FRE_dismiss_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.39
+	hidden = yes
+	is_triggered_only = yes
+	option = {
+		if = {
+			limit = { has_country_flag = WIN_river_pending }
+			clr_country_flag = WIN_river_pending
+			set_country_flag = WIN_river_refused
+			set_country_flag = WIN_river_resolved
+			country_event = WIN_winter.32
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = win_freljord.6
+	title = win_freljord.6.t
+	desc = win_freljord.6.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	option = {
+		name = win_freljord.6.a
+		custom_effect_tooltip = WIN_hunt_readiness_tt
+		set_country_flag = WIN_hunt_failed
+		if = {
+			limit = { has_country_flag = WIN_hunt_prepared }
+			add_stability = -0.02
+		}
+		else = { add_stability = -0.05 add_manpower = -1000 }
+		if = {
+			limit = {
+				OR = { has_country_flag = WIN_hunt_prepared has_country_flag = WIN_rationed has_country_flag = WIN_relief_received }
+			}
+			country_event = { id = win_freljord.61 days = 7 }
+		}
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = win_freljord.6.b
+		trigger = { has_country_flag = WIN_hunt_prepared }
+		set_country_flag = WIN_hunt_withdrawn
+		add_political_power = -25
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+}
+
+country_event = {
+	id = win_freljord.61
+	title = win_freljord.61.t
+	desc = win_freljord.61.d
+	picture = GFX_report_event_excelent_harvest
+	is_triggered_only = yes
+	option = {
+		name = win_freljord.61.a
+		add_stability = 0.03
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = win_freljord.7
+	title = win_freljord.7.t
+	desc = win_freljord.7.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = win_freljord.7.a
+		trigger = {
+			country_exists = URS
+			NOT = { has_war_with = URS }
+		}
+		custom_effect_tooltip = WIN_cauldron_approach_tt
+		set_country_flag = WIN_cauldron_pending
+		URS = { country_event = WIN_winter.20 }
+		hidden_effect = {
+			country_event = { id = WIN_winter.29 days = 21 }
+		}
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = win_freljord.7.b
+		trigger = {
+			country_exists = URS
+			NOT = { has_war_with = URS }
+		}
+		custom_effect_tooltip = WIN_cauldron_terms_tt
+		set_country_flag = WIN_cauldron_pending
+		URS = { country_event = URS_winter.1 }
+		hidden_effect = {
+			country_event = { id = WIN_winter.29 days = 21 }
+		}
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = win_freljord.7.c
+		trigger = {
+			country_exists = URS
+			NOT = { has_war_with = URS }
+		}
+		set_country_flag = WIN_cauldron_resolved
+		add_timed_idea = { idea = WIN_lean_winter days = 180 }
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = win_freljord.7.d
+		trigger = {
+			NOT = {
+				country_exists = URS
+				NOT = { has_war_with = URS }
+			}
+		}
+		set_country_flag = WIN_cauldron_unavailable
+		set_country_flag = WIN_cauldron_resolved
+		add_timed_idea = { idea = WIN_lean_winter days = 180 }
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.20
+	title = WIN_winter.20.t
+	desc = WIN_winter.20.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.20.a
+		set_country_flag = URS_cauldron_guarded
+		FROM = {
+			clr_country_flag = WIN_cauldron_pending
+			set_country_flag = WIN_cauldron_barred
+			set_country_flag = WIN_cauldron_resolved
+			country_event = WIN_winter.21
+		}
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = WIN_winter.20.b
+		FROM = { country_event = WIN_winter.22 }
+		ai_chance = { base = 4 }
+	}
+	option = {
+		name = WIN_winter.20.c
+		custom_effect_tooltip = URS_cauldron_loan_tt
+		FROM = { country_event = WIN_winter.34 }
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+}
+
+country_event = {
+	id = WIN_winter.21
+	title = WIN_winter.21.t
+	desc = WIN_winter.21.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.21.a
+		add_timed_idea = { idea = WIN_lean_winter days = 180 }
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.22
+	title = WIN_winter.22.t
+	desc = WIN_winter.22.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.22.a
+		clr_country_flag = WIN_cauldron_pending
+		set_country_flag = WIN_cauldron_withdrawn
+		set_country_flag = WIN_cauldron_resolved
+		add_timed_idea = { idea = WIN_lean_winter days = 180 }
+		FROM = { country_event = WIN_winter.23 }
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = WIN_winter.22.b
+		custom_effect_tooltip = WIN_no_hostile_recovery_tt
+		clr_country_flag = WIN_cauldron_pending
+		set_country_flag = WIN_cauldron_pressed
+		set_country_flag = WIN_cauldron_resolved
+		add_war_support = 0.02
+		FROM = { country_event = WIN_winter.24 }
+		ai_chance = { base = 2 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.23
+	title = WIN_winter.23.t
+	desc = WIN_winter.23.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.23.a
+		custom_effect_tooltip = FRE_dismiss_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.24
+	title = WIN_winter.24.t
+	desc = WIN_winter.24.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.24.a
+		custom_effect_tooltip = FRE_dismiss_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.34
+	title = WIN_winter.34.t
+	desc = WIN_winter.34.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.34.a
+		trigger = {
+			has_political_power > 24
+			has_equipment = { infantry_equipment > 99 }
+		}
+		custom_effect_tooltip = WIN_expedition_tt
+		clr_country_flag = WIN_cauldron_pending
+		set_country_flag = WIN_cauldron_expedition
+		add_political_power = -25
+		add_equipment_to_stockpile = { type = infantry_equipment amount = -100 }
+		country_event = { id = WIN_winter.25 days = 60 }
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = WIN_winter.34.b
+		clr_country_flag = WIN_cauldron_pending
+		set_country_flag = WIN_cauldron_resolved
+		add_timed_idea = { idea = WIN_lean_winter days = 180 }
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.25
+	title = WIN_winter.25.t
+	desc = WIN_winter.25.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.25.a
+		trigger = {
+			country_exists = URS
+			NOT = { has_war_with = URS }
+		}
+		custom_effect_tooltip = WIN_loan_returns_tt
+		set_country_flag = WIN_cauldron_success
+		set_country_flag = WIN_cauldron_resolved
+		add_timed_idea = { idea = WIN_borrowed_cauldron days = 180 }
+		URS = { country_event = WIN_winter.26 }
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = WIN_winter.25.b
+		trigger = {
+			NOT = {
+				country_exists = URS
+				NOT = { has_war_with = URS }
+			}
+		}
+		set_country_flag = WIN_cauldron_failed
+		set_country_flag = WIN_cauldron_resolved
+		add_timed_idea = { idea = WIN_lean_winter days = 180 }
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.26
+	title = WIN_winter.26.t
+	desc = WIN_winter.26.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.26.a
+		custom_effect_tooltip = FRE_dismiss_tt
+		set_country_flag = URS_cauldron_lent
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = URS_winter.1
+	title = URS_winter.1.t
+	desc = URS_winter.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = URS_winter.1.a
+		custom_effect_tooltip = URS_cauldron_loan_tt
+		FROM = { country_event = WIN_winter.34 }
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = URS_winter.1.b
+		set_country_flag = URS_cauldron_guarded
+		FROM = {
+			clr_country_flag = WIN_cauldron_pending
+			set_country_flag = WIN_cauldron_barred
+			set_country_flag = WIN_cauldron_resolved
+			country_event = WIN_winter.35
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.35
+	title = WIN_winter.35.t
+	desc = WIN_winter.35.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.35.a
+		add_timed_idea = { idea = WIN_lean_winter days = 180 }
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.29
+	hidden = yes
+	is_triggered_only = yes
+	option = {
+		if = {
+			limit = { has_country_flag = WIN_cauldron_pending }
+			clr_country_flag = WIN_cauldron_pending
+			set_country_flag = WIN_cauldron_resolved
+			country_event = WIN_winter.35
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = win_freljord.8
+	title = win_freljord.8.t
+	desc = win_freljord.8.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = win_freljord.8.a
+		set_country_flag = WIN_route_raidbound
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = win_freljord.8.b
+		set_country_flag = WIN_route_spiritbound
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = win_freljord.8.c
+		custom_effect_tooltip = WIN_peace_offer_tt
+		set_country_flag = WIN_route_peace
+		if = {
+			limit = {
+				country_exists = AVA
+				NOT = { has_war_with = AVA }
+				has_political_power > 29
+			}
+			add_political_power = -30
+			set_country_flag = WIN_peace_pending
+			AVA = { country_event = WIN_winter.50 }
+			hidden_effect = {
+				country_event = { id = WIN_winter.59 days = 21 }
+			}
+		}
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+}
+
+country_event = {
+	id = WIN_winter.50
+	title = WIN_winter.50.t
+	desc = WIN_winter.50.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.50.a
+		add_opinion_modifier = { target = FROM modifier = FRE_hard_won_peace }
+		FROM = {
+			clr_country_flag = WIN_peace_pending
+			set_country_flag = WIN_peace_accepted
+			add_opinion_modifier = { target = ROOT modifier = FRE_hard_won_peace }
+			country_event = WIN_winter.51
+			country_event = { id = WIN_winter.53 days = 180 }
+		}
+		ai_chance = { base = 8 }
+	}
+	option = {
+		name = WIN_winter.50.b
+		FROM = { clr_country_flag = WIN_peace_pending set_country_flag = WIN_peace_refused country_event = WIN_winter.52 }
+		ai_chance = { base = 2 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.51
+	title = WIN_winter.51.t
+	desc = WIN_winter.51.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.51.a
+		custom_effect_tooltip = FRE_dismiss_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.52
+	title = WIN_winter.52.t
+	desc = WIN_winter.52.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.52.a
+		custom_effect_tooltip = WIN_domestic_survival_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.53
+	title = WIN_winter.53.t
+	desc = WIN_winter.53.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+	option = {
+		name = WIN_winter.53.a
+		trigger = {
+			country_exists = AVA
+			NOT = { has_war_with = AVA }
+		}
+		custom_effect_tooltip = AVA_sisters_coda_tt
+		set_country_flag = WIN_peace_kept
+		add_stability = 0.05
+		add_political_power = 50
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = WIN_winter.53.b
+		trigger = {
+			OR = {
+				NOT = { country_exists = AVA }
+				has_war_with = AVA
+			}
+		}
+		add_war_support = 0.03
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = WIN_winter.59
+	hidden = yes
+	is_triggered_only = yes
+	option = {
+		if = {
+			limit = { has_country_flag = WIN_peace_pending }
+			clr_country_flag = WIN_peace_pending
+			set_country_flag = WIN_peace_refused
+			country_event = WIN_winter.52
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = win_freljord.9
+	title = win_freljord.9.t
+	desc = win_freljord.9.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = win_freljord.9.a
+		trigger = {
+			country_exists = MRE
+			NOT = { has_war_with = MRE }
+		}
+		custom_effect_tooltip = WIN_sylas_offer_tt
+		set_country_flag = WIN_sylas_pending
+		MRE = { country_event = win_freljord.91 }
+		hidden_effect = {
+			country_event = { id = win_freljord.99 days = 21 }
+		}
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = win_freljord.9.b
+		trigger = {
+			country_exists = MRE
+			NOT = { has_war_with = MRE }
+		}
+		set_country_flag = WIN_sylas_refused
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+	option = {
+		name = win_freljord.9.c
+		trigger = {
+			NOT = {
+				country_exists = MRE
+				NOT = { has_war_with = MRE }
+			}
+		}
+		set_country_flag = WIN_sylas_unavailable
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = win_freljord.91
+	title = win_freljord.91.t
+	desc = win_freljord.91.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = win_freljord.91.a
+		add_opinion_modifier = { target = FROM modifier = FRE_unshackled_pact }
+		FROM = {
+			clr_country_flag = WIN_sylas_pending
+			set_country_flag = WIN_sylas_pact
+			add_opinion_modifier = { target = ROOT modifier = FRE_unshackled_pact }
+			country_event = win_freljord.92
+		}
+		ai_chance = { base = 7 }
+	}
+	option = {
+		name = win_freljord.91.b
+		FROM = { clr_country_flag = WIN_sylas_pending set_country_flag = WIN_sylas_declined country_event = win_freljord.93 }
+		ai_chance = { base = 3 }
+	}
+}
+
+country_event = {
+	id = win_freljord.92
+	title = win_freljord.92.t
+	desc = win_freljord.92.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	option = {
+		name = win_freljord.92.a
+		custom_effect_tooltip = FRE_dismiss_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = win_freljord.93
+	title = win_freljord.93.t
+	desc = win_freljord.93.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = win_freljord.93.a
+		custom_effect_tooltip = WIN_own_steel_open_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = win_freljord.99
+	hidden = yes
+	is_triggered_only = yes
+	option = {
+		if = {
+			limit = { has_country_flag = WIN_sylas_pending }
+			clr_country_flag = WIN_sylas_pending
+			set_country_flag = WIN_sylas_declined
+			country_event = win_freljord.93
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = win_freljord.10
+	title = win_freljord.10.t
+	desc = win_freljord.10.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = win_freljord.10.a
+		set_country_flag = WIN_policy_raid
+		unlock_decision_tooltip = WIN_launch_winter_raid
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = win_freljord.10.b
+		set_country_flag = WIN_policy_defend
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				any_neighbor_state = {
+					NOT = { is_owned_by = ROOT }
+				}
+			}
+			add_building_construction = {
+				type = bunker
+				level = 1
+				instant_build = yes
+				province = { all_provinces = yes limit_to_border = yes }
+			}
+		}
+		ai_chance = { base = 4 }
+	}
+}
+
+country_event = {
+	id = win_freljord.95
+	title = win_freljord.95.t
+	desc = win_freljord.95.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = win_freljord.95.a
+		custom_effect_tooltip = FRE_dismiss_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = win_freljord.200
+	title = win_freljord.200.t
+	desc = win_freljord.200.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = win_freljord.200.a
+		set_country_flag = WIN_promise_kept
+		if = {
+			limit = { has_idea = WIN_pledge_strength }
+			remove_ideas = WIN_pledge_strength
+		}
+		if = {
+			limit = { has_idea = WIN_pledge_stores }
+			remove_ideas = WIN_pledge_stores
+		}
+		if = {
+			limit = { has_idea = WIN_pledge_spirits }
+			remove_ideas = WIN_pledge_spirits
+		}
+		if = {
+			limit = { has_idea = WIN_pledge_restraint }
+			remove_ideas = WIN_pledge_restraint
+		}
+		add_ideas = WIN_promise_kept
+		add_political_power = 50
+		ai_chance = { base = 10 }
+	}
+}
+
