@@ -1,0 +1,42 @@
+FRO_champion_units_category = {
+    FRO_organize_lissandra_guard = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        fire_only_once = yes
+        visible = {
+            OR = {
+                has_country_leader = { name = "Lissandra" ruling_only = yes }
+                has_country_leader = { name = "FRO_lissandra" ruling_only = yes }
+                has_country_leader = { character = FRO_lissandra ruling_only = yes }
+            }
+            has_country_leader_with_trait = icewitch
+            NOT = { has_template = "Lissandra's Guard" }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRO_organize_lissandra_guard_tt
+            hidden_effect = {
+                division_template = {
+                    name = "Lissandra's Guard"
+                    is_locked = yes
+                    force_allow_recruiting = yes
+                    division_cap = 1
+                    override_model = FRO_lissandra_champion_entity
+                    regiments = {
+                        infantry = { x = 0 y = 0 }
+                        infantry = { x = 0 y = 1 }
+                        infantry = { x = 0 y = 2 }
+                        infantry = { x = 0 y = 3 }
+                        infantry = { x = 1 y = 0 }
+                        infantry = { x = 1 y = 1 }
+                        infantry = { x = 1 y = 2 }
+                        infantry = { x = 2 y = 0 }
+                        infantry = { x = 2 y = 1 }
+                        infantry = { x = 2 y = 2 }
+                    }
+                }
+                set_division_template_cap = { division_template = "Lissandra's Guard" division_cap = 1 }
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+}

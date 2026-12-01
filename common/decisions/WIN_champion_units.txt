@@ -1,0 +1,42 @@
+WIN_champion_units_category = {
+    WIN_organize_sejuani_warband = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        fire_only_once = yes
+        visible = {
+            OR = {
+                has_country_leader = { name = "Sejuani" ruling_only = yes }
+                has_country_leader = { name = "WIN_sejuani" ruling_only = yes }
+                has_country_leader = { character = WIN_sejuani ruling_only = yes }
+            }
+            has_country_leader_with_trait = furynorth
+            NOT = { has_template = "Sejuani's Warband" }
+        }
+        complete_effect = {
+            custom_effect_tooltip = WIN_organize_sejuani_warband_tt
+            hidden_effect = {
+                division_template = {
+                    name = "Sejuani's Warband"
+                    is_locked = yes
+                    force_allow_recruiting = yes
+                    division_cap = 1
+                    override_model = WIN_sejuani_champion_entity
+                    regiments = {
+                        infantry = { x = 0 y = 0 }
+                        infantry = { x = 0 y = 1 }
+                        infantry = { x = 0 y = 2 }
+                        infantry = { x = 0 y = 3 }
+                        infantry = { x = 1 y = 0 }
+                        infantry = { x = 1 y = 1 }
+                        infantry = { x = 1 y = 2 }
+                        infantry = { x = 2 y = 0 }
+                        infantry = { x = 2 y = 1 }
+                        infantry = { x = 2 y = 2 }
+                    }
+                }
+                set_division_template_cap = { division_template = "Sejuani's Warband" division_cap = 1 }
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+}

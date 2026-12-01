@@ -1,0 +1,41 @@
+DEM_lux_champion_units_category = {
+    DEM_organize_lux_guard = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        fire_only_once = yes
+        visible = {
+            OR = { tag = DEM tag = TRB }
+            has_character = luxx
+            has_country_leader = { character = luxx ruling_only = yes }
+            NOT = { has_global_flag = luxDead }
+            NOT = { has_global_flag = luxJailed }
+            NOT = { has_template = "Lux's Guard" }
+        }
+        complete_effect = {
+            custom_effect_tooltip = DEM_organize_lux_guard_tt
+            hidden_effect = {
+                division_template = {
+                    name = "Lux's Guard"
+                    is_locked = yes
+                    force_allow_recruiting = yes
+                    division_cap = 1
+                    override_model = DEM_lux_champion_entity
+                    regiments = {
+                        infantry = { x = 0 y = 0 }
+                        infantry = { x = 0 y = 1 }
+                        infantry = { x = 0 y = 2 }
+                        infantry = { x = 0 y = 3 }
+                        infantry = { x = 1 y = 0 }
+                        infantry = { x = 1 y = 1 }
+                        infantry = { x = 1 y = 2 }
+                        infantry = { x = 2 y = 0 }
+                        infantry = { x = 2 y = 1 }
+                        infantry = { x = 2 y = 2 }
+                    }
+                }
+                set_division_template_cap = { division_template = "Lux's Guard" division_cap = 1 }
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+}
