@@ -36,6 +36,10 @@ Shortest abolition route is **255 in-game days** and **315 PP**, plus the time n
 
 **The Slave Question as Sivir, 26 November 2026.** Sivir is an abolitionist at her core. Her concerns extend to trafficking in humanoids, forced and penal labor, prisons and the exploitation of animals. A player can pursue a policy under which freedom can be bought. A distinct, rarer and more extreme position makes enslaved people earn their freedom. On her more exclusionary alternatives, Sivir can narrow whom she recognizes as an equal and leave exploitation outside her reforms. The author’s examples include Nami, Ionian vastaya and beings native to Targon. Those distinctions express Sivir’s choices on those routes. The laws, eligibility rules and consequences of each route remain to be worked out.
 
+### Witness and governor · 27 November 2026
+
+The author approved attaching the witness petition to Question of Slavery and its hearing to the Slave Rights Act, preserving promises through changes of ruler. The implemented case distinguishes Azir's imperial hearing from Sivir's binding council verdict. SHU records the original undertaking and resolves it once. A government that received a redacted petition can rule on the evidence without a pledge penalty. The two optional follow-up focuses hear another household under the imperial guarantee or extend a town hearing to travelers under the council writ. A broken undertaking instead brings back an empty district roll. The numbers and follow-up focus rewards are implementation choices pending playtest. [Petition and verdicts](../events/SHU_witness_events.txt)
+
 ## Proposal · The Great Hunt
 
 **Entry.** Finish **Big Game** as Nazumah to open K’Sante’s expedition. He follows reports out of Nazumah and into the wider hunt. Ixtal follows Rengar and the Void follows Kha’Zix through their own invitations. Keep the older Azir–Nasus–Renekton preparation events separate. A shared hunt record should hold the current round and result, with each participant receiving only their own scene.

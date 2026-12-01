@@ -7,9 +7,11 @@ SHU_labor_law_category = {
 
         available = {
             has_idea = Lawless_slavery
+            has_idea = SHU_trade_lawless
         }
 
         remove_effect = {
+            add_ideas = SHU_trade_protected
             add_ideas = SHU_child_protection_law
         }
 
@@ -24,13 +26,22 @@ SHU_labor_law_category = {
 
         available = {
             has_idea = Lawless_slavery
+            OR = { has_idea = SHU_trade_protected has_idea = SHU_trade_licensed }
             has_idea = SHU_child_protection_law
             NOT = { has_decision = SHU_pass_slaver_rights_act }
         }
 
         remove_effect = {
             remove_ideas = SHU_slaver_licensing_law
+            remove_ideas = SHU_captive_register
+            remove_ideas = SHU_security_seals
+            remove_ideas = SHU_redemption_tariff
+            add_ideas = SHU_trade_rights
             add_ideas = SHU_slave_rights_law
+            if = {
+                limit = { has_country_flag = SHU_witness_petition_answered }
+                country_event = shu_witness.2
+            }
         }
 
         ai_will_do = {
@@ -47,12 +58,14 @@ SHU_labor_law_category = {
 
         available = {
             has_idea = Lawless_slavery
+            has_idea = SHU_trade_protected
             has_idea = SHU_child_protection_law
             NOT = { has_idea = SHU_slave_rights_law }
             NOT = { has_decision = SHU_pass_slave_rights_act }
         }
 
         remove_effect = {
+            add_ideas = SHU_trade_licensed
             add_ideas = SHU_slaver_licensing_law
         }
 
@@ -70,10 +83,12 @@ SHU_labor_law_category = {
 
         available = {
             has_idea = Lawless_slavery
+            has_idea = SHU_trade_rights
             has_idea = SHU_slave_rights_law
         }
 
         remove_effect = {
+            add_ideas = SHU_trade_service
             add_ideas = SHU_sun_service_programme
         }
 
@@ -88,6 +103,7 @@ SHU_labor_law_category = {
 
         available = {
             has_idea = Lawless_slavery
+            has_idea = SHU_trade_service
             has_idea = SHU_slave_rights_law
             has_idea = SHU_sun_service_programme
         }
@@ -98,6 +114,7 @@ SHU_labor_law_category = {
             remove_ideas = SHU_child_protection_law
             remove_ideas = SHU_slave_rights_law
             remove_ideas = SHU_sun_service_programme
+            add_ideas = limited_exports
             add_ideas = SHU_emancipation_law
             add_timed_idea = { idea = SHU_emancipation_transition days = 120 }
         }

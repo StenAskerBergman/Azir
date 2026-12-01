@@ -270,7 +270,7 @@ focus_tree = {
 		cost = 5
 		relative_position_id = SHU_imperial_courts
 		search_filters = {
-			FOCUS_FILTER_STABILITY
+			FOCUS_FILTER_SHU_SLAVERY FOCUS_FILTER_STABILITY
 		}
 
 		prerequisite = {
@@ -295,6 +295,45 @@ focus_tree = {
 			add_political_power = 100
 			add_stability = 0.02
 			set_country_flag = SHU_slavery_debate_opened
+			country_event = shu_witness.1
+		}
+	}
+
+	focus = {
+		id = SHU_imperial_depositions
+		icon = GFX_SHU_imperial_courts
+		search_filters = { FOCUS_FILTER_SHU_SLAVERY }
+		relative_position_id = SHU_question_of_slavery
+		x = -1
+		y = 1
+		cost = 5
+		prerequisite = { focus = SHU_question_of_slavery }
+		available = {
+			has_country_flag = SHU_witness_seal
+			has_country_flag = SHU_witness_upheld
+		}
+		completion_reward = {
+			add_political_power = 25
+			country_event = shu_witness.3
+		}
+	}
+
+	focus = {
+		id = SHU_recognise_travellers
+		icon = GFX_SHU_question_of_slavery
+		search_filters = { FOCUS_FILTER_SHU_SLAVERY }
+		relative_position_id = SHU_question_of_slavery
+		x = 1
+		y = 1
+		cost = 5
+		prerequisite = { focus = SHU_question_of_slavery }
+		available = {
+			has_country_flag = SHU_witness_writ
+			has_country_flag = SHU_witness_upheld
+		}
+		completion_reward = {
+			add_political_power = 25
+			country_event = shu_witness.4
 		}
 	}
 
@@ -2308,7 +2347,7 @@ completion_reward = {
 	# bilge_water Starter Line
 	focus = {
 		id = SHU_scout_remote_islands
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_scout_remote_islands
 		x = 13
 		y = 31
 		cost = 3
@@ -2337,7 +2376,7 @@ completion_reward = {
 	# bilge_water AA Line
 	focus = {
 		id = SHU_pirate_hunt
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_pirate_hunt
 		x=-1
 		y=1
 		cost=5
@@ -2357,7 +2396,7 @@ completion_reward = {
 
 	focus = {
 		id = SHU_example_ba_bilge_water
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_example_ba_bilge_water
 		x=0
 		y=1
 		relative_position_id = SHU_pirate_hunt
@@ -2373,7 +2412,7 @@ completion_reward = {
 
 	focus = {
 		id = SHU_example_ca_bilge_water
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_example_ca_bilge_water
 		x=0
 		y=1
 		relative_position_id = SHU_example_ba_bilge_water
@@ -2390,7 +2429,7 @@ completion_reward = {
 	# bilge_water AB Line
 	focus = {
 		id = SHU_pirate_alliance
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_pirate_alliance
 		x=1
 		y=1
 		cost=5
@@ -2445,7 +2484,7 @@ completion_reward = {
 
 	focus = {
 		id = SHU_example_bb_bilge_water
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_example_bb_bilge_water
 		x=0
 		y=1
 		relative_position_id = SHU_pirate_alliance
@@ -2462,7 +2501,7 @@ completion_reward = {
 
 	focus = {
 		id = SHU_example_cb_bilge_water
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_example_cb_bilge_water
 		x=0
 		y=1
 		relative_position_id = SHU_example_bb_bilge_water
@@ -2514,7 +2553,7 @@ completion_reward = {
 	# Aurma Start Line
 	focus = {
 		id = SHU_rule_aurma
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_rule_aurma
 		x=5
 		y=2
 		cost = 3
@@ -2536,7 +2575,7 @@ completion_reward = {
 
 	focus = {
 		id = SHU_approach_aurma
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_approach_aurma
 		x=-4
 		y=0
 		cost = 3
@@ -2566,7 +2605,7 @@ completion_reward = {
 	# Aurma AA Line: Respect Soverignty
 	focus = {
 		id = SHU_potential_alliance # SHU_respect_soverignty_aurma
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_potential_alliance
 		x=-1
 		y=1
 		cost=5
@@ -2623,7 +2662,7 @@ completion_reward = {
 
 	focus = {
 		id = SHU_example_ba_aurma
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_example_ba_aurma
 		x=0
 		y=1
 		relative_position_id = SHU_potential_alliance
@@ -2639,7 +2678,7 @@ completion_reward = {
 
 	focus = {
 		id = SHU_example_ca_aurma
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_example_ca_aurma
 		x=0
 		y=1
 		relative_position_id = SHU_example_ba_aurma
@@ -2656,7 +2695,7 @@ completion_reward = {
 	# Aurma AB Line: Puppet Aurma
 	focus = {
 		id = SHU_independant_republic
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_independant_republic
 		x=1
 		y=1
 		cost=5
@@ -2753,7 +2792,7 @@ completion_reward = {
 
 	focus = {
 		id = SHU_example_bb_aurma
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_example_bb_aurma
 		x=0
 		y=1
 		relative_position_id = SHU_independant_republic
@@ -2770,7 +2809,7 @@ completion_reward = {
 
 	focus = {
 		id = SHU_example_cb_aurma
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_example_cb_aurma
 		x=0
 		y=1
 		relative_position_id = SHU_example_bb_aurma
@@ -2787,7 +2826,7 @@ completion_reward = {
 	# Aurma - Puppet Soverignty Line
 	focus = {
 		id = SHU_autonomus_state
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_autonomus_state
 		x=-1
 		y=1
 		cost=5
@@ -2860,7 +2899,7 @@ completion_reward = {
 
 	focus = {
 		id = SHU_example_bc_aurma
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_example_bc_aurma
 		x=0
 		y=1
 		relative_position_id = SHU_autonomus_state
@@ -2880,7 +2919,7 @@ completion_reward = {
 
 	focus = {
 		id = SHU_example_cc_aurma
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_example_cc_aurma
 		x=0
 		y=1
 		relative_position_id = SHU_example_bc_aurma
@@ -2926,7 +2965,7 @@ completion_reward = {
 
 	focus = {
 		id = SHU_example_bd_aurma
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_example_bd_aurma
 		x=0
 		y=1
 		relative_position_id = SHU_shuriman_ship_builders
@@ -2943,7 +2982,7 @@ completion_reward = {
 
 	focus = {
 		id = SHU_example_cd_aurma
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SHU_example_cd_aurma
 		x=0
 		y=1
 		relative_position_id = SHU_example_bd_aurma
@@ -5551,4 +5590,224 @@ completion_reward = {
         }
         ai_will_do = { factor = 2 }
     }
+
+	focus = {
+		id = SHU_limits_of_freedom
+		icon = GFX_focus_SHU_limits_of_freedom
+		search_filters = { FOCUS_FILTER_SHU_SLAVERY }
+		x = 34
+		y = 4
+		cost = 5
+		available = {
+			has_completed_focus = SHU_question_of_slavery
+			has_idea = SHU_slaver_licensing_law
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = SHU_freedom_under_law
+		icon = GFX_focus_SHU_freedom_under_law
+		search_filters = { FOCUS_FILTER_SHU_SLAVERY }
+		x = 40
+		y = 4
+		cost = 5
+		available = {
+			has_completed_focus = SHU_question_of_slavery
+			OR = { has_idea = SHU_slave_rights_law has_country_flag = SHU_emancipation_enforced }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_stability = 0.01
+		}
+	}
+
+	focus = {
+		id = SHU_captives_only
+		icon = GFX_focus_SHU_captives_only
+		search_filters = { FOCUS_FILTER_SHU_SLAVERY }
+		x = 32
+		y = 5
+		cost = 5
+		prerequisite = { focus = SHU_limits_of_freedom }
+		mutually_exclusive = { focus = SHU_lesson_of_xerath focus = SHU_price_of_release }
+		available = {
+			has_idea = SHU_slaver_licensing_law
+			has_country_leader = { character = SHU_azir ruling_only = yes }
+			has_war = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SHU_captive_register
+		}
+	}
+
+	focus = {
+		id = SHU_lesson_of_xerath
+		icon = GFX_focus_SHU_lesson_of_xerath
+		search_filters = { FOCUS_FILTER_SHU_SLAVERY }
+		x = 34
+		y = 5
+		cost = 5
+		prerequisite = { focus = SHU_limits_of_freedom }
+		mutually_exclusive = { focus = SHU_captives_only focus = SHU_price_of_release }
+		available = {
+			has_idea = SHU_slaver_licensing_law
+			has_country_leader = { character = SHU_azir ruling_only = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SHU_security_seals
+		}
+	}
+
+	focus = {
+		id = SHU_price_of_release
+		icon = GFX_focus_SHU_price_of_release
+		search_filters = { FOCUS_FILTER_SHU_SLAVERY }
+		x = 36
+		y = 5
+		cost = 5
+		prerequisite = { focus = SHU_limits_of_freedom }
+		mutually_exclusive = { focus = SHU_captives_only focus = SHU_lesson_of_xerath }
+		available = {
+			has_idea = SHU_slaver_licensing_law
+			has_country_leader = { character = SHU_sivir ruling_only = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SHU_redemption_tariff
+		}
+	}
+
+	focus = {
+		id = SHU_close_captive_roll
+		icon = GFX_focus_SHU_close_captive_roll
+		search_filters = { FOCUS_FILTER_SHU_SLAVERY }
+		x = 32
+		y = 6
+		cost = 5
+		prerequisite = { focus = SHU_captives_only }
+		available = {
+			has_idea = SHU_slaver_licensing_law
+			has_war = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			country_event = shu_labour_terms.1
+		}
+	}
+
+	focus = {
+		id = SHU_appeal_the_seal
+		icon = GFX_focus_SHU_appeal_the_seal
+		search_filters = { FOCUS_FILTER_SHU_SLAVERY }
+		x = 34
+		y = 6
+		cost = 5
+		prerequisite = { focus = SHU_lesson_of_xerath }
+		available = {
+			has_idea = SHU_slaver_licensing_law
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			country_event = shu_labour_terms.2
+		}
+	}
+
+	focus = {
+		id = SHU_settle_redemption_account
+		icon = GFX_focus_SHU_settle_redemption_account
+		search_filters = { FOCUS_FILTER_SHU_SLAVERY }
+		x = 36
+		y = 6
+		cost = 5
+		prerequisite = { focus = SHU_price_of_release }
+		available = {
+			has_idea = SHU_slaver_licensing_law
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			country_event = shu_labour_terms.3
+		}
+	}
+
+	focus = {
+		id = SHU_publish_lost_decree
+		icon = GFX_focus_SHU_publish_lost_decree
+		search_filters = { FOCUS_FILTER_SHU_SLAVERY }
+		x = 39
+		y = 5
+		cost = 5
+		prerequisite = { focus = SHU_freedom_under_law }
+		mutually_exclusive = { focus = SHU_writ_in_every_town }
+		available = {
+			OR = { has_idea = SHU_slave_rights_law has_country_flag = SHU_emancipation_enforced }
+			has_country_leader = { character = SHU_azir ruling_only = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = -15
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = SHU_crowns_own_estates
+		icon = GFX_focus_SHU_crowns_own_estates
+		search_filters = { FOCUS_FILTER_SHU_SLAVERY }
+		x = 39
+		y = 6
+		cost = 5
+		prerequisite = { focus = SHU_publish_lost_decree }
+		available = {
+			has_country_flag = SHU_emancipation_enforced
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = -25
+			add_ideas = SHU_crowns_own_estates_law
+		}
+	}
+
+	focus = {
+		id = SHU_writ_in_every_town
+		icon = GFX_focus_SHU_writ_in_every_town
+		search_filters = { FOCUS_FILTER_SHU_SLAVERY }
+		x = 41
+		y = 5
+		cost = 5
+		prerequisite = { focus = SHU_freedom_under_law }
+		mutually_exclusive = { focus = SHU_publish_lost_decree }
+		available = {
+			OR = { has_idea = SHU_slave_rights_law has_country_flag = SHU_emancipation_enforced }
+			has_country_leader = { character = SHU_sivir ruling_only = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = -15
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = SHU_no_stranger_before_law
+		icon = GFX_focus_SHU_no_stranger_before_law
+		search_filters = { FOCUS_FILTER_SHU_SLAVERY }
+		x = 41
+		y = 6
+		cost = 5
+		prerequisite = { focus = SHU_writ_in_every_town }
+		available = {
+			has_country_flag = SHU_emancipation_enforced
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = -25
+			add_ideas = SHU_intertown_writs
+		}
+	}
 }

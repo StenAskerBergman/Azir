@@ -1,0 +1,150 @@
+add_namespace = shu_witness
+
+country_event = {
+    id = shu_witness.1
+    title = shu_witness.1.t
+    desc = shu_witness.1.d
+    is_triggered_only = yes
+    fire_only_once = yes
+    immediate = { set_country_flag = SHU_witness_opened }
+    option = {
+        name = shu_witness.1.seal
+        custom_effect_tooltip = SHU_witness_seal_terms
+        trigger = { has_country_leader = { character = SHU_azir ruling_only = yes } }
+        add_political_power = 25
+        set_country_flag = SHU_witness_seal
+        add_ideas = SHU_witness_seal_pending
+        set_country_flag = SHU_witness_petition_answered
+        if = {
+            limit = { OR = { has_idea = SHU_slave_rights_law has_country_flag = SHU_emancipation_enforced } }
+            country_event = shu_witness.2
+        }
+    }
+    option = {
+        name = shu_witness.1.writ
+        custom_effect_tooltip = SHU_witness_writ_terms
+        trigger = { has_country_leader = { character = SHU_sivir ruling_only = yes } }
+        add_political_power = 25
+        set_country_flag = SHU_witness_writ
+        add_ideas = SHU_witness_writ_pending
+        set_country_flag = SHU_witness_petition_answered
+        if = {
+            limit = { OR = { has_idea = SHU_slave_rights_law has_country_flag = SHU_emancipation_enforced } }
+            country_event = shu_witness.2
+        }
+    }
+    option = {
+        name = shu_witness.1.defer
+        set_country_flag = SHU_witness_petition_answered
+        if = {
+            limit = { OR = { has_idea = SHU_slave_rights_law has_country_flag = SHU_emancipation_enforced } }
+            country_event = shu_witness.2
+        }
+    }
+}
+
+country_event = {
+    id = shu_witness.2
+    title = shu_witness.2.t
+    desc = { trigger = { has_country_flag = SHU_witness_seal } text = shu_witness.2.d0 }
+    desc = { trigger = { has_country_flag = SHU_witness_writ } text = shu_witness.2.d1 }
+    desc = { trigger = { NOT = { OR = { has_country_flag = SHU_witness_seal has_country_flag = SHU_witness_writ } } } text = shu_witness.2.d2 }
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = shu_witness.2.seal
+        trigger = { has_country_flag = SHU_witness_seal }
+        remove_ideas = SHU_witness_seal_pending
+        remove_ideas = SHU_witness_writ_pending
+        add_political_power = -25
+        set_country_flag = SHU_witness_upheld
+    }
+    option = {
+        name = shu_witness.2.transfer
+        trigger = { has_country_flag = SHU_witness_seal has_country_leader = { character = SHU_sivir ruling_only = yes } }
+        remove_ideas = SHU_witness_seal_pending
+        remove_ideas = SHU_witness_writ_pending
+        add_political_power = -25
+        set_country_flag = SHU_witness_upheld
+    }
+    option = {
+        name = shu_witness.2.writ
+        trigger = { has_country_flag = SHU_witness_writ }
+        remove_ideas = SHU_witness_seal_pending
+        remove_ideas = SHU_witness_writ_pending
+        add_political_power = -25
+        set_country_flag = SHU_witness_upheld
+    }
+    option = {
+        name = shu_witness.2.neutral
+        trigger = { NOT = { OR = { has_country_flag = SHU_witness_seal has_country_flag = SHU_witness_writ } } }
+        remove_ideas = SHU_witness_seal_pending
+        remove_ideas = SHU_witness_writ_pending
+        add_political_power = -25
+        set_country_flag = SHU_witness_upheld
+    }
+    option = {
+        name = shu_witness.2.delay
+        trigger = { has_country_flag = SHU_witness_seal }
+        remove_ideas = SHU_witness_seal_pending
+        remove_ideas = SHU_witness_writ_pending
+        add_political_power = 25
+        set_country_flag = SHU_witness_shelved
+        add_timed_idea = { idea = SHU_witness_failed_seal days = 90 }
+        country_event = { id = shu_witness.5 days = 7 }
+    }
+    option = {
+        name = shu_witness.2.reverse
+        trigger = { has_country_flag = SHU_witness_writ }
+        remove_ideas = SHU_witness_seal_pending
+        remove_ideas = SHU_witness_writ_pending
+        add_political_power = 25
+        set_country_flag = SHU_witness_shelved
+        add_timed_idea = { idea = SHU_witness_overruled_writ days = 90 }
+        country_event = { id = shu_witness.5 days = 7 }
+    }
+    option = {
+        name = shu_witness.2.retain
+        trigger = { NOT = { OR = { has_country_flag = SHU_witness_seal has_country_flag = SHU_witness_writ } } }
+        remove_ideas = SHU_witness_seal_pending
+        remove_ideas = SHU_witness_writ_pending
+        add_political_power = 25
+        set_country_flag = SHU_witness_shelved
+    }
+}
+
+country_event = {
+    id = shu_witness.3
+    title = shu_witness.3.t
+    desc = shu_witness.3.d
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = shu_witness.3.a
+        add_stability = 0.01
+    }
+}
+
+country_event = {
+    id = shu_witness.4
+    title = shu_witness.4.t
+    desc = shu_witness.4.d
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = shu_witness.4.a
+        add_stability = 0.01
+    }
+}
+
+country_event = {
+    id = shu_witness.5
+    title = shu_witness.5.t
+    desc = shu_witness.5.d
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = shu_witness.5.a
+        ai_chance = { factor = 1 }
+    }
+}

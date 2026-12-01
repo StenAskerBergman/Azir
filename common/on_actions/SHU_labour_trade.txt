@@ -1,0 +1,28 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            SHU = {
+                if = {
+                    limit = {
+                        has_idea = Lawless_slavery
+                        NOT = { has_country_flag = SHU_emancipation_enforced }
+                        NOT = { OR = { has_idea = SHU_trade_lawless has_idea = SHU_trade_protected has_idea = SHU_trade_licensed has_idea = SHU_trade_rights has_idea = SHU_trade_service } }
+                    }
+                    if = { limit = { has_idea = SHU_sun_service_programme } add_ideas = SHU_trade_service }
+                    else_if = { limit = { has_idea = SHU_slave_rights_law } add_ideas = SHU_trade_rights }
+                    else_if = { limit = { has_idea = SHU_slaver_licensing_law } add_ideas = SHU_trade_licensed }
+                    else_if = { limit = { has_idea = SHU_child_protection_law } add_ideas = SHU_trade_protected }
+                    else = { add_ideas = SHU_trade_lawless }
+                }
+                else_if = {
+                    limit = {
+                        NOT = { has_country_flag = SHU_emancipation_enforced }
+                        NOT = { has_idea = Lawless_slavery }
+                        OR = { has_idea = SHU_trade_lawless has_idea = SHU_trade_protected has_idea = SHU_trade_licensed has_idea = SHU_trade_rights has_idea = SHU_trade_service }
+                    }
+                    add_ideas = Lawless_slavery
+                }
+            }
+        }
+    }
+}

@@ -1263,3 +1263,16 @@ The author chose to replace existing research lines first, keeping stockpiles an
 ## Project timeline and prime characters — 27 November 2026
 
 The author established a Runeterra Prime-based project continuity centered on the existing 990 opening, allowing recognizable prime character appearances and capabilities to coexist despite source chronology. Yasuo’s familiar prime presentation is the motivating example. Aging should not affect normal matches; possible aging and differential growth in exceptionally long matches remain undesigned. See [Runeterra Campaign Timeline](documentation/Master%20Lore%20Collection/Runeterra%20Campaign%20Timeline.md) for the decision, scope and open questions. This records design intent, not an implementation or a blanket character rewrite.
+
+## Shurima focus icons — 1 December 2026
+
+32 Codex-generated icons are installed as 100 × 88 PNGs: 12 labour-policy focuses (`SHU_limits_of_freedom` through `SHU_no_stranger_before_law`) and 20 Bilgewater/Aurma focuses that previously showed `GFX_goal_unknown`. Textures are in `gfx/interface/goals/SHU/labour_policy/` and `gfx/interface/goals/SHU/maritime/`. Sprites and shine entries, named `GFX_focus_<focus id>`, are in [SHU_maritime_labour_focus_icons.gfx](interface/SHU_maritime_labour_focus_icons.gfx). Source previews remain in `E:/Local Repo/Runeterra-diagnostics/Focus icon country reviews/`. The PNGs are Git-ignored with the rest of `gfx/`.
+
+**Quick reference.** The header of that GFX file lists the current icon status of all 188 Shurima focuses. Re-run `python -B tools/audit_shu_focus_icons.py` after icon changes; the list does not update itself.
+
+- Broken sprite references or missing textures: none.
+- Missing art: `SHU_imperial_depositions` (borrows `GFX_SHU_imperial_courts`) and `SHU_recognise_travellers` (borrows `GFX_SHU_question_of_slavery`). No preview art exists for either.
+- Borrowed art: 47 base-game sprites on 75 focuses, and 24 Azir/Runeterra sprites from other trees on 27 focuses. Per the author constraints these are deliberate; replace only on the author's direction.
+- Housekeeping: `GFX_focus_SHU_we_remember_shurima_shine` needs `legacy_lazy_load = no`; two sprites are defined twice in `focus-SHU_customicons.gfx`.
+
+Evidence: static only — every reference resolves, all 32 textures are 100 × 88, the new GFX file's braces balance, and a contact sheet was inspected visually. In-game rendering, shine and multiplayer are unverified. Nothing is committed.
