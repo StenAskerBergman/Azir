@@ -95,120 +95,118 @@ SHU_remove_unity = {
 }
 
 # ------------------------------
-# Restoring The Shuriman Pride
+# From Myth to Mythical
 # ------------------------------
 
-    # Shurima shame -> guilt
-	# Shurima guilt -> hybris
-	# Shurima hybris -> struggle
-	# Shurima struggle -> pride
+    # Ladder, one step per call (names in ideas_SHU_shurima_l_english.yml):
+    # SHU_myth_in_the_sand    A Myth in the Sand   (start)
+    # SHU_whispers_of_the_sun Whispers of the Sun
+    # SHU_legends_retold      Legends Retold
+    # SHU_echoes_of_empire    Echoes of Empire
+    # SHU_mythical_shurima    Mythical Shurima     (top)
+    # Advanced by focuses: SHU_we_remember_shurima, SHU_shrines_of_shurima,
+    # SHU_return_of_the_amulet, SHU_sundisc_has_risen, SHU_restore_great_library
+    # (five hooks for four steps, so one bypassed focus cannot strand the ladder).
 
-    SHU_increase_pride = {
+    SHU_advance_myth = {
         if = {
-            limit = { has_idea = Shuriman_shame }
+            limit = { has_idea = SHU_myth_in_the_sand }
             swap_ideas = {
-                remove_idea = Shuriman_shame
-                add_idea = Shuriman_guilt
+                remove_idea = SHU_myth_in_the_sand
+                add_idea = SHU_whispers_of_the_sun
             }
         }
         else_if = {
-            limit = { has_idea = Shuriman_guilt }
+            limit = { has_idea = SHU_whispers_of_the_sun }
             swap_ideas = {
-                remove_idea = Shuriman_guilt
-                add_idea = Shuriman_hybris
+                remove_idea = SHU_whispers_of_the_sun
+                add_idea = SHU_legends_retold
             }
         }
         else_if = {
-            limit = { has_idea = Shuriman_hybris }
+            limit = { has_idea = SHU_legends_retold }
             swap_ideas = {
-                remove_idea = Shuriman_hybris
-                add_idea = Shuriman_struggle
+                remove_idea = SHU_legends_retold
+                add_idea = SHU_echoes_of_empire
             }
         }
         else_if = {
-            limit = { has_idea = Shuriman_struggle }
+            limit = { has_idea = SHU_echoes_of_empire }
             swap_ideas = {
-                remove_idea = Shuriman_struggle
-                add_idea = Shuriman_pride
+                remove_idea = SHU_echoes_of_empire
+                add_idea = SHU_mythical_shurima
             }
         }
     }
 
-    SHU_decrease_pride = {
+    SHU_regress_myth = {
         if = {
-            limit = { has_idea = Shuriman_pride }
+            limit = { has_idea = SHU_mythical_shurima }
             swap_ideas = {
-                remove_idea = Shuriman_pride
-                add_idea = Shuriman_struggle
+                remove_idea = SHU_mythical_shurima
+                add_idea = SHU_echoes_of_empire
             }
         }
         else_if = {
-            limit = { has_idea = Shuriman_struggle }
+            limit = { has_idea = SHU_echoes_of_empire }
             swap_ideas = {
-                remove_idea = Shuriman_struggle
-                add_idea = Shuriman_hybris
+                remove_idea = SHU_echoes_of_empire
+                add_idea = SHU_legends_retold
             }
         }
         else_if = {
-            limit = { has_idea = Shuriman_hybris }
+            limit = { has_idea = SHU_legends_retold }
             swap_ideas = {
-                remove_idea = Shuriman_hybris
-                add_idea = Shuriman_guilt
+                remove_idea = SHU_legends_retold
+                add_idea = SHU_whispers_of_the_sun
             }
         }
         else_if = {
-            limit = { has_idea = Shuriman_guilt }
+            limit = { has_idea = SHU_whispers_of_the_sun }
             swap_ideas = {
-                remove_idea = Shuriman_guilt
-                add_idea = Shuriman_shame
+                remove_idea = SHU_whispers_of_the_sun
+                add_idea = SHU_myth_in_the_sand
             }
         }
     }
 
-    SHU_remove_pride = {
+    SHU_remove_myth = {
         if = {
-            limit = { has_idea = Shuriman_shame }
-            remove_ideas = Shuriman_shame
+            limit = { has_idea = SHU_myth_in_the_sand }
+            remove_ideas = SHU_myth_in_the_sand
         }
         else_if = {
-            limit = { has_idea = Shuriman_guilt }
-            remove_ideas = Shuriman_guilt
+            limit = { has_idea = SHU_whispers_of_the_sun }
+            remove_ideas = SHU_whispers_of_the_sun
         }
         else_if = {
-            limit = { has_idea = Shuriman_hybris }
-            remove_ideas = Shuriman_hybris
+            limit = { has_idea = SHU_legends_retold }
+            remove_ideas = SHU_legends_retold
         }
         else_if = {
-            limit = { has_idea = Shuriman_struggle }
-            remove_ideas = Shuriman_struggle
+            limit = { has_idea = SHU_echoes_of_empire }
+            remove_ideas = SHU_echoes_of_empire
         }
         else_if = {
-            limit = { has_idea = Shuriman_pride }
-            remove_ideas = Shuriman_pride
+            limit = { has_idea = SHU_mythical_shurima }
+            remove_ideas = SHU_mythical_shurima
         }
     }
-    # Shuriman Pride States
-        # Shuriman_shame
-        # Shuriman_guilt
-        # Shuriman_hybris
-        # Shuriman_struggle
-        # Shuriman_pride
 
     # Special case:
-        # Nazumah can Remove > Shuriman_shame
-        # Nazumah can Loose > Shuriman_shame
+        # Nazumah can remove or lose SHU_myth_in_the_sand
 
-    NAZ_remove_shame = {
+    NAZ_remove_myth_in_the_sand = {
         if = {
-            limit = { has_idea = Shuriman_shame }
-            remove_ideas = Shuriman_shame
+            limit = { has_idea = SHU_myth_in_the_sand }
+            remove_ideas = SHU_myth_in_the_sand
         }
     }
 
-    SHU_remove_shame_from_nazumah = {
+    SHU_remove_myth_from_nazumah = {
         if = {
             limit = { has_country_flag = nazumah_buff }
-            remove_ideas = Shuriman_shame
+            remove_ideas = SHU_myth_in_the_sand
 			clr_country_flag = nazumah_buff
         }
     }
