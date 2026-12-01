@@ -85,16 +85,11 @@ azir_kaisa_accept_offer = {
     }
 }
 
-# Retired named characters remain addressable in their last country; restoring
-# nationality brings their original advisor and commander roles back together.
+# Retirement unassigns the character from a country. Recruit her in the
+# recipient's scope only when no country already holds the shared identity.
 azir_kaisa_grant_command = {
     if = {
         limit = { NOT = { any_country = { has_character = VOI_Kaisa } } }
-        VOI = {
-            set_nationality = {
-                character = VOI_Kaisa
-                target_country = PREV
-            }
-        }
+        recruit_character = VOI_Kaisa
     }
 }

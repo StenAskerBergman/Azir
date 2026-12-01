@@ -412,6 +412,7 @@ focus_tree = {
 
         available = {
             has_character = VOI_Zilean
+            VOI_Zilean = { NOT = { has_character_flag = dead } }
         }
 
         ai_will_do = {
@@ -521,7 +522,15 @@ focus_tree = {
                         add_claim_by = ROOT
                         remove_claim_by = ICA
                     }
-                    every_character = { set_nationality = ROOT }
+                    every_character = {
+                        limit = {
+                            OR = {
+                                NOT = { is_character = VOI_Zilean }
+                                NOT = { has_character_flag = dead }
+                            }
+                        }
+                        set_nationality = ROOT
+                    }
                 }
             }
             set_capital = {
@@ -737,6 +746,7 @@ focus_tree = {
         completion_reward = {
             set_country_flag = can_recruit_hunters
             set_country_flag = can_request_khazix
+            custom_effect_tooltip = VOI_khazix_formation_preview_tt
 
             # add_war_support = 0.10
             # add_ideas = void_invasion
