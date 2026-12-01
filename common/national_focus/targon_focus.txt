@@ -242,8 +242,8 @@ focus_tree = {
 #    X: `*88888%`     !  888R I888>   888R   9888  9888    4888>        888E
 #    '8h.. ``     ..x8> u8888cJ888    888R   9888  9888   .d888L .+     888E
 #     `88888888888888f   "*888*P"    .888B . 9888  9888   ^"8888*"      888&
-#      '%8888888888*"      'Y"       ^*888%  "888*""888"     "Y"        R888"
-#         ^"****""`                    "%     ^Y"   ^Y'                  ""
+#      '%8888888888*"      'Y"       ^*888%  "888*""888"     "Y"        R888
+#         ^"****"`                    "%     ^Y"   ^Y'                  ""
 
 # Path of Purity!
 
@@ -508,8 +508,8 @@ focus_tree = {
         id = TAR_solari_doctrine
         icon = GFX_goal_generic_political_pressure
         relative_position_id = TAR_victory_speech
-        x = -4
-        y = 2
+        x = -6
+        y = 1
         cost = 5
         prerequisite = { focus = TAR_remember_summit focus = TAR_remember_us }
         prerequisite = { focus = TAR_victory_speech }
@@ -533,8 +533,8 @@ focus_tree = {
         id = TAR_lunari_doctrine
         icon = GFX_goal_lunari
         relative_position_id = TAR_victory_speech
-        x = 4
-        y = 2
+        x = 6
+        y = 1
         cost = 5
         prerequisite = { focus = TAR_remember_us }
         prerequisite = { focus = TAR_victory_speech }
@@ -555,8 +555,8 @@ focus_tree = {
         id = TAR_rakkor_doctrine
         icon = GFX_focus_Targon_Rakkor_Crest
         relative_position_id = TAR_victory_speech
-        x = 0
-        y = 2
+        x = 2
+        y = 1
         cost = 5
         prerequisite = { focus = TAR_reform }
         prerequisite = { focus = TAR_victory_speech }
@@ -571,6 +571,60 @@ focus_tree = {
         completion_reward = {
             unlock_decision_tooltip = TAR_rakkor_law
             unlock_decision_tooltip = TAR_rakkor_overture
+        }
+    }
+
+    focus = {
+        id = TAR_reform_build_period
+        icon = GFX_goal_generic_construct_civilian
+        relative_position_id = TAR_victory_speech
+        x = 2
+        y = 2
+        cost = 10
+        prerequisite = { focus = TAR_victory_speech }
+        prerequisite = { focus = TAR_integrate_opposition focus = TAR_rakkor_settlement }
+        prerequisite = { focus = TAR_reform }
+        available = {
+            has_civil_war = no
+            capital_scope = { is_owned_by = ROOT is_controlled_by = ROOT }
+        }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            capital_scope = {
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = TAR_purist_postwar_mobilization
+        icon = GFX_goal_generic_construct_mil_factory
+        relative_position_id = TAR_victory_speech
+        x = -2
+        y = 2
+        cost = 5
+        prerequisite = { focus = TAR_victory_speech }
+        available = {
+            has_country_flag = TAR_eclipse_solari_victory
+            has_civil_war = no
+            capital_scope = { is_owned_by = ROOT is_controlled_by = ROOT }
+        }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            army_experience = 15
+            capital_scope = {
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = {
+                    type = arms_factory
+                    level = 1
+                    instant_build = yes
+                }
+            }
         }
     }
 }
