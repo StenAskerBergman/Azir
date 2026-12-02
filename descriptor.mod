@@ -1,4 +1,4 @@
-version="1.3"
+version="1.4"
 tags={
 	"National Focuses"
 	"Events"
@@ -11,5 +11,5 @@ dependencies={
 }
 name="Runeterra - Azir"
 picture="thumbnail.png"
-supported_version="1.17.*"
+supported_version="1.20.*"
 remote_file_id="3274473271"
