@@ -1,0 +1,978 @@
+
+# Avarosan Council of the Three Sisters Event Chain
+add_namespace = runeterra-freljord-events_three_sisters_council
+# Event 0: Council Fail
+country_event = {
+	id = runeterra-freljord-events_three_sisters_council.0
+	title = runeterra-freljord-events_three_sisters_council.0.t
+	desc = runeterra-freljord-events_three_sisters_council.0.d
+	picture = GFX_report_event_ITA_grand_council
+	is_triggered_only = yes
+	
+	trigger = {
+		has_country_flag = attends_council
+		three_sister_council_broke = yes
+	}
+	
+	mean_time_to_happen = {
+		days = 7
+	}
+	
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = attends_council
+		}
+	}
+	
+	option = {
+		name = runeterra-freljord-events_three_sisters_council.0.a
+		if = {
+			limit = {
+				tag = event_target:host_three_sisters_council
+				focus_progress = {
+					focus = AVA_three_sister_council
+					progress > 0
+				}
+			}
+			unlock_national_focus = AVA_three_sister_council
+		}
+	}
+}
+
+# Event 1: Invitation to the Council (triggered by focus)
+country_event = {
+	id = runeterra-freljord-events_three_sisters_council.1
+	title = runeterra-freljord-events_three_sisters_council.1.t
+	desc = runeterra-freljord-events_three_sisters_council.1.d
+	picture = GFX_report_event_finnish_letter
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	immediate = {
+		hidden_effect = {
+			ROOT = {
+				save_event_target_as = host_three_sisters_council
+				every_other_country = {
+					limit = {
+						OR = {
+							tag = WIN
+							tag = FRO
+						}
+						NOT = {
+							has_war_with = ROOT
+						}
+					}
+					set_country_flag = country_invite_three_sisters
+				}
+			}
+		}
+	}
+	
+	timeout_days = 3
+	
+	option = {
+		name = runeterra-freljord-events_three_sisters_council.1.a
+		effect_tooltip = {
+			every_other_country = {
+				limit = {
+					has_country_flag = country_invite_three_sisters
+					NOT = {
+						has_country_flag = country_invited_three_sisters
+					}
+				}
+				country_event = { 
+					id = runeterra-freljord-events_three_sisters_council.2
+				}
+			}
+		}
+		hidden_effect = {
+			random_other_country = {
+				limit = {
+					has_country_flag = country_invite_three_sisters
+					NOT = {
+						has_country_flag = country_invited_three_sisters
+					}
+				}
+				country_event = { 
+					id = runeterra-freljord-events_three_sisters_council.2
+					days = 2
+					random_days = 3
+				}
+			}
+		}
+	}
+}
+
+# Event 2: Avarosa invite us to the Council
+country_event = {
+	id = runeterra-freljord-events_three_sisters_council.2
+	title = runeterra-freljord-events_three_sisters_council.2.t
+	desc = runeterra-freljord-events_three_sisters_council.2.d
+	picture = GFX_report_event_gre_allied_diplomacy
+	is_triggered_only = yes
+	
+	immediate = {
+		hidden_effect = {
+			set_country_flag = country_invited_three_sisters
+		}
+	}
+	
+	option = {
+		trigger = {
+			NOT = {
+				has_war_with = event_target:host_three_sisters_council
+			}
+		}
+		name = runeterra-freljord-events_three_sisters_council.2.a
+		ai_chance = {
+			base = 1
+		}
+		three_sisters_council_proposition_tooltip_effect = yes
+		event_target:host_three_sisters_council = { add_opinion_modifier = { target = ROOT modifier = accepted_invitation } }
+		hidden_effect = {
+			set_country_flag = attends_council
+			event_target:host_three_sisters_council = { set_country_flag = attends_council }
+			if = {
+				limit = {
+					any_other_country = {
+						has_country_flag = country_invite_three_sisters
+						NOT = {
+							has_country_flag = country_invited_three_sisters
+						}
+					}
+				}
+				random_other_country = {
+					limit = {
+						has_country_flag = country_invite_three_sisters
+					}
+					country_event = { 
+						id = runeterra-freljord-events_three_sisters_council.2
+						days = 2
+						random_days = 3
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					event_target:host_three_sisters_council = {
+						has_country_flag = attends_council
+					}
+				}
+				event_target:host_three_sisters_council = {
+					country_event = { 
+						id = runeterra-freljord-events_three_sisters_council.4
+						days = 2
+						random_days = 3
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					event_target:host_three_sisters_council = {
+						NOT = {
+							has_country_flag = attends_council
+						}
+					}
+				}
+				event_target:host_three_sisters_council = {
+					country_event = { 
+						id = runeterra-freljord-events_three_sisters_council.3
+						days = 2
+						random_days = 3
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = runeterra-freljord-events_three_sisters_council.2.b
+		ai_chance = {
+			base = 1
+		}
+		event_target:host_three_sisters_council = { add_opinion_modifier = { target = ROOT modifier = refused_invitation } }
+		hidden_effect = {
+			if = {
+				limit = {
+					any_other_country = {
+						has_country_flag = country_invite_three_sisters
+						NOT = {
+							has_country_flag = country_invited_three_sisters
+						}
+					}
+				}
+				random_other_country = {
+					limit = {
+						has_country_flag = country_invite_three_sisters
+					}
+					country_event = { 
+						id = runeterra-freljord-events_three_sisters_council.2
+						days = 2
+						random_days = 3
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					event_target:host_three_sisters_council = {
+						has_country_flag = attends_council
+					}
+				}
+				event_target:host_three_sisters_council = {
+					country_event = { 
+						id = runeterra-freljord-events_three_sisters_council.4
+						days = 2
+						random_days = 3
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					event_target:host_three_sisters_council = {
+						NOT = {
+							has_country_flag = attends_council
+						}
+					}
+				}
+				event_target:host_three_sisters_council = {
+					country_event = { 
+						id = runeterra-freljord-events_three_sisters_council.3
+						days = 2
+						random_days = 3
+					}
+				}
+			}
+		}
+	}
+}
+
+# Event 3: Nobody come to the Council
+country_event = {
+	id = runeterra-freljord-events_three_sisters_council.3
+	title = runeterra-freljord-events_three_sisters_council.3.t
+	desc = runeterra-freljord-events_three_sisters_council.3.d
+	picture = GFX_report_event_ITA_grand_council
+	is_triggered_only = yes
+	
+	mean_time_to_happen = {
+		days = 14
+	}
+	
+	timeout_days = 3
+	
+	option = {
+		name = runeterra-freljord-events_three_sisters_council.3.a
+		if = {
+			limit = {
+				tag = event_target:host_three_sisters_council
+				focus_progress = {
+					focus = AVA_three_sister_council
+					progress > 0
+				}
+			}
+			unlock_national_focus = AVA_three_sister_council
+		}
+	}
+}
+
+# Event 4: The Council Begins
+country_event = {
+	id = runeterra-freljord-events_three_sisters_council.4
+	title = runeterra-freljord-events_three_sisters_council.4.t
+	desc = runeterra-freljord-events_three_sisters_council.4.d
+	picture = GFX_report_event_ITA_grand_council
+	is_triggered_only = yes
+	
+	trigger = {
+		has_country_flag = attends_council
+		three_sister_council_broke = no
+	}
+	
+	timeout_days = 3
+	
+	immediate = {
+		hidden_effect = {
+			event_target:host_three_sisters_council = {
+				add_to_variable = {
+					countries_in_council = 1
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = runeterra-freljord-events_three_sisters_council.4.a
+		if = {
+			limit = {
+				tag = event_target:host_three_sisters_council
+			}
+			every_other_country = {
+				limit = {
+					has_country_flag = attends_council
+				}
+				country_event = { id = runeterra-freljord-events_three_sisters_council.4 days = 0 }
+			}
+			country_event = { id = runeterra-freljord-events_three_sisters_council.5 days = 4 }
+		}
+	}
+}
+
+# Event 5: Proposition to vote
+country_event = {
+	id = runeterra-freljord-events_three_sisters_council.5
+	title = runeterra-freljord-events_three_sisters_council.5.t
+	desc = runeterra-freljord-events_three_sisters_council.5.d
+	is_triggered_only = yes
+	
+	trigger = {
+		has_country_flag = attends_council
+		three_sister_council_broke = no
+	}
+	
+	immediate = {
+		hidden_effect = {
+			set_variable = {
+				three_sisters_council_proposition = 0
+			}
+			set_variable = {
+				three_sisters_council_proposition_score = 0
+			}
+		}
+	}
+	
+	# Defense
+	option = {
+		name = runeterra-freljord-events_three_sisters_council.5.a
+		trigger = {
+			NOT = {
+				is_in_array = {
+					array = three_sisters_council_propositions
+					value = 1
+				}
+			}
+		}
+		ai_chance = {
+			base = 1
+		}
+		set_variable = {
+			three_sisters_council_proposition = 1
+		}
+		add_to_array = {
+			array = three_sisters_council_propositions
+			value = 1
+		}
+		hidden_effect = {
+			country_event = { id = runeterra-freljord-events_three_sisters_council.6 }
+		}
+	}
+	
+	# Science
+	option = {
+		name = runeterra-freljord-events_three_sisters_council.5.b
+		trigger = {
+			NOT = {
+				is_in_array = {
+					array = three_sisters_council_propositions
+					value = 2
+				}
+			}
+		}
+		ai_chance = {
+			base = 1
+		}
+		set_variable = {
+			three_sisters_council_proposition = 2
+		}
+		add_to_array = {
+			array = three_sisters_council_propositions
+			value = 2
+		}
+		hidden_effect = {
+			country_event = { id = runeterra-freljord-events_three_sisters_council.6 }
+		}
+	}
+	
+	# Market
+	option = {
+		name = runeterra-freljord-events_three_sisters_council.5.c
+		trigger = {
+			NOT = {
+				is_in_array = {
+					array = three_sisters_council_propositions
+					value = 3
+				}
+			}
+		}
+		ai_chance = {
+			base = 1
+		}
+		set_variable = {
+			three_sisters_council_proposition = 3
+		}
+		add_to_array = {
+			array = three_sisters_council_propositions
+			value = 3
+		}
+		hidden_effect = {
+			country_event = { id = runeterra-freljord-events_three_sisters_council.6 }
+		}
+	}
+}
+
+# Event 6: Vote for the proposition
+country_event = {
+	id = runeterra-freljord-events_three_sisters_council.6
+	title = runeterra-freljord-events_three_sisters_council.6.t
+	desc = runeterra-freljord-events_three_sisters_council.6.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+	
+	trigger = {
+		has_country_flag = attends_council
+		three_sister_council_broke = no
+	}
+	
+	immediate = {
+		effect_tooltip = {
+			custom_effect_tooltip = if_they_accept_newline_tt
+			if = {
+				limit = {
+					event_target:host_three_sisters_council = {
+						check_variable = {
+							three_sisters_council_proposition = 1
+						}
+					}
+				}
+				three_sisters_council_proposition_1_effect = yes
+			}
+			if = {
+				limit = {
+					event_target:host_three_sisters_council = {
+						check_variable = {
+							three_sisters_council_proposition = 2
+						}
+					}
+				}
+				three_sisters_council_proposition_2_effect = yes
+			}
+			if = {
+				limit = {
+					event_target:host_three_sisters_council = {
+						check_variable = {
+							three_sisters_council_proposition = 3
+						}
+					}
+				}
+				three_sisters_council_proposition_3_effect = yes
+			}
+		}
+		hidden_effect = {
+			set_country_flag = country_council_vote
+		}
+	}
+	
+	# Yes
+	option = {
+		name = runeterra-freljord-events_three_sisters_council.6.a
+		ai_chance = {
+			base = 1
+		}
+		hidden_effect = {
+			event_target:host_three_sisters_council = { 
+				add_to_variable = {
+					three_sisters_council_proposition_score = 1
+				}
+			}
+			if = {
+				limit = {
+					any_other_country = {
+						has_country_flag = attends_council
+						NOT = {
+							has_country_flag = country_council_vote
+						}
+					}
+				}
+				random_other_country = {
+					limit = {
+						has_country_flag = attends_council
+						NOT = {
+							has_country_flag = country_council_vote
+						}
+					}
+					country_event = { id = runeterra-freljord-events_three_sisters_council.6 hours = 2 random_hours = 2 }
+				}
+			}
+			else = {
+				every_country = {
+					limit = {
+						has_country_flag = attends_council
+					}
+					country_event = { id = runeterra-freljord-events_three_sisters_council.7 hours = 2 random_hours = 2 }
+				}
+			}
+		}
+	}
+	
+	# No
+	option = {
+		name = runeterra-freljord-events_three_sisters_council.6.b
+		ai_chance = {
+			base = 1
+		}
+		hidden_effect = {
+			event_target:host_three_sisters_council = { 
+				subtract_from_variable = {
+					three_sisters_council_proposition_score = 1
+				}
+			}
+			if = {
+				limit = {
+					any_other_country = {
+						has_country_flag = attends_council
+						NOT = {
+							has_country_flag = country_council_vote
+						}
+					}
+				}
+				random_other_country = {
+					limit = {
+						has_country_flag = attends_council
+						NOT = {
+							has_country_flag = country_council_vote
+						}
+					}
+					country_event = { id = runeterra-freljord-events_three_sisters_council.6 hours = 2 random_hours = 2 }
+				}
+			}
+			else = {
+				every_country = {
+					limit = {
+						has_country_flag = attends_council
+					}
+					country_event = { id = runeterra-freljord-events_three_sisters_council.7 hours = 2 random_hours = 2 }
+				}
+			}
+		}
+	}
+}
+
+# Event 7: Outcome of the Vote
+country_event = {
+	id = runeterra-freljord-events_three_sisters_council.7
+	title = runeterra-freljord-events_three_sisters_council.7.t
+	desc = runeterra-freljord-events_three_sisters_council.7.d
+	picture = GFX_report_event_finnish_letter
+	is_triggered_only = yes
+	
+	trigger = {
+		has_country_flag = attends_council
+		three_sister_council_broke = no
+	}
+	
+	timeout_days = 3
+	
+	immediate = {
+		hidden_effect = {
+			every_country = {
+				limit = {
+					has_country_flag = country_council_vote
+				}
+				clr_country_flag = country_council_vote
+			}
+		}
+	}
+	
+	# Win
+	option = {
+		name = runeterra-freljord-events_three_sisters_council.7.a
+		trigger = {
+			event_target:host_three_sisters_council = {
+				check_variable = {
+					var = three_sisters_council_proposition_score
+					value = 0
+					compare = greater_than
+				}
+			}
+		}
+		if = {
+			limit = {
+				tag = event_target:host_three_sisters_council
+			}
+			hidden_effect = {
+				add_to_array = {
+					array = three_sisters_council_propositions_win
+					value = var:three_sisters_council_proposition
+				}
+			}
+			if = {
+				limit = {
+					is_in_array = {
+						array = three_sisters_council_propositions
+						value = 1
+					}
+					is_in_array = {
+						array = three_sisters_council_propositions
+						value = 2
+					}
+					is_in_array = {
+						array = three_sisters_council_propositions
+						value = 3
+					}
+				}
+				country_event = { id = runeterra-freljord-events_three_sisters_council.8 hours = 2 random_hours = 2 }
+			}
+			else = {
+				country_event = { id = runeterra-freljord-events_three_sisters_council.5 hours = 2 random_hours = 2 }
+			}
+		}
+	}
+	
+	# Lose
+	option = {
+		trigger = {
+			event_target:host_three_sisters_council = {
+				check_variable = {
+					var = three_sisters_council_proposition_score
+					value = 0
+					compare = less_than_or_equals
+				}
+			}
+		}
+		name = runeterra-freljord-events_three_sisters_council.7.b
+		if = {
+			limit = {
+				tag = event_target:host_three_sisters_council
+			}
+			if = {
+				limit = {
+					is_in_array = {
+						array = three_sisters_council_propositions
+						value = 1
+					}
+					is_in_array = {
+						array = three_sisters_council_propositions
+						value = 2
+					}
+					is_in_array = {
+						array = three_sisters_council_propositions
+						value = 3
+					}
+				}
+				country_event = { id = runeterra-freljord-events_three_sisters_council.8 days = 0 }
+			}
+			else = {
+				country_event = { id = runeterra-freljord-events_three_sisters_council.5 days = 0 }
+			}
+		}
+	}
+}
+
+# Event 8: The Council End
+country_event = {
+	id = runeterra-freljord-events_three_sisters_council.8
+	title = runeterra-freljord-events_three_sisters_council.8.t
+	desc = runeterra-freljord-events_three_sisters_council.8.d
+	picture = GFX_report_event_ITA_grand_council
+	is_triggered_only = yes
+	
+	trigger = {
+		has_country_flag = attends_council
+		three_sister_council_broke = no
+	}
+	
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = attends_council
+			set_country_flag = participate_council
+		}
+	}
+	
+	option = {
+		name = runeterra-freljord-events_three_sisters_council.8.a
+		trigger = {
+			event_target:host_three_sisters_council = {
+				check_variable = {
+					var = three_sisters_council_propositions_win^num
+					value = 0
+					compare = greater_than
+				}
+			}
+		}
+		if = {
+			limit = {
+				event_target:host_three_sisters_council = {
+					is_in_array = {
+						array = three_sisters_council_propositions_win
+						value = 1
+					}
+				}
+			}
+			three_sisters_council_proposition_1_effect = yes
+		}
+		if = {
+			limit = {
+				event_target:host_three_sisters_council = {
+					is_in_array = {
+						array = three_sisters_council_propositions_win
+						value = 2
+					}
+				}
+			}
+			three_sisters_council_proposition_2_effect = yes
+		}
+		if = {
+			limit = {
+				event_target:host_three_sisters_council = {
+					is_in_array = {
+						array = three_sisters_council_propositions_win
+						value = 3
+					}
+				}
+			}
+			three_sisters_council_proposition_3_effect = yes
+		}
+		if = {
+			limit = {
+				tag = event_target:host_three_sisters_council
+			}
+			every_other_country = {
+				limit = {
+					has_country_flag = attends_council
+				}
+				country_event = { id = runeterra-freljord-events_three_sisters_council.8 days = 0 }
+			}
+		}
+	}
+	
+	option = {
+		name = runeterra-freljord-events_three_sisters_council.8.b
+		trigger = {
+			event_target:host_three_sisters_council = {
+				check_variable = {
+					var = three_sisters_council_propositions_win^num
+					value = 0
+					compare = less_than_or_equals
+				}
+			}
+		}
+		if = {
+			limit = {
+				tag = event_target:host_three_sisters_council
+			}
+			every_other_country = {
+				limit = {
+					has_country_flag = attends_council
+				}
+				country_event = { id = runeterra-freljord-events_three_sisters_council.8 days = 0 }
+			}
+		}
+	}
+}
+
+# Three Sisters Defense
+add_namespace = runeterra-freljord-events_three_sisters_defense
+
+## Call Pact Members to War (Instigator)
+country_event = {
+	id = runeterra-freljord-events_three_sisters_defense.1
+	title = runeterra-freljord-events_three_sisters_defense.1.title
+	desc = runeterra-freljord-events_three_sisters_defense.1.desc
+	picture = GFX_report_event_soviet_tanks
+	
+	is_triggered_only = yes
+	
+	#immediate = {
+	#	remove_ideas = FRELJORD_three_sisters_council_defense
+	#}
+	
+	option = {
+		name = runeterra-freljord-events_three_sisters_defense.1.a
+		every_other_country = {
+			limit = {
+				has_idea = FRELJORD_three_sisters_council_defense
+				NOT = { has_war_with = event_target:FRELJORD_three_sisters_council_defense_aggressor }
+				is_subject = no
+				any_other_country = {
+					has_idea = FRELJORD_three_sisters_council_defense
+					has_war_with = event_target:FRELJORD_three_sisters_council_defense_aggressor
+				}
+			}
+			country_event = { id = runeterra-freljord-events_three_sisters_defense.2 days = 1 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					original_tag = AVA
+				}
+				country_event = { id = runeterra-freljord-events_three_sisters_defense.4 days = 7 random_days = 7 }
+			}
+		}
+	}
+}
+
+## [From.GetName] Calls Pact Members to War
+country_event = {
+	id = runeterra-freljord-events_three_sisters_defense.2
+	title = runeterra-freljord-events_three_sisters_defense.2.title
+	desc = runeterra-freljord-events_three_sisters_defense.2.desc
+	picture = GFX_report_event_soviet_tanks
+	
+	is_triggered_only = yes
+	
+	#immediate = {
+	#	remove_ideas = FRELJORD_three_sisters_council_defense
+	#}
+	
+	option = {
+		name = runeterra-freljord-events_three_sisters_defense.2.a
+		ai_chance = {
+			base = 10
+		}
+		event_target:FRELJORD_three_sisters_council_defense_aggressor = {
+			ROOT = {
+				add_to_war = {
+					targeted_alliance = FROM
+					enemy = PREV
+					hostility_reason = ally
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					original_tag = AVA
+				}
+				country_event = { id = runeterra-freljord-events_three_sisters_defense.4 days = 7 random_days = 7 }
+			}
+		}
+	}
+	
+	option = {
+		name = runeterra-freljord-events_three_sisters_defense.2.b
+		trigger = {
+			NOT = { original_tag = AVA }
+		}
+		ai_chance = {
+			base = 1
+		}
+		remove_ideas = FRELJORD_three_sisters_council_defense
+		FROM = { add_opinion_modifier = { target = ROOT modifier = FRELJORD_three_sisters_council_defense_call_refused } }
+		add_timed_idea = {
+			idea = FRELJORD_three_sisters_council_defense_refused_call
+			days = 365
+		}
+		custom_effect_tooltip = runeterra-freljord-events_three_sisters_defense.2.b_tt
+		hidden_effect = {
+			country_event = { id = runeterra-freljord-events_three_sisters_defense.3 days = 20 }
+		}
+	}
+}
+
+## (Hidden)
+country_event = {
+	id = runeterra-freljord-events_three_sisters_defense.3
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	immediate = {
+		every_other_country = {
+			limit = { has_idea = FRELJORD_three_sisters_council_defense }
+			add_opinion_modifier = { target = FROM modifier = FRELJORD_three_sisters_council_defense_call_refused }
+		}
+	}
+}
+
+## Three Sisters Defense Pact, ask Avarosa to create faction or invite to faction
+country_event = {
+	id = runeterra-freljord-events_three_sisters_defense.4
+	title = runeterra-freljord-events_three_sisters_defense.4.title
+	desc = runeterra-freljord-events_three_sisters_defense.4.desc
+	picture = GFX_report_event_soviet_tanks
+	
+	trigger = {
+		OR = {
+			is_faction_leader = yes
+			is_in_faction = no
+		}
+	}
+	
+	is_triggered_only = yes
+	
+	# Create faction (if none) and send requests to join faction (members leave other faction)
+	option = {
+		name = runeterra-freljord-events_three_sisters_defense.4.a
+		every_other_country = {
+			limit = {
+				has_idea = FRELJORD_three_sisters_council_defense
+				has_war_with = event_target:FRELJORD_three_sisters_council_defense_aggressor
+			}
+			country_event = { id = runeterra-freljord-events_three_sisters_defense.5 days = 1 }
+		}
+		if = {
+			limit = {
+				is_in_faction = no
+			}
+			create_faction = FRELJORD_three_sisters_council_defense_faction
+		}
+	}
+	
+	# No ty
+	option = {
+		name = runeterra-freljord-events_three_sisters_defense.4.b
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+## Three Sisters Defense Pact, Avarosa asks country to join faction
+country_event = {
+	id = runeterra-freljord-events_three_sisters_defense.5
+	title = runeterra-freljord-events_three_sisters_defense.5.title
+	desc = runeterra-freljord-events_three_sisters_defense.5.desc
+	picture = GFX_report_event_soviet_tanks
+	
+	is_triggered_only = yes
+	
+	# Join faction (if none) and send requests to join faction (members leave other faction)
+	option = {
+		name = runeterra-freljord-events_three_sisters_defense.5.a
+		trigger = {
+			is_subject = no
+			OR = {
+				is_faction_leader = yes
+				is_in_faction = no
+			}
+		}
+		ai_chance = {
+			base = 10
+		}
+
+		every_country = {
+			limit = {
+				is_subject = no
+				OR = {
+					tag = ROOT
+					AND = {
+						ROOT = {
+							is_faction_leader = yes
+						}
+						is_in_faction_with = ROOT
+					}
+				}
+			}
+			FROM = {
+				add_to_faction = PREV 
+			}
+		}
+	}
+	
+	# No ty
+	option = {
+		name = runeterra-freljord-events_three_sisters_defense.5.b
+		ai_chance = {
+			base = 1
+		}
+	}
+}

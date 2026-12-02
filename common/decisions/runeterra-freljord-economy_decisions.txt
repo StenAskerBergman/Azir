@@ -1,0 +1,76 @@
+economy_decisions = {
+	FRELJORD_exploit_true_ice_dec = {
+		icon = GFX_decision_generic_industry
+		
+		state_target = yes
+
+		on_map_mode = map_and_decisions_view
+
+		target_trigger = {
+			FROM = {
+				OR = {
+					state = 272
+				}
+			}
+		}
+		
+		visible = {
+			has_country_flag = FRELJORD_exploit_true_ice_dec_unlock
+		}
+		
+		available = {
+			FROM = {
+				is_owned_or_subject_trigger = yes
+			}
+		}
+		
+		cost = 50
+		
+		fire_only_once = no
+		
+		fixed_random_seed = no
+		
+		days_remove = 183
+		
+		days_re_enable = 183
+		
+		complete_effect = {
+			if = {
+				limit = {
+					FROM = {
+						free_building_slots = {
+							building = infrastructure
+							size > 0
+						}
+					}
+				}
+				FROM = {
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+					}
+				}
+			}
+		}
+		
+		modifier = {
+			production_factory_start_efficiency_factor = 0.25
+			production_factory_efficiency_gain_factor = 0.25
+			production_factory_max_efficiency_factor = 0.25
+		}
+
+		cancel_trigger = {
+			FROM = {
+				is_owned_or_subject_trigger = no
+			}
+		}
+		
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 2
+				has_political_power > 150
+			}
+		}
+	}
+}

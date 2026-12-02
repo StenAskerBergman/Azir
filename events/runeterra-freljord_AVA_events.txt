@@ -1,0 +1,180 @@
+add_namespace = runeterra-freljord_AVA-events
+
+# AVA - Question about SWF
+country_event = {
+	id = runeterra-freljord_AVA-events.1
+	title = runeterra-freljord_AVA-events.1.title
+	desc = runeterra-freljord_AVA-events.1.desc
+	
+	is_triggered_only = yes
+	
+	# Bribe
+	option = {
+		name = runeterra-freljord_AVA-events.1.a
+		ai_chance = {
+			base = 2
+			modifier = {
+				add = 1
+				has_completed_focus = AVA_gather_the_tribes
+			}
+			modifier = {
+				has_war_with = SWF
+				factor = 0
+			}
+		}
+		add_political_power = -100
+		SWF = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = small_increase
+			}
+			diplomatic_relation = {
+				country = ROOT
+				relation = non_aggression_pact
+			}
+		}
+	}
+	
+	# Face
+	option = {
+		name = runeterra-freljord_AVA-events.1.b
+		trigger = {
+			NOT = {
+				has_subject = SWF
+			}
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				add = 1
+				has_completed_focus = AVA_imposing_order
+			}
+			modifier = {
+				factor = 0.5
+				SWF = {
+					has_same_sub_ideology = yes
+				}
+			}
+			modifier = {
+				is_in_faction_with = ROOT
+				factor = 0
+			}
+		}
+		create_wargoal = {
+			target = SWF
+			type = puppet_wargoal_focus
+		}
+	}
+}
+
+# AVA - Fur trade event
+country_event = {
+	id = runeterra-freljord_AVA-events.2
+	title = runeterra-freljord_AVA-events.2.title
+	desc = runeterra-freljord_AVA-events.2.desc
+	
+	is_triggered_only = yes
+	
+	# Demacia
+	option = {
+		name = runeterra-freljord_AVA-events.2.a
+		trigger = {
+			NOT = {
+				has_war_with = DEM
+			}
+		}
+		
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 2
+				DEM = {
+					has_same_ideology = yes
+				}
+			}
+			modifier = {
+				factor = 0.5
+				DEM = {
+					is_enemy_ideology = yes
+				}
+			}
+			modifier = {
+				factor = 0
+				has_war_with = DEM
+			}
+		}
+		DEM = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = FRELJORD_fur_trade_trade_modifier
+			}
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = FRELJORD_fur_trade_diplomatic_modifier
+			}
+			ROOT = {
+				add_opinion_modifier = {
+					target = PREV
+					modifier = FRELJORD_fur_trade_trade_modifier
+				}
+				add_opinion_modifier = {
+					target = PREV
+					modifier = FRELJORD_fur_trade_diplomatic_modifier
+				}
+			}
+		}
+	}
+	
+	# Noxus
+	option = {
+		name = runeterra-freljord_AVA-events.2.b
+		trigger = {
+			NOT = {
+				has_war_with = NOX
+			}
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				is_historical_focus_on = yes
+				add = 1
+			}
+			modifier = {
+				factor = 2
+				NOX = {
+					has_same_ideology = yes
+				}
+			}
+			modifier = {
+				factor = 0.5
+				NOX = {
+					is_enemy_ideology = yes
+				}
+			}
+			modifier = {
+				factor = 0
+				has_war_with = NOX
+			}
+		}
+		NOX = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = FRELJORD_fur_trade_trade_modifier
+			}
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = FRELJORD_fur_trade_diplomatic_modifier
+			}
+			ROOT = {
+				add_opinion_modifier = {
+					target = PREV
+					modifier = FRELJORD_fur_trade_trade_modifier
+				}
+				add_opinion_modifier = {
+					target = PREV
+					modifier = FRELJORD_fur_trade_diplomatic_modifier
+				}
+			}
+		}
+	}
+}

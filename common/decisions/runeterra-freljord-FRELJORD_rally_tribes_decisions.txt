@@ -1,0 +1,601 @@
+FRELJORD_rally_tribes_cat = {
+	FRELJORD_rally_tribe_dec = {
+		icon = GFX_decision_generic_political_rally
+		target_trigger = {
+			FROM = {
+				NOT = {
+					tag = ROOT
+				}
+				FRELJORD_is_freljord = yes
+				is_major = no
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				is_owned_by = FROM
+			}
+		}
+		
+		available = {
+			is_major = yes
+			is_subject = no
+			has_capitulated = no
+			NOT = {
+				custom_trigger_tooltip = {
+					tooltip = recently_manipulated_politics_tt
+					has_country_flag = { flag = recently_manipulated_politics_@FROM value > 0 }
+				}
+			}
+			FROM = {
+				has_capitulated = no
+			}
+		}
+		
+		cost = 25
+		
+		fire_only_once = no
+		
+		fixed_random_seed = no
+		
+		complete_effect = {
+			set_temp_variable = { influencer_country = ROOT }
+			FROM = {
+				set_temp_variable = { influenced_country = THIS }
+				set_temp_variable = {
+					nb_influence_points = 5
+				}
+				FRELJORD_update_influence_points = yes
+			}
+			hidden_effect = {
+				set_country_flag = { flag = recently_manipulated_politics_@FROM days = 28 value = 1 }
+			}
+		}
+		
+		ai_will_do = {
+			base = 0.8
+			modifier = {
+				factor = 2
+				FROM = {
+					is_neighbor_of = ROOT
+				}
+			}
+			modifier = {
+				factor = 2
+				has_political_power > 150
+			}
+			modifier = {
+				factor = 0
+				FROM = {
+					set_temp_variable = { influencer_country = ROOT }
+					set_temp_variable = { influenced_country = THIS }
+					FRELJORD_most_influencer_country = yes
+					set_temp_variable = { nb_influence_points = 120 }
+					FRELJORD_has_more_x_influence_points_country = yes
+				}
+			}
+		}
+	}
+	
+	FRELJORD_influence_tribe_dec = {
+		icon = GFX_decision_generic_political_discourse
+		target_trigger = {
+			FROM = {
+				NOT = {
+					tag = ROOT
+				}
+				FRELJORD_is_freljord = yes
+				is_major = no
+				NOT = {
+					has_war_with = ROOT
+				}
+				set_temp_variable = { influencer_country = ROOT }
+				set_temp_variable = { influenced_country = THIS }
+				set_temp_variable = { nb_influence_points = 25 }
+				FRELJORD_has_more_x_influence_points_country = yes
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				is_owned_by = FROM
+			}
+		}
+		
+		available = {
+			is_major = yes
+			is_subject = no
+			has_capitulated = no
+			NOT = {
+				custom_trigger_tooltip = {
+					tooltip = recently_manipulated_politics_tt
+					has_country_flag = { flag = recently_manipulated_politics_@FROM value > 0 }
+				}
+			}
+			FROM = {
+				has_capitulated = no
+				OR = {
+					is_puppet = no
+					is_puppet_of = ROOT
+				}
+				set_temp_variable = { influencer_country = ROOT }
+				set_temp_variable = { influenced_country = THIS }
+				set_temp_variable = { nb_influence_points = 50 }
+				FRELJORD_has_more_x_influence_points_country = yes
+			}
+		}
+		
+		cost = 50
+		
+		fire_only_once = no
+		
+		fixed_random_seed = no
+		
+		days_remove = 140
+		
+		days_re_enable = 280
+		
+		complete_effect = {
+			set_temp_variable = {
+				nb_days = 140
+			}
+			FROM = {
+				influence_country = yes
+			}
+			hidden_effect = {
+				set_country_flag = { flag = recently_manipulated_politics_@FROM days = 28 value = 1 }
+			}
+		}
+		
+		remove_effect = {
+			set_temp_variable = {
+				nb_days = 140
+			}
+			hidden_effect = {
+				random_character = {
+					limit = {
+						is_country_leader = yes
+					}
+					set_temp_variable = {
+						ROOT_sub_ideology = ideology
+					}
+				}
+			}
+			# custom_effect_tooltip = "ROOT_sub_ideology = [?ROOT_sub_ideology]"
+			if = {
+				limit = {
+					FROM = {
+						check_variable = {
+							FRELJORD_high_influencer = ROOT
+						}
+					}
+				}
+				if = {
+					limit = {
+						FROM = {
+							NOT = {
+								has_government = ROOT
+							}
+							check_variable = {
+								var = party_popularity@ROOT
+								value = 0.50
+								compare = greater_than
+							}
+						}
+					}
+					FROM = {
+						add_timed_idea = {
+							idea = political_turmoil
+							days = var:nb_days
+						}
+						if = {
+							limit = {
+								ROOT = {
+									has_elections = yes
+								}
+							}
+							set_politics = {
+								ruling_party = ROOT
+								elections_allowed = yes
+							}
+						}
+						else = {
+							set_politics = {
+								ruling_party = ROOT
+								elections_allowed = no
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						FROM = {
+							check_variable = {
+								var = party_popularity@ROOT
+								value = 0.50
+								compare = greater_than
+							}
+							
+							has_same_sub_ideology = no
+						}
+					}
+					FROM = {
+						set_up_same_country_leader_ideology = yes
+					}
+				}
+			}
+		}
+		
+		ai_will_do = {
+			base = 0.9
+			modifier = {
+				factor = 2
+				FROM = {
+					is_neighbor_of = ROOT
+				}
+			}
+			modifier = {
+				factor = 2
+				has_political_power > 150
+			}
+			modifier = {
+				factor = 0.5
+				FROM = {
+					is_puppet_of = ROOT
+				}
+			}
+			modifier = {
+				factor = 0
+				FROM = {
+					has_same_sub_ideology = yes
+					check_variable = {
+						var = party_popularity@ROOT
+						value = 0.60
+						compare = greater_than
+					}
+				}
+			}
+		}
+	}
+	
+	FRELJORD_puppet_tribe_dec = {
+		icon = GFX_decision_eng_puppet_usa
+		target_trigger = {
+			FROM = {
+				NOT = {
+					tag = ROOT
+				}
+				FRELJORD_is_freljord = yes
+				is_major = no
+				NOT = {
+					has_war_with = ROOT
+				}
+				set_temp_variable = { influencer_country = ROOT }
+				set_temp_variable = { influenced_country = THIS }
+				set_temp_variable = { nb_influence_points = 40 }
+				FRELJORD_has_more_x_influence_points_country = yes
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				is_owned_by = FROM
+			}
+		}
+		
+		available = {
+			is_major = yes
+			is_subject = no
+			has_capitulated = no
+			NOT = {
+				custom_trigger_tooltip = {
+					tooltip = recently_manipulated_politics_tt
+					has_country_flag = { flag = recently_manipulated_politics_@FROM value > 0 }
+				}
+			}
+			FROM = {
+				has_capitulated = no
+				is_puppet = no
+				has_same_sub_ideology = yes
+				set_temp_variable = { influencer_country = ROOT }
+				set_temp_variable = { influenced_country = THIS }
+				FRELJORD_most_influencer_country = yes
+				set_temp_variable = { nb_influence_points = 80 }
+				FRELJORD_has_more_x_influence_points_country = yes
+			}
+		}
+		
+		cost = 70
+		
+		fire_only_once = no
+		
+		fixed_random_seed = no
+		
+		days_re_enable = 365
+		
+		complete_effect = {
+			set_autonomy = {
+				target = FROM
+				autonomy_state = autonomy_puppet
+			}
+			hidden_effect = {
+				set_country_flag = { flag = recently_manipulated_politics_@FROM days = 28 value = 1 }
+			}
+		}
+		
+		ai_will_do = {
+			base = 5
+			modifier = {
+				factor = 2
+				FROM = {
+					is_neighbor_of = ROOT
+				}
+			}
+			modifier = {
+				factor = 2
+				has_political_power > 150
+			}
+			modifier = {
+				factor = 0.5
+				FROM = {
+					is_subject_of = ROOT
+				}
+			}
+		}
+	}
+	
+	FRELJORD_integrate_tribe_dec = {
+		icon = GFX_decision_infiltrate_state
+		target_trigger = {
+			FROM = {
+				NOT = {
+					tag = ROOT
+				}
+				FRELJORD_is_freljord = yes
+				is_major = no
+				NOT = {
+					has_war_with = ROOT
+				}
+				set_temp_variable = { influencer_country = ROOT }
+				set_temp_variable = { influenced_country = THIS }
+				set_temp_variable = { nb_influence_points = 50 }
+				FRELJORD_has_more_x_influence_points_country = yes
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				is_owned_by = FROM
+			}
+		}
+		
+		available = {
+			is_major = yes
+			is_subject = no
+			has_capitulated = no
+			NOT = {
+				custom_trigger_tooltip = {
+					tooltip = recently_manipulated_politics_tt
+					has_country_flag = { flag = recently_manipulated_politics_@FROM value > 0 }
+				}
+			}
+			FROM = {
+				has_capitulated = no
+				is_puppet_of = ROOT
+				has_same_sub_ideology = yes
+				set_temp_variable = { influencer_country = ROOT }
+				set_temp_variable = { influenced_country = THIS }
+				FRELJORD_most_influencer_country = yes
+				set_temp_variable = { nb_influence_points = 100 }
+				FRELJORD_has_more_x_influence_points_country = yes
+			}
+		}
+		
+		cost = 100
+		
+		fire_only_once = no
+		
+		fixed_random_seed = no
+		
+		days_re_enable = 365
+		
+		complete_effect = {
+			FROM = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+				send_equipment_fraction = {
+					target = ROOT
+					value = 1
+				}
+				transfer_navy = {
+					target = ROOT
+				}
+				every_character = {
+					set_nationality = ROOT
+				}
+			}
+			ROOT = {
+				annex_country = {
+					target = FROM
+					transfer_troops = yes
+				}
+			}
+			hidden_effect = {
+				set_country_flag = { flag = recently_manipulated_politics_@FROM days = 28 value = 1 }
+			}
+		}
+		
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 2
+				FROM = {
+					is_neighbor_of = ROOT
+				}
+			}
+			modifier = {
+				factor = 2
+				has_political_power > 150
+			}
+		}
+	}
+}
+
+foreign_politics = {
+	FRELJORD_dominate_tribe_dec = {
+		icon = eng_trade_unions_demand
+		target_trigger = {
+			FROM = {
+				NOT = {
+					tag = ROOT
+				}
+				FRELJORD_is_freljord = yes
+				is_major = no
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					is_puppet_of = ROOT
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_state_targets = {
+				state = FROM.capital
+			}
+		}
+		
+		visible = {
+			has_country_flag = FRELJORD_dominate_tribes_dec_unlock
+		}
+		
+		available = {
+			is_major = yes
+			is_subject = no
+			has_capitulated = no
+			NOT = {
+				custom_trigger_tooltip = {
+					tooltip = recently_manipulated_politics_tt
+					has_country_flag = { flag = recently_manipulated_politics_@FROM value > 0 }
+				}
+			}
+			FROM = {
+				any_owned_state = {
+					any_neighbor_state = {
+						is_owned_or_subject_trigger = yes
+					}
+				}
+				has_capitulated = no
+				if = {
+					limit = {
+						NOT = {
+							is_faction_leader = yes
+						}
+					}
+					NOT = {
+						is_in_faction_with = ROOT
+					}
+				}
+			}
+		}
+		
+		cost = 100
+		
+		fire_only_once = yes
+		
+		fixed_random_seed = no
+		
+		days_re_enable = 365
+		
+		complete_effect = {
+			if = {
+				limit = {
+					is_subject_of = ROOT
+				}
+				puppet = FROM
+			}
+			else = {
+				if = {
+					limit = {
+						is_faction_leader = yes
+						is_in_faction_with = FROM
+					}
+					remove_from_faction = FROM
+				}
+				FROM = {
+					country_event = {
+						id = useful-events-quarior-submission.1
+						days = 1
+						random_days = 2
+					}
+				}
+			}
+			hidden_effect = {
+				set_country_flag = { flag = recently_manipulated_politics_@FROM days = 28 value = 1 }
+			}
+		}
+		
+		ai_will_do = {
+			base = 1.5
+			modifier = {
+				factor = 2
+				FROM = {
+					is_neighbor_of = ROOT
+				}
+			}
+			modifier = {
+				factor = 2
+				has_political_power > 150
+			}
+			modifier = {
+				add = 1
+				is_in_faction_with = ROOT
+			}
+			modifier = {
+				add = 1
+				is_subject_of = ROOT
+			}
+			modifier = {
+				factor = 0.5
+				is_subject = yes
+				NOT = {
+					is_subject_of = ROOT
+				}
+			}
+			modifier = {
+				factor = 0.5
+				is_in_faction = yes
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+			}
+			modifier = {
+				factor = 4
+				strength_ratio = {
+					tag = FROM
+					ratio > 0.6
+				}
+			}
+			modifier = {
+				factor = 0
+				strength_ratio = {
+					tag = FROM
+					ratio < 0.8
+				}
+			}
+			modifier = {
+				factor = 0.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 0.5
+				has_war_with_major = yes
+			}
+		}
+	}
+}

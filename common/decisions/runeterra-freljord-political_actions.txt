@@ -1,0 +1,61 @@
+political_actions = {
+	FRELJORD_limit_outside_influence = {
+		
+		icon = GFX_decision_generic_political_address
+		
+		allowed = {
+			always = yes
+		}
+		
+		available = {
+			
+		}
+		
+		cost = 25
+		
+		fire_only_once = no
+		
+		fixed_random_seed = no
+		
+		days_re_enable = 180
+		
+		visible = {
+			check_variable = {
+				var = FRELJORD_influencer_num
+				value = 0
+				compare = greater_than
+			}
+		}
+		
+		complete_effect = {
+			set_temp_variable = { influenced_country = ROOT }
+			every_other_country = {
+				limit = {
+					ROOT = {
+						meta_trigger = {
+							text = {
+								has_variable = FRELJORD_influencer_[country_influencer]
+								check_variable = {
+									var = FRELJORD_influencer_[country_influencer]
+									value = 0
+									compare = greater_than
+								}
+							}
+							country_influencer = "[PREV.GetTag]"
+						}
+					}
+				}
+				set_temp_variable = { influencer_country = THIS }
+				
+				set_temp_variable = {
+					nb_influence_points = -10
+				}
+				FRELJORD_update_influence_points = yes
+			}
+		}
+		
+		ai_will_do = {
+			factor = 0.9
+		}
+	}
+}

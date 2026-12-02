@@ -1,0 +1,1802 @@
+# Freljord Shared Focuses
+
+shared_focus = {
+	id = FRELJORD_destiny_of_freljord
+	
+	dynamic = yes 
+	
+	icon = GFX_FRELJORD_one_freljord_policy
+	
+	x = 60
+	y = 0
+	
+	offset = {
+		x = 0
+		y = 0
+		trigger = {
+			has_focus_tree = generic_freljord_focus
+		}
+	}
+	
+	offset = {
+		x = -20
+		y = 0
+		trigger = {
+			has_focus_tree = AVA_freljord_focus
+		}
+	}
+
+	offset = {
+		x = -20
+		y = 0
+		trigger = {
+			has_focus_tree = WIN_freljord_focus
+		}
+	}
+
+	offset = {
+		x = -20
+		y = 0
+		trigger = {
+			has_focus_tree = FRO_freljord_focus
+		}
+	}
+
+	offset = {
+		x = -20
+		y = 0
+		trigger = {
+			has_focus_tree = URS_freljord_focus
+		}
+	}
+	
+	cost = 10
+	
+	ai_will_do = {
+		factor = 1
+	}
+	
+	text_icon = NORDIC_focus_style
+	
+	available = {
+		is_subject = no
+		OR = {
+			is_faction_leader = yes
+			is_in_faction = no
+		}
+		has_army_manpower = {
+			size > 100000
+		}
+		has_civil_war = no
+		if = {
+			limit = {
+				has_focus_tree = ava_focus
+			}
+			has_completed_focus = AVA_ashe_vision
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_focus_tree = generic_freljord_focus
+					has_focus_tree = generic_focus
+				}
+			}
+			OR = {
+				has_completed_focus = ideological_fanaticism
+				has_completed_focus = why_we_fight
+			}
+		}
+	}
+	
+	bypass = {
+		any_other_country = {
+			is_faction_leader = yes
+			FRELJORD_basic_available_trigger = yes
+			has_completed_focus = FRELJORD_destiny_of_freljord
+		}
+	}
+	
+	ai_will_do = {
+		base = 1
+	}
+	
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	
+	completion_reward = {
+		add_stability = 0.05
+		add_political_power = 50
+		hidden_effect = {
+			every_country = {
+				limit = {
+					OR = {
+						tag = ROOT
+						is_subject_of = ROOT
+						is_in_faction_with = ROOT
+					}
+				}
+				scoped_play_song = "Krale-Freljord-Only_One_Shall_Rule"
+			}
+		}
+	}
+}
+
+# === POLITICAL CHOICE (Shared, not joint) ===
+
+shared_focus = {
+	id = FRELJORD_gather_the_tribes
+	
+	icon = GFX_goal_generic_propaganda
+	
+	prerequisite = { focus = FRELJORD_destiny_of_freljord }
+	mutually_exclusive = { focus = FRELJORD_imposing_order }
+	
+	x = -1
+	y = 1
+	relative_position_id = FRELJORD_destiny_of_freljord
+	cost = 10
+	
+	text_icon = NORDIC_focus_style
+	
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 0
+			is_historical_focus_on = yes
+			has_country_leader = {
+				character = WIN_sejuani
+				ruling_only = yes
+			}
+		}
+		modifier = {
+			factor = 0
+			is_historical_focus_on = yes
+			has_country_leader = {
+				character = FRO_lissandra
+				ruling_only = yes
+			}
+		}
+		modifier = {
+			factor = 0.5
+			has_completed_focus = ideological_fanaticism
+		}
+	}
+	
+	available = {
+		is_subject = no
+		has_civil_war = no
+		NOT = {
+			has_idea = neutrality_idea
+		}
+		OR = {
+			is_faction_leader = yes
+			is_in_faction = no
+		}
+	}
+	
+	completion_reward = {
+		set_rule = {
+			can_create_factions = yes
+		}
+		set_country_flag = FRELJORD_rally_tribes_cat_unlock
+		unlock_decision_category_tooltip = FRELJORD_rally_tribes_cat
+		add_stability = 0.05
+		add_political_power = 100
+		if = {
+			limit = {
+				any_allied_country = {
+					FRELJORD_basic_joint_trigger = yes
+				}
+			}
+			add_ideas = FRELJORD_tribal_unity_leader
+		}
+	}
+	
+	bypass = {
+		any_other_country = {
+			is_faction_leader = yes
+			FRELJORD_basic_available_trigger = yes
+			has_completed_focus = FRELJORD_gather_the_tribes
+		}
+	}
+	
+	bypass_effect = {
+		set_rule = {
+			can_create_factions = yes
+		}
+		set_country_flag = FRELJORD_rally_tribes_cat_unlock
+		unlock_decision_category_tooltip = FRELJORD_rally_tribes_cat
+		add_stability = 0.03
+		add_political_power = 50
+		if = {
+			limit = {
+				any_allied_country = {
+					FRELJORD_basic_joint_trigger = yes
+				}
+			}
+			add_ideas = FRELJORD_tribal_unity_member
+		}
+	}
+}
+
+shared_focus = {
+	id = FRELJORD_imposing_order
+	
+	icon = GFX_goal_generic_demand_territory
+	
+	prerequisite = { focus = FRELJORD_destiny_of_freljord }
+	mutually_exclusive = { focus = FRELJORD_gather_the_tribes }
+	
+	x = 1
+	y = 1
+	relative_position_id = FRELJORD_destiny_of_freljord
+	cost = 10
+	
+	text_icon = NORDIC_focus_style
+	
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 0
+			is_historical_focus_on = yes
+			has_country_leader = {
+				character = AVA_ashe
+				ruling_only = yes
+			}
+		}
+		modifier = {
+			factor = 0.5
+			has_completed_focus = why_we_fight
+		}
+	}
+	
+	available = {
+		is_subject = no
+		has_civil_war = no
+		NOT = {
+			has_idea = neutrality_idea
+		}
+		OR = {
+			is_faction_leader = yes
+			is_in_faction = no
+		}
+	}
+	
+	completion_reward = {
+		add_named_threat = {
+			name = FRELJORD_imposing_order
+			threat = 5
+		}
+		set_country_flag = FRELJORD_dominate_tribes_dec_unlock
+		every_other_country = {
+			limit = {
+				NOT = {
+					tag = ROOT
+				}
+				FRELJORD_is_freljord = yes
+				is_major = no
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			ROOT = {
+				activate_targeted_decision = {
+					target = PREV
+					decision = FRELJORD_dominate_tribe_dec
+				}
+			}
+		}
+		add_war_support = 0.05
+		add_political_power = 100
+		if = {
+			limit = {
+				any_allied_country = {
+					FRELJORD_basic_joint_trigger = yes
+				}
+			}
+			add_ideas = FRELJORD_dominion_leader
+		}
+		set_rule = {
+			can_only_justify_war_on_threat_country = no
+			can_declare_war_on_same_ideology = yes
+			can_puppet = yes
+			can_create_collaboration_government = yes
+		}
+	}
+	
+	bypass = {
+		any_other_country = {
+			is_faction_leader = yes
+			FRELJORD_basic_available_trigger = yes
+			has_completed_focus = FRELJORD_imposing_order
+		}
+	}
+	
+	bypass_effect = {
+		add_named_threat = {
+			name = FRELJORD_imposing_order
+			threat = 0.5
+		}
+		set_country_flag = FRELJORD_dominate_tribes_dec_unlock
+		every_other_country = {
+			limit = {
+				NOT = {
+					tag = ROOT
+				}
+				FRELJORD_is_freljord = yes
+				is_major = no
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			ROOT = {
+				activate_targeted_decision = {
+					target = PREV
+					decision = FRELJORD_dominate_tribe_dec
+				}
+			}
+		}
+		add_war_support = 0.03
+		add_political_power = 50
+		if = {
+			limit = {
+				any_allied_country = {
+					FRELJORD_basic_joint_trigger = yes
+				}
+			}
+			add_ideas = FRELJORD_dominion_member
+		}
+		set_rule = {
+			can_only_justify_war_on_threat_country = no
+			can_declare_war_on_same_ideology = yes
+			can_puppet = yes
+			can_create_collaboration_government = yes
+		}
+	}
+}
+
+# === THREE SISTERS COUNCIL (joint, AVA/WIN/FRO only) ===
+
+shared_focus = {
+	id = FRELJORD_three_sister_council
+	
+	icon = GFX_goal_generic_national_unity
+	
+	prerequisite = { focus = FRELJORD_gather_the_tribes }
+	
+	x = -1
+	y = 1
+	relative_position_id = FRELJORD_gather_the_tribes
+	cost = 10
+	
+	text_icon = NORDIC_focus_style
+	
+	available = {
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = FRELJORD_three_sister_council
+				}
+			}
+			NOT = {
+				has_global_flag = FRELJORD_three_sister_council
+			}
+		}
+		OR = {
+			tag = AVA
+			tag = WIN
+			tag = FRO
+		}
+		WIN = {
+			NOT = { has_war_with = ROOT }
+			NOT = { has_war_with = FRO }
+		}
+		FRO = {
+			NOT = { has_war_with = ROOT }
+			NOT = { has_war_with = WIN }
+		}
+		AVA = {
+			NOT = { has_war_with = ROOT }
+			NOT = { has_war_with = WIN }
+			NOT = { has_war_with = FRO }
+		}
+	}
+	
+	cancelable = no
+	continue_if_invalid = yes
+	
+	select_effect = {
+		set_global_flag = FRELJORD_three_sister_council
+		every_country = {
+			limit = {
+				OR = {
+					tag = ROOT
+					tag = WIN
+					tag = FRO
+				}
+			}
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = ROOT
+						tag = WIN
+						tag = FRO
+					}
+				}
+				set_truce = {
+					target = PREV
+					days = 70
+				}
+			}
+		}
+		country_event = {
+			id = runeterra-freljord-events_three_sisters_council.1
+		}
+		custom_effect_tooltip = runeterra-freljord-three_sisters_council_tt
+	}
+	
+	completion_reward = {
+		#Tooltip purposes (Select Effect)
+		custom_effect_tooltip = SOV_focus_select_effect_tt
+		effect_tooltip = {
+			set_global_flag = FRELJORD_three_sister_council
+			every_country = {
+				limit = {
+					OR = {
+						tag = ROOT
+						tag = WIN
+						tag = FRO
+					}
+				}
+				every_other_country = {
+					limit = {
+						OR = {
+							tag = ROOT
+							tag = WIN
+							tag = FRO
+						}
+					}
+					set_truce = {
+						target = PREV
+						days = 70
+					}
+				}
+			}
+			country_event = {
+				id = runeterra-freljord-events_three_sisters_council.1
+			}
+			custom_effect_tooltip = runeterra-freljord-three_sisters_council_tt
+		}
+		
+		#(Complete Effect)
+		custom_effect_tooltip = SOV_focus_complete_effect_tt
+		three_sisters_council_proposition_tooltip_effect = yes
+	}
+}
+
+# === INTEGRATION BRANCHES (joint) ===
+
+joint_focus = {
+	id = FRELJORD_integrate_ebrataal
+	
+	icon = GFX_focus_generic_manpower
+	
+	prerequisite = { focus = FRELJORD_gather_the_tribes focus = FRELJORD_imposing_order }
+	
+	x = -5
+	y = 3
+	relative_position_id = FRELJORD_destiny_of_freljord
+	cost = 5
+	
+	text_icon = NORDIC_focus_style
+	
+	available = {
+		FRELJORD_basic_available_trigger = yes
+		EBT = {
+			OR = {
+				AND = {
+					exists = no
+					all_core_state = {
+						is_core_of = ROOT
+					}
+				}
+				AND = {
+					ROOT = {
+						has_completed_focus = FRELJORD_gather_the_tribes
+					}
+					exists = yes
+					has_same_sub_ideology = yes
+					NOT = {
+						has_war_with = ROOT
+					}
+					set_temp_variable = { influencer_country = ROOT }
+					set_temp_variable = { influenced_country = THIS }
+					FRELJORD_most_influencer_country = yes
+					set_temp_variable = { nb_influence_points = 50 }
+					FRELJORD_has_more_x_influence_points_country = yes
+				}
+				AND = {
+					ROOT = {
+						has_completed_focus = FRELJORD_imposing_order
+					}
+					all_core_state = {
+						is_owned_or_subject_trigger = yes
+					}
+				}
+			}
+		}
+	}
+	
+	bypass = {
+		FRELJORD_basic_available_trigger = yes
+		NOT = {
+			has_completed_focus = FRELJORD_imposing_order
+		}
+		EBT = {
+			OR = {
+				tag = ROOT
+				AND = {
+					exists = no
+					any_core_state = {
+						NOT = {
+							is_core_of = ROOT
+						}
+					}
+				}
+			}
+			any_core_state = {
+				is_owned_and_controlled_by = ROOT
+			}
+		}
+	}
+	
+	joint_trigger = {
+		FRELJORD_basic_joint_trigger = yes 
+	}
+	
+	completion_reward_joint_originator = {
+		EBT = {
+			every_core_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_claim_by = ROOT
+			}
+			if = {
+				limit = {
+					exists = yes
+					NOT = {
+						is_in_faction_with = ROOT
+					}
+				}
+				if = {
+					limit = {
+						ROOT = {
+							is_in_faction = yes
+							is_faction_leader = yes
+						}
+					}
+					country_event = {
+						id = generic.5
+					}
+				}
+				else = {
+					custom_effect_tooltip = invite_to_faction_tt
+				}
+			}
+		}
+		add_manpower = 5000
+		add_ideas = FRELJORD_ebrataal_integrated
+	}
+	
+	completion_reward_joint_member = {
+		add_manpower = 2000
+	}
+}
+
+joint_focus = {
+	id = FRELJORD_pacify_snowfollowers
+	
+	icon = GFX_focus_generic_military_mission
+	
+	prerequisite = { focus = FRELJORD_gather_the_tribes focus = FRELJORD_imposing_order }
+	
+	x = -3
+	y = 3
+	relative_position_id = FRELJORD_destiny_of_freljord
+	cost = 5
+	
+	text_icon = NORDIC_focus_style
+	
+	available = {
+		FRELJORD_basic_available_trigger = yes
+		SWF = {
+			OR = {
+				exists = no
+				is_in_faction_with = ROOT
+				NOT = { has_war_with = ROOT }
+			}
+		}
+	}
+	
+	bypass = {
+		FRELJORD_basic_available_trigger = yes
+		NOT = {
+			has_completed_focus = FRELJORD_imposing_order
+		}
+		SWF = {
+			OR = {
+				tag = ROOT
+				AND = {
+					exists = no
+					any_core_state = {
+						NOT = {
+							is_core_of = ROOT
+						}
+					}
+				}
+			}
+			any_core_state = {
+				is_owned_and_controlled_by = ROOT
+			}
+		}
+	}
+	
+	joint_trigger = {
+		FRELJORD_basic_joint_trigger = yes 
+	}
+	
+	completion_reward_joint_originator = {
+		SWF = {
+			every_core_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_claim_by = ROOT
+			}
+			set_truce = {
+				target = ROOT
+				days = 365
+			}
+		}
+		add_stability = 0.05
+		add_manpower = 3000
+		add_ideas = FRELJORD_snowfollowers_pacified
+	}
+	
+	completion_reward_joint_member = {
+		add_stability = 0.02
+		SWF = {
+			set_truce = {
+				target = PREV
+				days = 365
+			}
+		}
+	}
+}
+
+joint_focus = {
+	id = FRELJORD_ally_stonepicks
+	
+	icon = GFX_focus_generic_mountain_fortification
+	
+	prerequisite = { focus = FRELJORD_gather_the_tribes focus = FRELJORD_imposing_order }
+	
+	x = -1
+	y = 3
+	relative_position_id = FRELJORD_destiny_of_freljord
+	cost = 5
+	
+	text_icon = NORDIC_focus_style
+	
+	available = {
+		FRELJORD_basic_available_trigger = yes
+		STP = {
+			OR = {
+				AND = {
+					exists = no
+					all_core_state = {
+						is_core_of = ROOT
+					}
+				}
+				AND = {
+					ROOT = {
+						has_completed_focus = FRELJORD_gather_the_tribes
+					}
+					exists = yes
+					has_same_sub_ideology = yes
+					NOT = {
+						has_war_with = ROOT
+					}
+					is_in_faction_with = ROOT
+					set_temp_variable = { influencer_country = ROOT }
+					set_temp_variable = { influenced_country = THIS }
+					FRELJORD_most_influencer_country = yes
+					set_temp_variable = { nb_influence_points = 50 }
+					FRELJORD_has_more_x_influence_points_country = yes
+				}
+				AND = {
+					ROOT = {
+						has_completed_focus = FRELJORD_imposing_order
+					}
+					all_core_state = {
+						is_owned_or_subject_trigger = yes
+					}
+				}
+			}
+		}
+	}
+	
+	bypass = {
+		FRELJORD_basic_available_trigger = yes
+		NOT = {
+			has_completed_focus = FRELJORD_imposing_order
+		}
+		STP = {
+			OR = {
+				tag = ROOT
+				AND = {
+					exists = no
+					any_core_state = {
+						NOT = {
+							is_core_of = ROOT
+						}
+					}
+				}
+			}
+			any_core_state = {
+				is_owned_and_controlled_by = ROOT
+			}
+		}
+	}
+	
+	joint_trigger = {
+		FRELJORD_basic_joint_trigger = yes 
+	}
+	
+	completion_reward_joint_originator = {
+		STP = {
+			every_core_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_claim_by = ROOT
+			}
+		}
+		add_stability = 0.05
+		random_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = bunker
+					size > 1
+				}
+			}
+			construct_building_in_random_province = {
+				bunker = 2
+			}
+		}
+		add_ideas = FRELJORD_stonepicks_allied
+	}
+	
+	completion_reward_joint_member = {
+		add_stability = 0.02
+		random_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = bunker
+					size > 0
+				}
+			}
+			construct_building_in_random_province = {
+				bunker = 1
+			}
+		}
+	}
+}
+
+joint_focus = {
+	id = FRELJORD_incorporate_tryndamere
+	
+	icon = GFX_focus_CZE_german_puppet
+	
+	prerequisite = { focus = FRELJORD_gather_the_tribes focus = FRELJORD_imposing_order }
+	
+	x = 1
+	y = 3
+	relative_position_id = FRELJORD_destiny_of_freljord
+	cost = 5
+	
+	text_icon = NORDIC_focus_style
+	
+	search_filters = {
+		FOCUS_FILTER_ANNEXATION
+	}
+	
+	available = {
+		FRELJORD_basic_available_trigger = yes
+		NBC = {
+			has_character = NBC_tryndamere
+			OR = {
+				AND = {
+					exists = no
+					all_core_state = {
+						is_core_of = ROOT
+					}
+				}
+				AND = {
+					ROOT = {
+						has_completed_focus = FRELJORD_gather_the_tribes
+					}
+					exists = yes
+					has_same_sub_ideology = yes
+					NOT = {
+						has_war_with = ROOT
+					}
+					is_puppet_of = ROOT
+					set_temp_variable = { influencer_country = ROOT }
+					set_temp_variable = { influenced_country = THIS }
+					FRELJORD_most_influencer_country = yes
+					set_temp_variable = { nb_influence_points = 50 }
+					FRELJORD_has_more_x_influence_points_country = yes
+				}
+				AND = {
+					ROOT = {
+						has_completed_focus = FRELJORD_imposing_order
+					}
+					all_core_state = {
+						is_owned_or_subject_trigger = yes
+					}
+				}
+			}
+		}
+	}
+	
+	bypass = {
+		FRELJORD_basic_available_trigger = yes
+		NBC = {
+			OR = {
+				NOT = {
+					has_character = NBC_tryndamere
+				}
+				AND = {
+					ROOT = {
+						NOT = {
+							has_completed_focus = FRELJORD_imposing_order
+						}
+					}
+					OR = {
+						tag = ROOT
+						AND = {
+							exists = no
+							any_core_state = {
+								NOT = {
+									is_core_of = ROOT
+								}
+							}
+						}
+					}
+				}
+			}
+			any_core_state = {
+				is_owned_and_controlled_by = ROOT
+			}
+		}
+	}
+	
+	joint_trigger = {
+		FRELJORD_basic_joint_trigger = yes 
+	}
+	
+	completion_reward_joint_originator = {
+		NBC = {
+			if = {
+				limit = {
+					exists = yes
+				}
+				send_equipment_fraction = {
+					target = ROOT
+					value = 1
+				}
+				transfer_navy = {
+					target = ROOT
+				}
+				every_character = {
+					set_nationality = ROOT
+				}
+				ROOT = {
+					annex_country = {
+						target = PREV
+						transfer_troops = yes
+					}
+				}
+			}
+			every_core_state = {
+				add_core_of = ROOT
+			}
+			NBC_tryndamere = {
+				set_nationality = ROOT
+			}
+		}
+		add_ideas = FRELJORD_tryndamere_warriors
+	}
+	
+	completion_reward_joint_member = {
+		army_experience = 25
+		add_manpower = 3000
+	}
+}
+
+joint_focus = {
+	id = FRELJORD_ice_crown
+	
+	icon = GFX_focus_generic_monarchy_2
+	
+	prerequisite = { focus = FRELJORD_imposing_order }
+	
+	x = 1
+	y = 1
+	relative_position_id = FRELJORD_imposing_order
+	cost = 10
+	
+	text_icon = NORDIC_focus_style
+	
+	available = {
+		FRELJORD_basic_available_trigger = yes
+		tag = AVA
+		254 = {
+			OWNER = {
+				OR = {
+					tag = ROOT
+					NOT = {
+						is_in_faction_with = ROOT
+					}
+				}
+			}
+		}
+	}
+	
+	joint_trigger = {
+		FRELJORD_basic_joint_trigger = yes 
+	}
+	
+	completion_reward_joint_originator = {
+		add_state_claim = 254
+		add_stability = 0.15
+		add_ideas = FRELJORD_ice_crown_leader
+		WIN = {
+			add_war_support = 0.10
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = medium_decrease
+			}
+		}
+	}
+	
+	completion_reward_joint_member = {
+		add_stability = 0.05
+		add_ideas = FRELJORD_ice_crown_member
+	}
+}
+
+joint_focus = {
+	id = FRELJORD_embrace_notai
+	
+	icon = GFX_focus_FIN_a_new_course_for_kokoomus
+	
+	prerequisite = { focus = FRELJORD_gather_the_tribes focus = FRELJORD_imposing_order }
+	
+	x = 3
+	y = 3
+	relative_position_id = FRELJORD_destiny_of_freljord
+	cost = 5
+	
+	text_icon = NORDIC_focus_style
+	
+	available = {
+		FRELJORD_basic_available_trigger = yes
+		NTA = {
+			OR = {
+				AND = {
+					exists = no
+					all_core_state = {
+						is_core_of = ROOT
+					}
+				}
+				AND = {
+					ROOT = {
+						has_completed_focus = FRELJORD_gather_the_tribes
+					}
+					exists = yes
+					has_same_sub_ideology = yes
+					NOT = {
+						has_war_with = ROOT
+					}
+					set_temp_variable = { influencer_country = ROOT }
+					set_temp_variable = { influenced_country = THIS }
+					FRELJORD_most_influencer_country = yes
+					set_temp_variable = { nb_influence_points = 50 }
+					FRELJORD_has_more_x_influence_points_country = yes
+				}
+				AND = {
+					ROOT = {
+						has_completed_focus = FRELJORD_imposing_order
+					}
+					all_core_state = {
+						is_owned_or_subject_trigger = yes
+					}
+				}
+			}
+		}
+	}
+	
+	bypass = {
+		FRELJORD_basic_available_trigger = yes
+		NOT = {
+			has_completed_focus = FRELJORD_imposing_order
+		}
+		NTA = {
+			OR = {
+				tag = ROOT
+				AND = {
+					exists = no
+					any_core_state = {
+						NOT = {
+							is_core_of = ROOT
+						}
+					}
+				}
+			}
+			any_core_state = {
+				is_owned_and_controlled_by = ROOT
+			}
+		}
+	}
+	
+	joint_trigger = {
+		FRELJORD_basic_joint_trigger = yes 
+	}
+	
+	completion_reward_joint_originator = {
+		add_stability = 0.10
+		add_political_power = 50
+		add_ideas = FRELJORD_notai_embraced
+		NTA = {
+			every_core_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_claim_by = ROOT
+			}
+			if = {
+				limit = {
+					exists = yes
+					NOT = {
+						is_in_faction_with = ROOT
+					}
+				}
+				if = {
+					limit = {
+						ROOT = {
+							is_in_faction = yes
+							is_faction_leader = yes
+						}
+					}
+					country_event = {
+						id = generic.5
+					}
+				}
+				else = {
+					custom_effect_tooltip = invite_to_faction_tt
+				}
+			}
+		}
+	}
+	
+	completion_reward_joint_member = {
+		add_stability = 0.05
+		add_political_power = 25
+	}
+}
+
+joint_focus = {
+	id = FRELJORD_welcome_red_snow
+	
+	icon = GFX_goal_generic_navy_doctrines_tactics
+	
+	prerequisite = { focus = FRELJORD_gather_the_tribes focus = FRELJORD_imposing_order }
+	
+	x = 5
+	y = 3
+	relative_position_id = FRELJORD_destiny_of_freljord
+	cost = 5
+	
+	text_icon = NORDIC_focus_style
+	
+	available = {
+		FRELJORD_basic_available_trigger = yes
+		RSW = {
+			OR = {
+				AND = {
+					exists = no
+					all_core_state = {
+						is_core_of = ROOT
+					}
+				}
+				AND = {
+					ROOT = {
+						has_completed_focus = FRELJORD_gather_the_tribes
+					}
+					exists = yes
+					has_same_sub_ideology = yes
+					NOT = {
+						has_war_with = ROOT
+					}
+					set_temp_variable = { influencer_country = ROOT }
+					set_temp_variable = { influenced_country = THIS }
+					FRELJORD_most_influencer_country = yes
+					set_temp_variable = { nb_influence_points = 50 }
+					FRELJORD_has_more_x_influence_points_country = yes
+				}
+				AND = {
+					ROOT = {
+						has_completed_focus = FRELJORD_imposing_order
+					}
+					all_core_state = {
+						is_owned_or_subject_trigger = yes
+					}
+				}
+			}
+		}
+		any_owned_state = {
+			is_controlled_by = ROOT
+			is_coastal = yes
+		}
+	}
+	
+	bypass = {
+		FRELJORD_basic_available_trigger = yes
+		NOT = {
+			has_completed_focus = FRELJORD_imposing_order
+		}
+		RSW = {
+			OR = {
+				tag = ROOT
+				AND = {
+					exists = no
+					any_core_state = {
+						NOT = {
+							is_core_of = ROOT
+						}
+					}
+				}
+			}
+			any_core_state = {
+				is_owned_and_controlled_by = ROOT
+			}
+		}
+	}
+	
+	joint_trigger = {
+		FRELJORD_basic_joint_trigger = yes 
+	}
+	
+	completion_reward_joint_originator = {
+		RSW = {
+			every_core_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_claim_by = ROOT
+			}
+			if = {
+				limit = {
+					exists = yes
+					NOT = {
+						is_in_faction_with = ROOT
+					}
+				}
+				if = {
+					limit = {
+						ROOT = {
+							is_in_faction = yes
+							is_faction_leader = yes
+						}
+					}
+					country_event = {
+						id = generic.5
+					}
+				}
+				else = {
+					custom_effect_tooltip = invite_to_faction_tt
+				}
+			}
+		}
+		random_owned_state = {
+			limit = {
+				is_controlled_by = ROOT
+				is_coastal = yes
+				infrastructure < 5
+			}
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+		random_owned_state = {
+			limit = {
+				is_controlled_by = ROOT
+				is_coastal = yes
+				free_building_slots = {
+					building = dockyard
+					size > 0
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = dockyard
+				level = 1
+				instant_build = yes
+			}
+		}
+		navy_experience = 25
+		add_command_power = 25
+		add_ideas = FRELJORD_red_snow_welcomed
+	}
+	
+	completion_reward_joint_member = {
+		navy_experience = 25
+	}
+}
+
+joint_focus = {
+	id = FRELJORD_freljord_union
+	
+	icon = GFX_FRELJORD_proclaim_freljord
+	
+	prerequisite = { focus = FRELJORD_integrate_ebrataal }
+	prerequisite = { focus = FRELJORD_pacify_snowfollowers }
+	prerequisite = { focus = FRELJORD_ally_stonepicks }
+	prerequisite = { focus = FRELJORD_incorporate_tryndamere }
+	prerequisite = { focus = FRELJORD_embrace_notai }
+	prerequisite = { focus = FRELJORD_welcome_red_snow }
+	
+	x = 0
+	y = 5
+	relative_position_id = FRELJORD_destiny_of_freljord
+	cost = 10
+	
+	text_icon = NORDIC_focus_style
+	
+	available = {
+		FRELJORD_basic_available_trigger = yes
+		EBT = {
+			OR = {
+				AND = {
+					OR = {
+						exists = no
+						tag = ROOT
+					}
+					all_core_state = {
+						is_owned_by = ROOT
+					}
+				}
+				AND = {
+					exists = yes
+					has_same_sub_ideology = yes
+					NOT = {
+						has_war_with = ROOT
+					}
+					is_subject_of = ROOT
+					set_temp_variable = { influencer_country = ROOT }
+					set_temp_variable = { influenced_country = THIS }
+					FRELJORD_most_influencer_country = yes
+					set_temp_variable = { nb_influence_points = 80 }
+					FRELJORD_has_more_x_influence_points_country = yes
+				}
+			}
+		}
+		SWF = {
+			OR = {
+				AND = {
+					OR = {
+						exists = no
+						tag = ROOT
+					}
+					all_core_state = {
+						is_owned_by = ROOT
+					}
+				}
+				AND = {
+					exists = yes
+					has_same_sub_ideology = yes
+					NOT = {
+						has_war_with = ROOT
+					}
+					is_subject_of = ROOT
+					set_temp_variable = { influencer_country = ROOT }
+					set_temp_variable = { influenced_country = THIS }
+					FRELJORD_most_influencer_country = yes
+					set_temp_variable = { nb_influence_points = 80 }
+					FRELJORD_has_more_x_influence_points_country = yes
+				}
+			}
+		}
+		STP = {
+			OR = {
+				AND = {
+					OR = {
+						exists = no
+						tag = ROOT
+					}
+					all_core_state = {
+						is_owned_by = ROOT
+					}
+				}
+				AND = {
+					exists = yes
+					has_same_sub_ideology = yes
+					NOT = {
+						has_war_with = ROOT
+					}
+					is_subject_of = ROOT
+					set_temp_variable = { influencer_country = ROOT }
+					set_temp_variable = { influenced_country = THIS }
+					FRELJORD_most_influencer_country = yes
+					set_temp_variable = { nb_influence_points = 80 }
+					FRELJORD_has_more_x_influence_points_country = yes
+				}
+			}
+		}
+		NBC = {
+			OR = {
+				AND = {
+					OR = {
+						exists = no
+						tag = ROOT
+					}
+					all_core_state = {
+						is_owned_by = ROOT
+					}
+				}
+				AND = {
+					exists = yes
+					has_same_sub_ideology = yes
+					NOT = {
+						has_war_with = ROOT
+					}
+					is_subject_of = ROOT
+					set_temp_variable = { influencer_country = ROOT }
+					set_temp_variable = { influenced_country = THIS }
+					FRELJORD_most_influencer_country = yes
+					set_temp_variable = { nb_influence_points = 80 }
+					FRELJORD_has_more_x_influence_points_country = yes
+				}
+			}
+		}
+		NTA = {
+			OR = {
+				AND = {
+					OR = {
+						exists = no
+						tag = ROOT
+					}
+					all_core_state = {
+						is_owned_by = ROOT
+					}
+				}
+				AND = {
+					exists = yes
+					has_same_sub_ideology = yes
+					NOT = {
+						has_war_with = ROOT
+					}
+					is_subject_of = ROOT
+					set_temp_variable = { influencer_country = ROOT }
+					set_temp_variable = { influenced_country = THIS }
+					FRELJORD_most_influencer_country = yes
+					set_temp_variable = { nb_influence_points = 80 }
+					FRELJORD_has_more_x_influence_points_country = yes
+				}
+			}
+		}
+		RSW = {
+			OR = {
+				AND = {
+					OR = {
+						exists = no
+						tag = ROOT
+					}
+					all_core_state = {
+						is_owned_by = ROOT
+					}
+				}
+				AND = {
+					exists = yes
+					has_same_sub_ideology = yes
+					NOT = {
+						has_war_with = ROOT
+					}
+					is_subject_of = ROOT
+					set_temp_variable = { influencer_country = ROOT }
+					set_temp_variable = { influenced_country = THIS }
+					FRELJORD_most_influencer_country = yes
+					set_temp_variable = { nb_influence_points = 80 }
+					FRELJORD_has_more_x_influence_points_country = yes
+				}
+			}
+		}
+	}
+	
+	joint_trigger = {
+		FRELJORD_basic_joint_trigger = yes 
+	}
+	
+	completion_reward_joint_originator = {
+		set_cosmetic_tag = FRELJORD
+		add_political_power = 100
+		hidden_effect = {
+			every_country = {
+				limit = {
+					OR = {
+						tag = ROOT
+						is_subject_of = ROOT
+						is_in_faction_with = ROOT
+					}
+				}
+				scoped_play_song = "Miya_Izumi-Freljord-Ravens_Over_Fjords"
+			}
+		}
+		every_owned_state = {
+			limit = {
+				is_freljord_core = yes
+			}
+			add_core_of = ROOT
+		}
+		every_other_country = {
+			limit = {
+				OR = {
+					tag = EBT
+					tag = SWF
+					tag = STP
+					tag = NBC
+					tag = NTA
+					tag = RSW
+				}
+			}
+			every_core_state = {
+				add_core_of = ROOT
+			}
+			send_equipment_fraction = {
+				target = ROOT
+				value = 1
+			}
+			transfer_navy = {
+				target = ROOT
+			}
+			every_character = {
+				set_nationality = ROOT
+			}
+			ROOT = {
+				annex_country = {
+					target = PREV
+					transfer_troops = yes
+				}
+			}
+		}
+		every_possible_country = {
+			limit = {
+				OR = {
+					is_freljord_country = yes
+				}
+			}
+			every_core_state = {
+				add_claim_by = ROOT
+			}
+			ROOT = {
+				add_relation_modifier = {
+					target = PREV
+					modifier = FRELJORD_incorporate_freljord
+				}
+			}
+		}
+		add_ideas = FRELJORD_united_freljord_leader
+		set_country_flag = FRELJORD_union_achieved
+	}
+	
+	completion_reward_joint_member = {
+		add_stability = 0.08
+		add_political_power = 50
+		add_ideas = FRELJORD_united_freljord_member
+	}
+}
+
+# === OTHER BRANCHES (Military, Economic, etc.) ===
+
+joint_focus = {
+	id = FRELJORD_united_northern_command
+	
+	icon = GFX_goal_generic_army_doctrines
+	
+	prerequisite = { focus = FRELJORD_destiny_of_freljord }
+	
+	x = 8
+	y = 1
+	relative_position_id = FRELJORD_destiny_of_freljord
+	cost = 5
+	
+	text_icon = NORDIC_focus_style
+	
+	available = {
+		FRELJORD_basic_available_trigger = yes
+	}
+	
+	joint_trigger = {
+		FRELJORD_basic_joint_trigger = yes 
+	}
+	
+	completion_reward_joint_originator = {
+		army_experience = 50
+		navy_experience = 25
+		air_experience = 25
+		add_command_power = 25
+		add_ideas = FRELJORD_united_command_leader
+	}
+	
+	completion_reward_joint_member = {
+		army_experience = 25
+		navy_experience = 15
+		air_experience = 15
+		add_command_power = 15
+		add_ideas = FRELJORD_united_command_member
+	}
+}
+
+joint_focus = {
+	id = FRELJORD_true_ice_weapons
+	
+	icon = GFX_goal_generic_secret_weapon
+	
+	prerequisite = { focus = FRELJORD_united_northern_command }
+	
+	x = 0
+	y = 1
+	relative_position_id = FRELJORD_united_northern_command
+	cost = 10
+	
+	text_icon = NORDIC_focus_style
+	
+	available = {
+		FRELJORD_basic_available_trigger = yes
+		272 = {
+			is_controlled_by = ROOT
+		}
+	}
+	
+	joint_trigger = {
+		FRELJORD_basic_joint_trigger = yes 
+	}
+	
+	completion_reward_joint_originator = {
+		add_tech_bonus = {
+			name = FRELJORD_true_ice_weapons
+			bonus = 0.5
+			uses = 2
+			category = infantry_weapons
+		}
+		add_ideas = FRELJORD_true_ice_arsenal_leader
+	}
+	
+	completion_reward_joint_member = {
+		add_tech_bonus = {
+			name = FRELJORD_true_ice_weapons
+			bonus = 0.25
+			uses = 1
+			category = infantry_weapons
+		}
+		add_ideas = FRELJORD_true_ice_arsenal_member
+	}
+}
+
+joint_focus = {
+	id = FRELJORD_tribal_trade_pact
+	
+	icon = GFX_goal_generic_positive_trade_relations
+	
+	prerequisite = { focus = FRELJORD_destiny_of_freljord }
+	
+	x = -10
+	y = 1
+	relative_position_id = FRELJORD_destiny_of_freljord
+	cost = 5
+	
+	text_icon = NORDIC_focus_style
+	
+	available = {
+		FRELJORD_basic_available_trigger = yes
+	}
+	
+	joint_trigger = {
+		FRELJORD_basic_joint_trigger = yes 
+	}
+	
+	completion_reward_joint_originator = {
+		add_ideas = FRELJORD_tribal_trade_leader
+		add_cic = 200
+	}
+	
+	completion_reward_joint_member = {
+		add_ideas = FRELJORD_tribal_trade_member
+		add_cic = 100
+	}
+}
+
+joint_focus = {
+	id = FRELJORD_ornn_forges_shared
+	
+	icon = GFX_goal_generic_production
+	
+	prerequisite = { focus = FRELJORD_tribal_trade_pact }
+	
+	x = 0
+	y = 1
+	relative_position_id = FRELJORD_tribal_trade_pact
+	cost = 10
+	
+	text_icon = NORDIC_focus_style
+	
+	available = {
+		FRELJORD_basic_available_trigger = yes
+	}
+	
+	joint_trigger = {
+		FRELJORD_basic_joint_trigger = yes 
+	}
+	
+	completion_reward_joint_originator = {
+		random_owned_state = {
+			limit = {
+				is_controlled_by = ROOT
+				free_building_slots = { 
+					building = industrial_complex
+					size > 1
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+		}
+		add_ideas = FRELJORD_shared_forges_leader
+	}
+	
+	completion_reward_joint_member = {
+		random_owned_state = {
+			limit = {
+				is_controlled_by = ROOT
+				free_building_slots = { 
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		add_ideas = FRELJORD_shared_forges_member
+	}
+}
+
+joint_focus = {
+	id = FRELJORD_council_of_tribes
+	
+	icon = GFX_goal_generic_improve_relations
+	
+	prerequisite = { focus = FRELJORD_gather_the_tribes }
+	
+	x = -7
+	y = 1
+	relative_position_id = FRELJORD_gather_the_tribes
+	cost = 5
+	
+	text_icon = NORDIC_focus_style
+	
+	available = {
+		FRELJORD_basic_available_trigger = yes
+	}
+	
+	joint_trigger = {
+		FRELJORD_basic_joint_trigger = yes 
+	}
+	
+	completion_reward_joint_originator = {
+		add_political_power = 100
+		add_stability = 0.10
+		add_ideas = FRELJORD_tribal_council_leader
+	}
+	
+	completion_reward_joint_member = {
+		add_political_power = 50
+		add_stability = 0.05
+		add_ideas = FRELJORD_tribal_council_member
+	}
+}
+
+joint_focus = {
+	id = FRELJORD_shared_heritage
+	
+	icon = GFX_goal_generic_national_unity
+	
+	prerequisite = { focus = FRELJORD_council_of_tribes }
+	
+	x = 1
+	y = 1
+	relative_position_id = FRELJORD_council_of_tribes
+	cost = 5
+	
+	text_icon = NORDIC_focus_style
+	
+	available = {
+		FRELJORD_basic_available_trigger = yes
+	}
+	
+	joint_trigger = {
+		FRELJORD_basic_joint_trigger = yes 
+	}
+	
+	completion_reward_joint_originator = {
+		add_stability = 0.10
+		add_war_support = 0.05
+		add_ideas = FRELJORD_shared_heritage_leader
+	}
+	
+	completion_reward_joint_member = {
+		add_stability = 0.05
+		add_war_support = 0.03
+		add_ideas = FRELJORD_shared_heritage_member
+	}
+}
+
+joint_focus = {
+	id = FRELJORD_knowledge_of_the_north
+	
+	icon = GFX_goal_generic_scientific_exchange
+	
+	prerequisite = { focus = FRELJORD_council_of_tribes }
+	prerequisite = { focus = FRELJORD_tribal_trade_pact }
+	
+	x = -1
+	y = 1
+	relative_position_id = FRELJORD_council_of_tribes
+	cost = 10
+	
+	text_icon = NORDIC_focus_style
+	
+	available = {
+		FRELJORD_basic_available_trigger = yes
+	}
+	
+	joint_trigger = {
+		FRELJORD_basic_joint_trigger = yes 
+	}
+	
+	completion_reward_joint_originator = {
+		add_research_slot = 1
+		add_ideas = FRELJORD_northern_knowledge_leader
+	}
+	
+	completion_reward_joint_member = {
+		add_ideas = FRELJORD_northern_knowledge_member
+	}
+}

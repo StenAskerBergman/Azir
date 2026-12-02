@@ -1,0 +1,74 @@
+formable_category = {
+	unite_ava_win = {
+		icon = generic_form_nation
+		
+		allowed = {
+			OR = {
+				original_tag = AVA
+				original_tag = WIN
+			}
+		}
+		
+		visible = {
+			NOT = {
+				has_country_flag = AVA_WIN_UNITED
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					is_core_of = AVA
+					is_core_of = WIN
+				}
+			}
+		}
+		
+		available = {
+			AVA = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+			
+			WIN = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+		}
+		
+		
+		complete_effect = {
+			set_cosmetic_tag = AVA_WIN_UNITED
+			
+			set_country_flag = AVA_WIN_UNITED
+			
+			AVA = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			
+			WIN = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			
+			every_other_country = {
+				limit = {
+					OR = {
+						original_tag = AVA
+						original_tag = WIN
+					}
+				}
+				country_event = useful-events-quarior-anschluss.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}

@@ -1,0 +1,118 @@
+on_actions = {
+	# Doesn't have scope
+	on_startup = {
+		# Set up start influence
+		effect = {
+			AVA = {
+				set_temp_variable = { influencer_country = THIS }
+				every_other_country = {
+					display_individual_scopes = yes
+					limit = {
+						is_freljord_country = yes
+						OR = {
+							is_in_faction_with = PREV
+							is_subject_of = PREV
+						}
+					}
+					set_temp_variable = { influenced_country = THIS }
+					set_temp_variable = {
+						nb_influence_points = 25
+					}
+					if = {
+						limit = {
+							is_subject_of = PREV
+						}
+						add_to_temp_variable = {
+							nb_influence_points = 10
+						}
+					}
+					if = {
+						limit = {
+							is_puppet_of = PREV
+						}
+						add_to_temp_variable = {
+							nb_influence_points = 10
+						}
+					}
+					FRELJORD_update_influence_points = yes
+				}
+			}
+		}
+	}
+	# Apply on ROOT
+	on_daily = {
+		# Update influence of the Freljordian country
+		effect = {
+			if = {
+				limit = {
+					FRELJORD_is_freljord = yes
+				}
+				set_temp_variable = { influencer_country = THIS }
+				every_other_country = {
+					limit = {
+						meta_trigger = {
+							text = {
+								has_variable = FRELJORD_influencer_[country_influencer]
+								check_variable = {
+									var = FRELJORD_influencer_[country_influencer]
+									value = 0
+									compare  = not_equals
+								}
+							}
+							country_influencer = "[?influencer_country.GetTag]"
+						}
+					}
+					set_temp_variable = { influenced_country = THIS }
+					set_temp_variable = { nb_influence_points = -0.01 }
+					FRELJORD_update_influence_points = yes
+				}
+			}
+		}
+		# Get the most influencer of the Freljordian country
+		effect = {
+			if = {
+				limit = {
+					FRELJORD_is_freljord = yes
+				}
+				set_temp_variable = { influencer_country = THIS }
+				if = {
+					limit = {
+						has_variable = FRELJORD_influencer_num
+						check_variable = {
+							var = FRELJORD_influencer_num
+							value = 1
+							compare = greater_than_or_equals
+						}
+					}
+					FRELJORD_get_FRELJORD_high_influencer = yes
+				}
+				else = {
+					set_variable = {
+						FRELJORD_high_influencer = THIS
+					}
+				}
+			}
+		}
+	}
+
+	# FROM is war target
+	on_declare_war = {
+		effect = {
+			#Call Three Sisters Council Defence members to war
+			if = {
+				limit = {
+					ROOT = {
+						NOT = {
+							has_idea = FRELJORD_three_sisters_council_defense
+						}
+					}
+					FROM = { has_idea = FRELJORD_three_sisters_council_defense }
+				}
+				save_event_target_as = FRELJORD_three_sisters_council_defense_aggressor
+				FROM = {
+					country_event = { id = runeterra-freljord-events_three_sisters_defense.1 days = 1 }
+				}
+			}
+		}
+	}
+}
