@@ -161,11 +161,11 @@ ideas = {
 				modifier = {
 					factor = 2
 					OR = {
-						has_doctrine = commandos
-						has_doctrine = irregulars
-						has_doctrine = expeditionary_warfare
-						has_doctrine = guerilla_war
-						has_doctrine = peoples_war				
+						has_tech = rt_elite_special_detachments
+						has_tech = rt_grand_militia_traditions
+						has_tech = rt_elite_combined_arms
+						has_tech = rt_grand_scorched_retreat
+						has_tech = rt_grand_peoples_host				
 					}
 				}
 			}
@@ -175,7 +175,7 @@ ideas = {
 			available = {
 				AND = {
 				has_military_academy = yes 
-				has_doctrine = new_mobile_warfare	
+				has_tech = rt_hextech_warfare	
 				}
 			}
 			modifier = {
@@ -192,7 +192,7 @@ ideas = {
 
 				modifier = {
 					factor = 2
-					has_doctrine = new_mobile_warfare
+					has_tech = rt_hextech_warfare
 					}
 			}
 		}
@@ -201,7 +201,7 @@ ideas = {
 			available = { 
 				AND = {
 				has_military_academy = yes 
-				has_doctrine = superior_firepower	
+				has_tech = rt_arcane_cadres	
 				}
 			}
 
@@ -220,7 +220,7 @@ ideas = {
 
 				modifier = {
 					factor = 2
-					has_doctrine = superior_firepower
+					has_tech = rt_arcane_cadres
 				}
 			}
 		}
@@ -229,7 +229,7 @@ ideas = {
 			available = {
 				AND = { 
 				has_military_academy = yes 
-				has_doctrine = grand_battleplan
+				has_tech = rt_elite_army
 				}
 			}
 			modifier = {
@@ -246,7 +246,7 @@ ideas = {
 
 				modifier = {
 					factor = 2
-					has_doctrine = grand_battleplan
+					has_tech = rt_elite_army
 				}
 			}
 		}
@@ -255,7 +255,7 @@ ideas = {
 			available = {
 				AND = { 
 				has_military_academy = yes 
-				has_doctrine = mass_assault
+				OR = { has_tech = rt_grand_army has_tech = rt_void_swarm }
 				}
 			}
 			modifier = {
@@ -272,7 +272,7 @@ ideas = {
 
 				modifier = {
 					factor = 2
-					has_doctrine = mass_assault
+					OR = { has_tech = rt_grand_army has_tech = rt_void_swarm }
 				}
 			}
 		}
@@ -342,7 +342,7 @@ ideas = {
 			ledger = army
 			visible = { has_dlc = "No Compromise, No Surrender" }
 			available = { 
-					has_doctrine = grand_battleplan
+					has_tech = rt_elite_army
 			}
 
 			modifier = {
@@ -358,7 +358,7 @@ ideas = {
 				}
 				modifier = {
 					factor = 2
-					has_doctrine = commandos					
+					has_tech = rt_elite_special_detachments					
 				}
 			}
 		}
@@ -398,10 +398,10 @@ ideas = {
 				modifier = {
 					factor = 2
 					OR = {
-					has_doctrine = siege_artillery
-					has_doctrine = defensive_postures
-					has_doctrine = fire_concentration
-					has_doctrine = field_engineering
+					has_tech = rt_grand_massed_barrages
+					has_tech = rt_elite_fortified_lines
+					has_tech = rt_arcane_spellfire_barrages
+					has_tech = rt_arcane_runic_wards
 					}
 				}
 			}
@@ -417,14 +417,14 @@ ideas = {
 					}
 					OR = {
 						always = no
-						has_doctrine = grand_battleplan
-						has_doctrine = mounted_infantry
+						has_tech = rt_elite_army
+						has_tech = rt_elite_relentless_pursuit
 					}
 				}
 				ELSE = {
 					OR = {
-						has_doctrine = grand_battleplan
-						has_doctrine = mounted_infantry
+						has_tech = rt_elite_army
+						has_tech = rt_elite_relentless_pursuit
 					}
 				}
 			}
@@ -448,9 +448,9 @@ ideas = {
 				modifier = {
 					factor = 2
 					OR = {
-					has_doctrine = mounted_infantry
-					has_doctrine = great_war_infantry
-					has_doctrine = armored_infantry_support
+					has_tech = rt_elite_relentless_pursuit
+					has_tech = rt_grand_hold_every_village
+					has_tech = rt_hextech_mechanized_assault
 					}
 				}
 			}
@@ -532,7 +532,7 @@ ideas = {
 		}
 
 		mobile_warfare_army_spirit = {
-			available = { has_doctrine = new_mobile_warfare }
+			available = { has_tech = rt_hextech_warfare }
 			ledger = army
 			modifier = {
 
@@ -559,7 +559,7 @@ ideas = {
 
 				modifier = {
 					factor = 2
-						has_doctrine = new_mobile_warfare
+						has_tech = rt_hextech_warfare
 				}
 
 				modifier = {
@@ -577,7 +577,7 @@ ideas = {
 		}
 
 		superior_firepower_army_spirit = {
-			available = { has_doctrine = superior_firepower }
+			available = { has_tech = rt_arcane_cadres }
 			ledger = army
 			modifier = {
 				experience_gain_artillery_combat_factor = 0.1
@@ -601,13 +601,13 @@ ideas = {
 
 				modifier = {
 					factor = 2
-					has_doctrine = superior_firepower
+					has_tech = rt_arcane_cadres
 				}
 			}
 		}
 
 		grand_battleplan_army_spirit = {
-			available = { has_doctrine = grand_battleplan }
+			available = { has_tech = rt_elite_army }
 			ledger = army
 			modifier = {
 				unit_marine_design_cost_factor = -0.5
@@ -629,14 +629,14 @@ ideas = {
 				modifier = {
 					factor = 2
 
-					has_doctrine = grand_battleplan
+					has_tech = rt_elite_army
 				}
 			}
 		}
 
 		mass_assault_army_spirit = {
 			ledger = army
-			available = { has_doctrine = mass_assault }
+			available = { OR = { has_tech = rt_grand_army has_tech = rt_void_swarm } }
 			modifier = {
 				experience_gain_infantry_combat_factor = 0.1
 				unit_infantry_design_cost_factor = -1
@@ -655,7 +655,7 @@ ideas = {
 				modifier = {
 					factor = 2
 
-					has_doctrine = mass_assault				
+					OR = { has_tech = rt_grand_army has_tech = rt_void_swarm }				
 				}
 			}
 		}
@@ -679,7 +679,7 @@ ideas = {
 		living_off_the_land_army_spirit = {
 			ledger = army
 			visible = { has_dlc = "No Compromise, No Surrender" }
-			available = { has_doctrine = mass_assault }
+			available = { OR = { has_tech = rt_grand_army has_tech = rt_void_swarm } }
 			modifier = {
 				out_of_supply_factor = -0.10
 				attrition = -0.10
@@ -692,7 +692,7 @@ ideas = {
 				}
 				modifier = {
 					factor = 2
-					has_doctrine = mounted_infantry
+					has_tech = rt_elite_relentless_pursuit
 				}
 			}
 		}
@@ -707,8 +707,8 @@ ideas = {
 			}
 			available = { 
 				OR = {
-					has_doctrine = new_mobile_warfare
-					has_doctrine = armored_cavalry 
+					has_tech = rt_hextech_warfare
+					has_tech = rt_hextech_rapid_exploitation 
 				}
 			}
 				equipment_bonus = {
@@ -738,7 +738,7 @@ ideas = {
 				}
 				modifier = {
 					factor = 2
-					has_doctrine = armored_cavalry
+					has_tech = rt_hextech_rapid_exploitation
 				}
 			}
 		}	
@@ -754,8 +754,8 @@ ideas = {
 			}
 			available = { 
 				OR = {
-				has_doctrine = new_mobile_warfare 
-				has_doctrine = armored_cavalry_no_lar 
+				has_tech = rt_hextech_warfare 
+				has_tech = rt_hextech_rapid_exploitation 
 				}
 			}
 			
@@ -780,7 +780,7 @@ ideas = {
 				}
 				modifier = {
 					factor = 2
-					has_doctrine = armored_cavalry
+					has_tech = rt_hextech_rapid_exploitation
 				}
 			}
 		}	
@@ -790,9 +790,9 @@ ideas = {
 			visible = { has_dlc = "No Compromise, No Surrender" }
 			available = { 
 				OR = {
-					has_doctrine = mass_assault 
-					has_doctrine = guerilla_war
-					has_doctrine = peoples_war
+					OR = { has_tech = rt_grand_army has_tech = rt_void_swarm } 
+					has_tech = rt_grand_scorched_retreat
+					has_tech = rt_grand_peoples_host
 				}
 			}
 			modifier = {
@@ -808,8 +808,8 @@ ideas = {
 				modifier = {
 					factor = 2
 					OR = {
-					has_doctrine = guerilla_war
-					has_doctrine = peoples_war
+					has_tech = rt_grand_scorched_retreat
+					has_tech = rt_grand_peoples_host
 					}
 				}
 			}
@@ -820,8 +820,8 @@ ideas = {
 			visible = { has_dlc = "No Compromise, No Surrender" }
 			available = { 
 				OR = {
-					has_doctrine = superior_firepower
-					has_doctrine = expeditionary_warfare
+					has_tech = rt_arcane_cadres
+					has_tech = rt_elite_combined_arms
 				}
 			}
 
@@ -837,7 +837,7 @@ ideas = {
 				}
 				modifier = {
 					factor = 2
-					has_doctrine = expeditionary_warfare					
+					has_tech = rt_elite_combined_arms					
 				}
 			}
 		}
@@ -873,8 +873,8 @@ ideas = {
 		static_warfare_spirit = {
 			available = { 
 				OR = {
-					has_doctrine = grand_battleplan	
-					has_doctrine = great_war_infantry
+					has_tech = rt_elite_army	
+					has_tech = rt_grand_hold_every_village
 				}
 			}
 			ledger = army
@@ -897,9 +897,9 @@ ideas = {
 				modifier = {
 					factor = 2
 					OR = {
-					has_doctrine = great_war_infantry
-					has_doctrine = anti_tank_frontline
-					has_doctrine = last_stand
+					has_tech = rt_grand_hold_every_village
+					has_tech = rt_hextech_calibrated_ordnance
+					has_tech = rt_elite_unbreakable_ranks
 					}
 				}
 			}
@@ -908,8 +908,8 @@ ideas = {
 		flexible_organization_spirit = {
 			available = {
 				OR = {
-					has_doctrine = new_mobile_warfare 
-					has_doctrine = infiltration_tactics
+					has_tech = rt_hextech_warfare 
+					has_tech = rt_arcane_mage_spearheads
 				}
 			}
 			ledger = army
@@ -931,16 +931,16 @@ ideas = {
 				modifier = {
 					factor = 2
 					OR = {
-					has_doctrine = mobile_infantry
-					has_doctrine = infiltration_tactics
-					has_doctrine = armored_spearhead
+					has_tech = rt_hextech_crystal_engines
+					has_tech = rt_arcane_mage_spearheads
+					has_tech = rt_hextech_spearhead
 					}
 				}
 			}
 		}
 
 		aggressive_reconnaisance_spirit = {
-			available = { has_doctrine = new_mobile_warfare }		
+			available = { has_tech = rt_hextech_warfare }		
 			ledger = army
 			modifier = {
 				tactic_infantry_charge_preferred_weight_factor = 1
@@ -956,16 +956,16 @@ ideas = {
 				modifier = {
 					factor = 2
 					OR = {
-					has_doctrine = mobile_recon_and_assault
-					has_doctrine = armored_cavalry
-					has_doctrine = assault_infantry
+					has_tech = rt_hextech_warden_networks
+					has_tech = rt_hextech_rapid_exploitation
+					has_tech = rt_grand_human_tide
 					}
 				}
 			}
 		}
 
 		reserve_officers_spirit = {
-			available = { has_doctrine = superior_firepower }			
+			available = { has_tech = rt_arcane_cadres }			
 			ledger = army
 			modifier = {
 				training_time_army_factor = -0.15
@@ -979,16 +979,16 @@ ideas = {
 				modifier = {
 					factor = 2
 					OR = {
-					has_doctrine = defensive_postures
-					has_doctrine = field_engineering
-					has_doctrine = mobile_defense
+					has_tech = rt_elite_fortified_lines
+					has_tech = rt_arcane_runic_wards
+					has_tech = rt_hextech_sentinel_lines
 					}
 				}
 			}
 		}
 
 		victory_or_death_spirit = {
-			available = { has_doctrine = mass_assault }			
+			available = { OR = { has_tech = rt_grand_army has_tech = rt_void_swarm } }			
 			ledger = army
 			modifier = {
 				tactic_human_wave_tactics_preferred_weight_factor = 1
@@ -1003,17 +1003,17 @@ ideas = {
 				modifier = {
 					factor = 2
 					OR = {
-					has_doctrine = large_unit_tactics
-					has_doctrine = grand_assault
-					has_doctrine = last_stand
-					has_doctrine = infiltration_tactics
+					has_tech = rt_grand_mass_mobilization
+					has_tech = rt_grand_war_drums
+					has_tech = rt_elite_unbreakable_ranks
+					has_tech = rt_arcane_mage_spearheads
 					}
 				}
 			}
 		}
 
 		maneuver_warfare_spirit = {
-			available = { has_doctrine = new_mobile_warfare }
+			available = { has_tech = rt_hextech_warfare }
 			modifier = {
 				tactic_unexpected_thrust_preferred_weight_factor = 1
 				army_speed_factor = 0.05
@@ -1030,10 +1030,10 @@ ideas = {
 				modifier = {
 					factor = 2
 					OR = {
-					has_doctrine = mobile_infantry
-					has_doctrine = air_cavalry
-					has_doctrine = mission_type_tactics
-					has_doctrine = self_propelled_support
+					has_tech = rt_hextech_crystal_engines
+					has_tech = rt_hextech_hexdrive_mobility
+					has_tech = rt_elite_officer_schools
+					has_tech = rt_hextech_firepower
 					}
 				}
 
@@ -1043,7 +1043,7 @@ ideas = {
 		smoke_and_fire_spirit = {
 			ledger = army
 			available = { 
-				has_doctrine = superior_firepower
+				has_tech = rt_arcane_cadres
 			}
 			modifier = {
 				tactic_barrage_preferred_weight_factor = 1
@@ -1060,10 +1060,10 @@ ideas = {
 				modifier = {
 					factor = 2
 					OR = {
-						has_doctrine = assault_infantry
-						has_doctrine = flying_batteries
-						has_doctrine = mobile_recon_and_assault
-						has_doctrine = rapid_domination
+						has_tech = rt_grand_human_tide
+						has_tech = rt_grand_field_artillery_parks
+						has_tech = rt_hextech_warden_networks
+						has_tech = rt_elite_decisive_strikes
 					}
 				}
 			}
@@ -1071,7 +1071,7 @@ ideas = {
 
 		logistical_focus_spirit = {
 			ledger = army
-			available = { has_doctrine = grand_battleplan }
+			available = { has_tech = rt_elite_army }
 			modifier = {
 				tactic_planned_attack_preferred_weight_factor = 1
 				supply_consumption_factor = -0.10
@@ -1090,10 +1090,10 @@ ideas = {
 					factor = 2
 					OR = {
 
-					has_doctrine = defensive_postures
-					has_doctrine = fire_concentration
-					has_doctrine = siege_artillery
-					has_doctrine = armored_infantry_support
+					has_tech = rt_elite_fortified_lines
+					has_tech = rt_arcane_spellfire_barrages
+					has_tech = rt_grand_massed_barrages
+					has_tech = rt_hextech_mechanized_assault
 					}
 				}
 			}
@@ -1101,7 +1101,7 @@ ideas = {
 
 		operational_reserve_spirit = {
 			ledger = army
-			available = { has_doctrine = mass_assault }
+			available = { OR = { has_tech = rt_grand_army has_tech = rt_void_swarm } }
 			modifier = {
 				tactic_relentless_assault_preferred_weight_factor = 1
 				army_strength_factor = 0.1
@@ -1117,10 +1117,10 @@ ideas = {
 				modifier = {
 					factor = 2
 					OR = {
-					has_doctrine = large_unit_tactics
-					has_doctrine = streamlined_deployment
-					has_doctrine = deep_battle
-					has_doctrine = grand_assault
+					has_tech = rt_grand_mass_mobilization
+					has_tech = rt_hextech_field_workshops
+					has_tech = rt_hextech_deep_strike
+					has_tech = rt_grand_war_drums
 					}
 				}
 			}
@@ -1130,8 +1130,8 @@ ideas = {
 			visible = { has_dlc = "No Compromise, No Surrender" }
 			available = { 
 				OR = { 
-					has_doctrine = superior_firepower
-					has_doctrine = tank_destroyer_force
+					has_tech = rt_arcane_cadres
+					has_tech = rt_hextech_calibrated_ordnance
 				}
 			}
 			
@@ -1154,7 +1154,7 @@ ideas = {
 				}
 				modifier = {
 					factor = 2
-					has_doctrine = tank_destroyer_force
+					has_tech = rt_hextech_calibrated_ordnance
 				}
 			}
 		}
@@ -1164,8 +1164,8 @@ ideas = {
 			visible = { has_dlc = "No Compromise, No Surrender" }
 			available = {
 				OR = {
-					has_doctrine = superior_firepower 
-					has_doctrine = self_propelled_support
+					has_tech = rt_arcane_cadres 
+					has_tech = rt_hextech_firepower
 				}
 			}
 			
@@ -1210,7 +1210,7 @@ ideas = {
 				}
 				modifier = {
 					factor = 2
-					has_doctrine = self_propelled_support
+					has_tech = rt_hextech_firepower
 				}
 			}
 		}
@@ -1220,8 +1220,8 @@ ideas = {
 			visible = { has_dlc = "No Compromise, No Surrender" }
 			available = { 
 				OR = {
-				has_doctrine = superior_firepower
-				has_doctrine = flying_batteries
+				has_tech = rt_arcane_cadres
+				has_tech = rt_grand_field_artillery_parks
 				}
 			}
 				
@@ -1278,7 +1278,7 @@ ideas = {
 				}
 				modifier = {
 					factor = 2
-					has_doctrine = flying_batteries
+					has_tech = rt_grand_field_artillery_parks
 				}
 			}
 		}
@@ -1286,7 +1286,7 @@ ideas = {
 		quick_improvisation_spirit = {
 			ledger = army
 			available = {
-				has_doctrine = new_mobile_warfare
+				has_tech = rt_hextech_warfare
 			}
 			modifier = {
 				command_abilities_cost_factor = -0.20
@@ -1307,9 +1307,9 @@ ideas = {
 				modifier = {
 					factor = 2.0
 					OR = { 
-						has_doctrine = mission_type_tactics
-						has_doctrine = rapid_domination
-						has_doctrine = mobile_defense			
+						has_tech = rt_elite_officer_schools
+						has_tech = rt_elite_decisive_strikes
+						has_tech = rt_hextech_sentinel_lines			
 					}
 				}
 			}

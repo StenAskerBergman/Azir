@@ -1,0 +1,49 @@
+# Runeterra land doctrines: assign each country the doctrine tree its AI researches.
+# Read by the rt_doctrine_ai_* scripted triggers (common/scripted_triggers/rt_land_doctrine_triggers.txt).
+# Countries not listed here get no flag and follow the Grand Army tree.
+
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					OR = {
+						original_tag = PLT
+						original_tag = ZAU
+						original_tag = BLG
+					}
+				}
+				set_country_flag = rt_doctrine_ai_hextech
+			}
+			every_country = {
+				limit = {
+					OR = {
+						original_tag = ION
+						original_tag = XER
+						original_tag = MRE
+						original_tag = ICA
+						original_tag = IXT
+					}
+				}
+				set_country_flag = rt_doctrine_ai_arcane
+			}
+			every_country = {
+				limit = {
+					OR = {
+						original_tag = SHU
+						original_tag = TAR
+						original_tag = DEM
+						original_tag = NAZ
+					}
+				}
+				set_country_flag = rt_doctrine_ai_elite
+			}
+			every_country = {
+				limit = {
+					original_tag = VOI
+				}
+				set_country_flag = rt_doctrine_ai_void
+			}
+		}
+	}
+}

@@ -1,0 +1,34 @@
+# Runeterra land doctrines: which tree the AI researches (common/technologies/rt_land_doctrine.txt).
+# Flags are set once at startup by common/on_actions/rt_land_doctrine_on_actions.txt.
+# A country with no flag (for example one released later) follows the Grand Army tree.
+
+rt_doctrine_ai_elite = {
+	has_country_flag = rt_doctrine_ai_elite
+}
+
+rt_doctrine_ai_hextech = {
+	has_country_flag = rt_doctrine_ai_hextech
+}
+
+rt_doctrine_ai_arcane = {
+	has_country_flag = rt_doctrine_ai_arcane
+}
+
+rt_doctrine_ai_void = {
+	has_country_flag = rt_doctrine_ai_void
+	original_tag = VOI
+}
+
+rt_doctrine_ai_grand = {
+	OR = {
+		has_country_flag = rt_doctrine_ai_grand
+		NOT = {
+			OR = {
+				has_country_flag = rt_doctrine_ai_elite
+				has_country_flag = rt_doctrine_ai_hextech
+				has_country_flag = rt_doctrine_ai_arcane
+				has_country_flag = rt_doctrine_ai_void
+			}
+		}
+	}
+}

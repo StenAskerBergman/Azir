@@ -1,0 +1,2746 @@
+# Runeterra land doctrines: research-tab doctrine trees (layout pattern after Old World Blues).
+# Generated table: five trees, roots mutually exclusive, two exclusive branch choices per tree.
+# AI picks its tree through the rt_doctrine_ai_* scripted triggers (common/scripted_triggers/rt_land_doctrine_triggers.txt).
+
+technologies = {
+
+	### ELITE ARMY ###
+
+	# Elite Army
+	rt_elite_army = {
+		XOR = { rt_grand_army rt_hextech_warfare rt_arcane_cadres rt_void_swarm }
+
+		enable_tactic = tactic_planned_attack
+		enable_tactic = tactic_elastic_defense
+		planning_speed = 0.10
+		category_army = {
+			max_organisation = 5
+		}
+
+		path = {
+			leads_to_tech = rt_elite_officer_schools
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 1 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_elite_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_elite = yes }
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					is_researching_technology = rt_grand_army
+					is_researching_technology = rt_hextech_warfare
+					is_researching_technology = rt_arcane_cadres
+					is_researching_technology = rt_void_swarm
+				}
+			}
+		}
+	}
+
+	# Officer Schools
+	rt_elite_officer_schools = {
+
+		experience_loss_factor = -0.10
+		category_army = {
+			defense = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_elite_drilled_formations
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 3 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_elite_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_elite = yes }
+			}
+		}
+	}
+
+	# Drilled Formations
+	rt_elite_drilled_formations = {
+
+		army_org_factor = 0.05
+		category_all_infantry = {
+			breakthrough = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_elite_champion_vanguard
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = rt_elite_fortified_lines
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 5 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_elite_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_elite = yes }
+			}
+		}
+	}
+
+	# Champion Vanguard
+	rt_elite_champion_vanguard = {
+		XOR = { rt_elite_fortified_lines }
+
+		enable_tactic = tactic_breakthrough
+		category_front_line = {
+			soft_attack = 0.05
+			breakthrough = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_elite_decisive_strikes
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 7 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_elite_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_elite = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_elite_fortified_lines
+			}
+		}
+	}
+
+	# Decisive Strikes
+	rt_elite_decisive_strikes = {
+
+		max_planning = 0.05
+		category_army = {
+			soft_attack = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_elite_relentless_pursuit
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 9 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_elite_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_elite = yes }
+			}
+		}
+	}
+
+	# Relentless Pursuit
+	rt_elite_relentless_pursuit = {
+
+		org_loss_when_moving = -0.10
+		category_army = {
+			maximum_speed = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_elite_veteran_cadres
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 11 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_elite_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_elite = yes }
+			}
+		}
+	}
+
+	# Fortified Lines
+	rt_elite_fortified_lines = {
+		XOR = { rt_elite_champion_vanguard }
+
+		dig_in_speed_factor = 0.25
+		max_dig_in = 2
+		category_army = {
+			defense = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_elite_layered_defense
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 7 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_elite_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_elite = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_elite_champion_vanguard
+			}
+		}
+	}
+
+	# Layered Defence
+	rt_elite_layered_defense = {
+
+		enable_tactic = tactic_tactical_withdrawal
+		land_reinforce_rate = 0.02
+		category_front_line = {
+			defense = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_elite_unbreakable_ranks
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 9 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_elite_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_elite = yes }
+			}
+		}
+	}
+
+	# Unbreakable Ranks
+	rt_elite_unbreakable_ranks = {
+
+		army_morale_factor = 0.05
+		category_army = {
+			max_organisation = 5
+		}
+
+		path = {
+			leads_to_tech = rt_elite_veteran_cadres
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 11 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_elite_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_elite = yes }
+			}
+		}
+	}
+
+	# Veteran Cadres
+	rt_elite_veteran_cadres = {
+
+		experience_gain_army_factor = 0.10
+		category_army = {
+			max_organisation = 5
+		}
+
+		path = {
+			leads_to_tech = rt_elite_special_detachments
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = rt_elite_combined_arms
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 13 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_elite_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_elite = yes }
+			}
+		}
+	}
+
+	# Special Detachments
+	rt_elite_special_detachments = {
+		XOR = { rt_elite_combined_arms }
+
+		category_special_forces = {
+			soft_attack = 0.10
+			defense = 0.10
+		}
+
+		path = {
+			leads_to_tech = rt_elite_legendary_companies
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 15 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_elite_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_elite = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_elite_combined_arms
+			}
+		}
+	}
+
+	# Legendary Companies
+	rt_elite_legendary_companies = {
+
+		category_special_forces = {
+			max_organisation = 10
+			breakthrough = 0.10
+		}
+
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 17 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_elite_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_elite = yes }
+			}
+		}
+	}
+
+	# Combined Arms
+	rt_elite_combined_arms = {
+		XOR = { rt_elite_special_detachments }
+
+		category_support_battalions = {
+			max_organisation = 10
+		}
+		category_artillery = {
+			soft_attack = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_elite_integrated_command
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 15 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_elite_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_elite = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_elite_special_detachments
+			}
+		}
+	}
+
+	# Integrated Command
+	rt_elite_integrated_command = {
+
+		planning_speed = 0.15
+		coordination_bonus = 0.05
+
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 17 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_elite_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_elite = yes }
+			}
+		}
+	}
+
+	### GRAND ARMY ###
+
+	# Grand Army
+	rt_grand_army = {
+		XOR = { rt_elite_army rt_hextech_warfare rt_arcane_cadres rt_void_swarm }
+
+		enable_tactic = tactic_human_wave_tactics
+		enable_tactic = tactic_relentless_assault
+		conscription_factor = 0.05
+		category_light_infantry = {
+			defense = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_grand_levy_system
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 1 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_grand_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_grand = yes }
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					is_researching_technology = rt_elite_army
+					is_researching_technology = rt_hextech_warfare
+					is_researching_technology = rt_arcane_cadres
+					is_researching_technology = rt_void_swarm
+				}
+			}
+		}
+	}
+
+	# Levy System
+	rt_grand_levy_system = {
+
+		training_time_factor = -0.10
+		land_reinforce_rate = 0.02
+
+		path = {
+			leads_to_tech = rt_grand_mass_mobilization
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 3 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_grand_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_grand = yes }
+			}
+		}
+	}
+
+	# Mass Mobilisation
+	rt_grand_mass_mobilization = {
+
+		conscription_factor = 0.05
+		category_light_infantry = {
+			max_organisation = 5
+		}
+
+		path = {
+			leads_to_tech = rt_grand_human_tide
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = rt_grand_defense_in_depth
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 5 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_grand_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_grand = yes }
+			}
+		}
+	}
+
+	# Human Tide
+	rt_grand_human_tide = {
+		XOR = { rt_grand_defense_in_depth }
+
+		enable_tactic = tactic_infantry_charge
+		category_light_infantry = {
+			soft_attack = 0.05
+			breakthrough = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_grand_war_drums
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 7 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_grand_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_grand = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_grand_defense_in_depth
+			}
+		}
+	}
+
+	# War Drums
+	rt_grand_war_drums = {
+
+		army_morale_factor = 0.05
+		category_army = {
+			breakthrough = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_grand_overwhelming_numbers
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 9 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_grand_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_grand = yes }
+			}
+		}
+	}
+
+	# Overwhelming Numbers
+	rt_grand_overwhelming_numbers = {
+
+		supply_consumption_factor = -0.05
+		category_light_infantry = {
+			max_organisation = 5
+		}
+
+		path = {
+			leads_to_tech = rt_grand_endless_reserves
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 11 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_grand_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_grand = yes }
+			}
+		}
+	}
+
+	# Defence in Depth
+	rt_grand_defense_in_depth = {
+		XOR = { rt_grand_human_tide }
+
+		enable_tactic = tactic_elastic_defense
+		dig_in_speed_factor = 0.20
+		category_light_infantry = {
+			defense = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_grand_hold_every_village
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 7 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_grand_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_grand = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_grand_human_tide
+			}
+		}
+	}
+
+	# Hold Every Village
+	rt_grand_hold_every_village = {
+
+		attrition = -0.05
+		max_dig_in = 2
+
+		path = {
+			leads_to_tech = rt_grand_scorched_retreat
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 9 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_grand_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_grand = yes }
+			}
+		}
+	}
+
+	# Scorched Retreat
+	rt_grand_scorched_retreat = {
+
+		enable_tactic = tactic_delay
+		org_loss_when_moving = -0.10
+
+		path = {
+			leads_to_tech = rt_grand_endless_reserves
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 11 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_grand_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_grand = yes }
+			}
+		}
+	}
+
+	# Endless Reserves
+	rt_grand_endless_reserves = {
+
+		land_reinforce_rate = 0.04
+		conscription_factor = 0.05
+
+		path = {
+			leads_to_tech = rt_grand_field_artillery_parks
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = rt_grand_militia_traditions
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 13 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_grand_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_grand = yes }
+			}
+		}
+	}
+
+	# Field Artillery Parks
+	rt_grand_field_artillery_parks = {
+		XOR = { rt_grand_militia_traditions }
+
+		enable_tactic = tactic_overwhelming_fire
+		category_line_artillery = {
+			soft_attack = 0.10
+		}
+
+		path = {
+			leads_to_tech = rt_grand_massed_barrages
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 15 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_grand_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_grand = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_grand_militia_traditions
+			}
+		}
+	}
+
+	# Massed Barrages
+	rt_grand_massed_barrages = {
+
+		enable_tactic = tactic_barrage
+		category_artillery = {
+			soft_attack = 0.10
+		}
+
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 17 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_grand_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_grand = yes }
+			}
+		}
+	}
+
+	# Militia Traditions
+	rt_grand_militia_traditions = {
+		XOR = { rt_grand_field_artillery_parks }
+
+		enable_tactic = tactic_guerrilla_tactics
+		category_militia = {
+			defense = 0.10
+		}
+
+		path = {
+			leads_to_tech = rt_grand_peoples_host
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 15 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_grand_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_grand = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_grand_field_artillery_parks
+			}
+		}
+	}
+
+	# The People's Host
+	rt_grand_peoples_host = {
+
+		no_supply_grace = 24
+		army_org_factor = 0.05
+
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 17 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_grand_army
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_grand = yes }
+			}
+		}
+	}
+
+	### HEXTECH WARFARE ###
+
+	# Hextech Warfare
+	rt_hextech_warfare = {
+		XOR = { rt_elite_army rt_grand_army rt_arcane_cadres rt_void_swarm }
+
+		enable_tactic = tactic_blitz
+		enable_tactic = tactic_unexpected_thrust
+		army_speed_factor = 0.05
+		category_all_armor = {
+			breakthrough = 0.10
+		}
+
+		path = {
+			leads_to_tech = rt_hextech_crystal_engines
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 1 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_hextech_warfare
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_hextech = yes }
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					is_researching_technology = rt_elite_army
+					is_researching_technology = rt_grand_army
+					is_researching_technology = rt_arcane_cadres
+					is_researching_technology = rt_void_swarm
+				}
+			}
+		}
+	}
+
+	# Crystal Engines
+	rt_hextech_crystal_engines = {
+
+		army_fuel_consumption_factor = -0.10
+		category_vehicle_infantry = {
+			maximum_speed = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_hextech_field_workshops
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 3 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_hextech_warfare
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_hextech = yes }
+			}
+		}
+	}
+
+	# Field Workshops
+	rt_hextech_field_workshops = {
+
+		category_all_armor = {
+			reliability = 0.05
+		}
+		category_support_battalions = {
+			max_organisation = 5
+		}
+
+		path = {
+			leads_to_tech = rt_hextech_spearhead
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = rt_hextech_firepower
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 5 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_hextech_warfare
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_hextech = yes }
+			}
+		}
+	}
+
+	# Hextech Spearhead
+	rt_hextech_spearhead = {
+		XOR = { rt_hextech_firepower }
+
+		enable_tactic = tactic_breakthrough
+		category_tanks = {
+			breakthrough = 0.10
+		}
+
+		path = {
+			leads_to_tech = rt_hextech_rapid_exploitation
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 7 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_hextech_warfare
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_hextech = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_hextech_firepower
+			}
+		}
+	}
+
+	# Rapid Exploitation
+	rt_hextech_rapid_exploitation = {
+
+		enable_tactic = tactic_masterful_blitz
+		org_loss_when_moving = -0.10
+
+		path = {
+			leads_to_tech = rt_hextech_deep_strike
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 9 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_hextech_warfare
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_hextech = yes }
+			}
+		}
+	}
+
+	# Deep Strike
+	rt_hextech_deep_strike = {
+
+		planning_speed = 0.10
+		category_all_armor = {
+			maximum_speed = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_hextech_combined_engineering
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 11 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_hextech_warfare
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_hextech = yes }
+			}
+		}
+	}
+
+	# Hextech Firepower
+	rt_hextech_firepower = {
+		XOR = { rt_hextech_spearhead }
+
+		enable_tactic = tactic_overwhelming_fire
+		category_artillery = {
+			soft_attack = 0.10
+		}
+
+		path = {
+			leads_to_tech = rt_hextech_calibrated_ordnance
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 7 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_hextech_warfare
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_hextech = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_hextech_spearhead
+			}
+		}
+	}
+
+	# Calibrated Ordnance
+	rt_hextech_calibrated_ordnance = {
+
+		enable_tactic = tactic_barrage
+		category_anti_tank = {
+			hard_attack = 0.10
+		}
+
+		path = {
+			leads_to_tech = rt_hextech_suppressive_volleys
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 9 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_hextech_warfare
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_hextech = yes }
+			}
+		}
+	}
+
+	# Suppressive Volleys
+	rt_hextech_suppressive_volleys = {
+
+		max_planning = 0.05
+		category_front_line = {
+			soft_attack = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_hextech_combined_engineering
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 11 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_hextech_warfare
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_hextech = yes }
+			}
+		}
+	}
+
+	# Combined Engineering
+	rt_hextech_combined_engineering = {
+
+		army_fuel_consumption_factor = -0.10
+		category_army = {
+			max_organisation = 5
+		}
+
+		path = {
+			leads_to_tech = rt_hextech_mechanized_assault
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = rt_hextech_sentinel_lines
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 13 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_hextech_warfare
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_hextech = yes }
+			}
+		}
+	}
+
+	# Mechanised Assault
+	rt_hextech_mechanized_assault = {
+		XOR = { rt_hextech_sentinel_lines }
+
+		category_vehicle_infantry = {
+			soft_attack = 0.10
+			breakthrough = 0.10
+		}
+
+		path = {
+			leads_to_tech = rt_hextech_hexdrive_mobility
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 15 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_hextech_warfare
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_hextech = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_hextech_sentinel_lines
+			}
+		}
+	}
+
+	# Hexdrive Mobility
+	rt_hextech_hexdrive_mobility = {
+
+		army_speed_factor = 0.05
+		category_all_armor = {
+			max_organisation = 5
+		}
+
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 17 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_hextech_warfare
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_hextech = yes }
+			}
+		}
+	}
+
+	# Sentinel Lines
+	rt_hextech_sentinel_lines = {
+		XOR = { rt_hextech_mechanized_assault }
+
+		enable_tactic = tactic_elastic_defense
+		category_front_line = {
+			defense = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_hextech_warden_networks
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 15 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_hextech_warfare
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_hextech = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_hextech_mechanized_assault
+			}
+		}
+	}
+
+	# Warden Networks
+	rt_hextech_warden_networks = {
+
+		planning_speed = 0.10
+		recon_factor = 0.10
+
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 17 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_hextech_warfare
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_hextech = yes }
+			}
+		}
+	}
+
+	### ARCANE CADRES ###
+
+	# Arcane Cadres
+	rt_arcane_cadres = {
+		XOR = { rt_elite_army rt_grand_army rt_hextech_warfare rt_void_swarm }
+
+		enable_tactic = tactic_overwhelming_fire
+		enable_tactic = tactic_barrage
+		category_support_battalions = {
+			soft_attack = 0.10
+		}
+		category_artillery = {
+			soft_attack = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_arcane_battlemage_training
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 1 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_arcane_cadres
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_arcane = yes }
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					is_researching_technology = rt_elite_army
+					is_researching_technology = rt_grand_army
+					is_researching_technology = rt_hextech_warfare
+					is_researching_technology = rt_void_swarm
+				}
+			}
+		}
+	}
+
+	# Battle-Mage Training
+	rt_arcane_battlemage_training = {
+
+		army_org_factor = 0.05
+		category_divisional_support_battalions = {
+			max_organisation = 5
+		}
+
+		path = {
+			leads_to_tech = rt_arcane_runic_wards
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 3 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_arcane_cadres
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_arcane = yes }
+			}
+		}
+	}
+
+	# Runic Wards
+	rt_arcane_runic_wards = {
+
+		attrition = -0.05
+		category_army = {
+			defense = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_arcane_spellfire_barrages
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = rt_arcane_warding_circles
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 5 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_arcane_cadres
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_arcane = yes }
+			}
+		}
+	}
+
+	# Spellfire Barrages
+	rt_arcane_spellfire_barrages = {
+		XOR = { rt_arcane_warding_circles }
+
+		enable_tactic = tactic_planned_attack
+		category_artillery = {
+			soft_attack = 0.10
+		}
+
+		path = {
+			leads_to_tech = rt_arcane_elemental_breaches
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 7 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_arcane_cadres
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_arcane = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_arcane_warding_circles
+			}
+		}
+	}
+
+	# Elemental Breaches
+	rt_arcane_elemental_breaches = {
+
+		category_front_line = {
+			breakthrough = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_arcane_mage_spearheads
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 9 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_arcane_cadres
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_arcane = yes }
+			}
+		}
+	}
+
+	# Mage Spearheads
+	rt_arcane_mage_spearheads = {
+
+		max_planning = 0.05
+		category_light_infantry = {
+			soft_attack = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_arcane_cabal_command
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 11 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_arcane_cadres
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_arcane = yes }
+			}
+		}
+	}
+
+	# Warding Circles
+	rt_arcane_warding_circles = {
+		XOR = { rt_arcane_spellfire_barrages }
+
+		enable_tactic = tactic_elastic_defense
+		category_front_line = {
+			defense = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_arcane_scrying_networks
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 7 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_arcane_cadres
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_arcane = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_arcane_spellfire_barrages
+			}
+		}
+	}
+
+	# Scrying Networks
+	rt_arcane_scrying_networks = {
+
+		planning_speed = 0.10
+		recon_factor = 0.10
+
+		path = {
+			leads_to_tech = rt_arcane_healing_rites
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 9 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_arcane_cadres
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_arcane = yes }
+			}
+		}
+	}
+
+	# Healing Rites
+	rt_arcane_healing_rites = {
+
+		land_reinforce_rate = 0.02
+		experience_loss_factor = -0.10
+
+		path = {
+			leads_to_tech = rt_arcane_cabal_command
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 11 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_arcane_cadres
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_arcane = yes }
+			}
+		}
+	}
+
+	# Cabal Command
+	rt_arcane_cabal_command = {
+
+		army_morale_factor = 0.05
+		category_support_battalions = {
+			max_organisation = 10
+		}
+
+		path = {
+			leads_to_tech = rt_arcane_storm_callers
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = rt_arcane_spirit_pacts
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 13 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_arcane_cadres
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_arcane = yes }
+			}
+		}
+	}
+
+	# Storm Callers
+	rt_arcane_storm_callers = {
+		XOR = { rt_arcane_spirit_pacts }
+
+		enable_tactic = tactic_tactical_withdrawal
+		category_artillery = {
+			hard_attack = 0.10
+			soft_attack = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_arcane_cataclysm_rites
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 15 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_arcane_cadres
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_arcane = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_arcane_spirit_pacts
+			}
+		}
+	}
+
+	# Cataclysm Rites
+	rt_arcane_cataclysm_rites = {
+
+		category_army = {
+			soft_attack = 0.05
+		}
+
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 17 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_arcane_cadres
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_arcane = yes }
+			}
+		}
+	}
+
+	# Spirit Pacts
+	rt_arcane_spirit_pacts = {
+		XOR = { rt_arcane_storm_callers }
+
+		org_loss_when_moving = -0.10
+		category_light_infantry = {
+			defense = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_arcane_ascendant_magi
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 15 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_arcane_cadres
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_arcane = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_arcane_storm_callers
+			}
+		}
+	}
+
+	# Ascendant Magi
+	rt_arcane_ascendant_magi = {
+
+		army_morale_factor = 0.05
+		category_army = {
+			max_organisation = 5
+		}
+
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 17 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_arcane_cadres
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_arcane = yes }
+			}
+		}
+	}
+
+	### VOID SWARM ###
+
+	# Void Swarm
+	rt_void_swarm = {
+		XOR = { rt_elite_army rt_grand_army rt_hextech_warfare rt_arcane_cadres }
+		allow_branch = {
+			original_tag = VOI
+		}
+
+		enable_tactic = tactic_human_wave_tactics
+		enable_tactic = tactic_relentless_assault
+		supply_consumption_factor = -0.10
+		category_light_infantry = {
+			soft_attack = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_void_hive_instinct
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 1 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_void_swarm
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_void = yes }
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					is_researching_technology = rt_elite_army
+					is_researching_technology = rt_grand_army
+					is_researching_technology = rt_hextech_warfare
+					is_researching_technology = rt_arcane_cadres
+				}
+			}
+		}
+	}
+
+	# Hive Instinct
+	rt_void_hive_instinct = {
+
+		army_morale_factor = 0.05
+		attrition = -0.10
+
+		path = {
+			leads_to_tech = rt_void_endless_brood
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 3 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_void_swarm
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_void = yes }
+			}
+		}
+	}
+
+	# Endless Brood
+	rt_void_endless_brood = {
+
+		land_reinforce_rate = 0.03
+		training_time_factor = -0.10
+
+		path = {
+			leads_to_tech = rt_void_devouring_tide
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = rt_void_living_bulwarks
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 5 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_void_swarm
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_void = yes }
+			}
+		}
+	}
+
+	# Devouring Tide
+	rt_void_devouring_tide = {
+		XOR = { rt_void_living_bulwarks }
+
+		enable_tactic = tactic_infantry_charge
+		category_light_infantry = {
+			breakthrough = 0.10
+		}
+
+		path = {
+			leads_to_tech = rt_void_burrowing_assault
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 7 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_void_swarm
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_void = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_void_living_bulwarks
+			}
+		}
+	}
+
+	# Burrowing Assault
+	rt_void_burrowing_assault = {
+
+		org_loss_when_moving = -0.10
+		category_recon = {
+			soft_attack = 0.10
+		}
+
+		path = {
+			leads_to_tech = rt_void_feeding_frenzy
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 9 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_void_swarm
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_void = yes }
+			}
+		}
+	}
+
+	# Feeding Frenzy
+	rt_void_feeding_frenzy = {
+
+		category_front_line = {
+			soft_attack = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_void_hive_mind
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 11 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_void_swarm
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_void = yes }
+			}
+		}
+	}
+
+	# Living Bulwarks
+	rt_void_living_bulwarks = {
+		XOR = { rt_void_devouring_tide }
+
+		enable_tactic = tactic_elastic_defense
+		category_front_line = {
+			defense = 0.05
+		}
+
+		path = {
+			leads_to_tech = rt_void_carapace_hardening
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 7 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_void_swarm
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_void = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_void_devouring_tide
+			}
+		}
+	}
+
+	# Carapace Hardening
+	rt_void_carapace_hardening = {
+
+		category_army = {
+			max_organisation = 5
+		}
+
+		path = {
+			leads_to_tech = rt_void_rift_entrenchment
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 9 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_void_swarm
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_void = yes }
+			}
+		}
+	}
+
+	# Rift Entrenchment
+	rt_void_rift_entrenchment = {
+
+		dig_in_speed_factor = 0.25
+		max_dig_in = 2
+
+		path = {
+			leads_to_tech = rt_void_hive_mind
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 11 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_void_swarm
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_void = yes }
+			}
+		}
+	}
+
+	# Hive Mind
+	rt_void_hive_mind = {
+
+		planning_speed = 0.15
+		experience_loss_factor = -0.10
+
+		path = {
+			leads_to_tech = rt_void_heralds_of_ruin
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = rt_void_terror_of_the_abyss
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 0 y = 13 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_void_swarm
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_void = yes }
+			}
+		}
+	}
+
+	# Heralds of Ruin
+	rt_void_heralds_of_ruin = {
+		XOR = { rt_void_terror_of_the_abyss }
+
+		enable_tactic = tactic_overwhelming_fire
+		category_artillery = {
+			soft_attack = 0.10
+		}
+
+		path = {
+			leads_to_tech = rt_void_unmaking
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 15 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_void_swarm
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_void = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_void_terror_of_the_abyss
+			}
+		}
+	}
+
+	# The Unmaking
+	rt_void_unmaking = {
+
+		category_army = {
+			breakthrough = 0.05
+		}
+
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = -2 y = 17 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_void_swarm
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_void = yes }
+			}
+		}
+	}
+
+	# Terror of the Abyss
+	rt_void_terror_of_the_abyss = {
+		XOR = { rt_void_heralds_of_ruin }
+
+		army_morale_factor = 0.05
+		category_light_infantry = {
+			defense = 0.10
+		}
+
+		path = {
+			leads_to_tech = rt_void_inexhaustible
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 15 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_void_swarm
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_void = yes }
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = rt_void_heralds_of_ruin
+			}
+		}
+	}
+
+	# Inexhaustible
+	rt_void_inexhaustible = {
+
+		conscription_factor = 0.05
+		land_reinforce_rate = 0.02
+
+
+		research_cost = 3.0
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.5
+
+		folder = {
+			name = rt_land_doctrine_folder
+			position = { x = 2 y = 17 }
+		}
+
+		categories = {
+			land_doctrine
+			rt_cat_void_swarm
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { rt_doctrine_ai_void = yes }
+			}
+		}
+	}
+}
