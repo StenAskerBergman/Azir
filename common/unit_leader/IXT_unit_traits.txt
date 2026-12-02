@@ -1,0 +1,229 @@
+leader_traits = {
+
+	#################################################################
+	# IXTAL UNIQUE ELEMENTAL CORPS COMMANDER TRAITS (IXT ONLY)
+	#################################################################
+
+	IXT_trait_earthshaper = {
+		type = corps_commander
+		trait_type = assignable_trait
+
+		allowed = {
+			FROM = { original_tag = IXT }
+		}
+
+		gain_xp = {
+			OR = {
+				has_combat_modifier = fort_attack
+				dig_in > 5
+				is_fighting_in_terrain = hills
+				is_fighting_in_terrain = mountain
+			}
+		}
+
+		cost = 500
+
+		modifier = {
+			dig_in_speed_factor = 0.15
+			max_dig_in = 4
+			fort = {
+				attack = 0.15
+			}
+			hills = {
+				defence = 0.10
+			}
+			mountain = {
+				defence = 0.10
+			}
+		}
+
+		defense_skill = 1
+
+		slot = high_command
+		specialist_advisor_trait = IXT_hc_earth_1
+		expert_advisor_trait = IXT_hc_earth_2
+		genius_advisor_trait = IXT_hc_earth_3
+
+		ai_will_do = {
+			factor = 2
+		}
+
+		new_commander_weight = {
+			factor = 1
+		}
+
+		gui_row = 15
+	}
+
+	IXT_trait_tideweaver = {
+		type = corps_commander
+		trait_type = assignable_trait
+
+		allowed = {
+			FROM = { original_tag = IXT }
+		}
+
+		gain_xp = {
+			OR = {
+				has_combat_modifier = river_crossing
+				is_fighting_in_terrain = marsh
+			}
+		}
+
+		cost = 500
+
+		modifier = {
+			river = {
+				attack = 0.10
+				movement = 0.15
+			}
+			marsh = {
+				movement = 0.10
+				defence = 0.05
+			}
+			supply_consumption_factor = -0.10
+			org_loss_when_moving = -0.15
+		}
+
+		logistics_skill = 1
+
+		slot = high_command
+		specialist_advisor_trait = IXT_hc_water_1
+		expert_advisor_trait = IXT_hc_water_2
+		genius_advisor_trait = IXT_hc_water_3
+
+		ai_will_do = {
+			factor = 2
+		}
+
+		new_commander_weight = {
+			factor = 1
+		}
+
+		gui_row = 16
+	}
+
+	IXT_trait_canopy_warden = {
+		type = corps_commander
+		trait_type = assignable_trait
+
+		allowed = {
+			FROM = { original_tag = IXT }
+		}
+
+		gain_xp = {
+			OR = {
+				is_fighting_in_terrain = jungle
+				is_fighting_in_terrain = forest
+			}
+		}
+
+		cost = 500
+
+		modifier = {
+			jungle = {
+				attack = 0.12
+				defence = 0.12
+				movement = 0.15
+			}
+			forest = {
+				attack = 0.08
+				defence = 0.08
+			}
+			recon_factor = 0.15
+			cas_damage_reduction = 0.15
+		}
+
+		planning_skill = 1
+
+		slot = high_command
+		specialist_advisor_trait = IXT_hc_flora_1
+		expert_advisor_trait = IXT_hc_flora_2
+		genius_advisor_trait = IXT_hc_flora_3
+
+		ai_will_do = {
+			factor = 2
+		}
+
+		new_commander_weight = {
+			factor = 1
+		}
+
+		gui_row = 17
+	}
+
+	IXT_trait_flame_axiomatist = {
+		type = corps_commander
+		trait_type = assignable_trait
+
+		allowed = {
+			FROM = { original_tag = IXT }
+		}
+
+		gain_xp = {
+			check_variable = { num_battle_plans > 0 }
+		}
+
+		cost = 500
+
+		modifier = {
+			army_infantry_attack_factor = 0.08
+			breakthrough_factor = 0.12
+			army_morale_factor = 0.10
+			land_reinforce_rate = 0.03
+		}
+
+		attack_skill = 1
+
+		slot = high_command
+		specialist_advisor_trait = IXT_hc_fire_1
+		expert_advisor_trait = IXT_hc_fire_2
+		genius_advisor_trait = IXT_hc_fire_3
+
+		ai_will_do = {
+			factor = 2
+		}
+
+		new_commander_weight = {
+			factor = 1
+		}
+
+		gui_row = 18
+	}
+
+	#################################################################
+	# IXTAL UNIQUE ELEMENTAL FIELD MARSHAL TRAIT (IXT ONLY)
+	#################################################################
+
+	IXT_trait_yun_tal_elementalist = {
+		type = field_marshal
+		trait_type = assignable_trait
+
+		allowed = {
+			FROM = { original_tag = IXT }
+		}
+
+		gain_xp = {
+			always = no
+		}
+
+		cost = 1000
+
+		field_marshal_modifier = {
+			terrain_penalty_reduction = 0.15
+			supply_consumption_factor = -0.08
+			planning_speed = 0.15
+			org_loss_when_moving = -0.10
+		}
+
+		ai_will_do = {
+			factor = 2
+		}
+
+		new_commander_weight = {
+			factor = 0
+		}
+
+		gui_row = 9
+	}
+}

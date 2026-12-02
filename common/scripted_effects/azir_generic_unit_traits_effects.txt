@@ -1,0 +1,248 @@
+# Reusable country-scope scripted effects for generic unit-leader trait safeguards.
+# Call from focus completion_reward, decisions, or events to:
+#   - Set country flags that stop flawed generic traits from rolling on newly recruited commanders
+#   - Remove those flaws from existing army leaders (`rt_enforce_*` / `rt_apply_*`)
+#   - Or swap those flaws into their trained positive counterparts (`rt_retrain_*`)
+
+##################################
+# Prevent + Remove (Per-Precaution)
+##################################
+
+rt_enforce_officer_temperance = {
+	set_country_flag = rt_officer_temperance_standards
+	custom_effect_tooltip = rt_officer_temperance_standards_tt
+	every_army_leader = {
+		limit = { has_trait = rt_drunkard }
+		remove_unit_leader_trait = rt_drunkard
+	}
+}
+
+rt_enforce_officer_literacy = {
+	set_country_flag = rt_officer_literacy_standards
+	custom_effect_tooltip = rt_officer_literacy_standards_tt
+	every_army_leader = {
+		limit = { has_trait = rt_illiterate }
+		remove_unit_leader_trait = rt_illiterate
+	}
+}
+
+rt_enforce_officer_tactical_discipline = {
+	set_country_flag = rt_officer_tactical_discipline
+	custom_effect_tooltip = rt_officer_tactical_discipline_tt
+	every_army_leader = {
+		limit = { has_trait = rt_rash }
+		remove_unit_leader_trait = rt_rash
+	}
+}
+
+rt_enforce_officer_combat_hardening = {
+	set_country_flag = rt_officer_combat_hardening
+	custom_effect_tooltip = rt_officer_combat_hardening_tt
+	every_army_leader = {
+		limit = { has_trait = rt_timid }
+		remove_unit_leader_trait = rt_timid
+	}
+}
+
+rt_enforce_officer_meritocracy = {
+	set_country_flag = rt_officer_meritocratic_corps
+	custom_effect_tooltip = rt_officer_meritocratic_corps_tt
+	every_army_leader = {
+		limit = { has_trait = rt_arrogant }
+		remove_unit_leader_trait = rt_arrogant
+	}
+}
+
+rt_enforce_officer_quartermaster_audits = {
+	set_country_flag = rt_officer_quartermaster_audits
+	custom_effect_tooltip = rt_officer_quartermaster_audits_tt
+	every_army_leader = {
+		limit = { has_trait = rt_wasteful }
+		remove_unit_leader_trait = rt_wasteful
+	}
+}
+
+##################################
+# Prevent + Remove (Training Tiers)
+##################################
+
+rt_apply_officer_training_basic = {
+	set_country_flag = rt_officer_training_basic
+	custom_effect_tooltip = rt_officer_training_basic_tt
+	every_army_leader = {
+		limit = { has_trait = rt_drunkard }
+		remove_unit_leader_trait = rt_drunkard
+	}
+	every_army_leader = {
+		limit = { has_trait = rt_illiterate }
+		remove_unit_leader_trait = rt_illiterate
+	}
+	every_army_leader = {
+		limit = { has_trait = rt_wasteful }
+		remove_unit_leader_trait = rt_wasteful
+	}
+}
+
+rt_apply_officer_training_advanced = {
+	set_country_flag = rt_officer_training_advanced
+	custom_effect_tooltip = rt_officer_training_advanced_tt
+	every_army_leader = {
+		limit = { has_trait = rt_drunkard }
+		remove_unit_leader_trait = rt_drunkard
+	}
+	every_army_leader = {
+		limit = { has_trait = rt_illiterate }
+		remove_unit_leader_trait = rt_illiterate
+	}
+	every_army_leader = {
+		limit = { has_trait = rt_rash }
+		remove_unit_leader_trait = rt_rash
+	}
+	every_army_leader = {
+		limit = { has_trait = rt_timid }
+		remove_unit_leader_trait = rt_timid
+	}
+	every_army_leader = {
+		limit = { has_trait = rt_arrogant }
+		remove_unit_leader_trait = rt_arrogant
+	}
+	every_army_leader = {
+		limit = { has_trait = rt_wasteful }
+		remove_unit_leader_trait = rt_wasteful
+	}
+}
+
+##################################
+# Prevent + Switch Out (Retrain into Positive Counterpart)
+##################################
+
+rt_retrain_drunkard_officers = {
+	set_country_flag = rt_officer_temperance_standards
+	custom_effect_tooltip = rt_officer_temperance_standards_tt
+	every_army_leader = {
+		limit = { has_trait = rt_drunkard }
+		remove_unit_leader_trait = rt_drunkard
+		if = {
+			limit = { NOT = { has_trait = rt_methodical } }
+			add_unit_leader_trait = rt_methodical
+		}
+	}
+}
+
+rt_retrain_illiterate_officers = {
+	set_country_flag = rt_officer_literacy_standards
+	custom_effect_tooltip = rt_officer_literacy_standards_tt
+	every_army_leader = {
+		limit = { has_trait = rt_illiterate }
+		remove_unit_leader_trait = rt_illiterate
+		if = {
+			limit = { NOT = { has_trait = rt_witty } }
+			add_unit_leader_trait = rt_witty
+		}
+	}
+}
+
+rt_retrain_rash_officers = {
+	set_country_flag = rt_officer_tactical_discipline
+	custom_effect_tooltip = rt_officer_tactical_discipline_tt
+	every_army_leader = {
+		limit = { has_trait = rt_rash }
+		remove_unit_leader_trait = rt_rash
+		if = {
+			limit = { NOT = { has_trait = rt_methodical } }
+			add_unit_leader_trait = rt_methodical
+		}
+	}
+}
+
+rt_retrain_timid_officers = {
+	set_country_flag = rt_officer_combat_hardening
+	custom_effect_tooltip = rt_officer_combat_hardening_tt
+	every_army_leader = {
+		limit = { has_trait = rt_timid }
+		remove_unit_leader_trait = rt_timid
+		if = {
+			limit = { NOT = { has_trait = rt_tenacious } }
+			add_unit_leader_trait = rt_tenacious
+		}
+	}
+}
+
+rt_retrain_arrogant_officers = {
+	set_country_flag = rt_officer_meritocratic_corps
+	custom_effect_tooltip = rt_officer_meritocratic_corps_tt
+	every_army_leader = {
+		limit = { has_trait = rt_arrogant }
+		remove_unit_leader_trait = rt_arrogant
+		if = {
+			limit = { NOT = { has_trait = rt_beloved_by_troops } }
+			add_unit_leader_trait = rt_beloved_by_troops
+		}
+	}
+}
+
+rt_retrain_wasteful_officers = {
+	set_country_flag = rt_officer_quartermaster_audits
+	custom_effect_tooltip = rt_officer_quartermaster_audits_tt
+	every_army_leader = {
+		limit = { has_trait = rt_wasteful }
+		remove_unit_leader_trait = rt_wasteful
+		if = {
+			limit = { NOT = { has_trait = rt_resourceful } }
+			add_unit_leader_trait = rt_resourceful
+		}
+	}
+}
+
+rt_retrain_all_flawed_officers = {
+	set_country_flag = rt_officer_training_advanced
+	custom_effect_tooltip = rt_officer_training_advanced_tt
+	every_army_leader = {
+		limit = { has_trait = rt_drunkard }
+		remove_unit_leader_trait = rt_drunkard
+		if = {
+			limit = { NOT = { has_trait = rt_methodical } }
+			add_unit_leader_trait = rt_methodical
+		}
+	}
+	every_army_leader = {
+		limit = { has_trait = rt_illiterate }
+		remove_unit_leader_trait = rt_illiterate
+		if = {
+			limit = { NOT = { has_trait = rt_witty } }
+			add_unit_leader_trait = rt_witty
+		}
+	}
+	every_army_leader = {
+		limit = { has_trait = rt_rash }
+		remove_unit_leader_trait = rt_rash
+		if = {
+			limit = { NOT = { has_trait = rt_methodical } }
+			add_unit_leader_trait = rt_methodical
+		}
+	}
+	every_army_leader = {
+		limit = { has_trait = rt_timid }
+		remove_unit_leader_trait = rt_timid
+		if = {
+			limit = { NOT = { has_trait = rt_tenacious } }
+			add_unit_leader_trait = rt_tenacious
+		}
+	}
+	every_army_leader = {
+		limit = { has_trait = rt_arrogant }
+		remove_unit_leader_trait = rt_arrogant
+		if = {
+			limit = { NOT = { has_trait = rt_beloved_by_troops } }
+			add_unit_leader_trait = rt_beloved_by_troops
+		}
+	}
+	every_army_leader = {
+		limit = { has_trait = rt_wasteful }
+		remove_unit_leader_trait = rt_wasteful
+		if = {
+			limit = { NOT = { has_trait = rt_resourceful } }
+			add_unit_leader_trait = rt_resourceful
+		}
+	}
+}

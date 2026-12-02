@@ -1,0 +1,386 @@
+IXT_elemental_concerns_category = {
+
+	#################################################################
+	# EARTH AXIOM CONCERN UPGRADES
+	#################################################################
+
+	IXT_upgrade_concern_earth_to_2 = {
+		icon = generic_construction
+
+		allowed = { original_tag = IXT }
+
+		visible = {
+			has_idea = IXT_concern_earth_1
+			NOT = { has_country_flag = IXT_concern_earth_level_2 }
+			NOT = { has_country_flag = IXT_concern_earth_level_3 }
+		}
+
+		available = {
+			has_idea = IXT_concern_earth_1
+			NOT = { has_country_flag = IXT_concern_upgrade_in_progress }
+		}
+
+		cost = 50
+		days_remove = 60
+
+		cancel_trigger = {
+			NOT = { has_idea = IXT_concern_earth_1 }
+		}
+
+		complete_effect = {
+			set_country_flag = IXT_concern_upgrade_in_progress
+		}
+
+		cancel_effect = {
+			clr_country_flag = IXT_concern_upgrade_in_progress
+		}
+
+		remove_effect = {
+			clr_country_flag = IXT_concern_upgrade_in_progress
+			set_country_flag = IXT_concern_earth_level_2
+			if = {
+				limit = { has_idea = IXT_concern_earth_1 }
+				swap_ideas = {
+					remove_idea = IXT_concern_earth_1
+					add_idea = IXT_concern_earth_2
+				}
+			}
+		}
+
+		ai_will_do = { base = 10 }
+	}
+
+	IXT_upgrade_concern_earth_to_3 = {
+		icon = generic_construction
+
+		allowed = { original_tag = IXT }
+
+		visible = {
+			has_idea = IXT_concern_earth_2
+			has_country_flag = IXT_concern_earth_level_2
+			NOT = { has_country_flag = IXT_concern_earth_level_3 }
+		}
+
+		available = {
+			has_idea = IXT_concern_earth_2
+			NOT = { has_country_flag = IXT_concern_upgrade_in_progress }
+		}
+
+		cost = 75
+		days_remove = 90
+
+		cancel_trigger = {
+			NOT = { has_idea = IXT_concern_earth_2 }
+		}
+
+		complete_effect = {
+			set_country_flag = IXT_concern_upgrade_in_progress
+		}
+
+		cancel_effect = {
+			clr_country_flag = IXT_concern_upgrade_in_progress
+		}
+
+		remove_effect = {
+			clr_country_flag = IXT_concern_upgrade_in_progress
+			set_country_flag = IXT_concern_earth_level_3
+			if = {
+				limit = { has_idea = IXT_concern_earth_2 }
+				swap_ideas = {
+					remove_idea = IXT_concern_earth_2
+					add_idea = IXT_concern_earth_3
+				}
+			}
+		}
+
+		ai_will_do = { base = 10 }
+	}
+
+	#################################################################
+	# WATER AXIOM CONCERN UPGRADES
+	#################################################################
+
+	IXT_upgrade_concern_water_to_2 = {
+		icon = generic_research
+
+		allowed = { original_tag = IXT }
+
+		visible = {
+			has_idea = IXT_concern_water_1
+			NOT = { has_country_flag = IXT_concern_water_level_2 }
+			NOT = { has_country_flag = IXT_concern_water_level_3 }
+		}
+
+		available = {
+			has_idea = IXT_concern_water_1
+			NOT = { has_country_flag = IXT_concern_upgrade_in_progress }
+		}
+
+		cost = 50
+		days_remove = 60
+
+		cancel_trigger = {
+			NOT = { has_idea = IXT_concern_water_1 }
+		}
+
+		complete_effect = {
+			set_country_flag = IXT_concern_upgrade_in_progress
+		}
+
+		cancel_effect = {
+			clr_country_flag = IXT_concern_upgrade_in_progress
+		}
+
+		remove_effect = {
+			clr_country_flag = IXT_concern_upgrade_in_progress
+			set_country_flag = IXT_concern_water_level_2
+			if = {
+				limit = { has_idea = IXT_concern_water_1 }
+				swap_ideas = {
+					remove_idea = IXT_concern_water_1
+					add_idea = IXT_concern_water_2
+				}
+			}
+		}
+
+		ai_will_do = { base = 10 }
+	}
+
+	IXT_upgrade_concern_water_to_3 = {
+		icon = generic_research
+
+		allowed = { original_tag = IXT }
+
+		visible = {
+			has_idea = IXT_concern_water_2
+			has_country_flag = IXT_concern_water_level_2
+			NOT = { has_country_flag = IXT_concern_water_level_3 }
+		}
+
+		available = {
+			has_idea = IXT_concern_water_2
+			NOT = { has_country_flag = IXT_concern_upgrade_in_progress }
+		}
+
+		cost = 75
+		days_remove = 90
+
+		cancel_trigger = {
+			NOT = { has_idea = IXT_concern_water_2 }
+		}
+
+		complete_effect = {
+			set_country_flag = IXT_concern_upgrade_in_progress
+		}
+
+		cancel_effect = {
+			clr_country_flag = IXT_concern_upgrade_in_progress
+		}
+
+		remove_effect = {
+			clr_country_flag = IXT_concern_upgrade_in_progress
+			set_country_flag = IXT_concern_water_level_3
+			if = {
+				limit = { has_idea = IXT_concern_water_2 }
+				swap_ideas = {
+					remove_idea = IXT_concern_water_2
+					add_idea = IXT_concern_water_3
+				}
+			}
+		}
+
+		ai_will_do = { base = 10 }
+	}
+
+	#################################################################
+	# FLORA AXIOM CONCERN UPGRADES
+	#################################################################
+
+	IXT_upgrade_concern_flora_to_2 = {
+		icon = generic_factory
+
+		allowed = { original_tag = IXT }
+
+		visible = {
+			has_idea = IXT_concern_flora_1
+			NOT = { has_country_flag = IXT_concern_flora_level_2 }
+			NOT = { has_country_flag = IXT_concern_flora_level_3 }
+		}
+
+		available = {
+			has_idea = IXT_concern_flora_1
+			NOT = { has_country_flag = IXT_concern_upgrade_in_progress }
+		}
+
+		cost = 50
+		days_remove = 60
+
+		cancel_trigger = {
+			NOT = { has_idea = IXT_concern_flora_1 }
+		}
+
+		complete_effect = {
+			set_country_flag = IXT_concern_upgrade_in_progress
+		}
+
+		cancel_effect = {
+			clr_country_flag = IXT_concern_upgrade_in_progress
+		}
+
+		remove_effect = {
+			clr_country_flag = IXT_concern_upgrade_in_progress
+			set_country_flag = IXT_concern_flora_level_2
+			if = {
+				limit = { has_idea = IXT_concern_flora_1 }
+				swap_ideas = {
+					remove_idea = IXT_concern_flora_1
+					add_idea = IXT_concern_flora_2
+				}
+			}
+		}
+
+		ai_will_do = { base = 10 }
+	}
+
+	IXT_upgrade_concern_flora_to_3 = {
+		icon = generic_factory
+
+		allowed = { original_tag = IXT }
+
+		visible = {
+			has_idea = IXT_concern_flora_2
+			has_country_flag = IXT_concern_flora_level_2
+			NOT = { has_country_flag = IXT_concern_flora_level_3 }
+		}
+
+		available = {
+			has_idea = IXT_concern_flora_2
+			NOT = { has_country_flag = IXT_concern_upgrade_in_progress }
+		}
+
+		cost = 75
+		days_remove = 90
+
+		cancel_trigger = {
+			NOT = { has_idea = IXT_concern_flora_2 }
+		}
+
+		complete_effect = {
+			set_country_flag = IXT_concern_upgrade_in_progress
+		}
+
+		cancel_effect = {
+			clr_country_flag = IXT_concern_upgrade_in_progress
+		}
+
+		remove_effect = {
+			clr_country_flag = IXT_concern_upgrade_in_progress
+			set_country_flag = IXT_concern_flora_level_3
+			if = {
+				limit = { has_idea = IXT_concern_flora_2 }
+				swap_ideas = {
+					remove_idea = IXT_concern_flora_2
+					add_idea = IXT_concern_flora_3
+				}
+			}
+		}
+
+		ai_will_do = { base = 10 }
+	}
+
+	#################################################################
+	# FIRE AXIOM CONCERN UPGRADES
+	#################################################################
+
+	IXT_upgrade_concern_fire_to_2 = {
+		icon = generic_industry
+
+		allowed = { original_tag = IXT }
+
+		visible = {
+			has_idea = IXT_concern_fire_1
+			NOT = { has_country_flag = IXT_concern_fire_level_2 }
+			NOT = { has_country_flag = IXT_concern_fire_level_3 }
+		}
+
+		available = {
+			has_idea = IXT_concern_fire_1
+			NOT = { has_country_flag = IXT_concern_upgrade_in_progress }
+		}
+
+		cost = 50
+		days_remove = 60
+
+		cancel_trigger = {
+			NOT = { has_idea = IXT_concern_fire_1 }
+		}
+
+		complete_effect = {
+			set_country_flag = IXT_concern_upgrade_in_progress
+		}
+
+		cancel_effect = {
+			clr_country_flag = IXT_concern_upgrade_in_progress
+		}
+
+		remove_effect = {
+			clr_country_flag = IXT_concern_upgrade_in_progress
+			set_country_flag = IXT_concern_fire_level_2
+			if = {
+				limit = { has_idea = IXT_concern_fire_1 }
+				swap_ideas = {
+					remove_idea = IXT_concern_fire_1
+					add_idea = IXT_concern_fire_2
+				}
+			}
+		}
+
+		ai_will_do = { base = 10 }
+	}
+
+	IXT_upgrade_concern_fire_to_3 = {
+		icon = generic_industry
+
+		allowed = { original_tag = IXT }
+
+		visible = {
+			has_idea = IXT_concern_fire_2
+			has_country_flag = IXT_concern_fire_level_2
+			NOT = { has_country_flag = IXT_concern_fire_level_3 }
+		}
+
+		available = {
+			has_idea = IXT_concern_fire_2
+			NOT = { has_country_flag = IXT_concern_upgrade_in_progress }
+		}
+
+		cost = 75
+		days_remove = 90
+
+		cancel_trigger = {
+			NOT = { has_idea = IXT_concern_fire_2 }
+		}
+
+		complete_effect = {
+			set_country_flag = IXT_concern_upgrade_in_progress
+		}
+
+		cancel_effect = {
+			clr_country_flag = IXT_concern_upgrade_in_progress
+		}
+
+		remove_effect = {
+			clr_country_flag = IXT_concern_upgrade_in_progress
+			set_country_flag = IXT_concern_fire_level_3
+			if = {
+				limit = { has_idea = IXT_concern_fire_2 }
+				swap_ideas = {
+					remove_idea = IXT_concern_fire_2
+					add_idea = IXT_concern_fire_3
+				}
+			}
+		}
+
+		ai_will_do = { base = 10 }
+	}
+}

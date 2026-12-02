@@ -668,6 +668,7 @@ every_country = {
 ⚠️ **Freljord Trees (AVA, WIN, FRO, URS):** 125 focuses with real rewards, 39 event chains, cross-country exchanges and decisions from the v2 handoff (1 Dec 2026); focus icons, event art and in-game testing outstanding  
 ⚠️ **Event Integration:** Events planned but not fully implemented  
 ⚠️ **Shared Focuses:** `SHU_XER_shared.txt` exists but needs expansion  
+⚠️ **Land Doctrines (1 Dec 2026):** Vanilla land grand doctrines/subdoctrines are disabled (empty overrides in `common/doctrines/`, land folder hidden). Land doctrines are now a research tab, following Old World Blues' layout: `rt_land_doctrine_folder` with five mutually exclusive 14-tech trees in `common/technologies/rt_land_doctrine.txt`: Elite Army, Grand Army, Hextech Warfare, Arcane Cadres and Void Swarm (VOI only). Each tree has two exclusive branch choices. Research uses normal slots plus a 25 army XP boost. The AI tree comes from startup flags (`common/on_actions/rt_land_doctrine_on_actions.txt`). Army spirits, the doctrine AI strategy and the doctrine achievement were remapped to the new techs. Icons are placeholders using vanilla doctrine art. Naval and air still use vanilla doctrines. Needs an in-game check of the tab layout, balance and AI research.  
 
 ### 8.3 Planned/Incomplete
 

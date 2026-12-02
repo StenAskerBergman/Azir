@@ -1,0 +1,28 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = SHU_frontier_status_initialized } }
+				set_global_flag = SHU_frontier_status_initialized
+				# Bel'zhun / North Shurima (Quarior patch tag), Noxus's colony
+				if = {
+					limit = {
+						country_exists = BLZ
+						NOT = { BLZ = { has_idea = SHU_noxian_colony } }
+					}
+					BLZ = { add_ideas = SHU_noxian_colony }
+				}
+				# Noxian colonies of northern Shurima: Bel'zhun, Desert Port Villages,
+				# The Desert's Keep, Outer Shuriman Colony, The Sai's Hold
+				every_state = {
+					limit = {
+						OR = { state = 99 state = 100 state = 101 state = 102 state = 103 }
+						is_owned_by = NOX
+						NOT = { has_dynamic_modifier = { modifier = SHU_noxian_colonial_holding } }
+					}
+					add_dynamic_modifier = { modifier = SHU_noxian_colonial_holding }
+				}
+			}
+		}
+	}
+}

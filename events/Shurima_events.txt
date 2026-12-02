@@ -277,6 +277,8 @@ country_event = {
             has_idea = Shurima_scattered
             has_idea = Shurima_apart
         }
+        # After the first reclamation, shurima.6/.7 run the loss/recovery cycle
+        NOT = { has_country_flag = SHU_shurima_reclaimed }
         all_core_state = { is_owned_and_controlled_by = ROOT }
     }
 
@@ -286,6 +288,7 @@ country_event = {
         hidden_effect = {
             SHU_remove_unity = yes
             add_ideas = Shurima_united
+            set_country_flag = SHU_shurima_reclaimed
         }
     }
 }
@@ -300,7 +303,8 @@ country_event = {
 # Late Game, if this gets interrupted the plater cycle between being united or splittered
 
 
-# Shurima United -> Splittered (If Cores are Lost, Cycle Down)
+# Shurima United -> Apart (If Cores are Lost, Cycle Down)
+# Only after shurima.14 has reclaimed all of Shurima once.
 country_event = {
     id = shurima.6  # Event ID
     title = shurima.6.t
@@ -309,20 +313,18 @@ country_event = {
     mean_time_to_happen = { months = 2 }
     trigger = {
         tag = SHU
-        has_idea = Shurima_apart
-		has_stability > 0.50
+        has_country_flag = SHU_shurima_reclaimed
+        has_idea = Shurima_united
+        NOT = { all_core_state = { is_controlled_by = ROOT } }
     }
     option = {
-        name = shurima.5.a
-        hidden_effect = { SHU_increase_unity = yes }
-        custom_effect_tooltip = SHU_unity_transition_tt
-        hidden_effect = {
-            SHU = { remove_ideas = Shurima_apart add_ideas = Shurima_united }
-        }
+        name = shurima.6.a
+        custom_effect_tooltip = SHU_united_to_apart_tt
+        hidden_effect = { SHU_decrease_unity = yes }
     }
 }
 
-# Shurima Splittered -> United (If Cores are recovered, Cycle Up)
+# Shurima Apart -> United (If Cores are recovered, Cycle Up)
 country_event = {
     id = shurima.7  # Event ID
     title = shurima.7.t
@@ -331,13 +333,14 @@ country_event = {
     mean_time_to_happen = { days = 20 }
     trigger = {
         tag = SHU
+        has_country_flag = SHU_shurima_reclaimed
         has_idea = Shurima_apart
-		has_stability > 0.50
+        all_core_state = { is_controlled_by = ROOT }
     }
 
     option = {
         name = shurima.5.a
-
+        custom_effect_tooltip = SHU_unity_transition_tt
         hidden_effect = {
 
             SHU_increase_unity = yes

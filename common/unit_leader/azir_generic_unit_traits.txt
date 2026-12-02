@@ -1,0 +1,553 @@
+# Generic unit-leader personality traits available to newly recruited land commanders of any country.
+# Balanced pool of 6 flaws and 6 strengths; no region lock.
+#
+# Country-flag safeguards (set via focus, decision, event, or scripted effects in
+# common/scripted_effects/azir_generic_unit_traits_effects.txt):
+#   Per-precaution flags:
+#     rt_officer_temperance_standards -> blocks rt_drunkard, boosts rt_methodical
+#     rt_officer_literacy_standards   -> blocks rt_illiterate, boosts rt_witty
+#     rt_officer_tactical_discipline  -> blocks rt_rash, boosts rt_methodical
+#     rt_officer_combat_hardening     -> blocks rt_timid, boosts rt_tenacious
+#     rt_officer_meritocratic_corps   -> blocks rt_arrogant, boosts rt_beloved_by_troops
+#     rt_officer_quartermaster_audits -> blocks rt_wasteful, boosts rt_resourceful
+#   Training-tier flags:
+#     rt_officer_training_basic       -> blocks rt_drunkard, rt_illiterate, rt_wasteful
+#     rt_officer_training_advanced    -> blocks all 6 flawed traits, boosts all 6 positive traits
+
+leader_traits = {
+
+	##################################
+	# Negative / Flawed Traits
+	##################################
+
+	rt_drunkard = {
+		type = land
+		trait_type = personality_trait
+
+		planning_skill = -1
+
+		modifier = {
+			planning_speed = -0.10
+			supply_consumption_factor = 0.05
+		}
+
+		non_shared_modifier = {
+			experience_gain_factor = -0.10
+		}
+
+		new_commander_weight = {
+			factor = 0.5
+
+			modifier = {
+				FROM = {
+					OR = {
+						has_country_flag = rt_officer_temperance_standards
+						has_country_flag = rt_officer_training_basic
+						has_country_flag = rt_officer_training_advanced
+					}
+				}
+				factor = 0
+			}
+			modifier = {
+				OR = {
+					has_trait = rt_methodical
+					has_trait = career_officer
+				}
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = best_of_the_best_spirit }
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = academy_scholarships_spirit }
+				factor = 0
+			}
+		}
+
+		logistics_skill_factor = -1
+	}
+
+	rt_illiterate = {
+		type = land
+		trait_type = personality_trait
+
+		planning_skill = -1
+
+		modifier = {
+			planning_speed = -0.15
+			max_planning = -0.05
+		}
+
+		non_shared_modifier = {
+			experience_gain_factor = -0.15
+		}
+
+		new_commander_weight = {
+			factor = 0.5
+
+			modifier = {
+				FROM = {
+					OR = {
+						has_country_flag = rt_officer_literacy_standards
+						has_country_flag = rt_officer_training_basic
+						has_country_flag = rt_officer_training_advanced
+					}
+				}
+				factor = 0
+			}
+			modifier = {
+				OR = {
+					has_trait = rt_witty
+					has_trait = rt_methodical
+					has_trait = brilliant_strategist
+				}
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = best_of_the_best_spirit }
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = academy_scholarships_spirit }
+				factor = 0
+			}
+		}
+
+		planning_skill_factor = -1
+	}
+
+	rt_rash = {
+		type = land
+		trait_type = personality_trait
+		leader_default_proximity_offset = -1
+
+		defense_skill = -1
+
+		modifier = {
+			breakthrough_factor = 0.05
+			attrition = 0.08
+			wounded_chance_factor = 0.25
+		}
+
+		new_commander_weight = {
+			factor = 0.75
+
+			modifier = {
+				FROM = {
+					OR = {
+						has_country_flag = rt_officer_tactical_discipline
+						has_country_flag = rt_officer_training_advanced
+					}
+				}
+				factor = 0
+			}
+			modifier = {
+				OR = {
+					has_trait = trait_cautious
+					has_trait = rt_methodical
+					has_trait = rt_timid
+				}
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = best_of_the_best_spirit }
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = academy_scholarships_spirit }
+				factor = 0
+			}
+		}
+
+		attack_skill_factor = 1
+		defense_skill_factor = -1
+	}
+
+	rt_timid = {
+		type = land
+		trait_type = personality_trait
+		leader_default_proximity_offset = 1
+
+		attack_skill = -1
+
+		modifier = {
+			land_reinforce_rate = -0.02
+			breakthrough_factor = -0.08
+			wounded_chance_factor = -0.25
+		}
+
+		new_commander_weight = {
+			factor = 0.5
+
+			modifier = {
+				FROM = {
+					OR = {
+						has_country_flag = rt_officer_combat_hardening
+						has_country_flag = rt_officer_training_advanced
+					}
+				}
+				factor = 0
+			}
+			modifier = {
+				OR = {
+					has_trait = trait_reckless
+					has_trait = rt_rash
+					has_trait = rt_tenacious
+					has_trait = rt_opportunist
+				}
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = best_of_the_best_spirit }
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = academy_scholarships_spirit }
+				factor = 0
+			}
+		}
+
+		attack_skill_factor = -1
+	}
+
+	rt_arrogant = {
+		type = land
+		trait_type = personality_trait
+
+		modifier = {
+			recon_factor = -0.10
+		}
+
+		non_shared_modifier = {
+			experience_gain_factor = -0.15
+			reassignment_duration_factor = 0.50
+		}
+
+		new_commander_weight = {
+			factor = 0.6
+
+			modifier = {
+				FROM = {
+					OR = {
+						has_country_flag = rt_officer_meritocratic_corps
+						has_country_flag = rt_officer_training_advanced
+					}
+				}
+				factor = 0
+			}
+			modifier = {
+				OR = {
+					has_trait = rt_witty
+					has_trait = rt_beloved_by_troops
+				}
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = best_of_the_best_spirit }
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = academy_scholarships_spirit }
+				factor = 0
+			}
+		}
+	}
+
+	rt_wasteful = {
+		type = land
+		trait_type = personality_trait
+
+		logistics_skill = -1
+
+		modifier = {
+			supply_consumption_factor = 0.08
+			attrition = 0.05
+		}
+
+		new_commander_weight = {
+			factor = 0.5
+
+			modifier = {
+				FROM = {
+					OR = {
+						has_country_flag = rt_officer_quartermaster_audits
+						has_country_flag = rt_officer_training_basic
+						has_country_flag = rt_officer_training_advanced
+					}
+				}
+				factor = 0
+			}
+			modifier = {
+				OR = {
+					has_trait = rt_resourceful
+					has_trait = rt_methodical
+				}
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = best_of_the_best_spirit }
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = academy_scholarships_spirit }
+				factor = 0
+			}
+		}
+
+		logistics_skill_factor = -1
+	}
+
+	##################################
+	# Positive / Strong Traits
+	##################################
+
+	rt_witty = {
+		type = land
+		trait_type = personality_trait
+
+		planning_skill = 1
+
+		modifier = {
+			army_morale_factor = 0.05
+			recon_factor = 0.08
+		}
+
+		new_commander_weight = {
+			factor = 0.75
+
+			modifier = {
+				FROM = {
+					OR = {
+						has_country_flag = rt_officer_literacy_standards
+						has_country_flag = rt_officer_training_advanced
+					}
+				}
+				factor = 1.35
+			}
+			modifier = {
+				OR = {
+					has_trait = rt_illiterate
+					has_trait = rt_arrogant
+				}
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = best_of_the_best_spirit }
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = academy_scholarships_spirit }
+				factor = 0
+			}
+		}
+
+		planning_skill_factor = 1
+	}
+
+	rt_tenacious = {
+		type = land
+		trait_type = personality_trait
+
+		defense_skill = 1
+
+		modifier = {
+			org_loss_at_low_org_factor = -0.10
+			max_dig_in = 1
+		}
+
+		new_commander_weight = {
+			factor = 0.75
+
+			modifier = {
+				FROM = {
+					OR = {
+						has_country_flag = rt_officer_combat_hardening
+						has_country_flag = rt_officer_training_advanced
+					}
+				}
+				factor = 1.35
+			}
+			modifier = {
+				has_trait = rt_timid
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = best_of_the_best_spirit }
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = academy_scholarships_spirit }
+				factor = 0
+			}
+		}
+
+		defense_skill_factor = 1
+	}
+
+	rt_methodical = {
+		type = land
+		trait_type = personality_trait
+
+		modifier = {
+			max_planning = 0.08
+			dig_in_speed_factor = 0.10
+			planning_speed = -0.05
+		}
+
+		new_commander_weight = {
+			factor = 0.75
+
+			modifier = {
+				FROM = {
+					OR = {
+						has_country_flag = rt_officer_temperance_standards
+						has_country_flag = rt_officer_tactical_discipline
+						has_country_flag = rt_officer_training_advanced
+					}
+				}
+				factor = 1.35
+			}
+			modifier = {
+				OR = {
+					has_trait = rt_rash
+					has_trait = rt_drunkard
+					has_trait = rt_illiterate
+					has_trait = rt_wasteful
+					has_trait = trait_reckless
+				}
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = best_of_the_best_spirit }
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = academy_scholarships_spirit }
+				factor = 0
+			}
+		}
+
+		planning_skill_factor = 1
+		logistics_skill_factor = 1
+	}
+
+	rt_resourceful = {
+		type = land
+		trait_type = personality_trait
+
+		logistics_skill = 1
+
+		modifier = {
+			out_of_supply_factor = -0.10
+			equipment_capture = 0.02
+		}
+
+		new_commander_weight = {
+			factor = 0.75
+
+			modifier = {
+				FROM = {
+					OR = {
+						has_country_flag = rt_officer_quartermaster_audits
+						has_country_flag = rt_officer_training_advanced
+					}
+				}
+				factor = 1.35
+			}
+			modifier = {
+				has_trait = rt_wasteful
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = best_of_the_best_spirit }
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = academy_scholarships_spirit }
+				factor = 0
+			}
+		}
+
+		logistics_skill_factor = 1
+	}
+
+	rt_beloved_by_troops = {
+		type = land
+		trait_type = personality_trait
+
+		modifier = {
+			army_morale_factor = 0.08
+			land_reinforce_rate = 0.02
+		}
+
+		non_shared_modifier = {
+			promote_cost_factor = -0.15
+		}
+
+		new_commander_weight = {
+			factor = 0.6
+
+			modifier = {
+				FROM = {
+					OR = {
+						has_country_flag = rt_officer_meritocratic_corps
+						has_country_flag = rt_officer_training_advanced
+					}
+				}
+				factor = 1.35
+			}
+			modifier = {
+				OR = {
+					has_trait = harsh_leader
+					has_trait = rt_arrogant
+				}
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = best_of_the_best_spirit }
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = academy_scholarships_spirit }
+				factor = 0
+			}
+		}
+	}
+
+	rt_opportunist = {
+		type = land
+		trait_type = personality_trait
+
+		modifier = {
+			planning_speed = 0.10
+			org_loss_when_moving = -0.08
+		}
+
+		new_commander_weight = {
+			factor = 0.6
+
+			modifier = {
+				FROM = { has_country_flag = rt_officer_training_advanced }
+				factor = 1.35
+			}
+			modifier = {
+				OR = {
+					has_trait = inflexible_strategist
+					has_trait = rt_timid
+				}
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = best_of_the_best_spirit }
+				factor = 0
+			}
+			modifier = {
+				FROM = { has_idea = academy_scholarships_spirit }
+				factor = 0
+			}
+		}
+
+		attack_skill_factor = 1
+	}
+}
