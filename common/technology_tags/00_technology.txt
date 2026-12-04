@@ -2,6 +2,9 @@
 # If adding new technology, make sure they are uniquely named.
 
 technology_categories = {
+	# BEGIN OWB access category
+	civilization_tech_category
+	# END OWB access category
 	light_air
 	medium_air
 	heavy_air
@@ -31,6 +34,16 @@ technology_categories = {
 	rt_cat_hextech_warfare
 	rt_cat_arcane_cadres
 	rt_cat_void_swarm
+	rt_cat_irregular
+	rt_cat_warband
+	rt_cat_mobile
+	rt_cat_stronghold
+	rt_cat_siege
+	rt_cat_expedition
+	rt_cat_integrated
+	rt_cat_field_doctrine
+	rt_cat_signature_doctrine
+	rt_cat_operations_doctrine
 	strategic_destruction_tree
 	battlefield_support_tree
 	operational_integrity_tree
@@ -147,10 +160,6 @@ technology_categories = {
 
 # If you update the folder order (=logical order), consider updating the .gui ordering (=visual order) to maintain consistency
 technology_folders = {
-	# Azir: Runeterra land doctrine research tab
-	rt_land_doctrine_folder = {
-		ledger = army
-	}
 	infantry_folder = {
 		ledger = army
 	}
@@ -193,12 +202,16 @@ technology_folders = {
 		ledger = navy
 	}
 	air_techs_folder = {
-		available = { NOT = { has_dlc = "By Blood Alone" } }
+		available = {
+			NOT = { has_dlc = "By Blood Alone" }
+			has_country_flag = rt_general_aircraft_access
+		}
 		ledger = air
 	}
 	bba_air_techs_folder = {
 		available = {
 			has_dlc = "By Blood Alone"
+			has_country_flag = rt_general_aircraft_access
 		}
 		ledger = air
 	}
@@ -208,6 +221,42 @@ technology_folders = {
 	industry_folder = {
 		ledger = civilian
 	}
+	# Runeterra research tabs follow the same logical order as their GUI buttons.
+	rt_land_doctrine_folder = {
+		ledger = army
+	}
+	rt_arcane_magic_folder = {
+		ledger = army
+	}
+	rt_chemical_research_folder = {
+		ledger = army
+	}
+	rt_hextech_research_folder = {
+		ledger = army
+	}
+	rt_robotics_research_folder = {
+		ledger = army
+	}
+	rt_beasts_research_folder = {
+		ledger = army
+	}
+	rt_air_combat_folder = {
+		ledger = air
+	}
+	rt_ranged_arms_folder = {
+		ledger = army
+	}
+	rt_mythic_relics_folder = {
+		ledger = army
+	}
+	rt_earned_powers_folder = {
+		ledger = hidden
+	}
+	# BEGIN OWB access folder
+	fallout_tech_level_folder = {
+		ledger = civilian
+	}
+	# END OWB access folder
 	land_doctrine_folder = {
 		ledger = army
 		doctrine = yes
@@ -231,5 +280,3 @@ technology_folders = {
 		doctrine = yes
 	}
 }
-
- 
