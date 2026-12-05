@@ -1,6 +1,8 @@
 # Agent guidance
 
-Read [Planner.md](Planner.md) before planning or editing this mod. It contains the author's Trello board, design and multiplayer constraints, execution rules, recorded repairs and remaining release blockers.
+Read [Planner.md](Planner.md) before planning or editing this mod. It contains design and multiplayer constraints, execution rules, recorded repairs and remaining release blockers.
+
+**Coordination · 5 December 2026.** Follow the author's current instructions and recorded decisions in project chats and repository notes. Verify implementation against the live checkout. Trello cards and earlier board procedures are historical references. Work can proceed without card lookup, card assignment, board synchronization or a Trello checkpoint. Use Trello when the author specifically requests it.
 
 Use current code as implementation truth and preserve unrelated work in this local checkout. Follow direct user instructions over documentation. Use [CLAUDE.md](CLAUDE.md) for folder conventions and [the progress review](HOI4_Modding_Progress_Review.md) for historical design context.
 
