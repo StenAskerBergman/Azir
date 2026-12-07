@@ -1,0 +1,97 @@
+scripted_gui = {
+    SHU_opening_folio = {
+        context_type = player_context
+        window_name = "RT_choice_folio"
+        ai_enabled = { always = no }
+
+        visible = {
+            SHU_opening_folio_waiting = yes
+            NOT = { has_country_flag = RT_choice_folio_minimized }
+        }
+
+        triggers = {
+            shurima_watermark_visible = { SHU_opening_remembrance_folio = yes }
+            scene_illustration_visible = { SHU_opening_oasis_folio = yes }
+            azir_portrait_visible = { SHU_opening_azir_folio_choice = yes }
+            sivir_portrait_visible = { SHU_opening_sivir_folio_choice = yes }
+
+            traditions_visible = { SHU_opening_remembrance_folio = yes }
+            infrastructure_visible = { SHU_opening_remembrance_folio = yes }
+            scholarship_visible = { SHU_opening_remembrance_folio = yes }
+            army_visible = { SHU_opening_remembrance_folio = yes }
+            respect_visible = { SHU_opening_oasis_folio = yes }
+            contest_visible = { SHU_opening_oasis_folio = yes }
+            crown_azir_visible = { SHU_opening_azir_folio_choice = yes }
+            crown_sivir_visible = { SHU_opening_sivir_folio_choice = yes }
+        }
+
+        effects = {
+            minimize_click = { set_country_flag = RT_choice_folio_minimized }
+
+            # Each page has its own click IDs so queued clicks cannot pick a later page's option.
+            traditions_click = {
+                if = {
+                    limit = { SHU_opening_remembrance_folio = yes }
+                    SHU_opening_choose_traditions = yes
+                }
+            }
+            infrastructure_click = {
+                if = {
+                    limit = { SHU_opening_remembrance_folio = yes }
+                    SHU_opening_choose_infrastructure = yes
+                }
+            }
+            scholarship_click = {
+                if = {
+                    limit = { SHU_opening_remembrance_folio = yes }
+                    SHU_opening_choose_scholarship = yes
+                }
+            }
+            army_click = {
+                if = {
+                    limit = { SHU_opening_remembrance_folio = yes }
+                    SHU_opening_choose_army = yes
+                }
+            }
+            respect_click = {
+                if = {
+                    limit = { SHU_opening_oasis_folio = yes }
+                    SHU_opening_choose_nazumah_respect = yes
+                }
+            }
+            contest_click = {
+                if = {
+                    limit = { SHU_opening_oasis_folio = yes }
+                    SHU_opening_choose_nazumah_contest = yes
+                }
+            }
+            crown_azir_click = {
+                if = {
+                    limit = { SHU_opening_azir_folio_choice = yes }
+                    SHU_opening_choose_azir = yes
+                }
+            }
+            crown_sivir_click = {
+                if = {
+                    limit = { SHU_opening_sivir_folio_choice = yes }
+                    SHU_opening_choose_sivir = yes
+                }
+            }
+        }
+    }
+
+    SHU_opening_folio_reminder = {
+        context_type = player_context
+        window_name = "RT_choice_folio_reminder"
+        ai_enabled = { always = no }
+
+        visible = {
+            SHU_opening_folio_waiting = yes
+            has_country_flag = RT_choice_folio_minimized
+        }
+
+        effects = {
+            reopen_click = { clr_country_flag = RT_choice_folio_minimized }
+        }
+    }
+}

@@ -1,0 +1,81 @@
+# Spirits for leaving Lawless_slavery (common/ideas/shurima_ideas.txt) behind,
+# and for Shakkal's slave-market route. Decisions: common/decisions/SHU_lawless_slavery.txt
+ideas = {
+	country = {
+
+		# Generic aftermath of Outlaw the Slave Markets (timed, 270 days)
+		SHU_abolition_unrest = {
+			picture = generic_disjointed_gov
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.10
+				political_power_factor = -0.10
+				production_speed_buildings_factor = -0.10
+			}
+		}
+
+		# Xerath: left by abolition, removed by Appoint Ascendant Magistrates
+		XER_slavery_power_vacuum = {
+			picture = CHL_near_anarchic_society
+			allowed = { original_tag = XER }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.10
+				political_power_factor = -0.20
+				production_speed_buildings_factor = -0.10
+				industrial_capacity_factory = -0.10
+				army_org_factor = -0.05
+			}
+		}
+
+		# Shakkal: first step past SHU_slaver_state
+		SHK_slave_profiteers = {
+			picture = SHU_lawless_slavery-1506
+			allowed = { original_tag = SHK }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.08
+				monthly_population = -0.10
+				trade_opinion_factor = -0.35
+				production_speed_buildings_factor = 0.10
+				industrial_capacity_factory = 0.05
+				political_power_gain = 0.10
+			}
+		}
+
+		# Shakkal: final stage
+		SHK_abhorrent_slave_empire = {
+			picture = SHU_lawless_slavery-1506
+			allowed = { original_tag = SHK }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+				monthly_population = -0.05
+				trade_opinion_factor = -0.50
+				consumer_goods_factor = -0.05
+				production_speed_buildings_factor = 0.15
+				industrial_capacity_factory = 0.15
+				local_resources_factor = 0.10
+				political_power_gain = 0.15
+			}
+		}
+
+		# Shakkal: timed boost from Send Out the Slave Catchers (90 days)
+		SHK_fresh_captives = {
+			picture = plunder_and_pillage
+			allowed = { original_tag = SHK }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.10
+				industrial_capacity_factory = 0.05
+				stability_factor = -0.03
+			}
+		}
+	}
+}

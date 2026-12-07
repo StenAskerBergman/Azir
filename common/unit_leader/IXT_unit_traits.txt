@@ -6,20 +6,14 @@ leader_traits = {
 
 	IXT_trait_earthshaper = {
 		type = corps_commander
-		trait_type = assignable_trait
+		trait_type = assignable_terrain_trait
 
 		allowed = {
 			FROM = { original_tag = IXT }
 		}
 
-		gain_xp = {
-			OR = {
-				has_combat_modifier = fort_attack
-				dig_in > 5
-				is_fighting_in_terrain = hills
-				is_fighting_in_terrain = mountain
-			}
-		}
+		gain_xp = { always = no }
+		any_parent = { hill_fighter trait_mountaineer }
 
 		cost = 500
 
@@ -48,27 +42,22 @@ leader_traits = {
 			factor = 2
 		}
 
-		new_commander_weight = {
-			factor = 1
-		}
+		new_commander_weight = { factor = 0 }
 
-		gui_row = 15
+		gui_row = 2
+		gui_column = 1
 	}
 
 	IXT_trait_tideweaver = {
 		type = corps_commander
-		trait_type = assignable_trait
+		trait_type = assignable_terrain_trait
 
 		allowed = {
 			FROM = { original_tag = IXT }
 		}
 
-		gain_xp = {
-			OR = {
-				has_combat_modifier = river_crossing
-				is_fighting_in_terrain = marsh
-			}
-		}
+		gain_xp = { always = no }
+		any_parent = { swamp_fox }
 
 		cost = 500
 
@@ -96,27 +85,22 @@ leader_traits = {
 			factor = 2
 		}
 
-		new_commander_weight = {
-			factor = 1
-		}
+		new_commander_weight = { factor = 0 }
 
-		gui_row = 16
+		gui_row = 1
+		gui_column = 1
 	}
 
 	IXT_trait_canopy_warden = {
 		type = corps_commander
-		trait_type = assignable_trait
+		trait_type = assignable_terrain_trait
 
 		allowed = {
 			FROM = { original_tag = IXT }
 		}
 
-		gain_xp = {
-			OR = {
-				is_fighting_in_terrain = jungle
-				is_fighting_in_terrain = forest
-			}
-		}
+		gain_xp = { always = no }
+		any_parent = { jungle_rat ranger }
 
 		cost = 500
 
@@ -145,24 +129,22 @@ leader_traits = {
 			factor = 2
 		}
 
-		new_commander_weight = {
-			factor = 1
-		}
+		new_commander_weight = { factor = 0 }
 
-		gui_row = 17
+		gui_row = 6
+		gui_column = 1
 	}
 
 	IXT_trait_flame_axiomatist = {
 		type = corps_commander
-		trait_type = assignable_trait
+		trait_type = assignable_terrain_trait
 
 		allowed = {
 			FROM = { original_tag = IXT }
 		}
 
-		gain_xp = {
-			check_variable = { num_battle_plans > 0 }
-		}
+		gain_xp = { always = no }
+		any_parent = { urban_assault_specialist }
 
 		cost = 500
 
@@ -184,11 +166,10 @@ leader_traits = {
 			factor = 2
 		}
 
-		new_commander_weight = {
-			factor = 1
-		}
+		new_commander_weight = { factor = 0 }
 
-		gui_row = 18
+		gui_row = 4
+		gui_column = 1
 	}
 
 	#################################################################
@@ -197,7 +178,7 @@ leader_traits = {
 
 	IXT_trait_yun_tal_elementalist = {
 		type = field_marshal
-		trait_type = assignable_trait
+		trait_type = assignable_terrain_trait
 
 		allowed = {
 			FROM = { original_tag = IXT }
@@ -224,6 +205,12 @@ leader_traits = {
 			factor = 0
 		}
 
-		gui_row = 9
+		parent = {
+			traits = { IXT_trait_earthshaper IXT_trait_tideweaver IXT_trait_canopy_warden IXT_trait_flame_axiomatist }
+			num_parents_needed = 2
+		}
+
+		gui_row = 4
+		gui_column = 2
 	}
 }

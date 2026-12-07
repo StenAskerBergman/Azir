@@ -1,0 +1,53 @@
+focus_tree = {
+	id = RT_JKL_raider_focus
+	country = {
+		factor = 0
+		modifier = { add = 10 tag = JKL }
+	}
+	default = no
+	continuous_focus_position = { x = 70 y = 800 }
+
+	shared_focus = RT_SAI_origins_of_the_camp
+	shared_focus = RT_SAI_terms_among_captains
+	shared_focus = RT_SAI_the_road_we_hold
+	shared_focus = RT_SAI_waystations
+	shared_focus = RT_SAI_guard_the_wells
+	shared_focus = RT_SAI_raid_routes
+	shared_focus = RT_SAI_trail_scouts
+	shared_focus = RT_SAI_spoils_ledger
+	shared_focus = RT_SAI_scribes_of_the_camp
+	shared_focus = RT_SAI_workshop_patterns
+	shared_focus = RT_SAI_field_repairs
+	shared_focus = RT_SAI_caravan_bargains
+
+	focus = {
+		id = JKL_jungle_approach_guides
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = RT_SAI_the_road_we_hold }
+		relative_position_id = RT_SAI_the_road_we_hold
+		x = 0
+		y = 1
+		cost = 10
+		completion_reward = { add_ideas = JKL_jungle_guides_idea }
+	}
+	focus = {
+		id = JKL_boundary_watch
+		icon = GFX_goal_generic_intelligence_exchange
+		prerequisite = { focus = JKL_jungle_approach_guides }
+		relative_position_id = JKL_jungle_approach_guides
+		x = 0
+		y = 1
+		cost = 10
+		completion_reward = { army_experience = 10 }
+	}
+	focus = {
+		id = JKL_camp_accord
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = JKL_boundary_watch }
+		relative_position_id = JKL_boundary_watch
+		x = 0
+		y = 1
+		cost = 10
+		completion_reward = { add_political_power = 25 add_stability = 0.02 }
+	}
+}

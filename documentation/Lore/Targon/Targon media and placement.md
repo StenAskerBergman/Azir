@@ -12,6 +12,8 @@
 
 The normal route begins at **Remember Us**, after **Rejectors**. Saves that previously finished the focus can start the same sequence through **Hear the Witnesses of Remember Us** if the chain has yet to begin. Both routes call the guarded `TAR_start_remembrance` effect. Its flag admits the first popup once. The existing third popup asks whether to shelter the defectors. That scene uses the existing event audio behavior.
 
+On 3 December 2026 the first two Remembrance events received event pictures. The original illustrations are the [Aphelios card](https://dd.b.pvp.net/latest/set3/en_us/img/cards/03MT217-full.png) and the [Diana card](https://dd.b.pvp.net/latest/set3/en_us/img/cards/03MT056-full.png). The local event bindings and DDS files passed static checks.
+
 ## Placement gates for further media
 
 | Candidate | Appropriate use and evidence needed |

@@ -1,0 +1,430 @@
+@BANKRUPT_CLAMP = -0.7
+@BANKRUPT_MULTI = 0.005
+@BANKRUPT_MULTI_SUR = 0.55
+@CAPS_MAX_CLAMP = 25000
+@MAIN_MULTI = .25
+@NON_CORE_MULTI = -0.5
+@RIVER_MULTI = 0.1
+add_caps = {
+	if = {
+		limit = {
+			has_global_flag = caps_enabled_global_flag
+		}
+			
+		set_temp_variable = { caps_sound_var = random }
+		multiply_temp_variable = { caps_sound_var = 100 }
+		hidden_effect = {
+			if = {
+				limit = { check_variable = { caps_sound_var > 50 }}
+				scoped_sound_effect = "ui_items_bottlecaps_up_01"
+			}
+			else = { scoped_sound_effect = "ui_items_bottlecaps_up_02"}
+			
+			set_temp_variable = { caps_display_temp = caps_number_display }
+			
+			add_to_temp_variable = { caps_display_temp = caps_to_add }
+			
+			check_bankrupt = yes
+			add_to_variable = { caps_topbar_update_var = 1 }
+		}
+		set_variable = { caps_number_display = caps_display_temp }
+		clamp_variable = {
+			var = caps_number_display
+			min = -1000
+			max = @CAPS_MAX_CLAMP
+		}
+		
+		custom_effect_tooltip = add_caps_tt
+		if = {
+			limit = {
+				NOT = { has_country_flag = made_a_purchase_with_caps }
+				check_variable = { caps_to_add < 0 }
+			}
+			set_country_flag = made_a_purchase_with_caps
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = caps_10000_total_achievement }
+			}
+			add_to_variable = { caps_10000_achievement_tracker = caps_to_add }
+			if = {
+				limit = {
+					check_variable = { caps_10000_achievement_tracker > 10000 }
+				}
+				set_country_flag = caps_10000_total_achievement
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = caps_exempt
+			}
+			set_variable = { caps_number_display = 0 }
+		}
+	}
+	else = {
+		multiply_temp_variable = { caps_to_add = 1.25 }
+		add_political_power = caps_to_add
+	}
+}
+check_bankrupt = {
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					
+					check_variable = { caps_number_display < 0 }
+					check_variable = { caps_net < 0 }
+				}
+				has_dynamic_modifier = { modifier = caps_bankruptcy_modifier }
+			}
+		}
+		
+		if = {
+			limit = { has_global_flag = caps_debug_logs }
+			log = "Changing bankrupt caps"
+		}
+		
+		set_variable = { caps_bankrupcy_deficit_stab = caps_net }
+		set_temp_variable = { caps_bankrupcy_deficit = caps_bankrupcy_deficit_stab }
+		if = {
+			limit = { get_caps_income = yes }
+			set_temp_variable = { caps_bankrupt_temp = caps_net_income_temp }
+		}
+		divide_temp_variable = { caps_bankrupcy_deficit = caps_bankrupt_temp }
+		clamp_temp_variable = { var = caps_bankrupcy_deficit max = 0 }
+		multiply_temp_variable = { caps_bankrupcy_deficit = -2 }
+		multiply_variable = { caps_bankrupcy_deficit_stab = @BANKRUPT_MULTI }
+		multiply_variable = { caps_bankrupcy_deficit_stab = caps_bankrupcy_deficit }
+		clamp_variable = {
+			var = caps_bankrupcy_deficit_stab
+			min = @BANKRUPT_CLAMP
+			max = 0
+		}
+		set_variable = { caps_bankrupcy_deficit_sur = caps_bankrupcy_deficit_stab }
+		multiply_variable = { caps_bankrupcy_deficit_sur = @BANKRUPT_MULTI_SUR }
+		
+		if = {
+			limit = {
+				NOT = {
+					has_dynamic_modifier = { modifier = caps_bankruptcy_modifier }
+				}
+			}
+			add_dynamic_modifier = { modifier = caps_bankruptcy_modifier }
+			force_update_dynamic_modifier = yes
+			
+			country_event = bankrupt_events.1
+		}
+		force_update_dynamic_modifier = yes
+	}
+}
+update_caps_income = {
+	if = {
+		limit = {
+			OR = {
+				check_variable = {
+					temp_income_source = 0
+				}
+				check_variable = {
+					temp_income_id = 0
+				}
+			}
+		}
+		log = "ERROR - Caps Income Update Undefinted for [THIS.GetName]"
+	}
+	
+	if = {
+		limit = {
+			
+			check_variable = { temp_income_amount = 0 }
+			
+			any_of = {
+				array = caps_income_source
+				value = v
+				index = i
+				check_variable = { v = temp_income_source }
+				set_temp_variable = { index_of_temp_remove = i }
+			}
+		}
+		
+		remove_from_array = {
+			array = caps_income_amount
+			index = index_of_temp_remove
+		}
+		remove_from_array = {
+			array = caps_income_source
+			index = index_of_temp_remove
+		}
+		remove_from_array = {
+			array = caps_income_id
+			index = index_of_temp_remove
+		}
+	}
+	else_if = {
+		limit = {
+			
+			is_in_array = {
+				array = caps_income_source
+				value = temp_income_source
+			}
+			
+			any_of = {
+				array = caps_income_source
+				value = v
+				index = i
+				check_variable = { v = temp_income_source }
+				set_temp_variable = { index_of_temp_source = i }
+			}
+		}
+		set_variable = { caps_income_amount^index_of_temp_source = temp_income_amount }
+	}
+	
+	else = {
+		add_to_array = { caps_income_amount = temp_income_amount }
+		add_to_array = { caps_income_source = temp_income_source }
+		add_to_array = { caps_income_id = temp_income_id }
+	}
+}
+update_caps_expense = {
+	if = {
+		limit = {
+			OR = {
+				check_variable = {
+					temp_expense_source = 0
+				}
+				check_variable = {
+					temp_expense_id = 0
+				}
+			}
+		}
+		log = "ERROR - Caps Expense Update Undefinted"
+	}
+	
+	if = {
+		limit = {
+			
+			check_variable = { temp_expense_amount = 0 }
+			
+			any_of = {
+				array = caps_expense_source
+				value = v
+				index = i
+				check_variable = { v = temp_expense_source }
+				set_temp_variable = { index_of_temp_remove = i }
+			}
+		}
+		
+		remove_from_array = {
+			array = caps_expense_amount
+			index = index_of_temp_remove
+		}
+		remove_from_array = {
+			array = caps_expense_source
+			index = index_of_temp_remove
+		}
+		remove_from_array = {
+			array = caps_expense_id
+			index = index_of_temp_remove
+		}
+	}
+	else_if = {
+		limit = {
+			
+			is_in_array = {
+				array = caps_expense_source
+				value = temp_expense_source
+			}
+			
+			any_of = {
+				array = caps_expense_source
+				value = v
+				index = i
+				check_variable = { v = temp_expense_source }
+				set_temp_variable = { index_of_temp_source = i }
+			}
+		}
+		set_variable = { caps_expense_amount^index_of_temp_source = temp_expense_amount }
+	}
+	
+	else = {
+		add_to_array = { caps_expense_amount = temp_expense_amount }
+		add_to_array = { caps_expense_source = temp_expense_source }
+		add_to_array = { caps_expense_id = temp_expense_id }
+	}
+}
+update_caps = {
+	clean_caps_income_arrays = yes
+	clean_caps_expense_arrays = yes
+	
+	set_variable = { caps_net_income = 0 }
+	
+	for_each_loop = {
+		array = caps_income_amount
+		value = amount
+		index = i
+		
+		
+		apply_indexed_income_modifiers_effect = yes
+		add_to_variable = { caps_net_income = amount }
+		
+	}
+	add_to_variable = { caps_net_income = modifier@caps_flat_income_modifier }
+	
+	
+	set_variable = { caps_net_expense = 0 }
+	for_each_loop = {
+		array = caps_expense_amount
+		value = amount
+		index = i
+		apply_indexed_expense_modifiers_effect = yes
+		add_to_variable = { caps_net_expense = amount }
+	}
+	clamp_variable = { var = caps_net_expense max = 0 }
+	
+	set_variable = { caps_net = caps_net_income }
+	add_to_variable = { caps_net = caps_net_expense }
+	
+	check_bankrupt = yes
+}
+clean_caps_income_arrays = {
+	set_temp_variable = { iterator = caps_income_amount^num }
+	subtract_from_temp_variable = { iterator = 1 }
+	while_loop_effect = {
+		limit = {
+			check_variable = { iterator > -1 }
+		}
+		if = {
+			limit = {
+				check_variable = { caps_income_amount^iterator = 0 }
+			}
+			remove_from_array = { array = caps_income_amount index = iterator }
+			remove_from_array = { array = caps_income_source index = iterator }
+			remove_from_array = { array = caps_income_id index = iterator }
+		}
+		subtract_from_temp_variable = { iterator = 1 }
+	}
+}
+clean_caps_expense_arrays = {
+	set_temp_variable = { iterator = caps_expense_amount^num }
+	subtract_from_temp_variable = { iterator = 1 }
+	while_loop_effect = {
+		limit = {
+			check_variable = { iterator > -1 }
+		}
+		if = {
+			limit = {
+				check_variable = { caps_expense_amount^iterator = 0 }
+			}
+			remove_from_array = { array = caps_expense_amount index = iterator }
+			remove_from_array = { array = caps_expense_source index = iterator }
+			remove_from_array = { array = caps_expense_id index = iterator }
+		}
+		subtract_from_temp_variable = { iterator = 1 }
+	}
+}
+apply_indexed_income_modifiers_effect = {
+	if = {
+		limit = {
+			apply_indexed_income_modifiers = yes
+		}
+		
+	}
+}
+apply_indexed_expense_modifiers_effect = {
+	if = {
+		limit = {
+			apply_indexed_expense_modifiers = yes
+		}
+		
+	}
+}
+update_node_value = {
+	set_variable = { node_value = node_base_value }
+	set_temp_variable = { node_trade_value_temp = node_trade_value }
+	
+	CONTROLLER = {
+		set_temp_variable = { temp_trade_country_rate = modifier@caps_country_trade_modifier } 
+		set_temp_variable = { temp_base_modifier = modifier@evolution_income_source_modifier_2 } 
+	}
+	
+	clamp_temp_variable = {
+		var = temp_trade_country_rate 
+		min = 0
+		max = 1
+	}
+	add_to_temp_variable = { temp_base_modifier = 1 } 
+	multiply_temp_variable = { node_trade_value_temp = temp_trade_country_rate } 
+	set_temp_variable = { temp_trade_modifier = modifier@caps_node_trade_modifier } 
+	add_to_temp_variable = { temp_base_modifier = modifier@caps_node_base_modifier } 
+	CONTROLLER = {
+		add_to_temp_variable = { temp_trade_modifier = modifier@caps_node_trade_modifier } 
+	}
+	add_to_temp_variable = { temp_trade_modifier = 1 } 
+	if = {
+		limit = { has_state_flag = main_node_@CONTROLLER }
+		add_to_temp_variable = { temp_base_modifier = @MAIN_MULTI }
+	}
+	else_if = {
+		limit = { NOT = { is_core_of = CONTROLLER } }
+		add_to_temp_variable = { temp_base_modifier = @NON_CORE_MULTI }
+		add_to_temp_variable = { temp_trade_modifier = @NON_CORE_MULTI }
+	}
+	set_temp_variable = { temp_resistance = resistance }
+	multiply_temp_variable = { temp_resistance = 0.005 }
+	if = {
+		limit = { NOT = { is_core_of = CONTROLLER } }
+		subtract_from_temp_variable = { temp_base_modifier = temp_resistance }
+		subtract_from_temp_variable = { temp_trade_modifier = temp_resistance }
+	}
+	if = {
+		limit = {
+			any_of_scopes = {
+				array = trade_node_member_states
+				is_coastal = yes
+			}
+		}
+		add_to_temp_variable = { temp_trade_modifier = @RIVER_MULTI }
+	}
+	clamp_temp_variable = {
+		var = temp_base_modifier
+		min = 0
+		max = 10
+	}
+	clamp_temp_variable = {
+		var = temp_trade_modifier
+		min = 0
+		max = 10
+	}
+	multiply_variable = {
+		node_value = temp_base_modifier
+	}
+	set_variable = {
+		effective_node_base_value = node_value
+	}
+	multiply_temp_variable = {
+		node_trade_value_temp = temp_trade_modifier
+	}
+	set_variable = {
+		effective_node_trade_value = node_trade_value_temp
+	}
+	add_to_variable = {
+		node_value = node_trade_value_temp
+	}
+	if = {
+		limit = { has_state_flag = state_node_disabled }
+		set_variable = { node_value = 0 }
+	}
+	
+	subtract_from_temp_variable = { temp_trade_modifier = 1 }
+	set_variable = {
+		node_base_modifier_total = temp_base_modifier
+	}
+	set_variable = {
+		node_trade_modifier_total = temp_trade_modifier
+	}
+	CONTROLLER = {
+		set_temp_variable = { temp_income_source = PREV.id }
+		set_temp_variable = { temp_income_amount = PREV.node_value }
+		set_temp_variable = { temp_income_id = 2 }
+		update_caps_income = yes
+	}
+}

@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 
+from owb_economy_currencies import adapt_currencies
+from owb_economy_runeterra_theme import apply_theme
 from owb_economy_map import build_map
 from owb_economy_policies import build_policies
 from owb_economy_runtime import (
@@ -17,7 +19,9 @@ from owb_economy_runtime import (
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path("E:/Local Repo/Runeterra-diagnostics/OWB-5.1.13-baseline")
 HOST = Path("C:/Users/stena/Documents/Paradox Interactive/Hearts of Iron IV/mod/Azir")
-BASE = Path("E:/Local Repo/Runeterra-diagnostics/owb-creature-research-preview")
+# The research overlay is folded into Azir; its old preview (owb-creature-research-preview) is stale and must
+# not be loaded over current Azir. Building on Azir itself gives byte-identical economy content.
+BASE = HOST
 GAME = Path("E:/SteamLibrary/steamapps/common/Hearts of Iron IV")
 WORKSHOP = Path("E:/SteamLibrary/steamapps/workshop/content/394360")
 NAME = "Azir - OWB Economy Preview"
@@ -274,13 +278,15 @@ def build(source=SOURCE, host=HOST, base=BASE):
     reused_modifiers = reuse_baseline_modifiers(outputs, base)
     sound_assets(source, outputs, base, host)
     art_bindings = private_art_bindings(outputs)
+    currencies = adapt_currencies(outputs, existing_tags)
+    theme = apply_theme(outputs, layers)
     script = "\n".join(raw.decode("utf-8-sig", errors="replace") for key, raw in outputs.items()
                        if key.endswith(".txt"))
     tokens = sorted(set(re.findall(r"\bowb_coring_source_[A-Za-z0-9_]+\b", script)))
     outputs["common/synchronized_dynamic_tokens/zz_owb_economy_tokens.txt"] = (
         "# Source identity tokens used by the economy copy.\n" + "\n".join(tokens) + "\n").encode("utf-8")
     outputs["descriptor.mod"] = (f'name="{NAME}"\nversion="1"\n'
-                                 'dependencies={ "Azir - OWB Research Preview" }\n'
+                                 'dependencies={ "Runeterra - Azir" }\n'
                                  'supported_version="1.20.*"\n').encode("utf-8")
     report = {
         "source": str(source), "research_baseline": str(base), "host": str(host),
@@ -292,6 +298,8 @@ def build(source=SOURCE, host=HOST, base=BASE):
         "inherited_identical_modifiers": reused_modifiers,
         "inherited_coring_adapter": inherited_coring,
         "runtime_localization_callbacks": runtime_localization,
+        "runeterra_currencies": currencies,
+        "runeterra_theme": theme,
         "native_acceptance": "pending observed gameplay and screenshots",
     }
     # Native script/UI parsers reject BOM tokens, including source markers moved

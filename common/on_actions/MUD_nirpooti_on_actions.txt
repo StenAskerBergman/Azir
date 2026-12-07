@@ -1,0 +1,41 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            if = { limit = { country_exists = MUD } MUD = { MUD_sync_nirpooti_spirit = yes } }
+            23 = { controller = { MUD_sync_nirpooti_spirit = yes } }
+        }
+    }
+
+    on_state_control_changed = {
+        effect = {
+            if = {
+                limit = { FROM.FROM = { state = 23 } }
+                # Migrate the former holder before calculating the new holder's tier.
+                FROM = { MUD_sync_nirpooti_spirit = yes }
+                MUD_sync_nirpooti_spirit = yes
+            }
+        }
+    }
+    # Reconcile ownership, core or occupation changes that leave the controller unchanged.
+    on_daily = {
+        effect = {
+            if = {
+                limit = {
+                    OR = {
+                        controls_state = 23
+                        AND = {
+                            original_tag = MUD
+                            NOT = { has_country_flag = MUD_nirpooti_state_progress_migrated }
+                        }
+                        has_idea = MUD_wild_nirpooti_beds
+                        has_idea = MUD_nirpooti_groves
+                        has_idea = MUD_nirpooti_groves_2
+                        has_idea = MUD_nirpooti_groves_3
+                        has_idea = MUD_nirpooti_hydroponics
+                    }
+                }
+                MUD_sync_nirpooti_spirit = yes
+            }
+        }
+    }
+}

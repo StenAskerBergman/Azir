@@ -1,0 +1,30 @@
+IXT_can_organize_prefectures = {
+    IXT_petitions_available = yes
+    OR = {
+        IXT_vigilance_low = yes
+        has_country_flag = IXT_crackdown_enforced
+    }
+}
+
+IXT_can_hold_final_hearing = {
+    IXT_petitions_available = yes
+    has_country_flag = IXT_challenge_pending
+    has_country_flag = IXT_prefectural_backing
+}
+
+IXT_can_ratify_accord = {
+    IXT_can_hold_final_hearing = yes
+    has_active_mission = IXT_final_hearing
+    IXT_vigilance_high = no
+    has_stability > 0.40
+}
+
+IXT_can_present_accord = {
+    IXT_can_ratify_accord = yes
+    OR = {
+        has_country_flag = IXT_accord_terms_prepared
+        has_completed_focus = IXT_ratify_yun_tal_accord
+    }
+    NOT = { has_country_flag = IXT_accord_vote_pending }
+    NOT = { has_country_flag = IXT_accord_rejected }
+}

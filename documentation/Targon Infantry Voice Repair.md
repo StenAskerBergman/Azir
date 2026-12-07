@@ -1,6 +1,6 @@
 # Targon infantry voices
 
-**27 November 2026.** The prior `sound/tar_vo.asset` referenced 65 missing combat and retreat WAVs. Searches of the local mod folders, installed HOI4 and Workshop files, and Downloads did not find those filenames. The existing six idle clips remain unchanged.
+**27 November 2026.** The prior `sound/tar_vo.asset` referenced 65 missing combat and retreat WAVs. Searches of the local mod folders, installed HOI4 and Workshop files, and Downloads did not find those filenames. On 3 December 2026 the six idle samples were replaced with standalone Solari Soldier and Shieldbearer summon recordings. The exact idle source filenames are annotated in sound/tar_vo.asset.
 
 The repair converts existing local Legends of Runeterra OGG recordings to mono, 44.1 kHz, 16-bit PCM WAV. The existing TAR sound effects retain their names and tuning. `sound/files/` contains the source files; the following are the exact source-to-runtime mappings:
 

@@ -8,20 +8,24 @@ on_actions = {
 				if = {
 					limit = {
 						country_exists = BLZ
-						NOT = { BLZ = { has_idea = SHU_noxian_colony } }
 					}
-					BLZ = { add_ideas = SHU_noxian_colony }
-				}
-				# Noxian colonies of northern Shurima: Bel'zhun, Desert Port Villages,
-				# The Desert's Keep, Outer Shuriman Colony, The Sai's Hold
-				every_state = {
-					limit = {
-						OR = { state = 99 state = 100 state = 101 state = 102 state = 103 }
-						is_owned_by = NOX
-						NOT = { has_dynamic_modifier = { modifier = SHU_noxian_colonial_holding } }
+					if = {
+						limit = { NOT = { BLZ = { has_idea = SHU_noxian_colony } } }
+						BLZ = { add_ideas = SHU_noxian_colony }
 					}
-					add_dynamic_modifier = { modifier = SHU_noxian_colonial_holding }
+					if = {
+						limit = { NOT = { BLZ = { has_idea = SHU_suns_of_belzhun } } }
+						BLZ = { add_ideas = SHU_suns_of_belzhun }
+					}
 				}
+				# Noxian colonies of northern Shurima, one burden each. The modifiers'
+				# own enable checks Noxian or Noxian-subject ownership, so they are
+				# added regardless of the starting owner (Bel'zhun holds all five).
+				99 = { add_dynamic_modifier = { modifier = SHU_noxian_trifarix_tithe } }			# Bel'zhun
+				100 = { add_dynamic_modifier = { modifier = SHU_noxian_legion_levy } }			# Desert Port Villages
+				101 = { add_dynamic_modifier = { modifier = SHU_noxian_quartered_warhost } }		# The Desert's Keep
+				102 = { add_dynamic_modifier = { modifier = SHU_noxian_spoils_of_the_victors } }	# Outer Shuriman Colony
+				103 = { add_dynamic_modifier = { modifier = SHU_noxian_writ_ends_at_the_walls } }	# The Sai's Hold
 			}
 		}
 	}

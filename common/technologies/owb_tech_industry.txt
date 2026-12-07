@@ -1,0 +1,4177 @@
+technologies = {
+	@Col_1 = 8
+	@Col_2 = 10
+	@Col_3 = 12
+	@Col_4 = 14
+	@Col_5 = 16
+	@Col_6 = 18
+	@Col_7 = 20
+	@Col_8 = 22
+	@Col_9 = 24
+	@Col_10 = 26
+	@Col_11 = 28
+	@Col_12 = 30
+
+	@col_13 = 34
+	@col_14 = 36
+	@col_15 = 38
+	@col_16 = 40
+	@col_17 = 42
+
+	@Row_1 = 0
+	@Row_2 = 1
+	@Row_3 = 2
+	@Row_4 = 3
+	@Row_5 = 4
+	@Row_6 = 5
+	@Row_7 = 6
+	@Row_8 = 7
+	@Row_9 = 8
+	@Row_10 = 9
+	@Row_11 = 10
+	@Row_12 = 11
+	@Row_13 = 12
+	@Row_14 = 13
+	@Row_15 = 14
+	@Row_16 = 15
+	@Row_17 = 16
+	@Row_18 = 17
+	@Row_19 = 18
+	@Row_20 = 19
+	@Row_21 = 20
+	@Row_22 = 21
+	@Row_23 = 22
+	@Row_24 = 23
+	@Row_25 = 24
+
+	tool_engineering = {
+
+		production_factory_max_efficiency_factor = 0.05
+		production_factory_efficiency_gain_factor = 0.02
+		industrial_capacity_dockyard = 0.02
+
+		path = {
+			leads_to_tech = maketool_engineering_1
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = scavtool_engineering_1
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			tools_tech_level_tribal = 1
+		}
+
+		research_cost = 1.25
+		start_year = 990
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_2 y = @Col_1 }
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		categories = {
+			industry
+			tool_tech
+			production_and_construction_category
+			tribal_tech_category
+		}
+	}
+
+	# Improvised Tools
+	maketool_engineering_1 = {
+
+		XOR = {
+			scavtool_engineering_1
+		}
+
+		production_factory_max_efficiency_factor = 0.07
+		production_factory_efficiency_gain_factor = 0.025
+		industrial_capacity_dockyard = 0.02
+
+		path = {
+			leads_to_tech = maketool_engineering_2
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			tools_tech_level_tribal = 1
+		}
+
+		research_cost = 2.5
+		start_year = 990
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_3 y = @Col_2 }
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				factor = 10
+				date > "990.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "991.1.1"
+			}
+			modifier = {
+				factor = 2
+				has_tech = tools_tech_level_settler
+			}
+			modifier = {
+				factor = 2
+				has_tech = tools_tech_level_scientific
+			}
+			modifier = {
+				factor = 0
+				has_tech = scavtool_engineering_1
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = scavtool_engineering_1
+			}
+		}
+
+		categories = {
+			industry
+			tool_tech
+			production_and_construction_category
+			tribal_tech_category
+		}
+	}
+
+	# Basic Tools
+	maketool_engineering_2 = {
+
+		production_factory_max_efficiency_factor = 0.07
+		production_factory_efficiency_gain_factor = 0.025
+		industrial_capacity_dockyard = 0.02
+
+		path = {
+			leads_to_tech = maketool_engineering_3
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			tools_tech_level_tribal = 1
+		}
+
+		research_cost = 2.5
+		start_year = 992
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_3 y = @Col_4 }
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				#These techs shouldn't be rushed for nations with these techs, as they have no ahead of time penalty for the same or similar bonuses
+				factor = 0
+				has_tech = tribal_tech_access_tech
+				NOT = { has_tech = tribal_production_tech }
+				date < "992.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "992.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "993.1.1"
+			}
+			modifier = {
+				factor = 2
+				has_tech = tools_tech_level_settler
+			}
+			modifier = {
+				factor = 2
+				has_tech = tools_tech_level_scientific
+			}
+			modifier = {
+				factor = 0
+				has_tech = scavtool_engineering_1
+			}
+		}
+
+		categories = {
+			industry
+			tool_tech
+			production_and_construction_category
+			tribal_tech_category
+		}
+	}
+
+	# Manufactured Tools
+	maketool_engineering_3 = {
+
+		production_factory_max_efficiency_factor = 0.06
+		production_factory_efficiency_gain_factor = 0.025
+		industrial_capacity_dockyard = 0.02
+
+		path = {
+			leads_to_tech = maketool_engineering_4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 993
+
+		dependencies = {
+			tools_tech_level_settler = 1
+		}
+		### Caps decision Unlock:
+		on_research_complete = {
+			custom_effect_tooltip = caps_unlock_industry_decisions
+		}
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_3 y = @Col_6 }
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				#These techs shouldn't be rushed for nations with these techs, as they have no ahead of time penalty for the same or similar bonuses
+				factor = 0
+				has_tech = tribal_tech_access_tech
+				NOT = { has_tech = tribal_production_tech_2 }
+				date < "993.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "993.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "994.1.1"
+			}
+			modifier = {
+				factor = 2
+				has_tech = tools_tech_level_settler
+			}
+			modifier = {
+				factor = 2
+				has_tech = tools_tech_level_scientific
+			}
+			modifier = {
+				factor = 0
+				has_tech = scavtool_engineering_1
+			}
+		}
+
+		categories = {
+			industry
+			tool_tech
+			production_and_construction_category
+			civilized_tech_category
+		}
+	}
+
+	# Refined Tools
+	maketool_engineering_4 = {
+
+		production_factory_max_efficiency_factor = 0.06
+		production_factory_efficiency_gain_factor = 0.025
+		industrial_capacity_dockyard = 0.02
+
+		path = {
+			leads_to_tech = maketool_engineering_5
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 994
+
+		dependencies = {
+			tools_tech_level_settler = 1
+		}
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_3 y = @Col_7 }
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				#These techs shouldn't be rushed for nations with these techs, as they have no ahead of time penalty for the same or similar bonuses
+				factor = 0
+				has_tech = tribal_tech_access_tech
+				NOT = { has_tech = tribal_production_tech_3 }
+				date < "994.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "994.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "995.1.1"
+			}
+			modifier = {
+				factor = 2
+				has_tech = tools_tech_level_settler
+			}
+			modifier = {
+				factor = 2
+				has_tech = tools_tech_level_scientific
+			}
+			modifier = {
+				factor = 0
+				has_tech = scavtool_engineering_1
+			}
+		}
+
+		categories = {
+			industry
+			tool_tech
+			production_and_construction_category
+			civilized_tech_category
+		}
+	}
+
+	# Advanced Tools
+	maketool_engineering_5 = {
+
+		production_factory_max_efficiency_factor = 0.06
+		production_factory_efficiency_gain_factor = 0.025
+		industrial_capacity_dockyard = 0.02
+
+		research_cost = 2.5
+		start_year = 995
+
+		dependencies = {
+			tools_tech_level_settler = 1
+		}
+
+		path = {
+			leads_to_tech = maketool_engineering_6
+			research_cost_coeff = 1
+		}
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_3 y = @Col_8 }
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				#These techs shouldn't be rushed for nations with these techs, as they have no ahead of time penalty for the same or similar bonuses
+				factor = 0
+				has_tech = tribal_tech_access_tech
+				NOT = { has_tech = tribal_production_tech_4 }
+				date < "995.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "995.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "996.1.1"
+			}
+			modifier = {
+				factor = 2
+				has_tech = tools_tech_level_settler
+			}
+			modifier = {
+				factor = 2
+				has_tech = tools_tech_level_scientific
+			}
+			modifier = {
+				factor = 0
+				has_tech = scavtool_engineering_1
+			}
+		}
+
+		categories = {
+			industry
+			tool_tech
+			production_and_construction_category
+			civilized_tech_category
+		}
+	}
+
+	# Power Tools
+	maketool_engineering_6 = {
+
+		production_factory_max_efficiency_factor = 0.05
+		production_factory_efficiency_gain_factor = 0.025
+		industrial_capacity_dockyard = 0.02
+
+		research_cost = 2.5
+		start_year = 998
+
+		dependencies = {
+			tools_tech_level_scientific = 1
+		}
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_3 y = @Col_11 }
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				factor = 10
+				date > "998.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "999.1.1"
+			}
+			modifier = {
+				factor = 2
+				has_tech = tools_tech_level_settler
+			}
+			modifier = {
+				factor = 2
+				has_tech = tools_tech_level_scientific
+			}
+			modifier = {
+				factor = 0
+				has_tech = scavtool_engineering_1
+			}
+		}
+
+		categories = {
+			industry
+			tool_tech
+			production_and_construction_category
+			scientific_tech_category
+		}
+	}
+
+	# Scavenged Tools
+	scavtool_engineering_1 = {
+
+		XOR = {
+			maketool_engineering_1
+		}
+
+		production_factory_max_efficiency_factor = 0.09
+		production_factory_start_efficiency_factor = 0.03
+		industrial_capacity_dockyard = 0.025
+
+		path = {
+			leads_to_tech = scavtool_engineering_2
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			tools_tech_level_tribal = 1
+		}
+
+		research_cost = 2.5
+		start_year = 990
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_1 y = @Col_2 }
+		}
+
+		ai_will_do = {
+			factor = 1.5
+			modifier = {
+				factor = 10
+				date > "990.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "991.1.1"
+			}
+			modifier = {
+				factor = 0
+				has_tech = tools_tech_level_settler
+			}
+			modifier = {
+				factor = 0
+				has_tech = tools_tech_level_scientific
+			}
+			modifier = {
+				factor = 0
+				has_tech = maketool_engineering_1
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = maketool_engineering_1
+			}
+		}
+
+		categories = {
+			industry
+			tool_tech
+			production_and_construction_category
+			tribal_tech_category
+		}
+	}
+
+	# Tracking Dogs
+	scavtool_engineering_2 = {
+
+		production_factory_max_efficiency_factor = 0.08
+		production_factory_start_efficiency_factor = 0.03
+		industrial_capacity_dockyard = 0.025
+
+		path = {
+			leads_to_tech = scavtool_engineering_3
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			tools_tech_level_tribal = 1
+		}
+
+		research_cost = 2.5
+		start_year = 991
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_1 y = @Col_3 }
+		}
+
+		ai_will_do = {
+			factor = 1.5
+			modifier = {
+				#These techs shouldn't be rushed for nations with these techs, as they have no ahead of time penalty for the same or similar bonuses
+				factor = 0
+				has_tech = tribal_tech_access_tech
+				NOT = { has_tech = tribal_production_tech }
+				date < "991.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "992.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "993.1.1"
+			}
+			modifier = {
+				factor = 0
+				has_tech = tools_tech_level_settler
+			}
+			modifier = {
+				factor = 0
+				has_tech = tools_tech_level_scientific
+			}
+			modifier = {
+				factor = 0
+				has_tech = maketool_engineering_1
+			}
+		}
+
+		categories = {
+			industry
+			tool_tech
+			production_and_construction_category
+			tribal_tech_category
+		}
+	}
+
+	# Search Patterns
+	scavtool_engineering_3 = {
+
+		production_factory_max_efficiency_factor = 0.07
+		production_factory_start_efficiency_factor = 0.03
+		industrial_capacity_dockyard = 0.025
+
+		research_cost = 2.5
+		start_year = 992
+
+		dependencies = {
+			tools_tech_level_tribal = 1
+		}
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_1 y = @Col_4 }
+		}
+
+		ai_will_do = {
+			factor = 1.5
+			modifier = {
+				#These techs shouldn't be rushed for nations with these techs, as they have no ahead of time penalty for the same or similar bonuses
+				factor = 0
+				has_tech = tribal_tech_access_tech
+				NOT = { has_tech = tribal_production_tech_2 }
+				date < "992.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "993.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "994.1.1"
+			}
+			modifier = {
+				factor = 0
+				has_tech = tools_tech_level_settler
+			}
+			modifier = {
+				factor = 0
+				has_tech = tools_tech_level_scientific
+			}
+			modifier = {
+				factor = 0
+				has_tech = maketool_engineering_1
+			}
+		}
+
+		categories = {
+			industry
+			tool_tech
+			production_and_construction_category
+			tribal_tech_category
+		}
+	}
+
+	basic_industry_tech = {
+
+		global_building_slots_factor = 0.05
+		production_factory_start_efficiency_factor = 0.05
+		industrial_capacity_dockyard = 0.02
+		line_change_production_efficiency_factor = 0.05
+
+		path = {
+			leads_to_tech = generalized_industry_tech_1
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = specialized_industry_tech_1
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			tools_tech_level_tribal = 1
+		}
+
+		research_cost = 1.25
+		start_year = 990
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_6 y = @Col_1 }
+		}
+
+		categories = {
+			industry
+			industry_specialisation_category
+			production_and_construction_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		ai_research_weights = {
+			defensive = -1.0
+		}
+	}
+
+	generalized_industry_tech_1 = {
+		global_building_slots_factor = 0.12
+		industrial_capacity_factory = 0.09
+		conscription_factor = 0.02
+		industrial_capacity_dockyard = 0.03
+
+		XOR = {
+			specialized_industry_tech_1
+		}
+
+		path = {
+			leads_to_tech = generalized_industry_tech_2
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			tools_tech_level_tribal = 1
+		}
+
+		research_cost = 2.5
+		start_year = 990
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_5 y = @Col_2 }
+		}
+
+		categories = {
+			industry
+			industry_specialisation_category
+			production_and_construction_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				factor = 10
+				date > "990.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "991.1.1"
+			}
+			modifier = {
+				factor = 0
+				has_tech = specialized_industry_tech_1
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = specialized_industry_tech_1
+			}
+		}
+
+		ai_research_weights = {
+			defensive = -1.0
+		}
+	}
+
+	generalized_industry_tech_2 = {
+		global_building_slots_factor = 0.12
+		industrial_capacity_factory = 0.09
+		conscription_factor = 0.02
+		industrial_capacity_dockyard = 0.03
+
+		path = {
+			leads_to_tech = generalized_industry_tech_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 992
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_5 y = @Col_4 }
+		}
+
+		dependencies = {
+			tools_tech_level_tribal = 1
+		}
+
+		categories = {
+			industry
+			industry_specialisation_category
+			production_and_construction_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				factor = 10
+				date > "992.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "993.1.1"
+			}
+		}
+
+		ai_research_weights = {
+			defensive = -1.0
+		}
+	}
+
+	generalized_industry_tech_3 = {
+		global_building_slots_factor = 0.12
+		industrial_capacity_factory = 0.07
+		conscription_factor = 0.02
+		industrial_capacity_dockyard = 0.03
+
+		path = {
+			leads_to_tech = generalized_industry_tech_4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 993
+
+		dependencies = {
+			tools_tech_level_settler = 1
+		}
+		### Caps decision Unlock:
+		on_research_complete = {
+			custom_effect_tooltip = caps_unlock_sanitation_decisions
+		}
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_5 y = @Col_6 }
+		}
+
+		categories = {
+			industry
+			industry_specialisation_category
+			production_and_construction_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				factor = 10
+				date > "993.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "994.1.1"
+			}
+		}
+
+		ai_research_weights = {
+			defensive = -1.0
+		}
+	}
+
+	generalized_industry_tech_4 = {
+		global_building_slots_factor = 0.12
+		industrial_capacity_factory = 0.07
+		conscription_factor = 0.02
+		industrial_capacity_dockyard = 0.03
+
+		path = {
+			leads_to_tech = generalized_industry_tech_5
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 994
+
+		dependencies = {
+			tools_tech_level_settler = 1
+		}
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_5 y = @Col_7 }
+		}
+
+		categories = {
+			industry
+			industry_specialisation_category
+			production_and_construction_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				factor = 10
+				date > "994.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "994.1.1"
+			}
+		}
+
+		ai_research_weights = {
+			defensive = -1.0
+		}
+	}
+
+	generalized_industry_tech_5 = {
+		global_building_slots_factor = 0.12
+		industrial_capacity_factory = 0.07
+		conscription_factor = 0.02
+		industrial_capacity_dockyard = 0.03
+
+		path = {
+			leads_to_tech = generalized_industry_tech_6
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 995
+
+		dependencies = {
+			tools_tech_level_settler = 1
+		}
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_5 y = @Col_8 }
+		}
+
+		categories = {
+			industry
+			industry_specialisation_category
+			production_and_construction_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				factor = 10
+				date > "995.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "996.1.1"
+			}
+		}
+
+		ai_research_weights = {
+			defensive = -1.0
+		}
+	}
+
+	generalized_industry_tech_6 = {
+		global_building_slots_factor = 0.12
+		industrial_capacity_factory = 0.06
+		conscription_factor = 0.02
+		industrial_capacity_dockyard = 0.03
+
+		path = {
+			leads_to_tech = generalized_industry_tech_7
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 997
+
+		dependencies = {
+			tools_tech_level_scientific = 1
+		}
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_5 y = @Col_10 }
+		}
+
+		categories = {
+			industry
+			industry_specialisation_category
+			production_and_construction_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				factor = 10
+				date > "997.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "998.1.1"
+			}
+		}
+
+		ai_research_weights = {
+			defensive = -1.0
+		}
+	}
+
+	generalized_industry_tech_7 = {
+		global_building_slots_factor = 0.12
+		industrial_capacity_factory = 0.06
+		conscription_factor = 0.02
+		industrial_capacity_dockyard = 0.03
+
+		research_cost = 2.5
+		start_year = 999
+
+		dependencies = {
+			tools_tech_level_scientific = 1
+		}
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_5 y = @Col_12 }
+		}
+
+		categories = {
+			industry
+			industry_specialisation_category
+			production_and_construction_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				factor = 10
+				date > "999.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "1000.1.1"
+			}
+		}
+
+		ai_research_weights = {
+			defensive = -1.0
+		}
+	}
+
+	specialized_industry_tech_1 = {
+		industrial_capacity_factory = 0.12
+		global_building_slots_factor = 0.1
+		line_change_production_efficiency_factor = -0.03
+		industrial_capacity_dockyard = 0.04
+
+		XOR = {
+			generalized_industry_tech_1
+		}
+
+		path = {
+			leads_to_tech = specialized_industry_tech_2
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			tools_tech_level_tribal = 1
+		}
+
+		research_cost = 2.5
+		start_year = 990
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_7 y = @Col_2 }
+		}
+
+		categories = {
+			industry
+			industry_specialisation_category
+			production_and_construction_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				factor = 10
+				date > "990.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "991.1.1"
+			}
+			modifier = {
+				factor = 0
+				has_tech = generalized_industry_tech_1
+			}
+			modifier = {
+				factor = 0
+				is_researching_technology = generalized_industry_tech_1
+			}
+		}
+
+		ai_research_weights = {
+			offensive = -1.0
+		}
+	}
+
+	specialized_industry_tech_2 = {
+		industrial_capacity_factory = 0.12
+		global_building_slots_factor = 0.1
+		line_change_production_efficiency_factor = -0.03
+		industrial_capacity_dockyard = 0.04
+
+		path = {
+			leads_to_tech = specialized_industry_tech_3
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			tools_tech_level_tribal = 1
+		}
+
+		research_cost = 2.5
+		start_year = 992
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_7 y = @Col_4 }
+		}
+
+		categories = {
+			industry
+			industry_specialisation_category
+			production_and_construction_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				factor = 10
+				date > "992.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "993.1.1"
+			}
+		}
+
+		ai_research_weights = {
+			offensive = -1.0
+		}
+	}
+
+	specialized_industry_tech_3 = {
+		industrial_capacity_factory = 0.10
+		global_building_slots_factor = 0.1
+		line_change_production_efficiency_factor = -0.03
+		industrial_capacity_dockyard = 0.04
+
+		path = {
+			leads_to_tech = specialized_industry_tech_4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 993
+
+		dependencies = {
+			tools_tech_level_settler = 1
+		}
+		### Caps decision Unlock:
+		on_research_complete = {
+			custom_effect_tooltip = caps_unlock_factory_research_decisions
+		}
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_7 y = @Col_6 }
+		}
+
+		categories = {
+			industry
+			industry_specialisation_category
+			production_and_construction_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				factor = 10
+				date > "993.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "993.1.1"
+			}
+		}
+
+		ai_research_weights = {
+			offensive = -1.0
+		}
+	}
+
+	specialized_industry_tech_4 = {
+		industrial_capacity_factory = 0.10
+		global_building_slots_factor = 0.1
+		line_change_production_efficiency_factor = -0.03
+		industrial_capacity_dockyard = 0.04
+
+		path = {
+			leads_to_tech = specialized_industry_tech_5
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 994
+
+		dependencies = {
+			tools_tech_level_settler = 1
+		}
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_7 y = @Col_7 }
+		}
+
+		categories = {
+			industry
+			industry_specialisation_category
+			production_and_construction_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				factor = 10
+				date > "994.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "995.1.1"
+			}
+		}
+
+		ai_research_weights = {
+			offensive = -1.0
+		}
+	}
+
+	specialized_industry_tech_5 = {
+		industrial_capacity_factory = 0.10
+		global_building_slots_factor = 0.1
+		line_change_production_efficiency_factor = -0.03
+		industrial_capacity_dockyard = 0.04
+
+		path = {
+			leads_to_tech = specialized_industry_tech_6
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 995
+
+		dependencies = {
+			tools_tech_level_settler = 1
+		}
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_7 y = @Col_8 }
+		}
+
+		categories = {
+			industry
+			industry_specialisation_category
+			production_and_construction_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				factor = 10
+				date > "995.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "996.1.1"
+			}
+		}
+
+		ai_research_weights = {
+			offensive = -1.0
+		}
+	}
+
+	specialized_industry_tech_6 = {
+		industrial_capacity_factory = 0.09
+		global_building_slots_factor = 0.1
+		line_change_production_efficiency_factor = -0.03
+		industrial_capacity_dockyard = 0.04
+
+		path = {
+			leads_to_tech = specialized_industry_tech_7
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 997
+
+		dependencies = {
+			tools_tech_level_scientific = 1
+		}
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_7 y = @Col_10 }
+		}
+
+		categories = {
+			industry
+			industry_specialisation_category
+			production_and_construction_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				factor = 10
+				date > "997.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "998.1.1"
+			}
+		}
+
+		ai_research_weights = {
+			offensive = -1.0
+		}
+	}
+
+	specialized_industry_tech_7 = {
+		industrial_capacity_factory = 0.09
+		global_building_slots_factor = 0.1
+		line_change_production_efficiency_factor = -0.03
+		industrial_capacity_dockyard = 0.04
+
+		research_cost = 2.5
+		start_year = 999
+
+		dependencies = {
+			tools_tech_level_scientific = 1
+		}
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_7 y = @Col_12 }
+		}
+
+		categories = {
+			industry
+			industry_specialisation_category
+			production_and_construction_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1.25
+			modifier = {
+				factor = 10
+				date > "999.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "1000.1.1"
+			}
+		}
+
+		ai_research_weights = {
+			offensive = -1.0
+		}
+	}
+
+	extraction_industry_tech_1 = {
+		local_resources_factor = 0.12
+		production_speed_metal_generator_factor = 0.05
+		production_speed_water_generator_factor = 0.05
+		production_speed_electricity_generator_factor = 0.05
+		production_speed_circuitry_generator_factor = 0.05
+
+		research_cost = 2.5
+		start_year = 990
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_9 y = @Col_2 }
+		}
+
+		path = {
+			leads_to_tech = extraction_industry_tech_2
+			research_cost_coeff = 0.8
+		}
+
+		dependencies = {
+			habitation_tech_level_tribal = 1
+		}
+
+		categories = {
+			industry
+			extraction_category
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				date < "990.1.1"
+			}
+			modifier = {
+				factor = 5.0
+				OR = {
+					tungsten > 4
+					steel > 4
+					rubber > 4
+					coal > 4
+					aluminium > 4
+					chromium > 4
+				}
+			}
+
+			modifier = {
+				factor = 1.5
+				OR = {
+					tungsten > 8
+					steel > 8
+					rubber > 8
+					coal > 8
+					aluminium > 8
+					chromium > 8
+				}
+			}
+		}
+	}
+
+	extraction_industry_tech_2 = {
+		local_resources_factor = 0.12
+		production_speed_metal_generator_factor = 0.05
+		production_speed_water_generator_factor = 0.05
+		production_speed_electricity_generator_factor = 0.05
+		production_speed_circuitry_generator_factor = 0.05
+
+		research_cost = 2.5
+		start_year = 992
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_9 y = @Col_4 }
+		}
+
+		path = {
+			leads_to_tech = extraction_industry_tech_3
+			research_cost_coeff = 0.8
+		}
+
+		dependencies = {
+			construction_industry_tech_2 = 1
+			habitation_tech_level_tribal = 1
+		}
+
+		categories = {
+			industry
+			extraction_category
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				date < "992.1.1"
+			}
+			modifier = {
+				factor = 5.0
+				OR = {
+					tungsten > 4
+					steel > 4
+					rubber > 4
+					coal > 4
+					aluminium > 4
+					chromium > 4
+				}
+			}
+
+			modifier = {
+				factor = 1.5
+				OR = {
+					tungsten > 8
+					steel > 8
+					rubber > 8
+					coal > 8
+					aluminium > 8
+					chromium > 8
+				}
+			}
+		}
+	}
+
+	extraction_industry_tech_3 = {
+		local_resources_factor = 0.12
+		production_speed_metal_generator_factor = 0.05
+		production_speed_water_generator_factor = 0.05
+		production_speed_electricity_generator_factor = 0.05
+		production_speed_circuitry_generator_factor = 0.05
+
+		research_cost = 2.5
+		start_year = 993
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_9 y = @Col_6 }
+		}
+
+		path = {
+			leads_to_tech = extraction_industry_tech_4
+			research_cost_coeff = 0.8
+		}
+
+		dependencies = {
+			habitation_tech_level_settler = 1
+			construction_industry_tech_3 = 1
+		}
+
+		categories = {
+			industry
+			extraction_category
+			resource_and_agriculture_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				date < "993.1.1"
+			}
+			modifier = {
+				factor = 5.0
+				OR = {
+					tungsten > 4
+					steel > 4
+					rubber > 4
+					coal > 4
+					aluminium > 4
+					chromium > 4
+				}
+			}
+
+			modifier = {
+				factor = 1.5
+				OR = {
+					tungsten > 8
+					steel > 8
+					rubber > 8
+					coal > 8
+					aluminium > 8
+					chromium > 8
+				}
+			}
+		}
+	}
+
+	extraction_industry_tech_4 = {
+		local_resources_factor = 0.12
+		production_speed_metal_generator_factor = 0.05
+		production_speed_water_generator_factor = 0.05
+		production_speed_electricity_generator_factor = 0.05
+		production_speed_circuitry_generator_factor = 0.05
+
+		research_cost = 2.5
+		start_year = 995
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_9 y = @Col_8 }
+		}
+
+		path = {
+			leads_to_tech = extraction_industry_tech_5
+			research_cost_coeff = 0.8
+		}
+
+		dependencies = {
+			habitation_tech_level_settler = 1
+			construction_industry_tech_4 = 1
+		}
+
+		categories = {
+			industry
+			extraction_category
+			resource_and_agriculture_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				date < "995.1.1"
+			}
+			modifier = {
+				factor = 5.0
+				OR = {
+					tungsten > 4
+					steel > 4
+					rubber > 4
+					coal > 4
+					aluminium > 4
+					chromium > 4
+				}
+			}
+
+			modifier = {
+				factor = 1.5
+				OR = {
+					tungsten > 8
+					steel > 8
+					rubber > 8
+					coal > 8
+					aluminium > 8
+					chromium > 8
+				}
+			}
+		}
+	}
+
+	extraction_industry_tech_5 = {
+		local_resources_factor = 0.12
+		production_speed_metal_generator_factor = 0.05
+		production_speed_water_generator_factor = 0.05
+		production_speed_electricity_generator_factor = 0.05
+		production_speed_circuitry_generator_factor = 0.05
+
+		research_cost = 2.5
+		start_year = 997
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_9 y = @Col_10 }
+		}
+
+		path = {
+			leads_to_tech = extraction_industry_tech_6
+			research_cost_coeff = 0.8
+		}
+
+		dependencies = {
+			construction_industry_tech_5 = 1
+			habitation_tech_level_scientific = 1
+		}
+
+		categories = {
+			industry
+			extraction_category
+			resource_and_agriculture_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				date < "997.1.1"
+			}
+			modifier = {
+				factor = 5.0
+				OR = {
+					tungsten > 4
+					steel > 4
+					rubber > 4
+					coal > 4
+					aluminium > 4
+					chromium > 4
+				}
+			}
+
+			modifier = {
+				factor = 1.5
+				OR = {
+					tungsten > 8
+					steel > 8
+					rubber > 8
+					coal > 8
+					aluminium > 8
+					chromium > 8
+				}
+			}
+		}
+	}
+
+	extraction_industry_tech_6 = {
+		local_resources_factor = 0.12
+		production_speed_metal_generator_factor = 0.05
+		production_speed_water_generator_factor = 0.05
+		production_speed_electricity_generator_factor = 0.05
+		production_speed_circuitry_generator_factor = 0.05
+
+		research_cost = 2.5
+		start_year = 999
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_9 y = @Col_12 }
+		}
+
+		dependencies = {
+			construction_industry_tech_6 = 1
+			habitation_tech_level_scientific = 1
+		}
+
+		categories = {
+			industry
+			extraction_category
+			resource_and_agriculture_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				date < "999.1.1"
+			}
+			modifier = {
+				factor = 5.0
+				OR = {
+					tungsten > 4
+					steel > 4
+					rubber > 4
+					coal > 4
+					aluminium > 4
+					chromium > 4
+				}
+			}
+
+			modifier = {
+				factor = 1.5
+				OR = {
+					tungsten > 8
+					steel > 8
+					rubber > 8
+					coal > 8
+					aluminium > 8
+					chromium > 8
+				}
+			}
+		}
+	}
+
+	pre_construction_industry_tech = {
+		production_speed_buildings_factor = 0.05
+		industry_repair_factor = 0.05
+
+		path = {
+			leads_to_tech = construction_industry_tech_1
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			habitation_tech_level_tribal = 1
+		}
+
+		research_cost = 1.25
+		start_year = 990
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_11 y = @Col_1 }
+		}
+
+		categories = {
+			industry
+			construction_category
+			production_and_construction_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	construction_industry_tech_1 = {
+		production_speed_buildings_factor = 0.1
+		industry_repair_factor = 0.1
+
+		path = {
+			leads_to_tech = extraction_industry_tech_1
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = habitation_industry_tech_1
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = construction_industry_tech_2
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			habitation_tech_level_tribal = 1
+		}
+
+		research_cost = 2.5
+		start_year = 990
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_11 y = @Col_2 }
+		}
+
+		categories = {
+			industry
+			construction_category
+			production_and_construction_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 50
+				date > "990.1.1"
+			}
+		}
+	}
+
+	construction_industry_tech_2 = {
+		production_speed_buildings_factor = 0.1
+		industry_repair_factor = 0.1
+
+		path = {
+			leads_to_tech = extraction_industry_tech_2
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = habitation_industry_tech_2
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = construction_industry_tech_3
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			habitation_tech_level_tribal = 1
+		}
+
+		research_cost = 2.5
+		start_year = 992
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_11 y = @Col_4 }
+		}
+
+		categories = {
+			industry
+			construction_category
+			production_and_construction_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				#These techs shouldn't be rushed for nations with these techs, as they have no ahead of time penalty for the same or similar bonuses
+				factor = 0
+				has_tech = tribal_tech_access_tech
+				NOT = { has_tech = tribal_construction_tech }
+				date < "992.1.1"
+			}
+			modifier = {
+				factor = 50
+				date > "992.1.1"
+			}
+		}
+	}
+
+	construction_industry_tech_3 = {
+		production_speed_buildings_factor = 0.1
+		industry_repair_factor = 0.1
+
+		path = {
+			leads_to_tech = extraction_industry_tech_3
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = habitation_industry_tech_3
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = construction_industry_tech_4
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			habitation_tech_level_settler = 1
+		}
+		### Caps decision Unlock:
+		on_research_complete = {
+			custom_effect_tooltip = caps_unlock_dockyard_decisions
+		}
+		research_cost = 2.5
+		start_year = 993
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_11 y = @Col_6 }
+		}
+
+		categories = {
+			industry
+			construction_category
+			production_and_construction_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 50
+				date > "993.1.1"
+			}
+		}
+	}
+
+	construction_industry_tech_4 = {
+		production_speed_buildings_factor = 0.1
+		industry_repair_factor = 0.1
+
+		path = {
+			leads_to_tech = extraction_industry_tech_4
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = habitation_industry_tech_4
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = construction_industry_tech_5
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 995
+
+		dependencies = {
+			habitation_tech_level_settler = 1
+		}
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_11 y = @Col_8 }
+		}
+
+		categories = {
+			industry
+			construction_category
+			production_and_construction_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				#These techs shouldn't be rushed for nations with these techs, as they have no ahead of time penalty for the same or similar bonuses
+				factor = 0
+				has_tech = tribal_tech_access_tech
+				NOT = { has_tech = tribal_construction_tech_2 }
+				date < "995.1.1"
+			}
+			modifier = {
+				factor = 50
+				date > "995.1.1"
+			}
+		}
+	}
+
+	construction_industry_tech_5 = {
+		production_speed_buildings_factor = 0.1
+		industry_repair_factor = 0.1
+
+		path = {
+			leads_to_tech = extraction_industry_tech_5
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = habitation_industry_tech_5
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = construction_industry_tech_6
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			habitation_tech_level_scientific = 1
+		}
+
+		research_cost = 2.5
+		start_year = 997
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_11 y = @Col_10 }
+		}
+
+		categories = {
+			industry
+			construction_category
+			production_and_construction_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 50
+				date > "997.1.1"
+			}
+		}
+	}
+
+	construction_industry_tech_6 = {
+		production_speed_buildings_factor = 0.1
+		industry_repair_factor = 0.1
+
+		path = {
+			leads_to_tech = habitation_industry_tech_6
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = extraction_industry_tech_6
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			habitation_tech_level_scientific = 1
+		}
+
+		research_cost = 2.5
+		start_year = 999
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_11 y = @Col_12 }
+		}
+
+		categories = {
+			industry
+			construction_category
+			production_and_construction_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 50
+				date > "999.1.1"
+			}
+		}
+	}
+
+	habitation_industry_tech_1 = {
+		conversion_cost_mil_to_civ_factor = -0.05
+		conversion_cost_civ_to_mil_factor = -0.05
+		industry_air_damage_factor = -0.05
+		max_fuel_factor = 0.1
+		exodus_nomadicity = -0.04
+
+		research_cost = 1.0
+		start_year = 990
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_13 y = @Col_2 }
+		}
+
+		path = {
+			leads_to_tech = habitation_industry_tech_2
+			research_cost_coeff = 0.8
+		}
+
+		dependencies = {
+			construction_industry_tech_1 = 1
+			habitation_tech_level_tribal = 1
+		}
+
+		categories = {
+			industry
+			habitation_category
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 0.2
+			modifier = {
+				factor = 2
+				date > "991.1.1"
+			}
+		}
+	}
+
+	habitation_industry_tech_2 = {
+		conversion_cost_mil_to_civ_factor = -0.05
+		conversion_cost_civ_to_mil_factor = -0.05
+		industry_air_damage_factor = -0.05
+		max_fuel_factor = 0.1
+		exodus_nomadicity = -0.05
+
+		research_cost = 1.0
+		start_year = 992
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_13 y = @Col_4 }
+		}
+
+		path = {
+			leads_to_tech = habitation_industry_tech_3
+			research_cost_coeff = 0.8
+		}
+
+		dependencies = {
+			construction_industry_tech_2 = 1
+			habitation_tech_level_tribal = 1
+		}
+
+		categories = {
+			industry
+			habitation_category
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 0.2
+			modifier = {
+				factor = 2
+				date > "993.1.1"
+			}
+		}
+	}
+
+	habitation_industry_tech_3 = {
+		conversion_cost_mil_to_civ_factor = -0.05
+		conversion_cost_civ_to_mil_factor = -0.05
+		industry_air_damage_factor = -0.05
+		max_fuel_factor = 0.1
+		exodus_nomadicity = -0.06
+
+		research_cost = 1.0
+		start_year = 993
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_13 y = @Col_6 }
+		}
+
+		path = {
+			leads_to_tech = habitation_industry_tech_4
+			research_cost_coeff = 0.8
+		}
+
+		dependencies = {
+			construction_industry_tech_3 = 1
+			habitation_tech_level_settler = 1
+		}
+
+		categories = {
+			industry
+			habitation_category
+			resource_and_agriculture_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 0.2
+			modifier = {
+				factor = 2
+				date > "994.1.1"
+			}
+		}
+	}
+
+	habitation_industry_tech_4 = {
+		conversion_cost_mil_to_civ_factor = -0.05
+		conversion_cost_civ_to_mil_factor = -0.05
+		industry_air_damage_factor = -0.05
+		max_fuel_factor = 0.1
+		exodus_nomadicity = -0.07
+
+		research_cost = 1.0
+		start_year = 995
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_13 y = @Col_8 }
+		}
+
+		path = {
+			leads_to_tech = habitation_industry_tech_5
+			research_cost_coeff = 0.8
+		}
+
+		dependencies = {
+			construction_industry_tech_4 = 1
+			habitation_tech_level_settler = 1
+		}
+
+		categories = {
+			industry
+			habitation_category
+			resource_and_agriculture_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 0.2
+			modifier = {
+				factor = 3
+				date > "995.1.1"
+			}
+		}
+	}
+
+	habitation_industry_tech_5 = {
+		conversion_cost_mil_to_civ_factor = -0.05
+		conversion_cost_civ_to_mil_factor = -0.05
+		industry_air_damage_factor = -0.05
+		max_fuel_factor = 0.1
+		exodus_nomadicity = -0.12
+
+		research_cost = 1.0
+		start_year = 997
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_13 y = @Col_10 }
+		}
+
+		path = {
+			leads_to_tech = habitation_industry_tech_6
+			research_cost_coeff = 0.8
+		}
+
+		dependencies = {
+			construction_industry_tech_5 = 1
+			habitation_tech_level_scientific = 1
+		}
+
+		categories = {
+			industry
+			habitation_category
+			resource_and_agriculture_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 0.2
+			modifier = {
+				factor = 2
+				date > "998.1.1"
+			}
+		}
+	}
+
+	habitation_industry_tech_6 = {
+		conversion_cost_mil_to_civ_factor = -0.05
+		conversion_cost_civ_to_mil_factor = -0.05
+		industry_air_damage_factor = -0.05
+		max_fuel_factor = 0.1
+		exodus_nomadicity = -0.18
+
+		research_cost = 1.0
+		start_year = 999
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_13 y = @Col_12 }
+		}
+
+		dependencies = {
+			construction_industry_tech_6 = 1
+			habitation_tech_level_scientific = 1
+		}
+
+		categories = {
+			industry
+			habitation_category
+			resource_and_agriculture_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 0.2
+			modifier = {
+				factor = 2
+				date > "1000.1.1"
+			}
+		}
+	}
+
+	pre_agriculture_industry_tech = {
+
+		MONTHLY_POPULATION = 0.15
+		exodus_national_appeal = 0.01
+
+		path = {
+			leads_to_tech = agriculture_industry_tech_1
+			research_cost_coeff = 1
+		}
+
+		on_research_complete = {
+			add_manpower = 250	# Do not change this without changing the agriculture_startup_effect file in the on_actions folder
+		}
+
+		dependencies = {
+			exploitation_tech_level_tribal = 1
+		}
+
+		research_cost = 1
+		start_year = 990
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_15 y = @Col_1 }
+		}
+
+		categories = {
+			industry
+			agriculture_tech
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 0.5
+				has_manpower > 4000
+			}
+			modifier = {
+				factor = 2
+				has_manpower < 750
+			}
+		}
+	}
+
+	agriculture_industry_tech_1 = {
+
+		MONTHLY_POPULATION = 0.2
+		exodus_national_appeal = 0.02
+
+		on_research_complete = {
+			add_manpower = 500	# Do not change this without changing the agriculture_startup_effect file i the on_actions folder
+		}
+
+		path = {
+			leads_to_tech = agriculture_industry_tech_2
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_tribal = 1
+		}
+
+		research_cost = 1.5
+		start_year = 991
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_15 y = @Col_3 }
+		}
+
+		categories = {
+			industry
+			agriculture_tech
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				date > "991.1.1"
+			}
+			modifier = {
+				factor = 0.5
+				has_manpower > 4000
+			}
+			modifier = {
+				factor = 2
+				has_manpower < 750
+			}
+		}
+	}
+
+	agriculture_industry_tech_2 = {
+
+		MONTHLY_POPULATION = 0.2
+		exodus_national_appeal = 0.02
+
+		on_research_complete = {
+			add_manpower = 500	# Do not change this without changing the agriculture_startup_effect file i the on_actions folder
+		}
+
+		path = {
+			leads_to_tech = agriculture_industry_tech_3
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_tribal = 1
+		}
+
+		research_cost = 1.5
+		start_year = 992
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_15 y = @Col_4 }
+		}
+
+		categories = {
+			industry
+			agriculture_tech
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				date > "992.1.1"
+			}
+			modifier = {
+				factor = 0.5
+				has_manpower > 4000
+			}
+			modifier = {
+				factor = 2
+				has_manpower < 750
+			}
+		}
+	}
+
+	agriculture_industry_tech_3 = {
+
+		MONTHLY_POPULATION = 0.25
+		exodus_national_appeal = 0.03
+
+		path = {
+			leads_to_tech = agriculture_industry_tech_4
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			custom_effect_tooltip = caps_unlock_farming_decisions
+			add_manpower = 500
+		}
+		dependencies = {
+			exploitation_tech_level_settler = 1
+		}
+
+		research_cost = 1.5
+		start_year = 993
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_15 y = @Col_6 }
+		}
+
+		categories = {
+			industry
+			agriculture_tech
+			resource_and_agriculture_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				date > "993.1.1"
+			}
+			modifier = {
+				factor = 0.5
+				has_manpower > 4000
+			}
+			modifier = {
+				factor = 2
+				has_manpower < 750
+			}
+		}
+	}
+
+	agriculture_industry_tech_4 = {
+
+		MONTHLY_POPULATION = 0.25
+		exodus_national_appeal = 0.03
+
+		on_research_complete = {
+			add_manpower = 500
+		}
+
+		path = {
+			leads_to_tech = agriculture_industry_tech_5
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 994
+
+		dependencies = {
+			exploitation_tech_level_settler = 1
+		}
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_15 y = @Col_7 }
+		}
+
+		categories = {
+			industry
+			agriculture_tech
+			resource_and_agriculture_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				date > "994.1.1"
+			}
+			modifier = {
+				factor = 0.5
+				has_manpower > 4000
+			}
+			modifier = {
+				factor = 2
+				has_manpower < 750
+			}
+		}
+	}
+
+	agriculture_industry_tech_5 = {
+
+		MONTHLY_POPULATION = 0.25
+		exodus_national_appeal = 0.04
+
+		on_research_complete = {
+			add_manpower = 500
+		}
+
+		path = {
+			leads_to_tech = agriculture_industry_tech_6
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 995
+
+		dependencies = {
+			exploitation_tech_level_settler = 1
+		}
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_15 y = @Col_8 }
+		}
+
+		categories = {
+			industry
+			agriculture_tech
+			resource_and_agriculture_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				date > "995.1.1"
+			}
+			modifier = {
+				factor = 0.5
+				has_manpower > 4000
+			}
+			modifier = {
+				factor = 2
+				has_manpower < 750
+			}
+		}
+	}
+
+	agriculture_industry_tech_6 = {
+
+		MONTHLY_POPULATION = 0.3
+		exodus_national_appeal = 0.08
+
+		on_research_complete = {
+			add_manpower = 500
+		}
+
+		path = {
+			leads_to_tech = agriculture_industry_tech_7
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 996
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_15 y = @Col_10 }
+		}
+
+		dependencies = {
+			exploitation_tech_level_scientific = 1
+		}
+
+		categories = {
+			industry
+			agriculture_tech
+			resource_and_agriculture_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				date > "996.1.1"
+			}
+			modifier = {
+				factor = 0.5
+				has_manpower > 8000
+			}
+			modifier = {
+				factor = 2
+				has_manpower < 750
+			}
+		}
+	}
+
+	agriculture_industry_tech_7 = {
+
+		MONTHLY_POPULATION = 0.3
+		exodus_national_appeal = 0.16
+
+		on_research_complete = {
+			add_manpower = 500
+		}
+
+		research_cost = 1.5
+		start_year = 998
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_15 y = @Col_12 }
+		}
+
+		dependencies = {
+			exploitation_tech_level_scientific = 1
+		}
+
+		categories = {
+			industry
+			agriculture_tech
+			resource_and_agriculture_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				date > "998.1.1"
+			}
+			modifier = {
+				factor = 0.5
+				has_manpower > 10000
+			}
+			modifier = {
+				factor = 2
+				has_manpower < 750
+			}
+		}
+	}
+
+	pre_recycling_industry_tech = {
+
+		equipment_conversion_speed = 0.1
+		fuel_gain_factor = 0.1
+		industry_free_repair_factor = 0.05
+
+		path = {
+			leads_to_tech = recycling_industry_tech_1
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_tribal = 1
+		}
+
+		research_cost = 0.75
+		start_year = 990
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_17 y = @Col_1 }
+		}
+
+		ai_will_do = {
+			factor = 0.2
+			modifier = {
+				factor = 2
+				date > "991.1.1"
+			}
+		}
+
+		categories = {
+			industry
+			tool_tech
+			scavenging_tech
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+	}
+
+	# Salvage techniques
+	recycling_industry_tech_1 = {
+
+		equipment_conversion_speed = 0.1
+		fuel_gain_factor = 0.1
+		line_change_production_efficiency_factor = 0.03
+		industry_free_repair_factor = 0.10
+
+		path = {
+			leads_to_tech = recycling_industry_tech_2
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_tribal = 1
+		}
+
+		research_cost = 2
+		start_year = 991
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_17 y = @Col_3 }
+		}
+
+		ai_will_do = {
+			factor = 0.2
+			modifier = {
+				factor = 2
+				date > "991.1.1"
+			}
+		}
+
+		categories = {
+			industry
+			tool_tech
+			scavenging_tech
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+	}
+
+	# Thorough Salvage
+	recycling_industry_tech_2 = {
+
+		equipment_conversion_speed = 0.1
+		fuel_gain_factor = 0.1
+		line_change_production_efficiency_factor = 0.03
+		industry_free_repair_factor = 0.10
+
+		path = {
+			leads_to_tech = recycling_industry_tech_3
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_tribal = 1
+		}
+
+		research_cost = 2
+		start_year = 992
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_17 y = @Col_4 }
+		}
+
+		ai_will_do = {
+			factor = 0.2
+			modifier = {
+				factor = 2
+				date > "992.1.1"
+			}
+		}
+
+		categories = {
+			industry
+			tool_tech
+			scavenging_tech
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+	}
+
+	# Recycling
+	recycling_industry_tech_3 = {
+
+		equipment_conversion_speed = 0.1
+		fuel_gain_factor = 0.1
+		line_change_production_efficiency_factor = 0.03
+		industry_free_repair_factor = 0.10
+
+		path = {
+			leads_to_tech = recycling_industry_tech_4
+			research_cost_coeff = 1
+		}
+		### Caps decision Unlock:
+		on_research_complete = {
+			custom_effect_tooltip = caps_unlock_recycling_decisions
+		}
+		dependencies = {
+			exploitation_tech_level_settler = 1
+		}
+
+		research_cost = 2
+		start_year = 993
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_17 y = @Col_6 }
+		}
+
+		ai_will_do = {
+			factor = 0.2
+			modifier = {
+				factor = 2
+				date > "993.1.1"
+			}
+		}
+
+		categories = {
+			industry
+			tool_tech
+			scavenging_tech
+			resource_and_agriculture_category
+			civilized_tech_category
+		}
+	}
+
+	# Advanced Recycling
+	recycling_industry_tech_4 = {
+
+		equipment_conversion_speed = 0.1
+		fuel_gain_factor = 0.1
+		line_change_production_efficiency_factor = 0.03
+		industry_free_repair_factor = 0.10
+
+		dependencies = {
+			exploitation_tech_level_scientific = 1
+		}
+
+		research_cost = 2
+		start_year = 996
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_17 y = @Col_10 }
+		}
+
+		ai_will_do = {
+			factor = 0.2
+			modifier = {
+				factor = 2
+				date > "996.1.1"
+			}
+		}
+
+		categories = {
+			industry
+			tool_tech
+			scavenging_tech
+			resource_and_agriculture_category
+			scientific_tech_category
+		}
+	}
+
+	resource_generator_tech = {
+
+		local_resources_factor = 0.05
+		fuel_gain_factor = 0.05
+
+		path = {
+			leads_to_tech = resource_generator_water_tech_1
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = resource_generator_power_tech_1
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = resource_generator_metal_tech_1
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_tribal = 1
+		}
+
+		research_cost = 1
+		start_year = 990
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_21 y = @Col_1 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			foundry_tech_category
+			purification_station_tech_category
+			power_station_tech_category
+			fabrication_laboratory_tech_category
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 5.0
+				OR = {
+					tungsten > 4
+					steel > 4
+					rubber > 4
+					coal > 4
+					aluminium > 4
+					chromium > 4
+				}
+			}
+
+			modifier = {
+				factor = 1.5
+				OR = {
+					tungsten > 8
+					steel > 8
+					rubber > 8
+					coal > 8
+					aluminium > 8
+					chromium > 8
+				}
+			}
+
+			modifier = {
+				factor = 0.2
+				date < "991.1.1"
+			}
+		}
+	}
+
+	#-------------------------
+	# Metal
+	#-------------------------
+	resource_generator_metal_tech_1 = {
+		enable_building = {
+			building = metal_generator
+			level = 3
+		}
+
+		path = {
+			leads_to_tech = resource_generator_metal_tech_2
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_tribal = 1
+		}
+
+		research_cost = 1.4
+		start_year = 990
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_19 y = @Col_2 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			foundry_tech_category
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				factor = 5
+				steel > 3
+			}
+			modifier = {
+				factor = 1.5
+				steel > 7
+			}
+		}
+
+		ai_research_weights = {
+			steel = -2.0
+		}
+	}
+
+	resource_generator_metal_tech_2 = {
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = metal_generator
+				resource = steel
+				amount = 2
+			}
+		}
+
+		path = {
+			leads_to_tech = resource_generator_metal_tech_3
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_tribal = 1
+		}
+
+		research_cost = 1.4
+		start_year = 992
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_19 y = @Col_4 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			foundry_tech_category
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 5
+				steel > 3
+			}
+			modifier = {
+				factor = 1.5
+				steel > 7
+			}
+		}
+
+		ai_research_weights = {
+			steel = -2.0
+		}
+	}
+
+	resource_generator_metal_tech_3 = {
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = metal_generator
+				resource = steel
+				amount = 2
+			}
+		}
+
+		path = {
+			leads_to_tech = resource_generator_metal_tech_4
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_settler = 1
+		}
+
+		research_cost = 1.4
+		start_year = 994
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_19 y = @Col_7 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			foundry_tech_category
+			resource_and_agriculture_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 5
+				steel > 3
+			}
+			modifier = {
+				factor = 1.5
+				steel > 7
+			}
+		}
+
+		ai_research_weights = {
+			steel = -2.0
+		}
+	}
+
+	resource_generator_metal_tech_4 = {
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = metal_generator
+				resource = steel
+				amount = 2
+			}
+			custom_effect_tooltip = caps_unlock_mining_decisions
+		}
+
+		path = {
+			leads_to_tech = resource_generator_metal_tech_5
+			research_cost_coeff = 1
+		}
+		### Caps decision Unlock:
+		dependencies = {
+			exploitation_tech_level_scientific = 1
+		}
+		research_cost = 1.4
+		start_year = 996
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_19 y = @Col_10 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			foundry_tech_category
+			resource_and_agriculture_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 5
+				steel > 3
+			}
+			modifier = {
+				factor = 1.5
+				steel > 7
+			}
+		}
+
+		ai_research_weights = {
+			steel = -2.0
+		}
+	}
+
+	resource_generator_metal_tech_5 = {
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = metal_generator
+				resource = steel
+				amount = 2
+			}
+		}
+
+		dependencies = {
+			exploitation_tech_level_scientific = 1
+		}
+
+		research_cost = 1.4
+		start_year = 998
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_19 y = @Col_12 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			foundry_tech_category
+			resource_and_agriculture_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 5
+				steel > 3
+			}
+			modifier = {
+				factor = 1.5
+				steel > 7
+			}
+		}
+
+		ai_research_weights = {
+			steel = -2.0
+		}
+	}
+
+	#-------------------------
+	# Water
+	#-------------------------
+	resource_generator_water_tech_1 = {
+		enable_building = {
+			building = water_generator
+			level = 3
+		}
+
+		path = {
+			leads_to_tech = resource_generator_water_tech_2
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_tribal = 1
+		}
+
+		research_cost = 1.4
+		start_year = 990
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_21 y = @Col_2 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			purification_station_tech_category
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				factor = 5
+				rubber > 3
+			}
+			modifier = {
+				factor = 1.5
+				rubber > 7
+			}
+		}
+	}
+
+	resource_generator_water_tech_2 = {
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = water_generator
+				resource = rubber
+				amount = 2
+			}
+		}
+
+		path = {
+			leads_to_tech = resource_generator_water_tech_3
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_tribal = 1
+		}
+
+		research_cost = 1.4
+		start_year = 992
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_21 y = @Col_4 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			purification_station_tech_category
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 5
+				rubber > 3
+			}
+			modifier = {
+				factor = 1.5
+				rubber > 7
+			}
+		}
+	}
+
+	resource_generator_water_tech_3 = {
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = water_generator
+				resource = rubber
+				amount = 2
+			}
+		}
+
+		path = {
+			leads_to_tech = resource_generator_water_tech_4
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_settler = 1
+		}
+
+		research_cost = 1.4
+		start_year = 994
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_21 y = @Col_7 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			purification_station_tech_category
+			resource_and_agriculture_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 5
+				rubber > 3
+			}
+			modifier = {
+				factor = 1.5
+				rubber > 7
+			}
+		}
+	}
+
+	resource_generator_water_tech_4 = {
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = water_generator
+				resource = rubber
+				amount = 2
+			}
+		}
+
+		path = {
+			leads_to_tech = resource_generator_water_tech_5
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_scientific = 1
+		}
+
+		research_cost = 1.4
+		start_year = 996
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_21 y = @Col_10 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			purification_station_tech_category
+			resource_and_agriculture_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 5
+				rubber > 3
+			}
+			modifier = {
+				factor = 1.5
+				rubber > 7
+			}
+		}
+	}
+
+	resource_generator_water_tech_5 = {
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = water_generator
+				resource = rubber
+				amount = 2
+			}
+		}
+
+		dependencies = {
+			exploitation_tech_level_scientific = 1
+		}
+
+		research_cost = 1.4
+		start_year = 998
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_21 y = @Col_12 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			purification_station_tech_category
+			resource_and_agriculture_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 5
+				rubber > 3
+			}
+			modifier = {
+				factor = 1.5
+				rubber > 7
+			}
+		}
+	}
+
+	#-------------------------
+	# energy
+	#-------------------------
+	resource_generator_power_tech_1 = {
+		enable_building = {
+			building = electricity_generator
+			level = 3
+		}
+
+		path = {
+			leads_to_tech = resource_generator_power_tech_2
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_tribal = 1
+		}
+
+		research_cost = 1.4
+		start_year = 990
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_23 y = @Col_2 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			power_station_tech_category
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				factor = 5
+				coal > 3
+			}
+			modifier = {
+				factor = 1.5
+				coal > 7
+			}
+		}
+
+		ai_research_weights = {
+			coal = -2.0
+		}
+	}
+
+	resource_generator_power_tech_2 = {
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = electricity_generator
+				resource = coal
+				amount = 2
+			}
+		}
+
+		path = {
+			leads_to_tech = resource_generator_power_tech_3
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_tribal = 1
+		}
+
+		research_cost = 1.4
+		start_year = 992
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_23 y = @Col_4 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			power_station_tech_category
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 5
+				coal > 3
+			}
+			modifier = {
+				factor = 1.5
+				coal > 7
+			}
+		}
+
+		ai_research_weights = {
+			coal = -2.0
+		}
+	}
+
+	resource_generator_power_tech_3 = {
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = electricity_generator
+				resource = coal
+				amount = 2
+			}
+		}
+
+		path = {
+			leads_to_tech = resource_generator_power_tech_4
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = resource_generator_circuitry_tech_1
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_settler = 1
+		}
+
+		research_cost = 1.4
+		start_year = 994
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_23 y = @Col_7 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			power_station_tech_category
+			resource_and_agriculture_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 5
+				coal > 3
+			}
+			modifier = {
+				factor = 1.5
+				coal > 7
+			}
+		}
+
+		ai_research_weights = {
+			coal = -2.0
+		}
+	}
+
+	resource_generator_power_tech_4 = {
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = electricity_generator
+				resource = coal
+				amount = 2
+			}
+		}
+
+		path = {
+			leads_to_tech = resource_generator_power_tech_5
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_scientific = 1
+		}
+
+		research_cost = 1.4
+		start_year = 996
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_23 y = @Col_10 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			power_station_tech_category
+			resource_and_agriculture_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 5
+				coal > 3
+			}
+			modifier = {
+				factor = 1.5
+				coal > 7
+			}
+		}
+
+		ai_research_weights = {
+			coal = -2.0
+		}
+	}
+
+	resource_generator_power_tech_5 = {
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = electricity_generator
+				resource = coal
+				amount = 2
+			}
+		}
+
+		dependencies = {
+			exploitation_tech_level_scientific = 1
+		}
+
+		research_cost = 1.4
+		start_year = 998
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_23 y = @Col_12 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			power_station_tech_category
+			resource_and_agriculture_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 5
+				coal > 3
+			}
+			modifier = {
+				factor = 1.5
+				coal > 7
+			}
+		}
+
+		ai_research_weights = {
+			coal = -2.0
+		}
+	}
+
+	#-------------------------
+	# circuitry
+	#-------------------------
+	resource_generator_circuitry_tech_1 = {
+		enable_building = {
+			building = circuitry_generator
+			level = 3
+		}
+
+		path = {
+			leads_to_tech = resource_generator_circuitry_tech_2
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_settler = 1
+		}
+
+		research_cost = 1.4
+		start_year = 994
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_25 y = @Col_7 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			fabrication_laboratory_tech_category
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				factor = 5
+				aluminium > 3
+			}
+			modifier = {
+				factor = 1.5
+				aluminium > 7
+			}
+		}
+
+		ai_research_weights = {
+			aluminium = -2.0
+		}
+	}
+
+	resource_generator_circuitry_tech_2 = {
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = circuitry_generator
+				resource = aluminium
+				amount = 2
+			}
+		}
+
+		path = {
+			leads_to_tech = resource_generator_circuitry_tech_3
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			exploitation_tech_level_scientific = 1
+		}
+
+		research_cost = 1.4
+		start_year = 996
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_25 y = @Col_10 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			fabrication_laboratory_tech_category
+			resource_and_agriculture_category
+			tribal_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 5
+				aluminium > 3
+			}
+			modifier = {
+				factor = 1.5
+				aluminium > 7
+			}
+		}
+
+		ai_research_weights = {
+			aluminium = -2.0
+		}
+	}
+
+	resource_generator_circuitry_tech_3 = {
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = circuitry_generator
+				resource = aluminium
+				amount = 2
+			}
+		}
+
+		dependencies = {
+			exploitation_tech_level_scientific = 1
+		}
+
+		research_cost = 1.4
+		start_year = 998
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_25 y = @Col_12 }
+		}
+
+		categories = {
+			industry
+			building_tech
+			fabrication_laboratory_tech_category
+			resource_and_agriculture_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 5
+				aluminium > 3
+			}
+			modifier = {
+				factor = 1.5
+				aluminium > 7
+			}
+		}
+
+		ai_research_weights = {
+			aluminium = -2.0
+		}
+	}
+
+	# Vault Tech Unique Industry
+	vault_industry_tech = {
+
+		industrial_capacity_dockyard = 0.075
+		industrial_capacity_factory = 0.075
+
+		path = {
+			leads_to_tech = vault_medical_tech
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = vault_manufacturing_tech
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = vault_efficiency_tech
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			blocked_tech = 1
+		}
+
+		research_cost = 2.5
+		start_year = 990
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_3 y = @col_13 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		categories = {
+			industry
+			vault_tech_category
+		}
+	}
+
+	vault_medical_tech = {
+
+		MONTHLY_POPULATION = 0.33
+
+		dependencies = {
+			tools_tech_level_scientific = 1
+		}
+
+		research_cost = 3
+		start_year = 990
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_1 y = @col_14 }
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 5
+				date > "990.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "991.1.1"
+			}
+		}
+
+		categories = {
+			industry
+			vault_tech_category
+		}
+	}
+
+	vault_manufacturing_tech = {
+
+		production_factory_efficiency_gain_factor = 0.1
+		global_building_slots_factor = 0.1
+
+		dependencies = {
+			tools_tech_level_scientific = 1
+		}
+
+		research_cost = 3
+		start_year = 992
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_3 y = @col_14 }
+		}
+
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 10
+				date > "992.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "993.1.1"
+			}
+		}
+
+		categories = {
+			industry
+			vault_tech_category
+		}
+	}
+
+	vault_efficiency_tech = {
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = metal_generator
+				resource = steel
+				amount = 1
+			}
+			modify_building_resources = {
+				building = water_generator
+				resource = rubber
+				amount = 1
+			}
+			modify_building_resources = {
+				building = electricity_generator
+				resource = coal
+				amount = 1
+			}
+			modify_building_resources = {
+				building = circuitry_generator
+				resource = aluminium
+				amount = 1
+			}
+		}
+
+		dependencies = {
+			tools_tech_level_scientific = 1
+		}
+
+		research_cost = 3
+		start_year = 994
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_5 y = @col_14 }
+		}
+
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 10
+				date > "993.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "994.1.1"
+			}
+		}
+
+		categories = {
+			industry
+			vault_tech_category
+		}
+	}
+
+	# Underground industry
+	underground_industry_tech = {
+
+		global_building_slots_factor = 0.25
+
+		on_research_complete = {
+			add_to_variable = { coring_cost_country_factor = 0.1 }
+			custom_effect_tooltip = tech_10_percent_coring_cost_increase_tt
+		}
+
+		path = {
+			leads_to_tech = underground_hydroponics_tech
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = underground_ventilation_tech
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = underground_security_tech
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			blocked_tech = 1
+		}
+
+		research_cost = 2.5
+		start_year = 990
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_9 y = @col_13 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		categories = {
+			industry
+			underground_tech_category
+		}
+	}
+
+	underground_hydroponics_tech = {
+
+		MONTHLY_POPULATION = 0.2
+		industry_air_damage_factor = -0.25
+
+		on_research_complete = {
+			add_to_variable = { coring_cost_country_factor = 0.1 }
+			custom_effect_tooltip = tech_10_percent_coring_cost_increase_tt
+		}
+
+		dependencies = {
+			tools_tech_level_scientific = 1
+		}
+
+		research_cost = 3
+		start_year = 990
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_7 y = @col_14 }
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 5
+				date > "990.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "991.1.1"
+			}
+		}
+
+		categories = {
+			industry
+			underground_tech_category
+		}
+	}
+
+	underground_ventilation_tech = {
+
+		industry_repair_factor = 0.5
+		industry_free_repair_factor = 0.25
+		equipment_conversion_speed = 0.1
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = water_generator
+				resource = rubber
+				amount = 1
+			}
+			modify_building_resources = {
+				building = electricity_generator
+				resource = coal
+				amount = 1
+			}
+			add_to_variable = { coring_cost_country_factor = 0.1 }
+			custom_effect_tooltip = tech_10_percent_coring_cost_increase_tt
+		}
+
+		dependencies = {
+			tools_tech_level_scientific = 1
+		}
+
+		research_cost = 3
+		start_year = 992
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_9 y = @col_14 }
+		}
+
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 10
+				date > "992.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "993.1.1"
+			}
+		}
+
+		categories = {
+			industry
+			underground_tech_category
+		}
+	}
+
+	underground_security_tech = {
+
+		army_core_attack_factor = 0.1
+		army_core_defence_factor = 0.1
+
+		on_research_complete = {
+			add_to_variable = { coring_cost_country_factor = 0.1 }
+			custom_effect_tooltip = tech_10_percent_coring_cost_increase_tt
+		}
+
+		dependencies = {
+			tools_tech_level_scientific = 1
+		}
+
+		research_cost = 3
+		start_year = 994
+
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_11 y = @col_14 }
+		}
+
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 10
+				date > "993.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "994.1.1"
+			}
+		}
+
+		categories = {
+			industry
+			underground_tech_category
+		}
+	}
+}

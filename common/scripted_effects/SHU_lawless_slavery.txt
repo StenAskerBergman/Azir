@@ -1,0 +1,17 @@
+# Shared by the XER_abolish_slavery focus and the XER_decree_abolition decision.
+# Guarded so whichever finishes second does nothing.
+XER_abolish_slavery_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = XER_slavery_abolished } }
+		set_country_flag = XER_slavery_abolished
+		if = {
+			limit = { has_idea = Lawless_slavery }
+			remove_ideas = Lawless_slavery
+		}
+		if = {
+			limit = { has_idea = SHU_slaver_state }
+			remove_ideas = SHU_slaver_state
+		}
+		add_ideas = XER_slavery_power_vacuum
+	}
+}

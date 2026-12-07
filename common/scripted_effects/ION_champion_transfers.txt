@@ -1,0 +1,85 @@
+# All transfers use set_nationality: recruit_character is reserved for history files.
+# Callers save event_target:ION_ct_receiver first. Scope: the country giving up the champions.
+ION_ct_transfer_wuju_masters = {
+	if = { limit = { has_character = ION_master_yi } ION_master_yi = { set_nationality = event_target:ION_ct_receiver } }
+	if = { limit = { has_character = ION_wukong } ION_wukong = { set_nationality = event_target:ION_ct_receiver } }
+}
+
+ION_ct_transfer_kennen = {
+	if = { limit = { has_character = ION_kennen } ION_kennen = { set_nationality = event_target:ION_ct_receiver } }
+}
+
+ION_ct_transfer_home_champions = {
+	ION_ct_transfer_wuju_masters = yes
+	ION_ct_transfer_kennen = yes
+}
+
+# Scope: an Ionian polity being destroyed by a non-Ionian power. Champions seek refuge at home, then in Navori, then with any Ionian polity.
+ION_ct_shelter_home_champions = {
+	if = {
+		limit = { ION_ct_holds_wuju_masters = yes }
+		if = {
+			limit = { NOT = { tag = BHL } BHL = { exists = yes has_capitulated = no } }
+			BHL = { save_event_target_as = ION_ct_receiver }
+			ION_ct_transfer_wuju_masters = yes
+			BHL = { country_event = { id = ION_champions.13 } }
+		}
+		else_if = {
+			limit = { NOT = { tag = ION } ION = { exists = yes has_capitulated = no } }
+			ION = { save_event_target_as = ION_ct_receiver }
+			ION_ct_transfer_wuju_masters = yes
+			ION = { country_event = { id = ION_champions.13 } }
+		}
+		else_if = {
+			limit = { any_other_country = { ION_pj_is_province = yes has_capitulated = no } }
+			random_other_country = {
+				limit = { ION_pj_is_province = yes has_capitulated = no }
+				save_event_target_as = ION_ct_receiver
+				country_event = { id = ION_champions.13 }
+			}
+			ION_ct_transfer_wuju_masters = yes
+		}
+	}
+	if = {
+		limit = { has_character = ION_kennen }
+		if = {
+			limit = { NOT = { tag = ZHY } ZHY = { exists = yes has_capitulated = no } }
+			ZHY = { save_event_target_as = ION_ct_receiver }
+			ION_ct_transfer_kennen = yes
+			ZHY = { country_event = { id = ION_champions.13 } }
+		}
+		else_if = {
+			limit = { NOT = { tag = ION } ION = { exists = yes has_capitulated = no } }
+			ION = { save_event_target_as = ION_ct_receiver }
+			ION_ct_transfer_kennen = yes
+			ION = { country_event = { id = ION_champions.13 } }
+		}
+		else_if = {
+			limit = { any_other_country = { ION_pj_is_province = yes has_capitulated = no } }
+			random_other_country = {
+				limit = { ION_pj_is_province = yes has_capitulated = no }
+				save_event_target_as = ION_ct_receiver
+				country_event = { id = ION_champions.13 }
+			}
+			ION_ct_transfer_kennen = yes
+		}
+	}
+}
+
+# Scope: one side of a new war. A champion never fights against his home province.
+ION_ct_return_champions_from_war = {
+	if = {
+		limit = { NOT = { tag = BHL } ION_ct_holds_wuju_masters = yes BHL = { exists = yes } has_war_with = BHL }
+		BHL = { save_event_target_as = ION_ct_receiver }
+		clr_country_flag = ION_ct_hosting_wuju_masters
+		ION_ct_transfer_wuju_masters = yes
+		BHL = { country_event = { id = ION_champions.14 } }
+	}
+	if = {
+		limit = { NOT = { tag = ZHY } has_character = ION_kennen ZHY = { exists = yes } has_war_with = ZHY }
+		ZHY = { save_event_target_as = ION_ct_receiver }
+		clr_country_flag = ION_ct_hosting_kennen
+		ION_ct_transfer_kennen = yes
+		ZHY = { country_event = { id = ION_champions.14 } }
+	}
+}

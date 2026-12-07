@@ -1,0 +1,38 @@
+FRO_unlock_true_ice = {
+	if = {
+		limit = {
+			original_tag = FRO
+			NOT = { rt_has_true_ice_access = yes }
+		}
+		set_country_flag = rt_true_ice_access
+		set_technology = { rt_unique_true_ice = 1 popup = no }
+		custom_effect_tooltip = rt_unique_true_ice_grant_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_template = "True Ice Division" } }
+				load_oob = "FRO_true_ice_division"
+			}
+			set_division_template_cap = { division_template = "True Ice Division" division_cap = 1 }
+		}
+	}
+}
+
+FRO_unlock_dark_ice = {
+	if = {
+		limit = {
+			original_tag = FRO
+			rt_has_true_ice_access = yes
+			NOT = { rt_has_dark_ice_access = yes }
+		}
+		set_country_flag = rt_dark_ice_access
+		set_technology = { rt_unique_dark_ice = 1 popup = no }
+		custom_effect_tooltip = rt_unique_dark_ice_grant_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_template = "Dark Ice Division" } }
+				load_oob = "FRO_dark_ice_division"
+			}
+			set_division_template_cap = { division_template = "Dark Ice Division" division_cap = 1 }
+		}
+	}
+}

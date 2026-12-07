@@ -1,0 +1,35 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			# Carry basic access forward from the opening technologies already
+			# assigned by Runeterra country histories. Higher tiers still need
+			# their own campaign sources.
+			every_country = {
+				if = {
+					limit = { has_tech = infantry_weapons }
+					set_technology = { infantry_tech_level_tribal = 1 popup = no }
+				}
+				if = {
+					limit = { has_tech = tech_support }
+					set_technology = { support_tech_level_tribal = 1 popup = no }
+				}
+				if = {
+					limit = { has_tech = basic_machine_tools }
+					set_technology = { tools_tech_level_tribal = 1 popup = no }
+				}
+				if = {
+					limit = { has_tech = construction1 }
+					set_technology = { habitation_tech_level_tribal = 1 popup = no }
+				}
+				if = {
+					limit = { has_tech = excavation1 }
+					set_technology = { exploitation_tech_level_tribal = 1 popup = no }
+				}
+				if = {
+					limit = { has_tech = electronic_mechanical_engineering }
+					set_technology = { electronics_tech_level_tribal = 1 popup = no }
+				}
+			}
+		}
+	}
+}

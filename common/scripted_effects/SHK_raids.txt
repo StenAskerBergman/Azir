@@ -1,0 +1,296 @@
+SHK_clear_raid_orders = { clr_country_flag = SHK_raid_pending }
+SHK_prepare_material_raid = {
+    add_manpower = -100
+    set_country_flag = SHK_raid_pending
+    set_country_flag = { flag = SHK_raid_recovering days = 90 }
+    FROM = { country_event = { id = SHK_campaign.1 } }
+}
+SHK_successful_raid = {
+    add_manpower = 80
+    army_experience = 3
+    FROM = {
+        set_country_flag = { flag = SHK_recently_raided days = 120 }
+        add_opinion_modifier = { target = ROOT modifier = SHK_caravan_raided }
+        country_event = { id = SHK_campaign.4 }
+    }
+    country_event = { id = SHK_campaign.2 }
+}
+SHK_failed_raid = {
+    add_manpower = 30
+    FROM = {
+        set_country_flag = { flag = SHK_recently_raided days = 120 }
+        add_opinion_modifier = { target = ROOT modifier = SHK_caravan_raided }
+        country_event = { id = SHK_campaign.5 }
+    }
+    country_event = { id = SHK_campaign.3 }
+}
+
+SHK_take_steel_haul = {
+    FROM = {
+        random_owned_controlled_state = {
+            limit = { has_resources_amount = { resource = steel amount > 1 } }
+            if = {
+                limit = { ROOT = { has_completed_focus = SHK_long_range_raiders } has_resources_amount = { resource = steel amount > 3 } }
+                add_resource = { type = steel amount = -4 days = 60 }
+                ROOT = { capital_scope = { add_resource = { type = steel amount = 4 days = 60 } } set_variable = { SHK_last_haul = 4 } }
+            }
+            else = {
+                add_resource = { type = steel amount = -2 days = 60 }
+                ROOT = { capital_scope = { add_resource = { type = steel amount = 2 days = 60 } } set_variable = { SHK_last_haul = 2 } }
+            }
+        }
+    }
+    SHK_successful_raid = yes
+}
+SHK_resolve_steel_raid = {
+    SHK_clear_raid_orders = yes
+    if = {
+        limit = {
+            tag = SHK has_capitulated = no is_subject = no num_of_controlled_states > 0
+            FROM = { SHK_valid_raid_target = yes any_owned_state = { is_controlled_by = PREV has_resources_amount = { resource = steel amount > 1 } } }
+        }
+        random_list = {
+            65 = {
+                modifier = { factor = 0.45 FROM = { has_country_flag = SHK_caravans_guarded } }
+                modifier = { factor = 1.25 has_completed_focus = RAI_sand_scouts }
+                modifier = { factor = 1.25 has_completed_focus = SHK_break_the_escorts }
+                SHK_take_steel_haul = yes
+            }
+            35 = { SHK_failed_raid = yes }
+        }
+    }
+    else = { add_manpower = 100 add_political_power = 20 country_event = { id = SHK_campaign.6 } }
+}
+
+SHK_take_tungsten_haul = {
+    FROM = {
+        random_owned_controlled_state = {
+            limit = { has_resources_amount = { resource = tungsten amount > 1 } }
+            if = {
+                limit = { ROOT = { has_completed_focus = SHK_long_range_raiders } has_resources_amount = { resource = tungsten amount > 3 } }
+                add_resource = { type = tungsten amount = -4 days = 60 }
+                ROOT = { capital_scope = { add_resource = { type = tungsten amount = 4 days = 60 } } set_variable = { SHK_last_haul = 4 } }
+            }
+            else = {
+                add_resource = { type = tungsten amount = -2 days = 60 }
+                ROOT = { capital_scope = { add_resource = { type = tungsten amount = 2 days = 60 } } set_variable = { SHK_last_haul = 2 } }
+            }
+        }
+    }
+    SHK_successful_raid = yes
+}
+SHK_resolve_tungsten_raid = {
+    SHK_clear_raid_orders = yes
+    if = {
+        limit = {
+            tag = SHK has_capitulated = no is_subject = no num_of_controlled_states > 0
+            FROM = { SHK_valid_raid_target = yes any_owned_state = { is_controlled_by = PREV has_resources_amount = { resource = tungsten amount > 1 } } }
+        }
+        random_list = {
+            65 = {
+                modifier = { factor = 0.45 FROM = { has_country_flag = SHK_caravans_guarded } }
+                modifier = { factor = 1.25 has_completed_focus = RAI_sand_scouts }
+                modifier = { factor = 1.25 has_completed_focus = SHK_break_the_escorts }
+                SHK_take_tungsten_haul = yes
+            }
+            35 = { SHK_failed_raid = yes }
+        }
+    }
+    else = { add_manpower = 100 add_political_power = 20 country_event = { id = SHK_campaign.6 } }
+}
+
+SHK_take_rubber_haul = {
+    FROM = {
+        random_owned_controlled_state = {
+            limit = { has_resources_amount = { resource = rubber amount > 1 } }
+            if = {
+                limit = { ROOT = { has_completed_focus = SHK_long_range_raiders } has_resources_amount = { resource = rubber amount > 3 } }
+                add_resource = { type = rubber amount = -4 days = 60 }
+                ROOT = { capital_scope = { add_resource = { type = rubber amount = 4 days = 60 } } set_variable = { SHK_last_haul = 4 } }
+            }
+            else = {
+                add_resource = { type = rubber amount = -2 days = 60 }
+                ROOT = { capital_scope = { add_resource = { type = rubber amount = 2 days = 60 } } set_variable = { SHK_last_haul = 2 } }
+            }
+        }
+    }
+    SHK_successful_raid = yes
+}
+SHK_resolve_rubber_raid = {
+    SHK_clear_raid_orders = yes
+    if = {
+        limit = {
+            tag = SHK has_capitulated = no is_subject = no num_of_controlled_states > 0
+            FROM = { SHK_valid_raid_target = yes any_owned_state = { is_controlled_by = PREV has_resources_amount = { resource = rubber amount > 1 } } }
+        }
+        random_list = {
+            65 = {
+                modifier = { factor = 0.45 FROM = { has_country_flag = SHK_caravans_guarded } }
+                modifier = { factor = 1.25 has_completed_focus = RAI_sand_scouts }
+                modifier = { factor = 1.25 has_completed_focus = SHK_break_the_escorts }
+                SHK_take_rubber_haul = yes
+            }
+            35 = { SHK_failed_raid = yes }
+        }
+    }
+    else = { add_manpower = 100 add_political_power = 20 country_event = { id = SHK_campaign.6 } }
+}
+
+SHK_take_aluminium_haul = {
+    FROM = {
+        random_owned_controlled_state = {
+            limit = { has_resources_amount = { resource = aluminium amount > 1 } }
+            if = {
+                limit = { ROOT = { has_completed_focus = SHK_long_range_raiders } has_resources_amount = { resource = aluminium amount > 3 } }
+                add_resource = { type = aluminium amount = -4 days = 60 }
+                ROOT = { capital_scope = { add_resource = { type = aluminium amount = 4 days = 60 } } set_variable = { SHK_last_haul = 4 } }
+            }
+            else = {
+                add_resource = { type = aluminium amount = -2 days = 60 }
+                ROOT = { capital_scope = { add_resource = { type = aluminium amount = 2 days = 60 } } set_variable = { SHK_last_haul = 2 } }
+            }
+        }
+    }
+    SHK_successful_raid = yes
+}
+SHK_resolve_aluminium_raid = {
+    SHK_clear_raid_orders = yes
+    if = {
+        limit = {
+            tag = SHK has_capitulated = no is_subject = no num_of_controlled_states > 0
+            FROM = { SHK_valid_raid_target = yes any_owned_state = { is_controlled_by = PREV has_resources_amount = { resource = aluminium amount > 1 } } }
+        }
+        random_list = {
+            65 = {
+                modifier = { factor = 0.45 FROM = { has_country_flag = SHK_caravans_guarded } }
+                modifier = { factor = 1.25 has_completed_focus = RAI_sand_scouts }
+                modifier = { factor = 1.25 has_completed_focus = SHK_break_the_escorts }
+                SHK_take_aluminium_haul = yes
+            }
+            35 = { SHK_failed_raid = yes }
+        }
+    }
+    else = { add_manpower = 100 add_political_power = 20 country_event = { id = SHK_campaign.6 } }
+}
+
+SHK_take_chromium_haul = {
+    FROM = {
+        random_owned_controlled_state = {
+            limit = { has_resources_amount = { resource = chromium amount > 1 } }
+            if = {
+                limit = { ROOT = { has_completed_focus = SHK_long_range_raiders } has_resources_amount = { resource = chromium amount > 3 } }
+                add_resource = { type = chromium amount = -4 days = 60 }
+                ROOT = { capital_scope = { add_resource = { type = chromium amount = 4 days = 60 } } set_variable = { SHK_last_haul = 4 } }
+            }
+            else = {
+                add_resource = { type = chromium amount = -2 days = 60 }
+                ROOT = { capital_scope = { add_resource = { type = chromium amount = 2 days = 60 } } set_variable = { SHK_last_haul = 2 } }
+            }
+        }
+    }
+    SHK_successful_raid = yes
+}
+SHK_resolve_chromium_raid = {
+    SHK_clear_raid_orders = yes
+    if = {
+        limit = {
+            tag = SHK has_capitulated = no is_subject = no num_of_controlled_states > 0
+            FROM = { SHK_valid_raid_target = yes any_owned_state = { is_controlled_by = PREV has_resources_amount = { resource = chromium amount > 1 } } }
+        }
+        random_list = {
+            65 = {
+                modifier = { factor = 0.45 FROM = { has_country_flag = SHK_caravans_guarded } }
+                modifier = { factor = 1.25 has_completed_focus = RAI_sand_scouts }
+                modifier = { factor = 1.25 has_completed_focus = SHK_break_the_escorts }
+                SHK_take_chromium_haul = yes
+            }
+            35 = { SHK_failed_raid = yes }
+        }
+    }
+    else = { add_manpower = 100 add_political_power = 20 country_event = { id = SHK_campaign.6 } }
+}
+
+SHK_take_oil_haul = {
+    FROM = {
+        random_owned_controlled_state = {
+            limit = { has_resources_amount = { resource = oil amount > 1 } }
+            if = {
+                limit = { ROOT = { has_completed_focus = SHK_long_range_raiders } has_resources_amount = { resource = oil amount > 3 } }
+                add_resource = { type = oil amount = -4 days = 60 }
+                ROOT = { capital_scope = { add_resource = { type = oil amount = 4 days = 60 } } set_variable = { SHK_last_haul = 4 } }
+            }
+            else = {
+                add_resource = { type = oil amount = -2 days = 60 }
+                ROOT = { capital_scope = { add_resource = { type = oil amount = 2 days = 60 } } set_variable = { SHK_last_haul = 2 } }
+            }
+        }
+    }
+    SHK_successful_raid = yes
+}
+SHK_resolve_oil_raid = {
+    SHK_clear_raid_orders = yes
+    if = {
+        limit = {
+            tag = SHK has_capitulated = no is_subject = no num_of_controlled_states > 0
+            FROM = { SHK_valid_raid_target = yes any_owned_state = { is_controlled_by = PREV has_resources_amount = { resource = oil amount > 1 } } }
+        }
+        random_list = {
+            65 = {
+                modifier = { factor = 0.45 FROM = { has_country_flag = SHK_caravans_guarded } }
+                modifier = { factor = 1.25 has_completed_focus = RAI_sand_scouts }
+                modifier = { factor = 1.25 has_completed_focus = SHK_break_the_escorts }
+                SHK_take_oil_haul = yes
+            }
+            35 = { SHK_failed_raid = yes }
+        }
+    }
+    else = { add_manpower = 100 add_political_power = 20 country_event = { id = SHK_campaign.6 } }
+}
+
+SHK_take_coal_haul = {
+    FROM = {
+        random_owned_controlled_state = {
+            limit = { has_resources_amount = { resource = coal amount > 1 } }
+            if = {
+                limit = { ROOT = { has_completed_focus = SHK_long_range_raiders } has_resources_amount = { resource = coal amount > 3 } }
+                add_resource = { type = coal amount = -4 days = 60 }
+                ROOT = { capital_scope = { add_resource = { type = coal amount = 4 days = 60 } } set_variable = { SHK_last_haul = 4 } }
+            }
+            else = {
+                add_resource = { type = coal amount = -2 days = 60 }
+                ROOT = { capital_scope = { add_resource = { type = coal amount = 2 days = 60 } } set_variable = { SHK_last_haul = 2 } }
+            }
+        }
+    }
+    SHK_successful_raid = yes
+}
+SHK_resolve_coal_raid = {
+    SHK_clear_raid_orders = yes
+    if = {
+        limit = {
+            tag = SHK has_capitulated = no is_subject = no num_of_controlled_states > 0
+            FROM = { SHK_valid_raid_target = yes any_owned_state = { is_controlled_by = PREV has_resources_amount = { resource = coal amount > 1 } } }
+        }
+        random_list = {
+            65 = {
+                modifier = { factor = 0.45 FROM = { has_country_flag = SHK_caravans_guarded } }
+                modifier = { factor = 1.25 has_completed_focus = RAI_sand_scouts }
+                modifier = { factor = 1.25 has_completed_focus = SHK_break_the_escorts }
+                SHK_take_coal_haul = yes
+            }
+            35 = { SHK_failed_raid = yes }
+        }
+    }
+    else = { add_manpower = 100 add_political_power = 20 country_event = { id = SHK_campaign.6 } }
+}
+
+SHK_found_heritage_compact = {
+    if = {
+        limit = { is_subject = no is_in_faction = no }
+        set_rule = { can_create_factions = yes }
+        create_faction_from_template = faction_template_SHK_compact
+        set_country_flag = SHK_heritage_compact
+    }
+    else_if = { limit = { is_faction_leader = yes } set_country_flag = SHK_heritage_compact }
+    country_event = { id = SHK_campaign.103 }
+}

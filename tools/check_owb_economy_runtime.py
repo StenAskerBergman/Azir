@@ -70,6 +70,15 @@ def runtime_registrations(scripts):
     return definitions
 
 
+def close_unclosed(script):
+    """Close blocks left open at end of file, as the engine does (vanilla persia, SOV and switzerland ideas)."""
+    depth = 0
+    for line in script.splitlines():
+        code = re.sub(r'"[^"]*"', "", line.split("#", 1)[0])
+        depth += code.count("{") - code.count("}")
+    return script + "\n}" * depth if depth > 0 else script
+
+
 def check_runtime(source, outputs, *, scheduler=52, catalogue=None, base=None,
                   vendor_equipment=()):
     """Raise on divergent core formulas, source-ID leakage, or duplicate IDs."""
@@ -90,7 +99,7 @@ def check_runtime(source, outputs, *, scheduler=52, catalogue=None, base=None,
         replacements = set(runtime)
         for directory in {folder for folder, _ in registry}:
             parent = base / ("events" if directory == "events" else f"common/{directory}")
-            existing = {path.relative_to(base).as_posix(): read(path) for path in parent.glob("*.txt")
+            existing = {path.relative_to(base).as_posix(): close_unclosed(read(path)) for path in parent.glob("*.txt")
                         if path.relative_to(base).as_posix() not in replacements}
             shadowed = registry.keys() & runtime_registrations(existing).keys()
             assert not shadowed, sorted(shadowed)

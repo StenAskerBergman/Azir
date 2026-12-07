@@ -93,7 +93,7 @@ country_event = {
         ai_chance = { factor = 50 } # Adjust AI chance accordingly
         trigger = { has_character = SHU_azir }
 
-        complete_national_focus = SHU_emperor
+        SHU_opening_choose_ruler = { FOCUS = SHU_emperor }
     }
 
     # Sivir option
@@ -102,7 +102,7 @@ country_event = {
         custom_effect_tooltip = shurima.1.pick_leader.tooltip_sivir
         ai_chance = { factor = 50 } # Adjust AI chance accordingly
         trigger = { has_character = SHU_sivir }
-        complete_national_focus = SHU_empress
+        SHU_opening_choose_ruler = { FOCUS = SHU_empress }
     }
 }
 
@@ -248,15 +248,13 @@ country_event = {
     trigger = {
         tag = SHU
         has_idea = Shurima_apart
+        NOT = { has_country_flag = SHU_shurima_reclaimed }
 		has_stability > 0.50
     }
     option = {
         name = shurima.5.a
         hidden_effect = { SHU_increase_unity = yes }
         custom_effect_tooltip = SHU_unity_transition_tt
-        hidden_effect = {
-            SHU = { remove_ideas = Shurima_apart add_ideas = Shurima_united }
-        }
     }
 }
 
@@ -276,6 +274,7 @@ country_event = {
             has_idea = Shurima_fractured
             has_idea = Shurima_scattered
             has_idea = Shurima_apart
+            has_idea = Shurima_united
         }
         # After the first reclamation, shurima.6/.7 run the loss/recovery cycle
         NOT = { has_country_flag = SHU_shurima_reclaimed }
@@ -286,9 +285,15 @@ country_event = {
         name = shurima.14.a
         custom_effect_tooltip = SHU_reclaimed_to_united_tt
         hidden_effect = {
-            SHU_remove_unity = yes
-            add_ideas = Shurima_united
-            set_country_flag = SHU_shurima_reclaimed
+            if = {
+                limit = {
+                    NOT = { has_country_flag = SHU_shurima_reclaimed }
+                    all_core_state = { is_owned_and_controlled_by = ROOT }
+                }
+                SHU_remove_unity = yes
+                add_ideas = Shurima_united
+                set_country_flag = SHU_shurima_reclaimed
+            }
         }
     }
 }
@@ -320,7 +325,15 @@ country_event = {
     option = {
         name = shurima.6.a
         custom_effect_tooltip = SHU_united_to_apart_tt
-        hidden_effect = { SHU_decrease_unity = yes }
+        hidden_effect = {
+            if = {
+                limit = {
+                    has_idea = Shurima_united
+                    NOT = { all_core_state = { is_controlled_by = ROOT } }
+                }
+                SHU_decrease_unity = yes
+            }
+        }
     }
 }
 
@@ -368,6 +381,7 @@ country_event = {
     id = shurima.34
     title = shurima.34.t
     desc = shurima.34.d
+    picture = GFX_rt_lor_xersai_incursion
     is_triggered_only = yes
     immediate = {
         if = {
@@ -385,6 +399,7 @@ country_event = {
     id = shurima.35
     title = shurima.35.t
     desc = shurima.35.d
+    picture = GFX_rt_lor_xersai_incursion
     is_triggered_only = yes
     immediate = {
         if = {
@@ -402,6 +417,7 @@ country_event = {
     id = shurima.36
     title = shurima.36.t
     desc = shurima.36.d
+    picture = GFX_rt_lor_xersai_incursion
     is_triggered_only = yes
     immediate = {
         if = {
@@ -650,64 +666,27 @@ country_event = {
     trigger = { original_tag = SHU }
 
     option = {
-        name = "SHU_opt_revive_traditions" # Option 1: Revive Ancient Traditions
-        trigger = {
-            # Conditions for this option to appear, if any.
-        }
-        ai_chance = {
-            factor = 1
-        }
-		add_popularity = {
-			ideology = absolutists
-			popularity = 0.10
-		}
-		add_stability = 0.05
-        country_event = { id = SHU_opening.1 }
+        name = SHU_opt_revive_traditions
+        ai_chance = { factor = 1 }
+        SHU_opening_choose_traditions = yes
     }
 
     option = {
-        name = "SHU_opt_invest_in_infrastructure" # Option 2: Invest in Grand Infrastructure
-        trigger = {
-            # Conditions for this option to appear, if any.
-        }
-        ai_chance = {
-            factor = 1
-        }
-		random_owned_controlled_state = {
-			add_extra_state_shared_building_slots = 1
-			add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-		}
-		add_stability = 0.05
-		add_timed_idea = { idea = SHU_infrastructure_bonus days = 365 }
-        country_event = { id = SHU_opening.1 }
+        name = SHU_opt_invest_in_infrastructure
+        ai_chance = { factor = 1 }
+        SHU_opening_choose_infrastructure = yes
     }
 
     option = {
-        name = "SHU_opt_promote_cultural_renaissance" # Option 3: Promote a Cultural Renaissance
-        trigger = {
-            # Conditions for this option to appear, if any.
-        }
-        ai_chance = {
-            factor = 1
-        }
-		add_stability = 0.05
-		add_political_power = 50
-		add_timed_idea = { idea = SHU_cultural_renaissance days = 365 }
-        country_event = { id = SHU_opening.1 }
+        name = SHU_opt_promote_cultural_renaissance
+        ai_chance = { factor = 1 }
+        SHU_opening_choose_scholarship = yes
     }
 
     option = {
-        name = "SHU_opt_expand_military_glory" # Option 4: Expand Military Glory
-        trigger = {
-            # Conditions for this option to appear, if any.
-        }
-        ai_chance = {
-            factor = 1
-        }
-		army_experience = 50
-		add_war_support = 0.10
-		add_timed_idea = { idea = SHU_military_glory days = 365 }
-        country_event = { id = SHU_opening.1 }
+        name = SHU_opt_expand_military_glory
+        ai_chance = { factor = 1 }
+        SHU_opening_choose_army = yes
     }
 }
 

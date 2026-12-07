@@ -1,0 +1,364 @@
+add_namespace = bankrupt_events
+country_event = { 
+	immediate = { log = "[GetDateText]: [Root.GetName]: event bankrupt_events.1" }
+	id = bankrupt_events.1
+	title = bankrupt_events.1.t
+	desc = bankrupt_events.1.d
+	
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			scoped_sound_effect = "ui_items_bottlecaps_down_02"
+		}
+	}
+	trigger = {
+		has_dynamic_modifier = { modifier = caps_bankruptcy_modifier }
+	}
+	option = {
+		name = bankrupt_events.1.a
+		
+		if = {
+			limit = {
+				NOT = { has_country_flag = bailed_out }
+			}
+			set_temp_variable = { caps_to_add = 200 }
+			add_caps = yes
+			set_country_flag = bailed_out
+		}
+		hidden_effect = {
+			random_list = {
+				60 = {
+					country_event = {
+						id = bankrupt_events.2
+						days = 30
+						random_hours = 90
+					}
+				}
+				40 = {
+					country_event = {
+						id = bankrupt_events.3
+						days = 30
+						random_hours = 90
+					}
+				}
+			}
+		}
+	}
+}
+country_event = { 
+	immediate = { log = "[GetDateText]: [Root.GetName]: event bankrupt_events.2" }
+	id = bankrupt_events.2
+	title = bankrupt_events.2.t
+	desc = bankrupt_events.2.d
+	
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			scoped_sound_effect = "ui_items_bottlecaps_down_02"
+		}
+	}
+
+	trigger = {
+		has_dynamic_modifier = { modifier = caps_bankruptcy_modifier }
+	}
+	option = {
+		name = bankrupt_events.2.a
+
+		random_owned_state = {
+			damage_building = {
+				type = infrastructure
+				damage = 2
+			}
+		}
+		hidden_effect = {
+			random_list = {
+				30 = {
+					country_event = {
+						id = bankrupt_events.4
+						days = 30
+						random_hours = 90
+					}
+				}
+				70 = {
+					country_event = {
+						id = bankrupt_events.3
+						days = 30
+						random_hours = 90
+					}
+				}
+			}
+		}
+	}
+
+}
+country_event = { 
+	immediate = { log = "[GetDateText]: [Root.GetName]: event bankrupt_events.4" }
+	id = bankrupt_events.4
+	title = bankrupt_events.4.t
+	desc = bankrupt_events.4.d
+	
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			scoped_sound_effect = "ui_items_bottlecaps_down_02"
+		}
+	}
+
+	trigger = {
+		has_dynamic_modifier = { modifier = caps_bankruptcy_modifier }
+	}
+	option = {
+		name = bankrupt_events.4.a
+
+		random_owned_state = {
+			limit = {
+				arms_factory > 0
+			}
+			damage_building = {
+				type = arms_factory
+				damage = 3
+			}
+		}
+		random_owned_state = {
+			limit = {
+				arms_factory > 0
+			}
+			damage_building = {
+				type = arms_factory
+				damage = 3
+			}
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					country_event = {
+						id = bankrupt_events.4
+						days = 30
+						random_hours = 90
+					}
+				}
+				40 = {
+					country_event = {
+						id = bankrupt_events.6
+						days = 30
+						random_hours = 90
+					}
+				}
+				15 = {
+					country_event = {
+						id = bankrupt_events.5
+						days = 30
+						random_hours = 90
+					}
+				}
+			}
+		}
+	}
+}
+country_event = { 
+	immediate = { log = "[GetDateText]: [Root.GetName]: event bankrupt_events.6" }
+	id = bankrupt_events.6
+	title = bankrupt_events.6.t
+	desc = bankrupt_events.6.d
+	
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			scoped_sound_effect = "ui_items_bottlecaps_down_02"
+		}
+	}
+
+	trigger = {
+		has_dynamic_modifier = { modifier = caps_bankruptcy_modifier }
+	}
+	option = {
+		name = bankrupt_events.6.a
+
+		add_equipment_to_stockpile = {
+			type = owb_infantry_equipment
+			amount = -600
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					country_event = {
+						id = bankrupt_events.4
+						days = 30
+						random_hours = 90
+					}
+				}
+				40 = {
+					country_event = {
+						id = bankrupt_events.6
+						days = 30
+						random_hours = 90
+					}
+				}
+				15 = {
+					country_event = {
+						id = bankrupt_events.5
+						days = 30
+						random_hours = 90
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = bankrupt_events.6.b
+		
+		trigger = {
+			check_variable = { gun_runner_opinion > 50 }
+		}
+		subtract_from_variable = { gun_runner_opinion = 50 }
+		custom_effect_tooltip = bankrupt_6_b_tt
+		hidden_effect = {
+			random_list = {
+				50 = {
+					country_event = {
+						id = bankrupt_events.2
+						days = 30
+						random_hours = 90
+					}
+				}
+				50 = {
+					country_event = {
+						id = bankrupt_events.3
+						days = 30
+						random_hours = 90
+					}
+				}
+			}
+		}
+	}
+}
+country_event = { 
+	immediate = { log = "[GetDateText]: [Root.GetName]: event bankrupt_events.3" }
+	id = bankrupt_events.3
+	title = bankrupt_events.3.t
+	desc = bankrupt_events.3.d
+	
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			scoped_sound_effect = "ui_items_bottlecaps_down_02"
+		}
+	}
+
+	trigger = {
+		has_dynamic_modifier = { modifier = caps_bankruptcy_modifier }
+	}
+	option = {
+		name = bankrupt_events.3.a
+
+		set_temp_variable = { manpower_to_remove = max_available_manpower }
+		multiply_temp_variable = { manpower_to_remove = -0.1 }
+		add_manpower = manpower_to_remove
+		hidden_effect = {
+			random_list = {
+				70 = {
+					country_event = {
+						id = bankrupt_events.2
+						days = 30
+						random_hours = 90
+					}
+				}
+				30 = {
+					country_event = {
+						id = bankrupt_events.6
+						days = 30
+						random_hours = 90
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = bankrupt_events.3.b
+		
+		trigger = {
+			check_variable = { chem_runner_opinion > 50 }
+		}
+		add_manpower = -100
+		subtract_from_variable = { chem_runner_opinion = 50 }
+		custom_effect_tooltip = bankrupt_3_b_tt
+		hidden_effect = {
+			random_list = {
+				70 = {
+					country_event = {
+						id = bankrupt_events.2
+						days = 30
+						random_hours = 90
+					}
+				}
+				30 = {
+					country_event = {
+						id = bankrupt_events.3
+						days = 30
+						random_hours = 90
+					}
+				}
+			}
+		}
+	}
+}
+country_event = { 
+	immediate = { log = "[GetDateText]: [Root.GetName]: event bankrupt_events.5" }
+	id = bankrupt_events.5
+	title = bankrupt_events.5.t
+	desc = bankrupt_events.5.d
+	
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			scoped_sound_effect = "ui_items_bottlecaps_down_02"
+		}
+	}
+
+	trigger = {
+		has_dynamic_modifier = { modifier = caps_bankruptcy_modifier }
+	}
+	option = {
+
+		name = bankrupt_events.5.a
+		add_timed_idea = {
+			idea = caps_economic_instabillity
+			days = 365
+		}
+		
+		set_temp_variable = { caps_temp_fix = caps_number_display }
+		multiply_temp_variable = { caps_temp_fix = -1 }
+		set_temp_variable = { caps_to_add = caps_temp_fix }
+		add_caps = yes
+		
+		
+		
+		custom_effect_tooltip = bankrupt_event_5_tt
+		hidden_effect = {
+			country_event = {
+				id = bankrupt_events.7
+				days = 180
+			}
+		}
+	}
+}
+country_event = { 
+	immediate = { log = "[GetDateText]: [Root.GetName]: event bankrupt_events.7" }
+	id = bankrupt_events.7
+	title = bankrupt_events.7.t
+	desc = bankrupt_events.7.d
+	
+	is_triggered_only = yes
+	option = {
+
+		name = bankrupt_events.7.a
+		
+		
+	}
+}

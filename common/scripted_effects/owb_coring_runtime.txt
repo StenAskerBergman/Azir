@@ -1,0 +1,581 @@
+@RAIDER_RANSACK_BASE_INF_EQUIPMENT_PER_INFRASTRUCTURE = 25
+@RAIDER_RANSACK_BASE_CAPS_PER_INFRASTRUCTURE = 5
+@RAIDER_RANSACK_BASE_COMMAND_POWER_PER_INFRASTRUCTURE = 3
+add_core_effect = {
+	if = {
+		limit = {
+			add_core_trigger = yes
+		}
+		set_temp_variable = { coring_var_coring_cost_negative = coring_var_coring_cost }
+		subtract_from_temp_variable = { coring_var_coring_cost_negative = coring_var_coring_cost }
+		subtract_from_temp_variable = { coring_var_coring_cost_negative = coring_var_coring_cost }
+
+		ROOT = {
+			add_political_power = coring_var_coring_cost_negative
+		}
+		
+		if = {
+			limit = {
+				OWNER = {
+					check_variable = {
+						var = modifier@pacification_system_enabled
+						value = 1
+						compare = greater_than_or_equals
+					}
+				}
+			}
+			
+		}
+		else = {
+			add_core_of = ROOT
+		}
+		ROOT = {
+			add_ideas = coring_manpower_fix
+			country_event = fix_coring_manpower.1
+		}
+		on_core = yes
+
+		if = {
+			limit = { has_global_flag = debug_coring_gui }
+			log = "([GetDateText]) Cored for [?coring_var_coring_cost] PP (state_strategic_value:[?coring_var_state_strategic_value] + state_pop:[?coring_var_state_pop] + total_pop:[?coring_var_cored_pop] + dist:[?coring_var_distance])"
+		}
+		if = {
+			limit = {
+				is_in_array = { ROOT.uncored_states_array = THIS.id }
+			}
+			remove_from_array = { ROOT.uncored_states_array = THIS.id }
+		}
+	}
+
+}
+
+add_core_tlaloc_effect = {
+	if = {
+		limit = {
+			add_core_tlaloc_trigger = yes
+		}
+		ROOT = {
+			set_variable = { coring_var_energy_cost_from_coring = coring_var_energy_cost }
+		}
+		add_core_of = ROOT
+		ROOT = {
+			add_ideas = coring_manpower_fix
+			country_event = fix_coring_manpower.1
+		}
+		on_core = yes
+
+		if = {
+			limit = {
+				is_in_array = { ROOT.uncored_states_array = THIS.id }
+			}
+			remove_from_array = { ROOT.uncored_states_array = THIS.id }
+		}
+	}
+
+}
+
+add_core_two_effect = {
+	if = {
+		limit = {
+			add_core_two_trigger = yes
+		}
+
+		set_temp_variable = { coring_var_motorized_cost_negative = 0 }
+		subtract_from_temp_variable = { coring_var_motorized_cost_negative = coring_var_motorized_cost }
+
+		ROOT = {
+			add_equipment_to_stockpile = {
+				type = owb_motorized_equipment
+				amount = coring_var_motorized_cost_negative
+			}
+		}
+		add_core_of = ROOT
+		ROOT = {
+			add_ideas = coring_manpower_fix
+			country_event = fix_coring_manpower.1
+		}
+		on_core = yes
+
+		if = {
+			limit = {
+				is_in_array = { ROOT.uncored_states_array = THIS.id }
+			}
+			remove_from_array = { ROOT.uncored_states_array = THIS.id }
+		}
+	}
+
+}
+
+add_core_res_effect = {
+	if = {
+		limit = {
+			add_core_res_trigger = yes
+		}
+
+		
+		
+
+		set_temp_variable = { coring_var_coring_cost_negative = coring_var_coring_cost }
+		subtract_from_temp_variable = { coring_var_coring_cost_negative = coring_var_coring_cost }
+		subtract_from_temp_variable = { coring_var_coring_cost_negative = coring_var_coring_cost }
+
+		ROOT = {
+			add_political_power = coring_var_coring_cost_negative
+		}
+		add_core_of = ROOT
+		ROOT = {
+			add_ideas = coring_manpower_fix
+			country_event = fix_coring_manpower.1
+		}
+		on_core = yes
+
+		if = {
+			limit = {
+				is_in_array = { ROOT.uncored_states_array = THIS.id }
+			}
+			remove_from_array = { ROOT.uncored_states_array = THIS.id }
+		}
+	}
+
+}
+
+add_core_ton_effect = {
+	if = {
+		limit = {
+			add_core_ton_trigger = yes
+		}
+		set_temp_variable = { coring_var_food_cost_from_coring = coring_var_food_cost }
+		ROOT = {
+			subtract_from_variable = {
+				ton_reliance_exports_total = coring_var_food_cost_from_coring
+			}
+		}
+		add_core_of = ROOT
+		ROOT = {
+			add_ideas = coring_manpower_fix
+			country_event = fix_coring_manpower.1
+		}
+		on_core = yes
+
+		if = {
+			limit = {
+				is_in_array = { ROOT.uncored_states_array = THIS.id }
+			}
+			remove_from_array = { ROOT.uncored_states_array = THIS.id }
+		}
+	}
+
+}
+
+decrease_coring_cost_for_prev_cores = {
+	hidden_effect = {
+		
+		
+		every_owned_state = {
+			limit = {
+				is_core_of = PREV
+			}
+			set_variable = { coring_cost_targeted_state_factor@ROOT = core_cost_var }
+		}
+	}
+	custom_effect_tooltip = decrease_coring_cost_for_prev_cores
+
+}
+
+on_core = {
+	
+	if = {
+		limit = {
+			OWNER = {
+				has_country_flag = owb_coring_source_cosmetic_SHA_cosmetic
+			}
+		}
+		add_state_modifier = { modifier = { recruitable_population = -0.80 } }
+		OWNER = {
+			set_temp_variable = { temp_shale_secret_add = 0 }
+			add_to_temp_variable = { temp_shale_secret_add = PREV.state_population_k }
+			add_to_variable = { sha_secret_manpower_var = temp_shale_secret_add }
+			set_variable = { sha_secret_core_var = num_core_states }
+			multiply_variable = { sha_secret_core_var = 0.01 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+	
+	else_if = {
+		limit = {
+			OWNER = {
+				check_variable = {
+					var = modifier@coring_police_div
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		OWNER = {
+			PREV = {
+				create_unit = {
+					division = "name = \"Deputy\" division_template = \"Rangers\" start_experience_factor = 0.25 start_equipment_factor = 1"
+					owner = PREV
+				}
+			}
+		}
+	}
+	
+	else_if = {
+		limit = {
+			OWNER = {
+				check_variable = {
+					var = modifier@coring_free_population_in_state
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		OWNER = {
+			set_temp_variable = { pop_add = modifier@coring_free_population_in_state }
+		}
+		add_state_population = yes
+	}
+	
+	else_if = {
+		limit = {
+			OWNER = {
+				check_variable = {
+					var = modifier@pacification_system_enabled
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		set_variable = { coring_button_is_pacified_by@ROOT = 1 }
+		OWNER = {
+			add_ideas = coring_manpower_fix
+			country_event = fix_coring_manpower.1
+		}
+		add_dynamic_modifier = {
+			modifier = state_pacification_modifier
+		}
+		if = {
+			limit = {
+				is_in_array = { ROOT.uncored_states_array = THIS.id }
+			}
+			remove_from_array = { ROOT.uncored_states_array = THIS.id }
+		}
+	}
+	
+	else_if = {
+		limit = {
+			OWNER = {
+				has_country_flag = terraformer_coring
+			}
+		}
+		random_list = {
+			24 = {
+				if = {
+					limit = {
+						AND = { has_event_target = owb_coring_source_country_TTM event_target:owb_coring_source_country_TTM = {
+							has_country_flag = owb_coring_source_focus_ttm_mass_relay_grassland_expander
+						} }
+					}
+					add_resource = {
+						type = rubber
+						amount = 1
+					}
+				}
+			}
+			24 = {
+				if = {
+					limit = {
+						AND = { has_event_target = owb_coring_source_country_TTM event_target:owb_coring_source_country_TTM = {
+							has_country_flag = owb_coring_source_focus_ttm_industrial_hillside_reforesting_network
+						} }
+					}
+					add_resource = {
+						type = coal
+						amount = 1
+					}
+				}
+			}
+			25 = {
+				if = {
+					limit = {
+						AND = { has_event_target = owb_coring_source_country_TTM event_target:owb_coring_source_country_TTM = {
+							has_country_flag = owb_coring_source_focus_ttm_exponential_humidity_amplifier_system
+						} }
+					}
+					add_resource = {
+						type = steel
+						amount = 1
+					}
+				}
+			}
+			13 = {
+				if = {
+					limit = {
+						AND = { has_event_target = owb_coring_source_country_TTM event_target:owb_coring_source_country_TTM = {
+							has_country_flag = owb_coring_source_focus_ttm_geologic_crystal_growth_prism
+						} }
+					}
+					add_resource = {
+						type = tungsten
+						amount = 1
+					}
+				}
+			}
+			7 = {
+				if = {
+					limit = {
+						AND = { has_event_target = owb_coring_source_country_TTM event_target:owb_coring_source_country_TTM = {
+							has_country_flag = owb_coring_source_focus_ttm_refractoring_radiation_compression_device
+						} }
+					}
+					add_resource = {
+						type = aluminium
+						amount = 1
+					}
+				}
+			}
+			3 = {
+				if = {
+					limit = {
+						AND = { has_event_target = owb_coring_source_country_TTM event_target:owb_coring_source_country_TTM = {
+							has_country_flag = owb_coring_source_focus_ttm_refractoring_radiation_compression_device
+						} }
+					}
+					add_resource = {
+						type = chromium
+						amount = 1
+					}
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			OWNER = {
+				has_country_flag = machinoform_coring
+			}
+		}
+		random_list = {
+			30 = {
+				if = {
+					limit = {
+						AND = { has_event_target = owb_coring_source_country_ROS event_target:owb_coring_source_country_ROS = {
+							has_country_flag = owb_coring_source_focus_ROS_terraforming
+						} }
+					}
+					add_resource = {
+						type = coal
+						amount = 1
+					}
+				}
+			}
+			40 = {
+				if = {
+					limit = {
+						AND = { has_event_target = owb_coring_source_country_ROS event_target:owb_coring_source_country_ROS = {
+							has_country_flag = owb_coring_source_focus_ROS_terraforming
+						} }
+					}
+					add_resource = {
+						type = steel
+						amount = 1
+					}
+				}
+			}
+			30 = {
+				if = {
+					limit = {
+						AND = { has_event_target = owb_coring_source_country_ROS event_target:owb_coring_source_country_ROS = {
+							has_country_flag = owb_coring_source_focus_ROS_terraforming
+						} }
+					}
+					add_resource = {
+						type = aluminium
+						amount = 1
+					}
+				}
+			}
+		}
+		random_list = {
+			50 = {
+				if = {
+					limit = {
+						AND = { has_event_target = owb_coring_source_country_ROS event_target:owb_coring_source_country_ROS = {
+							has_country_flag = owb_coring_source_focus_ROS_terraforming
+						} }
+					}
+					add_resource = {
+						type = tungsten
+						amount = 1
+					}
+				}
+			}
+			50 = {
+				if = {
+					limit = {
+						AND = { has_event_target = owb_coring_source_country_ROS event_target:owb_coring_source_country_ROS = {
+							has_country_flag = owb_coring_source_focus_ROS_terraforming
+						} }
+					}
+					add_resource = {
+						type = chromium
+						amount = 1
+					}
+				}
+			}
+		}
+	}
+	
+	else_if = {
+		limit = {
+			OWNER = {
+				OR = {
+					AND = {
+						has_country_flag = is_raider_nation
+						NOT = { has_country_flag = do_not_ransack_states }
+					}
+					has_country_flag = allow_ransack_states_non_raider
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				check_variable = {
+					var = infrastructure_level
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+			
+			
+			if = {
+				limit = {
+					check_variable = {
+						var = core_countries
+						value = 2 
+						compare = greater_than_or_equals
+					}
+				}
+				
+				random_country = {
+					limit = {
+						
+						PREV = {
+							is_core_of = PREV
+							NOT = {
+								
+								PREV = { owns_state = PREV } 
+							}
+						}
+					}
+					
+					if = {
+						limit = {
+							OR = {
+								has_tech = slingshot_weaponry_tech
+								has_tech = melee_weaponry_tech_1
+							}
+						}
+						save_event_target_as = target_core
+					}
+					
+					else = {
+						if = { limit = { has_event_target = owb_coring_source_country_SOR } event_target:owb_coring_source_country_SOR = {
+							save_event_target_as = target_core 
+						} }
+					}
+				}
+			}
+			else = {
+				if = { limit = { has_event_target = owb_coring_source_country_SOR } event_target:owb_coring_source_country_SOR = {
+					save_event_target_as = target_core 
+				} }
+			}
+			damage_building = {
+				type = infrastructure
+				damage = 10 
+			}
+
+			
+			OWNER = {
+				
+				set_temp_variable = { infra_amount = PREV.infrastructure_level }
+
+				
+				set_temp_variable = { caps_amount = infra_amount }
+				set_temp_variable = { caps_ratio = @RAIDER_RANSACK_BASE_CAPS_PER_INFRASTRUCTURE }
+				add_to_temp_variable = { caps_ratio = modifier@coring_raider_caps_per_infrastructure_mod }
+				multiply_temp_variable = { caps_amount = caps_ratio }
+
+				
+				set_temp_variable = { equ_amount = infra_amount }
+				set_temp_variable = { equ_ratio = @RAIDER_RANSACK_BASE_INF_EQUIPMENT_PER_INFRASTRUCTURE }
+				add_to_temp_variable = { equ_ratio = modifier@coring_raider_infantry_equipment_per_infrastructure_mod }
+				multiply_temp_variable = { equ_amount = equ_ratio }
+
+				
+				set_temp_variable = { cp_amount = infra_amount }
+				set_temp_variable = { cp_ratio = @RAIDER_RANSACK_BASE_COMMAND_POWER_PER_INFRASTRUCTURE }
+				add_to_temp_variable = { cp_ratio = modifier@coring_raider_command_power_per_infrastructure_mod }
+				multiply_temp_variable = { cp_amount = cp_ratio }
+
+				
+				add_equipment_to_stockpile = {
+					type = owb_infantry_equipment
+					amount = equ_amount
+					producer = ROOT
+				}
+				add_command_power = cp_amount
+				set_temp_variable = { caps_to_add = caps_amount }
+				add_caps = yes
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			OWNER = {
+				has_country_flag = owb_coring_source_tag_RES
+				has_country_flag = RES_coring_unlocked_flag
+			}
+		}
+		add_dynamic_modifier = {
+			modifier = res_coring_dynamic_modifier
+		}
+	}
+	else_if = {
+		limit = {
+			OWNER = {
+				has_country_flag = owb_coring_source_cosmetic_MCA_USA
+			}
+		}
+		OWNER = {
+			set_country_flag = owb_achievement_the_reunited_states_flag
+		}
+	}
+	
+	OWNER = {
+		fallout_update_custom_map_modes_effects = yes
+	}
+
+}
+
+add_state_population = {
+	custom_effect_tooltip = add_state_population_tt
+	hidden_effect = { add_manpower = pop_add }
+
+}
+
+fallout_update_custom_map_modes_effects = {
+	force_update_map_mode = {
+		mapmode = fallout_diplomatic_range_map_mode
+	}
+	force_update_map_mode = {
+		mapmode = fallout_core_map_mode
+	}
+	force_update_map_mode = {
+		mapmode = fallout_core_creation_map_mode
+	}
+
+}

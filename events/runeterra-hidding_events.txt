@@ -1,0 +1,402 @@
+add_namespace = runeterra-hidding-events
+
+# Setup
+news_event = {
+	id = runeterra-hidding-events.0
+	
+	hidden = yes
+	
+	fire_only_once = yes
+	
+	mean_time_to_happen = {
+		days = 0
+	}
+	
+	immediate = {
+		# Set states
+		every_state = {
+			limit = {
+				is_on_continent = valoran
+				impassable = no
+			}
+			
+			set_temp_variable = {
+				this_state = THIS
+			}
+			
+			if = {
+				limit = {
+					any_country = {
+						owns_state = var:this_state
+						NOT = {
+							has_country_flag = nation_can_be_colonize
+						}
+					}
+				}
+				
+				add_to_array = {
+					array = global.continent_valoran_states
+					value = var:this_state
+				}
+				
+				add_to_array = {
+					array = global.world_runeterra_states
+					value = var:this_state
+				}
+			}
+		}
+		
+		every_state = {
+			limit = {
+				is_on_continent = shuriman
+				impassable = no
+			}
+			
+			set_temp_variable = {
+				this_state = THIS
+			}
+			
+			if = {
+				limit = {
+					any_country = {
+						owns_state = var:this_state
+						NOT = {
+							has_country_flag = nation_can_be_colonize
+						}
+					}
+				}
+				
+				add_to_array = {
+					array = global.continent_shuriman_states
+					value = var:this_state
+				}
+				
+				add_to_array = {
+					array = global.world_runeterra_states
+					value = var:this_state
+				}
+			}
+		}
+		
+		every_state = {
+			limit = {
+				is_on_continent = arctic
+				impassable = no
+			}
+			
+			set_temp_variable = {
+				this_state = THIS
+			}
+			
+			if = {
+				limit = {
+					any_country = {
+						owns_state = var:this_state
+						NOT = {
+							has_country_flag = nation_can_be_colonize
+						}
+					}
+				}
+				
+				add_to_array = {
+					array = global.continent_arctic_states
+					value = var:this_state
+				}
+				
+				add_to_array = {
+					array = global.world_runeterra_states
+					value = var:this_state
+				}
+			}
+		}
+		
+		every_state = {
+			limit = {
+				is_on_continent = camavoran
+				impassable = no
+			}
+			
+			set_temp_variable = {
+				this_state = THIS
+			}
+			
+			if = {
+				limit = {
+					any_country = {
+						owns_state = var:this_state
+						NOT = {
+							has_country_flag = nation_can_be_colonize
+						}
+					}
+				}
+				
+				add_to_array = {
+					array = global.continent_camavoran_states
+					value = var:this_state
+				}
+				
+				add_to_array = {
+					array = global.world_runeterra_states
+					value = var:this_state
+				}
+			}
+		}
+		
+		every_state = {
+			limit = {
+				is_on_continent = oceania
+				impassable = no
+			}
+			
+			set_temp_variable = {
+				this_state = THIS
+			}
+			
+			if = {
+				limit = {
+					any_country = {
+						owns_state = var:this_state
+						NOT = {
+							has_country_flag = nation_can_be_colonize
+						}
+					}
+				}
+				
+				add_to_array = {
+					array = global.continent_oceania_states
+					value = var:this_state
+				}
+				
+				add_to_array = {
+					array = global.world_runeterra_states
+					value = var:this_state
+				}
+			}
+		}
+		
+		every_state = {
+			limit = {
+				is_core_of = OWNER
+				OWNER = {
+					OR = {
+						original_tag = SHU
+						original_tag = NAZ
+						original_tag = XER
+						original_tag = RAI
+						original_tag = SHK
+						original_tag = GWS
+						original_tag = GES
+						original_tag = GSD
+						original_tag = JKL
+						original_tag = CRY
+						original_tag = KAL
+					}
+				}
+			}
+			
+			set_temp_variable = {
+				this_state = THIS
+			}
+			
+			add_to_array = {
+				array = global.shurima_states
+				value = var:this_state
+			}
+		}
+		
+		# Set nations
+		every_possible_country = {
+			limit = {
+				capital_scope = {
+					is_on_continent = valoran
+				}
+				NOT = {
+					has_country_flag = nation_can_be_colonize
+				}
+			}
+			set_country_flag = nation_setup
+			set_country_flag = continent_valoran_nation
+			set_country_flag = world_runeterra_nation
+		}
+		
+		every_possible_country = {
+			limit = {
+				capital_scope = {
+					is_on_continent = shuriman
+				}
+				NOT = {
+					has_country_flag = nation_can_be_colonize
+				}
+			}
+			set_country_flag = nation_setup
+			set_country_flag = continent_shuriman_nation
+			set_country_flag = world_runeterra_nation
+		}
+		
+		every_possible_country = {
+			limit = {
+				capital_scope = {
+					is_on_continent = arctic
+				}
+				NOT = {
+					has_country_flag = nation_can_be_colonize
+				}
+			}
+			set_country_flag = nation_setup
+			set_country_flag = continent_arctic_nation
+			set_country_flag = world_runeterra_nation
+		}
+		
+		every_possible_country = {
+			limit = {
+				capital_scope = {
+					is_on_continent = camavoran
+				}
+				NOT = {
+					has_country_flag = nation_can_be_colonize
+				}
+			}
+			set_country_flag = nation_setup
+			set_country_flag = continent_camavoran_nation
+			set_country_flag = world_runeterra_nation
+		}
+		
+		every_possible_country = {
+			limit = {
+				capital_scope = {
+					is_on_continent = oceania
+				}
+				NOT = {
+					has_country_flag = nation_can_be_colonize
+				}
+			}
+			set_country_flag = nation_setup
+			set_country_flag = continent_oceania_nation
+			set_country_flag = world_runeterra_nation
+		}
+	}
+}
+
+# Set new name for Icathia City if Icathia reborn
+country_event = {
+	id = runeterra-hidding-events.1
+	hidden = yes
+	fire_only_once = yes
+	
+	trigger = {
+		original_tag = ICA
+		93 = {
+			is_fully_controlled_by = ROOT
+			is_owned_by = ROOT
+		}
+	}
+	
+	immediate = {
+		set_province_name = {
+			id = 3135
+			name = VICTORY_POINTS_3135_ICATHIA_CITY
+		}
+	}
+}
+
+# Put the Elementalist skin for Lux if she became a ruling country leader of a Demacian country
+country_event = {
+	id = runeterra-hidding-events.2
+	hidden = yes
+	fire_only_once = yes
+	
+	trigger = {
+		OR = {
+			original_tag = DEM
+			original_tag = MRE
+		}
+		has_country_leader = {
+			character = luxx
+			ruling_only = yes
+		}
+	}
+	
+	immediate = {
+		luxx = {
+			set_portraits = {
+				civilian = {
+					large = "gfx/leaders/Demacia/lux_elementalist.dds"
+				}
+				army = {
+					large = "gfx/leaders/Demacia/lux_elementalist.dds"
+				}
+			}
+		}
+	}
+}
+
+# If a new nation appear in game and isn't setup, apply the require flag
+country_event = {
+	id = runeterra-hidding-events.3
+	hidden = yes
+	fire_only_once = no
+	
+	trigger = {
+		NOT = {
+			has_country_flag = nation_setup
+		}
+		NOT = {
+			has_country_flag = nation_can_be_colonize
+		}
+	}
+	
+	immediate = {
+		if = {
+			limit = {
+				capital_scope = {
+					is_on_continent = camavoran
+				}
+			}
+			set_country_flag = continent_valoran_nation
+			set_country_flag = world_runeterra_nation
+		}
+
+		if = {
+			limit = {
+				capital_scope = {
+					is_on_continent = shuriman
+				}
+			}
+			set_country_flag = continent_shuriman_nation
+			set_country_flag = world_runeterra_nation
+		}
+		
+		if = {
+			limit = {
+				capital_scope = {
+					is_on_continent = arctic
+				}
+			}
+			set_country_flag = continent_arctic_nation
+			set_country_flag = world_runeterra_nation
+		}
+		
+		if = {
+			limit = {
+				capital_scope = {
+					is_on_continent = camavoran
+				}
+			}
+			set_country_flag = continent_camavoran_nation
+			set_country_flag = world_runeterra_nation
+		}
+		
+		if = {
+			limit = {
+				capital_scope = {
+					is_on_continent = oceania
+				}
+			}
+			set_country_flag = continent_oceania_nation
+			set_country_flag = world_runeterra_nation
+		}
+		
+		set_country_flag = nation_setup
+		
+	}
+}

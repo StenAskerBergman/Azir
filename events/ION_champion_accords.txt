@@ -1,0 +1,264 @@
+add_namespace = ION_champions
+
+# Holder receives a request for the masters of Wuju. FROM: requester.
+country_event = {
+	id = ION_champions.1
+	title = ION_champions.1.t
+	desc = ION_champions.1.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = ION_champions.1.a
+		ai_chance = { base = 40 }
+		FROM = {
+			save_event_target_as = ION_ct_receiver
+			set_country_flag = ION_ct_hosting_wuju_masters
+			clr_country_flag = ION_ct_request_pending
+		}
+		clr_country_flag = ION_ct_hosting_wuju_masters
+		ION_ct_transfer_wuju_masters = yes
+		FROM = { country_event = { id = ION_champions.3 } }
+	}
+	option = {
+		name = ION_champions.1.b
+		ai_chance = { base = 60 }
+		FROM = {
+			clr_country_flag = ION_ct_request_pending
+			country_event = { id = ION_champions.4 }
+		}
+	}
+}
+
+# Holder receives a request for Kennen. FROM: requester.
+country_event = {
+	id = ION_champions.2
+	title = ION_champions.2.t
+	desc = ION_champions.2.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = ION_champions.2.a
+		ai_chance = { base = 40 }
+		FROM = {
+			save_event_target_as = ION_ct_receiver
+			set_country_flag = ION_ct_hosting_kennen
+			clr_country_flag = ION_ct_request_pending
+		}
+		clr_country_flag = ION_ct_hosting_kennen
+		ION_ct_transfer_kennen = yes
+		FROM = { country_event = { id = ION_champions.3 } }
+	}
+	option = {
+		name = ION_champions.2.b
+		ai_chance = { base = 60 }
+		FROM = {
+			clr_country_flag = ION_ct_request_pending
+			country_event = { id = ION_champions.4 }
+		}
+	}
+}
+
+country_event = {
+	id = ION_champions.3
+	title = ION_champions.3.t
+	desc = ION_champions.3.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = { name = ION_champions.3.a }
+}
+
+country_event = {
+	id = ION_champions.4
+	title = ION_champions.4.t
+	desc = ION_champions.4.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = { name = ION_champions.4.a }
+}
+
+# Host receives Bahrl's recall of the masters of Wuju. FROM: home province.
+country_event = {
+	id = ION_champions.5
+	title = ION_champions.5.t
+	desc = ION_champions.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = ION_champions.5.a
+		ai_chance = { base = 80 }
+		FROM = {
+			save_event_target_as = ION_ct_receiver
+			clr_country_flag = ION_ct_recall_pending
+		}
+		clr_country_flag = ION_ct_hosting_wuju_masters
+		ION_ct_transfer_wuju_masters = yes
+		FROM = { country_event = { id = ION_champions.7 } }
+	}
+	option = {
+		name = ION_champions.5.b
+		ai_chance = { base = 20 }
+		add_political_power = -25
+		FROM = {
+			clr_country_flag = ION_ct_recall_pending
+			country_event = { id = ION_champions.8 }
+		}
+	}
+}
+
+# Host receives Zhyun's recall of Kennen. FROM: home province.
+country_event = {
+	id = ION_champions.6
+	title = ION_champions.6.t
+	desc = ION_champions.6.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = ION_champions.6.a
+		ai_chance = { base = 80 }
+		FROM = {
+			save_event_target_as = ION_ct_receiver
+			clr_country_flag = ION_ct_recall_pending
+		}
+		clr_country_flag = ION_ct_hosting_kennen
+		ION_ct_transfer_kennen = yes
+		FROM = { country_event = { id = ION_champions.7 } }
+	}
+	option = {
+		name = ION_champions.6.b
+		ai_chance = { base = 20 }
+		add_political_power = -25
+		FROM = {
+			clr_country_flag = ION_ct_recall_pending
+			country_event = { id = ION_champions.8 }
+		}
+	}
+}
+
+country_event = {
+	id = ION_champions.7
+	title = ION_champions.7.t
+	desc = ION_champions.7.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = { name = ION_champions.7.a }
+}
+
+country_event = {
+	id = ION_champions.8
+	title = ION_champions.8.t
+	desc = ION_champions.8.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = { name = ION_champions.8.a }
+}
+
+# Petition to join us. ROOT: the surviving polity. FROM: the polity merging into ROOT.
+country_event = {
+	id = ION_champions.9
+	title = ION_champions.9.t
+	desc = ION_champions.9.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = ION_champions.9.a
+		trigger = { FROM = { exists = yes ION_ct_friendly_with_root = yes } }
+		ai_chance = { base = 80 }
+		save_event_target_as = ION_ct_receiver
+		FROM = {
+			clr_country_flag = ION_ct_union_pending
+			every_owned_state = { add_core_of = ROOT }
+			ION_ct_transfer_home_champions = yes
+		}
+		clr_country_flag = ION_ct_hosting_wuju_masters
+		clr_country_flag = ION_ct_hosting_kennen
+		annex_country = { target = FROM transfer_troops = yes }
+	}
+	option = {
+		name = ION_champions.9.b
+		ai_chance = { base = 20 }
+		FROM = {
+			clr_country_flag = ION_ct_union_pending
+			country_event = { id = ION_champions.11 }
+		}
+	}
+}
+
+# Invitation to join FROM. ROOT: the polity being asked to merge. FROM: the surviving polity.
+country_event = {
+	id = ION_champions.10
+	title = ION_champions.10.t
+	desc = ION_champions.10.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = ION_champions.10.a
+		trigger = { FROM = { exists = yes ION_ct_friendly_with_root = yes } }
+		ai_chance = {
+			base = 10
+			modifier = { factor = 5 is_subject_of = FROM }
+			modifier = { factor = 2 has_war = yes is_in_faction_with = FROM }
+		}
+		FROM = {
+			save_event_target_as = ION_ct_receiver
+			clr_country_flag = ION_ct_union_pending
+			clr_country_flag = ION_ct_hosting_wuju_masters
+			clr_country_flag = ION_ct_hosting_kennen
+			country_event = { id = ION_champions.12 }
+		}
+		every_owned_state = { add_core_of = FROM }
+		ION_ct_transfer_home_champions = yes
+		FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+	}
+	option = {
+		name = ION_champions.10.b
+		ai_chance = { base = 90 }
+		FROM = {
+			clr_country_flag = ION_ct_union_pending
+			country_event = { id = ION_champions.11 }
+		}
+	}
+}
+
+country_event = {
+	id = ION_champions.11
+	title = ION_champions.11.t
+	desc = ION_champions.11.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = { name = ION_champions.11.a }
+}
+
+country_event = {
+	id = ION_champions.12
+	title = ION_champions.12.t
+	desc = ION_champions.12.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = ION_champions.12.a }
+}
+
+# Champions sheltered after their host fell to a foreign power.
+country_event = {
+	id = ION_champions.13
+	title = ION_champions.13.t
+	desc = ION_champions.13.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = { name = ION_champions.13.a }
+}
+
+# Champions came home rather than fight their own province.
+country_event = {
+	id = ION_champions.14
+	title = ION_champions.14.t
+	desc = ION_champions.14.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = { name = ION_champions.14.a }
+}

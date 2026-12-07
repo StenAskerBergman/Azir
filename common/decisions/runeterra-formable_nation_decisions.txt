@@ -1,0 +1,1672 @@
+formable_category = {
+	RG_core_state = {
+		icon = GFX_decision_generic_form_nation
+		
+		ai_will_do = {
+			factor = 0.1
+			
+			modifier = {
+				has_political_power > 100
+				factor = 10
+			}
+			
+			modifier = {
+				FROM = {
+					any_neighbor_state = {
+						is_core_of = ROOT
+						is_fully_controlled_by = ROOT
+					}
+				}
+				factor = 20
+			}
+			
+			modifier = {
+				FROM = {
+					is_core_of = ROOT
+				}
+				factor = 10
+			}
+			
+			modifier = {
+				FROM = {
+					is_claimed_by = ROOT
+				}
+				factor = 5
+			}
+		}
+		
+		fire_only_once = no
+		
+		days_remove = 50
+		
+		cost = 50
+		
+		state_target = yes
+		
+		on_map_mode = map_only
+		
+		target_trigger = {
+			FROM = {
+				is_fully_controlled_by = ROOT
+				NOT = {
+					is_core_of = ROOT
+				}
+			}
+		}
+		
+		target_root_trigger = {
+			OR = {
+				has_government = desolation
+			}
+		}
+		
+		allowed = {
+			
+		}
+		
+		available = {
+			FROM = {
+				OR = {
+					AND = {
+						is_coastal = yes
+						CONTROLLER = {
+							any_controlled_state = {
+								is_fully_controlled_by = ROOT
+								is_coastal = yes
+								is_core_of = ROOT
+							}
+						}
+					}
+					any_neighbor_state = {
+						is_fully_controlled_by = ROOT
+						is_core_of = ROOT
+					}
+				}
+			}
+		}
+		
+		visible = {
+			FROM = {
+				NOT = {
+					is_core_of = ROOT
+				}
+				OR = {
+					is_coastal = yes
+					any_neighbor_state = {
+						is_controlled_by = ROOT
+						is_core_of = ROOT
+					}
+				}
+			}
+		}
+		
+		cancel_trigger = {
+			FROM = {
+				OR = {
+					NOT = {
+						is_fully_controlled_by = ROOT
+					}
+					is_core_of = ROOT
+				}
+			}
+		}
+		
+		complete_effect = {
+			FROM = {
+				add_claim_by = ROOT
+			}
+		}
+		
+		remove_effect = {
+			FROM = {
+				add_core_of = ROOT
+			}
+		}
+	}
+	
+	unite_freljord = {
+		icon = generic_form_nation
+		
+		allowed = {
+			OR = {
+				is_freljord_country = yes
+			}
+		}
+		
+		visible = {
+			NOT = {
+				has_country_flag = FRELJORD_UNIFIED
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					is_core_of = AVA
+					is_core_of = WIN
+					is_core_of = FRO
+					is_core_of = URS
+				}
+			}
+		}
+		
+		available = {
+			AVA = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			
+			WIN = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			
+			FRO = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			
+			URS = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		
+		
+		complete_effect = {
+			set_cosmetic_tag = FRELJORD
+			
+			set_country_flag = FRELJORD_UNIFIED
+			
+			AVA = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			
+			WIN = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			
+			FRO = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			
+			URS = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			
+			every_other_country = {
+				limit = {
+					OR = {
+						original_tag = AVA
+						original_tag = WIN
+						original_tag = FRO
+						original_tag = URS
+					}
+				}
+				country_event = useful-events-quarior-anschluss.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	proclaim_new_demacia = {
+		icon = generic_form_nation
+		
+		allowed = {
+			OR = {
+				original_tag = DEM
+				original_tag = MRE
+				original_tag = TRB
+			}
+		}
+		
+		visible = {
+			NOT = {
+				has_country_flag = NEW_DEMACIA
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					is_core_of = DEM
+					is_core_of = MRE
+				}
+			}
+		}
+		
+		available = {
+			DEM = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			
+			MRE = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			
+			if = {
+				limit = {
+					tag = DEM
+				}
+				has_completed_focus = DEM_a_new_demacia
+			}
+			else_if = {
+				limit = {
+					tag = MRE
+				}
+				has_completed_focus = MRE_a_new_demacia
+			}
+		}
+		
+		
+		complete_effect = {
+			set_cosmetic_tag = NEW_DEMACIA
+			
+			set_country_flag = NEW_DEMACIA
+			
+			DEM = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			
+			MRE = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			
+			every_other_country = {
+				limit = {
+					OR = {
+						original_tag = DEM
+						original_tag = MRE
+					}
+				}
+				country_event = useful-events-quarior-anschluss.1
+			}
+			
+			set_capital = {
+				state = 215
+				remember_old_capital = yes
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	proclaim_great_demacia = {
+		icon = generic_form_nation
+		
+		allowed = {
+			OR = {
+				original_tag = DEM
+				original_tag = MRE
+				original_tag = TRB
+			}
+		}
+		
+		visible = {
+			has_country_flag = NEW_DEMACIA
+			NOT = {
+				has_country_flag = GREAT_DEMACIA
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					is_core_of = DEM
+					is_core_of = MRE
+					is_core_of = TRB
+					is_core_of = PLY
+					is_core_of = ARB
+					is_core_of = RIJ
+					is_core_of = KLS
+					is_core_of = BLH
+					is_core_of = NOC
+				}
+			}
+		}
+		
+		available = {
+			DEM = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+			MRE = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+			TRB = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+			PLY = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+			ARB = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+			RIJ = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+			KLS = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+			BLH = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+			NOC = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+		}
+		
+		
+		complete_effect = {
+			set_cosmetic_tag = GREAT_DEMACIA
+			
+			set_country_flag = GREAT_DEMACIA
+			
+			DEM = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			MRE = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			TRB = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			PLY = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			ARB = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			RIJ = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			KLS = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			BLH = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			NOC = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			
+			every_other_country = {
+				limit = {
+					OR = {
+						original_tag = DEM
+						original_tag = MRE
+						original_tag = TRB
+						original_tag = PLY
+						original_tag = ARB
+						original_tag = RIJ
+						original_tag = KLS
+						original_tag = BLH
+						original_tag = NOC
+					}
+				}
+				country_event = useful-events-quarior-anschluss.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	proclaim_shurima = {
+		icon = generic_form_nation
+		
+		allowed = {
+			OR = {
+				is_shurima_country = yes
+			}
+		}
+		
+		visible = {
+			NOT = {
+				has_country_flag = IS_SHURIMA
+			}
+			any_state = {
+				is_in_array = {
+					array = global.shurima_states
+					value = THIS
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				is_in_array = {
+					array = global.shurima_states
+					value = THIS
+				}
+			}
+		}
+		
+		available = {
+			all_of_scopes = {
+				array = global.shurima_states
+				tooltip = all_shurima_states
+				is_controlled_by = ROOT
+			}
+		}
+		
+		
+		complete_effect = {
+			set_cosmetic_tag = SHURIMA
+			
+			set_country_flag = IS_SHURIMA
+			
+			every_state = {
+				limit = {
+					is_in_array = {
+						array = global.shurima_states
+						value = THIS
+					}
+				}
+				add_core_of = ROOT
+			}
+			
+			set_capital = {
+				state = 144
+				remember_old_capital = yes
+			}
+			
+			every_other_country = {
+				limit = {
+					is_shurima_country = yes
+					capital_scope = {
+						is_in_array = {
+							array = global.shurima_states
+							value = THIS
+						}
+					}
+				}
+				country_event = useful-events-quarior-anschluss.1
+			}
+
+			hidden_effect = {
+				news_event = runeterra_super_events.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	unite_shurima = {
+		icon = generic_form_nation
+		
+		allowed = {
+			OR = {
+				is_shurima_country = yes
+			}
+		}
+		
+		visible = {
+			has_country_flag = IS_SHURIMA
+			NOT = {
+				has_country_flag = SHURIMA_UNIFIED
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					is_core_of = SHU
+					is_core_of = NAZ
+					is_core_of = XER
+					is_core_of = RAI
+					is_core_of = SHK
+					is_core_of = GWS
+					is_core_of = GES
+					is_core_of = GSD
+					is_core_of = JKL
+					is_core_of = WRL
+					is_core_of = NAS
+					is_core_of = BLZ
+					is_core_of = TRS
+					is_core_of = UZR
+					is_core_of = CRY
+					is_core_of = KAL
+				}
+			}
+		}
+		
+		available = {
+			SHU = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			NAZ = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			XER = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			RAI = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			SHK = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			GWS = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			GES = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			GSD = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			JKL = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			WRL = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			NAS = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			BLZ = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			TRS = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			UZR = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			CRY = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			KAL = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		
+		
+		complete_effect = {
+			set_country_flag = SHURIMA_UNIFIED
+			
+			SHU = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			NAZ = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			XER = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			RAI = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			SHK = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			GWS = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			GES = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			GSD = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			JKL = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			WRL = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			NAS = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			BLZ = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			TRS = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			UZR = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			CRY = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			KAL = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			
+			every_other_country = {
+				limit = {
+					OR = {
+						is_shurima_country = yes
+					}
+				}
+				country_event = useful-events-quarior-anschluss.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	unite_sai = {
+		icon = generic_form_nation
+		
+		allowed = {
+			OR = {
+				original_tag = GWS
+				original_tag = GES
+				original_tag = GSD
+			}
+		}
+		
+		visible = {
+			NOT = {
+				has_country_flag = SAI_UNIFIED
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					is_core_of = GWS
+					is_core_of = GES
+					is_core_of = GSD
+				}
+			}
+		}
+		
+		available = {
+			GWS = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			GES = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			GSD = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		
+		
+		complete_effect = {
+			set_cosmetic_tag = GSD
+			
+			set_country_flag = SAI_UNIFIED
+			GWS = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			GES = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			GSD = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			
+			every_other_country = {
+				limit = {
+					OR = {
+						original_tag = GWS
+						original_tag = GES
+						original_tag = GSD
+					}
+				}
+				country_event = useful-events-quarior-anschluss.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	reform_osha_va_zaun = {
+		icon = generic_form_nation
+		
+		allowed = {
+			OR = {
+				original_tag = PLT
+				original_tag = ZAU
+			}
+		}
+		
+		visible = {
+			NOT = {
+				has_country_flag = OSHA_VA_ZAUN_UNIFIED
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					is_core_of = PLT
+					is_core_of = ZAU
+				}
+			}
+		}
+		
+		available = {
+			PLT = {
+				all_core_state = {
+					CONTROLLER = {
+						tag = ROOT
+					}
+				}
+			}
+			ZAU = {
+				all_core_state = {
+					CONTROLLER = {
+						tag = ROOT
+					}
+				}
+			}
+		}
+		
+		
+		complete_effect = {
+			set_cosmetic_tag = OSHA_VA_ZAUN
+			
+			set_country_flag = OSHA_VA_ZAUN_UNIFIED
+			
+			PLT = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			ZAU = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			
+			set_capital = {
+				state = 52
+				remember_old_capital = yes
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	unite_central_valoran = {
+		icon = generic_form_nation
+		
+		allowed = {
+			OR = {
+				original_tag = NOC
+				original_tag = SKA
+				original_tag = RIJ
+				original_tag = ARB
+				original_tag = BLH
+				original_tag = KLS
+				original_tag = PLY
+				original_tag = TGC
+				original_tag = VAR
+				original_tag = WAR
+				original_tag = TOK
+			}
+		}
+		
+		visible = {
+			NOT = {
+				has_country_flag = CENTRAL_VALORAN_UNIFIED
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					is_core_of = NOC
+					is_core_of = SKA
+					is_core_of = RIJ
+					is_core_of = ARB
+					is_core_of = BLH
+					is_core_of = KLS
+					is_core_of = PLY
+					is_core_of = TGC
+					is_core_of = VAR
+					is_core_of = WAR
+					is_core_of = TOK
+				}
+			}
+		}
+		
+		available = {
+			NOC = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			SKA = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			RIJ = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			ARB = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			BLH = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			KLS = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			PLY = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			TGC = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			VAR = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			WAR = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			TOK = {
+				all_core_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		
+		
+		complete_effect = {
+			set_cosmetic_tag = CENTRAL_VALORAN
+			
+			set_country_flag = CENTRAL_VALORAN_UNIFIED
+			
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = NOC
+						is_core_of = SKA
+						is_core_of = RIJ
+						is_core_of = ARB
+						is_core_of = BLH
+						is_core_of = KLS
+						is_core_of = PLY
+						is_core_of = TGC
+						is_core_of = VAR
+						is_core_of = WAR
+						is_core_of = TOK
+						region = 48
+						region = 51
+						region = 49
+						region = 53
+					}
+				}
+				add_core_of = ROOT
+			}
+			
+			if = {
+				limit = {
+					OR = {
+						controls_province = 4622
+						any_subject_country = {
+							controls_province = 4622
+						}
+					}
+				}
+				set_capital = {
+					state = 290
+					remember_old_capital = yes
+				}
+				
+				290 = {
+					increase_state_category = yes
+				}
+				
+				set_victory_points = {
+					province = 4622
+					value = 30
+				}
+				
+				set_province_name = {
+					id = 4622
+					name = VICTORY_POINTS_4622_VALORAN_CITY
+				}
+
+				set_global_flag = VALORAN_CITY_FOUNDED
+			}
+			
+			every_other_country = {
+				limit = {
+					OR = {
+						original_tag = NOC
+						original_tag = SKA
+						original_tag = RIJ
+						original_tag = ARB
+						original_tag = BLH
+						original_tag = KLS
+						original_tag = PLY
+						original_tag = TGC
+						original_tag = VAR
+						original_tag = WAR
+						original_tag = TOK
+					}
+				}
+				country_event = useful-events-quarior-anschluss.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	unite_continent_valoran = {
+		icon = generic_form_nation
+		
+		allowed = {
+			
+		}
+		
+		visible = {
+			has_country_flag = continent_valoran_nation
+			
+			NOT = {
+				has_country_flag = CONTINENT_VALORAN_UNIFIED
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				is_in_array = {
+					array = global.continent_valoran_states
+					value = THIS
+				}
+			}
+		}
+		
+		available = {
+			all_of_scopes = {
+				tooltip = all_continent_valoran_states
+				array = global.continent_valoran_states
+				is_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		
+		
+		complete_effect = {
+			set_cosmetic_tag = CONTINENT_VALORAN_UNIFIED
+			
+			set_country_flag = CONTINENT_VALORAN_UNIFIED
+			
+			every_state = {
+				limit = {
+					is_on_continent = valoran
+				}
+				add_core_of = ROOT
+			}
+			
+			every_other_country = {
+				limit = {
+					OR = {
+						has_country_flag = continent_valoran_nation
+					}
+				}
+				country_event = useful-events-quarior-anschluss.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	unite_continent_shuriman = {
+		icon = generic_form_nation
+		
+		allowed = {
+			
+		}
+		
+		visible = {
+			has_country_flag = continent_shuriman_nation
+			
+			NOT = {
+				has_country_flag = CONTINENT_SHURIMAN_UNIFIED
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				is_in_array = {
+					array = global.continent_shuriman_states
+					value = THIS
+				}
+			}
+		}
+		
+		available = {
+			all_of_scopes = {
+				tooltip = all_continent_shuriman_states
+				array = global.continent_shuriman_states
+				is_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		
+		
+		complete_effect = {
+			set_cosmetic_tag = CONTINENT_SHURIMAN_UNIFIED
+			
+			set_country_flag = CONTINENT_SHURIMAN_UNIFIED
+			
+			every_state = {
+				limit = {
+					is_on_continent = shuriman
+				}
+				add_core_of = ROOT
+			}
+			
+			every_other_country = {
+				limit = {
+					OR = {
+						has_country_flag = continent_shuriman_nation
+					}
+				}
+				country_event = useful-events-quarior-anschluss.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	unite_continent_arctic = {
+		icon = generic_form_nation
+		
+		allowed = {
+			
+		}
+		
+		visible = {
+			has_country_flag = continent_arctic_nation
+			
+			NOT = {
+				has_country_flag = CONTINENT_ARCTIC_UNIFIED
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				is_in_array = {
+					array = global.continent_arctic_states
+					value = THIS
+				}
+			}
+		}
+		
+		available = {
+			all_of_scopes = {
+				tooltip = all_continent_arctic_states
+				array = global.continent_arctic_states
+				is_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		
+		
+		complete_effect = {
+			set_cosmetic_tag = CONTINENT_ARCTIC_UNIFIED
+			
+			set_country_flag = CONTINENT_ARCTIC_UNIFIED
+			
+			every_state = {
+				limit = {
+					is_on_continent = arctic
+				}
+				add_core_of = ROOT
+			}
+			
+			every_other_country = {
+				limit = {
+					OR = {
+						has_country_flag = continent_arctic_nation
+					}
+				}
+				country_event = useful-events-quarior-anschluss.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	unite_continent_camavoran = {
+		icon = generic_form_nation
+		
+		allowed = {
+			
+		}
+		
+		visible = {
+			has_country_flag = continent_camavoran_nation
+			
+			NOT = {
+				has_country_flag = CONTINENT_CAMAVORAN_UNIFIED
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				is_in_array = {
+					array = global.continent_camavoran_states
+					value = THIS
+				}
+			}
+		}
+		
+		available = {
+			all_of_scopes = {
+				tooltip = all_continent_camavoran_states
+				array = global.continent_camavoran_states
+				is_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		
+		
+		complete_effect = {
+			set_cosmetic_tag = CONTINENT_CAMAVORAN_UNIFIED
+			
+			set_country_flag = CONTINENT_CAMAVORAN_UNIFIED
+			
+			every_state = {
+				limit = {
+					is_on_continent = camavoran
+				}
+				add_core_of = ROOT
+			}
+			
+			every_other_country = {
+				limit = {
+					OR = {
+						has_country_flag = continent_camavoran_nation
+					}
+				}
+				country_event = useful-events-quarior-anschluss.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	unite_continent_oceania = {
+		icon = generic_form_nation
+		
+		allowed = {
+			
+		}
+		
+		visible = {
+			has_country_flag = continent_oceania_nation
+			
+			NOT = {
+				has_country_flag = CONTINENT_OCEANIA_UNIFIED
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				is_in_array = {
+					array = global.continent_oceania_states
+					value = THIS
+				}
+			}
+		}
+		
+		available = {
+			all_of_scopes = {
+				tooltip = all_continent_oceania_states
+				array = global.continent_oceania_states
+				is_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		
+		
+		complete_effect = {
+			set_cosmetic_tag = CONTINENT_OCEANIA_UNIFIED
+			
+			set_country_flag = CONTINENT_OCEANIA_UNIFIED
+			
+			every_state = {
+				limit = {
+					is_on_continent = oceania
+				}
+				add_core_of = ROOT
+			}
+			
+			every_other_country = {
+				limit = {
+					OR = {
+						has_country_flag = continent_oceania_nation
+					}
+				}
+				country_event = useful-events-quarior-anschluss.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	unite_world_runeterra = {
+		icon = generic_form_nation
+		
+		allowed = {
+			
+		}
+		
+		visible = {
+			has_country_flag = world_runeterra_nation
+			
+			OR = {
+				has_country_flag = CONTINENT_VALORAN_UNIFIED
+				has_country_flag = CONTINENT_SHURIMAN_UNIFIED
+				has_country_flag = CONTINENT_ARCTIC_UNIFIED
+				has_country_flag = CONTINENT_CAMAVORAN_UNIFIED
+				has_country_flag = CONTINENT_OCEANIA_UNIFIED
+			}
+			
+			NOT = {
+				has_country_flag = WORLD_RUNETERRA_UNIFIED
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				is_in_array = {
+					array = global.world_runeterra_states
+					value = THIS
+				}
+			}
+		}
+		
+		available = {
+			all_of_scopes = {
+				tooltip = all_world_runeterra_states
+				array = global.world_runeterra_states
+				is_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		
+		
+		complete_effect = {
+			set_cosmetic_tag = WORLD_RUNETERRA_UNIFIED
+			
+			set_country_flag = WORLD_RUNETERRA_UNIFIED
+			
+			every_state = {
+				limit = {
+					OR = {
+						is_on_continent = valoran
+						is_on_continent = shuriman
+						is_on_continent = arctic
+						is_on_continent = camavoran
+						is_on_continent = oceania
+					}
+				}
+				add_core_of = ROOT
+			}
+			
+			every_other_country = {
+				limit = {
+					OR = {
+						has_country_flag = world_runeterra_nation
+					}
+				}
+				country_event = useful-events-quarior-anschluss.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}

@@ -1,0 +1,291 @@
+scripted_map_modes = {
+fallout_core_map_mode = {
+		top = {
+			type = state
+
+			color = {
+				FROM = {
+					set_temp_variable = { alpha = 1.0 }
+					if = {
+						limit = {
+							is_core_of = ROOT
+						}
+						if = {
+							limit = {
+								is_controlled_by = ROOT
+							}
+							set_temp_variable = { red = 0.0 }
+							set_temp_variable = { green = 0.5 }
+							set_temp_variable = { blue = 0.0 }
+						}
+						else_if = {
+							limit = {
+								is_owned_by = ROOT
+							}
+							set_temp_variable = { red = 0.7 }
+							set_temp_variable = { green = 0.0 }
+							set_temp_variable = { blue = 0.0 }
+						}
+						else = {
+							set_temp_variable = { red = 0.67 }
+							set_temp_variable = { green = 1.0 }
+							set_temp_variable = { blue = 0.67 }
+							set_temp_variable = { alpha = 0.75 }
+						}
+					}
+					else_if = {
+						limit = {
+							is_owned_by = ROOT
+						}
+						if = {
+							limit = {
+								is_controlled_by = ROOT
+							}
+							set_temp_variable = { red = 0.0 }
+							set_temp_variable = { green = 1.0 }
+							set_temp_variable = { blue = 0.0 }
+							if = {
+								limit = {
+									OR = {
+										AND = {
+											add_core_visibility_trigger = yes
+											add_core_trigger = yes
+										}
+										AND = {
+											add_core_tlaloc_visibility_trigger = yes
+											add_core_tlaloc_trigger = yes
+										}
+										AND = {
+											add_core_two_visibility_trigger = yes
+											add_core_two_trigger = yes
+										}
+										AND = {
+											add_core_res_visibility_trigger = yes
+											add_core_res_trigger = yes
+										}
+										AND = {
+											add_core_ton_visibility_trigger = yes
+											add_core_ton_trigger = yes
+										}
+									}
+								}
+								set_temp_variable = { red = 0.0 }
+								set_temp_variable = { green = 1.0 }
+								set_temp_variable = { blue = 1.0 }
+							}
+						}
+						else = {
+							set_temp_variable = { red = 1.0 }
+							set_temp_variable = { green = 0.0 }
+							set_temp_variable = { blue = 0.0 }
+						}
+					}
+					else = {
+						set_temp_variable = { red = 1.0 }
+						set_temp_variable = { green = 1.0 }
+						set_temp_variable = { blue = 0.0 }
+					}
+				}
+			}
+
+			thickness = no
+
+			targets = {
+				target_array = core_states
+				target_array = owned_states
+				target_array = controlled_states
+			}
+		}
+
+		bottom = {
+			type = country
+
+			color = {
+				set_temp_variable = { alpha = 0.4 }
+				set_temp_variable = { thickness = 10.0 }
+				set_temp_variable = { red = 0.0 }
+				set_temp_variable = { green = 0.0 }
+				set_temp_variable = { blue = 0.0 }
+			}
+
+			thickness = yes
+
+			targets = {
+				targets = { ROOT }
+			}
+		}
+
+		far_text = country
+		near_text = state
+
+		update_daily = no
+	
+}
+fallout_diplomatic_range_map_mode = {
+		top = {
+			type = country
+
+			color = {
+				FROM = {
+					set_temp_variable = { alpha = 1.0 }
+					set_temp_variable = { thickness = 1.0 }
+					if = {
+						limit = {
+							tag = ROOT
+						}
+						set_temp_variable = { red = 0.0 }
+						set_temp_variable = { green = 1.0 }
+						set_temp_variable = { blue = 0.0 }
+					}
+					else_if = {
+						limit = {
+							
+							OR = {
+								within_reachable_land_distance_of_prev = yes
+								PREV = {
+									within_reachable_land_distance_of_prev = yes
+								}
+							}
+						}
+						set_temp_variable = { red = 1.0 }
+						set_temp_variable = { green = 1.0 }
+						set_temp_variable = { blue = 0.0 }
+					}
+					else_if = {
+						limit = {
+							check_variable = { caps_net > -10 }
+						}
+						set_temp_variable = { red = 1.0 }
+						set_temp_variable = { green = 0.0 }
+						set_temp_variable = { blue = 0.0  }
+					}
+					else = {
+						set_temp_variable = { red = 0.5 }
+						set_temp_variable = { green = 0.0 }
+						set_temp_variable = { blue = 0.0 }
+					}
+				}
+			}
+
+			thickness = yes
+		}
+
+		bottom = {
+			type = none
+		}
+
+		far_text = country
+		near_text = state
+
+		update_daily = yes
+	
+}
+fallout_core_creation_map_mode = {
+		top = {
+			type = state
+
+			color = {
+				FROM = {
+					set_temp_variable = { alpha = 1.0 }
+					set_temp_variable = { thickness = 1.0 }
+					if = {
+						limit = {
+							is_core_of = ROOT
+						}
+						set_temp_variable = { red = 0.0 }
+						set_temp_variable = { green = 0.5 }
+						set_temp_variable = { blue = 0.0 }
+					}
+					else_if = {
+						limit = {
+							OR = {
+								AND = {
+									add_core_visibility_trigger = yes
+									add_core_trigger = yes
+								}
+								AND = {
+									add_core_tlaloc_visibility_trigger = yes
+									add_core_tlaloc_trigger = yes
+								}
+								AND = {
+									add_core_two_visibility_trigger = yes
+									add_core_two_trigger = yes
+								}
+								AND = {
+									add_core_res_visibility_trigger = yes
+									add_core_res_trigger = yes
+								}
+								AND = {
+									add_core_ton_visibility_trigger = yes
+									add_core_ton_trigger = yes
+								}
+							}
+						}
+						set_temp_variable = { red = 0.0 }
+						set_temp_variable = { green = 1.0 }
+						set_temp_variable = { blue = 0.0 }
+					}
+					else = {
+						set_temp_variable = { red = 0.5 }
+						set_temp_variable = { green = 0.5 }
+						set_temp_variable = { blue = 0.5 }
+					}
+				}
+			}
+
+			thickness = yes
+
+			targets = {
+				target_array = owned_controlled_states
+				target_trigger = {
+					FROM = {
+						OR = {
+							add_core_visibility_trigger = yes
+							add_core_tlaloc_visibility_trigger = yes
+							add_core_two_visibility_trigger = yes
+							add_core_res_visibility_trigger = yes
+							add_core_ton_visibility_trigger = yes
+						}
+					}
+				}
+			}
+		}
+
+		bottom = {
+			type = country
+
+			color = {
+				set_temp_variable = { alpha = 0.4 }
+				set_temp_variable = { thickness = 10.0 }
+				set_temp_variable = { red = 0.0 }
+				set_temp_variable = { green = 0.0 }
+				set_temp_variable = { blue = 0.0 }
+			}
+
+			thickness = yes
+
+			targets = {
+				targets = { ROOT }
+				target_root_trigger = {
+					NOT = { has_country_flag = coring_button_hidden }
+					any_owned_state = {
+						is_controlled_by = ROOT
+						OR = {
+							add_core_visibility_trigger = yes
+							add_core_tlaloc_visibility_trigger = yes
+							add_core_two_visibility_trigger = yes
+							add_core_res_visibility_trigger = yes
+							add_core_ton_visibility_trigger = yes
+						}
+					}
+				}
+			}
+		}
+
+		far_text = country
+		near_text = state
+
+		update_daily = yes
+	
+}
+}

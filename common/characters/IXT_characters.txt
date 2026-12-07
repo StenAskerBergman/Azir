@@ -1,26 +1,227 @@
 characters = {
-    IXT_skarner = {
-        name = IXT_skarner_name
-        portraits = { civilian = { large = "gfx/leaders/IXT/portrait_ixt_skarner_large.dds" } }
-        country_leader = {
-            desc = IXT_skarner_desc
-            ideology = axiomata
-        }
-    }
+	IXT_skarner = {
+		name = IXT_skarner_name
+		portraits = {
+			civilian = { large = "gfx/leaders/IXT/portrait_ixt_skarner_large.dds" }
+			army = { large = "gfx/leaders/IXT/portrait_ixt_skarner_large.dds" }
+		}
+		country_leader = {
+			desc = IXT_skarner_desc
+			ideology = axiomata
+			traits = { IXT_skarner_primordial_sovereign }
+		}
+		field_marshal = {
+			traits = { IXT_trait_earthshaper trait_IXT_skarner_loyalist }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
 
-    IXT_qiyana = {
-        name = IXT_qiyana_name
-        gender = female
-        portraits = {
-            civilian = {
-                large = "GFX_portrait_ixt_qiyana_large"
-                small = "GFX_portrait_ixt_qiyana_small"
-            }
-        }
-        country_leader = {
-            desc = IXT_qiyana_desc
-            ideology = axiomata
-            traits = { empresselements }
-        }
-    }
+	IXT_qiyana = {
+		name = IXT_qiyana_name
+		gender = female
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_ixt_qiyana_large"
+				small = "GFX_portrait_ixt_qiyana_small"
+			}
+			army = {
+				large = "GFX_portrait_ixt_qiyana_large"
+				small = "GFX_portrait_ixt_qiyana_small"
+			}
+		}
+		country_leader = {
+			desc = IXT_qiyana_desc
+			ideology = axiomata
+			traits = { empresselements }
+		}
+		field_marshal = {
+			traits = { IXT_trait_yun_tal_elementalist trait_IXT_qiyana_imperialist }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 2
+			visible = {
+				OR = {
+					has_country_flag = IXT_qiyana_camp
+					has_country_flag = IXT_qiyana_in_power
+				}
+			}
+		}
+	}
+
+	### LORE YUN TAL & YUNALAI FIGURES ###
+
+	IXT_mivasim = {
+		name = IXT_mivasim_name
+		gender = female
+		portraits = {
+			civilian = { small = "GFX_portrait_ixt_mivasim_small" }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IXT_mivasim
+			allowed = { original_tag = IXT }
+			available = {
+				NOT = { has_country_flag = IXT_old_yun_tal_shattered }
+			}
+			traits = { IXT_trait_vidalion_elder }
+			cost = 150
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	IXT_aliay_qunlan = {
+		name = IXT_aliay_qunlan_name
+		portraits = {
+			civilian = { small = "GFX_portrait_ixt_aliay_qunlan_small" }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IXT_aliay_qunlan
+			allowed = { original_tag = IXT }
+			available = {
+				NOT = { has_country_flag = IXT_isolation_reasserted }
+			}
+			traits = { IXT_trait_questioning_weaver }
+			cost = 150
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	IXT_inessa = {
+		name = IXT_inessa_name
+		gender = female
+		portraits = {
+			civilian = { small = "GFX_portrait_ixt_inessa_small" }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IXT_inessa
+			allowed = { original_tag = IXT }
+			available = {
+				NOT = { has_country_flag = IXT_qiyana_camp }
+				NOT = { has_country_flag = IXT_qiyana_in_power }
+			}
+			traits = { IXT_trait_yunalai_traditionalist }
+			cost = 150
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	IXT_mara = {
+		name = IXT_mara_name
+		gender = female
+		portraits = {
+			civilian = { small = "GFX_portrait_ixt_mara_small" }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IXT_mara
+			allowed = { original_tag = IXT }
+			available = {
+				NOT = { has_country_flag = IXT_mara_disgraced }
+			}
+			traits = { IXT_trait_cautious_prefect }
+			cost = 150
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	IXT_bayal = {
+		name = IXT_bayal_name
+		portraits = {
+			civilian = { small = "GFX_portrait_ixt_bayal_small" }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IXT_bayal
+			allowed = { original_tag = IXT }
+			available = {
+				OR = {
+					IXT_is_qiyana_opposition = yes
+					has_country_flag = IXT_qiyana_camp
+					has_country_flag = IXT_qiyana_in_power
+				}
+			}
+			traits = { IXT_trait_imperial_confidant }
+			cost = 125
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	### PATH WARDEN SECURITY CHIEFS (BEDROCK INQUISITORS) ###
+
+	IXT_warden_xolotl = {
+		name = IXT_warden_xolotl_name
+		portraits = {
+			civilian = { small = "GFX_portrait_ixt_warden_xolotl_small" }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IXT_warden_xolotl
+			allowed = { original_tag = IXT }
+			available = {
+				IXT_is_skarner_regime = yes
+				NOT = { has_idea = IXT_warden_tezcatl }
+				NOT = { has_idea = IXT_warden_necalli }
+			}
+			can_be_fired = no
+			traits = { IXT_chief_warden_xolotl_initial }
+			cost = 150
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	IXT_warden_tezcatl = {
+		name = IXT_warden_tezcatl_name
+		portraits = {
+			civilian = { small = "GFX_portrait_ixt_warden_tezcatl_small" }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IXT_warden_tezcatl
+			allowed = { original_tag = IXT }
+			visible = {
+				has_country_flag = IXT_warden_tezcatl_unlocked
+			}
+			available = {
+				IXT_is_skarner_regime = yes
+				NOT = { has_idea = IXT_warden_xolotl }
+				NOT = { has_idea = IXT_warden_necalli }
+			}
+			can_be_fired = no
+			traits = { IXT_chief_warden_tezcatl_initial }
+			cost = 150
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	IXT_warden_necalli = {
+		name = IXT_warden_necalli_name
+		portraits = {
+			civilian = { small = "GFX_portrait_ixt_warden_necalli_small" }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IXT_warden_necalli
+			allowed = { original_tag = IXT }
+			visible = {
+				has_country_flag = IXT_warden_necalli_unlocked
+			}
+			available = {
+				IXT_is_skarner_regime = yes
+				NOT = { has_idea = IXT_warden_xolotl }
+				NOT = { has_idea = IXT_warden_tezcatl }
+			}
+			can_be_fired = no
+			traits = { IXT_chief_warden_necalli_initial }
+			cost = 150
+			ai_will_do = { factor = 0 }
+		}
+	}
 }

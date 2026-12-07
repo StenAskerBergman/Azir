@@ -45,6 +45,7 @@ country_event = {
         if = {
             limit = { VOI_can_choose_opening_side = yes }
             complete_national_focus = VOI_Resist_the_Void
+            set_country_flag = resisted_the_void
         }
     }
 
@@ -53,6 +54,7 @@ country_event = {
         if = {
             limit = { VOI_can_choose_opening_side = yes }
             complete_national_focus = VOI_Embrace_the_Void
+            set_country_flag = embraced_the_void
         }
     }
 }
@@ -215,12 +217,14 @@ country_event = {
                     load_focus_tree = { tree = VOI_focus keep_completed = no }
                     complete_national_focus = VOI_The_Voids_Influence
                     complete_national_focus = VOI_Embrace_the_Void
+                    set_country_flag = embraced_the_void
                 }
             }
             else = {
                 if = {
                     limit = { NOT = { has_completed_focus = VOI_Embrace_the_Void } }
                     complete_national_focus = VOI_Embrace_the_Void
+                    set_country_flag = embraced_the_void
                 }
                 set_politics = { ruling_party = desolation elections_allowed = no }
                 set_cosmetic_tag = VOI_void_followers
@@ -240,6 +244,8 @@ country_event = {
                     load_focus_tree = { tree = VOI_focus keep_completed = no }
                     complete_national_focus = VOI_The_Voids_Influence
                     complete_national_focus = VOI_Resist_the_Void
+                    set_country_flag = resisted_the_void
+                    rt_clear_resistance_void_doctrine = yes
                 }
             }
         }

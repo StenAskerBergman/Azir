@@ -1,0 +1,155 @@
+IXT_yun_tal_business = {
+    IXT_frontier_petition = {
+        icon = generic_political_discourse
+        allowed = { original_tag = IXT }
+        visible = {
+            IXT_petitions_available = yes
+            NOT = { has_country_flag = IXT_frontier_petition_heard }
+        }
+        available = { IXT_petitions_available = yes }
+        cost = 10
+        fire_only_once = yes
+        complete_effect = {
+            set_country_flag = IXT_frontier_petition_heard
+            custom_effect_tooltip = IXT_vigilance_increase_tt
+            set_temp_variable = { IXT_vigilance_delta = 20 }
+            IXT_change_vigilance = yes
+        }
+        ai_will_do = {
+            factor = 0
+            modifier = { add = 1 has_country_flag = IXT_tikras_razed }
+        }
+    }
+
+    IXT_hear_domestic_petitions = {
+        icon = generic_political_discourse
+        allowed = { original_tag = IXT }
+        visible = { IXT_petitions_available = yes }
+        available = {
+            IXT_petitions_available = yes
+            check_variable = { IXT_vigilance > 15 }
+        }
+        cost = 20
+        days_re_enable = 42
+        complete_effect = {
+            custom_effect_tooltip = IXT_vigilance_decrease_tt
+            set_temp_variable = { IXT_vigilance_delta = -15 }
+            IXT_change_vigilance = yes
+        }
+        ai_will_do = {
+            factor = 0
+            modifier = {
+                add = 8
+                has_country_flag = IXT_challenge_pending
+                IXT_vigilance_high = yes
+                NOT = { has_country_flag = IXT_tikras_razed }
+            }
+        }
+    }
+
+    IXT_secure_prefectural_backing = {
+        icon = generic_political_discourse
+        allowed = { original_tag = IXT }
+        visible = {
+            IXT_petitions_available = yes
+            has_completed_focus = IXT_hear_the_prefectures
+            NOT = { has_country_flag = IXT_prefectural_backing }
+        }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = IXT_organize_prefectures_tt
+                IXT_can_organize_prefectures = yes
+            }
+        }
+        cost = 25
+        days_remove = 21
+        cancel_trigger = { IXT_can_organize_prefectures = no }
+        remove_effect = {
+            if = {
+                limit = { IXT_can_organize_prefectures = yes }
+                set_country_flag = IXT_prefectural_backing
+                custom_effect_tooltip = IXT_prefectural_backing_tt
+            }
+        }
+        ai_will_do = { factor = 12 }
+    }
+
+    IXT_crackdown_warning = {
+        icon = generic_political_discourse
+        allowed = { original_tag = IXT }
+        days_mission_timeout = 14
+        activation = { IXT_petitions_available = yes IXT_vigilance_high = yes NOT = { has_country_flag = IXT_crackdown_enforced } }
+        available = { always = no }
+        is_good = no
+        cancel_trigger = {
+            OR = {
+                IXT_petitions_available = no
+                IXT_vigilance_high = no
+                has_country_flag = IXT_crackdown_enforced
+            }
+        }
+        timeout_effect = {
+            if = {
+                limit = {
+                    IXT_petitions_available = yes
+                    IXT_vigilance_high = yes
+                    NOT = { has_country_flag = IXT_crackdown_enforced }
+                }
+                IXT_enforce_crackdown = yes
+            }
+        }
+    }
+
+    IXT_final_hearing = {
+        icon = generic_political_discourse
+        allowed = { original_tag = IXT }
+        days_mission_timeout = 42
+        activation = { always = no }
+        available = { always = no }
+        is_good = no
+        cancel_trigger = { IXT_can_hold_final_hearing = no }
+        cancel_effect = {
+            if = {
+                limit = {
+                    has_country_flag = IXT_challenge_pending
+                    NOT = { has_country_flag = IXT_split_offer }
+                }
+                IXT_withdraw_qiyana = yes
+            }
+        }
+        timeout_effect = { IXT_close_final_hearing = yes }
+    }
+
+    IXT_present_yun_tal_accord = {
+        icon = generic_political_discourse
+        allowed = { original_tag = IXT }
+        visible = {
+            IXT_can_hold_final_hearing = yes
+            has_completed_focus = IXT_ratify_yun_tal_accord
+            NOT = { has_country_flag = IXT_accord_rejected }
+        }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = IXT_accord_signature_window_tt
+                IXT_can_present_accord = yes
+            }
+        }
+        cost = 0
+        complete_effect = { IXT_present_accord = yes }
+        ai_will_do = { factor = 30 }
+    }
+
+    IXT_withdraw_challenge = {
+        icon = generic_political_discourse
+        allowed = { original_tag = IXT }
+        visible = { IXT_can_hold_final_hearing = yes }
+        available = { IXT_can_hold_final_hearing = yes }
+        cost = 0
+        complete_effect = { IXT_withdraw_qiyana = yes }
+        ai_will_do = {
+            factor = 0
+            modifier = { add = 30 IXT_can_split = no }
+        }
+    }
+
+}

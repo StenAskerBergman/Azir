@@ -33,7 +33,7 @@ Lore gaps kept for the author to decide: Nistaram (57), which lore places in Gal
 
 Static checks passed: brace balance, 68 localization keys, idea and bookmark references, ownership, cores and division totals. The project validator reports no issues in these files (its 209 existing failures are in other countries). Native checks remain open.
 
-Already open before this split: `ION_orders_groves_wuju_site` requires ION to own Wuju (67), which Bahrl owns at a fresh start.
+**Wuju ownership dependency — open author choice.** Static trace confirms `ION_orders_groves_wuju_site` requires ION to own and control state 67. The fresh state history assigns Wuju to BHL, while `ION_campaign_country` restricts the route to original-tag ION. `ION_orders_groves_wuju` still reaches the witness event, but its Wuju-specific restoration option is unavailable at the fresh split; the BHL focus tree has no parallel school-restoration route. Decide whether this is a later Navori recovery path or whether Bahrl should restore its own school. No gate or focus reward was changed.
 
 Native checks should begin in the first day as each tag, confirm the selected tree and OOB, then create the defensive faction with two consenting provinces. Confirm the incompatible third province sees the political block. Complete each joint project, check that both eligible provinces receive their scripted rewards, and test the third province joining late with the matching charter from a separate checkpoint. Verify membership and project completion across reload, and test that leaving the faction stops access. Run Bahrl's domestic closing after a real passage refusal. The new flag graphics are local to the checkout.
 
@@ -80,6 +80,14 @@ This section records the production build following the architecture checkpoint.
 - [Visual focus graph](<Ionia Focus Graph.html>) shows every proposed node and its prerequisite groups, exclusions, availability and outcome. **Existing focus inventory** assigns KEEP, RESTORE, ADAPT, MERGE, CUT or DEFER to each of the 102 local or inherited focuses.
 - [Ionia lore and storyline register](Lore/Ionia/README.md) gives the 990 timeline, source boundaries, character roles and the planned choices and consequences in each chain.
 - [Regional planning record](<Ionia Regional Planning.md>) records the author's existing levy decision. The [regional packet](<ION Regional Prompt Packet.md>) supplies the earlier refuge and passage proposal. Its levy section predates the approved Coastal Watch design.
+
+### Home provinces and champion accords (2 December 2026)
+
+The author decided that champions start in their home provinces. Master Yi and Wukong (Wuju) are recruited by Bahrl, Kennen (Temple of Raishai) by Zhyun; Navori no longer recruits them. Navori's own temple and roster appointments are unchanged and apply whenever ION holds them.
+
+The **Champion Accords** category (ION, BHL, SXN, HJO, ZHY) adds: provincial commissions with the same stats as the Navori appointments; service requests answered by the holder (Yi and Wukong travel together); recalls by the home province (the host may refuse for −25 PP); and a union petition or invitation between friendly Ionian polities (same faction or overlord/subject, at peace). Union cores the merging states for the survivor, moves its champions explicitly, then annexes with troops. Two on_actions are safety nets: `on_annex` passes champions to an Ionian annexer, or sends them to refuge (home, then Navori, then any Ionian polity) when the annexer is foreign; `on_war_relation_added` returns a lent champion home if the host goes to war with his province. All transfers use `set_nationality`, because the engine warns against runtime `recruit_character`. The three champion-unit categories now allow all five Ionian tags. Unverified natively: whether `on_annex` still sees the annexed country's characters, AI request/recall behaviour, and save/reload of loans. [Decisions](../common/decisions/ION_champion_accords.txt) · [Events](../events/ION_champion_accords.txt)
+
+The 990 starting spirits for ION, BHL, SXN and NIO are in [ION_starting_spirits.txt](../common/ideas/ION_starting_spirits.txt); The Unhealed Wound clears when any constitution is adopted.
 
 ## Baseline and dependency audit
 

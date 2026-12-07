@@ -21,6 +21,8 @@ At the first winter muster of the campaign, a village delegate brings a levy rol
 
 The four choices identify whose testimony is available in a later hearing. Every candidate and political entry remains obtainable. Preserve Our Past as the existing opening for Rakkor Tenacity.
 
+**Opening repair tracked 4 December 2026.** The live `targon.1.a` option still grants `TAR_purists` to the current leader alongside 50 political power. Remove only the early trait grant and its comment after implementation ownership or phase approval is confirmed. Preserve all opening rewards, Our Origins, Summit, Rakkor Tenacity and Leona’s Purity commitment grant in `TAR_unified_events.txt`. At the existing Targon milestone, compare a fresh 990 run before and after the opening choice, then take Leona’s Purity commitment. Expect 50 political power at the opening, no Purity trait from that choice, and the trait on commitment.
+
 ### Our Origins · `TAR_our_origins` → `targon.3`
 
 A temple archivist produces records suggesting that sun and moon were once honored on the same mountain. A Lunari household submits testimony about the loss of a place of worship. Rahvun questions whether an old record authorizes a current rite. Leona must decide what Targon's institutions will admit in public. The scene uses Runeterra Prime's persecuted faiths as its footing and treats the hearing and surviving records as 990 campaign material.

@@ -1,0 +1,52 @@
+state_pacification_modifier = { 
+	enable = { always = yes }
+	icon = GFX_faction_peace_rule_no_puppeting
+
+	local_building_slots_factor = 0.1
+	local_factories = 0.1
+	local_resources = 0.1
+	resistance_target = -0.15
+
+	remove_trigger = {
+		ROOT = {
+			OR = {
+				OWNER = {
+					NOT = {
+						check_variable = {
+							var = modifier@pacification_system_enabled
+							value = 1
+							compare = greater_than_or_equals
+						}
+						check_variable = {
+							var = modifier@pacification_system_replaced
+							value = 1
+								compare = greater_than_or_equals
+						}
+					}
+				}
+				is_core_of = OWNER
+			}
+		}
+	}
+
+}
+
+res_coring_dynamic_modifier = {
+	icon = GFX_idea_apocalypse_now
+	local_manpower = -0.5
+	mobilization_speed = 0.5
+
+}
+
+shale_secret_dynamic_modifier = {
+	icon = GFX_idea_generic_psyker
+	exodus_occupier_appeal = -0.9
+	exodus_national_appeal = -1
+	trade_opinion_factor = -0.5
+	justify_war_goal_time = -0.75
+	compliance_gain = 0.04
+	resistance_target = -0.05
+	weekly_manpower = sha_secret_manpower_var
+	political_power_factor = sha_secret_core_var
+
+}

@@ -1,277 +1,998 @@
 add_namespace = IXT_yun_tal
 
+### 1 — INTRO TO SKARNER'S VIBRATIONAL PARANOIA ###
 country_event = {
-    id = IXT_yun_tal.1
-    title = IXT_yun_tal.1.t
-    desc = IXT_yun_tal.1.d
-    is_triggered_only = yes
-    option = { name = IXT_yun_tal_acknowledge }
+	id = IXT_yun_tal.1
+	title = IXT_paranoia_intro_title
+	desc = IXT_paranoia_intro_desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			IXT_initiate_paranoia_effect = yes
+		}
+	}
+
+	option = {
+		name = IXT_paranoia_intro_option
+		custom_effect_tooltip = IXT_paranoia_system_intro_tt
+		unlock_decision_category_tooltip = IXT_paranoia_system
+		effect_tooltip = {
+			add_country_leader_trait = IXT_skarner_vibrational_paranoia
+		}
+		custom_effect_tooltip = IXT_paranoia_system_warden_trait_tt
+	}
+}
+
+### 3 — QIYANA BEGINS HER IMPERIAL CONSPIRACY ###
+country_event = {
+	id = IXT_yun_tal.3
+	title = IXT_conspiracy_intro_title
+	desc = IXT_conspiracy_intro_desc
+	is_triggered_only = yes
+
+	option = {
+		name = IXT_yun_tal.3.a
+		unlock_decision_category_tooltip = IXT_qiyana_conspiracy_cat
+		custom_effect_tooltip = IXT_qiyana_conspiracy_intro_tt
+	}
+}
+
+### 6 — OPEN CLASH BETWEEN SKARNER AND QIYANA ###
+country_event = {
+	id = IXT_yun_tal.6
+	title = IXT_yun_tal.6.t
+	desc = IXT_yun_tal.6.d
+	is_triggered_only = yes
+	timeout_days = 14
+
+	option = {
+		name = IXT_yun_tal.6.b
+		trigger = {
+			IXT_can_split = yes
+			NOT = { IXT_is_qiyana_opposition = yes }
+		}
+		IXT_play_as_skarner = yes
+		ai_chance = { factor = 10 }
+	}
+
+	option = {
+		name = IXT_yun_tal.6.c
+		trigger = { IXT_can_split = yes }
+		IXT_play_as_qiyana = yes
+		ai_chance = {
+			factor = 10
+			modifier = { factor = 0 IXT_is_skarner_regime = yes }
+		}
+	}
+	option = {
+		name = IXT_prepare_qiyana_conspiracy
+		trigger = { IXT_can_split = yes has_country_flag = IXT_challenge_pending has_country_flag = IXT_paranoia_system_active_flag }
+		set_country_flag = IXT_qiyana_conspiracy_active
+		clr_country_flag = IXT_split_offer
+		country_event = { id = IXT_yun_tal.3 }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = IXT_yun_tal.6.a
+		trigger = { has_country_flag = IXT_challenge_pending }
+		IXT_withdraw_qiyana = yes
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = IXT_yun_tal.6.a
+		trigger = { IXT_can_split = no NOT = { has_country_flag = IXT_challenge_pending } }
+		if = {
+			limit = { IXT_is_qiyana_opposition = yes }
+			IXT_confirm_qiyana = yes
+		}
+		else = {
+			IXT_confirm_isolation = yes
+		}
+		ai_chance = { factor = 5 }
+	}
+}
+
+### 8 — TIKRAS INCIDENT HEARING ###
+country_event = {
+	id = IXT_yun_tal.8
+	title = IXT_yun_tal.8.t
+	desc = { trigger = { has_country_flag = IXT_tikras_withdrawn } text = IXT_yun_tal.8.withdrawn }
+	desc = { trigger = { has_country_flag = IXT_tikras_compensated } text = IXT_yun_tal.8.compensated }
+	desc = { trigger = { has_country_flag = IXT_tikras_bypassed } text = IXT_yun_tal.8.bypassed }
+	desc = { trigger = { has_country_flag = IXT_tikras_razed } text = IXT_yun_tal.8.razed }
+	picture = GFX_PIL_tikras_jungle
+	is_triggered_only = yes
+	timeout_days = 14
+
+	option = {
+		name = IXT_yun_tal.8.a
+		add_stability = 0.02
+		IXT_paranoia_low_decrease_effect = yes
+		if = {
+			limit = { IXT_is_qiyana_opposition = yes }
+			IXT_increase_qiyana_army_support_small = yes
+		}
+		ai_chance = { factor = 8 }
+	}
+
+	option = {
+		name = IXT_yun_tal.8.b
+		add_command_power = 15
+		add_war_support = 0.03
+		IXT_paranoia_low_increase_effect = yes
+		ai_chance = {
+			factor = 5
+			modifier = { factor = 3 has_country_flag = IXT_tikras_razed }
+		}
+	}
+}
+
+### 9–11 — KUMANGRA ROUTE REPORT ###
+country_event = {
+	id = IXT_yun_tal.9
+	title = IXT_yun_tal.9.t
+	desc = IXT_yun_tal.9.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = KUM country_exists = IXT }
+
+	option = {
+		name = IXT_yun_tal.9.a
+		if = {
+			limit = { country_exists = IXT }
+			IXT = { IXT_receive_domestic_route = yes }
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = IXT_yun_tal.9.b
+		trigger = {
+			country_exists = IXT
+			IXT = {
+				has_country_flag = IXT_kumangra_route_pending
+				IXT_kumangra_route_available = yes
+			}
+		}
+		if = {
+			limit = {
+				country_exists = IXT
+				IXT = {
+					has_country_flag = IXT_kumangra_route_pending
+					IXT_kumangra_route_available = yes
+				}
+			}
+			add_political_power = 10
+			IXT = {
+				clr_country_flag = IXT_kumangra_route_pending
+				army_experience = 8
+				country_event = { id = IXT_yun_tal.10 }
+			}
+		}
+		ai_chance = { factor = 7 }
+	}
 }
 
 country_event = {
-    id = IXT_yun_tal.2
-    title = IXT_yun_tal.2.t
-    desc = IXT_yun_tal.2.d
-    is_triggered_only = yes
-    option = { name = IXT_yun_tal_acknowledge }
+	id = IXT_yun_tal.10
+	title = IXT_yun_tal.10.t
+	desc = IXT_yun_tal.10.d
+	is_triggered_only = yes
+	option = { name = IXT_yun_tal_acknowledge }
 }
 
 country_event = {
-    id = IXT_yun_tal.3
-    title = IXT_yun_tal.3.t
-    desc = IXT_yun_tal.3.d
-    is_triggered_only = yes
-    option = { name = IXT_yun_tal_acknowledge }
+	id = IXT_yun_tal.11
+	title = IXT_yun_tal.11.t
+	desc = IXT_yun_tal.11.d
+	is_triggered_only = yes
+	option = { name = IXT_yun_tal_acknowledge }
+}
+
+### 12 & 13 — CIVIL WAR VICTORIES ###
+country_event = {
+	id = IXT_yun_tal.12
+	title = IXT_yun_tal.12.t
+	desc = IXT_yun_tal.12.d
+	is_triggered_only = yes
+	option = { name = IXT_yun_tal.12.a }
 }
 
 country_event = {
-    id = IXT_yun_tal.4
-    title = IXT_yun_tal.4.t
-    desc = IXT_yun_tal.4.d
-    is_triggered_only = yes
-    timeout_days = 7
-    trigger = { IXT_can_ratify_accord = yes has_country_flag = IXT_accord_vote_pending }
+	id = IXT_yun_tal.13
+	title = IXT_yun_tal.13.t
+	desc = IXT_yun_tal.13.d
+	is_triggered_only = yes
+	option = { name = IXT_yun_tal.13.a }
+}
 
-    option = {
-        name = IXT_adjourn_accord_vote
-        IXT_end_accord_vote = yes
-        ai_chance = { factor = 0 }
-    }
-    option = {
-        name = IXT_yun_tal.4.a
-        IXT_reject_accord = yes
-        ai_chance = { factor = 1 }
-    }
-    option = {
-        name = IXT_yun_tal.4.b
-        trigger = { IXT_can_ratify_accord = yes has_country_flag = IXT_accord_vote_pending }
-        if = {
-            limit = { IXT_can_ratify_accord = yes has_country_flag = IXT_accord_vote_pending }
-            set_country_flag = IXT_guardian_signed
-            country_event = { id = IXT_yun_tal.5 }
-        }
-        else = { IXT_end_accord_vote = yes }
-        ai_chance = {
-            factor = 10
-            modifier = { factor = 0.3 has_country_flag = IXT_tikras_razed }
-        }
-    }
+#################################################################
+# REGULAR & GREAT PURGE EVENTS (VIBRATIONAL PARANOIA)
+#################################################################
+
+### 21 — YUN TAL COUNSELOR ACCUSED BEFORE THE BEDROCK (REGULAR ADMIN) ###
+country_event = {
+	id = IXT_yun_tal.21
+	title = IXT_yun_tal.21.t
+	desc = IXT_yun_tal.21.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			IXT_paranoia_increase_purge_counter_regular = yes
+		}
+	}
+
+	option = {
+		name = IXT_yun_tal.21.a
+		ai_chance = { base = 10 }
+
+		custom_effect_tooltip = IXT_characters_will_be_purged_tt
+		character_list_tooltip = {
+			limit = { has_character_flag = IXT_targeted_for_purge_flag }
+		}
+
+		hidden_effect = {
+			every_character = {
+				limit = {
+					is_character_slot = political_advisor
+					has_character_flag = IXT_targeted_for_purge_flag
+				}
+				IXT_purge_character_effect = yes
+			}
+			IXT_paranoia_update_portraits_ui = yes
+		}
+
+		IXT_paranoia_high_decrease_effect = yes
+		clear_variable = IXT_purged_character_for_loc
+	}
+
+	option = {
+		name = IXT_yun_tal.21.b
+		trigger = {
+			NOT = { has_political_power < IXT_purge_event_pp_to_avoid_regular }
+		}
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 has_political_power < 50 }
+			modifier = { factor = 3 IXT_is_qiyana_opposition = yes check_variable = { IXT_paranoia < 65 } }
+		}
+
+		add_political_power = var:IXT_purge_event_pp_to_avoid_regular_pay
+		IXT_paranoia_low_increase_effect = yes
+		IXT_clean_purge_targets_effect = yes
+		clear_variable = IXT_purged_character_for_loc
+	}
+}
+
+### 22 — CONSPIRACY AMONG ARCOLOGY SCRIBES & ARCHIVISTS (REGULAR ADMIN) ###
+country_event = {
+	id = IXT_yun_tal.22
+	title = IXT_yun_tal.22.t
+	desc = IXT_yun_tal.22.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			IXT_paranoia_increase_purge_counter_regular = yes
+		}
+	}
+
+	option = {
+		name = IXT_yun_tal.22.a
+		ai_chance = { base = 10 }
+
+		add_timed_idea = {
+			idea = IXT_hollowed_yun_tal_magistracy
+			days = 365
+		}
+		hidden_effect = {
+			IXT_paranoia_update_portraits_ui = yes
+		}
+		IXT_paranoia_medium_decrease_effect = yes
+	}
+
+	option = {
+		name = IXT_yun_tal.22.b
+		trigger = {
+			NOT = { has_political_power < IXT_purge_event_pp_to_avoid_regular }
+		}
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 50 }
+		}
+
+		add_political_power = var:IXT_purge_event_pp_to_avoid_regular_pay
+		IXT_paranoia_low_increase_effect = yes
+	}
+}
+
+### 23 — TREACHERY AMONG THE PATH WARDENS (SECURITY CHIEF PURGE) ###
+country_event = {
+	id = IXT_yun_tal.23
+	title = IXT_yun_tal.23.t
+	desc = IXT_yun_tal.23.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			IXT_paranoia_increase_purge_counter_regular = yes
+		}
+	}
+
+	option = {
+		name = IXT_yun_tal.23.a
+		ai_chance = { base = 10 }
+
+		if = {
+			limit = { has_idea = IXT_warden_xolotl }
+			custom_effect_tooltip = IXT_characters_will_be_purged_tt
+			character_list_tooltip = {
+				limit = { is_character = IXT_warden_xolotl }
+			}
+			hidden_effect = {
+				set_country_flag = IXT_warden_tezcatl_unlocked
+				set_can_be_fired_in_advisor_role = { character = IXT_warden_xolotl value = yes }
+				IXT_warden_xolotl = { IXT_purge_character_effect = yes }
+			}
+			activate_advisor = IXT_warden_tezcatl
+		}
+		else_if = {
+			limit = { has_idea = IXT_warden_tezcatl }
+			custom_effect_tooltip = IXT_characters_will_be_purged_tt
+			character_list_tooltip = {
+				limit = { is_character = IXT_warden_tezcatl }
+			}
+			hidden_effect = {
+				set_country_flag = IXT_warden_necalli_unlocked
+				set_can_be_fired_in_advisor_role = { character = IXT_warden_tezcatl value = yes }
+				IXT_warden_tezcatl = { IXT_purge_character_effect = yes }
+			}
+			activate_advisor = IXT_warden_necalli
+		}
+
+		hidden_effect = {
+			IXT_paranoia_update_portraits_ui = yes
+		}
+		IXT_paranoia_high_decrease_effect = yes
+	}
+
+	option = {
+		name = IXT_yun_tal.23.b
+		trigger = {
+			NOT = { has_political_power < IXT_purge_event_pp_to_avoid_regular }
+		}
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 50 }
+		}
+
+		add_political_power = var:IXT_purge_event_pp_to_avoid_regular_pay
+		IXT_paranoia_low_increase_effect = yes
+	}
+}
+
+### 29 — GREAT TRIBUNAL BEFORE THE VIDALION (GREAT ADMIN PURGE) ###
+country_event = {
+	id = IXT_yun_tal.29
+	title = IXT_yun_tal.29.t
+	desc = {
+		text = IXT_yun_tal.29.desc_1
+		trigger = { check_variable = { IXT_vidalion_trial_index < 2 } }
+	}
+	desc = {
+		text = IXT_yun_tal.29.desc_2
+		trigger = {
+			check_variable = { IXT_vidalion_trial_index > 1 }
+			check_variable = { IXT_vidalion_trial_index < 3 }
+		}
+	}
+	desc = {
+		text = IXT_yun_tal.29.desc_3
+		trigger = { check_variable = { IXT_vidalion_trial_index > 2 } }
+	}
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			IXT_paranoia_increase_purge_counter_great = yes
+		}
+	}
+
+	option = {
+		name = IXT_yun_tal.29.a
+		ai_chance = { base = 15 }
+
+		if = {
+			limit = { any_character = { has_character_flag = IXT_targeted_for_purge_flag } }
+			custom_effect_tooltip = IXT_characters_will_be_purged_tt
+			character_list_tooltip = {
+				limit = { has_character_flag = IXT_targeted_for_purge_flag }
+			}
+			hidden_effect = {
+				every_character = {
+					limit = {
+						is_character_slot = political_advisor
+						has_character_flag = IXT_targeted_for_purge_flag
+					}
+					IXT_purge_character_effect = yes
+				}
+			}
+		}
+
+		hidden_effect = {
+			IXT_paranoia_update_portraits_ui = yes
+			if = {
+				limit = { check_variable = { IXT_vidalion_trial_index > 2 } }
+				set_country_flag = IXT_third_vidalion_trial_flag
+			}
+			add_to_variable = { IXT_vidalion_trial_index = 1 }
+			clr_country_flag = IXT_purge_event_unavoidable_flag
+		}
+
+		add_stability = -0.04
+		IXT_paranoia_very_high_decrease_effect = yes
+	}
+
+	option = {
+		name = IXT_yun_tal.29.b
+		trigger = {
+			NOT = { has_country_flag = IXT_purge_event_unavoidable_flag }
+			NOT = { has_political_power < IXT_purge_event_pp_to_avoid_great }
+		}
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 85 }
+		}
+
+		add_political_power = var:IXT_purge_event_pp_to_avoid_great_pay
+		IXT_paranoia_medium_increase_effect = yes
+		IXT_clean_purge_targets_effect = yes
+	}
+}
+
+### 31 — ELEMENTAL COMMANDER ACCUSED OF FRONTIER COLLUSION (REGULAR ARMY) ###
+country_event = {
+	id = IXT_yun_tal.31
+	title = IXT_yun_tal.31.t
+	desc = IXT_yun_tal.31.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			IXT_paranoia_increase_purge_counter_regular = yes
+		}
+	}
+
+	option = {
+		name = IXT_yun_tal.31.a
+		ai_chance = { base = 10 }
+
+		custom_effect_tooltip = IXT_characters_will_be_purged_tt
+		character_list_tooltip = {
+			limit = { has_character_flag = IXT_targeted_for_purge_flag }
+		}
+
+		hidden_effect = {
+			every_character = {
+				limit = { has_character_flag = IXT_targeted_for_purge_flag }
+				IXT_purge_character_effect = yes
+			}
+			IXT_paranoia_update_portraits_ui = yes
+		}
+
+		IXT_paranoia_daunt_generals_minor_effect = yes
+		if = {
+			limit = { IXT_is_qiyana_opposition = yes }
+			IXT_decrease_qiyana_army_support = yes
+		}
+		IXT_paranoia_medium_decrease_effect = yes
+		clear_variable = IXT_purged_character_for_loc
+	}
+
+	option = {
+		name = IXT_yun_tal.31.b
+		trigger = {
+			NOT = { has_political_power < IXT_purge_event_pp_to_avoid_regular }
+		}
+		ai_chance = {
+			base = 2
+			modifier = { factor = 0 has_political_power < 50 }
+			modifier = { factor = 4 IXT_is_qiyana_opposition = yes check_variable = { IXT_paranoia < 65 } }
+		}
+
+		add_political_power = var:IXT_purge_event_pp_to_avoid_regular_pay
+		IXT_paranoia_low_increase_effect = yes
+		IXT_clean_purge_targets_effect = yes
+		clear_variable = IXT_purged_character_for_loc
+	}
+}
+
+### 32 — UNORTHODOX AXIOMATA BANNED IN WAR COUNCILS (REGULAR ARMY) ###
+country_event = {
+	id = IXT_yun_tal.32
+	title = IXT_yun_tal.32.t
+	desc = IXT_yun_tal.32.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			IXT_paranoia_increase_purge_counter_regular = yes
+		}
+	}
+
+	option = {
+		name = IXT_yun_tal.32.a
+		ai_chance = { base = 10 }
+
+		add_ideas = IXT_unorthodox_axiomata_banned_army
+		hidden_effect = { IXT_paranoia_update_portraits_ui = yes }
+		IXT_paranoia_medium_decrease_effect = yes
+	}
+
+	option = {
+		name = IXT_yun_tal.32.b
+		trigger = {
+			NOT = { has_political_power < IXT_purge_event_pp_to_avoid_regular }
+		}
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 50 }
+		}
+
+		add_political_power = var:IXT_purge_event_pp_to_avoid_regular_pay
+		IXT_paranoia_low_increase_effect = yes
+	}
+}
+
+### 33 — CANOPY FIELD DRILLS CURTAILED (REGULAR ARMY) ###
+country_event = {
+	id = IXT_yun_tal.33
+	title = IXT_yun_tal.33.t
+	desc = IXT_yun_tal.33.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			IXT_paranoia_increase_purge_counter_regular = yes
+		}
+	}
+
+	option = {
+		name = IXT_yun_tal.33.a
+		ai_chance = { base = 10 }
+
+		add_timed_idea = {
+			idea = IXT_canopy_drills_curtailed
+			days = 365
+		}
+		IXT_paranoia_medium_decrease_effect = yes
+	}
+
+	option = {
+		name = IXT_yun_tal.33.b
+		trigger = {
+			NOT = { has_political_power < IXT_purge_event_pp_to_avoid_regular }
+		}
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 50 }
+		}
+
+		add_political_power = var:IXT_purge_event_pp_to_avoid_regular_pay
+		IXT_paranoia_low_increase_effect = yes
+	}
+}
+
+### 38 — GREAT PURGE OF INITIATE ELEMENTALIST CADRES (GREAT ARMY) ###
+country_event = {
+	id = IXT_yun_tal.38
+	title = IXT_yun_tal.38.t
+	desc = IXT_yun_tal.38.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			IXT_paranoia_increase_purge_counter_great = yes
+		}
+	}
+
+	option = {
+		name = IXT_yun_tal.38.a
+		ai_chance = { base = 12 }
+
+		if = {
+			limit = { has_idea = IXT_purged_initiate_elementalists_2 }
+			swap_ideas = {
+				remove_idea = IXT_purged_initiate_elementalists_2
+				add_idea = IXT_purged_initiate_elementalists_3
+			}
+		}
+		else_if = {
+			limit = { has_idea = IXT_purged_initiate_elementalists_1 }
+			swap_ideas = {
+				remove_idea = IXT_purged_initiate_elementalists_1
+				add_idea = IXT_purged_initiate_elementalists_2
+			}
+		}
+		else = {
+			add_ideas = IXT_purged_initiate_elementalists_1
+		}
+
+		IXT_paranoia_daunt_generals_effect = yes
+		if = {
+			limit = { IXT_is_qiyana_opposition = yes }
+			IXT_decrease_qiyana_army_support = yes
+		}
+		hidden_effect = {
+			IXT_paranoia_update_portraits_ui = yes
+			clr_country_flag = IXT_purge_event_unavoidable_flag
+		}
+		IXT_paranoia_very_high_decrease_effect = yes
+	}
+
+	option = {
+		name = IXT_yun_tal.38.b
+		trigger = {
+			NOT = { has_country_flag = IXT_purge_event_unavoidable_flag }
+			NOT = { has_political_power < IXT_purge_event_pp_to_avoid_great }
+		}
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 85 }
+		}
+
+		add_political_power = var:IXT_purge_event_pp_to_avoid_great_pay
+		IXT_paranoia_medium_increase_effect = yes
+	}
+}
+
+### 39 — TRIAL OF THE PREFECTURAL MARSHALS (GREAT ARMY) ###
+country_event = {
+	id = IXT_yun_tal.39
+	title = IXT_yun_tal.39.t
+	desc = IXT_yun_tal.39.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			IXT_paranoia_increase_purge_counter_great = yes
+		}
+	}
+
+	option = {
+		name = IXT_yun_tal.39.a
+		ai_chance = { base = 12 }
+
+		if = {
+			limit = { any_character = { has_character_flag = IXT_targeted_for_purge_flag } }
+			custom_effect_tooltip = IXT_characters_will_be_purged_tt
+			character_list_tooltip = {
+				limit = { has_character_flag = IXT_targeted_for_purge_flag }
+			}
+			hidden_effect = {
+				every_character = {
+					limit = { has_character_flag = IXT_targeted_for_purge_flag }
+					IXT_purge_character_effect = yes
+				}
+			}
+		}
+
+		IXT_paranoia_daunt_generals_effect = yes
+		if = {
+			limit = { IXT_is_qiyana_opposition = yes }
+			IXT_decrease_qiyana_army_support = yes
+		}
+		hidden_effect = {
+			IXT_paranoia_update_portraits_ui = yes
+			clr_country_flag = IXT_purge_event_unavoidable_flag
+		}
+		IXT_paranoia_very_high_decrease_effect = yes
+	}
+
+	option = {
+		name = IXT_yun_tal.39.b
+		trigger = {
+			NOT = { has_country_flag = IXT_purge_event_unavoidable_flag }
+			NOT = { has_political_power < IXT_purge_event_pp_to_avoid_great }
+		}
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 85 }
+		}
+
+		add_political_power = var:IXT_purge_event_pp_to_avoid_great_pay
+		IXT_paranoia_medium_increase_effect = yes
+		IXT_clean_purge_targets_effect = yes
+	}
+}
+
+### 41 & 48 — SERPENTINE FLOTILLA PURGES (REGULAR & GREAT NAVY) ###
+country_event = {
+	id = IXT_yun_tal.41
+	title = IXT_yun_tal.41.t
+	desc = IXT_yun_tal.41.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			IXT_paranoia_increase_purge_counter_regular = yes
+		}
+	}
+
+	option = {
+		name = IXT_yun_tal.41.a
+		ai_chance = { base = 10 }
+
+		add_timed_idea = {
+			idea = IXT_serpentine_flotilla_purged
+			days = 365
+		}
+		hidden_effect = { IXT_paranoia_update_portraits_ui = yes }
+		IXT_paranoia_medium_decrease_effect = yes
+	}
+
+	option = {
+		name = IXT_yun_tal.41.b
+		trigger = {
+			NOT = { has_political_power < IXT_purge_event_pp_to_avoid_regular }
+		}
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 50 }
+		}
+
+		add_political_power = var:IXT_purge_event_pp_to_avoid_regular_pay
+		IXT_paranoia_low_increase_effect = yes
+	}
 }
 
 country_event = {
-    id = IXT_yun_tal.5
-    title = IXT_yun_tal.5.t
-    desc = IXT_yun_tal.5.d
-    is_triggered_only = yes
-    timeout_days = 7
-    trigger = {
-        IXT_can_ratify_accord = yes
-        has_country_flag = IXT_guardian_signed
-        has_country_flag = IXT_accord_vote_pending
-    }
+	id = IXT_yun_tal.48
+	title = IXT_yun_tal.48.t
+	desc = IXT_yun_tal.48.d
+	is_triggered_only = yes
 
-    option = {
-        name = IXT_adjourn_accord_vote
-        IXT_end_accord_vote = yes
-        ai_chance = { factor = 0 }
-    }
-    option = {
-        name = IXT_yun_tal.5.a
-        IXT_reject_accord = yes
-        ai_chance = {
-            factor = 1
-            modifier = { factor = 3 num_divisions > 23 }
-        }
-    }
-    option = {
-        name = IXT_yun_tal.5.b
-        trigger = {
-            IXT_can_ratify_accord = yes
-            has_country_flag = IXT_guardian_signed
-            has_country_flag = IXT_accord_vote_pending
-        }
-        IXT_accept_accord = yes
-        IXT_end_accord_vote = yes
-        ai_chance = {
-            factor = 12
-            modifier = { factor = 3 num_divisions < 16 }
-        }
-    }
+	immediate = {
+		hidden_effect = {
+			IXT_paranoia_increase_purge_counter_great = yes
+		}
+	}
+
+	option = {
+		name = IXT_yun_tal.48.a
+		ai_chance = { base = 12 }
+
+		set_country_flag = IXT_great_flotilla_purge_done
+		if = {
+			limit = { has_character = IXT_hc_huitlan_seren }
+			custom_effect_tooltip = IXT_characters_will_be_purged_tt
+			character_list_tooltip = {
+				limit = { is_character = IXT_hc_huitlan_seren }
+			}
+			hidden_effect = {
+				IXT_hc_huitlan_seren = { IXT_purge_character_effect = yes }
+			}
+		}
+		add_timed_idea = {
+			idea = IXT_serpentine_flotilla_purged
+			days = 540
+		}
+		add_equipment_to_stockpile = { type = convoy_1 amount = -35 }
+		hidden_effect = { IXT_paranoia_update_portraits_ui = yes }
+		IXT_paranoia_high_decrease_effect = yes
+	}
+
+	option = {
+		name = IXT_yun_tal.48.b
+		trigger = {
+			NOT = { has_political_power < IXT_purge_event_pp_to_avoid_great }
+		}
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 85 }
+		}
+
+		add_political_power = var:IXT_purge_event_pp_to_avoid_great_pay
+		IXT_paranoia_medium_increase_effect = yes
+	}
+}
+
+### 51 & 58 — ARCOLOGY WORKSHOPS PURGES (REGULAR & GREAT WORKSHOPS) ###
+country_event = {
+	id = IXT_yun_tal.51
+	title = IXT_yun_tal.51.t
+	desc = IXT_yun_tal.51.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			IXT_paranoia_increase_purge_counter_regular = yes
+		}
+	}
+
+	option = {
+		name = IXT_yun_tal.51.a
+		ai_chance = { base = 10 }
+
+		add_stability = -0.03
+		add_command_power = -10
+		hidden_effect = { IXT_paranoia_update_portraits_ui = yes }
+		IXT_paranoia_medium_decrease_effect = yes
+	}
+
+	option = {
+		name = IXT_yun_tal.51.b
+		trigger = {
+			NOT = { has_political_power < IXT_purge_event_pp_to_avoid_regular }
+		}
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 50 }
+		}
+
+		add_political_power = var:IXT_purge_event_pp_to_avoid_regular_pay
+		IXT_paranoia_low_increase_effect = yes
+	}
 }
 
 country_event = {
-    id = IXT_yun_tal.6
-    title = IXT_yun_tal.6.t
-    desc = IXT_yun_tal.6.d
-    is_triggered_only = yes
-    timeout_days = 14
-    trigger = { has_country_flag = IXT_split_offer }
+	id = IXT_yun_tal.58
+	title = IXT_yun_tal.58.t
+	desc = IXT_yun_tal.58.d
+	is_triggered_only = yes
 
-    option = {
-        name = IXT_yun_tal.6.a
-        if = {
-            limit = { has_country_flag = IXT_split_offer }
-            IXT_withdraw_qiyana = yes
-        }
-        ai_chance = {
-            factor = 2
-            modifier = { factor = 10 num_divisions < 16 }
-        }
-    }
-    option = {
-        name = IXT_yun_tal.6.b
-        trigger = { has_country_flag = IXT_split_offer IXT_can_split = yes }
-        if = {
-            limit = { has_country_flag = IXT_split_offer IXT_can_split = yes }
-            IXT_play_as_skarner = yes
-        }
-        ai_chance = {
-            factor = 5
-            modifier = { factor = 5 has_country_flag = IXT_crackdown_enforced }
-            modifier = { factor = 3 has_country_flag = IXT_tikras_razed }
-        }
-    }
-    option = {
-        name = IXT_yun_tal.6.c
-        trigger = { has_country_flag = IXT_split_offer IXT_can_split = yes }
-        if = {
-            limit = { has_country_flag = IXT_split_offer IXT_can_split = yes }
-            IXT_play_as_qiyana = yes
-        }
-        ai_chance = {
-            factor = 8
-            modifier = { factor = 2 IXT_vigilance_low = yes }
-            modifier = { factor = 0.2 has_country_flag = IXT_tikras_razed }
-        }
-    }
+	immediate = {
+		hidden_effect = {
+			IXT_paranoia_increase_purge_counter_great = yes
+		}
+	}
+
+	option = {
+		name = IXT_yun_tal.58.a
+		ai_chance = { base = 12 }
+
+		clr_country_flag = IXT_arcology_workshops_sealed_flag
+		set_country_flag = IXT_arcology_workshops_sealed_flag
+		if = {
+			limit = { has_idea = IXT_sealed_arcology_workshops_1 }
+			swap_ideas = {
+				remove_idea = IXT_sealed_arcology_workshops_1
+				add_idea = IXT_sealed_arcology_workshops_2
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_idea = IXT_sealed_arcology_workshops_2 } }
+			add_ideas = IXT_sealed_arcology_workshops_1
+		}
+		hidden_effect = { IXT_paranoia_update_portraits_ui = yes }
+		IXT_paranoia_high_decrease_effect = yes
+	}
+
+	option = {
+		name = IXT_yun_tal.58.b
+		trigger = {
+			NOT = { has_political_power < IXT_purge_event_pp_to_avoid_great }
+		}
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 85 }
+		}
+
+		add_political_power = var:IXT_purge_event_pp_to_avoid_great_pay
+		IXT_paranoia_medium_increase_effect = yes
+	}
 }
 
+#################################################################
+# QIYANA CONSPIRACY CRISIS & BEDROCK STRIKE EVENTS
+#################################################################
+
+### 60 — SKARNER DETECTS THE CONSPIRACY (>89% PARANOIA PREEMPTIVE WAR) ###
 country_event = {
-    id = IXT_yun_tal.7
-    title = IXT_yun_tal.7.t
-    desc = IXT_yun_tal.7.d
-    is_triggered_only = yes
-    option = { name = IXT_yun_tal_acknowledge }
+	id = IXT_yun_tal.60
+	title = IXT_yun_tal.60.t
+	desc = IXT_yun_tal.60.d
+	is_triggered_only = yes
+
+	option = {
+		name = IXT_yun_tal.60.a
+		if = {
+			limit = { IXT_is_qiyana_opposition = yes has_civil_war = no }
+			IXT_decrease_qiyana_army_support = yes
+			if = { limit = { IXT_can_split = yes } IXT_play_as_qiyana = yes }
+			else = { IXT_confirm_isolation = yes }
+		}
+	}
 }
 
+### 61 — QIYANA'S STRIKE ON THE BEDROCK CHAMBER ###
 country_event = {
-    id = IXT_yun_tal.8
-    title = IXT_yun_tal.8.t
-    desc = { trigger = { has_country_flag = IXT_tikras_withdrawn } text = IXT_yun_tal.8.withdrawn }
-    desc = { trigger = { has_country_flag = IXT_tikras_compensated } text = IXT_yun_tal.8.compensated }
-    desc = { trigger = { has_country_flag = IXT_tikras_bypassed } text = IXT_yun_tal.8.bypassed }
-    desc = { trigger = { has_country_flag = IXT_tikras_razed } text = IXT_yun_tal.8.razed }
-    picture = GFX_PIL_tikras_jungle
-    is_triggered_only = yes
-    trigger = { IXT_petitions_available = yes }
-    timeout_days = 14
+	id = IXT_yun_tal.61
+	title = IXT_yun_tal.61.t
+	desc = IXT_yun_tal.61.d
+	is_triggered_only = yes
 
-    option = {
-        name = IXT_yun_tal.8.a
-        if = {
-            limit = { IXT_petitions_available = yes }
-            add_stability = 0.02
-            set_temp_variable = { IXT_vigilance_delta = -10 }
-            IXT_change_vigilance = yes
-            custom_effect_tooltip = IXT_vigilance_decrease_tt
-        }
-        ai_chance = { factor = 8 }
-    }
-    option = {
-        name = IXT_yun_tal.8.b
-        trigger = {
-            IXT_petitions_available = yes
-            OR = {
-                has_country_flag = IXT_tikras_bypassed
-                has_country_flag = IXT_tikras_razed
-            }
-        }
-        if = {
-            limit = { IXT_petitions_available = yes }
-            add_command_power = 10
-            set_temp_variable = { IXT_vigilance_delta = 10 }
-            IXT_change_vigilance = yes
-            custom_effect_tooltip = IXT_vigilance_increase_tt
-        }
-        ai_chance = {
-            factor = 5
-            modifier = { factor = 3 has_country_flag = IXT_tikras_razed }
-        }
-    }
+	option = {
+		name = IXT_yun_tal.61.a
+		if = {
+			limit = { IXT_is_qiyana_opposition = yes IXT_can_split = yes NOT = { has_country_flag = IXT_civil_war_triggered_flag } }
+			random_list = {
+			65 = {
+				modifier = {
+					factor = 1.5
+					check_variable = { IXT_paranoia < 35 }
+				}
+				modifier = {
+					factor = 0.4
+					check_variable = { IXT_paranoia > 65 }
+				}
+				country_event = { id = IXT_yun_tal.62 }
+			}
+			35 = {
+				modifier = {
+					factor = 2.0
+					check_variable = { IXT_paranoia > 65 }
+				}
+				country_event = { id = IXT_yun_tal.63 }
+			}
+			}
+		}
+		else = { clr_country_flag = IXT_bedrock_strike_pending }
+	}
 }
 
+### 62 — BEDROCK CHAMBER COLLAPSED: SKARNER BURIED BENEATH IXAOCAN ###
 country_event = {
-    id = IXT_yun_tal.9
-    title = IXT_yun_tal.9.t
-    desc = IXT_yun_tal.9.d
-    is_triggered_only = yes
-    timeout_days = 14
-    trigger = { tag = KUM country_exists = IXT }
+	id = IXT_yun_tal.62
+	title = IXT_yun_tal.62.t
+	desc = IXT_yun_tal.62.d
+	is_triggered_only = yes
 
-    option = {
-        name = IXT_yun_tal.9.a
-        if = {
-            limit = { country_exists = IXT }
-            IXT = { IXT_receive_domestic_route = yes }
-        }
-        ai_chance = { factor = 3 }
-    }
-    option = {
-        name = IXT_yun_tal.9.b
-        trigger = {
-            country_exists = IXT
-            IXT = {
-                has_country_flag = IXT_kumangra_route_pending
-                IXT_kumangra_route_available = yes
-            }
-        }
-        if = {
-            limit = {
-                country_exists = IXT
-                IXT = {
-                    has_country_flag = IXT_kumangra_route_pending
-                    IXT_kumangra_route_available = yes
-                }
-            }
-            add_political_power = 10
-            IXT = {
-                clr_country_flag = IXT_kumangra_route_pending
-                army_experience = 8
-                country_event = { id = IXT_yun_tal.10 }
-            }
-        }
-        ai_chance = { factor = 7 }
-    }
+	option = {
+		name = IXT_yun_tal.62.a
+		clr_country_flag = IXT_bedrock_strike_pending
+		if = {
+			limit = { IXT_is_qiyana_opposition = yes IXT_can_split = yes NOT = { has_country_flag = IXT_civil_war_triggered_flag } }
+		set_country_flag = IXT_skarner_buried_in_strike
+		IXT_increase_qiyana_army_support_large = yes
+		if = {
+			limit = {
+				check_variable = { IXT_qiyana_army_support > 0.54 }
+				check_variable = { IXT_paranoia < 55 }
+			}
+			IXT_confirm_qiyana = yes
+			add_stability = 0.05
+			country_event = { id = IXT_yun_tal.12 }
+		}
+		else_if = {
+			limit = { IXT_can_split = yes }
+			IXT_play_as_qiyana = yes
+		}
+		}
+	}
 }
 
+### 63 — STRIKE DETECTED ON THE VIBRATIONAL THREADS ###
 country_event = {
-    id = IXT_yun_tal.10
-    title = IXT_yun_tal.10.t
-    desc = IXT_yun_tal.10.d
-    is_triggered_only = yes
-    option = { name = IXT_yun_tal_acknowledge }
-}
+	id = IXT_yun_tal.63
+	title = IXT_yun_tal.63.t
+	desc = IXT_yun_tal.63.d
+	is_triggered_only = yes
 
-country_event = {
-    id = IXT_yun_tal.11
-    title = IXT_yun_tal.11.t
-    desc = IXT_yun_tal.11.d
-    is_triggered_only = yes
-    option = { name = IXT_yun_tal_acknowledge }
-}
-
-country_event = {
-    id = IXT_yun_tal.12
-    title = IXT_yun_tal.12.t
-    desc = IXT_yun_tal.12.d
-    is_triggered_only = yes
-    option = { name = IXT_yun_tal_acknowledge }
-}
-
-country_event = {
-    id = IXT_yun_tal.13
-    title = IXT_yun_tal.13.t
-    desc = IXT_yun_tal.13.d
-    is_triggered_only = yes
-    option = { name = IXT_yun_tal_acknowledge }
+	option = {
+		name = IXT_yun_tal.63.a
+		clr_country_flag = IXT_bedrock_strike_pending
+		if = {
+			limit = { IXT_is_qiyana_opposition = yes IXT_can_split = yes NOT = { has_country_flag = IXT_civil_war_triggered_flag } }
+		IXT_paranoia_very_high_increase_effect = yes
+		set_country_flag = IXT_civil_war_triggered_flag
+		if = {
+			limit = { IXT_can_split = yes }
+			IXT_play_as_qiyana = yes
+		}
+		}
+	}
 }

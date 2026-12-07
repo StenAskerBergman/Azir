@@ -1,0 +1,1111 @@
+﻿# Azir: Silverwing Bonding and its stockpile use the Swiftwing Flight model.
+
+#Growth Of The Old City
+shared_focus = {
+	id = DEM_growth_of_the_old_city
+	icon = GFX_DEM_growth_of_the_old_city-537829
+	x = 11
+	y = 0
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+	ai_will_do = { factor = 1 }
+	completion_reward = {
+		random_owned_controlled_state = {
+			limit = {
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+			set_state_flag = DEM_MRE_state_industrial_complex
+		}
+		random_owned_controlled_state = {
+			limit = {
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+			set_state_flag = DEM_MRE_state_industrial_complex
+		}
+		random_owned_controlled_state = {
+			limit = {
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+			set_state_flag = DEM_MRE_state_industrial_complex
+		}
+		
+		
+	}
+}
+
+#Advanced Quotas
+shared_focus = {
+	id = DEM_advanced_quotas
+	icon = GFX_goal_continuous_non_factory_construct
+	x = -1
+	y = 1
+	relative_position_id = DEM_growth_of_the_old_city
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+	prerequisite = { focus = DEM_growth_of_the_old_city  }
+	completion_reward = {
+		add_ideas = {
+			advanced_quotas1
+		}
+	}
+}
+
+#Expand The Quota System
+shared_focus = {
+	id = DEM_expand_the_quota_system
+	icon = GFX_goal_generic_construct_infrastructure
+	x = -1
+	y = 1
+	relative_position_id = DEM_advanced_quotas
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+	prerequisite = { focus = DEM_advanced_quotas  }
+	mutually_exclusive = { focus = DEM_efficient_allocation  }
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = advanced_quotas1
+			add_idea = advanced_quotas2
+		}
+	}
+}
+
+#Motivated Workers
+shared_focus = {
+	id = DEM_motivated_workers
+	icon = GFX_goal_generic_construction2
+	x = 0
+	y = 1
+	relative_position_id = DEM_expand_the_quota_system
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+	prerequisite = { focus = DEM_expand_the_quota_system  }
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = advanced_quotas2
+			add_idea = advanced_quotas3
+		}
+	}
+}
+
+#Efficient Allocation
+shared_focus = {
+	id = DEM_efficient_allocation
+	icon = GFX_goal_generic_construction
+	x = 1
+	y = 1
+	relative_position_id = DEM_advanced_quotas
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+	prerequisite = { focus = DEM_advanced_quotas  }
+	mutually_exclusive = { focus = DEM_expand_the_quota_system  }
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = advanced_quotas1
+			add_idea = advanced_quotas4
+		}
+	}
+}
+
+#Construction Boom
+shared_focus = {
+	id = DEM_construction_boom
+	icon = GFX_goal_generic_construct_civilian
+	x = 0
+	y = 1
+	relative_position_id = DEM_efficient_allocation
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+	prerequisite = { focus = DEM_efficient_allocation  }
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = advanced_quotas4
+			add_idea = advanced_quotas5
+		}
+	}
+}
+
+#Focus On The Center
+shared_focus = {
+	id = DEM_focus_on_the_center
+	icon = GFX_focus_generic_the_giant_wakes
+	x = 2
+	y = 1
+	relative_position_id = DEM_growth_of_the_old_city
+	available = {
+		212 = {
+			is_fully_controlled_by = CONTROLLER
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+		213 = {
+			is_fully_controlled_by = CONTROLLER
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+		214 = {
+			is_fully_controlled_by = CONTROLLER
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+		215 = {
+			is_fully_controlled_by = CONTROLLER
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+		229 = {
+			is_fully_controlled_by = CONTROLLER
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+	}
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+	bypass = {
+		212 = {
+			NOT = {
+				free_building_slots = {
+					building = infrastructure
+					size > 1
+				}
+			}
+		}
+		213 = {
+			NOT = {
+				free_building_slots = {
+					building = infrastructure
+					size > 1
+				}
+			}
+		}
+		214 = {
+			NOT = {
+				free_building_slots = {
+					building = infrastructure
+					size > 1
+				}
+			}
+		}
+		215 = {
+			NOT = {
+				free_building_slots = {
+					building = infrastructure
+					size > 1
+				}
+			}
+		}
+		229 = {
+			NOT = {
+				free_building_slots = {
+					building = infrastructure
+					size > 1
+				}
+			}
+		}
+	}
+	prerequisite = { focus = DEM_growth_of_the_old_city  }
+	completion_reward = {
+		every_state = {
+			limit = {
+				OR = {
+					state = 212
+					state = 213
+					state = 214
+					state = 215
+					state = 229
+				}
+				free_building_slots = {
+					building = infrastructure
+					size > 1
+				}
+			}
+			add_building_construction = {
+				type = infrastructure
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+}
+
+#Industrial Expansion
+shared_focus = {
+	id = DEM_industrial_expansion
+	icon = GFX_goal_generic_construct_civ_factory
+	x = 0
+	y = 1
+	relative_position_id = DEM_focus_on_the_center
+	available = {
+		214 = {
+			is_fully_controlled_by = CONTROLLER
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+		215 = {
+			is_fully_controlled_by = CONTROLLER
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+	}
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+	bypass = {
+		214 = {
+			NOT = {
+				free_building_slots = {
+					building = industrial_complex
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+		215 = {
+			NOT = {
+				free_building_slots = {
+					building = industrial_complex
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+	}
+	prerequisite = { focus = DEM_focus_on_the_center  }
+	completion_reward = {
+		every_state = {
+			limit = {
+				OR = {
+					state = 214
+					state = 215
+				}
+				free_building_slots = {
+					building = industrial_complex
+					size > 1
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+}
+
+#Demacian Arms Growth
+shared_focus = {
+	id = DEM_demacian_arms_growth
+	icon = GFX_goal_generic_fortify_city
+	x = 0
+	y = 1
+	relative_position_id = DEM_industrial_expansion
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+	prerequisite = { focus = DEM_industrial_expansion  }
+	bypass = {
+		custom_trigger_tooltip = {
+			tooltip = production_effort_tt
+			all_owned_state = {	
+				NOT = {		
+					free_building_slots = {
+						building = arms_factory
+						size > 2
+						include_locked = yes
+					}
+				}
+			}
+		}
+	}
+	completion_reward = {
+		random_owned_controlled_state = {
+			limit = {
+				free_building_slots = {
+					building = arms_factory
+					size > 2
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = {
+				type = arms_factory
+				level = 3
+				instant_build = yes
+			}
+			set_state_flag = DEM_MRE_state_arms_factory
+		}
+		
+		
+	}
+}
+
+#Economic Revitalization
+shared_focus = {
+	id = DEM_economic_revitalization
+	icon = GFX_focus_generic_industry_3
+	x = -1
+	y = 1
+	relative_position_id = DEM_demacian_arms_growth
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+	prerequisite = { focus = DEM_demacian_arms_growth  } prerequisite = { focus = DEM_motivated_workers  focus = DEM_construction_boom  }
+	completion_reward = {
+		add_political_power = 75
+		if = {
+			limit = {
+				has_idea = advanced_quotas3
+			}
+			swap_ideas = {
+				remove_idea = advanced_quotas3
+				add_idea = advanced_quotas6
+			}
+		}
+		else_if = {	
+			limit = {
+				has_idea = advanced_quotas5
+			}
+			swap_ideas = {
+				remove_idea = advanced_quotas5
+				add_idea = advanced_quotas7
+			}
+		}
+	}
+}
+
+#A Demacian Military
+shared_focus = {
+	id = DEM_a_demacian_military
+	icon = GFX_DEM_a_demacian_military-537825
+	x = 3
+	y = 0
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_POLITICAL
+	}
+	ai_will_do = { factor = 1 }
+	completion_reward = {
+		army_experience = 25
+		navy_experience = 25
+		air_experience = 25
+	}
+}
+
+#Quality over Quantity
+shared_focus = {
+	id = DEM_quality_over_quantity
+	icon = GFX_focus_generic_military_academy
+	x = -2
+	y = 1
+	relative_position_id = DEM_a_demacian_military
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+	prerequisite = { focus = DEM_a_demacian_military  }
+	ai_will_do = { factor = 1 }
+	completion_reward = {
+		add_tech_bonus = {
+			bonus = 0.5
+			uses = 2
+			category = infantry_weapons
+		}
+	}
+}
+
+#Military Formations
+shared_focus = {
+	id = DEM_military_formations
+	icon = GFX_focus_chi_army_reform
+	x = 0
+	y = 1
+	relative_position_id = DEM_quality_over_quantity
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+	prerequisite = { focus = DEM_quality_over_quantity  }
+	completion_reward = {
+		army_experience = 25
+		add_doctrine_cost_reduction = {
+			cost_reduction = 0.5
+			uses = 2
+			category = land_doctrine
+		}
+	}
+}
+
+#Additional Training
+shared_focus = {
+	id = DEM_additional_training
+	icon = GFX_goal_continuous_reduce_training_time
+	x = 0
+	y = 1
+	relative_position_id = DEM_military_formations
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+	prerequisite = { focus = DEM_military_formations  }
+	completion_reward = {
+		if = {
+			limit = {
+				ROOT = {
+					has_character = cithria
+				}
+			}
+			custom_effect_tooltip = available_corps_commander
+			show_unit_leaders_tooltip = cithria
+		}
+		else_if = {
+			limit = { 
+				DEM = {
+					has_character = cithria
+					NOT = {
+						has_completed_focus = DEM_additional_training
+					}
+				}
+			}
+			DEM = {
+				cithria = {
+					set_nationality = ROOT
+				}
+			}
+			custom_effect_tooltip = available_corps_commander
+			custom_effect_tooltip = "Cithria"
+		}
+		add_ideas = {
+			additional_training
+		}
+	}
+}
+#Expand The Guard
+shared_focus = {
+	id = DEM_expand_the_guard
+	icon = GFX_DEM_expand_the_guard-262028
+	x = -1
+	y = 1
+	relative_position_id = DEM_additional_training
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_MANPOWER
+	}
+	prerequisite = { focus = DEM_additional_training  }
+	mutually_exclusive = { focus = DEM_expand_the_factories  }
+	completion_reward = {
+		hidden_effect = {
+			ROOT = {
+				#load_oob = "DEM_Expand_Guard"
+				if = {
+					limit = {
+						NOT = {
+							has_country_flag = created_division_demacian_elites
+						}
+					}
+					set_country_flag = created_division_demacian_elites
+					division_template = {
+						name = "Demacian Elites"
+						is_locked = yes
+						force_allow_recruiting = yes
+						
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+							infantry = { x = 4 y = 0 }
+							artillery_brigade = { x = 3 y = 0 }
+							artillery_brigade = { x = 3 y = 1 }
+							
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+						}
+						
+					}
+				}
+				random_owned_state = {
+					prioritize = { 215 }
+					limit = {
+						is_controlled_by = PREV
+					}
+					create_unit = {
+						owner = PREV
+						count = 2
+						allow_spawning_on_enemy_provs = no
+						prioritize_location = 2875
+						division = "name = \"Elite Guard\" division_template = \"Demacian Elites\" start_experience_factor = 0.2 start_equipment_factor = 0.95"
+					}
+				}
+			}
+		}
+		custom_effect_tooltip = DEM_expandGuard
+	}
+}
+
+#Expand The Factories
+shared_focus = {
+	id = DEM_expand_the_factories
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 1
+	y = 1
+	relative_position_id = DEM_additional_training
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+	prerequisite = { focus = DEM_additional_training  }
+	mutually_exclusive = { focus = DEM_expand_the_guard  }
+	available = {
+		any_owned_state = {
+			free_building_slots = {
+				building = arms_factory
+				size > 2
+				include_locked = yes
+			}
+		}
+	}
+	completion_reward = {
+		random_owned_controlled_state = {
+			limit = {
+				free_building_slots = {
+					building = arms_factory
+					size > 2
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = {
+				type = arms_factory
+				level = 3
+				instant_build = yes
+			}
+			set_state_flag = DEM_MRE_state_arms_factory
+		}
+	}
+}
+
+#Petricite On The Seas
+shared_focus = {
+	id = DEM_petricite_on_the_seas
+	icon = GFX_DEM_petricite_on_the_seas-404
+	x = 0
+	y = 1
+	relative_position_id = DEM_a_demacian_military
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+	prerequisite = { focus = DEM_a_demacian_military  }
+	ai_will_do = { factor = 1 }
+	available = {
+		any_controlled_state = {
+			is_coastal = yes
+			free_building_slots = {
+				building = dockyard
+				size > 2
+				include_locked = yes
+			}
+		}
+	}
+	bypass = {
+		any_controlled_state = {
+			is_coastal = yes
+		}
+		all_controlled_state = {
+			OR = {
+				is_coastal = no
+				AND = {
+					is_coastal = yes
+					NOT = {
+						free_building_slots = {
+							building = dockyard
+							size > 2
+							include_locked = yes
+						}
+					}
+				}
+			}
+		}
+	}
+	completion_reward = {
+		random_owned_controlled_state = {
+			limit = {
+				is_coastal = yes
+				free_building_slots = {
+					building = dockyard
+					size > 2
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = {
+				type = dockyard
+				level = 3
+				instant_build = yes
+			}
+			set_state_flag = DEM_petricite_on_the_seas
+		}
+	}
+}
+
+#Naval Modernization
+shared_focus = {
+	id = DEM_naval_modernization
+	icon = GFX_goal_continuous_naval_production
+	x = 0
+	y = 1
+	relative_position_id = DEM_petricite_on_the_seas
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+	prerequisite = { focus = DEM_petricite_on_the_seas  }
+	completion_reward = {
+		navy_experience = 25
+		
+		add_tech_bonus = {
+			bonus = 1
+			uses = 1
+			category = dd_tech
+		}
+		add_tech_bonus = {
+			bonus = 1
+			uses = 1
+			category = ca_tech
+		}
+		
+		
+		
+	}
+}
+
+#Forward Operating Bases
+shared_focus = {
+	id = DEM_forward_operating_bases
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = 0
+	y = 1
+	relative_position_id = DEM_naval_modernization
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+	available = {
+		211 = {
+			is_fully_controlled_by = CONTROLLER
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+		210 = {
+			is_fully_controlled_by = CONTROLLER
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+		227 = {
+			is_fully_controlled_by = CONTROLLER
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+	}
+	prerequisite = { focus = DEM_naval_modernization  }
+	completion_reward = {
+		navy_experience = 25
+		211 = {
+			add_building_construction = {
+				type = naval_base
+				level = 2
+				instant_build = yes
+				province = 7681
+			}
+		}
+		210 = {
+			add_building_construction = {
+				type = naval_base
+				level = 2
+				instant_build = yes
+				province = 7640
+			}
+		}
+		227 = {
+			add_building_construction = {
+				type = naval_base
+				level = 2
+				instant_build = yes
+				province = 2772
+			}
+		}
+		
+	}
+}
+
+#Secure Rijenland
+shared_focus = {
+	id = DEM_secure_rijenland
+	icon = GFX_goal_generic_attack_allies
+	x = 0
+	y = 2
+	relative_position_id = DEM_forward_operating_bases
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_ANNEXATION
+	}
+	prerequisite = { 
+		focus = DEM_expand_the_guard 
+		focus = DEM_expand_the_factories
+	}
+	prerequisite = { 
+		focus = DEM_develop_a_stockpile
+		focus = DEM_develop_an_advantage
+	}
+	available = {
+	}
+	completion_reward = {
+		army_experience = 25
+		
+		navy_experience = 25
+		
+		air_experience = 25
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = RIJ
+		}
+	}
+	bypass = {
+		has_subject = RIJ
+	}
+	will_lead_to_war_with = RIJ
+}
+
+#Tried and Tested
+shared_focus = {
+	id = DEM_tried_and_tested
+	icon = GFX_DEM_tried_and_tested-262024
+	x = 0
+	y = 1
+	relative_position_id = DEM_secure_rijenland
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+	prerequisite = { focus = DEM_secure_rijenland  }
+	completion_reward = {
+		add_ideas = {
+			tried_tested
+		}
+	}
+}
+
+#Raptor Training
+shared_focus = {
+	id = DEM_raptor_training
+	icon = GFX_goal_generic_build_airforce_DEM
+	x = 2
+	y = 1
+	relative_position_id = DEM_a_demacian_military
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+	prerequisite = { focus = DEM_a_demacian_military  }
+	completion_reward = {
+		add_tech_bonus = {
+			bonus = 0.5
+			uses = 1
+			category = light_fighter
+		}
+		
+		
+		random_owned_controlled_state = {
+			limit = {
+				free_building_slots = {
+					building = air_base
+					size > 0
+				}
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = air_base
+				level = 1
+				instant_build = yes
+			}
+			set_state_flag = DEM_MRE_state_air_base
+		}
+		random_owned_controlled_state = {
+			limit = {
+				free_building_slots = {
+					building = air_base
+					size > 0
+				}
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = air_base
+				level = 1
+				instant_build = yes
+			}
+			set_state_flag = DEM_MRE_state_air_base
+		}
+		
+		
+	}
+}
+
+#Silverwing Bonding
+shared_focus = {
+	id = DEM_silverwing_bonding
+	icon = GFX_focus_eng_special_air_service
+	x = 0
+	y = 1
+	relative_position_id = DEM_raptor_training
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+	prerequisite = { focus = DEM_raptor_training  }
+	completion_reward = {
+		air_experience = 25
+		set_technology = { rt_swiftwing_flight = 1 popup = no }
+		add_doctrine_cost_reduction = {
+			cost_reduction = 0.5
+			uses = 2
+			category = air_doctrine
+		}
+		
+	}
+}
+
+#Honor The Trainers
+shared_focus = {
+	id = DEM_honor_the_trainers
+	icon = GFX_DEM_honor_the_trainers-262093
+	x = 0
+	y = 1
+	relative_position_id = DEM_silverwing_bonding
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_MANPOWER
+	}
+	prerequisite = { focus = DEM_silverwing_bonding  }
+	completion_reward = {
+		add_ideas = {
+			honored_trainers1
+		}
+		if = {
+			limit = {
+				has_character = cithria
+			}
+			add_ace = {
+				name = "Lady Cithria"
+				surname = "Cithria"
+				callsign = "Cloudfield"
+				type = fighter_genius
+				is_female = yes
+			}
+		}
+	}
+}
+
+#Develop A Stockpile
+shared_focus = {
+	id = DEM_develop_a_stockpile
+	icon = GFX_focus_usa_escort_fighters
+	x = -1
+	y = 1
+	relative_position_id = DEM_honor_the_trainers
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_MANPOWER
+	}
+	prerequisite = { focus = DEM_honor_the_trainers  }
+	mutually_exclusive = { focus = DEM_develop_an_advantage  }
+	completion_reward = {
+		add_equipment_to_stockpile = {
+			type = rt_swiftwing_1
+			amount = 50
+			producer = ROOT
+		}
+	}
+}
+
+#Develop An Advantage
+shared_focus = {
+	id = DEM_develop_an_advantage
+	icon = GFX_focus_generic_air_defense
+	x = 1
+	y = 1
+	relative_position_id = DEM_honor_the_trainers
+	cost = 8
+	search_filters = {
+		FOCUS_FILTER_MANPOWER
+	}
+	prerequisite = { focus = DEM_honor_the_trainers  }
+	mutually_exclusive = { focus = DEM_develop_a_stockpile  }
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = honored_trainers1
+			add_idea = honored_trainers2
+		}
+	}
+}
+
+
+
+#For All Mages!
+shared_focus = {
+	id = MRE_forallmages
+	icon = GFX_DEM_forallmages-537836
+	x = 19
+	y = 0
+	offset = {
+		x = 7
+		y = 8
+		trigger = {
+			tag = DEM
+		}
+	}
+	cost = 8
+	bypass = {
+		NOT = {
+			original_tag = DEM
+		}
+	}
+	completion_reward = {
+		MRE = {
+			set_cosmetic_tag = MRE_GREAT_MAGE_REBELLION
+			add_ideas = dangerous_wildlife
+			set_country_flag = noFighting
+			set_country_flag = noNewDemons
+			inherit_technology = DEM
+			hidden_effect = {
+				country_event = {
+					id = magerebellion.13
+					days = 156
+				}
+				load_oob = "MRE"
+			}
+		}
+		if = {
+			limit = {
+				DEM = {
+					has_country_flag = experiencedMagesArmy
+				}
+			}
+			MRE = {
+				load_oob = "MRE_Local_Support"
+			}
+		}
+	}
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = unlock_by_event
+			always = no
+		}
+		if = {
+			limit = {
+				tag = DEM
+			}
+			has_completed_focus = DEM_the_question_of_sylas
+		}
+		else = {
+			always = yes
+		}
+	}
+	search_filters = {
+		FOCUS_FILTER_POLITICAL
+	}
+	mutually_exclusive = { focus = DEM_fordemacia  } mutually_exclusive = { focus = DEM_mending_the_rift  }
+}

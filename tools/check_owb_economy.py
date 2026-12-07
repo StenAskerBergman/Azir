@@ -6,6 +6,8 @@ import re
 
 from build_owb_economy import BASE, GAME, HOST, ROOT, SOURCE, WORKSHOP, build
 from check_owb_economy_runtime import check_runtime
+from owb_economy_currencies import check_currencies
+from owb_economy_runeterra_theme import check_theme
 from owb_economy_map import validate_map
 from owb_economy_presentation import _extract_blocks
 from owb_economy_runtime import assignments, read, tokens
@@ -36,6 +38,7 @@ def check(source=SOURCE, host=HOST, base=BASE, preview=None):
     runtime = check_runtime(source, outputs, catalogue=catalogue, base=base,
                             vendor_equipment=presentation["market_equipment_target_ids"])
     validate_map(outputs)
+    currencies = check_currencies(outputs)
     for field in ("missing_source_files", "missing_textures", "external_gfx_references",
                   "missing_market_equipment_target_ids"):
         if presentation.get(field):
@@ -43,6 +46,7 @@ def check(source=SOURCE, host=HOST, base=BASE, preview=None):
     all_text = "\n".join(" ".join(token[0] for token in tokens(raw.decode("utf-8-sig", errors="replace")))
                          for key, raw in outputs.items() if key.endswith((".txt", ".gui", ".gfx", ".yml")))
     layers = (GAME, WORKSHOP / "3032467701", WORKSHOP / "3297129305", host, base)
+    check_theme(outputs, layers, source)
     effective_sound = {}
     for layer in layers:
         for path in (layer / "sound").glob("*.asset"):
@@ -94,7 +98,7 @@ def check(source=SOURCE, host=HOST, base=BASE, preview=None):
             if stack:
                 raise ValueError(f"Unclosed script block: {relative}")
     print(f"PASS: {len(outputs)} regenerated files, {runtime[0]} runtime scripts, {runtime[1]} registrations, "
-          f"{len(names)} private art/font bindings, {len(report['policy_modifiers'])} host money policies.")
+          f"{len(names)} private art/font bindings, {len(report['policy_modifiers'])} host money policies, {currencies} Runeterra currencies.")
     print(f"PASS: {len(referenced & source_functions.keys())} referenced source localization functions resolve; "
           f"{len(presentation['market_equipment_target_ids'])} market equipment targets resolve.")
 

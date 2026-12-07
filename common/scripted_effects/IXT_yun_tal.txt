@@ -1,237 +1,1005 @@
+#################################################################
+# IXTAL VIBRATIONAL PARANOIA & QIYANA CONSPIRACY EFFECTS
+#################################################################
+
+# Legacy delta caller compatibility (Piltover / Zaun / Tikras / Focuses)
 IXT_change_vigilance = {
-    if = {
-        limit = { IXT_yun_tal_active = yes }
-        add_to_variable = { IXT_vigilance = IXT_vigilance_delta }
-        clamp_variable = { var = IXT_vigilance min = 0 max = 100 }
-    }
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = IXT_paranoia_system_active_flag
+				IXT_yun_tal_active = yes
+			}
+		}
+		add_to_variable = { IXT_paranoia = IXT_vigilance_delta }
+		IXT_paranoia_clamp_and_update_ui_effect = yes
+	}
 }
 
 IXT_access_granted = {
-    set_temp_variable = { IXT_vigilance_delta = 10 }
-    IXT_change_vigilance = yes
+	set_temp_variable = { IXT_vigilance_delta = 10 }
+	IXT_change_vigilance = yes
 }
 
 IXT_access_refused = {
-    set_temp_variable = { IXT_vigilance_delta = 5 }
-    IXT_change_vigilance = yes
+	set_temp_variable = { IXT_vigilance_delta = 5 }
+	IXT_change_vigilance = yes
 }
 
 IXT_tikras_withdrawal = {
-    if = {
-        limit = { IXT_yun_tal_active = yes }
-        set_temp_variable = { IXT_vigilance_delta = -4 }
-        IXT_tikras_record = yes
-        set_country_flag = IXT_tikras_withdrawn
-    }
+	if = {
+		limit = { IXT_yun_tal_active = yes }
+		set_temp_variable = { IXT_vigilance_delta = -5 }
+		IXT_tikras_record = yes
+		set_country_flag = IXT_tikras_withdrawn
+	}
 }
 
 IXT_tikras_compensation = {
-    if = {
-        limit = { IXT_yun_tal_active = yes }
-        set_temp_variable = { IXT_vigilance_delta = -8 }
-        IXT_tikras_record = yes
-        set_country_flag = IXT_tikras_compensated
-    }
+	if = {
+		limit = { IXT_yun_tal_active = yes }
+		set_temp_variable = { IXT_vigilance_delta = -10 }
+		IXT_tikras_record = yes
+		set_country_flag = IXT_tikras_compensated
+	}
 }
 
 IXT_tikras_bypass = {
-    if = {
-        limit = { IXT_yun_tal_active = yes }
-        set_temp_variable = { IXT_vigilance_delta = 12 }
-        IXT_tikras_record = yes
-        set_country_flag = IXT_tikras_bypassed
-    }
+	if = {
+		limit = { IXT_yun_tal_active = yes }
+		set_temp_variable = { IXT_vigilance_delta = 15 }
+		IXT_tikras_record = yes
+		set_country_flag = IXT_tikras_bypassed
+	}
 }
 
 IXT_tikras_reprisal = {
-    if = {
-        limit = { IXT_yun_tal_active = yes }
-        set_temp_variable = { IXT_vigilance_delta = 25 }
-        IXT_tikras_record = yes
-        set_country_flag = IXT_tikras_razed
-    }
+	if = {
+		limit = { IXT_yun_tal_active = yes }
+		set_temp_variable = { IXT_vigilance_delta = 25 }
+		IXT_tikras_record = yes
+		set_country_flag = IXT_tikras_razed
+	}
 }
 
 IXT_tikras_record = {
-    clr_country_flag = IXT_tikras_withdrawn
-    clr_country_flag = IXT_tikras_compensated
-    clr_country_flag = IXT_tikras_bypassed
-    clr_country_flag = IXT_tikras_razed
-    set_country_flag = IXT_tikras_report_ready
-    IXT_change_vigilance = yes
+	clr_country_flag = IXT_tikras_withdrawn
+	clr_country_flag = IXT_tikras_compensated
+	clr_country_flag = IXT_tikras_bypassed
+	clr_country_flag = IXT_tikras_razed
+	set_country_flag = IXT_tikras_report_ready
+	IXT_change_vigilance = yes
 }
+
+### PARANOIA STEP EFFECTS ###
+
+IXT_paranoia_very_low_increase_effect = {
+	if = {
+		limit = { has_country_flag = IXT_paranoia_system_active_flag }
+		custom_effect_tooltip = IXT_paranoia_very_low_increase_effect_tt
+		add_to_variable = { IXT_paranoia = IXT_paranoia_very_low_increase }
+		IXT_paranoia_clamp_and_update_ui_effect = yes
+	}
+}
+
+IXT_paranoia_low_increase_effect = {
+	if = {
+		limit = { has_country_flag = IXT_paranoia_system_active_flag }
+		custom_effect_tooltip = IXT_paranoia_low_increase_effect_tt
+		add_to_variable = { IXT_paranoia = IXT_paranoia_low_increase }
+		IXT_paranoia_clamp_and_update_ui_effect = yes
+	}
+}
+
+IXT_paranoia_medium_increase_effect = {
+	if = {
+		limit = { has_country_flag = IXT_paranoia_system_active_flag }
+		custom_effect_tooltip = IXT_paranoia_medium_increase_effect_tt
+		add_to_variable = { IXT_paranoia = IXT_paranoia_medium_increase }
+		IXT_paranoia_clamp_and_update_ui_effect = yes
+	}
+}
+
+IXT_paranoia_high_increase_effect = {
+	if = {
+		limit = { has_country_flag = IXT_paranoia_system_active_flag }
+		custom_effect_tooltip = IXT_paranoia_high_increase_effect_tt
+		add_to_variable = { IXT_paranoia = IXT_paranoia_high_increase }
+		IXT_paranoia_clamp_and_update_ui_effect = yes
+	}
+}
+
+IXT_paranoia_very_high_increase_effect = {
+	if = {
+		limit = { has_country_flag = IXT_paranoia_system_active_flag }
+		custom_effect_tooltip = IXT_paranoia_very_high_increase_effect_tt
+		add_to_variable = { IXT_paranoia = IXT_paranoia_very_high_increase }
+		IXT_paranoia_clamp_and_update_ui_effect = yes
+	}
+}
+
+IXT_paranoia_low_decrease_effect = {
+	if = {
+		limit = { has_country_flag = IXT_paranoia_system_active_flag }
+		custom_effect_tooltip = IXT_paranoia_low_decrease_effect_tt
+		add_to_variable = { IXT_paranoia = IXT_paranoia_low_decrease }
+		IXT_paranoia_clamp_and_update_ui_effect = yes
+	}
+}
+
+IXT_paranoia_medium_decrease_effect = {
+	if = {
+		limit = { has_country_flag = IXT_paranoia_system_active_flag }
+		custom_effect_tooltip = IXT_paranoia_medium_decrease_effect_tt
+		add_to_variable = { IXT_paranoia = IXT_paranoia_medium_decrease }
+		IXT_paranoia_clamp_and_update_ui_effect = yes
+	}
+}
+
+IXT_paranoia_high_decrease_effect = {
+	if = {
+		limit = { has_country_flag = IXT_paranoia_system_active_flag }
+		custom_effect_tooltip = IXT_paranoia_high_decrease_effect_tt
+		add_to_variable = { IXT_paranoia = IXT_paranoia_high_decrease }
+		IXT_paranoia_clamp_and_update_ui_effect = yes
+	}
+}
+
+IXT_paranoia_very_high_decrease_effect = {
+	if = {
+		limit = { has_country_flag = IXT_paranoia_system_active_flag }
+		custom_effect_tooltip = IXT_paranoia_very_high_decrease_effect_tt
+		add_to_variable = { IXT_paranoia = IXT_paranoia_very_high_decrease }
+		IXT_paranoia_clamp_and_update_ui_effect = yes
+	}
+}
+
+IXT_recalculate_weekly_paranoia_modifiers_effect = {
+	if = {
+		limit = { has_country_flag = IXT_paranoia_system_active_flag }
+		set_temp_variable = { IXT_weekly_mod_sum = 0 }
+		if = {
+			limit = { has_country_leader_with_trait = IXT_skarner_vibrational_paranoia }
+			add_to_temp_variable = { IXT_weekly_mod_sum = 1 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_country_leader_with_trait = IXT_skarner_vibrational_paranoia_advanced
+					has_country_leader_with_trait = IXT_skarner_authority_undermined
+				}
+			}
+			add_to_temp_variable = { IXT_weekly_mod_sum = 2 }
+		}
+		if = {
+			limit = {
+				has_idea = IXT_warden_xolotl
+				IXT_warden_xolotl = { has_trait = IXT_chief_warden_xolotl }
+			}
+			add_to_temp_variable = { IXT_weekly_mod_sum = 1 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					AND = {
+						has_idea = IXT_warden_tezcatl
+						IXT_warden_tezcatl = { has_trait = IXT_chief_warden_tezcatl }
+					}
+					AND = {
+						has_idea = IXT_warden_necalli
+						IXT_warden_necalli = { has_trait = IXT_chief_warden_necalli }
+					}
+				}
+			}
+			add_to_temp_variable = { IXT_weekly_mod_sum = 2 }
+		}
+		set_variable = { IXT_paranoia_weekly_modifiers_amount = IXT_weekly_mod_sum }
+		set_variable = { IXT_paranoia_weekly_modifier_ui = IXT_paranoia_modifier_increase }
+		multiply_variable = { IXT_paranoia_weekly_modifier_ui = IXT_paranoia_weekly_modifiers_amount }
+	}
+	else = {
+		set_variable = { IXT_paranoia_weekly_modifiers_amount = 0 }
+		set_variable = { IXT_paranoia_weekly_modifier_ui = 0 }
+	}
+}
+
+IXT_paranoia_modifier_increase_effect = {
+	IXT_recalculate_weekly_paranoia_modifiers_effect = yes
+	set_temp_variable = { IXT_paranoia_total_weekly_modifier_increase = IXT_paranoia_modifier_increase }
+	multiply_temp_variable = { IXT_paranoia_total_weekly_modifier_increase = IXT_paranoia_weekly_modifiers_amount }
+	add_to_variable = { IXT_paranoia = IXT_paranoia_total_weekly_modifier_increase }
+	IXT_paranoia_clamp_and_update_ui_effect = yes
+}
+
+IXT_paranoia_clamp_and_update_ui_effect = {
+	clamp_variable = {
+		var = IXT_paranoia
+		min = 0
+		max = 100
+	}
+	set_variable = { IXT_vigilance = IXT_paranoia }
+	IXT_recalculate_weekly_paranoia_modifiers_effect = yes
+	IXT_update_ui_effect = yes
+}
+
+IXT_update_ui_effect = {
+	if = {
+		limit = { check_variable = { IXT_paranoia = 0 } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 5 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 2 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 10 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 3 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 15 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 4 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 20 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 5 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 25 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 6 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 30 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 7 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 35 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 8 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 40 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 9 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 45 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 10 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 50 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 11 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 55 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 12 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 60 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 13 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 65 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 14 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 70 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 15 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 75 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 16 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 80 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 17 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 85 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 18 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 90 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 19 }
+	}
+	else_if = {
+		limit = { check_variable = { IXT_paranoia = 95 compare = less_than_or_equals } }
+		set_variable = { IXT_paranoia_main_paranoiameter = 20 }
+	}
+	else = {
+		set_variable = { IXT_paranoia_main_paranoiameter = 21 }
+	}
+}
+
+### INITIATE & REMOVE PARANOIA ###
+
+IXT_initiate_paranoia_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = IXT_paranoia_system_active_flag } }
+		set_country_flag = IXT_paranoia_system_active_flag
+		set_country_flag = IXT_paranoia_modifier_active_flag
+		clr_country_flag = IXT_last_purge_flag
+		set_country_flag = IXT_last_purge_flag
+
+		if = {
+			limit = {
+				has_country_leader = { character = IXT_skarner ruling_only = yes }
+				NOT = { has_country_leader_with_trait = IXT_skarner_vibrational_paranoia }
+				NOT = { has_country_leader_with_trait = IXT_skarner_vibrational_paranoia_advanced }
+			}
+			add_country_leader_trait = IXT_skarner_vibrational_paranoia
+		}
+
+		hidden_effect = {
+			if = {
+				limit = { has_character = IXT_warden_xolotl }
+				remove_trait = { character = IXT_warden_xolotl slot = political_advisor trait = IXT_chief_warden_xolotl_initial }
+				add_trait = { character = IXT_warden_xolotl slot = political_advisor trait = IXT_chief_warden_xolotl }
+			}
+			if = {
+				limit = { has_character = IXT_warden_tezcatl }
+				remove_trait = { character = IXT_warden_tezcatl slot = political_advisor trait = IXT_chief_warden_tezcatl_initial }
+				add_trait = { character = IXT_warden_tezcatl slot = political_advisor trait = IXT_chief_warden_tezcatl }
+			}
+			if = {
+				limit = { has_character = IXT_warden_necalli }
+				remove_trait = { character = IXT_warden_necalli slot = political_advisor trait = IXT_chief_warden_necalli_initial }
+				add_trait = { character = IXT_warden_necalli slot = political_advisor trait = IXT_chief_warden_necalli }
+			}
+		}
+
+		IXT_paranoia_clamp_and_update_ui_effect = yes
+	}
+}
+
+IXT_remove_paranoia_effect = {
+	custom_effect_tooltip = IXT_remove_paranoia_system_tt
+	clr_country_flag = IXT_paranoia_system_active_flag
+	clr_country_flag = IXT_paranoia_modifier_active_flag
+	clr_country_flag = IXT_vigilance_active
+	set_variable = { IXT_paranoia = 0 }
+	set_variable = { IXT_paranoia_modifier_increase = 0 }
+
+	if = {
+		limit = { has_country_leader_with_trait = IXT_skarner_vibrational_paranoia_advanced }
+		remove_country_leader_trait = IXT_skarner_vibrational_paranoia_advanced
+	}
+	if = {
+		limit = { has_country_leader_with_trait = IXT_skarner_vibrational_paranoia }
+		remove_country_leader_trait = IXT_skarner_vibrational_paranoia
+	}
+	if = {
+		limit = { has_country_leader_with_trait = IXT_skarner_authority_undermined }
+		remove_country_leader_trait = IXT_skarner_authority_undermined
+	}
+
+	hidden_effect = {
+		if = {
+			limit = { has_character = IXT_warden_xolotl }
+			if = {
+				limit = { IXT_warden_xolotl = { has_trait = IXT_chief_warden_xolotl_initial } }
+				remove_trait = { character = IXT_warden_xolotl slot = political_advisor trait = IXT_chief_warden_xolotl_initial }
+			}
+			else_if = {
+				limit = { IXT_warden_xolotl = { has_trait = IXT_chief_warden_xolotl } }
+				remove_trait = { character = IXT_warden_xolotl slot = political_advisor trait = IXT_chief_warden_xolotl }
+			}
+			add_trait = { character = IXT_warden_xolotl slot = political_advisor trait = IXT_chief_warden_xolotl_no_paranoia }
+			set_can_be_fired_in_advisor_role = { character = IXT_warden_xolotl value = yes }
+		}
+		if = {
+			limit = { has_character = IXT_warden_tezcatl }
+			if = {
+				limit = { IXT_warden_tezcatl = { has_trait = IXT_chief_warden_tezcatl_initial } }
+				remove_trait = { character = IXT_warden_tezcatl slot = political_advisor trait = IXT_chief_warden_tezcatl_initial }
+			}
+			else_if = {
+				limit = { IXT_warden_tezcatl = { has_trait = IXT_chief_warden_tezcatl } }
+				remove_trait = { character = IXT_warden_tezcatl slot = political_advisor trait = IXT_chief_warden_tezcatl }
+			}
+			add_trait = { character = IXT_warden_tezcatl slot = political_advisor trait = IXT_chief_warden_tezcatl_no_paranoia }
+			set_can_be_fired_in_advisor_role = { character = IXT_warden_tezcatl value = yes }
+		}
+		if = {
+			limit = { has_character = IXT_warden_necalli }
+			if = {
+				limit = { IXT_warden_necalli = { has_trait = IXT_chief_warden_necalli_initial } }
+				remove_trait = { character = IXT_warden_necalli slot = political_advisor trait = IXT_chief_warden_necalli_initial }
+			}
+			else_if = {
+				limit = { IXT_warden_necalli = { has_trait = IXT_chief_warden_necalli } }
+				remove_trait = { character = IXT_warden_necalli slot = political_advisor trait = IXT_chief_warden_necalli }
+			}
+			add_trait = { character = IXT_warden_necalli slot = political_advisor trait = IXT_chief_warden_necalli_no_paranoia }
+			set_can_be_fired_in_advisor_role = { character = IXT_warden_necalli value = yes }
+		}
+	}
+
+	IXT_paranoia_clamp_and_update_ui_effect = yes
+}
+
+### PURGE COUNTERS, PORTRAIT PINS & DAUNTED COMMANDERS ###
+
+IXT_paranoia_increase_purge_counter_regular = {
+	add_to_variable = { IXT_regular_purge_counter = 1 }
+	add_to_variable = { IXT_total_purge_counter = 1 }
+}
+
+IXT_paranoia_increase_purge_counter_great = {
+	add_to_variable = { IXT_great_purge_counter = 1 }
+	add_to_variable = { IXT_total_purge_counter = 1 }
+}
+
+IXT_reset_purge_cooldown_flag = {
+	clr_country_flag = IXT_last_purge_flag
+	set_country_flag = IXT_last_purge_flag
+}
+
+IXT_purge_character_effect = {
+	set_character_flag = IXT_character_purged_flag
+	PREV = { retire_character = PREV }
+}
+
+IXT_clean_purge_targets_effect = {
+	hidden_effect = {
+		every_character = {
+			limit = { has_character_flag = IXT_targeted_for_purge_flag }
+			clr_character_flag = IXT_targeted_for_purge_flag
+		}
+	}
+}
+
+IXT_paranoia_update_portraits_ui = {
+	if = {
+		limit = {
+			NOT = { has_character = IXT_mivasim }
+			check_variable = { IXT.IXT_paranoia_photo_mivasim = 8 compare = not_equals }
+		}
+		set_variable = { IXT.IXT_paranoia_photo_mivasim = 8 }
+		set_country_flag = IXT_added_purged_portrait_flag
+	}
+	if = {
+		limit = {
+			NOT = { has_character = IXT_aliay_qunlan }
+			check_variable = { IXT.IXT_paranoia_photo_aliay = 9 compare = not_equals }
+		}
+		set_variable = { IXT.IXT_paranoia_photo_aliay = 9 }
+		set_country_flag = IXT_added_purged_portrait_flag
+	}
+	if = {
+		limit = {
+			NOT = { has_character = IXT_inessa }
+			check_variable = { IXT.IXT_paranoia_photo_inessa = 10 compare = not_equals }
+		}
+		set_variable = { IXT.IXT_paranoia_photo_inessa = 10 }
+		set_country_flag = IXT_added_purged_portrait_flag
+	}
+	if = {
+		limit = {
+			NOT = { has_character = IXT_qiyana }
+			check_variable = { IXT.IXT_paranoia_photo_qiyana = 11 compare = not_equals }
+		}
+		set_variable = { IXT.IXT_paranoia_photo_qiyana = 11 }
+		set_country_flag = IXT_added_purged_portrait_flag
+	}
+	if = {
+		limit = {
+			NOT = { has_character = IXT_mara }
+			check_variable = { IXT.IXT_paranoia_photo_mara = 12 compare = not_equals }
+		}
+		set_variable = { IXT.IXT_paranoia_photo_mara = 12 }
+		set_country_flag = IXT_added_purged_portrait_flag
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = IXT_added_purged_portrait_flag }
+			check_variable = { IXT_paranoia_portrait_index = 12 compare = less_than_or_equals }
+		}
+		set_temp_variable = { IXT_generic_portrait_frame = IXT_paranoia_portrait_index }
+		if = {
+			limit = { check_variable = { IXT_paranoia_portrait_index = 6 compare = greater_than } }
+			subtract_from_temp_variable = { IXT_generic_portrait_frame = 6 }
+		}
+		add_to_temp_variable = { IXT_generic_portrait_frame = 1 }
+		set_variable = { IXT_paranoia_generic_portraits_array^IXT_paranoia_portrait_index = IXT_generic_portrait_frame }
+		add_to_variable = { IXT_paranoia_portrait_index = 1 }
+	}
+	clr_country_flag = IXT_added_purged_portrait_flag
+}
+
+IXT_paranoia_daunt_generals_effect = {
+	set_temp_variable = { temp_targets_index = 0 }
+	while_loop_effect = {
+		limit = {
+			check_variable = { temp_targets_index = 3 compare = less_than }
+			any_army_leader = {
+				NOT = { is_character = IXT_skarner }
+				NOT = { is_character = IXT_qiyana }
+				NOT = { has_character_flag = IXT_targeted_for_purge_flag }
+				NOT = { has_trait = trait_IXT_cowed_by_skarner }
+			}
+		}
+		random_army_leader = {
+			limit = {
+				NOT = { is_character = IXT_skarner }
+				NOT = { is_character = IXT_qiyana }
+				NOT = { has_character_flag = IXT_targeted_for_purge_flag }
+				NOT = { has_trait = trait_IXT_cowed_by_skarner }
+			}
+			add_unit_leader_trait = trait_IXT_cowed_by_skarner
+		}
+		add_to_temp_variable = { temp_targets_index = 1 }
+	}
+	custom_effect_tooltip = IXT_daunt_generals_tt
+}
+
+IXT_paranoia_daunt_generals_minor_effect = {
+	if = {
+		limit = {
+			any_army_leader = {
+				NOT = { is_character = IXT_skarner }
+				NOT = { is_character = IXT_qiyana }
+				NOT = { has_character_flag = IXT_targeted_for_purge_flag }
+				NOT = { has_trait = trait_IXT_cowed_by_skarner }
+			}
+		}
+		random_army_leader = {
+			limit = {
+				NOT = { is_character = IXT_skarner }
+				NOT = { is_character = IXT_qiyana }
+				NOT = { has_character_flag = IXT_targeted_for_purge_flag }
+				NOT = { has_trait = trait_IXT_cowed_by_skarner }
+			}
+			add_unit_leader_trait = trait_IXT_cowed_by_skarner
+		}
+		custom_effect_tooltip = IXT_daunt_generals_minor_tt
+	}
+}
+
+### QIYANA IMPERIAL CONSPIRACY SUPPORT EFFECTS ###
+
+IXT_sync_army_support_pct = {
+	clamp_variable = { var = IXT_qiyana_army_support min = 0.15 max = 0.75 }
+	set_variable = { IXT_qiyana_army_support_pct = IXT_qiyana_army_support }
+	multiply_variable = { IXT_qiyana_army_support_pct = 100 }
+	round_variable = IXT_qiyana_army_support_pct
+	set_variable = { IXT_skarner_army_support_pct = 100 }
+	subtract_from_variable = { IXT_skarner_army_support_pct = IXT_qiyana_army_support_pct }
+}
+
+IXT_increase_qiyana_army_support_small = {
+	add_to_variable = { IXT_qiyana_army_support = 0.08 }
+	IXT_sync_army_support_pct = yes
+	custom_effect_tooltip = IXT_qiyana_army_support_up_small_tt
+}
+
+IXT_increase_qiyana_army_support_large = {
+	add_to_variable = { IXT_qiyana_army_support = 0.15 }
+	IXT_sync_army_support_pct = yes
+	custom_effect_tooltip = IXT_qiyana_army_support_up_large_tt
+}
+
+IXT_decrease_qiyana_army_support = {
+	subtract_from_variable = { IXT_qiyana_army_support = 0.08 }
+	IXT_sync_army_support_pct = yes
+	custom_effect_tooltip = IXT_qiyana_army_support_down_tt
+}
+
+### PHASE 2 & 3 — REGULAR & GREAT PURGE SELECTORS ###
+
+IXT_manage_a_regular_purge_effect = {
+	random_list = {
+		30 = { # YUN TAL MAGISTRACY
+			modifier = {
+				factor = 0.2
+				check_variable = { IXT_last_regular_purge_area = 1 }
+			}
+			modifier = {
+				factor = 0
+				NOT = {
+					any_character = {
+						is_character_slot = political_advisor
+						IXT_character_can_be_purged = yes
+					}
+				}
+				has_idea = IXT_hollowed_yun_tal_magistracy
+				has_idea = IXT_warden_necalli
+			}
+			IXT_pick_regular_purge_administration_type_effect = yes
+		}
+		30 = { # ELEMENTAL HOST & WARDENS
+			modifier = {
+				factor = 0.2
+				check_variable = { IXT_last_regular_purge_area = 2 }
+			}
+			modifier = {
+				factor = 0
+				NOT = {
+					any_character = {
+						OR = {
+							is_army_leader = yes
+							has_army_ledger = yes
+						}
+						IXT_unit_leader_can_be_purged = yes
+					}
+				}
+				has_idea = IXT_unorthodox_axiomata_banned_army
+				has_idea = IXT_canopy_drills_curtailed
+			}
+			IXT_pick_regular_purge_army_type_effect = yes
+		}
+		20 = { # SERPENTINE FLOTILLAS
+			modifier = {
+				factor = 0.2
+				check_variable = { IXT_last_regular_purge_area = 3 }
+			}
+			modifier = {
+				factor = 0
+				has_idea = IXT_serpentine_flotilla_purged
+			}
+			IXT_pick_regular_purge_navy_type_effect = yes
+		}
+		20 = { # ARCOLOGY WORKSHOPS
+			modifier = {
+				factor = 0.2
+				check_variable = { IXT_last_regular_purge_area = 4 }
+			}
+			IXT_pick_regular_purge_workshops_type_effect = yes
+		}
+	}
+}
+
+IXT_manage_a_great_purge_effect = {
+	random_list = {
+		35 = { # GREAT TRIBUNAL BEFORE THE VIDALION
+			modifier = {
+				factor = 0.1
+				check_variable = { IXT_last_great_purge_area = 1 }
+			}
+			modifier = {
+				factor = 0
+				NOT = {
+					any_character = {
+						is_character_slot = political_advisor
+						IXT_character_can_be_purged = yes
+					}
+				}
+			}
+			IXT_pick_great_purge_administration_type_effect = yes
+		}
+		35 = { # GREAT PURGE OF THE ELEMENTAL HOST
+			modifier = {
+				factor = 0.1
+				check_variable = { IXT_last_great_purge_area = 2 }
+			}
+			modifier = {
+				factor = 0
+				has_idea = IXT_purged_initiate_elementalists_3
+				NOT = {
+					any_character = {
+						OR = {
+							is_army_leader = yes
+							has_army_ledger = yes
+						}
+						IXT_unit_leader_can_be_purged = yes
+					}
+				}
+			}
+			IXT_pick_great_purge_army_type_effect = yes
+		}
+		15 = { # COASTAL & FLOTILLA GREAT PURGE
+			modifier = {
+				factor = 0
+				has_country_flag = IXT_great_flotilla_purge_done
+			}
+			IXT_pick_great_purge_navy_type_effect = yes
+		}
+		15 = { # SEAL ARCOLOGY WORKSHOPS
+			modifier = {
+				factor = 0
+				has_idea = IXT_sealed_arcology_workshops_2
+			}
+			IXT_pick_great_purge_workshops_type_effect = yes
+		}
+	}
+}
+
+IXT_pick_regular_purge_administration_type_effect = {
+	set_variable = { IXT_last_regular_purge_area = 1 }
+	IXT_reset_purge_cooldown_flag = yes
+	random_list = {
+		40 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					any_character = {
+						is_character_slot = political_advisor
+						IXT_character_can_be_purged = yes
+					}
+				}
+			}
+			hidden_effect = {
+				random_character = {
+					limit = {
+						is_character_slot = political_advisor
+						IXT_character_can_be_purged = yes
+					}
+					set_character_flag = IXT_targeted_for_purge_flag
+					ROOT = { set_variable = { IXT_purged_character_for_loc = PREV } }
+				}
+			}
+			country_event = { id = IXT_yun_tal.21 }
+		}
+		35 = {
+			modifier = {
+				factor = 0
+				has_idea = IXT_hollowed_yun_tal_magistracy
+			}
+			country_event = { id = IXT_yun_tal.22 }
+		}
+		25 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_idea = IXT_warden_necalli
+					IXT_is_qiyana_opposition = yes
+				}
+			}
+			country_event = { id = IXT_yun_tal.23 }
+		}
+	}
+}
+
+IXT_pick_regular_purge_army_type_effect = {
+	set_variable = { IXT_last_regular_purge_area = 2 }
+	IXT_reset_purge_cooldown_flag = yes
+	random_list = {
+		35 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					any_character = {
+						OR = {
+							is_army_leader = yes
+							has_army_ledger = yes
+						}
+						IXT_unit_leader_can_be_purged = yes
+					}
+				}
+			}
+			hidden_effect = {
+				random_character = {
+					limit = {
+						OR = {
+							is_army_leader = yes
+							has_army_ledger = yes
+						}
+						IXT_unit_leader_can_be_purged = yes
+					}
+					set_character_flag = IXT_targeted_for_purge_flag
+					ROOT = { set_variable = { IXT_purged_character_for_loc = PREV } }
+				}
+			}
+			country_event = { id = IXT_yun_tal.31 }
+		}
+		35 = {
+			modifier = {
+				factor = 0
+				has_idea = IXT_unorthodox_axiomata_banned_army
+			}
+			country_event = { id = IXT_yun_tal.32 }
+		}
+		30 = {
+			modifier = {
+				factor = 0
+				has_idea = IXT_canopy_drills_curtailed
+			}
+			country_event = { id = IXT_yun_tal.33 }
+		}
+	}
+}
+
+IXT_pick_regular_purge_navy_type_effect = {
+	set_variable = { IXT_last_regular_purge_area = 3 }
+	IXT_reset_purge_cooldown_flag = yes
+	country_event = { id = IXT_yun_tal.41 }
+}
+
+IXT_pick_regular_purge_workshops_type_effect = {
+	set_variable = { IXT_last_regular_purge_area = 4 }
+	IXT_reset_purge_cooldown_flag = yes
+	country_event = { id = IXT_yun_tal.51 }
+}
+
+IXT_pick_great_purge_administration_type_effect = {
+	set_variable = { IXT_last_great_purge_area = 1 }
+	IXT_reset_purge_cooldown_flag = yes
+	hidden_effect = {
+		set_temp_variable = { IXT_trial_targets_picked = 0 }
+		while_loop_effect = {
+			limit = {
+				check_variable = { IXT_trial_targets_picked = 2 compare = less_than }
+				any_character = {
+					is_character_slot = political_advisor
+					IXT_character_can_be_purged = yes
+					NOT = { has_character_flag = IXT_targeted_for_purge_flag }
+				}
+			}
+			random_character = {
+				limit = {
+					is_character_slot = political_advisor
+					IXT_character_can_be_purged = yes
+					NOT = { has_character_flag = IXT_targeted_for_purge_flag }
+				}
+				set_character_flag = IXT_targeted_for_purge_flag
+			}
+			add_to_temp_variable = { IXT_trial_targets_picked = 1 }
+		}
+	}
+	country_event = { id = IXT_yun_tal.29 }
+}
+
+IXT_pick_great_purge_army_type_effect = {
+	set_variable = { IXT_last_great_purge_area = 2 }
+	IXT_reset_purge_cooldown_flag = yes
+	random_list = {
+		60 = {
+			modifier = {
+				factor = 0
+				has_idea = IXT_purged_initiate_elementalists_3
+			}
+			country_event = { id = IXT_yun_tal.38 }
+		}
+		40 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					any_character = {
+						OR = {
+							is_army_leader = yes
+							has_army_ledger = yes
+						}
+						IXT_unit_leader_can_be_purged = yes
+					}
+				}
+			}
+			hidden_effect = {
+				set_temp_variable = { IXT_army_targets_picked = 0 }
+				while_loop_effect = {
+					limit = {
+						check_variable = { IXT_army_targets_picked = 2 compare = less_than }
+						any_character = {
+							OR = {
+								is_army_leader = yes
+								has_army_ledger = yes
+							}
+							IXT_unit_leader_can_be_purged = yes
+							NOT = { has_character_flag = IXT_targeted_for_purge_flag }
+						}
+					}
+					random_character = {
+						limit = {
+							OR = {
+								is_army_leader = yes
+								has_army_ledger = yes
+							}
+							IXT_unit_leader_can_be_purged = yes
+							NOT = { has_character_flag = IXT_targeted_for_purge_flag }
+						}
+						set_character_flag = IXT_targeted_for_purge_flag
+					}
+					add_to_temp_variable = { IXT_army_targets_picked = 1 }
+				}
+			}
+			country_event = { id = IXT_yun_tal.39 }
+		}
+	}
+}
+
+IXT_pick_great_purge_navy_type_effect = {
+	set_variable = { IXT_last_great_purge_area = 3 }
+	IXT_reset_purge_cooldown_flag = yes
+	country_event = { id = IXT_yun_tal.48 }
+}
+
+IXT_pick_great_purge_workshops_type_effect = {
+	set_variable = { IXT_last_great_purge_area = 4 }
+	IXT_reset_purge_cooldown_flag = yes
+	country_event = { id = IXT_yun_tal.58 }
+}
+
+### ROUTE ENDPOINTS & DIPLOMACY HELPERS ###
 
 IXT_close_inner_routes_effect = {
-    set_country_flag = IXT_gate_closed
-    set_country_flag = IXT_wardens_mandate
-    IXT_close_city_access = yes
-}
-
-IXT_enforce_crackdown = {
-    set_country_flag = IXT_crackdown_enforced
-    add_political_power = -25
-    add_stability = -0.06
-    add_ideas = IXT_restricted_council
-    IXT_close_inner_routes_effect = yes
-    set_temp_variable = { IXT_vigilance_delta = -10 }
-    IXT_change_vigilance = yes
-    country_event = { id = IXT_yun_tal.2 }
-    if = {
-        limit = { IXT_can_hold_final_hearing = yes }
-        IXT_close_final_hearing = yes
-    }
-}
-
-IXT_open_challenge = {
-    if = {
-        limit = { IXT_petitions_available = yes has_country_flag = IXT_prefectural_backing }
-        set_country_flag = IXT_challenge_pending
-        clr_country_flag = IXT_challenge_withdrawn
-        clr_country_flag = IXT_accord_rejected
-        country_event = { id = IXT_yun_tal.3 }
-        activate_mission = IXT_final_hearing
-    }
-}
-
-IXT_cancel_challenge = {
-    clr_country_flag = IXT_challenge_pending
-    clr_country_flag = IXT_split_offer
-    IXT_end_accord_vote = yes
-}
-
-IXT_end_accord_vote = {
-    clr_country_flag = IXT_guardian_signed
-    clr_country_flag = IXT_accord_vote_pending
-}
-
-IXT_present_accord = {
-    if = {
-        limit = { IXT_can_present_accord = yes }
-        set_country_flag = IXT_accord_vote_pending
-        country_event = { id = IXT_yun_tal.4 }
-    }
-}
-
-IXT_reject_accord = {
-    if = {
-        limit = {
-            IXT_can_hold_final_hearing = yes
-            has_country_flag = IXT_accord_vote_pending
-        }
-        set_country_flag = IXT_accord_rejected
-    }
-    IXT_end_accord_vote = yes
-}
-
-IXT_withdraw_qiyana = {
-    IXT_cancel_challenge = yes
-    clr_country_flag = IXT_prefectural_backing
-    set_country_flag = IXT_challenge_withdrawn
-    set_temp_variable = { IXT_vigilance_delta = -10 }
-    IXT_change_vigilance = yes
-    if = {
-        limit = { has_active_mission = IXT_final_hearing }
-        remove_mission = IXT_final_hearing
-    }
-}
-
-IXT_close_final_hearing = {
-    if = {
-        limit = { IXT_can_hold_final_hearing = yes }
-        if = {
-            limit = { IXT_can_split = yes }
-            set_country_flag = IXT_split_offer
-            IXT_end_accord_vote = yes
-            if = {
-                limit = { has_active_mission = IXT_final_hearing }
-                remove_mission = IXT_final_hearing
-            }
-            country_event = { id = IXT_yun_tal.6 }
-        }
-        else = {
-            IXT_withdraw_qiyana = yes
-            country_event = { id = IXT_yun_tal.7 }
-        }
-    }
+	set_country_flag = IXT_gate_closed
+	set_country_flag = IXT_wardens_mandate
+	IXT_close_city_access = yes
 }
 
 IXT_finish_crisis = {
-    set_country_flag = IXT_crisis_resolved
-    clr_country_flag = IXT_vigilance_active
-    clr_country_flag = IXT_war_active
-    clr_country_flag = IXT_prefectural_backing
-    clr_country_flag = IXT_petitions_open
-    IXT_cancel_challenge = yes
-    remove_ideas = IXT_restricted_council
-    remove_ideas = IXT_warden_defence
-    if = {
-        limit = { has_active_mission = IXT_final_hearing }
-        remove_mission = IXT_final_hearing
-    }
-    if = {
-        limit = { has_active_mission = IXT_crackdown_warning }
-        remove_mission = IXT_crackdown_warning
-    }
-}
-
-IXT_accept_accord = {
-    if = {
-        limit = { IXT_can_ratify_accord = yes has_country_flag = IXT_guardian_signed }
-        IXT_finish_crisis = yes
-        set_country_flag = IXT_accord_ratified
-        clr_country_flag = IXT_gate_closed
-        add_ideas = IXT_yun_tal_settlement
-        add_stability = 0.04
-    }
+	set_country_flag = IXT_crisis_resolved
+	clr_country_flag = IXT_war_active
+	clr_country_flag = IXT_qiyana_conspiracy_active
+	clr_country_flag = IXT_split_offer
+	remove_ideas = IXT_restricted_council
+	remove_ideas = IXT_warden_defence
+	if = {
+		limit = { has_country_flag = IXT_paranoia_system_active_flag NOT = { has_country_flag = IXT_preserve_paranoia_for_accord } }
+		IXT_remove_paranoia_effect = yes
+	}
 }
 
 IXT_confirm_isolation = {
-    if = {
-        limit = { NOT = { has_country_flag = IXT_isolation_reasserted } }
-        IXT_finish_crisis = yes
-        set_country_flag = IXT_isolation_reasserted
-        IXT_close_inner_routes_effect = yes
-        IXT_install_skarner = yes
-        add_ideas = IXT_sealed_arcologies
-    }
+	if = {
+		limit = { NOT = { has_country_flag = IXT_isolation_reasserted } }
+		set_country_flag = IXT_preserve_paranoia_for_accord
+		IXT_finish_crisis = yes
+		clr_country_flag = IXT_preserve_paranoia_for_accord
+		IXT_cancel_challenge = yes
+		clr_country_flag = IXT_prefectural_backing
+		clr_country_flag = IXT_petitions_open
+		set_country_flag = IXT_isolation_reasserted
+		IXT_close_inner_routes_effect = yes
+		IXT_install_skarner = yes
+		IXT_release_diverted_armories = yes
+		if = {
+			limit = { NOT = { has_idea = IXT_sealed_arcologies } }
+			add_ideas = IXT_sealed_arcologies
+		}
+		if = {
+			limit = { NOT = { has_country_leader_with_trait = IXT_skarner_eternal_guardian } }
+			add_country_leader_trait = IXT_skarner_eternal_guardian
+		}
+	}
 }
 
 IXT_confirm_qiyana = {
-    if = {
-        limit = { NOT = { has_country_flag = IXT_qiyana_in_power } }
-        IXT_finish_crisis = yes
-        set_country_flag = IXT_qiyana_in_power
-        IXT_install_qiyana = yes
-    }
+	if = {
+		limit = { NOT = { has_country_flag = IXT_qiyana_in_power } }
+		IXT_finish_crisis = yes
+		IXT_cancel_challenge = yes
+		clr_country_flag = IXT_prefectural_backing
+		clr_country_flag = IXT_petitions_open
+		clr_country_flag = IXT_vigilance_active
+		set_country_flag = IXT_qiyana_in_power
+		set_country_flag = IXT_old_yun_tal_shattered
+		IXT_install_qiyana = yes
+		IXT_release_diverted_armories = yes
+		if = {
+			limit = { has_character = IXT_skarner }
+			retire_character = IXT_skarner
+		}
+		if = {
+			limit = { NOT = { has_country_leader_with_trait = IXT_qiyana_imperial_ascendancy } }
+			add_country_leader_trait = IXT_qiyana_imperial_ascendancy
+		}
+	}
 }
 
 IXT_install_qiyana = {
-    promote_character = { character = IXT_qiyana ideology = axiomata }
-    set_politics = { ruling_party = mages elections_allowed = no }
+	promote_character = { character = IXT_qiyana ideology = axiomata }
+	set_politics = { ruling_party = mages elections_allowed = no }
 }
 
 IXT_install_skarner = {
-    promote_character = { character = IXT_skarner ideology = axiomata }
-    set_politics = { ruling_party = mages elections_allowed = no }
+	promote_character = { character = IXT_skarner ideology = axiomata }
+	set_politics = { ruling_party = mages elections_allowed = no }
 }
 
 IXT_request_kumangra_route = {
-    if = {
-        limit = { IXT_kumangra_route_available = yes }
-        set_country_flag = IXT_kumangra_route_pending
-        KUM = { country_event = { id = IXT_yun_tal.9 } }
-    }
-    else = {
-        army_experience = 3
-        custom_effect_tooltip = IXT_domestic_route_tt
-    }
+	if = {
+		limit = { IXT_kumangra_route_available = yes }
+		set_country_flag = IXT_kumangra_route_pending
+		KUM = { country_event = { id = IXT_yun_tal.9 } }
+	}
+	else = {
+		army_experience = 3
+		custom_effect_tooltip = IXT_domestic_route_tt
+	}
 }
 
 IXT_receive_domestic_route = {
-    if = {
-        limit = { has_country_flag = IXT_kumangra_route_pending }
-        clr_country_flag = IXT_kumangra_route_pending
-        army_experience = 3
-        country_event = { id = IXT_yun_tal.11 }
-    }
+	if = {
+		limit = { has_country_flag = IXT_kumangra_route_pending }
+		clr_country_flag = IXT_kumangra_route_pending
+		army_experience = 3
+		country_event = { id = IXT_yun_tal.11 }
+	}
 }

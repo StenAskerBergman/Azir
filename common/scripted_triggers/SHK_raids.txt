@@ -1,0 +1,31 @@
+# ROOT = expedition owner; FROM = proposed victim. No fixed country list.
+SHK_valid_raid_target = {
+    exists = yes
+    is_neighbor_of = ROOT
+    NOT = { tag = ROOT }
+    NOT = { is_in_faction_with = ROOT }
+    NOT = { is_subject_of = ROOT }
+    # ROOT is independently checked to be a non-subject.
+    NOT = { has_country_flag = SHK_recently_raided }
+    any_owned_state = { is_controlled_by = PREV }
+}
+SHK_can_prepare_raid = {
+    tag = SHK
+    is_subject = no
+    has_capitulated = no
+    num_of_controlled_states > 0
+    has_manpower > 99
+    has_completed_focus = RAI_rise_of_the_shuriman_raiders
+    NOT = { has_country_flag = SHK_raid_pending }
+    NOT = { has_country_flag = SHK_raid_recovering }
+}
+
+SHK_compact_invitee = {
+    exists = yes is_subject = no is_in_faction = no
+    NOT = { tag = ROOT }
+    NOT = { tag = VOI }
+    NOT = { has_government = desolation }
+    NOT = { has_war_with = ROOT }
+    NOT = { has_country_flag = SHK_compact_answered }
+    OR = { is_neighbor_of = ROOT tag = ICA }
+}

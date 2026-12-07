@@ -1,0 +1,656 @@
+technology_decisions = {
+	elite_melee_decision_research = {
+		fire_only_once = yes
+		days_remove = 120
+		visible = {
+			has_tech = melee_weaponry_tech_3
+			NOT = { has_tech = melee_weaponry_tech_4 }
+			NOT = { has_tech = infantry_tech_level_settler }
+			NOT = { has_tech = infantry_tech_level_scientific }
+			date > 994.01.01
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			has_tech = melee_weaponry_tech_3
+			NOT = { has_tech = melee_weaponry_tech_4 }
+			NOT = { has_tech = infantry_tech_level_settler }
+			NOT = { has_tech = infantry_tech_level_scientific }
+			date > 995.01.01
+		}
+		custom_cost_text = army_xp_more_than_60
+		custom_cost_trigger = {
+			has_army_experience > 60
+		}
+		complete_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] elite_melee_decision_research (decision) complete entered"
+			}
+			hidden_effect = { army_experience = -60 }
+			if = {
+				limit = {
+					has_idea = research_decision_malus
+				}
+				modify_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+
+			if = {
+				limit = {
+					NOT = { has_idea = research_decision_malus }
+				}
+				add_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] elite_melee_decision_research (decision) complete exited"
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] elite_melee_decision_research (decision) remove entered"
+			}
+			set_technology = { melee_weaponry_tech_4 = 1 }
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] elite_melee_decision_research (decision) remove exited"
+			}
+		}
+	}
+
+	improved_laser_weaponry_decision_research = {
+		fire_only_once = yes
+		days_remove = 120
+		visible = {
+			has_tech = energy_weaponry_tech_1
+			NOT = { has_tech = crossbow_weaponry_tech_2 }
+			NOT = { has_tech = infantry_tech_level_settler }
+			NOT = { has_tech = infantry_tech_level_scientific }
+			date > 995.01.01
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			has_tech = energy_weaponry_tech_1
+			NOT = { has_tech = crossbow_weaponry_tech_2 }
+			NOT = { has_tech = infantry_tech_level_settler }
+			NOT = { has_tech = infantry_tech_level_scientific }
+			date > 996.01.01
+		}
+		custom_cost_text = army_xp_more_than_60
+		custom_cost_trigger = {
+			has_army_experience > 60
+		}
+		complete_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] improved_laser_weaponry_decision_research (decision) complete entered"
+			}
+			hidden_effect = { army_experience = -60 }
+			if = {
+				limit = {
+					has_idea = research_decision_malus
+				}
+				modify_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+
+			if = {
+				limit = {
+					NOT = { has_idea = research_decision_malus }
+				}
+				add_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] improved_laser_weaponry_decision_research (decision) complete exited"
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] improved_laser_weaponry_decision_research (decision) remove entered"
+			}
+			set_technology = { crossbow_weaponry_tech_2 = 1 }
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] improved_laser_weaponry_decision_research (decision) remove exited"
+			}
+		}
+	}
+
+	advanced_laser_weaponry_decision_research = {
+		fire_only_once = yes
+		days_remove = 120
+		visible = {
+			has_tech = overcharged_ammunition
+			NOT = { has_tech = energy_weaponry_tech_3 }
+			NOT = { has_tech = infantry_tech_level_scientific }
+			date > 997.01.01
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			has_tech = overcharged_ammunition
+			NOT = { has_tech = energy_weaponry_tech_3 }
+			NOT = { has_tech = infantry_tech_level_scientific }
+			date > 998.01.01
+		}
+		custom_cost_text = army_xp_more_than_60
+		custom_cost_trigger = {
+			has_army_experience > 60
+		}
+		complete_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] advanced_laser_weaponry_decision_research (decision) complete entered"
+			}
+			hidden_effect = { army_experience = -60 }
+			if = {
+				limit = {
+					has_idea = research_decision_malus
+				}
+				modify_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+
+			if = {
+				limit = {
+					NOT = { has_idea = research_decision_malus }
+				}
+				add_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] advanced_laser_weaponry_decision_research (decision) complete exited"
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] advanced_laser_weaponry_decision_research (decision) remove entered"
+			}
+			set_technology = { energy_weaponry_tech_3 = 1 }
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] advanced_laser_weaponry_decision_research (decision) remove exited"
+			}
+		}
+	}
+
+	improved_ballistic_decision_research = {
+		fire_only_once = yes
+		days_remove = 120
+		visible = {
+			has_tech = bow_weaponry_tech
+			has_tech = warrior_equipment
+			NOT = { has_tech = infantry_tech_level_settler }
+			NOT = { has_tech = infantry_tech_level_scientific }
+			NOT = { has_tech = longbow_weaponry_tech }
+			date > 995.01.01
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			has_tech = bow_weaponry_tech
+			has_tech = warrior_equipment
+			NOT = { has_tech = infantry_tech_level_settler }
+			NOT = { has_tech = infantry_tech_level_scientific }
+			NOT = { has_tech = longbow_weaponry_tech }
+			date > 996.01.01
+		}
+		custom_cost_text = army_xp_more_than_60
+		custom_cost_trigger = {
+			has_army_experience > 60
+		}
+		complete_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] improved_ballistic_decision_research (decision) complete entered"
+			}
+			hidden_effect = { army_experience = -60 }
+			if = {
+				limit = {
+					has_idea = research_decision_malus
+				}
+				modify_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+
+			if = {
+				limit = {
+					NOT = { has_idea = research_decision_malus }
+				}
+				add_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] improved_ballistic_decision_research (decision) complete exited"
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] improved_ballistic_decision_research (decision) remove entered"
+			}
+			set_technology = { longbow_weaponry_tech = 1 }
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] improved_ballistic_decision_research (decision) remove exited"
+			}
+		}
+	}
+
+	advanced_ballistic_decision_research = {
+		fire_only_once = yes
+		days_remove = 120
+		visible = {
+			has_tech = basic_infantry_equipment
+			NOT = { has_tech = ballistic_weaponry_tech_3 }
+			NOT = { has_tech = infantry_tech_level_scientific }
+			date > 997.01.01
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			has_tech = basic_infantry_equipment
+			NOT = { has_tech = ballistic_weaponry_tech_3 }
+			NOT = { has_tech = infantry_tech_level_scientific }
+			date > 998.01.01
+		}
+		custom_cost_text = army_xp_more_than_60
+		custom_cost_trigger = {
+			has_army_experience > 60
+		}
+		complete_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] advanced_ballistic_decision_research (decision) complete entered"
+			}
+			hidden_effect = { army_experience = -60 }
+			if = {
+				limit = {
+					has_idea = research_decision_malus
+				}
+				modify_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+
+			if = {
+				limit = {
+					NOT = { has_idea = research_decision_malus }
+				}
+				add_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] advanced_ballistic_decision_research (decision) complete exited"
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] advanced_ballistic_decision_research (decision) remove entered"
+			}
+			set_technology = { ballistic_weaponry_tech_3 = 1 }
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] advanced_ballistic_decision_research (decision) remove exited"
+			}
+		}
+	}
+
+	unit_training_1_decision_research = {
+		fire_only_once = yes
+		days_remove = 120
+		visible = {
+			has_tech = unit_training_tech_3
+			NOT = { has_tech = unit_training_tech_4 }
+			NOT = { has_tech = infantry_tech_level_settler }
+			NOT = { has_tech = infantry_tech_level_scientific }
+			date > 994.01.01
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			has_tech = unit_training_tech_3
+			NOT = { has_tech = unit_training_tech_4 }
+			NOT = { has_tech = infantry_tech_level_settler }
+			NOT = { has_tech = infantry_tech_level_scientific }
+			date > 995.01.01
+		}
+		custom_cost_text = army_xp_more_than_60
+		custom_cost_trigger = {
+			has_army_experience > 60
+		}
+		complete_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] unit_training_1_decision_research (decision) complete entered"
+			}
+			hidden_effect = { army_experience = -60 }
+			if = {
+				limit = {
+					has_idea = research_decision_malus
+				}
+				modify_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+
+			if = {
+				limit = {
+					NOT = { has_idea = research_decision_malus }
+				}
+				add_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] unit_training_1_decision_research (decision) complete exited"
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] unit_training_1_decision_research (decision) remove entered"
+			}
+			set_technology = { unit_training_tech_4 = 1 }
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] unit_training_1_decision_research (decision) remove exited"
+			}
+		}
+	}
+
+	unit_training_2_decision_research = {
+		fire_only_once = yes
+		days_remove = 120
+		visible = {
+			has_tech = unit_training_tech_6
+			NOT = { has_tech = unit_training_tech_7 }
+			NOT = { has_tech = infantry_tech_level_scientific }
+			date > 998.01.01
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			has_tech = unit_training_tech_6
+			NOT = { has_tech = unit_training_tech_7 }
+			NOT = { has_tech = infantry_tech_level_scientific }
+			date > 999.01.01
+		}
+		custom_cost_text = army_xp_more_than_60
+		custom_cost_trigger = {
+			has_army_experience > 60
+		}
+		complete_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] unit_training_2_decision_research (decision) complete entered"
+			}
+			hidden_effect = { army_experience = -60 }
+			if = {
+				limit = {
+					has_idea = research_decision_malus
+				}
+				modify_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+
+			if = {
+				limit = {
+					NOT = { has_idea = research_decision_malus }
+				}
+				add_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] unit_training_2_decision_research (decision) complete exited"
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] unit_training_2_decision_research (decision) remove entered"
+			}
+			set_technology = { unit_training_tech_7 = 1 }
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] unit_training_2_decision_research (decision) remove exited"
+			}
+		}
+	}
+	motorisation_vehicle_tech_decision_research = {
+		fire_only_once = yes
+		days_remove = 120
+		visible = {
+			has_tech = bike_tech_1
+			NOT = { has_tech = motorisation_vehicle_tech }
+			NOT = { has_tech = vehicles_tech_level_settler }
+			date > 992.01.01
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			has_tech = bike_tech_1
+			NOT = { has_tech = motorisation_vehicle_tech }
+			NOT = { has_tech = vehicles_tech_level_settler }
+			date > 992.01.01
+		}
+		custom_cost_text = army_xp_more_than_60
+		custom_cost_trigger = {
+			has_army_experience > 60
+		}
+		complete_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] motorisation_vehicle_tech_decision_research (decision) complete entered"
+			}
+			hidden_effect = { army_experience = -60 }
+			if = {
+				limit = {
+					has_idea = research_decision_malus
+				}
+				modify_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+
+			if = {
+				limit = {
+					NOT = { has_idea = research_decision_malus }
+				}
+				add_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] motorisation_vehicle_tech_decision_research (decision) complete exited"
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] motorisation_vehicle_tech_decision_research (decision) remove entered"
+			}
+			set_technology = { motorisation_vehicle_tech = 1 }
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] motorisation_vehicle_tech_decision_research (decision) remove exited"
+			}
+		}
+	}
+	armored_supply_transport_tech_decision_research = {
+		fire_only_once = yes
+		days_remove = 120
+		visible = {
+			has_tech = bike_tech_1
+			NOT = { has_tech = armored_supply_transport_tech }
+			NOT = { has_tech = vehicles_tech_level_settler }
+			date > 993.01.01
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			has_tech = bike_tech_1
+			NOT = { has_tech = armored_supply_transport_tech }
+			NOT = { has_tech = vehicles_tech_level_settler }
+			date > 993.01.01
+		}
+		custom_cost_text = army_xp_more_than_60
+		custom_cost_trigger = {
+			has_army_experience > 60
+		}
+		complete_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] armored_supply_transport_tech_decision_research (decision) complete entered"
+			}
+			hidden_effect = { army_experience = -60 }
+			if = {
+				limit = {
+					has_idea = research_decision_malus
+				}
+				modify_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+
+			if = {
+				limit = {
+					NOT = { has_idea = research_decision_malus }
+				}
+				add_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] armored_supply_transport_tech_decision_research (decision) complete exited"
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] armored_supply_transport_tech_decision_research (decision) remove entered"
+			}
+			set_technology = { armored_supply_transport_tech = 1 }
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] armored_supply_transport_tech_decision_research (decision) remove exited"
+			}
+		}
+	}
+	electronic_engineering_3_decision_research = {
+		fire_only_once = yes
+		days_remove = 120
+		visible = {
+			has_tech = electronic_engineering_2
+			NOT = { has_tech = electronic_engineering_3 }
+			NOT = { has_tech = electronics_tech_level_settler }
+			date > 994.01.01
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			has_tech = electronic_engineering_2
+			NOT = { has_tech = electronic_engineering_3 }
+			NOT = { has_tech = electronics_tech_level_settler }
+			date > 994.01.01
+		}
+		custom_cost_text = army_xp_more_than_60
+		custom_cost_trigger = {
+			has_army_experience > 60
+		}
+		complete_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] electronic_engineering_3_decision_research (decision) complete entered"
+			}
+			hidden_effect = { army_experience = -60 }
+			if = {
+				limit = {
+					has_idea = research_decision_malus
+				}
+				modify_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+
+			if = {
+				limit = {
+					NOT = { has_idea = research_decision_malus }
+				}
+				add_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] electronic_engineering_3_decision_research (decision) complete exited"
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] electronic_engineering_3_decision_research (decision) remove entered"
+			}
+			set_technology = { electronic_engineering_3 = 1 }
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] electronic_engineering_3_decision_research (decision) remove exited"
+			}
+		}
+	}
+	radio_detection_decision_research = {
+		fire_only_once = yes
+		days_remove = 120
+		visible = {
+			has_tech = electronic_engineering_3
+			NOT = { has_tech = owb_radio_detection }
+			NOT = { has_tech = electronics_tech_level_settler }
+			date > 994.01.01
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			has_tech = electronic_engineering_3
+			NOT = { has_tech = owb_radio_detection }
+			NOT = { has_tech = electronics_tech_level_settler }
+			date > 994.01.01
+		}
+		custom_cost_text = army_xp_more_than_60
+		custom_cost_trigger = {
+			has_army_experience > 60
+		}
+		complete_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] radio_detection_decision_research (decision) complete entered"
+			}
+			hidden_effect = { army_experience = -60 }
+			if = {
+				limit = {
+					has_idea = research_decision_malus
+				}
+				modify_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+
+			if = {
+				limit = {
+					NOT = { has_idea = research_decision_malus }
+				}
+				add_timed_idea = { idea = research_decision_malus days = 120 }
+			}
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] radio_detection_decision_research (decision) complete exited"
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] radio_detection_decision_research (decision) remove entered"
+			}
+			set_technology = { owb_radio_detection = 1 }
+			if = {
+				limit = { has_global_flag = debug_logs }
+				log = "[GetDateText]: [Root.GetName] radio_detection_decision_research (decision) remove exited"
+			}
+		}
+	}
+}

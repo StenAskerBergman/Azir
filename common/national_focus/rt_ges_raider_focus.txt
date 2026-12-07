@@ -1,0 +1,53 @@
+focus_tree = {
+	id = RT_GES_raider_focus
+	country = {
+		factor = 0
+		modifier = { add = 10 tag = GES }
+	}
+	default = no
+	continuous_focus_position = { x = 70 y = 800 }
+
+	shared_focus = RT_SAI_origins_of_the_camp
+	shared_focus = RT_SAI_terms_among_captains
+	shared_focus = RT_SAI_the_road_we_hold
+	shared_focus = RT_SAI_waystations
+	shared_focus = RT_SAI_guard_the_wells
+	shared_focus = RT_SAI_raid_routes
+	shared_focus = RT_SAI_trail_scouts
+	shared_focus = RT_SAI_spoils_ledger
+	shared_focus = RT_SAI_scribes_of_the_camp
+	shared_focus = RT_SAI_workshop_patterns
+	shared_focus = RT_SAI_field_repairs
+	shared_focus = RT_SAI_caravan_bargains
+
+	focus = {
+		id = GES_eastern_waymarks
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = RT_SAI_the_road_we_hold }
+		relative_position_id = RT_SAI_the_road_we_hold
+		x = 0
+		y = 1
+		cost = 10
+		completion_reward = { add_ideas = GES_eastern_waymarks_idea }
+	}
+	focus = {
+		id = GES_mwati_lookouts
+		icon = GFX_goal_generic_intelligence_exchange
+		prerequisite = { focus = GES_eastern_waymarks }
+		relative_position_id = GES_eastern_waymarks
+		x = 0
+		y = 1
+		cost = 10
+		completion_reward = { army_experience = 10 }
+	}
+	focus = {
+		id = GES_eastern_camp_assembly
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = GES_mwati_lookouts }
+		relative_position_id = GES_mwati_lookouts
+		x = 0
+		y = 1
+		cost = 10
+		completion_reward = { add_political_power = 25 add_stability = 0.02 }
+	}
+}

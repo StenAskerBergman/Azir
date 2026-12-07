@@ -1,0 +1,268 @@
+shared_focus = {
+    id = IXT_the_prefects_signatures
+    icon = GFX_goal_generic_political_pressure
+    x = 51
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_ratify_yun_tal_accord }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        has_country_flag = IXT_accord_ratified
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        add_political_power = 35
+        add_stability = 0.02
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_routes_held_in_trust
+    icon = GFX_goal_generic_construct_infrastructure
+    relative_position_id = IXT_the_prefects_signatures
+    x = 0
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_the_prefects_signatures }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        has_country_flag = IXT_accord_ratified
+        owns_state = 39
+        controls_state = 39
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        39 = {
+            if = {
+                limit = { is_owned_and_controlled_by = ROOT }
+                add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+            }
+        }
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_a_council_that_can_refuse
+    icon = GFX_goal_generic_improve_relations
+    relative_position_id = IXT_routes_held_in_trust
+    x = 0
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_routes_held_in_trust }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        has_country_flag = IXT_accord_ratified
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        add_political_power = 25
+        add_stability = 0.02
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_a_common_mandate
+    icon = GFX_goal_generic_political_pressure
+    relative_position_id = IXT_a_council_that_can_refuse
+    x = 0
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_a_council_that_can_refuse }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        has_country_flag = IXT_accord_ratified
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        add_political_power = 30
+        add_command_power = 10
+        country_event = { id = IXT_political_settlement.1 }
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_keep_the_archive_sealed
+    icon = GFX_goal_generic_political_pressure
+    x = 56
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_reassert_isolation }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        has_country_flag = IXT_isolation_reasserted
+        has_country_leader = { character = IXT_skarner ruling_only = yes }
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        add_political_power = 30
+        add_command_power = 10
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_protect_the_arcologies
+    icon = GFX_goal_generic_fortify_city
+    relative_position_id = IXT_keep_the_archive_sealed
+    x = 0
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_keep_the_archive_sealed }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        has_country_flag = IXT_isolation_reasserted
+        has_country_leader = { character = IXT_skarner ruling_only = yes }
+        owns_state = 35
+        controls_state = 35
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        35 = {
+            if = {
+                limit = { is_owned_and_controlled_by = ROOT }
+                add_building_construction = { type = bunker level = 1 province = 4753 instant_build = yes }
+            }
+        }
+        army_experience = 10
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_keep_the_watch
+    icon = GFX_goal_generic_allies_build_infantry
+    relative_position_id = IXT_protect_the_arcologies
+    x = 0
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_protect_the_arcologies }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        has_country_flag = IXT_isolation_reasserted
+        has_country_leader = { character = IXT_skarner ruling_only = yes }
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        add_command_power = 20
+        add_war_support = 0.03
+        country_event = { id = IXT_political_settlement.2 }
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_the_right_to_rule
+    icon = GFX_goal_generic_political_pressure
+    x = 61
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_open_on_ixtals_terms }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        has_country_flag = IXT_qiyana_in_power
+        has_country_leader = { character = IXT_qiyana ruling_only = yes }
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        add_political_power = 35
+        add_stability = 0.01
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_reward_the_prefectures
+    icon = GFX_goal_generic_construct_civ_factory
+    relative_position_id = IXT_the_right_to_rule
+    x = 0
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_the_right_to_rule }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        has_country_flag = IXT_qiyana_in_power
+        has_country_leader = { character = IXT_qiyana ruling_only = yes }
+        owns_state = 40
+        controls_state = 40
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        40 = {
+            if = {
+                limit = { is_owned_and_controlled_by = ROOT }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+            }
+        }
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_the_strength_of_three_axioms
+    icon = GFX_goal_generic_allies_build_infantry
+    relative_position_id = IXT_the_right_to_rule
+    x = 2
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_the_right_to_rule }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        has_country_flag = IXT_qiyana_in_power
+        has_country_leader = { character = IXT_qiyana ruling_only = yes }
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        army_experience = 15
+        add_tech_bonus = { name = IXT_three_axioms_exercises bonus = 0.20 uses = 1 category = support_tech }
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_an_empress_and_her_council
+    icon = GFX_goal_generic_improve_relations
+    relative_position_id = IXT_reward_the_prefectures
+    x = 0
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_reward_the_prefectures }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        has_country_flag = IXT_qiyana_in_power
+        has_country_leader = { character = IXT_qiyana ruling_only = yes }
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        add_political_power = 30
+        add_stability = 0.03
+        country_event = { id = IXT_political_settlement.3 }
+    }
+    ai_will_do = { factor = 12 }
+}

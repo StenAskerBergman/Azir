@@ -5,15 +5,48 @@
 on_actions = {
 	on_startup = {
 		effect = {
+			# Quarior histories grant generic fighters to nearly every tag.
+			# New games begin without that aircraft line; an authored route can
+			# later set rt_general_aircraft_access and grant a specific design.
+			every_country = {
+				set_technology = { early_fighter = 0 cv_early_fighter = 0 popup = no }
+			}
 			every_country = {
 				limit = {
 					OR = {
 						original_tag = PLT
 						original_tag = ZAU
-						original_tag = BLG
 					}
 				}
 				set_country_flag = rt_doctrine_ai_hextech
+			}
+			every_country = {
+				limit = { original_tag = PLT }
+				set_country_flag = rt_doctrine_show_hextech
+				set_country_flag = rt_doctrine_show_robotics
+				set_country_flag = rt_doctrine_show_piltovan_clans
+				set_country_flag = rt_doctrine_show_piltovan_enforcers
+				# 990 campaign air access: plans and construction capacity, no starting wing.
+				rt_grant_airship_route = yes
+			}
+			every_country = {
+				limit = { original_tag = ZAU }
+				set_country_flag = rt_doctrine_show_shimmer
+				set_country_flag = rt_doctrine_show_chemtech
+			}
+			every_country = {
+				limit = { original_tag = IXT }
+				set_country_flag = rt_doctrine_show_ixtali_axiomata
+			}
+			every_country = {
+				limit = {
+					OR = {
+						original_tag = GES
+						original_tag = GWS
+						original_tag = JKL
+					}
+				}
+				set_country_flag = rt_doctrine_ai_irregular
 			}
 			every_country = {
 				limit = {
@@ -26,6 +59,7 @@ on_actions = {
 					}
 				}
 				set_country_flag = rt_doctrine_ai_arcane
+				set_country_flag = rt_magic_practice_access
 			}
 			every_country = {
 				limit = {

@@ -1,0 +1,39 @@
+SHU_opening_remembrance_folio = {
+    has_country_flag = SHU_opening_remembrance_pending
+}
+
+SHU_opening_oasis_folio = {
+    NOT = { has_country_flag = SHU_opening_remembrance_pending }
+    has_country_flag = SHU_opening_oasis_pending
+}
+
+SHU_opening_crown_folio = {
+    NOR = {
+        has_country_flag = SHU_opening_remembrance_pending
+        has_country_flag = SHU_opening_oasis_pending
+    }
+    has_country_flag = SHU_opening_crown_pending
+    OR = {
+        has_character = SHU_azir
+        has_character = SHU_sivir
+    }
+}
+
+SHU_opening_folio_waiting = {
+    original_tag = SHU
+    OR = {
+        SHU_opening_remembrance_folio = yes
+        SHU_opening_oasis_folio = yes
+        SHU_opening_crown_folio = yes
+    }
+}
+
+SHU_opening_azir_folio_choice = {
+    SHU_opening_crown_folio = yes
+    has_character = SHU_azir
+}
+
+SHU_opening_sivir_folio_choice = {
+    SHU_opening_crown_folio = yes
+    has_character = SHU_sivir
+}

@@ -1,33 +1,74 @@
 # Runeterra land doctrines: which tree the AI researches (common/technologies/rt_land_doctrine.txt).
-# Flags are set once at startup by common/on_actions/rt_land_doctrine_on_actions.txt.
-# A country with no flag (for example one released later) follows the Grand Army tree.
+# Starting preferences are set by common/on_actions/rt_land_doctrine_on_actions.txt.
+# A country with no preference (for example one released later) follows Grand Army.
+# The separate show flag may also be granted by an authored campaign route.
+
+rt_doctrine_show_void = {
+	NOR = {
+		has_country_flag = resisted_the_void
+		has_completed_focus = VOI_Resist_the_Void
+	}
+	OR = {
+		has_tech = rt_void_swarm
+		has_country_flag = embraced_the_void
+		has_country_flag = rt_doctrine_show_void
+	}
+}
+
+# Icathia has not yet chosen which force it is organizing. Delay doctrine AI
+# until Embrace or Resist resolves, rather than committing to a generic root.
+rt_doctrine_ai_icathia_unresolved = {
+	original_tag = VOI
+	NOT = {
+		OR = {
+			has_completed_focus = VOI_Embrace_the_Void
+			has_completed_focus = VOI_Resist_the_Void
+		}
+	}
+}
 
 rt_doctrine_ai_elite = {
 	has_country_flag = rt_doctrine_ai_elite
+	NOT = { rt_doctrine_ai_void = yes }
 }
 
 rt_doctrine_ai_hextech = {
 	has_country_flag = rt_doctrine_ai_hextech
+	NOT = { rt_doctrine_ai_void = yes }
 }
 
 rt_doctrine_ai_arcane = {
 	has_country_flag = rt_doctrine_ai_arcane
+	NOT = { rt_doctrine_ai_void = yes }
 }
 
 rt_doctrine_ai_void = {
-	has_country_flag = rt_doctrine_ai_void
-	original_tag = VOI
+	rt_doctrine_show_void = yes
+	NOT = {
+		OR = {
+			has_tech = rt_elite_army
+			has_tech = rt_grand_army
+			has_tech = rt_hextech_warfare
+			has_tech = rt_irregular_warfare
+			has_tech = rt_warband_command
+			has_tech = rt_mobile_maneuver
+			has_tech = rt_stronghold_warfare
+			has_tech = rt_siege_warfare
+			has_tech = rt_expedition_warfare
+			has_tech = rt_integrated_host
+		}
+	}
 }
 
 rt_doctrine_ai_grand = {
+	NOT = { rt_doctrine_ai_void = yes }
 	OR = {
 		has_country_flag = rt_doctrine_ai_grand
 		NOT = {
 			OR = {
 				has_country_flag = rt_doctrine_ai_elite
 				has_country_flag = rt_doctrine_ai_hextech
-				has_country_flag = rt_doctrine_ai_arcane
-				has_country_flag = rt_doctrine_ai_void
+				has_country_flag = rt_doctrine_ai_irregular
 			}
 		}
 	}

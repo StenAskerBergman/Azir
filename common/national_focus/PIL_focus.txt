@@ -306,4 +306,23 @@ focus_tree = {
             custom_effect_tooltip = PIL_design_bramble_crawler_tt
         }
     }
+
+    focus = {
+        id = PIL_hextech_drake_field_trials
+        icon = GFX_rt_drake_hextech_flight_medium
+        x = 3
+        y = 4
+        cost = 10
+        prerequisite = { focus = PIL_ledger }
+		prerequisite = { focus = PIL_open_patents focus = PIL_ferros }
+        available = {
+            tag = PLT
+            has_tech = rt_hextech_precision
+            country_exists = IXT
+            NOT = { has_war_with = IXT }
+        }
+        cancel_if_invalid = yes
+        completion_reward = { rt_grant_hextech_drake_route = yes }
+        ai_will_do = { factor = 2 }
+    }
 }

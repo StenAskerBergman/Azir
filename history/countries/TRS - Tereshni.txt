@@ -1,0 +1,52 @@
+﻿capital = 101
+
+oob = "TRS"
+
+set_technology = {
+	infantry_weapons = 1
+	
+}
+
+if = {
+	limit = {
+		PREV = {
+			exists = yes
+		}
+	}
+	NOX = {
+		if = {
+			limit = { has_dlc = "Together for Victory" }
+			set_autonomy = {
+				target = PREV
+				autonomy_state = autonomy_colony
+			}
+		}
+		else = {
+			puppet = PREV
+		}
+	}
+}
+
+create_country_leader = {
+	name = "Steward Ta'Fik"
+	female = no
+	#expire = ""
+	ideology = noxianTrifarix
+}
+
+set_politics = {
+	ruling_party = oligarchy
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	oligarchy = 80
+	absolutists = 15
+	fascism = 5
+}
+
+# Runeterra generic high-command appointments
+recruit_character = TRS_hc_orvald_turan
+recruit_character = TRS_hc_neshet_amar
+recruit_character = TRS_hc_kasra_velline

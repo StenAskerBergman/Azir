@@ -29,3 +29,7 @@ These are source/static checks. No native HOI4 parser/startup, focus progression
 ## Ownership release
 
 The bounded `NAZ_utilize_our_strengths` source repair and receipt are complete. Exclusive edit ownership of that focus block is released. No shared Planner, localization, coverage file, staging, commit, push, or publication action was taken.
+
+## Current-checkout recheck · 2 December 2026
+
+The current checkout had reverted to requiring both mutually exclusive recruitment focuses in the same prerequisite group, despite the prior repair receipt. Restored the explicit `OR` around `NAZ_strengthen_the_hunters` and `NAZ_universal_conscription` in that owned focus block. The NAZ fighting-idea branch and inherited country-specific reward branches remain unchanged in this recheck. This receipt now tracks both the original repair and the current source correction.

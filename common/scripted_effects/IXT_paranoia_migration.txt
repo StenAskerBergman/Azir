@@ -1,0 +1,56 @@
+IXT_prepare_paranoia_migration = {
+    if = {
+        limit = { NOT = { has_variable = IXT_paranoia_lower_threshold } }
+        set_variable = { IXT_paranoia_very_low_increase = 5 }
+        set_variable = { IXT_paranoia_low_increase = 10 }
+        set_variable = { IXT_paranoia_medium_increase = 20 }
+        set_variable = { IXT_paranoia_high_increase = 30 }
+        set_variable = { IXT_paranoia_very_high_increase = 50 }
+        set_variable = { IXT_paranoia_low_decrease = -10 }
+        set_variable = { IXT_paranoia_medium_decrease = -20 }
+        set_variable = { IXT_paranoia_high_decrease = -30 }
+        set_variable = { IXT_paranoia_very_high_decrease = -50 }
+        set_variable = { IXT_paranoia_lower_threshold = 25 }
+        set_variable = { IXT_paranoia_higher_threshold = 75 }
+        set_variable = { IXT_paranoia_modifier_increase = 1 }
+        set_variable = { IXT_paranoia_weekly_modifiers_amount = 0 }
+        set_variable = { IXT_paranoia_weekly_modifier_ui = 0 }
+        set_variable = { IXT_paranoia_calm_down_skarner_decision_cost = 25 }
+        set_variable = { IXT_paranoia_calm_down_skarner_re_enable_days = 150 }
+        set_variable = { IXT_paranoia_inspection_decision_cost = 25 }
+        set_variable = { IXT_paranoia_inspection_remove_days = 14 }
+        set_variable = { IXT_paranoia_inspection_re_enable_days = 120 }
+        set_variable = { IXT_purge_event_pp_to_avoid_regular = 40 }
+        set_variable = { IXT_purge_event_pp_to_avoid_regular_pay = -40 }
+        set_variable = { IXT_purge_event_pp_to_avoid_great = 75 }
+        set_variable = { IXT_purge_event_pp_to_avoid_great_pay = -75 }
+        set_variable = { IXT_total_purge_counter = 0 }
+        set_variable = { IXT_regular_purge_counter = 0 }
+        set_variable = { IXT_great_purge_counter = 0 }
+        set_variable = { IXT_paranoia_weekly_bucket = 0 }
+        set_variable = { IXT_medium_paranoia_days = 0 }
+        set_variable = { IXT_high_paranoia_days = 0 }
+        set_variable = { IXT_vidalion_trial_index = 1 }
+        set_variable = { IXT_last_regular_purge_area = 0 }
+        set_variable = { IXT_last_great_purge_area = 0 }
+        set_variable = { IXT_qiyana_army_support = 0.30 }
+        set_variable = { IXT_qiyana_army_support_pct = 30 }
+        set_variable = { IXT_skarner_army_support_pct = 70 }
+        set_variable = { IXT_qiyana_prefectures_swayed = 0 }
+        set_variable = { IXT_paranoia_photo_mivasim = 1 }
+        set_variable = { IXT_paranoia_photo_aliay = 1 }
+        set_variable = { IXT_paranoia_photo_inessa = 1 }
+        set_variable = { IXT_paranoia_photo_qiyana = 1 }
+        set_variable = { IXT_paranoia_photo_mara = 1 }
+        set_variable = { IXT_paranoia_main_paranoiameter = 4 }
+        set_variable = { IXT_paranoia_portrait_index = 1 }
+        set_country_flag = IXT_last_purge_flag
+        add_to_array = { array = IXT_paranoia_generic_portraits_array value = 0 index = 0 }
+        set_temp_variable = { IXT_migration_portrait_index = 0 }
+        while_loop_effect = {
+            limit = { check_variable = { IXT_migration_portrait_index < 12 } }
+            add_to_array = { IXT_paranoia_generic_portraits_array = 1 }
+            add_to_temp_variable = { IXT_migration_portrait_index = 1 }
+        }
+    }
+}

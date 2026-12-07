@@ -1,0 +1,71 @@
+MUD_nirpooti_development = {
+
+    MUD_wetland_plantation_decision = {
+        cost = 35
+        visible = {
+            23 = { is_core_of = ROOT NOT = { has_state_flag = MUD_wetland_plantation } }
+            NOT = { has_focus_tree = MUD_focus }
+        }
+        available = {
+            MUD_can_develop_nirpooti = yes
+        }
+        complete_effect = {
+            custom_effect_tooltip = MUD_wetland_plantation_tt
+            hidden_effect = { MUD_wetland_plantation_complete = yes }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    MUD_feeding_standards_decision = {
+        cost = 25
+        visible = {
+            23 = { is_core_of = ROOT NOT = { has_state_flag = MUD_feeding_standards } }
+            NOT = { has_focus_tree = MUD_focus }
+        }
+        available = {
+            MUD_can_develop_nirpooti = yes
+            23 = { has_state_flag = MUD_wetland_plantation }
+        }
+        complete_effect = {
+            custom_effect_tooltip = MUD_feeding_standards_tt
+            hidden_effect = { MUD_feeding_standards_complete = yes }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    MUD_northern_exports_decision = {
+        cost = 35
+        visible = {
+            23 = { is_core_of = ROOT NOT = { has_state_flag = MUD_northern_exports has_state_flag = MUD_hydroponic_works } }
+            NOT = { has_focus_tree = MUD_focus }
+        }
+        available = {
+            MUD_can_develop_nirpooti = yes
+            23 = { has_state_flag = MUD_feeding_standards }
+            MUD_has_piltovan_trade_ties = yes
+        }
+        complete_effect = {
+            custom_effect_tooltip = MUD_northern_exports_tt
+            hidden_effect = { MUD_northern_exports_complete = yes }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    MUD_hydroponic_works_decision = {
+        cost = 75
+        visible = {
+            23 = { is_core_of = ROOT NOT = { has_state_flag = MUD_hydroponic_works } }
+            NOT = { has_focus_tree = MUD_focus }
+        }
+        available = {
+            MUD_can_develop_nirpooti = yes
+            23 = { has_state_flag = MUD_feeding_standards }
+            MUD_has_hydroponic_partner = yes
+        }
+        complete_effect = {
+            custom_effect_tooltip = MUD_hydroponic_works_tt
+            hidden_effect = { MUD_hydroponic_works_complete = yes }
+        }
+        ai_will_do = { factor = 1 }
+    }
+}

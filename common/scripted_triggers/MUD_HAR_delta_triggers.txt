@@ -1,0 +1,47 @@
+MUD_can_develop_nirpooti = {
+    23 = {
+        is_owned_by = PREV
+        is_fully_controlled_by = PREV
+        is_core_of = PREV
+    }
+}
+
+MUD_has_piltovan_trade_ties = {
+    OR = {
+        tag = PLT
+        is_subject_of = PLT
+        AND = {
+            country_exists = PLT
+            NOT = { has_war_with = PLT }
+            OR = {
+                is_in_faction_with = PLT
+                PLT = { has_opinion = { target = PREV value > 49 } }
+            }
+        }
+    }
+}
+
+MUD_has_hydroponic_partner = {
+    OR = {
+        MUD_has_piltovan_trade_ties = yes
+        tag = IXT
+        is_subject_of = IXT
+        AND = {
+            country_exists = IXT
+            NOT = { has_war_with = IXT }
+            OR = {
+                is_in_faction_with = IXT
+                IXT = { has_opinion = { target = PREV value > 49 } }
+            }
+        }
+    }
+}
+
+HAR_can_stage_delta_expeditions = {
+    tag = HAR
+    38 = {
+        is_owned_by = PREV
+        is_fully_controlled_by = PREV
+        is_core_of = PREV
+    }
+}

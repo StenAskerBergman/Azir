@@ -108,7 +108,7 @@ focus_tree = {
 			add_equipment_to_stockpile = {
 				type = train_equipment_1
 				amount = 10
-				producer = ETH
+				producer = NAZ
 			}
 		}
 	}
@@ -304,10 +304,16 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-			add_equipment_to_stockpile = {
-				type = transport_plane_equipment
-				amount = 10
-				producer = ROOT
+			if = {
+				limit = {
+					PLT = { exists = yes has_tech = rt_airship_design }
+					NOT = { has_war_with = PLT }
+				}
+				add_equipment_to_stockpile = {
+					type = rt_airship_transport_1
+					amount = 10
+					producer = PLT
+				}
 			}
 		}
 	}
@@ -346,6 +352,7 @@ focus_tree = {
 				custom_effect_tooltip = NAZ_improved_irrigation_systems_tt
 				add_to_variable = { ETH_state_development_production_speed = 0.15 }
 				add_to_variable = { ETH_state_development_local_building_slots_factor = 0.15 }
+				add_dynamic_modifier = { modifier = ETH_state_development_dynamic_modifier }
 			}
 		}
 	}
@@ -384,7 +391,14 @@ focus_tree = {
 	focus = {
 		id = NAZ_state-funded_projects
 		icon = GFX_focus_ETH_develop_the_horn_of_africa
-		prerequisite = { focus = NAZ_a_steamboat_fleet focus = NAZ_the_nazuman_air_fleet focus = NAZ_improved_irrigation_systems }
+		prerequisite = {
+			focus = NAZ_improved_irrigation_systems
+			focus = NAZ_a_steamboat_fleet
+		}
+		prerequisite = {
+			focus = NAZ_improved_irrigation_systems
+			focus = NAZ_the_nazuman_air_fleet
+		}
 
 		x = 2
 		y = 1
@@ -533,12 +547,12 @@ focus_tree = {
 		cost = 10
 		completion_reward = {
 			add_units_to_division_template = {
-				template_name = "Special Hunter Division"
+				template_name = "Nazumah Hunters"
 				regiments = {
-					irregular_infantry = 0
-					irregular_infantry = 1
-					irregular_infantry = 2
 					irregular_infantry = 3
+					irregular_infantry = 3
+					irregular_infantry = 4
+					irregular_infantry = 4
 				}
 			}
 			add_ideas = NAZ_improved_irregulars_idea
@@ -564,10 +578,7 @@ focus_tree = {
 	focus = {
 		id = NAZ_utilize_our_strengths
 		icon = GFX_goal_generic_allies_build_infantry
-		prerequisite = {
-			focus = NAZ_strengthen_the_hunters
-			focus = NAZ_universal_conscription
-		}
+		prerequisite = { focus = NAZ_strengthen_the_hunters focus = NAZ_universal_conscription }
 
 		x = 1
 		y = 1
@@ -842,11 +853,11 @@ focus_tree = {
 					infantry = { x = 0 y = 0 }
 					infantry = { x = 0 y = 1 }
 					infantry = { x = 0 y = 2 }
-					infantry = { x = 0 y = 3 }
+					infantry = { x = 2 y = 0 }
 					infantry = { x = 1 y = 0 }
 					infantry = { x = 1 y = 1 }
 					infantry = { x = 1 y = 2 }
-					infantry = { x = 1 y = 3 }
+					infantry = { x = 2 y = 1 }
 				}
 			}
 			capital_scope = {
@@ -976,7 +987,7 @@ focus_tree = {
 		id = NAZ_Common_Cause
 		icon = GFX_goal_generic_political_pressure
 		relative_position_id = NAZ_Friend_of_Shurima
-		x = 1
+		x = 2
 		y = 1
 		cost = 10
 		prerequisite = {

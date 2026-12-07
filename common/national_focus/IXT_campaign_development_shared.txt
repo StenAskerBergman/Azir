@@ -1,0 +1,259 @@
+shared_focus = {
+    id = IXT_teach_the_axiomata
+    icon = GFX_goal_generic_scientific_exchange
+    x = 38
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_convene_yun_tal }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        add_tech_bonus = { name = IXT_axiomata_industry_study bonus = 0.25 uses = 1 category = industry }
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_the_arcology_workshops
+    icon = GFX_goal_generic_construct_civ_factory
+    relative_position_id = IXT_teach_the_axiomata
+    x = 0
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_teach_the_axiomata }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        owns_state = 35
+        controls_state = 35
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        35 = {
+            if = {
+                limit = { is_owned_and_controlled_by = ROOT }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+            }
+        }
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_the_sixteenth_axiom
+    icon = GFX_goal_generic_scientific_exchange
+    relative_position_id = IXT_teach_the_axiomata
+    x = 3
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_teach_the_axiomata }
+    prerequisite = { focus = IXT_qualify_field_crews }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        owns_state = 35
+        controls_state = 35
+        has_country_flag = IXT_quarry_crews_qualified
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        add_tech_bonus = { name = IXT_quarry_methods_study bonus = 0.25 uses = 1 category = excavation_tech }
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_water_through_the_terraces
+    icon = GFX_goal_generic_construct_infrastructure
+    relative_position_id = IXT_the_arcology_workshops
+    x = 0
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_the_arcology_workshops }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        owns_state = 35
+        controls_state = 35
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        35 = {
+            if = {
+                limit = { is_owned_and_controlled_by = ROOT }
+                add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+            }
+        }
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_store_for_the_monsoon
+    icon = GFX_goal_generic_construct_infrastructure
+    relative_position_id = IXT_water_through_the_terraces
+    x = 1
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_water_through_the_terraces }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        owns_state = 35
+        controls_state = 35
+        has_tech = tech_support
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        add_equipment_to_stockpile = { type = support_equipment_1 amount = 30 producer = ROOT }
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_the_wardens_map
+    icon = GFX_goal_generic_allies_build_infantry
+    x = 46
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_convene_yun_tal }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        army_experience = 10
+        add_command_power = 10
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_ambush_in_depth
+    icon = GFX_goal_generic_fortify_city
+    relative_position_id = IXT_the_wardens_map
+    x = 0
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_the_wardens_map }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        owns_state = 35
+        controls_state = 35
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        35 = {
+            if = {
+                limit = { is_owned_and_controlled_by = ROOT }
+                add_building_construction = { type = bunker level = 1 province = 4753 instant_build = yes }
+            }
+        }
+        army_experience = 5
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_secure_the_withdrawals
+    icon = GFX_goal_generic_construct_infrastructure
+    relative_position_id = IXT_ambush_in_depth
+    x = 0
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_ambush_in_depth }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        owns_state = 35
+        controls_state = 35
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        add_command_power = 15
+        add_war_support = 0.02
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_an_army_of_practitioners
+    icon = GFX_goal_generic_allies_build_infantry
+    relative_position_id = IXT_the_wardens_map
+    x = 2
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_the_wardens_map }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        army_experience = 15
+        add_command_power = 5
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_quarry_crews_at_the_front
+    icon = GFX_goal_generic_scientific_exchange
+    relative_position_id = IXT_an_army_of_practitioners
+    x = 0
+    y = 1
+    cost = 4
+    prerequisite = { focus = IXT_an_army_of_practitioners }
+    prerequisite = { focus = IXT_elemental_engineering }
+    available = {
+        tag = IXT
+        original_tag = IXT
+        has_civil_war = no
+        owns_state = 35
+        controls_state = 35
+        has_tech = IXT_elemental_engineering_design
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        army_experience = 10
+        add_tech_bonus = { name = IXT_field_support_study bonus = 0.25 uses = 1 category = support_tech }
+    }
+    ai_will_do = { factor = 12 }
+}
+
+shared_focus = {
+    id = IXT_negotiate_the_drake_pact
+    icon = GFX_rt_drake_cloud_flight_medium
+    relative_position_id = IXT_quarry_crews_at_the_front
+    x = 0
+    y = 1
+    cost = 8
+    prerequisite = { focus = IXT_quarry_crews_at_the_front }
+    available = {
+        tag = IXT
+        has_civil_war = no
+        owns_state = 35
+        controls_state = 35
+    }
+    cancel_if_invalid = yes
+    completion_reward = {
+        custom_effect_tooltip = rt_drake_pact_choice_tt
+        country_event = { id = rt_drake_pact.1 }
+    }
+    ai_will_do = { factor = 2 }
+}

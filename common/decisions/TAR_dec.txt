@@ -256,7 +256,7 @@ TAR_main_cat = { # Normal decisions
         icon = generic_decision
         allowed = { original_tag = TAR }
         visible = {
-            has_completed_focus = TAR_remember_us
+            has_completed_focus = TAR_into_the_shadows
             TAR_can_start_remembrance = yes
         }
         cost = 0
@@ -269,10 +269,10 @@ TAR_main_cat = { # Normal decisions
         allowed = { original_tag = TAR }
         visible = {
             tag = TAR
-            has_completed_focus = TAR_eclipse_preparation
+            has_completed_focus = TAR_prep_for_war
             TAR_eclipse_cause_recorded = yes
             NOT = { has_country_flag = TAR_remembrance_underway }
-            NOT = { has_completed_focus = TAR_victory_speech }
+            NOT = { has_completed_focus = TAR_change_of_hearts }
             NOT = { has_global_flag = TAR_eclipse_started }
         }
         available = {
@@ -295,9 +295,9 @@ TAR_main_cat = { # Normal decisions
         icon = generic_decision
         visible = {
             OR = {
-                has_completed_focus = TAR_solari_doctrine
-                has_completed_focus = TAR_lunari_doctrine
-                has_completed_focus = TAR_rakkor_doctrine
+                has_completed_focus = TAR_divine_mandate
+                has_completed_focus = TAR_change_of_hearts
+                has_completed_focus = TAR_rakkor_supremacy
             }
         }
         available = {
@@ -326,7 +326,7 @@ TAR_main_cat = { # Normal decisions
         icon = generic_decision
         visible = {
             OR = {
-                has_completed_focus = TAR_remember_summit
+                has_completed_focus = TAR_hold_the_light
                 has_country_flag = TAR_eclipse_solari_victory
             }
         }
@@ -350,7 +350,7 @@ TAR_main_cat = { # Normal decisions
 
     TAR_solari_law = {
         icon = generic_decision
-        visible = { has_completed_focus = TAR_solari_doctrine }
+        visible = { has_completed_focus = TAR_divine_mandate }
         available = {
             NOT = { has_country_flag = TAR_charter_review }
             has_power_balance = { id = TAR_balance_of_power }
@@ -369,10 +369,10 @@ TAR_main_cat = { # Normal decisions
         icon = generic_decision
         allowed = { original_tag = TAR }
         targets = { SHU NAZ XER }
-        target_root_trigger = { has_completed_focus = TAR_solari_doctrine }
+        target_root_trigger = { has_completed_focus = TAR_divine_mandate }
         target_trigger = { is_neighbor_of = FROM }
         visible = {
-            has_completed_focus = TAR_solari_doctrine
+            has_completed_focus = TAR_divine_mandate
             NOT = { has_country_flag = TAR_border_overture_sent }
         }
         available = {
@@ -391,7 +391,7 @@ TAR_main_cat = { # Normal decisions
     TAR_lunari_mandate_vote = {
         icon = generic_decision
         visible = {
-            has_completed_focus = TAR_remember_us
+            has_completed_focus = TAR_into_the_shadows
             NOT = { has_country_flag = TAR_eclipse_solari_victory }
         }
         available = {
@@ -414,7 +414,7 @@ TAR_main_cat = { # Normal decisions
 
     TAR_lunari_law = {
         icon = generic_decision
-        visible = { has_completed_focus = TAR_lunari_doctrine }
+        visible = { has_completed_focus = TAR_change_of_hearts }
         available = {
             NOT = { has_country_flag = TAR_charter_review }
             has_power_balance = { id = TAR_balance_of_power }
@@ -433,10 +433,10 @@ TAR_main_cat = { # Normal decisions
         icon = generic_decision
         allowed = { original_tag = TAR }
         targets = { SHU NAZ XER }
-        target_root_trigger = { has_completed_focus = TAR_lunari_doctrine }
+        target_root_trigger = { has_completed_focus = TAR_change_of_hearts }
         target_trigger = { is_neighbor_of = FROM }
         visible = {
-            has_completed_focus = TAR_lunari_doctrine
+            has_completed_focus = TAR_change_of_hearts
             NOT = { has_country_flag = TAR_border_overture_sent }
         }
         available = {
@@ -454,7 +454,7 @@ TAR_main_cat = { # Normal decisions
 
     TAR_rakkor_mandate_vote = {
         icon = generic_decision
-        visible = { has_completed_focus = TAR_reform }
+        visible = { has_completed_focus = TAR_path_of_mending }
         available = {
             NOT = { has_country_flag = TAR_charter_review }
             has_power_balance = { id = TAR_balance_of_power }
@@ -478,7 +478,7 @@ TAR_main_cat = { # Normal decisions
 
     TAR_rakkor_law = {
         icon = generic_decision
-        visible = { has_completed_focus = TAR_rakkor_doctrine }
+        visible = { has_completed_focus = TAR_rakkor_supremacy }
         available = {
             NOT = { has_country_flag = TAR_charter_review }
             has_power_balance = { id = TAR_balance_of_power }
@@ -498,10 +498,10 @@ TAR_main_cat = { # Normal decisions
         icon = generic_decision
         allowed = { original_tag = TAR }
         targets = { SHU NAZ XER }
-        target_root_trigger = { has_completed_focus = TAR_rakkor_doctrine }
+        target_root_trigger = { has_completed_focus = TAR_rakkor_supremacy }
         target_trigger = { is_neighbor_of = FROM }
         visible = {
-            has_completed_focus = TAR_rakkor_doctrine
+            has_completed_focus = TAR_rakkor_supremacy
             NOT = { has_country_flag = TAR_border_overture_sent }
         }
         available = {
@@ -522,7 +522,7 @@ TAR_main_cat = { # Normal decisions
 
     TAR_activate_rakkor_tenacity = {
         icon = GFX_decision_rakkor_tenacity
-        visible = { has_completed_focus = TAR_our_past }
+        visible = { OR = { has_completed_focus = TAR_path_of_mending has_completed_focus = TAR_strengthen_the_solari has_completed_focus = TAR_strengthen_the_lunari } }
         allowed = {
 			original_tag = TAR
         }
@@ -539,7 +539,7 @@ TAR_main_cat = { # Normal decisions
     TAR_activate_celestial_pilgrimage = {
         icon = GFX_decision_celestial_pilgrimage
         visible = {
-            has_completed_focus = TAR_integrate_opposition
+            has_completed_focus = TAR_balance_restored
         }
         allowed = {
 			original_tag = TAR
@@ -563,7 +563,7 @@ TAR_main_cat = { # Normal decisions
 			original_tag = TAR
 		}
 
-		visible = { has_completed_focus = TAR_remember_summit }
+		visible = { has_completed_focus = TAR_hold_the_light }
 		available = { has_power_balance = { id = TAR_balance_of_power } }
 
 		fire_only_once = no
@@ -603,7 +603,7 @@ TAR_main_cat = { # Normal decisions
 
 		allowed = { original_tag = TAR }
 
-		visible = { has_completed_focus = TAR_remember_us }
+		visible = { has_completed_focus = TAR_into_the_shadows }
 		available = { has_power_balance = { id = TAR_balance_of_power } }
 
 		fire_only_once = no

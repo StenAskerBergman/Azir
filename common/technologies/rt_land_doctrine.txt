@@ -1,6 +1,7 @@
-# Runeterra land doctrines: research-tab doctrine trees (layout pattern after Old World Blues).
-# Generated table: five trees, roots mutually exclusive, two exclusive branch choices per tree.
-# AI picks its tree through the rt_doctrine_ai_* scripted triggers (common/scripted_triggers/rt_land_doctrine_triggers.txt).
+# Runeterra army methods and Arcane Magic: research-tab trees (layout pattern after Old World Blues).
+# Four army roots are mutually exclusive with the seven expansion roots. Arcane Magic
+# keeps its save-stable IDs on a separate research page and can coexist with an army method.
+# AI preferences use rt_doctrine_ai_* scripted triggers (common/scripted_triggers/rt_land_doctrine_triggers.txt).
 
 technologies = {
 
@@ -8,7 +9,7 @@ technologies = {
 
 	# Elite Army
 	rt_elite_army = {
-		XOR = { rt_grand_army rt_hextech_warfare rt_arcane_cadres rt_void_swarm }
+		XOR = { rt_grand_army rt_hextech_warfare rt_void_swarm rt_irregular_warfare rt_warband_command rt_mobile_maneuver rt_stronghold_warfare rt_siege_warfare rt_expedition_warfare rt_integrated_host }
 
 		enable_tactic = tactic_planned_attack
 		enable_tactic = tactic_elastic_defense
@@ -39,17 +40,32 @@ technologies = {
 
 		ai_will_do = {
 			factor = 10
+			modifier = { factor = 0 rt_doctrine_ai_icathia_unresolved = yes }
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_elite = yes }
+				rt_doctrine_ai_void = yes
+			}
+			modifier = {
+				factor = 4
+				rt_doctrine_ai_elite = yes
+			}
+			modifier = {
+				factor = 2
+				num_divisions < 10
 			}
 			modifier = {
 				factor = 0
 				OR = {
 					is_researching_technology = rt_grand_army
 					is_researching_technology = rt_hextech_warfare
-					is_researching_technology = rt_arcane_cadres
 					is_researching_technology = rt_void_swarm
+					is_researching_technology = rt_irregular_warfare
+					is_researching_technology = rt_warband_command
+					is_researching_technology = rt_mobile_maneuver
+					is_researching_technology = rt_stronghold_warfare
+					is_researching_technology = rt_siege_warfare
+					is_researching_technology = rt_expedition_warfare
+					is_researching_technology = rt_integrated_host
 				}
 			}
 		}
@@ -87,7 +103,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_elite = yes }
+				NOT = { has_tech = rt_elite_army }
 			}
 		}
 	}
@@ -128,7 +144,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_elite = yes }
+				NOT = { has_tech = rt_elite_army }
 			}
 		}
 	}
@@ -167,7 +183,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_elite = yes }
+				NOT = { has_tech = rt_elite_army }
 			}
 			modifier = {
 				factor = 0
@@ -208,7 +224,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_elite = yes }
+				NOT = { has_tech = rt_elite_army }
 			}
 		}
 	}
@@ -245,7 +261,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_elite = yes }
+				NOT = { has_tech = rt_elite_army }
 			}
 		}
 	}
@@ -284,7 +300,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_elite = yes }
+				NOT = { has_tech = rt_elite_army }
 			}
 			modifier = {
 				factor = 0
@@ -326,7 +342,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_elite = yes }
+				NOT = { has_tech = rt_elite_army }
 			}
 		}
 	}
@@ -363,7 +379,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_elite = yes }
+				NOT = { has_tech = rt_elite_army }
 			}
 		}
 	}
@@ -404,7 +420,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_elite = yes }
+				NOT = { has_tech = rt_elite_army }
 			}
 		}
 	}
@@ -442,7 +458,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_elite = yes }
+				NOT = { has_tech = rt_elite_army }
 			}
 			modifier = {
 				factor = 0
@@ -479,7 +495,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_elite = yes }
+				NOT = { has_tech = rt_elite_army }
 			}
 		}
 	}
@@ -519,7 +535,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_elite = yes }
+				NOT = { has_tech = rt_elite_army }
 			}
 			modifier = {
 				factor = 0
@@ -554,7 +570,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_elite = yes }
+				NOT = { has_tech = rt_elite_army }
 			}
 		}
 	}
@@ -563,7 +579,7 @@ technologies = {
 
 	# Grand Army
 	rt_grand_army = {
-		XOR = { rt_elite_army rt_hextech_warfare rt_arcane_cadres rt_void_swarm }
+		XOR = { rt_elite_army rt_hextech_warfare rt_void_swarm rt_irregular_warfare rt_warband_command rt_mobile_maneuver rt_stronghold_warfare rt_siege_warfare rt_expedition_warfare rt_integrated_host }
 
 		enable_tactic = tactic_human_wave_tactics
 		enable_tactic = tactic_relentless_assault
@@ -594,17 +610,36 @@ technologies = {
 
 		ai_will_do = {
 			factor = 10
+			modifier = { factor = 0 rt_doctrine_ai_icathia_unresolved = yes }
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_grand = yes }
+				rt_doctrine_ai_void = yes
+			}
+			modifier = {
+				factor = 4
+				rt_doctrine_ai_grand = yes
+			}
+			modifier = {
+				factor = 2
+				num_divisions > 20
+			}
+			modifier = {
+				factor = 2
+				has_manpower > 100000
 			}
 			modifier = {
 				factor = 0
 				OR = {
 					is_researching_technology = rt_elite_army
 					is_researching_technology = rt_hextech_warfare
-					is_researching_technology = rt_arcane_cadres
 					is_researching_technology = rt_void_swarm
+					is_researching_technology = rt_irregular_warfare
+					is_researching_technology = rt_warband_command
+					is_researching_technology = rt_mobile_maneuver
+					is_researching_technology = rt_stronghold_warfare
+					is_researching_technology = rt_siege_warfare
+					is_researching_technology = rt_expedition_warfare
+					is_researching_technology = rt_integrated_host
 				}
 			}
 		}
@@ -640,7 +675,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_grand = yes }
+				NOT = { has_tech = rt_grand_army }
 			}
 		}
 	}
@@ -681,7 +716,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_grand = yes }
+				NOT = { has_tech = rt_grand_army }
 			}
 		}
 	}
@@ -720,7 +755,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_grand = yes }
+				NOT = { has_tech = rt_grand_army }
 			}
 			modifier = {
 				factor = 0
@@ -761,7 +796,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_grand = yes }
+				NOT = { has_tech = rt_grand_army }
 			}
 		}
 	}
@@ -798,7 +833,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_grand = yes }
+				NOT = { has_tech = rt_grand_army }
 			}
 		}
 	}
@@ -837,7 +872,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_grand = yes }
+				NOT = { has_tech = rt_grand_army }
 			}
 			modifier = {
 				factor = 0
@@ -876,7 +911,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_grand = yes }
+				NOT = { has_tech = rt_grand_army }
 			}
 		}
 	}
@@ -911,7 +946,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_grand = yes }
+				NOT = { has_tech = rt_grand_army }
 			}
 		}
 	}
@@ -950,7 +985,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_grand = yes }
+				NOT = { has_tech = rt_grand_army }
 			}
 		}
 	}
@@ -988,7 +1023,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_grand = yes }
+				NOT = { has_tech = rt_grand_army }
 			}
 			modifier = {
 				factor = 0
@@ -1025,7 +1060,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_grand = yes }
+				NOT = { has_tech = rt_grand_army }
 			}
 		}
 	}
@@ -1063,7 +1098,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_grand = yes }
+				NOT = { has_tech = rt_grand_army }
 			}
 			modifier = {
 				factor = 0
@@ -1098,7 +1133,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_grand = yes }
+				NOT = { has_tech = rt_grand_army }
 			}
 		}
 	}
@@ -1107,7 +1142,7 @@ technologies = {
 
 	# Hextech Warfare
 	rt_hextech_warfare = {
-		XOR = { rt_elite_army rt_grand_army rt_arcane_cadres rt_void_swarm }
+		XOR = { rt_elite_army rt_grand_army rt_void_swarm rt_irregular_warfare rt_warband_command rt_mobile_maneuver rt_stronghold_warfare rt_siege_warfare rt_expedition_warfare rt_integrated_host }
 
 		enable_tactic = tactic_blitz
 		enable_tactic = tactic_unexpected_thrust
@@ -1138,17 +1173,43 @@ technologies = {
 
 		ai_will_do = {
 			factor = 10
+			modifier = { factor = 0 rt_doctrine_ai_icathia_unresolved = yes }
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_hextech = yes }
+				rt_doctrine_ai_void = yes
+			}
+			modifier = {
+				factor = 4
+				rt_doctrine_ai_hextech = yes
+			}
+			modifier = {
+				factor = 6
+				OR = {
+					has_country_flag = rt_doctrine_show_hextech
+					has_country_flag = rt_doctrine_show_chemtech
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					has_template_containing_unit = motorized
+					has_template_containing_unit = light_armor
+					has_template_containing_unit = medium_armor
+				}
 			}
 			modifier = {
 				factor = 0
 				OR = {
 					is_researching_technology = rt_elite_army
 					is_researching_technology = rt_grand_army
-					is_researching_technology = rt_arcane_cadres
 					is_researching_technology = rt_void_swarm
+					is_researching_technology = rt_irregular_warfare
+					is_researching_technology = rt_warband_command
+					is_researching_technology = rt_mobile_maneuver
+					is_researching_technology = rt_stronghold_warfare
+					is_researching_technology = rt_siege_warfare
+					is_researching_technology = rt_expedition_warfare
+					is_researching_technology = rt_integrated_host
 				}
 			}
 		}
@@ -1186,7 +1247,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_hextech = yes }
+				NOT = { has_tech = rt_hextech_warfare }
 			}
 		}
 	}
@@ -1229,7 +1290,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_hextech = yes }
+				NOT = { has_tech = rt_hextech_warfare }
 			}
 		}
 	}
@@ -1267,7 +1328,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_hextech = yes }
+				NOT = { has_tech = rt_hextech_warfare }
 			}
 			modifier = {
 				factor = 0
@@ -1306,7 +1367,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_hextech = yes }
+				NOT = { has_tech = rt_hextech_warfare }
 			}
 		}
 	}
@@ -1343,7 +1404,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_hextech = yes }
+				NOT = { has_tech = rt_hextech_warfare }
 			}
 		}
 	}
@@ -1381,7 +1442,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_hextech = yes }
+				NOT = { has_tech = rt_hextech_warfare }
 			}
 			modifier = {
 				factor = 0
@@ -1422,7 +1483,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_hextech = yes }
+				NOT = { has_tech = rt_hextech_warfare }
 			}
 		}
 	}
@@ -1459,7 +1520,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_hextech = yes }
+				NOT = { has_tech = rt_hextech_warfare }
 			}
 		}
 	}
@@ -1500,7 +1561,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_hextech = yes }
+				NOT = { has_tech = rt_hextech_warfare }
 			}
 		}
 	}
@@ -1538,7 +1599,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_hextech = yes }
+				NOT = { has_tech = rt_hextech_warfare }
 			}
 			modifier = {
 				factor = 0
@@ -1575,7 +1636,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_hextech = yes }
+				NOT = { has_tech = rt_hextech_warfare }
 			}
 		}
 	}
@@ -1613,7 +1674,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_hextech = yes }
+				NOT = { has_tech = rt_hextech_warfare }
 			}
 			modifier = {
 				factor = 0
@@ -1648,16 +1709,22 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_hextech = yes }
+				NOT = { has_tech = rt_hextech_warfare }
 			}
 		}
 	}
 
-	### ARCANE CADRES ###
+	### ARCANE MAGIC ###
 
-	# Arcane Cadres
+	# Arcane Magic
 	rt_arcane_cadres = {
-		XOR = { rt_elite_army rt_grand_army rt_hextech_warfare rt_void_swarm }
+		allow_branch = {
+			OR = {
+				has_country_flag = rt_magic_practice_access
+				has_tech = rt_arcane_cadres
+				tag = MRE # Demacian mage rebellion can emerge after on_startup.
+			}
+		}
 
 		enable_tactic = tactic_overwhelming_fire
 		enable_tactic = tactic_barrage
@@ -1679,7 +1746,7 @@ technologies = {
 		xp_research_bonus = 0.5
 
 		folder = {
-			name = rt_land_doctrine_folder
+			name = rt_arcane_magic_folder
 			position = { x = 0 y = 1 }
 		}
 
@@ -1690,18 +1757,18 @@ technologies = {
 
 		ai_will_do = {
 			factor = 10
+			modifier = { factor = 0 rt_doctrine_ai_icathia_unresolved = yes }
 			modifier = {
-				factor = 0
-				NOT = { rt_doctrine_ai_arcane = yes }
+				factor = 4
+				rt_doctrine_ai_arcane = yes
 			}
 			modifier = {
-				factor = 0
-				OR = {
-					is_researching_technology = rt_elite_army
-					is_researching_technology = rt_grand_army
-					is_researching_technology = rt_hextech_warfare
-					is_researching_technology = rt_void_swarm
-				}
+				factor = 6
+				has_country_flag = rt_doctrine_show_ixtali_axiomata
+			}
+			modifier = {
+				factor = 2
+				has_tech = IXT_elemental_engineering_design
 			}
 		}
 	}
@@ -1725,7 +1792,7 @@ technologies = {
 		xp_research_bonus = 0.5
 
 		folder = {
-			name = rt_land_doctrine_folder
+			name = rt_arcane_magic_folder
 			position = { x = 0 y = 3 }
 		}
 
@@ -1738,7 +1805,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_arcane = yes }
+				NOT = { has_tech = rt_arcane_cadres }
 			}
 		}
 	}
@@ -1766,7 +1833,7 @@ technologies = {
 		xp_research_bonus = 0.5
 
 		folder = {
-			name = rt_land_doctrine_folder
+			name = rt_arcane_magic_folder
 			position = { x = 0 y = 5 }
 		}
 
@@ -1779,7 +1846,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_arcane = yes }
+				NOT = { has_tech = rt_arcane_cadres }
 			}
 		}
 	}
@@ -1804,7 +1871,7 @@ technologies = {
 		xp_research_bonus = 0.5
 
 		folder = {
-			name = rt_land_doctrine_folder
+			name = rt_arcane_magic_folder
 			position = { x = -2 y = 7 }
 		}
 
@@ -1817,7 +1884,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_arcane = yes }
+				NOT = { has_tech = rt_arcane_cadres }
 			}
 			modifier = {
 				factor = 0
@@ -1844,7 +1911,7 @@ technologies = {
 		xp_research_bonus = 0.5
 
 		folder = {
-			name = rt_land_doctrine_folder
+			name = rt_arcane_magic_folder
 			position = { x = -2 y = 9 }
 		}
 
@@ -1857,7 +1924,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_arcane = yes }
+				NOT = { has_tech = rt_arcane_cadres }
 			}
 		}
 	}
@@ -1881,7 +1948,7 @@ technologies = {
 		xp_research_bonus = 0.5
 
 		folder = {
-			name = rt_land_doctrine_folder
+			name = rt_arcane_magic_folder
 			position = { x = -2 y = 11 }
 		}
 
@@ -1894,7 +1961,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_arcane = yes }
+				NOT = { has_tech = rt_arcane_cadres }
 			}
 		}
 	}
@@ -1919,7 +1986,7 @@ technologies = {
 		xp_research_bonus = 0.5
 
 		folder = {
-			name = rt_land_doctrine_folder
+			name = rt_arcane_magic_folder
 			position = { x = 2 y = 7 }
 		}
 
@@ -1932,7 +1999,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_arcane = yes }
+				NOT = { has_tech = rt_arcane_cadres }
 			}
 			modifier = {
 				factor = 0
@@ -1958,7 +2025,7 @@ technologies = {
 		xp_research_bonus = 0.5
 
 		folder = {
-			name = rt_land_doctrine_folder
+			name = rt_arcane_magic_folder
 			position = { x = 2 y = 9 }
 		}
 
@@ -1971,7 +2038,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_arcane = yes }
+				NOT = { has_tech = rt_arcane_cadres }
 			}
 		}
 	}
@@ -1993,7 +2060,7 @@ technologies = {
 		xp_research_bonus = 0.5
 
 		folder = {
-			name = rt_land_doctrine_folder
+			name = rt_arcane_magic_folder
 			position = { x = 2 y = 11 }
 		}
 
@@ -2006,7 +2073,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_arcane = yes }
+				NOT = { has_tech = rt_arcane_cadres }
 			}
 		}
 	}
@@ -2034,7 +2101,7 @@ technologies = {
 		xp_research_bonus = 0.5
 
 		folder = {
-			name = rt_land_doctrine_folder
+			name = rt_arcane_magic_folder
 			position = { x = 0 y = 13 }
 		}
 
@@ -2047,7 +2114,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_arcane = yes }
+				NOT = { has_tech = rt_arcane_cadres }
 			}
 		}
 	}
@@ -2073,7 +2140,7 @@ technologies = {
 		xp_research_bonus = 0.5
 
 		folder = {
-			name = rt_land_doctrine_folder
+			name = rt_arcane_magic_folder
 			position = { x = -2 y = 15 }
 		}
 
@@ -2086,7 +2153,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_arcane = yes }
+				NOT = { has_tech = rt_arcane_cadres }
 			}
 			modifier = {
 				factor = 0
@@ -2109,7 +2176,7 @@ technologies = {
 		xp_research_bonus = 0.5
 
 		folder = {
-			name = rt_land_doctrine_folder
+			name = rt_arcane_magic_folder
 			position = { x = -2 y = 17 }
 		}
 
@@ -2122,7 +2189,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_arcane = yes }
+				NOT = { has_tech = rt_arcane_cadres }
 			}
 		}
 	}
@@ -2130,6 +2197,13 @@ technologies = {
 	# Spirit Pacts
 	rt_arcane_spirit_pacts = {
 		XOR = { rt_arcane_storm_callers }
+		allow_branch = {
+			OR = {
+				original_tag = ION
+				has_country_flag = rt_magic_spirit_pacts
+				has_tech = rt_arcane_spirit_pacts
+			}
+		}
 
 		org_loss_when_moving = -0.10
 		category_light_infantry = {
@@ -2147,7 +2221,7 @@ technologies = {
 		xp_research_bonus = 0.5
 
 		folder = {
-			name = rt_land_doctrine_folder
+			name = rt_arcane_magic_folder
 			position = { x = 2 y = 15 }
 		}
 
@@ -2160,7 +2234,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_arcane = yes }
+				NOT = { has_tech = rt_arcane_cadres }
 			}
 			modifier = {
 				factor = 0
@@ -2184,7 +2258,7 @@ technologies = {
 		xp_research_bonus = 0.5
 
 		folder = {
-			name = rt_land_doctrine_folder
+			name = rt_arcane_magic_folder
 			position = { x = 2 y = 17 }
 		}
 
@@ -2197,7 +2271,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_arcane = yes }
+				NOT = { has_tech = rt_arcane_cadres }
 			}
 		}
 	}
@@ -2206,9 +2280,9 @@ technologies = {
 
 	# Void Swarm
 	rt_void_swarm = {
-		XOR = { rt_elite_army rt_grand_army rt_hextech_warfare rt_arcane_cadres }
+		XOR = { rt_elite_army rt_grand_army rt_hextech_warfare rt_irregular_warfare rt_warband_command rt_mobile_maneuver rt_stronghold_warfare rt_siege_warfare rt_expedition_warfare rt_integrated_host }
 		allow_branch = {
-			original_tag = VOI
+			rt_doctrine_show_void = yes
 		}
 
 		enable_tactic = tactic_human_wave_tactics
@@ -2250,7 +2324,13 @@ technologies = {
 					is_researching_technology = rt_elite_army
 					is_researching_technology = rt_grand_army
 					is_researching_technology = rt_hextech_warfare
-					is_researching_technology = rt_arcane_cadres
+					is_researching_technology = rt_irregular_warfare
+					is_researching_technology = rt_warband_command
+					is_researching_technology = rt_mobile_maneuver
+					is_researching_technology = rt_stronghold_warfare
+					is_researching_technology = rt_siege_warfare
+					is_researching_technology = rt_expedition_warfare
+					is_researching_technology = rt_integrated_host
 				}
 			}
 		}
@@ -2286,7 +2366,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_void = yes }
+				NOT = { has_tech = rt_void_swarm }
 			}
 		}
 	}
@@ -2325,7 +2405,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_void = yes }
+				NOT = { has_tech = rt_void_swarm }
 			}
 		}
 	}
@@ -2363,7 +2443,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_void = yes }
+				NOT = { has_tech = rt_void_swarm }
 			}
 			modifier = {
 				factor = 0
@@ -2404,7 +2484,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_void = yes }
+				NOT = { has_tech = rt_void_swarm }
 			}
 		}
 	}
@@ -2440,7 +2520,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_void = yes }
+				NOT = { has_tech = rt_void_swarm }
 			}
 		}
 	}
@@ -2478,7 +2558,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_void = yes }
+				NOT = { has_tech = rt_void_swarm }
 			}
 			modifier = {
 				factor = 0
@@ -2518,7 +2598,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_void = yes }
+				NOT = { has_tech = rt_void_swarm }
 			}
 		}
 	}
@@ -2553,7 +2633,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_void = yes }
+				NOT = { has_tech = rt_void_swarm }
 			}
 		}
 	}
@@ -2592,18 +2672,19 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_void = yes }
+				NOT = { has_tech = rt_void_swarm }
 			}
 		}
 	}
 
-	# Heralds of Ruin
+	# Void Storm (stable technology ID for older saves)
 	rt_void_heralds_of_ruin = {
 		XOR = { rt_void_terror_of_the_abyss }
 
-		enable_tactic = tactic_overwhelming_fire
-		category_artillery = {
-			soft_attack = 0.10
+		enable_tactic = tactic_unexpected_thrust
+		recon_factor = 0.10
+		category_light_infantry = {
+			maximum_speed = 0.05
 		}
 
 		path = {
@@ -2630,7 +2711,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_void = yes }
+				NOT = { has_tech = rt_void_swarm }
 			}
 			modifier = {
 				factor = 0
@@ -2666,18 +2747,18 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_void = yes }
+				NOT = { has_tech = rt_void_swarm }
 			}
 		}
 	}
 
-	# Terror of the Abyss
+	# Void Onslaught (stable technology ID for older saves)
 	rt_void_terror_of_the_abyss = {
 		XOR = { rt_void_heralds_of_ruin }
 
 		army_morale_factor = 0.05
 		category_light_infantry = {
-			defense = 0.10
+			soft_attack = 0.05
 		}
 
 		path = {
@@ -2704,7 +2785,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_void = yes }
+				NOT = { has_tech = rt_void_swarm }
 			}
 			modifier = {
 				factor = 0
@@ -2739,7 +2820,7 @@ technologies = {
 			factor = 10
 			modifier = {
 				factor = 0
-				NOT = { rt_doctrine_ai_void = yes }
+				NOT = { has_tech = rt_void_swarm }
 			}
 		}
 	}

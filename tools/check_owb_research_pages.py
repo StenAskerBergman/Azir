@@ -88,6 +88,12 @@ def verify(preview):
     tabs = named_block(source_gui, "containerWindowType", "folder_tabs")
     folders = re.findall(r'\bname\s*=\s*"(\w+)_tab"', tabs)
     widgets = re.findall(r'containerWindowType\s*=\s*\{\s*name\s*=\s*"(techtree_fallout_\w+)"', source_gui)
+    if preview.resolve() == ROOT.resolve():
+        retired = "fallout_horse_tech_folder"
+        if retired in live_gui:
+            raise ValueError("The retired Equine Technologies page remains in Azir's research interface")
+        folders = [name for name in folders if name != retired]
+        widgets = [name for name in widgets if not name.startswith(f"techtree_{retired}_")]
     aliases = {f'"{entry["target"]}_tree"': f'"{key}_tree"' for key, entry in inventory()["technologies"].items()}
     aliases.update({'"owb_levels_32"': '"pipboy_32"', '"owb_monofont_16"': '"monofont_16"',
                     '"owb_monofont_24"': '"monofont_24"'})

@@ -1,0 +1,43 @@
+add_namespace = IXT_foreign_contacts
+country_event = {
+    id = IXT_foreign_contacts.1
+    title = IXT_foreign_contacts.1.t
+    desc = IXT_foreign_contacts.1.d
+    is_triggered_only = yes
+    timeout_days = 14
+    option = {
+        name = IXT_foreign_contacts.1.a
+        trigger = {
+            country_exists = IXT
+            is_subject = no
+            IXT = { is_subject = no has_civil_war = no }
+            NOT = { has_war_with = IXT }
+        }
+        add_opinion_modifier = { target = IXT modifier = IXT_shuriman_border_dialogue }
+        IXT = {
+            set_country_flag = IXT_shuriman_talks_accepted
+            add_opinion_modifier = { target = SHU modifier = IXT_shuriman_border_dialogue }
+            country_event = { id = IXT_foreign_contacts.2 }
+        }
+        ai_chance = { factor = 0 }
+    }
+    option = {
+        name = IXT_foreign_contacts.1.b
+        if = { limit = { country_exists = IXT } IXT = { country_event = { id = IXT_foreign_contacts.3 } } }
+        ai_chance = { factor = 1 }
+    }
+}
+country_event = {
+    id = IXT_foreign_contacts.2
+    title = IXT_foreign_contacts.2.t
+    desc = IXT_foreign_contacts.2.d
+    is_triggered_only = yes
+    option = { name = IXT_foreign_contacts.2.a }
+}
+country_event = {
+    id = IXT_foreign_contacts.3
+    title = IXT_foreign_contacts.3.t
+    desc = IXT_foreign_contacts.3.d
+    is_triggered_only = yes
+    option = { name = IXT_foreign_contacts.3.a }
+}

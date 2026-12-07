@@ -1,0 +1,439 @@
+defined_text = {
+	name = coring_button_label_name_scripted_loc
+	text = {
+		trigger = {
+			has_country_flag = terraformer_coring
+		}
+		localization_key = coring_button_label_terraformer_coring
+	}
+	text = {
+		trigger = {
+			has_country_flag = machinoform_coring
+		}
+		localization_key = coring_button_label_machinoform_coring
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				var = modifier@pacification_system_enabled
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		localization_key = coring_button_label_pacification_coring
+	}
+	text = {
+		localization_key = coring_button_label_default_coring
+	}
+
+}
+
+defined_text = {
+	name = coring_button_bonus_effect_scripted_loc
+	text = {
+		trigger = {
+			has_country_flag = terraformer_coring
+			AND = { has_event_target = owb_coring_source_country_TTM event_target:owb_coring_source_country_TTM = { has_country_flag = owb_coring_source_focus_ttm_a_paintbrush_for_the_wastes } }
+		}
+		localization_key = ttm_the_nursery_factory_effects
+	}
+	text = {
+		trigger = {
+			has_country_flag = machinoform_coring
+			AND = { has_event_target = owb_coring_source_country_ROS event_target:owb_coring_source_country_ROS = { has_country_flag = owb_coring_source_focus_ROS_terraforming } }
+		}
+		localization_key = ros_machinoforming_effects
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				var = modifier@coring_police_div
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		localization_key = coring_police_div_tt
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				var = modifier@coring_free_population_in_state
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		localization_key = coring_free_population_in_state_tt
+	}
+	text = {
+		trigger = {
+			has_country_flag = owb_coring_source_cosmetic_SHA_cosmetic
+		}
+		localization_key = sha_secret_coring_effects
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				var = modifier@pacification_system_enabled
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		localization_key = state_pacification_tt
+	}
+	text = {
+		trigger = {
+			has_country_flag = is_raider_nation
+			NOT = { has_country_flag = do_not_ransack_states }
+		}
+		localization_key = raider_ransack_tt
+	}
+	text = {
+		trigger = {
+			has_country_flag = owb_coring_source_tag_RES
+			has_country_flag = RES_coring_unlocked_flag
+		}
+		localization_key = res_coring_effect_tt
+	}
+	text = {
+		localization_key = ""
+	}
+
+}
+
+defined_text = {
+	name = caps_per_infra_from_coring_raider_tt
+	text = {
+		trigger = {
+				
+				set_temp_variable = { caps_amount = 1 }
+				set_temp_variable = { caps_ratio = 5 }
+				add_to_temp_variable = { caps_ratio = modifier@coring_raider_caps_per_infrastructure_mod }
+				multiply_temp_variable = { caps_amount = caps_ratio }
+		}
+		localization_key = "[?caps_amount]"
+	}
+
+}
+
+defined_text = {
+	name = cp_per_infra_from_coring_raider_tt
+	text = {
+		trigger = {
+				
+				set_temp_variable = { cp_amount = 1 }
+				set_temp_variable = { cp_ratio = 5 }
+				add_to_temp_variable = { cp_ratio = modifier@coring_raider_command_power_per_infrastructure_mod }
+				multiply_temp_variable = { cp_amount = cp_ratio }
+		}
+		localization_key = "[?cp_amount]"
+	}
+
+}
+
+defined_text = {
+	name = equ_per_infra_from_coring_raider_tt
+	text = {
+		trigger = {
+				
+				set_temp_variable = { equ_amount = 1 }
+				set_temp_variable = { equ_ratio = 25 }
+				add_to_temp_variable = { equ_ratio = modifier@coring_raider_infantry_equipment_per_infrastructure_mod }
+				multiply_temp_variable = { equ_amount = equ_ratio }
+		}
+		localization_key = "[?equ_amount]"
+	}
+
+}
+
+defined_text = {
+	name = GetFalloutCoreMapModeTooltip
+
+	text = {
+		trigger = {
+			is_core_of = ROOT
+		}
+		localization_key = fallout_core_map_mode_tt_core
+	}
+	text = {
+		trigger = {
+			is_owned_by = ROOT
+		}
+		localization_key = fallout_core_map_mode_tt_owned
+	}
+	text = {
+		trigger = {
+			is_controlled_by = ROOT
+		}
+		localization_key = fallout_core_map_mode_tt_occupied
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = ""
+	}
+
+}
+
+defined_text = {
+	name = GetFalloutCoreMapModeTooltipDelayed
+
+	text = {
+		trigger = {
+			is_owned_and_controlled_by = ROOT
+			OR = {
+				AND = {
+					add_core_visibility_trigger = yes
+					add_core_trigger = yes
+				}
+				AND = {
+					add_core_tlaloc_visibility_trigger = yes
+					add_core_tlaloc_trigger = yes
+				}
+				AND = {
+					add_core_two_visibility_trigger = yes
+					add_core_two_trigger = yes
+				}
+				AND = {
+					add_core_res_visibility_trigger = yes
+					add_core_res_trigger = yes
+				}
+				AND = {
+					add_core_ton_visibility_trigger = yes
+					add_core_ton_trigger = yes
+				}
+			}
+		}
+		localization_key = fallout_core_map_mode_tt_can_core
+	}
+	text = {
+		trigger = {
+			is_owned_by = ROOT
+			NOT = { is_controlled_by = ROOT }
+		}
+		localization_key = fallout_core_map_mode_tt_occupied_by_enemy
+	}
+	text = {
+		trigger = {
+			is_core_of = ROOT
+			NOT = { is_owned_by = ROOT }
+			is_controlled_by = ROOT
+		}
+		localization_key = fallout_core_map_mode_tt_core_not_owned_but_controlled
+	}
+	text = {
+		trigger = {
+			is_core_of = ROOT
+			NOT = { is_owned_by = ROOT }
+		}
+		localization_key = fallout_core_map_mode_tt_core_not_owned
+	}
+	text = {
+		trigger = {
+			is_controlled_by = ROOT
+			NOT = { is_owned_by = ROOT }
+		}
+		localization_key = fallout_core_map_mode_tt_occupied_info
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = ""
+	}
+
+}
+
+defined_text = {
+	name = GetFalloutDiplomaticRangeMapModeTooltip
+	text = {
+		trigger = {
+			tag = ROOT
+		}
+		localization_key = fallout_diplomatic_range_map_mode_tt_us
+	}
+	text = {
+		trigger = {
+			OR = {
+				PREV = {
+					within_reachable_land_distance_of_prev = yes
+				}
+				ROOT = {
+					within_reachable_land_distance_of_prev = yes
+				}
+			}
+		}
+		localization_key = fallout_diplomatic_range_map_mode_tt_in_range
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = fallout_diplomatic_range_map_mode_tt_not_in_range
+	}
+
+}
+
+defined_text = {
+	name = GetFalloutDiplomaticRangeMapModeTooltipDelayed
+	text = {
+		trigger = {
+			NOT = { tag = ROOT }
+			ROOT = {
+				PREV = {
+					is_neighbor_of = PREV
+					calculate_land_distance_of_prev = yes 
+					set_temp_variable = { closest_distance_to_controller = closest_distance_to@ROOT }
+				}
+			}
+		}
+		localization_key = fallout_diplomatic_range_map_mode_tt_delayed_neighbor
+	}
+	text = {
+		trigger = {
+			NOT = { tag = ROOT }
+			ROOT = {
+				PREV = {
+					OR = {
+						within_reachable_land_distance_of_prev = yes 
+						always = yes
+					}
+					set_temp_variable = { closest_distance_to_controller = closest_distance_to@ROOT }
+				}
+			}
+		}
+		localization_key = fallout_diplomatic_range_map_mode_tt_delayed
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = ""
+	}
+
+}
+
+defined_text = {
+	name = GetFalloutCoreCreationMapModeTooltip
+
+	text = {
+		trigger = {
+			is_owned_and_controlled_by = ROOT
+			is_core_of = ROOT
+		}
+		localization_key = fallout_core_creation_map_mode_tt_is_core
+	}
+	text = {
+		trigger = {
+			is_owned_and_controlled_by = ROOT
+			OR = {
+				AND = {
+					add_core_visibility_trigger = yes
+					add_core_trigger = yes
+				}
+				AND = {
+					add_core_tlaloc_visibility_trigger = yes
+					add_core_tlaloc_trigger = yes
+				}
+				AND = {
+					add_core_two_visibility_trigger = yes
+					add_core_two_trigger = yes
+				}
+				AND = {
+					add_core_res_visibility_trigger = yes
+					add_core_res_trigger = yes
+				}
+				AND = {
+					add_core_ton_visibility_trigger = yes
+					add_core_ton_trigger = yes
+				}
+			}
+		}
+		localization_key = fallout_core_creation_map_mode_tt_can_core
+	}
+	text = {
+		trigger = {
+			is_owned_and_controlled_by = ROOT
+		}
+		localization_key = fallout_core_creation_map_mode_tt
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = ""
+	}
+
+}
+
+defined_text = {
+	name = GetFalloutCoreCreationMapModeTooltipDelayed
+
+	text = {
+		trigger = {
+			is_owned_and_controlled_by = ROOT
+			NOT = { is_core_of = ROOT }
+			add_core_visibility_trigger = yes
+			OR = {
+				coring_political_power_cost_trigger = yes
+				always = yes
+			}
+		}
+		localization_key = fallout_core_creation_map_mode_tt_delayed
+	}
+	text = {
+		trigger = {
+			is_owned_and_controlled_by = ROOT
+			NOT = { is_core_of = ROOT }
+			add_core_tlaloc_visibility_trigger = yes
+			OR = {
+				coring_energy_cost_triggger = yes
+				always = yes
+			}
+		}
+		localization_key = fallout_core_creation_map_mode_tt_delayed_tlaloc
+	}
+	text = {
+		trigger = {
+			is_owned_and_controlled_by = ROOT
+			NOT = { is_core_of = ROOT }
+			add_core_two_visibility_trigger = yes
+			OR = {
+				coring_equipment_cost_trigger = yes
+				always = yes
+			}
+		}
+		localization_key = fallout_core_creation_map_mode_tt_delayed_two
+	}
+	text = {
+		trigger = {
+			is_owned_and_controlled_by = ROOT
+			NOT = { is_core_of = ROOT }
+			add_core_res_visibility_trigger = yes
+			
+			
+			
+			
+		}
+		localization_key = fallout_core_creation_map_mode_tt_delayed_res
+	}
+	text = {
+		trigger = {
+			is_owned_and_controlled_by = ROOT
+			NOT = { is_core_of = ROOT }
+			add_core_ton_visibility_trigger = yes
+			OR = {
+				coring_food_cost_trigger = yes
+				always = yes
+			}
+		}
+		localization_key = fallout_core_creation_map_mode_tt_delayed_ton
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = ""
+	}
+
+}

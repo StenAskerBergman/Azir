@@ -66,4 +66,29 @@ on_actions = {
 			}
 		}
 	}
+
+	# Shakkal's general defensive rally begins when it enters any war.
+	# ROOT is the attacking side and FROM is the defending side.
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						tag = SHK
+						NOT = { has_idea = True_Enemy }
+					}
+				}
+				ROOT = { add_ideas = True_Enemy }
+			}
+			if = {
+				limit = {
+					FROM = {
+						tag = SHK
+						NOT = { has_idea = True_Enemy }
+					}
+				}
+				FROM = { add_ideas = True_Enemy }
+			}
+		}
+	}
 }

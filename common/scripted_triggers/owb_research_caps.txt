@@ -1,0 +1,135 @@
+get_caps_income = {
+    set_temp_variable = { caps_net_income_temp = 0 }
+    all_of = {
+        array = caps_income_amount
+        value = amount
+        index = i
+        
+        apply_indexed_income_modifiers = yes
+        add_to_temp_variable = { caps_net_income_temp = amount }
+    }
+}
+apply_indexed_income_modifiers = {
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    if = {
+        limit = {
+            check_variable = { caps_income_id^i = 3 }
+        }
+        set_temp_variable = { inc_mod = modifier@evolution_income_source_modifier_3 }
+        add_to_temp_variable = { inc_mod = 1 }
+        multiply_temp_variable = {
+            amount = inc_mod
+        }
+    }
+    
+    set_temp_variable = { temp_income_mod_var = modifier@caps_income_modifier }
+    add_to_temp_variable = { temp_income_mod_var = 1 }
+    multiply_temp_variable = {
+        amount = temp_income_mod_var
+    }
+}
+apply_indexed_expense_modifiers = {
+    
+    
+    if = {
+        limit = {
+            check_variable = { caps_expense_id^i = 4 }
+        }
+        set_temp_variable = { exp_mod = modifier@evolution_income_source_modifier_4 }
+        add_to_temp_variable = { exp_mod = 1 }
+        multiply_temp_variable = {
+            amount = exp_mod
+        }
+    }
+    
+    set_temp_variable = { temp_expense_mod_var = modifier@caps_expense_modifier }
+    add_to_temp_variable = { temp_expense_mod_var = 1 }
+    multiply_temp_variable = {
+        amount = temp_expense_mod_var
+    }
+}
+is_valid_state_for_civilian_factory_core = {
+	free_building_slots = {
+		building = industrial_complex
+		size > 0
+		include_locked = yes
+	}
+	is_impassable = no
+	OR = {
+		is_core_of = ROOT
+		NOT = {
+			owner = {
+				any_owned_state = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+			}
+		}
+	}
+}
+is_valid_state_for_3_civilian_factories = {
+	free_building_slots = {
+		building = industrial_complex
+		size > 2
+		include_locked = yes
+	}
+	is_impassable = no
+	OR = {
+		is_core_of = ROOT
+		NOT = {
+			owner = {
+				any_owned_state = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 2
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+			}
+		}
+		is_owned_by = ROOT
+	}
+}
+is_valid_state_for_3_arms_factories = {
+	free_building_slots = {
+		building = arms_factory
+		size > 2
+		include_locked = yes
+	}
+	is_impassable = no
+	OR = {
+		is_core_of = ROOT
+		NOT = {
+			owner = {
+				any_owned_state = {
+					free_building_slots = {
+						building = arms_factory
+						size > 2
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+			}
+		}
+		is_owned_by = ROOT
+	}
+}

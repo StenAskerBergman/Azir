@@ -282,7 +282,19 @@ All documentation files are available in both **Markdown (.md)** and **HTML (.ht
 **Aurma Focus Tree:** Maritime-focused nation with naval development paths  
 **Shakkal Focus Tree:** Regional Shuriman power  
 **Void Focus Tree:** Icathian/Void content  
-**Raider Focus Tree:** Shared raider mechanics (`raider_focus_shared.txt`)
+**Raider Focus Tree:** Shared raider mechanics (`raider_focus_shared.txt`)  
+**Mudtown Focus Tree (`MUD_focus.txt`, added 2 December 2026, not yet tested in game):** A Free Town north of the Serpentine River Delta, governed by its Local Council. The root focus, The Clock Is Ticking, sets the theme: the mainland powers are waking and the Mayor must have the town ready. The tree has 28 focuses in four branches:
+- **Mud and Brick:** red-shale clay for Piltover's brickworks, Nirpooti groves (fed meat, never fish), the five-day trade run and cargo causeways.
+- **Parlours and Rogues:** gambling dens, the Card Master (where Twisted Fate and Graves met), Ezreal's Krakenhand game and a thieves' amnesty.
+- **Whose Free Town?:** three mutually exclusive routes. The Medarda Charter (Sallie One-Eye) asks Piltover to take Mudtown as an `autonomy_colony` subject. The Bilgewater Compact asks Bilgewater the same. A Free Town stays independent and guarantees Harelport.
+- **Heed the Call:** town watch, red-brick bastions, coastal batteries and Watch Every Horizon.
+
+The capstone is So... Are You Ready?. The subject routes are decided by event, so the overlord can refuse.
+
+**Additions:**
+- **Opening events:** on startup, events `MUD_mudtown.100`–`.103` run the mayoral election (Quintero, Carbajal or Montoya), then decide who holds the docks, how the parlours are policed and where the Nirpooti harvest goes.
+- **Starting spirits:** Mudtown begins with Rampant Gambling (debuff) and Wild Nirpooti Beds (weak buff). The gambling line upgrades Rampant → Licensed Parlours → The House Always Wins. The Nirpooti line upgrades Wild Beds → Groves → Well-Fed → Nirpooti for the North (a new focus, so the tree now has 29).
+- **AI allegiance:** the AI elects Carbajal or Montoya 50/50. That sets `MUD_leans_piltover` or `MUD_leans_bilgewater`, and the focus AI follows the flag. AI overlords always accept an AI Mudtown's request. Files: `common/ideas/MUD_mudtown_ideas.txt`, `events/MUD_mudtown_events.txt` (namespace `MUD_mudtown`), `interface/ideas-MUD_mudtown_customicons.gfx`, `localisation/english/focus_MUD_mudtown_l_english.yml` and `MUD_mudtown_l_english.yml`. Focus icons and spirit art are existing vanilla or mod sprites used as placeholders.
 
 ---
 

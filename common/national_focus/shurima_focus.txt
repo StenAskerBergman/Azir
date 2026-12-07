@@ -34,10 +34,7 @@ focus_tree = {
 		search_filters = {
 			FOCUS_FILTER_STABILITY
 		}
-		prerequisite = {
-			focus = SHU_emperor
-			focus = SHU_empress
-		}
+		prerequisite = { focus = SHU_emperor focus = SHU_empress }
 
 		completion_reward = {
 			add_political_power = 100
@@ -130,7 +127,10 @@ focus_tree = {
 		}
 		completion_reward = {
 
-			country_event = shurima.1
+			custom_effect_tooltip = SHU_opening_folio_crown_focus_tt
+			hidden_effect = {
+				SHU_opening_show_crown_folio = yes
+			}
 		}
 	}
 
@@ -296,44 +296,6 @@ focus_tree = {
 			add_stability = 0.02
 			set_country_flag = SHU_slavery_debate_opened
 			country_event = shu_witness.1
-		}
-	}
-
-	focus = {
-		id = SHU_imperial_depositions
-		icon = GFX_SHU_imperial_courts
-		search_filters = { FOCUS_FILTER_SHU_SLAVERY }
-		relative_position_id = SHU_question_of_slavery
-		x = -1
-		y = 1
-		cost = 5
-		prerequisite = { focus = SHU_question_of_slavery }
-		available = {
-			has_country_flag = SHU_witness_seal
-			has_country_flag = SHU_witness_upheld
-		}
-		completion_reward = {
-			add_political_power = 25
-			country_event = shu_witness.3
-		}
-	}
-
-	focus = {
-		id = SHU_recognise_travellers
-		icon = GFX_SHU_question_of_slavery
-		search_filters = { FOCUS_FILTER_SHU_SLAVERY }
-		relative_position_id = SHU_question_of_slavery
-		x = 1
-		y = 1
-		cost = 5
-		prerequisite = { focus = SHU_question_of_slavery }
-		available = {
-			has_country_flag = SHU_witness_writ
-			has_country_flag = SHU_witness_upheld
-		}
-		completion_reward = {
-			add_political_power = 25
-			country_event = shu_witness.4
 		}
 	}
 
@@ -886,10 +848,7 @@ completion_reward = {
 		search_filters = {
 			FOCUS_FILTER_POLITICAL
 		}
-		prerequisite = {
-			focus = SHU_annex_nazumah
-			focus = SHU_puppet_nazumah
-		}
+		prerequisite = { focus = SHU_annex_nazumah focus = SHU_puppet_nazumah }
 		bypass = {
 			ROOT = {
 				has_character = VOI_Kassadin
@@ -1033,10 +992,7 @@ completion_reward = {
 		y=0
 		cost = 5
 		relative_position_id = SHU_hunters_for_hire
-		prerequisite = {
-			focus = SHU_annex_nazumah
-			focus = SHU_puppet_nazumah
-		}
+		prerequisite = { focus = SHU_annex_nazumah focus = SHU_puppet_nazumah }
 		mutually_exclusive = { focus = SHU_nazumahs_pride }
 
 		completion_reward = {
@@ -1080,10 +1036,7 @@ completion_reward = {
 			FOCUS_FILTER_STABILITY
 		}
 
-		prerequisite = {
-			focus = SHU_puppet_nazumah
-			focus = SHU_nazumah_alliance
-		}
+		prerequisite = { focus = SHU_puppet_nazumah focus = SHU_nazumah_alliance }
 
 
 		completion_reward = {
@@ -1108,10 +1061,7 @@ completion_reward = {
 			focus = SHU_subjugate_the_locals
 		}
 
-		prerequisite = {
-			focus = SHU_puppet_nazumah
-			focus = SHU_nazumah_alliance
-		}
+		prerequisite = { focus = SHU_puppet_nazumah focus = SHU_nazumah_alliance }
 
 		completion_reward = {
 			add_ideas = shuriman_recognition
@@ -1125,12 +1075,9 @@ completion_reward = {
 		x=-1
 		y=1
 		relative_position_id = SHU_nazumahs_pride
-		prerequisite = {
-			focus = SHU_hunters_for_hire
-			focus = SHU_nazumahs_pride
-			focus = SHU_marai_marines
-			focus = SHU_subjugate_the_locals
-		}
+		prerequisite = { focus = SHU_hunters_for_hire }
+		prerequisite = { focus = SHU_marai_marines }
+		prerequisite = { focus = SHU_nazumahs_pride focus = SHU_subjugate_the_locals }
 
 		completion_reward = {
 			army_experience = 15
@@ -1552,10 +1499,7 @@ completion_reward = {
 		x=2
 		y=1
 		relative_position_id = SHU_annex_targon
-		prerequisite = {
-			focus = SHU_annex_targon
-			focus = SHU_puppet_or_ally_targon
-		}
+		prerequisite = { focus = SHU_annex_targon focus = SHU_puppet_or_ally_targon }
 		completion_reward = {
 			add_political_power = 75
 			random_owned_controlled_state = { add_resource = { type = steel amount = 8 } }
@@ -1817,10 +1761,7 @@ completion_reward = {
 		x=0
 		y=2
 		relative_position_id = SHU_fate_of_ixtal
-		prerequisite = {
-			focus = SHU_puppet_or_ally_ixtal
-			focus = SHU_annex_ixtal
-		}
+		prerequisite = { focus = SHU_puppet_or_ally_ixtal focus = SHU_annex_ixtal }
 		completion_reward = {
 			add_political_power = 75
 			random_owned_controlled_state = { add_resource = { type = steel amount = 8 } }
@@ -2435,7 +2376,13 @@ completion_reward = {
 		}
 
 		available = {
-			is_faction_leader = yes
+			OR = {
+				is_in_faction = no
+				AND = {
+					is_faction_leader = yes
+					has_faction_template = faction_template_SHU_alliance
+				}
+			}
 			BLG = {
 				exists = yes
 				is_in_faction = no
@@ -2446,6 +2393,11 @@ completion_reward = {
 		}
 
 		completion_reward = {
+			if = {
+				limit = { is_in_faction = no }
+				set_rule = { can_create_factions = yes }
+				create_faction_from_template = faction_template_SHU_alliance
+			}
 			BLG = {
 				if = {
 					limit = {
@@ -2613,7 +2565,13 @@ completion_reward = {
 		}
 
 		available = {
-			is_faction_leader = yes
+			OR = {
+				is_in_faction = no
+				AND = {
+					is_faction_leader = yes
+					has_faction_template = faction_template_SHU_alliance
+				}
+			}
 			AUR = {
 				exists = yes
 				is_in_faction = no
@@ -2624,6 +2582,11 @@ completion_reward = {
 		}
 
 		completion_reward = {
+			if = {
+				limit = { is_in_faction = no }
+				set_rule = { can_create_factions = yes }
+				create_faction_from_template = faction_template_SHU_alliance
+			}
 			AUR = {
 				if = {
 					limit = {
@@ -4619,7 +4582,8 @@ completion_reward = {
 		# relative_position_id = SHU_we_remember_shurima
 		completion_reward = {
 			SHU_advance_myth = yes # From Myth to Mythical
-			country_event = { id = shurima.565 days = 1 }
+			custom_effect_tooltip = SHU_opening_folio_remembrance_focus_tt
+			hidden_effect = { country_event = { id = SHU_opening_folio.1 days = 1 } }
 		}
 	}
 
@@ -5156,7 +5120,13 @@ completion_reward = {
 		}
 
 		available = {
-			is_faction_leader = yes
+			OR = {
+				is_in_faction = no
+				AND = {
+					is_faction_leader = yes
+					has_faction_template = faction_template_SHU_alliance
+				}
+			}
 			NAZ = {
 				exists = yes
 				is_in_faction = no
@@ -5167,6 +5137,11 @@ completion_reward = {
 		}
 
 		completion_reward = {
+			if = {
+				limit = { is_in_faction = no }
+				set_rule = { can_create_factions = yes }
+				create_faction_from_template = faction_template_SHU_alliance
+			}
 			NAZ = {
 				if = {
 					limit = {
@@ -5344,11 +5319,7 @@ completion_reward = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = yes
-		prerequisite = {
-			focus = SHU_school_of_nasus
-			focus = SHU_shuriman_university
-			focus = SHU_officer_school
-		}
+		prerequisite = { focus = SHU_school_of_nasus focus = SHU_shuriman_university focus = SHU_officer_school }
 		mutually_exclusive = {
 			focus = SHU_rebuild_library
 			focus = SHU_war_academy
@@ -5384,11 +5355,7 @@ completion_reward = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = yes
-		prerequisite = {
-			focus = SHU_school_of_nasus
-			focus = SHU_shuriman_university
-			focus = SHU_officer_school
-		}
+		prerequisite = { focus = SHU_school_of_nasus focus = SHU_shuriman_university focus = SHU_officer_school }
 		mutually_exclusive = {
 			focus = SHU_library_of_nasus
 			focus = SHU_war_academy
@@ -5422,11 +5389,7 @@ completion_reward = {
 		continue_if_invalid = no
 		available_if_capitulated = yes
 
-		prerequisite = {
-			focus = SHU_school_of_nasus
-			focus = SHU_shuriman_university
-			focus = SHU_officer_school
-		}
+		prerequisite = { focus = SHU_school_of_nasus focus = SHU_shuriman_university focus = SHU_officer_school }
 
 		mutually_exclusive = {
 			focus = SHU_rebuild_library
@@ -5467,11 +5430,7 @@ completion_reward = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = yes
-		prerequisite = {
-			focus = SHU_library_of_nasus
-			focus = SHU_rebuild_library
-			focus = SHU_war_academy
-		}
+		prerequisite = { focus = SHU_library_of_nasus focus = SHU_rebuild_library focus = SHU_war_academy }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			SHU_advance_myth = yes # From Myth to Mythical

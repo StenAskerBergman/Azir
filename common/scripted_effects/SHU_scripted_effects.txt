@@ -32,7 +32,13 @@ SHU_increase_unity = {
         }
     }
     else_if = {
-        limit = { has_idea = Shurima_apart }
+        limit = {
+            has_idea = Shurima_apart
+            OR = {
+                NOT = { has_country_flag = SHU_shurima_reclaimed }
+                all_core_state = { is_controlled_by = ROOT }
+            }
+        }
         swap_ideas = {
             remove_idea = Shurima_apart
             add_idea = Shurima_united

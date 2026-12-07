@@ -1,0 +1,100 @@
+add_namespace = SHK_campaign
+country_event = {
+    id = SHK_campaign.1
+    title = SHK_campaign.1.t desc = SHK_campaign.1.d
+    picture = GFX_SHK_event_raid
+    is_triggered_only = yes
+    fire_only_once = no
+    option = { name = SHK_campaign.1.a trigger = { has_political_power > 24 } add_political_power = -25 set_country_flag = { flag = SHK_caravans_guarded days = 60 } ai_chance = { factor = 70 } }
+    option = { name = SHK_campaign.1.b ai_chance = { factor = 30 } }
+}
+country_event = {
+    id = SHK_campaign.2
+    title = SHK_campaign.2.t desc = SHK_campaign.2.d
+    picture = GFX_SHK_event_spoils
+    is_triggered_only = yes
+    
+    option = { name = SHK_campaign.2.a }
+}
+country_event = {
+    id = SHK_campaign.3
+    title = SHK_campaign.3.t desc = SHK_campaign.3.d
+    picture = GFX_SHK_event_retreat
+    is_triggered_only = yes
+    
+    option = { name = SHK_campaign.3.a }
+}
+country_event = {
+    id = SHK_campaign.4
+    title = SHK_campaign.4.t desc = SHK_campaign.4.d
+    picture = GFX_SHK_event_spoils
+    is_triggered_only = yes
+    
+    option = { name = SHK_campaign.4.a }
+}
+country_event = {
+    id = SHK_campaign.5
+    title = SHK_campaign.5.t desc = SHK_campaign.5.d
+    picture = GFX_SHK_event_retreat
+    is_triggered_only = yes
+    
+    option = { name = SHK_campaign.5.a }
+}
+country_event = {
+    id = SHK_campaign.6
+    title = SHK_campaign.6.t desc = SHK_campaign.6.d
+    picture = GFX_SHK_event_camp
+    is_triggered_only = yes
+    
+    option = { name = SHK_campaign.6.a }
+}
+country_event = {
+    id = SHK_campaign.100
+    title = SHK_campaign.100.t desc = SHK_campaign.100.d
+    picture = GFX_SHK_event_camp
+    is_triggered_only = yes
+    
+    option = { name = SHK_campaign.100.a remove_ideas = { SHK_compact_policy SHK_levy_policy SHK_council_policy } add_ideas = SHK_compact_policy ai_chance = { factor = 50 } }
+option = { name = SHK_campaign.100.b remove_ideas = { SHK_compact_policy SHK_levy_policy SHK_council_policy } add_ideas = SHK_levy_policy ai_chance = { factor = 50 } }
+
+}
+country_event = {
+    id = SHK_campaign.101
+    title = SHK_campaign.101.t desc = SHK_campaign.101.d
+    picture = GFX_SHK_event_camp
+    is_triggered_only = yes
+    
+    option = { name = SHK_campaign.101.a add_popularity = { ideology = democratic popularity = 0.25 } create_country_leader = { name = "Rasha" desc = POLITICS_RASHA_DESC picture = "gfx/leaders/SHK/portrait_shk_rasha_large.dds" ideology = conservatism traits = { } } set_politics = { ruling_party = democratic elections_allowed = yes election_frequency = 48 } set_cosmetic_tag = SHK_republic }
+}
+
+country_event = {
+    id = SHK_campaign.102 title = SHK_campaign.102.t desc = SHK_campaign.102.d picture = GFX_SHK_event_workshop
+    is_triggered_only = yes option = { name = SHK_campaign.102.a }
+}
+country_event = {
+    id = SHK_campaign.103 title = SHK_campaign.103.t desc = SHK_campaign.103.d picture = GFX_SHK_event_diplomacy
+    is_triggered_only = yes option = { name = SHK_campaign.103.a }
+}
+country_event = {
+    id = SHK_campaign.104 title = SHK_campaign.104.t desc = SHK_campaign.104.d picture = GFX_SHK_event_heritage
+    is_triggered_only = yes option = { name = SHK_campaign.104.a }
+}
+country_event = {
+    id = SHK_campaign.110 title = SHK_campaign.110.t desc = SHK_campaign.110.d picture = GFX_SHK_event_diplomacy
+    is_triggered_only = yes
+    option = {
+        name = SHK_campaign.110.a
+        trigger = { is_subject = no is_in_faction = no NOT = { has_government = desolation } NOT = { tag = VOI } FROM = { exists = yes is_subject = no is_faction_leader = yes NOT = { has_war_with = ROOT } } }
+        set_country_flag = { flag = SHK_compact_answered days = 180 }
+        FROM = { clr_country_flag = SHK_invitation_pending add_to_faction = ROOT country_event = { id = SHK_campaign.111 } }
+        ai_chance = { factor = 40 }
+    }
+    option = {
+        name = SHK_campaign.110.b
+        set_country_flag = { flag = SHK_compact_answered days = 180 }
+        FROM = { clr_country_flag = SHK_invitation_pending country_event = { id = SHK_campaign.112 } }
+        ai_chance = { factor = 60 }
+    }
+}
+country_event = { id = SHK_campaign.111 title = SHK_campaign.111.t desc = SHK_campaign.111.d picture = GFX_SHK_event_diplomacy is_triggered_only = yes option = { name = SHK_campaign.111.a } }
+country_event = { id = SHK_campaign.112 title = SHK_campaign.112.t desc = SHK_campaign.112.d picture = GFX_SHK_event_diplomacy is_triggered_only = yes option = { name = SHK_campaign.112.a } }

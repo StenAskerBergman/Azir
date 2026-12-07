@@ -1,0 +1,120 @@
+{
+  "title": "Infantry Training adaptation",
+  "scope": "Shared human infantry in 990. Basic through Sophisticated use the same Runeterra research baseline across countries. Country-specific research belongs in Unique, which is deferred for this pass. Preserve existing modifiers and unlocks by default. Names approved by the author are recorded below. A proposed description or icon still needs review.",
+  "layout": "Author direction, 5 December 2026: Basic → Intermediate → new Advanced → Sophisticated, with a separate Unique column. The live tree still has eight common technologies and three Military Heritage technologies. This review maps the two existing late technologies to Sophisticated as a proposed reuse of their IDs and effects. The new Advanced tier, its gates, connector changes and positions still need implementation.",
+  "technology": "common/technologies/owb_tech_infantry.txt",
+  "reference_technology": "common/technologies/tech_infantry.txt",
+  "reference_sprites": "interface/z_fallout_technologies.gfx",
+  "reference_localisation": ["localisation/english/Technology_and_Equipment/technology_infantry_l_english.yml"],
+  "localisation": "localisation/english/owb_creature_research_l_english.yml",
+  "sprites": "interface/owb_creature_research.gfx",
+  "complete_row": "@Row_train",
+  "new_icon_size": [60, 60],
+  "art_direction": "Original standalone strategy-game technology icon for generic human infantry in Runeterra 990. Hand-painted realistic materials, readable chunky silhouette at 68 pixels, transparent background. No text, numbers, crest, frame, branding or Fallout imagery.",
+  "approved_tiers": {},
+  "deferred_tiers": ["Unique"],
+  "nodes": [
+    {
+      "slot": 1, "id": "unit_training_tech_1", "tier": "Basic",
+      "title": "Warrior Training", "title_status": "author-approved",
+      "description": "Recruits practise with their kit and learn to fight together.",
+      "description_status": "proposed",
+      "motif": "A wooden practice sword laid across a battered practice shield",
+      "note": "The original description was previously restored at the author's request. The new wording is a draft for this reskin review."
+    },
+    {
+      "slot": 2, "id": "unit_training_tech_2", "tier": "Basic",
+      "title": "Defensive Training", "title_status": "author-approved",
+      "description": "Train front-line troops to prepare and hold defensive positions.",
+      "description_status": "author-approved",
+      "motif": "Two training shields braced behind a low timber barricade",
+      "note": "Ionian militia remain an example of how a country can teach this."
+    },
+    {
+      "slot": 3, "id": "unit_training_tech_3", "tier": "Basic",
+      "title": "Formation Training", "title_status": "author-approved",
+      "description": "Train front-line troops to move and advance together as a unit.",
+      "description_status": "author-approved",
+      "motif": "Three plain helmets advancing in a tight wedge"
+    },
+    {
+      "slot": 4, "id": "unit_training_tech_4", "tier": "Intermediate",
+      "title": "Basic Drills", "title_status": "author-approved",
+      "description": "Repeated drills help troops follow orders and stay organised under pressure.",
+      "description_status": "proposed",
+      "motif": "A drill leader's whistle and a row of training markers",
+      "note": "The academy investment decision checks this tech and its category requires the caps economy. The first training research decision can award this tech to countries without Intermediate or Sophisticated access."
+    },
+    {
+      "slot": 5, "id": "unit_training_tech_5", "tier": "Intermediate",
+      "title": "Regroup Drill", "title_status": "author-approved",
+      "description": "Troops practise getting back into formation quickly after falling back or being scattered.",
+      "description_status": "proposed",
+      "motif": "Three sets of boot tracks converging on a plain rally pennant"
+    },
+    {
+      "slot": 6, "id": "unit_training_tech_6", "tier": "Intermediate",
+      "title": "Officer Training", "title_status": "author-approved",
+      "description": "Officers learn to keep troops moving and bring reserves into the fight sooner.",
+      "description_status": "proposed",
+      "motif": "A sealed unit roster, a command pennant and a whistle",
+      "note": "The Officer Training icon is generated artwork. Its source and 60 px preview are in icons/unit_training_tech_6, alongside the archived Fitness Training drafts."
+    },
+    {
+      "slot": 7, "id": "rt_infantry_objective_tactics", "tier": "Advanced",
+      "title": "Objective Tactics", "title_status": "author-approved",
+      "description": "Officers rehearse attacks on key positions so their units can prepare to advance sooner.",
+      "description_status": "proposed",
+      "motif": "A plain map with a hill marked by a single wooden flag",
+      "proposed_effect": "+10% army planning speed (`planning_speed = 0.10`). Divisions assigned to an attack plan build their planning bonus faster.",
+      "mechanics_note": "Confirm the Advanced access gate and how the existing training research decision enters the new tier."
+    },
+    {
+      "slot": 8, "id": "rt_infantry_security_protocol", "tier": "Advanced",
+      "title": "Security Protocol", "title_status": "author-approved",
+      "description": "Troops drill watch routines and marching intervals to stay organised on the move.",
+      "description_status": "proposed",
+      "motif": "A lookout platform and a shuttered watch lantern",
+      "proposed_effect": "−5% organisation loss while moving (`org_loss_when_moving = -0.05`). Divisions retain more organisation as they move.",
+      "mechanics_note": "Review the proposed effect and access rule together. Shield Formation Drills retains the existing entrenchment bonuses in the proposed Sophisticated mapping."
+    },
+    {
+      "slot": 9, "id": "unit_training_tech_7", "tier": "Sophisticated",
+      "title": "Shield Formation Drills", "title_status": "author-approved",
+      "description": "Troops drill in shield formations so they can dig in quickly and build stronger positions.",
+      "description_status": "proposed",
+      "motif": "Three overlapping plain infantry shields at the edge of a shallow earthwork",
+      "note": "Proposed mapping to the existing entrenchment node. The second training research decision currently awards this ID after node 6 for countries without Sophisticated access. Resolve how that route passes through the new Advanced tier when wiring it."
+    },
+    {
+      "slot": 10, "id": "unit_training_tech_8", "tier": "Sophisticated",
+      "title": "Signal Training", "title_status": "author-approved",
+      "description": "Standard field signals speed up training and help troops learn more from each exercise.",
+      "description_status": "proposed",
+      "motif": "A pair of brightly coloured field signal pennants without heraldry",
+      "note": "Proposed mapping to the existing army training and experience node. The native icon is 64 × 64. Use the [60 × 60 comparison preview](icons/unit_training_tech_8/preview-60.png) to view it alongside the other Infantry Training icons."
+    },
+    {
+      "slot": 1, "id": "military_heritage_tech_1", "tier": "Unique",
+      "title": "Lessons from Past Battles", "title_status": "proposed",
+      "description": "Officers study their army's past battles to organise troops and bring reserves into a fight.",
+      "description_status": "proposed",
+      "motif": "A worn campaign journal and a wooden troop marker",
+      "note": "The shared Military Heritage gate has allow = no and needs an external grant. The local search found the gate definition and its dependents, but no grant. A dependency mod could still grant it."
+    },
+    {
+      "slot": 2, "id": "military_heritage_tech_2", "tier": "Unique",
+      "title": "Campaign Endurance", "title_status": "proposed",
+      "description": "Troops learn routines that help them stay organised and recover during long campaigns.",
+      "description_status": "proposed",
+      "motif": "A rolled bedroll, a canteen and a trail marker"
+    },
+    {
+      "slot": 3, "id": "military_heritage_tech_3", "tier": "Unique",
+      "title": "Traditional Weapons Drill", "title_status": "proposed",
+      "description": "Units practise proven ways to use familiar weapons against different targets.",
+      "description_status": "proposed",
+      "motif": "A plain spear and a battered target shield with practice marks"
+    }
+  ]
+}

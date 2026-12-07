@@ -1,89 +1,129 @@
+# External & core active checks (preserves PIL_regional / ZAU_regional callers)
 IXT_yun_tal_active = {
-    tag = IXT
-    original_tag = IXT
-    has_country_flag = IXT_vigilance_active
-    has_civil_war = no
+	tag = IXT
+	original_tag = IXT
+	has_civil_war = no
+	OR = {
+		has_country_flag = IXT_vigilance_active
+		has_country_flag = IXT_paranoia_system_active_flag
+	}
 }
 
 IXT_petitions_available = {
-    IXT_yun_tal_active = yes
-    has_country_flag = IXT_petitions_open
-    is_subject = no
-    NOT = { has_country_flag = IXT_split_offer }
+	IXT_yun_tal_active = yes
+	has_country_flag = IXT_petitions_open
+	is_subject = no
+	NOT = { has_country_flag = IXT_split_offer }
 }
 
-IXT_vigilance_low = { check_variable = { IXT_vigilance < 35 } }
-IXT_vigilance_high = { check_variable = { IXT_vigilance > 64 } }
-
-IXT_can_organize_prefectures = {
-    IXT_petitions_available = yes
-    OR = {
-        IXT_vigilance_low = yes
-        has_country_flag = IXT_crackdown_enforced
-    }
+IXT_vigilance_low = {
+	check_variable = { IXT_paranoia < 35 }
 }
 
-IXT_can_hold_final_hearing = {
-    IXT_petitions_available = yes
-    has_country_flag = IXT_challenge_pending
-    has_country_flag = IXT_prefectural_backing
+IXT_vigilance_high = {
+	check_variable = { IXT_paranoia > 64 }
 }
 
-IXT_can_ratify_accord = {
-    IXT_can_hold_final_hearing = yes
-    has_active_mission = IXT_final_hearing
-    IXT_vigilance_high = no
-    has_stability > 0.40
+### PARANOIA THRESHOLD TRIGGERS ###
+
+IXT_paranoia_is_low_level = {
+	custom_trigger_tooltip = {
+		tooltip = IXT_paranoia_is_low_level_tt
+		check_variable = { IXT_paranoia = IXT_paranoia_lower_threshold compare = less_than }
+	}
 }
 
-IXT_can_present_accord = {
-    IXT_can_ratify_accord = yes
-    OR = {
-        has_country_flag = IXT_accord_terms_prepared
-        has_completed_focus = IXT_ratify_yun_tal_accord
-    }
-    NOT = { has_country_flag = IXT_accord_vote_pending }
-    NOT = { has_country_flag = IXT_accord_rejected }
+IXT_paranoia_is_medium_level = {
+	custom_trigger_tooltip = {
+		tooltip = IXT_paranoia_is_medium_level_tt
+		AND = {
+			check_variable = { IXT_paranoia = IXT_paranoia_lower_threshold compare = greater_than_or_equals }
+			check_variable = { IXT_paranoia = IXT_paranoia_higher_threshold compare = less_than }
+		}
+	}
 }
 
-# The state groups model the mandates won in the campaign, not canonical borders.
+IXT_paranoia_is_high_level = {
+	custom_trigger_tooltip = {
+		tooltip = IXT_paranoia_is_high_level_tt
+		check_variable = { IXT_paranoia = IXT_paranoia_higher_threshold compare = greater_than_or_equals }
+	}
+}
+
+### REGIME & OPPOSITION ROUTE TRIGGERS ###
+
+IXT_is_qiyana_opposition = {
+	has_country_flag = IXT_qiyana_conspiracy_active
+	has_civil_war = no
+	NOT = { has_country_flag = IXT_qiyana_in_power }
+	NOT = { has_country_flag = IXT_isolation_reasserted }
+}
+
+IXT_is_skarner_regime = {
+	NOT = { has_country_flag = IXT_qiyana_conspiracy_active }
+	NOT = { has_country_flag = IXT_qiyana_camp }
+	NOT = { has_country_flag = IXT_qiyana_in_power }
+}
+
+IXT_character_can_be_purged = {
+	NOT = { has_character_flag = IXT_safe_from_purge_flag }
+	NOT = { has_character_flag = IXT_character_purged_flag }
+}
+
+IXT_unit_leader_can_be_purged = {
+	IXT_character_can_be_purged = yes
+	NOT = { has_trait = trait_IXT_skarner_loyalist }
+}
+
+IXT_paranoia_is_finishing_purge_focus = {
+	OR = {
+		focus_progress = { focus = IXT_reassert_isolation progress > 0 }
+	}
+}
+
+### CIVIL WAR & STATE SPLIT TRIGGERS ###
+
+# Base prefectural states around Serpentine Haven + any additional states swayed by Qiyana's conspiracy
 IXT_prefectural_side_state = {
-    OR = {
-        state = 36
-        state = 37
-        state = 39
-        state = 40
-        state = 41
-        state = 42
-        state = 43
-    }
+	OR = {
+		state = 36
+		state = 37
+		state = 39
+		state = 40
+		state = 41
+		state = 42
+		state = 43
+		has_state_flag = IXT_swayed_by_qiyana_flag
+	}
+	NOT = { state = 35 }
 }
 
 IXT_split_state_available = {
-    is_owned_by = IXT
-    is_fully_controlled_by = IXT
-    is_core_of = IXT
+	is_owned_by = IXT
+	is_fully_controlled_by = IXT
+	is_core_of = IXT
 }
 
 IXT_can_prepare_peacetime_challenge = {
-    is_subject = no
-    has_war = no
-    num_divisions > 5
-    34 = { IXT_split_state_available = yes }
-    35 = { IXT_split_state_available = yes }
-    39 = { IXT_split_state_available = yes }
-    40 = { IXT_split_state_available = yes }
+	is_subject = no
+	has_war = no
+	num_divisions > 5
+	35 = { IXT_split_state_available = yes }
+	40 = { IXT_split_state_available = yes }
 }
 
 IXT_can_split = {
-    IXT_yun_tal_active = yes
-    has_country_flag = IXT_challenge_pending
-    has_country_flag = IXT_prefectural_backing
-    IXT_can_prepare_peacetime_challenge = yes
+	tag = IXT
+	original_tag = IXT
+	has_civil_war = no
+	has_war = no
+	is_subject = no
+	35 = { is_owned_and_controlled_by = IXT }
+	40 = { is_owned_and_controlled_by = IXT }
 }
 
 IXT_kumangra_route_available = {
-    country_exists = KUM
-    NOT = { has_war_with = KUM }
-    31 = { is_owned_and_controlled_by = KUM }
+	country_exists = KUM
+	NOT = { has_war_with = KUM }
+	31 = { is_owned_and_controlled_by = KUM }
 }

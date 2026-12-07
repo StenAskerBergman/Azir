@@ -1,0 +1,53 @@
+HAR_delta_expeditions = {
+    HAR_survey_the_serpentine = {
+        cost = 25
+        fire_only_once = yes
+        available = { HAR_can_stage_delta_expeditions = yes }
+        complete_effect = {
+            HAR_start_serpentine_survey = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    HAR_request_ixtali_guides = {
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = HAR_serpentine_surveyed country_exists = IXT }
+        available = {
+            HAR_can_stage_delta_expeditions = yes
+            NOT = { has_war_with = IXT }
+        }
+        complete_effect = {
+            HAR_seek_ixtali_permission = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    HAR_follow_the_marked_trail = {
+        cost = 35
+        fire_only_once = yes
+        visible = { has_country_flag = HAR_ixtali_survey_permit }
+        available = {
+            country_exists = IXT
+            HAR_can_stage_delta_expeditions = yes
+            NOT = { has_war_with = IXT }
+        }
+        complete_effect = { HAR_launch_guided_survey = yes }
+        ai_will_do = { factor = 1 }
+    }
+
+    HAR_accept_noxian_charter = {
+        cost = 20
+        fire_only_once = yes
+        visible = {
+            has_country_flag = HAR_serpentine_surveyed
+            is_subject_of = NOX
+        }
+        available = {
+            HAR_can_stage_delta_expeditions = yes
+            NOT = { has_war_with = IXT }
+        }
+        complete_effect = { HAR_launch_noxian_survey = yes }
+        ai_will_do = { factor = 1 }
+    }
+}

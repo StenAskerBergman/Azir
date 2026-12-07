@@ -180,10 +180,58 @@ def main(argv=None):
             failures.extend(animation_graph_errors(
                 prefix, entity_path.read_text(encoding='utf-8-sig'),
                 mesh_def.read_text(encoding='utf-8-sig'), animations.read_text(encoding='utf-8-sig')))
+    integration = ROOT / 'documentation/Downloaded Champion Model Integration.csv'
+    extra_packages = 0
+    if integration.is_file():
+        with integration.open(encoding='utf-8-sig', newline='') as f:
+            skin_rows = list(csv.DictReader(f))
+        seen_entities = set()
+        for source in skin_rows:
+            if source.get('status') != 'converted':
+                continue
+            entity_name = source['entity']
+            if entity_name in seen_entities:
+                failures.append(f'{entity_name}: duplicate converted model entity in integration manifest')
+                continue
+            seen_entities.add(entity_name)
+            package = entity_name.removesuffix('_entity')
+            entity_path = ROOT / 'gfx/entities' / f'{package}.asset'
+            mesh_def = ROOT / 'gfx/entities' / f'{package}.gfx'
+            entity_text = entity_path.read_text(encoding='utf-8-sig') if entity_path.is_file() else ''
+            mesh_text = mesh_def.read_text(encoding='utf-8-sig') if mesh_def.is_file() else ''
+            mesh_files = re.findall(r'\bfile\s*=\s*"([^"]+\.mesh)"', mesh_text)
+            if len(mesh_files) != 1:
+                failures.append(f'{package}: expected one registered mesh file')
+                model_dir = ROOT / 'gfx/models/units' / package
+                mesh_path = model_dir / f'{package}.mesh'
+            else:
+                mesh_path = ROOT / Path(mesh_files[0].replace('/', '\\'))
+                model_dir = mesh_path.parent
+            if entity_name not in entity_text:
+                failures.append(f'{package}: entity name missing from registration')
+            required = [entity_path, mesh_def, mesh_path]
+            local_animations = sorted(model_dir.glob('*.anim')) if model_dir.is_dir() else []
+            local_animation_assets = sorted(model_dir.glob('*_animations.asset')) if model_dir.is_dir() else []
+            required += local_animations + local_animation_assets
+            textures = sorted(model_dir.glob('*.dds')) if model_dir.is_dir() else []
+            if not textures:
+                failures.append(f'{package}: no DDS textures found')
+            required += textures
+            for path in required:
+                exists = path.is_file()
+                if not exists:
+                    failures.append(f'{package}: missing {path.relative_to(ROOT)}')
+                relative = path.relative_to(ROOT).as_posix()
+                rows.append({'package': package, 'path': relative,
+                             'sha256': hashlib.sha256(path.read_bytes()).hexdigest() if exists else '',
+                             'bytes': path.stat().st_size if exists else '',
+                             'consumers': '', 'debug_consumers': '',
+                             'verification': 'selector entity and package files checked statically; native selection unverified'})
+            extra_packages += 1
     output = ROOT / 'documentation/Runeterra Character Catalog - converted asset manifest.csv'
     for failure in failures:
         print('FAIL:', failure)
-    print(f'{len(PACKAGES)} packages; {len(rows)} files; {len(failures)} source-reference failures')
+    print(f'{len(PACKAGES) + extra_packages} packages; {len(rows)} files; {len(failures)} source-reference failures')
     if failures:
         sys.exit(1)
     buffer = io.StringIO(newline='')

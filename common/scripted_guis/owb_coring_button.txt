@@ -1,0 +1,130 @@
+scripted_gui = {
+add_core = {
+		context_type = selected_state_context
+
+		window_name = "add_core_container"
+		parent_window_token = selected_state_view
+
+		visible = {
+			NOT = { is_core_of = ROOT }
+			is_coreable = yes
+		}
+
+		effects = {
+			add_core_click = {
+				add_core_effect = yes
+			}
+			add_core_tlaloc_click = {
+				add_core_tlaloc_effect = yes
+			}
+			add_core_two_click = {
+				add_core_two_effect = yes
+			}
+			add_core_res_click = {
+				add_core_res_effect = yes
+			}
+			add_core_ton_click = {
+				add_core_ton_effect = yes
+			}
+		}
+
+		triggers = {
+			add_core_visible = {
+				add_core_visibility_trigger = yes
+			}
+			add_core_click_enabled = {
+				add_core_trigger = yes
+			}
+			add_core_tlaloc_visible = {
+				add_core_tlaloc_visibility_trigger = yes
+			}
+			add_core_tlaloc_click_enabled = {
+				add_core_tlaloc_trigger = yes
+			}
+			add_core_two_visible = {
+				add_core_two_visibility_trigger = yes
+			}
+			add_core_two_click_enabled = {
+				add_core_two_trigger = yes
+			}
+			add_core_res_visible = {
+				add_core_res_visibility_trigger = yes
+			}
+			add_core_res_click_enabled = {
+				add_core_res_trigger = yes
+			}
+			add_core_ton_visible = {
+				add_core_ton_visibility_trigger = yes
+			}
+			add_core_ton_click_enabled = {
+				add_core_ton_trigger = yes
+			}
+		}
+
+		ai_test_interval = 336
+		ai_test_variance = 0.2
+		ai_max_weight_taken_per_test = 1
+		
+		ai_enabled = {
+			NOT = { has_country_flag = not_allowed_to_core_flag }
+		}
+		
+		ai_test_scopes = test_self_owned_states
+
+		ai_check = {
+			has_civil_war = no
+			check_variable = { ai_random > 0.5 }
+		}
+
+		ai_check_scope = {
+			NOT = { is_core_of = ROOT }
+			is_owned_and_controlled_by = ROOT
+
+			OR = {
+				any_neighbor_state = { is_core_of = ROOT }
+				AND = {
+					NOT = { is_in_home_area = yes }
+					is_coastal = yes
+				}
+			}
+		}
+
+		ai_weights = {
+			add_core_click = {
+				ai_will_do = {
+					base = 0
+					modifier = {
+						add = 1
+						coring_political_power_cost_trigger = yes
+						check_variable = { coring_var_coring_cost < 150 }
+					}
+				}
+			}
+			add_core_tlaloc_click = {
+				ai_will_do = {
+					factor = 1
+				}
+			}
+			add_core_two_click = {
+				ai_will_do = {
+					factor = 1
+				}
+			}
+			add_core_res_click = {
+				ai_will_do = {
+					base = 0
+					modifier = {
+						add = 1
+						coring_political_power_cost_trigger = yes
+						check_variable = { coring_var_coring_cost < 150 }
+					}
+				}
+			}
+			add_core_ton_click = {
+				ai_will_do = {
+					factor = 1
+				}
+			}
+		}
+	}
+}

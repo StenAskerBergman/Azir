@@ -1,0 +1,1097 @@
+### Names generation for aces ###
+# Surnames can be male/female dependent or general. Fe. in Polish some surnames has different endings depending on the gender.
+# Names and Surnames are randomly picked and will sometimes repeat, but will never repeat in combinations for example there will never be generated another "John Smith".
+# Assigning the callsign is random - may be assigned or not. If we use the callsign, it will never be assigned to anyone again. Callsigns are not obligatory to script.
+# Picking up a gender is random, and is influenced by the amount of names scripted.
+### Operations
+# Operations will randomly pick from national pools until exhausted
+# You can specify a strategic region for which an order name will be drawn
+# if any enemy province along the frontline matches this strategic region, this sub-pool will be considered and used in preference to default.
+# Whether this 'historical' name pool is exhausted is dependent on the define: HISTORICAL_ORDER_NAME_EXHAUSTION
+# Strategic region index '0' is the generic national pool.
+# You can specify the same name in several regions, though I would suggest not doing this too often, for performance reasons.
+# After this, a first and second will be randomly picked from the default pool
+# The prefix must be provided for all pools
+
+default = {
+	male = {
+		names = { "John" "Bob" "Lucas" "Marcus" "Alexander" "Alex" "Peter" "Jonas" "Jim" "Johannes" }
+		surnames = { }
+		callsigns = { }
+	}
+	female = {
+		names = { "Juliette" "Anna" "Sigrunn" "Eira" "Thalva" "Bryndis" "Yrnel" "Kaelira" "Mavika" "Isdris" }
+		surnames = { }
+		callsigns = { "Queen Of The Sky" "The Red Princess" }
+	}
+	surnames = { "Smith" "Jones" "Taylor" "Brown" "Williams" "Wilson" "Evans" "Walker" "White" "Roberts" "Varnhollow" "Kaerynshade" "Teldrakar" "Mourncrest" "Velkhara" "Stonesworn" "Zeidarrin" "Greythorne" "Duskwyn" "Soryakai" }
+	callsigns = { "Easy Kill" "The Lightning" "The Devil" "Grasshopper" "Handsome" "Moose" "Mouse" "Pebbles" "Sunshine" Demon }
+
+
+	#Operations - treat these as keys, not strings.
+	prefix = o_operation
+
+	operation = {
+		0 = { o_default_operation }
+	}
+
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_default
+	defensive_operation_suffix = o_strat_defensive_default
+	naval_operation_suffix = o_strat_naval_default
+
+}
+
+###############################################################
+# Blighted Lands
+###############################################################
+
+BLI = {
+	male = {
+		names = {
+			Aalona Ahulani Ainalani Akeakamai Alani Aluala Alealani Alohilani Anakalia Anuenue "'Ehukai" "'Ewalani" "Ha'aheo" Heleakala
+			Hanalei Hanohano "Hau'oli" "Hi'iaka" "Ho'okano" Hualani Ikepela "Ka'aukai" Kahananui Kaheleha Kaikea Kainalu Kalauokalani
+			Kaleoikaika Kamehu "Kameha'o" Kamehameha Kawaiola Kehaulani Kelupaina Keonoana Lanakila Lehuanani Lokelani Lono
+			Makaleka Makikonu Mauna Momilani Nohealani Polola Sanoe Ualani Uluwehi Wailani Waipuna Pili
+		}
+	}
+	female = {
+		names = {
+			Alamea Alaula Alika Elikapeka Halia Iokina Iolana Kailani Kalea Kamaile Kamea Kanoa Kawena Keala Keola Keona Kiele Kina
+			Kinipela Konane Lahela Lanai Lani Leiko Leilani Liliha Lilo Luana Mahina Maile Makana Makelina Malana Maleah Malia Mana
+			Miliani Moana Nalanie Napua Noelani Nohealani Okalani Onaona Palila Pilialoha Ulani
+		}
+	}
+	surnames = {
+		Aalona Ahulani Ainalani Akeakamai Alani Aluala Alealani Alohilani Anakalia Anuenue "'Ehukai" "'Ewalani" "Ha'aheo" Heleakala
+		Hanalei Hanohano "Hau'oli" "Hi'iaka" "Ho'okano" Hualani Ikepela "Ka'aukai" Kahananui Kaheleha Kaikea Kainalu Kalauokalani
+		Kaleoikaika Kamehu "Kameha'o" Kamehameha Kawaiola Kehaulani Kelupaina Keonoana Lanakila Lehuanani Lokelani Lono
+		Makaleka Makikonu Mauna Momilani Nohealani Polola Sanoe Ualani Uluwehi Wailani Waipuna Pili
+	}
+	callsigns = { }
+}
+
+###############################################################
+# Freljord
+###############################################################
+WIN = {
+	male = {
+		names = {
+			Adam Alexander Andreas Anton Björn Dan Daniel David Dennis Emil Erik Felix
+			Fredrik Gustav Jacob Joakim Johan John Jonas Magnus Martin Mikael Niklas Nils Olof Per Peter
+			Rikard Robin Rufus Samuel Tobias Thomas
+		}
+	}
+	female = {
+		names = { Anna Linda Sara Caroline Eira Katya Greta Pernilla Malin Linnéa Ebba Tove Astrid Camilla Lotta Eva }
+	}
+
+	surnames = {
+		Andersson Anward Björk Blomberg Bodlund Borg Brolin Carlberg Cederholm Cornelius
+		Dahlberg Ekre Elgerot Hargelid Hasselström Hemmingsson Hultdin Ivarsson Jenelius
+		Johanneson Johansson Karlsson Kiby Knubb Lagerqvist Lerström Lind Lindgren
+		Lundström Mattsson Nisshagen Norrevik Norrevik Oltner Palmqvist Persson Renström
+		Rickne Sandin Sidvall Sjöberg Sjöman Sparrhult Ström Tisander Tronde Viklund
+		Wendel Wester Westinger Wickerström Zetterman Åslund
+	}
+}
+
+AVA = {
+	male = {
+		names = {
+			Adolph Jens Sverre Odd Johan Frederik Lorentz Ole Hans
+			Harald Haakon Olaf Paul Petter Carl Christian Kaare Jacob Søren Wilhelm Tryggve Daniel
+		}
+	}
+
+	female = {
+		names = { Trine Kajsa Helga Paula Olivia Nela Monika Torhild Trude Ingeborg Gerda }
+	}
+
+	surnames = {
+		Munthe Sejersted Ræder Dahl Nordhaug Hamre Fleischer Eriksen Berg Hauge
+		Prytz Lund Nørregaard Vilberg Hauge Sunde Petersen Brandt Lie Wergeland Frisvold
+		Teige Carenwall Falck
+	}
+}
+
+FRO = {
+	male = {
+		names = {
+			Lauri Pekka Mauno Jussi Alpo Petri Kari Juha Risto Viljo Paavo Eino Arvo Ville Mikko Petteri Aleksi Allu Ahti Ahto Erikki Eero Jani Jarno Johannes Kauko Kalevi Ilkka Eljas Erkki Auno Ilmo Kaarle
+		}
+	}
+
+	female = {
+		names = { Anna Helvi Hilda Nea Mirjam Kirsi Raili Elina Kaja Ilona Ingrid }
+	}
+
+	surnames = {
+		Pertola Törni Marttinen Arjanen Rajala Ryti Juutilanen Virtanen Korhonen Nieminen Laine Järvinen Karhu Kari Markkula Matilla Luoma Heikkinen Helminen Lahti Olli Oksanen Jaakola Janhunen Mäkelä Mäkinen
+	}
+}
+
+URS = {
+	male = {
+		names = {
+			Aage Arnór Ásgeir Astrathur Baldur Bjarni Björn Brynjólfur Dagbjartur Eggthor Einar Eysteinn Freyr Haraldur Hermann Gísli Hjörtur Jóhann Lórens Oddleifur Ólafur Skúli Stefán Sturlaugr Sveinn Vagn Vilhjálmur Ögrim
+		}
+	}
+	female = {
+		names = {
+			Árný Arnfrithur Bjarnhildur Boghildur Dómhildur Drótt Freydís Gunnrún Rafney
+		}
+	}
+	surnames = {
+		Arnórsson Ásgeirsson Thorarensen Bjarnason Björnsson Blöndal Aagesson Astrathursson Baldursson Björnsson Eggthorsson Guðmundsson Hjörtursson Jonsson Jónasson Oddleifsson Ólafsson Olgeirsson Pétursson Sigurbjörnsson Stefánsson Sæmundsson Thors Þórðarson Vagnsson
+	}
+	callsigns = { }
+}
+
+
+
+###############################################################
+# Eastern Valoran
+###############################################################
+NOX = {
+	male = {
+		names = {
+			Aleksandr Aleksey Andrey Anton Boris Dmitry Fyodor Gennady
+			Georgy Grigory Igor Ilya Iosif Ivan Kirill Konstantin Lavr Leonid Lev
+			Maksim Mikhail Nikita Nikolay Noy Oleg Pavel Pyotr Roman Semyon Sergey
+			Valery Vasily Viktor Vladimir Vladislav Yegor Yevgeny Yury
+			#New
+			Akim Aksel Anastasy Anatoly Andrian Arkady Arseny Aslan Dzhabir Emil Feodosy Filipp Isay Ivar Izot
+			Karl Kazimir Kuzma Lavrenty Lazar Makary Manzakir Marat Markian Martemyan Mstislav
+			Osher Pasha Robert Roman Sidor Slava Stepan Tikhon Timofey Tsyrendashi Vsevolod Vyacheslav Yakov Yefim Zinovy
+			#Georgian
+			Levan Tamaz Zurab
+			#Armenian
+			Amayak Amazasp Arno Artashes Bagrat Derenik Karapet Khoren Tarlan
+		}
+		surnames = {
+			Akhnazarov Akimenko Alekseyev Antonov Azarov Badanov Brusilov Budyonny Chibisov Denikin
+			Dragomirov Frolov Golivin Grishin Gurko Ivanov Ivannikov Isayev
+			Konev Konstantinov Kornilov Kolchak Kuropatkin
+			Lazarev Makarov Maksimov Menshikov Nakhimov Nebogatov Nikolayevich Nikitin
+			Ostrovsky Pavlov Putyatin Romanov Rozhestvensky Skobelev
+			Shuvalov Surkov Tukhachevsky Yan Yegorov Yudenich Vorontsov Voroshilov Zavoyko
+			#New
+			Abramov Abugov Abyzov Achkasov Adriashenko Afanasev Agafonov Akimov Alagakov Alekhin Aleksandrovich
+			Aleksandrov Almazov Anashkin Andreyev Andrianov Apriamov Arushanyan Arutyunovich Asadov
+			Babak Barkov Bondaryov Borisovich Bulgakov Bulgatov Bulanenko Brezhnev Bocharov
+			Chernishevsky Chernishev Chigvintsev Chistyakov Chuikov Danilovich Dazhin Denishchev Dokutovich Dorzhiyev
+			Filippov Fyodorov Gabrilov Gagarin Ganyev Gashev Golubev Grachyov Grigorov Grishayev Gusev
+			Ilnitsky Kaminsky Khalikov Kiselyov Klubkov Koldeyev Kondakov Korenev Koshkin Kovshov Kuzma Kuznetsov
+			Larionov Lavrentyev Lev Lidov Lisitsyn Loginov Lukichyov Lyubilkin
+			Makeyev Makhlyagin Makoveyev Malyutin Maresyev Markelov Matveyevich Mazhnov Melikhov Milko Moiseyenko Molchanov Murakhovets
+			Nakaryakov Nesterov Nikiforov Nikolayev Nikulin Nomokonov Novozhilov Okunev Onilov Orlov
+			Pakhomkin Panchenko Panteleyev Parfyonov Pavlichenko Pchelintsev Pegeshov Petrov Popov Posazhnikov Prokopev Pustobriko
+			Rabichev Radkin Rakityansky Raskov Romanovich Romashov Rudnev Ryasin
+			Sagaidak Saikin Sanfirov Selin Selyanin Serebryakov Seryogin Shalayev Shambarov Shatrov
+			Shevelyov Shilov Shlyakhov Shmurak Shvetsov Simonov Sokolov Solomatin Stepanov Svetlov
+			Tanailov Terekhov Tinigin Tolstoy Ulyanenko Utkin Vashchenko Vasilenko Vinogradov Vladimirsky Volkhov Vorontsov
+			Yartsev Yegorov Yekimov Yermakov Yushin Zakharov Zaytsev Zhudin Zhukov
+			#Georgian (some might be shared with other SSRs around) -> Most likely in Russian form
+			Adamiya Aliyev Aslanikashvili Beriya Chiladze Dzhugashvili Gelashvili Giligashvili
+			Kapanadze Khalvashi Kvachantiradze Kvaratskhelia Lomidze Makharashvili Tatuashvili Tavadze Tsereteli
+			#Armenian (some might be shared with other SSRs around) -> Most likely in Russian form
+			Babadzhanyan Gurgen Markosyan
+			#Azerbaijan (some might be shared with other SSRs around) -> Most likely in Russian form
+			Akhundov Aliyarbekov Apresyan
+		}
+	}
+	female = {
+		names = {
+			Afanasiya Albina Aleksandra Anastasiya Elena Elvira Lydia Lyudmila Margarita Muza Natalya Olga Sofiya Svetlana Valentina Yelena
+			#New
+			Alina Alevtina Aliya Anna Anya Asya Dusya Galya Kaleriya Kalya Katya Klava Klavdiya Irina
+			Lida Liza Lyuba Lyubov Marina Mariya Maryam Marusya Nadezhda Nadya Natasha Nina Nonna
+			Polina Raisa Roza Rozaliya Serafima Svetlana Tamara Tanya Taya Tonya Tosya
+			Valya Vera Yekaterina Yepistiniya Yevdokiya Yevgeniya Yuliya Zinaida Zoya
+			#Georgian
+			Ketevan Nana Nino Tamar
+		}
+		surnames = {
+			#New
+			Abramova Abyzova Akhnazarova Akimenko Akimova Aleksandrova Aleksandrovna Almazova Anashkina Anatolyevna Artamonova
+			Badanova Bakieva Barakina Barkova Bocharova Bondaryova Bratishcheva Bulatova Bulgakova
+			Chegodayeva Chernisheva Chibisova Chigvintseva Chistyakova Chuikova Fedutenko Filippova Fyodorova
+			Gabrilova Gagarina Ganyeva Gasheva Golubeva Grachyova Grigorova Grishayeva Grunskaya Gulyakina Guseva Isayeva Ivanova
+			Kekeshyeva Kiselyova Klubkova Koldeyeva Kondakova Koreneva Korotkevich Kosmodemyanskaya Kovalenko Kovshova Kroshchenko Kuzmina Kuznetsova
+			Larionova Lavrentyeva Lidova Loginova Lukichyova
+			Makeyeva Makhlyagina Makoveyeva Maksimova Malyutina Maresyeva Markelova Matokh Mazhnova Melikhova Menshikova Milko Moiseyenko Molchanova
+			Moldagulova Mulatova Murakhovets Nakaryakova Nakhimova Nesterova Nikiforova Nikiforovna Nikoloyeva Novozhilova Nurmukhambetovna
+			Okuneva Onilova Orlova
+			Pakhomkina Panchenko Panteleyeva Parfyonova Pavlichenko Pavlova Pchelintseva Pegeshova Peredera Petrova Popova Posazhnikova Prokopeva Pustobrikova
+			Rabicheva Rachkevich Radkina Raskova Reznichenko Rogalskaya Romanova Romashova Rudneva Ryasina
+			Saikina Sanfirova Selina Selyanina Serebryakova Shalayeva Shambarova Shanina Shatrova
+			Shevelyova Shilova Shlyakhova Shvetsova Simonova Sokolova Stepanova Surkova Svetlova
+			Tanailova Terekhova Tinigina Ulyanenko Vashchenko Vasilenko Vinogradova Visnitskaya Volkhova Vorontsova
+			Yartseva Yegorova Yekimova Yermakova Yushina Zakharova Zhukova
+			#Caucasus
+			Aliyeva
+			#Georgia
+			Aslanikashvili Beriya Dzhugashvili Gelashvili Giligashvili Khalvashi Kvaratskhelia Kapanadze Ingorovka Lomidze Makharashvili Tatuashvili Tavadze Tsereteli
+			#Azerbaijan
+			Pashayeva
+		}
+	}
+	callsigns = { "The Colonist" "The Bell" Heine Duma Anvil Hammer Fury Arrow Storm Bear "White Lily" Devil Eagle Falcon Fox Snowflake Greasy Guardian Gunman Hawk Hardball Howl Blizzard Husky Ice Killer Steel Iron Skull Striker Thunder Warrior Wardog Vodka }
+
+	prefix = o_operatsiya
+
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_ru
+	defensive_operation_suffix = o_strat_defensive_ru
+	naval_operation_suffix = o_strat_naval_ru
+
+	operation = {
+		0 = {
+			o_mercury
+			o_venus
+			o_neptune
+			o_maly_saturn
+			o_maly_neptun
+			o_kontsert
+		}
+		130 = {
+			o_bagration
+		}
+		131 = {
+			o_bagration
+			o_suvorov
+		}
+		132 = {
+			o_iskra
+			o_lyuban
+			o_sinyavino
+		}
+		133 = {
+			o_mars
+			o_jupiter
+			o_kutuzov
+			o_polar_star
+			o_rumyantsev
+		}
+		24 = {
+			o_belgrade_strategic_offensive
+		}
+		8 = {
+			o_berlin_strategic_offensive
+		}
+		137 = {
+			o_ring
+			o_saturn
+			o_uranus
+		}
+		38 = {
+			o_samland
+		}
+	}
+}
+
+HLD = {
+	male = {
+		names = {
+			Adrian Alexandru Andrei Anton Artur Bogdan Carol Cezar Constantin Constin
+			Cosmin Daniel Dumitru Emanuel Eremia Eugen Ferdinand Flaviu Florea Gheorghe
+			Grigore Henric Horatiu Iacob Ilie Ioan Ion Iosif Iulian
+			Iuliu Laurentiu Leontin Luca Lucian Mihai Mircea Nicolae Ovidiu Petru
+			Radu Sergiu Silviu Simion Stefan Valeriu Vasile Victor Vintila Vlad
+		  }
+	}
+	female = {
+		names = { Andrea Adriana Beatrice Bianca Juliana Ina Eugenia Nadia Sanda Sabina Raluca Ramona Rodica Patricia Liliana Felicia Corina }
+	}
+	surnames = {
+		Chifu Angelescu Antonescu Argetoianu Averescu Baldescu Barozzi Berindei Cernat Christecu Cihoski
+		Ciuperca Coanda Crainiceanu Critescu Culcer Cuza Dona Dragalina Dumitrescu
+		Falcoianu Florescu Gardescu Grigorescu Froza Harjeu Holban Iancovescu Iliasevici Iliescu
+		Ionascu Ionescu Ionitiu Koslinski Lahovary Lupescu Mardarescu Murgescu Poenaru Prezan
+		Salajan Samsonovici Schitiu Scodrea Slaniceanu Steflea Tatarascu Tenescu Vaitoianu Zottu
+	 }
+	callsigns = { }
+}
+
+STO = {
+	male = {
+		names = {
+			Alaksandar Blagoje Bozidar Branko Danilo Dejan Djordje Dragan Dragisa Dragoljub
+			Dragutin Draza Dusan Gavrilo Goran Janko Jovan Koca Kosta Krsto
+			Ljubisa Mihailo Milan Miliutin Milivoje Milojko Milos Miodrag Mirko Miroslav
+			Momcilo Nebojsa Nikola Pavle Peko Petar Radomir Ratko Sava Slobodan
+			Stepa Stojan Veljko Vaselien Vladimir Vojislav Zivojin Zivota Zoran Zvezdan
+		 }
+	}
+	female = {
+		names = {
+			Agata Agatha Barbara Branimira Desislava Dubravka Elena Helen Hicela Jelena Karolina
+			Rijeka Silvija Snjezana Sofija Sophia Suzana Susana Svjetlana Suronja Tatjana Tihana
+			Teodora Vladava Vitaca Vojaca Vojislava
+		}
+	}
+	surnames = {
+		Adzic Arandelovic Belimarkovic Blaznacac Bojovic Bozanovic Bozinovic Brankovic Damjanic Dapcevic
+		Dragutinovic Grujic Hadzilic Horvatovic Isakovic Jankovic Jokic Jovanovic Kadijevic Karadjordjevic
+		Lesjanin Ljubicic Maric Mihailovic Miliutinovic Miloradovic Misic Nad Nedic Novak
+		Obrenovic Ojdanic Panic Paskas Pavkovic Pesic Petrovic Popovic Putnik Radulovic
+		Rasic Sijan Simovic Sokolovic Stepanovic Vasiljevic Veric Vojvodic Vukotic Zivkovic
+	}
+	callsigns = { }
+}
+
+VAR = {
+	male = {
+		names = {
+			Alaksandar Blagoje Bozidar Branko Danilo Dejan Djordje Dragan Dragisa Dragoljub
+			Dragutin Draza Dusan Gavrilo Goran Janko Jovan Koca Kosta Krsto
+			Ljubisa Mihailo Milan Miliutin Milivoje Milojko Milos Miodrag Mirko Miroslav
+			Momcilo Nebojsa Nikola Pavle Peko Petar Radomir Ratko Sava Slobodan
+			Stepa Stojan Veljko Vaselien Vladimir Vojislav Zivojin Zivota Zoran Zvezdan
+		 }
+	}
+	female = {
+		names = { Agata Agatha Barbara Branimira Desislava Dubravka Elena Helen Hicela Jelena Karolina }
+	}
+	surnames = {
+		Adzic Arandelovic Belimarkovic Blaznacac Bojovic Bozanovic Bozinovic Brankovic Damjanic Dapcevic
+		Dragutinovic Grujic Hadzilic Horvatovic Isakovic Jankovic Jokic Jovanovic Kadijevic Karadjordjevic
+		Lesjanin Ljubicic Maric Mihailovic Miliutinovic Miloradovic Misic Nad Nedic Novak
+		Obrenovic Ojdanic Panic Paskas Pavkovic Pesic Petrovic Popovic Putnik Radulovic
+		Rasic Sijan Simovic Sokolovic Stepanovic Vasiljevic Veric Vojvodic Vukotic Zivkovic
+	}
+	callsigns = { }
+}
+
+PLT = {
+	male = {
+		names = {
+			Adamantios Alexandros Anastasios Andreas Antonios Aristidis Athanasios Augustinos Benizelos Charalambos
+			Charilaos Dimitrios Diomidis Eleftherios Emmanouil Epameinontas Evripidis Gennaios Georgios Ilias
+			Ionnis Kitsos Konstantinos Kyriakos Kyriakoulis Leonidas Makarios Markos Mikhael Militiadis
+			Nikolaos Odysseas Othon Panagiotis Pavlos Petros Sofoklis Sotiris Spyridion Spyros
+			Staikos Stefanos Stylianos Themistoklis Theodoros Tharyvoulos Tzannis Vasos Viktor Zinovios
+		  }
+	}
+	female = {
+		names = {
+			Alexandra Adriane Adriana Agathe Agatha Agne Agnes Aikaterine Alexeia Anastasia Anastasia
+			Anna Anthe Anthousa Antipatra Antonia Apollonia Athanasia Barbara Basillike
+			Chrysogone Damiane Demetra Dionysia Dorothea Dorothy Aigidia Eirene Irene Elaiodora Epiphania
+			Eudokia Eudocia Eudoxia Eugenia Eulalia Eunike Euphemia Euphrasia Euphrosyne Euphrosyne
+			Eupraxia Eusebia Eustathia Evanthia Gabrielia Garyphallia Georgia Gregoria Helene Helen
+			Ioanna Joan Ioulia Julia Iouliana Juliana Ioustina Justina Kale Konstantia Constantia
+			Konstantine Constantina Kyra Kyriake Hypatia Zoe
+		}
+	}
+	surnames = {
+		Altanis Charalambis Christakis-Zografos Danglis Dousmanis Foumis Gonatas Hatzianestis Kallergis Kanaris Katsimiros
+		Kolokotronis Kondylis Kountouriotis Kriezis Makriyannis Manos Mavrocordatos Mavrovouniotis Metaxas Mouskos
+		Nider Othonaios Palaskas Pangalos Papadiamantopoulos Papadopoulos Papagos Papoulas Parakevopouolos Plapoutas
+		Plastiras Sapountzakis Sarafis Smolenskis Sofoulis Soutsos Spyromilios Staikopoulos Stanotas
+		Trikoupis Tsakalotos Tsolakoglou  Tzavelas Vassos Venizelos Voulgaris Zaimis Zymvrakakis
+	 }
+	callsigns = { Zeus Hera Poseidon Ares Athena Aphrodite Hermes Hades Apollo }
+}
+
+ZAU = {
+	male = {
+		names = {
+			Ahmet Ali Azem Bajram Behxhet Davud Ekrem Elez Enver Eqrem
+			Esad Fatmir Fejzi Fiqri Gjergj Gjon Hasan Hashim Ibrahim Idhomene
+			Iliaz Ishak Ismail Izet Kara Kastriot Koçi Köpryly Kostaq Lekë
+			Maliq Marin Mehdi Musa Mustafa Pandeli Petro Qamil Qazim Ramush
+			Rexhep Shefqet Skënder Sulejman Tewfik Theofan Turhan Vasil Veton Xhafer
+		  }
+	}
+	female = {
+		names = {
+			Gjylo Afërdita Blerta Bora Dafina Dardana Era Fatmire Flutura Gentiana Jehona Lindita Lule Luljeta Pranvera Shpresa
+			Shqipe Teuta Venera Vera Vesa Yllka
+		}
+	}
+	surnames = {
+		Ahmeti al-Albani Bardha Bazna "Bej Alizoti" "Bej Biçakçiu" "Bej Delvina" "Bej Frashëri" "Bej Libohova" "Bej Ndroque"
+		"Bej Prishtina" "Bej Verlaci" "Bej Vrioni" "Bej Ypi" "Bej Zogu" Belishi Burbank Bushati Buza Çabej
+		Çeku Dine Dragoti Dukagiini Dushku Evangjeli Feza Hoxha Islami Kadare
+		Koculi Konica Konushevci Kosturi Kota Logoreci Merlika-Kruja Mitrovica Mula Noli
+		"Pashë Përmeti" "Pashë Tepelena" "Pashë Toptani" Poga "Qemal Bej" Shahini Skiroi Thaçi Troja Xoxe
+	}
+	callsigns = { }
+}
+
+DEL = {
+	male = {
+		names = {
+			Artä Davsoi Gauroi Hilip Jakoi Johor Jusa Ladü Matfii Mihal Mikul Ontei Pauloi “Savas’jan” Taruk Timoi Abroi Akhva Dekhkimya Dyurgiy Iybu Kauri Khilippa Khodari Miikul Oloksi Olyosha Rodi Vyaynyamyo Leo Lauri Matti Alfred Kaarlo Toomas Timo
+		}
+	}
+	female = {
+		names = {
+			Dasu Iroi “Natal’ja” Ofil Ylevä Anna Kari Laila Pia
+ }
+	}
+	surnames = {
+		Aalto Aarnio Aava Aho “Ahola-Valo” Ahtisaari Alatalo Arponen Asikainen Aura Easteden Ellonen Haakana Hakulinen Halonen Halttunen Hannikainen Heikkinen Helena Ikonen Jakobson Jokela Joronen Juutilainen Kajosmaa Kapanen Karvonen Kaski Kauma Kekki Lippo Kivinen Klami Kohonen Kokko Korhonen Kovero Kurri Leino Lind Liimo Malm Manner Meri Mononen Myyrä Nissinen Okkonen Paarma Pakarinen Puhakka Remes Riikola Sarvamaa Suotama Suvio Turunen Törni Uusokainen Vaakanainen Vainio Valve Vuorinen Wäkevä Abramov Anderson Ivanov Karjalainen Poikala Rootare Tarsalainen Kopra Minkenen Novozhilov Komarov
+	}
+	callsigns = {  }
+}
+
+
+
+###############################################################
+# Western Valoran
+###############################################################
+
+DEM = {
+	male = {
+		names = {
+			Achille Adolphe Adrien Aimable Alphonse Amédée Antoine Armand August Augustin Aurelien
+			Charles Daniel Denis Édouard Éttiene Elie Eugène Fernand François Frédéric
+			Félicien Félix Georges Guillaume Gustave Henri Hubert Hugo Jacques Jean Joseph
+			Jules Julien Lazare Leroy Louis Lucien Léopold Matthieu Michel Napoléon Nicolas
+			Patrice Paul Philippe Pierre Robert Thibaut Thierry Thomas
+		 }
+	}
+	female = {
+		names = { Anne Marie Françoise Gisèle Marguerite Marianne Simone Anaïs Irène Nathalie Elsa }
+	}
+	surnames = {
+		Anthoine "Baraguey d'Hilliers" Bazaine Billot Bosquet "Boué de Lapeyrère"
+		Boulanger Bourbaki Bouët-Willaumez Bugeaud Caillard Canrobert Courbet
+		Cousin-Mountauban Delay "de Castellane" "de Castelnau"  "de Langle de Cary"
+		"de MacMahon" "de Montaignac" "de Saint Arnaud" d'Orleans Davout Dubail Dubois
+		Duchêne Dupetit-Thouars Exelmans Foch Forey "Franchet d'Espèrey" Gallieni Gouraud
+		Guillaumat Hamelin Harispe Hoche Humbert Jaurès Joffre Lebouef Lyautey Murat
+		"Ney d'Elchingen" Nivelle Péllissier Petain Ropert Vaillant
+	}
+	callsigns = { "Draco" "Fast" "Tiger" "Sparrow" "Ripper" "Sundance" "Toad" "Twitch" "Farmer" "Weasel" "Target Practice" "Invisible" "Beach Boy" "Princess" "The Mute" "Carpenter"}
+}
+
+ARB = {
+	male = {
+		names = {
+			Albert Alexandre Alexis Alphonse André Antoine Auguste Barthélémy Baudouin Blaise Camille Clément Charles Constant
+			Damien David Désiré Didier Edmond Édouard Emmanuel Émile Etienne Eugène Félix Fernand Feullien Florent François Frédéric Georges
+			Gérard Gilles Guillaume Gustave Henri Hercule Hubert Ignace Isidore Jacques Jean Jean-Baptiste Jean-François Jean-Louis
+			Jean-Jacques Joseph Jules Lambert Laurent Léon Léonard Léopold Louis Lucien Mathieu Maxime Maximilien Nicolas Olivier
+			Pascal Patrice Paul Philippe Philippe-Joseph Pierre Pierre-Guillaume Sébastien Sylvain Théophile Victor Vincent Werner
+		}
+	}
+	female = {
+		names = { Marie }
+	}
+	surnames = {
+		Allard Barbanson Barthélémy Baugniet Beaucarne Berger Berthels Beyts Biver Blargnies Brialmont Bredart Cauvin Collet
+		Cols Claus Clerix Coquilhat d'Arenberg d'Huart d'Omalius d'Oreye d'Oultremont David Davignon "de Baillet" "de Beaufort"
+		"de Behr" "de Bocarmé" "de Bousies" "de Brouckère" "de Broqueville" "de Burlet" "de Celles" "de Chasteler" "de Coppin de Falaen"
+		"de Croÿ" "de Decker" "de Dixmude" "de Gerlache" "de Grez" "de Hemptinne" "de Labbeville" "de Lannoy" "de Ligne" "de Leuze" "de Melin"
+		"de Mérode" "de Pelichy" "de Quarre" "de Riquet" "de Robaulx" "de Rouille" "de Sauvage" "de Sécus" "de Selys Longchamps"
+		"de Stassart" "de Stockem" "de Theux de Meylandt" "de Trazegnies" "de Trooz" "de Viron" "de Waha" Defacqz Deguise Delacroix
+		"Desmanet de Biesme" Destriveaux Dethier Devaux Deville Dewandre Dhanis Dreze "du Bois" "du Bus" "du Pont" "du Val de Beaulieu" Dumont
+		Fallon Fendius Figeys Fleury-Dubay Fleussu Forgeur Frison Fuchs Gendebien Goffint Henry "Huysman d'Annecroix" Jacques Joos Jottrand
+		Lahure Lardinois "le Cocq" "le Hon" Lebeau Leclercq Lefebvre Leman Malou Marcq Marlet Masbourg Nagelmackers Nalinne Nothomb
+		Orban Pétillon Picquet Pirmez Pirson Raikem Roeser Rogier Rouen Rouppe Seron Thonus Thorn "van Snick" Wahis Wangermée Wyvekens Zoude
+
+	 }
+	callsigns = { }
+}
+
+RIJ = {
+	male = {
+		names = {
+			Albert Alexandre Alexis Alphonse André Antoine Auguste Barthélémy Baudouin Blaise Camille Clément Charles Constant
+			Damien David Désiré Didier Edmond Édouard Emmanuel Émile Etienne Eugène Félix Fernand Feullien Florent François Frédéric Georges
+			Gérard Gilles Guillaume Gustave Henri Hercule Hubert Ignace Isidore Jacques Jean Jean-Baptiste Jean-François Jean-Louis
+			Jean-Jacques Joseph Jules Lambert Laurent Léon Léonard Léopold Louis Lucien Mathieu Maxime Maximilien Nicolas Olivier
+			Pascal Patrice Paul Philippe Philippe-Joseph Pierre Pierre-Guillaume Sébastien Sylvain Théophile Victor Vincent Werner Ned
+
+		  }
+	}
+	female = {
+		names = { Marie Anne Géraldine Louise Marie-Claude Helene Karine Rachel Paule Claude Melanie Merel Marleen Johanna Ingrid Irene Ilse Hilda Helga Beatrix Antje Anneke }
+	}
+	surnames = {
+		Allard Barbanson Barthélémy Baugniet Beaucarne Berger Berthels Beyts Biver Blargnies Brialmont Bredart Cauvin Collet
+		Cols Claus Clerix Coquilhat d'Arenberg d'Huart d'Omalius d'Oreye d'Oultremont David Davignon "de Baillet" "de Beaufort"
+		"de Behr" "de Bocarmé" "de Bousies" "de Brouckère" "de Broqueville" "de Burlet" "de Celles" "de Chasteler" "de Coppin de Falaen"
+		"de Croÿ" "de Decker" "de Dixmude" "de Gerlache" "de Grez" "de Hemptinne" "de Labbeville" "de Lannoy" "de Ligne" "de Leuze" "de Melin"
+		"de Mérode" "de Pelichy" "de Quarre" "de Riquet" "de Robaulx" "de Rouille" "de Sauvage" "de Sécus" "de Selys Longchamps"
+		"de Stassart" "de Stockem" "de Theux de Meylandt" "de Trazegnies" "de Trooz" "de Viron" "de Waha" Defacqz Deguise Delacroix
+		"Desmanet de Biesme" Destriveaux Dethier Devaux Deville Dewandre Dhanis Dreze "du Bois" "du Bus" "du Pont" "du Val de Beaulieu" Dumont
+		Fallon Fendius Figeys Fleury-Dubay Fleussu Forgeur Frison Fuchs Gendebien Goffint Henry "Huysman d'Annecroix" Jacques Joos Jottrand
+		Lahure Lardinois "le Cocq" "le Hon" Lebeau Leclercq Lefebvre Leman Malou Marcq Marlet Masbourg Nagelmackers Nalinne Nothomb
+		Orban Pétillon Picquet Pirmez Pirson Raikem Roeser Rogier Rouen Rouppe Seron Thonus Thorn "van Snick" Wahis Wangermée Wyvekens Zoude Flanders
+
+	 }
+	callsigns = { }
+}
+
+NOC = {
+	male = {
+		names = {
+			Adriaan Albert Anthony Antonius Berend Bodo Carsten Christiaan Cornelis Dirk Ferdinand Freek Frits Gerard Godfried Govert Hendrik Henri Jacob Jacobus Jan "Jan Willem" Johan Johannes Laurens Mathias Matthijs Nicolaas Peter Petrus Philippus Pieter Quirinus Sijmen Theodorus Tjerk Willem Mordred
+		}
+	}
+
+	female = {
+		names = { Coba Corrie Frieda Hannie Helena Ina Jet Joke Miep Reina Truus }
+	}
+
+	surnames = {
+		Boers "'t Mannetje" Best "Bischoff van Heemskerk" "de Visser" "den Hollander" "den Ouden" "Jacometti" "van den Bent" "van den Briel" "van den Hof" "van der Bijl" "van Helsdingen" "van Liempd" "van Setten" "van Voorst tot Voorst" "van Zinnicq Bergmann" "Wittert van Hoogland" Bosch Bruggink Bruinier Buijs Buurman Carstens "den Breejen" Elias Folmer Giesen Ham Harberts Hilberdink Hoogewerff Hoving Jaapies Janssen Jolles Kaak Kraak Krouwel Kuiper Landzaat Leegstra Lukkien Maas Migchelbrink Reijnierse Rijnders Roelofsen Sandberg Scherpenhuijzen Schippers Steen Tebrunsvelt Varwijk Verhoef Visscher Vos Winkelman Viking
+	  }
+}
+
+KLS = {
+	male = {
+		names = { "Karel" "Josef" "Jaroslav" "František" "Rostislav" "Václav" "Antonín" "Milan" "Stanislav" "Slavomír" "Jan" "Vilém" "Bořivoj" "Vladimír" "Alois" "Matúš" "Vojtěch" }
+		surnames = { "Havlíček" "Dvořák" "Novák" "Kolář" "Novotný" "Macháček" "Veselý" "Vaněk" "Němec" "Malý" "Adamec" "Suchý" "Havlík"
+		"Horváth" "Majer" "Kocian" "Chalupa" "Ferko" }
+	}
+	female = {
+		names = { "Marie" "Anna" "Hana" "Božena" "Alžběta" "Marta" }
+		surnames = { "Havlíčková" "Dvořáková" "Nováková" "Kolářová" "Novotná" "Macháčková" "Veselá" "Vaňková" "Němcová" "Malá" "Adamcová" "Suchá" "Havlíková"
+		"Horváthová" "Majerová" "Kocianová" "Chalupová" "Ferková" }
+	}
+}
+
+BLH = {
+	male = {
+		names = {
+			Ezekiel Maximilian Felix Erich Gerhard Gunther Otto Walter Wilhelm Heinz Hermann Heinrich
+			Theodor Hans Anton Joachim Max Emil Peter Fritz Otto Adolf Tobias Staffan Marco Karl Arthur Kurt Franz Johann Paul Reinhold Manfred Julius Siegfried Josef Dietmar Bruno Edmund Ludwig Alois Egon Helmut Leopold Vinzenz Siegmund Hannes Matthias Volker Lothar
+		}
+	}
+	female = {
+		names = { Sandra Maria Anna Anne Hannah Hildegard Sarah Elizabeth Charlotte Adelheid Juliane Irene Barbara Friedericke Edith Klara Renate Traudl Regina Franziska Gudrun Rosa Maria Sabine Stefanie Else Kathrin Hedwig Ursula Liesl Irmgard Heiderun Brigitte Immaculata Dolores}
+	}
+	surnames = { Lugmair Neudinger Muller Schmidt Schneider Fischer Meyer Weber Schulz Wagner Hartmann Rall Barkhorn
+		Becker Hoffmann Graf Erhler Hafner Lipfert Brendel Stotz Kirschner Lang Sturm
+		Beisswenger Duttmann Wilbs Berglen Behrmann Hammerschmied Feistritzer Freibauer Aufschnaiter Blümelhuber Hipfinger Hinterholzer Glück Grubenthal Dietrichstein Herz Herzstark Maier Holzknecht Huber Haas Stöckl
+	}
+	callsigns = { }
+}
+
+PLY = {
+	male = {
+		names = {
+			Abel Adriano Afonso Alberto Alexandre Alfredo Álvaro André António Aquilino
+			Artur Augusto Bartolomeu Bernardo Bruno Caetano Cândido Carlos Christovão Cláudio
+			Damião Daniel David Dinis Diogo Duarte Ernesto Estêvão Eugénio Fernando
+			Filipe Francisco Gastão Hermenegildo Ignácio JErónimo João Joaquim Jorge
+			José Júlio Leopoldo Luís Manuel Mário Miguel Nicolau Nuno Orlando
+			Óscar Pascoal Paulo Pedro Rafael Raul Roberto Rodrigo Rui Santiago
+			Sebastião Teodoro Teófilo Tiago Tomé Urbano Vasco Vicente Vitorino Vitório
+
+		  }
+	}
+	female = {
+		names = { Aldara Beatriz Berengaria Branca Blanche Constance Estevainha Stephania Fruilhe Guiomar Joana Leonor Margarida Maria Sancha Teresa Constança }
+	}
+	surnames = {
+		Amaral Barreto Bleck Braga Cabral Capelo Carmona Coelho Correia Coutinho
+		"da Costa" "da Cunha" "da Silva" "de Albuquerque" "de Almeida" "de Arriaga" "de Bragança" "de Bragança-Coburgo" "de Carvalho"
+		"de Castro" "de Gusmão" "de Lacerda" "de Mesquita" "de Moura" "de Noronha" "de Oliveira" "de Paiva" "de Sousa" "de Vasconcelos"
+		Dias "dos Reis" "dos Santos" Fernandes Ferreira Figueira "Freire de Andrade" Gago Gil Gomes
+		Herculano Ivens Keil Lopes Machado Magalhães Mendes Moniz Mouzinho Nogueira
+		Nunes Ortigão Pereira Pinheiro Pinto Pires Pomar Pulido Queiroz Quintanilha
+		Ribeiro Rodrigues Salazar Sampaio Sérgio Silveira Tavares Teixeira Vidigal Vieira
+	 }
+	callsigns = { }
+}
+
+###############################################################
+# Ionia
+###############################################################
+ION = {
+	male = {
+		names = {
+			Aritomo
+			Goro Gentaro Gonnohyoe
+			Heihachiro Hiroshi Hikonojo Hyoe Hayao
+			Iwao
+			Jiro Jinzaburo
+			Kiyotaka Kuranosuke Kozo Kantaro Koichiro Kagenori Kageaki Kotohito Keisuke Kazushige Kenkichi
+			Maresuke Masujiro Michisura Masatake Mitsuomi Mitsue Mineo
+			Nariaki Nobuyoshi
+			Rokuro
+			Sukeyuki Sukenori Shoin Sumiyoshi Samata Soroku Shichiro Shigeto Sotokichi Shigeru Sadao Shinsaku
+			Takayoshi Takamori Toshimichi Tsugumichi Tadakuni Tomonosuke Taro Toshiyoshi Tetsutaro Taruhito Takeaki Tamemoto Tomasaburo
+			Yoshika Yoshinobu Yoshimichi Yoshida Yasukata Yahachi Yusaku Yoshifuru Yoshinori Yasuyoshi
+		}
+	}
+	female = {
+		names = { Aimi Asami Asuka Ai Aki Fujiko Kaori Kimiko Haruno Hanako Kotoe Masae Junko Itsumi Chie Chitose Chiyo Mai Maki Nodoka Ruri Sae Sachie Yae Nami Ritsuko }
+	}
+	surnames = {
+		Arisugawa Arichi Akiyama Araki
+		Dewa
+		Enomoto
+		Hasegawa Honjo
+		Ito Inoue Ichinohe Itagaki
+		Kido Kuroda Katsura Kodama Kabayama Kawamura Kuroki Kawakami Kamimura Kataoka Kamio Kato Kanin Katsu
+		Makino Muto Minami Masaki Matsudaira
+		Nakamuta Nogi Nire Nozu
+		Okubo Oyama Omura Oku Okada Osumi
+		Saigo Suzuki Sato Sakura Shibayama Shimamura Shirakawa
+		Togo Takashima Tsuboi Tachibana Terauchi Tamon Takasugi Tokugawa
+		Uehara Uryu Ugaki Ueda
+		Yamagata Yamamoto Yamakawa Yashiro Yui Yamashita Yamaya
+	}
+	callsigns = { Viper Lightning Devil Dragon Fury Bat Beer Sake Demon Dirty Lance Panther Shogun Vampire "War Lord" }
+	prefix = o_operation
+		first = {
+			o_ichi
+			o_ni
+			o_san
+			o_yon
+			o_ko
+			o_roku
+			o_nana
+			o_hachi
+			o_kyu
+			o_ju
+			o_ju_ichi
+			o_ju_ni
+			o_ju_san
+			o_ju_yon
+			o_ju_ko
+			o_ju_roku
+			o_ju_hachi
+			o_ju_kyu
+			o_ni_ju
+			o_ni_ju_ichi
+			o_ni_ju_ni
+			o_ni_ju_san
+			o_ni_ju_yon
+			o_ni_ju_ko
+			o_ni_ju_roku
+			o_ni_ju_hachi
+			o_ni_ju_kyu
+			o_san_ju
+			o_san_ju_ichi
+			o_san_ju_ni
+			o_san_ju_san
+			o_san_ju_yon
+			o_san_ju_ko
+			o_san_ju_roku
+			o_san_ju_hachi
+			o_san_ju_kyu
+			o_yon_ju
+			o_yon_ju_ichi
+			o_yon_ju_ni
+			o_yon_ju_san
+			o_yon_ju_yon
+			o_yon_ju_ko
+			o_yon_ju_roku
+			o_yon_ju_hachi
+			o_yon_ju_kyu
+			o_roku_ju
+			o_roku_ju_ichi
+			o_roku_ju_ni
+			o_roku_ju_san
+			o_roku_ju_yon
+			o_roku_ju_ko
+			o_roku_ju_roku
+			o_roku_ju_hachi
+			o_roku_ju_kyu
+		}
+		second = {
+			o_go
+		}
+	operation = {
+		142 = {
+			o_fu
+		}
+		105 = {
+			o_ai
+		}
+		159 = {
+			o_e
+			o_b
+		}
+		187 = {
+			o_de
+			o_l
+			o_t
+		}
+		158 = {
+			o_de
+		}
+		167 = {
+			o_de
+			o_sr
+		}
+		289 = {
+			o_t
+		}
+		188 = {
+			o_t
+		}
+		160 = {
+			o_m
+		}
+		33 = {
+			o_al
+		}
+		189 = {
+			o_b
+		}
+		101 = {
+			o_d
+		}
+		93 = {
+			o_j
+		}
+		178 = {
+			o_fs
+		}
+		167 = {
+			o_mo
+		}
+		97 = {
+			o_ry
+		}
+		95 = {
+			o_mi
+		}
+	}
+
+}
+
+###############################################################
+# Shuriman
+###############################################################
+MAR = {
+	male = {
+		names = {
+			Abrasi Akman Akpars Alshaik Arman Aydush Ayplat Chakmak Chever Chotkar Chokajko Dyakrin Echan Elyksan Epim Erpolat Eshpay Evdyuk Fatyykh Genush Ilip Ivanajko Izerge Izi Jancora Jandar Jaruska Joltash Kasmer Kavri Korak Kubuka Kugumari Laidemyr Lapkas Lariy Lekandr Manyl Marda Maska Matvuy Menysh Meran Mikal Mikipi Nurij Opanas Oza Pagul Pajram Parsay Pojan Sapan Tayla Temyan Vada Varash Voloy Yyvag
+		}
+	}
+	female = {
+		names = {
+			Aga Bedasi Elika Ervina Jansula Liduk
+ }
+	}
+	surnames = {
+		Bolodurin Butenin Yezhov Finkovskoy Ivanov Kulikov Kutuzov Shirvani Vrublevski Zhadnov Arkhipov Kushnarev Mariev Navozov Kolokolkin Pavlov Gusev Posibyev Urayev Uralyev Volgesky Mari
+	}
+	callsigns = {  }
+}
+
+JKL = {
+	male = {
+		names = {
+			Abdallah "Abd al-Rahman" "Abd al-Quddus" Afzal Ahmad Akbar Akram   Ayyub
+			Fath "Firuz al-Din" "Habib Alllah" Haydar Humayun "Inayat Allah" Ishaq Jamal Kamran Kohandil
+			Mahmud Mahsud Mihrdil Muhammad Murad Nadir "Nasr Allah" Omar
+			Qaysar Shahpur "Sher Ali" Shuja Suleyman Timur Yaqub Zaman
+
+		 }
+	}
+	female = {
+		names = {
+			Adan Adar Ara Ardil Arezo Arezu Ariyan Badil Bahar Bawan Baziyan Befraw Belqis
+			Bihar Binar Binav Biyan Bohar Burandoxt Pourandokht
+			Derav Desmal Devken Dilar Dilaram Dilare Dilawaz Dilber Dilcan Dildar Dilgerm
+			Esmerxan Nawal Ezcan Felek Fener Gerdengaz Gozel
+		}
+	}
+	surnames = { Khan Nuristani Sattari Sherkhanzai Yasin Abdul Ahmadi Aziz Karzai Nawabi Poya Shahnawaz }
+	callsigns = { }
+}
+
+GES = {
+	male = {
+		names = { Karim
+			"Abd Allah" "Abd al-Karim" "Abd al-Malik" "Abd al-Qadir" "Abd al-Rahman" Ahmad Ali
+			Fawzi Fuad Halil Hasan Hisham Ibrahim Ishaq Iskandar Jamal Kamil Khalid
+			Muhammad Mustafa "Nur al-Din" "Sa'd al-Din" Salim Shukri
+			Tawfiq Umar Uthman Yahya Yusuf Zafir
+		 }
+	}
+	female = {
+		names = {
+			Badr Fatimah Acenith Alia Amunet Andali Asanet Asenath Asenet Azenet Badiat Cena Fatima Halima
+			Jamila Khadija Majida Mariam Maria Nabila Nura Radiya Rana Sacmis Safiya
+			Samira Suhaila Tawaret Taweret Titi Thuriya Zara Zahra Zahra
+		}
+	}
+	surnames = { Muammar "al-Baghdadi" "al-Basri" "al-Ghazzawi" "al-Halabi" "al-Hamawi" "al-Himsi"
+			"al-Mawsili" "al-Nablusi" "al-Qudsi" "al-Shami"
+			"ibn Abd Allah" "ibn Abd al-Qadir" "ibn Abu Bakr" "ibn Ahmad" "ibn Ali"
+			"ibn Fuad" "ibn Halil" "ibn Hasan" "ibn Hisham" "ibn Ishaq" "ibn Ja'far" "ibm Kamil" "ibn Khalid"
+			"ibn Muhammad" "ibn Mustafa" "ibn Salim"
+			"ibn Umar" "ibn Uthman" "ibn Yusuf"
+
+	}
+	callsigns = { }
+}
+
+GWS = {
+	male = {
+		names = {
+			"Abd Allah" "Abd al-Karim" "Abd al-Malik" "Abd al-Qadir" "Abd al-Rahman" Ahmad Ali
+			Fawzi Fuad Halil Hasan Hisham Ibrahim Ishaq Iskandar Jamal Kamil Khalid
+			Muhammad Mustafa "Nur al-Din" "Sa'd al-Din" Salim Shukri
+			Tawfiq Umar Uthman Yahya Yusuf Zafir
+		 }
+	}
+	female = {
+		names = {
+			Nadiyya Adila Amsha Asiya Faghira Habiba Hanifa Jahaira Kamala Layla Maryam Nafisa Nyawela Parand
+			Parween Paymaneh Paywand Qamara Rafiqa Rasa Rashida Reshawna
+			Saaman Sabba Saghar Sahba Sajida Samira Semeah Setara Shahrbano Shahzadah Shameem Shararah
+			Sheeftah Sheeva Shogofa Shokouh Shola Sholah Simin Souzan
+			Taliba Tanaz Taneen Yagana Yakta Yasmin Zaynab
+		}
+	}
+	surnames = { "al-Baghdadi" "al-Basri" "al-Ghazzawi" "al-Halabi" "al-Hamawi" "al-Himsi"
+			"al-Mawsili" "al-Nablusi" "al-Qudsi" "al-Shami"
+			"ibn Abd Allah" "ibn Abd al-Qadir" "ibn Abu Bakr" "ibn Ahmad" "ibn Ali"
+			"ibn Fuad" "ibn Halil" "ibn Hasan" "ibn Hisham" "ibn Ishaq" "ibn Ja'far" "ibm Kamil" "ibn Khalid"
+			"ibn Muhammad" "ibn Mustafa" "ibn Salim"
+			"ibn Umar" "ibn Uthman" "ibn Yusuf"
+
+	}
+	callsigns = { }
+}
+
+GSD = {
+	male = {
+		names = {
+			Abbas Abdolazim Abdolhossein Abdolsamad Abolghasem Afshin Ahmad Ali Amir Ammar
+			Arash Ardashir Aria Arman Armand Arshad Arvin Atash Aziz Babak Bahram Bardia
+			Basir Bijan Dalir Dariush Derafsh Ebrahim Ehsan Ervin Esmail Farbod Farhad
+			Farrokh Farshid Fazlollah Hamid Hamzeh Hasan Hassan Hormuzd Hossein Iman Izad
+			Jamshid Kamran Karim Kasra Khashayar Khosrow Kourosh Mahmoud Manuchehr Marzban
+			Massoud Mazdak Mazdan Maziar Mehdi Mehran Mehrdad Milad Mir Mohammad Muhsin Murad
+			Nosret Omid Papak Parsa Parviz Payam Pedram Piruz Pouria Ramin Rexa Reza Rostam
+			Sadegh Sassan Sepehr Shahin Shahryar Shams Shapour Shervin Sohrab Soroush Turan
+			Vahid Vandad Yousef Zand Zartosh Zurvan
+		}
+	}
+	female = {
+		names = { Mehrnaz Farnaz Afsaneh Ahu Arghavan Azarmidokht Asa Azadeh Bahar Banafsheh Behnaz Burandokht Darya Delaram
+			Delbar Dinah Donya Elham Elnaz Farah Fareedeh Farnaz Farrin Farva Furuzan Ghamze Ghazal
+			Ghoncheh Ghoncheh Golbahar Golbahar Golnaz Golnaz Golpari Golshan Hamdam Hurmat Irandokht
+			Jamileh Javaneh Leila Mahdokht Mahtab Mariam Mariam Navvaba Nazgol Nazgol Nazilla Noor Parvaneh
+			Parvaneh Parvin Pertevniyal Pourandokht Pourandokht Roshanora Roxana Salomeh Shahrzad Shahzadeh
+			Shirin Soraya Touran Tourandokht Yasaman Yekta Zarrindokht Zeynab Zohreh Atiya }
+	}
+	surnames = {
+		Abed Ahura Airom Ansari Ayrum Buzarjomehri Davallu Ebrahimi Esfahani Esfandiari
+		Faghihinejad Farahmand Farhani Farrokhzad Ghademi Ghorbani Homayoun Hooshang
+		Jahanbani Jahandar Jahandideh Jahangir Jahanshah Jamshidi Jorjani Kashani Kavoosi
+		Khadem Khiabni Khorasani Khorram-din Khuzai Lajani Madani Mazandarani Mazdaki
+		Mazdani Mehregan Meshhedi Mohsen Mokri Nakhchevani Paria Parsi Pesyan Pouran
+		Rahbar Rajavi Rezaei Rokni Rostamian Sassani Shafaei Shahbakhti Shamshiri
+		Shir-Del Shirazi Tabrizi Tahmasebi Tehrani Turani Zahedi
+	}
+	callsigns = { }
+}
+
+BLG = {
+	male = {
+		names = { Joko Fauzi Prabowo Ali Soemarno Henk Widji Teuku Hadi Azwar Mustafa Zaini Abdul Anak Ida Dewa }
+	}
+	female = {
+		names = { Diah Siti }
+	}
+	surnames = { Widodo Bowo Subianto Sadikin Sosroatmodjo Ngantung Permatasari Damono Wibowo Thukul Hartinah Gunawan Haryanto Suprianto Sabara Abubakar "Bagus Oka" "Bagus Mantra" Martha}
+	callsigns = { }
+}
+
+CRY = {
+	male = {
+		names = { Tsarong Chamba Trimon Penor Gendün Jamphel Norbhu Mipham Tsepon Andruk Namgang   }
+	}
+	female = {
+		names = { Kamala Indira Dawa Dechen Diki Choden Dohna Dolkar Karma Sonam Sangmu }
+	}
+	surnames = { Dzasa Wangyal Shatra Lungshar Rinpoche Chöphel Shakabpa Tashi  }
+	callsigns = { }
+}
+
+TAR = {
+	male = {
+		names = { Tsarong Chamba Trimon Penor Gendün Jamphel Norbhu Mipham Tsepon Andruk Namgang   }
+	}
+	female = {
+		names = { Kamala Indira Dawa Dechen Diki Choden Dohna Dolkar Karma Sonam Sangmu }
+	}
+	surnames = { Dzasa Wangyal Shatra Lungshar Rinpoche Chöphel Shakabpa Tashi  }
+	callsigns = { }
+}
+
+KAL = {
+	male = {
+		names = {
+			Abraham Alexander Aung Aye Ba Binnya Chan Eike Hla Hsinbyushin Hso Htay Htein Htin Ka Kan Kawleikgyin Khun Kin Kyaw Lu Luda Ludu Lun Lwin Maha Mahn Maung May Min Mindon Moe Moethee Mun Mya Myawaddy Myo Myoma Nanda
+			Nandawshay Narameikhla Nay Ne Ngwe Nyi Ohn Pakokku Paw Peter Pe Po Sanda Sao Saw Saya Sein Shwebomin Sin Sitt Soe Tabinshwehti Taw Than Tharyarwaddy Thaung Thein Thibaw Thu Tin Tun U Wareru Win Ye Yei Zaw Zayar
+
+		}
+	}
+	female = {
+		names = {
+			Aung Aye Charm Cynthia Dagon Khet Khin Kyi Ludu Minfong Ma May "Ma Ma" Mi "Mi Mi" Mie Mo "Mo Mo" Myint "Myint Myint" Nilar Rebecca San Su "Su Su" Swe Wai Wendy Yan "Yan Yan" Zoya
+		}
+	}
+	surnames = {
+		Amar Aris Aung Awng Aye Bandoola Bayinnaung Bedu Chan Chit Chun Dala Gaing Gambira Gordeno Gyan Gyaw Gyi Gywe Han Hein Hla Hlaing Ho HHtaik Htay Htoo Htoon Htun Khaing Khin Ko Koko Kyi Kyi Kywe Lai Latt "Law-Yone" Lay
+		Loo Lwin Lin Mar Maung May Mg Mie Min Mindon Moe Myint Naing Naung Nu Nway Nyan Nyein Nyunt Ohmar Oo Pe Pha Phan Pu Pwint Sa San Sein Shin Shwe Soe Sofaer Suukyi Swe Sweet Tein Thaik Than Thant Thaung Thaw Thein Thet
+		Tin Thon Thu Thura Tin Toe Tong Tun U Uttla Wa Win Yin Yoe Yu Zarni Zaw Zun
+	}
+	callsigns = { }
+}
+
+AUR = {
+	male = {
+		names = {
+			Adilet Adylet Aibek Akmat Almazbek Amangeldy Anarbek Arstanbek Aybek Azamat Bakyt Bakytbek Chingiz Daniyar Dastan Jolon Jumabek Jyrgal Kurmanbek Maksat Meder Myrzakan Nuradil Nurlan Okean Osmon Rahmatillo Ruslan
+			Sopubek Sukhrab Sultanbek Taalay Talant Tamirlan Temirbek Timurlan Zholdosh Zhyrgal
+		}
+	}
+	female = {
+		names = {
+			Adilet Adylet Aidana Aijan Altynai Altynay Anara Assel Ayday Bakyt Bermet Bubusara Burul Cholpon Damira Dinara Elmira Elzada Erkingul Gulayim Gulara Gulmira Gulnara Gulzada Gulzura Jamilya Jyrgal Nurlan Okeana Tazagul
+			Ulara Zamira Zhyldyz Zhyrgal
+		}
+	}
+	surnames = {
+		Abdullaev Abdurakhmanov Akbarov Akmatov Aliev Alimov Almazbekov Anarbaev Aytmatov Azizov Babaev Bakytbekov Beshimov Ergashev Ibragimov Imanaliev Isaev Islamov Ismailov Kadyrov Karimov Kasymov Khasanov Kudaybergenov
+		Kurbanov Musaev Niyazov Osmonov Rakhimov Rasulov Saipov Sharipov Sultanbekov Sultanov Sydykov Tazhibaev Umarov Usmanov Yuldashev Yunusov Yusupov Zhaparov Zholdoshev Zholdoshov Zhumabekov Zhunusov Zhusupov
+	}
+	callsigns = { }
+}
+
+NAZ = {
+	male = {
+		names = {
+			Mohandas Narenda Dalbir Bipin Subrata Amarjeet Sanijv Ravi Praveen Surinder Balwant Sarath Amit Bimal Kumar Ranbir Manoj Suresh Sunil Sushila Meena Velu Aniruddha Shokin Ashwani Ashok Abhay Devraj Rudramurti Punita Anand Dipankar Ramnath Bahadur Atan Syed Kesur Bana Chain Ganga Gian Jadunath Mukund Surinder Triveni Varinder Sonam Ram Yogendra
+		  }
+	}
+	female = {
+		names = { Indira Aditi Amita Anasuya Kavita Puja Rani Rashmi Sania Dusha Neha Neetu Deepti Deepa Bipasha Preeti Padmavati Uma Vibha }
+	}
+	surnames = {
+		Neru Gandhi Modi Singh Suhag Rawat Hira Saha Sharma Nimbhorkar Talwar Thoge Hooda Bakshi Negi Hariz Chand Soni Verma Reddy Gupta Cheema Prasad Bharali Shivane Unni Sarin Patyal Chakravarty Bali Datta Naravane Chavan Chandra Bandyopadhyay Krishna Pannu Ambre Ahir Varadarajan Wangchuk Yadav
+		}
+	callsigns = { }
+}
+
+SHU = {
+	male = {
+		names = { Wang Li Zhang Liu Chen Huang Liang Luo Kwong Hsia Zhu Mao Hu Liao Tan Deng Cheng Yang Gao Xie Ma Kong Dong Pan Yu  }
+	}
+	female = {
+		names = { Li Bao Mulan Lanfen Mingzhu Qingling Mei Yingtai Feng "Zhi Ruo" Fei "Ru Shi" Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen Xiaoying Xiaoyuan Xiaoji Xiaolou }
+	}
+	surnames = { Zhao Wu Sun Ma Hu Peng Dong Ye Lü Tian Jiang Wei Ting Shen Fang Jin Qiu }
+	callsigns = { }
+}
+
+SHK = {
+	male = {
+		names = { Wang Li Zhang Liu Chen Huang Liang Luo Kwong Hsia Zhu Mao Hu Liao Tan Deng Cheng Yang Gao Xie Ma Kong Dong Pan Yu  }
+	}
+	female = {
+		names = { Li Bao Mulan Lanfen Mingzhu Qingling Mei Yingtai Feng "Zhi Ruo" Fei "Ru Shi" Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen Xiaoying Xiaoyuan Xiaoji Xiaolou }
+	}
+	surnames = { Zhao Wu Sun Ma Hu Peng Dong Ye Lü Tian Jiang Wei Ting Shen Fang Jin Qiu }
+	callsigns = { }
+}
+
+XER = {
+	male = {
+		names = { Wang Li Zhang Liu Chen Huang Liang Luo Kwong Hsia Zhu Mao Hu Liao Tan Deng Cheng Yang Gao Xie Ma Kong Dong Pan Yu  }
+	}
+	female = {
+		names = { Li Bao Mulan Lanfen Mingzhu Qingling Mei Yingtai Feng "Zhi Ruo" Fei "Ru Shi" Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen Xiaoying Xiaoyuan Xiaoji Xiaolou }
+	}
+	surnames = { Zhao Wu Sun Ma Hu Peng Dong Ye Lü Tian Jiang Wei Ting Shen Fang Jin Qiu }
+	callsigns = { }
+}
+
+NAS = {
+	male = {
+		names = {  Ma Deng Zhao Tong Guan Oboi Sonin Songgotu Suksaha Mingzhu Nalan Fu Hesehn Changlin  }
+	}
+	female = {
+		names = { Mandukhai Samar Zaufishan Mulan Aigiarn Borte Chabi Conchaka Doquez-khatum Goland Khultulun Kokachin Mandughai Oghul Qamish Orqina Sorghaghtani Beki Toregene }
+	}
+	surnames = { Zhanshan Tiemei Shangzhi Linge Xiangying Xingde Kang'an }
+	callsigns = { }
+}
+
+BLZ = {
+	male = {
+		names = {
+			Ma Deng Zhao Tong Guan Oboi Sonin Songgotu Suksaha Mingzhu Nalan Fu Hesehn Changlin
+		}
+	}
+	female = {
+		names = { Mandukhai Samar Zaufishan Mulan Aigiarn Borte Chabi Conchaka Doquez-khatum Goland Khultulun Kokachin Mandughai Oghul Qamish Orqina Sorghaghtani Beki Toregene }
+	}
+	surnames = { Zhanshan Tiemei Shangzhi Linge Xiangying Xingde Kang'an }
+	callsigns = { }
+}
+
+UZR = {
+	male = {
+		names = {
+			Ma Deng Zhao Tong Guan Oboi Sonin Songgotu Suksaha Mingzhu Nalan Fu Hesehn Changlin
+		}
+	}
+	female = {
+		names = { Fen Jian Wen Hejing Hejia Hexiao Zhuangjing }
+	}
+	surnames = { Zhanshan Tiemei Shangzhi Linge Xiangying Xingde Kang'an }
+	callsigns = { }
+}
+
+ICA = {
+	male = {
+		names = { "Hee-Seok" "Jae-Hoon" "Shin-Woo" Sang Gun Kwang Woong Chul Hyuk "Yoon-Gi" "Han-gyeol" }
+	}
+	female = {
+		names = { "Ae-jung" Bora "Chae-won" "Hye-ja" "Ji-young" "Seong-ja" Sora "Yeo-jin" "Kyung-hee" }
+	}
+	surnames = { Kim Cho Lee Park Jeong Choe Jang Yun Rim Ryu Gang }
+	callsigns = { }
+}
+
+IXT = {
+	male = {
+		names = { Khawaja Abdul Huseyn Sheikh Syed Tajuddin Abdus Ataur Mizanur Moudud Kazi }
+	}
+	female = {
+		names = { Khaleda Indira Gayatri Himadrija Hira Jira Kanchani Mahendrani Malavyadevi Nayanadevi Rani Ratnadevi Suvrata }
+	}
+	surnames = { Nazimuddin Suhrawardy Huq Mujib Rahman Nazrul Ahmad Sattar Khan Chowdhury Ahmed Zia }
+	callsigns = { }
+}
+
+CQI = {
+	male = {
+		names = {
+			Anirudh Ballu Brij Dixon Epeli Faraz George Hari Imran Isikia Jeremaia Jesoni Josateki Lokeshani Kaliopate Paresh Poseci Rajesh Rajnesh Ram Sangeeta Satya Savenaca Sarojini Shivlal Taito Angelita Christine Gabrissa Greta Joanne Lanja Lovelite Margaret Marlene Millicent Olympia Reanna Sheba Sheeva Kaingaue Kaitinano Karitaake Keina Maere Makurita Nei Norma Taoriba Teekoa Tekarei Teresia Tessie Tio
+			Aleki Aputi Enele Haych Laini Laki Malosi Peleki Peniamina Petelo Semis Sinalei Taito Tuala Tusitala Uaine Uati Vaea Apisai Bikenibeu Faimalaga Fiatau Filoimea Ionatana Kamuta Koloa Lagitupu Maatia Saufatu Seve Solofa Toaripi Tomasi Tomu Tulaga Tupua
+		}
+	}
+	female = {
+		names = {
+			Alamea Alaula Alika Elikapeka Halia Iokina Iolana Kailani Kalea Kamaile Kamea Kanoa Kawena Keala Keola Keona Kiele Kina
+			Kinipela Konane Lahela Lanai Lani Leiko Leilani Liliha Lilo Luana Mahina Maile Makana Makelina Malana Maleah Malia Mana
+			Miliani Moana Nalanie Napua Noelani Nohealani Okalani Onaona Palila Pilialoha Ulani
+		}
+	}
+	surnames = {
+		Ali "Bhagwan-Rolls" Bune Chandra Heffernan Iqbal Khan Konrote Kumar Lal Luveni Nagindas Nailatikau Nandan Narayan Nawalowalo Niranjan Pillay Punja Samisoni Savua Seeto Singh Siwatibau Tavola Toganivalu Vitusagavulu Waradi Adeang Aroi Brechtefeld Dagiero Deireragea Detenamo Detudamo Dowabobo Doweiya Dowiyogo Fritz Fusi Garabwan Gobure Hartman Harris Hendrie Kam Kun Moses Peo Peter Solomon Starr Stephen Thomas Uera Waibeiya Zacharias Baaro Baiteke Biniati Breckterfield Christopher David Dowiyogo Etita Iuta Karianako Katoatau Lambourne Makin Meme Mwemweata Nariki Nawai Russell Ruuka Tabaroua Takooa Tatonga Teaiwa Tekanene Tewaaki Thomas Tito Toromon Faapo Tino Vui Aveau Iusitinio Kini Keil Malielegaoi Lauofo Ropati Mauiliu Liuga Tultama Mataafa Tumaalii Pinati Lameko Leiataua Posala Apinelu Ielemia Ionatana Latasi Lauti Leupena Luka Manuella Paeniu Puapua Sione Sopoanga Talake Telito Teo Toafa Tuilimu Uota
+		Uan Yeeting
+		Waqanisau
+	}
+	callsigns = { }
+}

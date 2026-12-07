@@ -1,0 +1,21 @@
+# Home champions of the Ionian provinces: Master Yi and Wukong (Wuju, Bahrl), Kennen (Raishai, Zhyun).
+ION_ct_holds_wuju_masters = {
+	OR = { has_character = ION_master_yi has_character = ION_wukong }
+}
+
+ION_ct_holds_home_champion = {
+	OR = { has_character = ION_master_yi has_character = ION_wukong has_character = ION_kennen }
+}
+
+# Scope: another Ionian polity. ROOT: the country acting.
+ION_ct_friendly_with_root = {
+	ION_pj_is_province = yes
+	exists = yes
+	has_capitulated = no
+	NOT = { has_war_with = ROOT }
+	OR = {
+		is_in_faction_with = ROOT
+		is_subject_of = ROOT
+		ROOT = { is_subject_of = PREV }
+	}
+}

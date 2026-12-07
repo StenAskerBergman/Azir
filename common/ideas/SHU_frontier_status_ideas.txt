@@ -1,10 +1,10 @@
 # Status spirits that mark how the smaller Shuriman powers differ at the 990 start.
-# Applied from history/countries; Noxian-held states use SHU_noxian_colonial_holding
-# in common/dynamic_modifiers/SHU_frontier_status_modifiers.txt instead.
+# Applied from history/countries; the Noxian colony states (99-103) carry their own
+# per-state burdens in common/dynamic_modifiers/SHU_frontier_status_modifiers.txt.
 ideas = {
 	country = {
 
-		# Great Western Sai, Great Eastern Sai, Shakkal, Jakkal
+		# Great Western Sai, Great Eastern Sai, Shakkal, Jakkel
 		SHU_slaver_state = {
 			picture = SHU_lawless_slavery-1506
 			allowed_civil_war = { always = yes }
@@ -17,7 +17,7 @@ ideas = {
 			}
 		}
 
-		# Great Western Sai, Great Eastern Sai, Shakkal, Jakkal
+		# Great Western Sai, Great Eastern Sai, Shakkal, Jakkel
 		SHU_raider_state = {
 			picture = plunder_and_pillage
 			allowed_civil_war = { always = yes }
@@ -30,18 +30,27 @@ ideas = {
 			}
 		}
 
-		# Bel'zhun / North Shurima (BLZ, Noxian colony) - added on startup
+		# Bel'zhun / North Shurima (BLZ) - Noxian protection and local resistance.
 		SHU_noxian_colony = {
 			picture = generic_foreign_capital
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			modifier = {
-				political_power_factor = -0.15
-				stability_factor = -0.10
-				research_speed_factor = -0.10
-				conscription_factor = -0.20
-				production_speed_buildings_factor = -0.10
+				political_power_factor = -0.10
+				stability_factor = 0.05
 				min_export = 0.20
+				trade_opinion_factor = 0.10
+			}
+		}
+
+		SHU_suns_of_belzhun = {
+			picture = generic_foreign_capital
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.10
+				political_power_factor = -0.05
+				war_support_factor = 0.05
 			}
 		}
 
@@ -60,7 +69,7 @@ ideas = {
 
 		# Kalamanda, Nashramae
 		SHU_encircled_trade_state = {
-			picture = CHI_illicit_trade_1
+			picture = SHU_encircled_trade_state
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			modifier = {

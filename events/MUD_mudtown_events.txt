@@ -1,0 +1,345 @@
+add_namespace = MUD_mudtown
+
+# Mudtown (MUD) events, fired from common/national_focus/MUD_focus.txt.
+#   .1        The Clock Is Ticking (root focus)
+#   .2        So... Are You Ready? (capstone)
+#   .10       Legend of the Card Master (Twisted Fate and Graves)
+#   .11       Krakenhand Tables (Ezreal's journal)
+#   .20-.22   The Medarda Charter: Piltover is asked, then MUD hears the answer
+#   .23-.25   The Bilgewater Compact: Bilgewater is asked, then MUD hears the answer
+#   .100-.103 Opening chain, fired on startup (common/on_actions/MUD_on_actions.txt):
+#             the mayoral election, then who holds the docks, the parlours and the Nirpooti beds.
+#             The election sets MUD_leans_piltover / MUD_leans_bilgewater; the AI elects
+#             Carbajal or Montoya 50/50 and the focus AI follows that flag.
+
+# The Mayor takes stock.
+country_event = {
+	id = MUD_mudtown.1
+	title = MUD_mudtown.1.t
+	desc = MUD_mudtown.1.d
+	picture = GFX_report_event_war_imminent
+	is_triggered_only = yes
+
+	option = {
+		name = MUD_mudtown.1.a
+	}
+}
+
+# The Mayor's address once the town is ready.
+country_event = {
+	id = MUD_mudtown.2
+	title = MUD_mudtown.2.t
+	desc = MUD_mudtown.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = MUD_mudtown.2.a
+	}
+}
+
+# Where the Card Master was made.
+country_event = {
+	id = MUD_mudtown.10
+	title = MUD_mudtown.10.t
+	desc = MUD_mudtown.10.d
+	picture = GFX_report_event_camarilla_bribes
+	is_triggered_only = yes
+
+	option = {
+		name = MUD_mudtown.10.a
+		ai_chance = { base = 50 }
+		add_stability = 0.02
+	}
+	option = {
+		name = MUD_mudtown.10.b
+		ai_chance = { base = 50 }
+		trigger = { country_exists = BLG }
+		BLG = { add_opinion_modifier = { target = ROOT modifier = medium_increase } }
+		add_political_power = 25
+	}
+}
+
+# An explorer who did not know the rules.
+country_event = {
+	id = MUD_mudtown.11
+	title = MUD_mudtown.11.t
+	desc = MUD_mudtown.11.d
+	picture = GFX_report_event_generic_dancing
+	is_triggered_only = yes
+
+	option = {
+		name = MUD_mudtown.11.a
+		ai_chance = { base = 50 }
+		add_political_power = 25
+	}
+	option = {
+		name = MUD_mudtown.11.b
+		ai_chance = { base = 50 }
+		army_experience = 5
+	}
+}
+
+# Piltover receives the Medarda Charter. FROM: Mudtown.
+country_event = {
+	id = MUD_mudtown.20
+	title = MUD_mudtown.20.t
+	desc = MUD_mudtown.20.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = MUD_mudtown.20.a
+		ai_chance = { base = 85 }
+		puppet = FROM
+		set_autonomy = {
+			target = FROM
+			autonomy_state = autonomy_colony
+		}
+		FROM = { country_event = { id = MUD_mudtown.21 days = 1 } }
+	}
+	option = {
+		name = MUD_mudtown.20.b
+		# An AI Mudtown is always accepted, keeping its allegiance split 50/50.
+		ai_chance = {
+			base = 15
+			modifier = { factor = 0 FROM = { is_ai = yes } }
+		}
+		FROM = { country_event = { id = MUD_mudtown.22 days = 1 } }
+	}
+}
+
+# Piltover signs.
+country_event = {
+	id = MUD_mudtown.21
+	title = MUD_mudtown.21.t
+	desc = MUD_mudtown.21.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = MUD_mudtown.21.a
+		add_ideas = MUD_medarda_charter
+	}
+}
+
+# Piltover refuses.
+country_event = {
+	id = MUD_mudtown.22
+	title = MUD_mudtown.22.t
+	desc = MUD_mudtown.22.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = MUD_mudtown.22.a
+		add_political_power = 50
+		add_stability = 0.03
+	}
+}
+
+# Bilgewater receives the Compact. FROM: Mudtown.
+country_event = {
+	id = MUD_mudtown.23
+	title = MUD_mudtown.23.t
+	desc = MUD_mudtown.23.d
+	picture = GFX_report_event_merchant_ship_01
+	is_triggered_only = yes
+
+	option = {
+		name = MUD_mudtown.23.a
+		ai_chance = { base = 85 }
+		puppet = FROM
+		set_autonomy = {
+			target = FROM
+			autonomy_state = autonomy_colony
+		}
+		FROM = { country_event = { id = MUD_mudtown.24 days = 1 } }
+	}
+	option = {
+		name = MUD_mudtown.23.b
+		ai_chance = {
+			base = 15
+			modifier = { factor = 0 FROM = { is_ai = yes } }
+		}
+		FROM = { country_event = { id = MUD_mudtown.25 days = 1 } }
+	}
+}
+
+# Bilgewater accepts.
+country_event = {
+	id = MUD_mudtown.24
+	title = MUD_mudtown.24.t
+	desc = MUD_mudtown.24.d
+	picture = GFX_report_event_sailors_in_working_rig
+	is_triggered_only = yes
+
+	option = {
+		name = MUD_mudtown.24.a
+		add_ideas = MUD_bilgewater_compact
+	}
+}
+
+# Bilgewater laughs it off.
+country_event = {
+	id = MUD_mudtown.25
+	title = MUD_mudtown.25.t
+	desc = MUD_mudtown.25.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = MUD_mudtown.25.a
+		add_political_power = 50
+		add_stability = 0.03
+	}
+}
+
+### OPENING CHAIN ###
+
+# The Local Council elects a Mayor.
+country_event = {
+	id = MUD_mudtown.100
+	title = MUD_mudtown.100.t
+	desc = MUD_mudtown.100.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+
+	# Rafael Quintero: the dock guilds. Keeps the town independent-minded.
+	option = {
+		name = MUD_mudtown.100.a
+		ai_chance = { base = 0 }
+		set_politics = { ruling_party = democratic elections_allowed = yes }
+		add_popularity = { ideology = democratic popularity = 0.10 }
+		set_country_flag = MUD_leans_free
+		country_event = { id = MUD_mudtown.101 days = 1 }
+	}
+	# Esteban Carbajal: the brick-masters. Leans to Piltover.
+	option = {
+		name = MUD_mudtown.100.b
+		ai_chance = { base = 50 }
+		set_politics = { ruling_party = oligarchy elections_allowed = yes }
+		add_popularity = { ideology = oligarchy popularity = 0.25 }
+		set_country_flag = MUD_leans_piltover
+		country_event = { id = MUD_mudtown.101 days = 1 }
+	}
+	# Dario Montoya: the parlour owners. Leans to Bilgewater.
+	option = {
+		name = MUD_mudtown.100.c
+		ai_chance = { base = 50 }
+		set_politics = { ruling_party = neutrality elections_allowed = yes }
+		add_popularity = { ideology = neutrality popularity = 0.35 }
+		set_country_flag = MUD_leans_bilgewater
+		country_event = { id = MUD_mudtown.101 days = 1 }
+	}
+}
+
+# Who holds the docks?
+country_event = {
+	id = MUD_mudtown.101
+	title = MUD_mudtown.101.t
+	desc = MUD_mudtown.101.d
+	picture = GFX_report_event_merchant_ship_01
+	is_triggered_only = yes
+
+	option = {
+		name = MUD_mudtown.101.a
+		ai_chance = {
+			base = 0
+			modifier = { add = 10 has_country_flag = MUD_leans_piltover }
+		}
+		add_political_power = 25
+		if = {
+			limit = { country_exists = PLT }
+			PLT = { add_opinion_modifier = { target = ROOT modifier = medium_increase } }
+			add_opinion_modifier = { target = PLT modifier = medium_increase }
+		}
+		country_event = { id = MUD_mudtown.102 days = 1 }
+	}
+	option = {
+		name = MUD_mudtown.101.b
+		ai_chance = {
+			base = 0
+			modifier = { add = 10 has_country_flag = MUD_leans_bilgewater }
+		}
+		add_manpower = 1000
+		if = {
+			limit = { country_exists = BLG }
+			BLG = { add_opinion_modifier = { target = ROOT modifier = medium_increase } }
+			add_opinion_modifier = { target = BLG modifier = medium_increase }
+		}
+		country_event = { id = MUD_mudtown.102 days = 1 }
+	}
+	option = {
+		name = MUD_mudtown.101.c
+		ai_chance = {
+			base = 0
+			modifier = { add = 10 has_country_flag = MUD_leans_free }
+		}
+		add_stability = 0.03
+		country_event = { id = MUD_mudtown.102 days = 1 }
+	}
+}
+
+# The state of the parlours.
+country_event = {
+	id = MUD_mudtown.102
+	title = MUD_mudtown.102.t
+	desc = MUD_mudtown.102.d
+	picture = GFX_report_event_camarilla_bribes
+	is_triggered_only = yes
+
+	option = {
+		name = MUD_mudtown.102.a
+		ai_chance = {
+			base = 1
+			modifier = { add = 10 has_country_flag = MUD_leans_bilgewater }
+		}
+		add_political_power = 75
+		add_stability = -0.03
+		country_event = { id = MUD_mudtown.103 days = 1 }
+	}
+	option = {
+		name = MUD_mudtown.102.b
+		ai_chance = {
+			base = 1
+			modifier = { add = 10 has_country_flag = MUD_leans_free }
+		}
+		add_political_power = 25
+		country_event = { id = MUD_mudtown.103 days = 1 }
+	}
+	option = {
+		name = MUD_mudtown.102.c
+		ai_chance = {
+			base = 1
+			modifier = { add = 10 has_country_flag = MUD_leans_piltover }
+		}
+		add_political_power = -25
+		add_stability = 0.03
+		country_event = { id = MUD_mudtown.103 days = 1 }
+	}
+}
+
+# The Nirpooti beds.
+country_event = {
+	id = MUD_mudtown.103
+	title = MUD_mudtown.103.t
+	desc = MUD_mudtown.103.d
+	picture = GFX_report_event_harvest_sale
+	is_triggered_only = yes
+
+	option = {
+		name = MUD_mudtown.103.a
+		ai_chance = { base = 50 }
+		add_stability = 0.02
+	}
+	option = {
+		name = MUD_mudtown.103.b
+		ai_chance = { base = 50 }
+		add_political_power = 40
+		if = {
+			limit = { country_exists = PLT }
+			PLT = { add_opinion_modifier = { target = ROOT modifier = medium_increase } }
+		}
+	}
+}

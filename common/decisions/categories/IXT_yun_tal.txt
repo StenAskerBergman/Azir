@@ -1,7 +1,49 @@
-IXT_yun_tal_business = {
-    icon = generic_political_discourse
-    priority = 95
-    allowed = { original_tag = IXT }
-    visible = { IXT_yun_tal_active = yes }
-    visible_when_empty = yes
+IXT_paranoia_system = {
+	priority = 101
+	icon = GFX_ixtal_red_icon_category
+	scripted_gui = ixt_paranoia_system_ui
+
+	allowed = {
+		original_tag = IXT
+	}
+
+	visible = {
+		OR = {
+			has_country_flag = IXT_paranoia_system_active_flag
+			has_country_flag = IXT_third_vidalion_trial_flag
+			has_idea = IXT_unorthodox_axiomata_banned_army
+			has_idea = IXT_purged_initiate_elementalists_1
+			has_idea = IXT_purged_initiate_elementalists_2
+			has_idea = IXT_purged_initiate_elementalists_3
+			has_idea = IXT_sealed_arcology_workshops_1
+			has_idea = IXT_sealed_arcology_workshops_2
+		}
+	}
+
+	visible_when_empty = yes
+}
+
+IXT_qiyana_conspiracy_cat = {
+	priority = 105
+	icon = GFX_ixtal_purple_icon_category
+
+	allowed = {
+		original_tag = IXT
+	}
+
+	visible = {
+		IXT_is_qiyana_opposition = yes
+		NOT = { has_country_flag = IXT_war_active }
+		NOT = { has_country_flag = IXT_reunified_after_war }
+	}
+
+	highlight_states = {
+		highlight_states_trigger = {
+			is_owned_by = IXT
+			IXT_prefectural_side_state = yes
+		}
+		highlight_color_while_active = 3
+	}
+
+	visible_when_empty = yes
 }

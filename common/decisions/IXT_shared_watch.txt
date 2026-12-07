@@ -1,0 +1,73 @@
+IXT_paranoia_system = {
+    IXT_listen_to_the_wardens = {
+        icon = generic_political_discourse
+        allowed = { original_tag = IXT }
+        visible = { has_country_flag = IXT_shared_watch_authorized NOT = { has_country_flag = IXT_shared_watch_warden_receipt } }
+        available = { IXT_shared_watch_eligible = yes }
+        cost = 15
+        days_remove = 30
+        cancel_trigger = { IXT_shared_watch_eligible = no }
+        remove_effect = {
+            if = {
+                limit = { IXT_shared_watch_eligible = yes }
+                set_country_flag = IXT_shared_watch_warden_receipt
+                set_temp_variable = { IXT_vigilance_delta = -10 }
+                IXT_change_vigilance = yes
+            }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    IXT_prefectural_relief_dispatch = {
+        icon = generic_political_discourse
+        allowed = { original_tag = IXT }
+        visible = { has_country_flag = IXT_shared_watch_warden_receipt NOT = { has_country_flag = IXT_shared_watch_relief_receipt } }
+        available = { IXT_shared_watch_eligible = yes 35 = { is_owned_and_controlled_by = ROOT } }
+        cost = 15
+        days_remove = 45
+        cancel_trigger = { OR = { IXT_shared_watch_eligible = no 35 = { NOT = { is_owned_and_controlled_by = ROOT } } } }
+        remove_effect = {
+            if = {
+                limit = { IXT_shared_watch_eligible = yes 35 = { is_owned_and_controlled_by = ROOT } }
+                set_country_flag = IXT_shared_watch_relief_receipt
+                set_temp_variable = { IXT_vigilance_delta = -10 }
+                IXT_change_vigilance = yes
+                add_stability = 0.02
+            }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    IXT_shared_defense_exercise = {
+        icon = generic_army_support
+        allowed = { original_tag = IXT }
+        visible = { has_country_flag = IXT_shared_watch_relief_receipt NOT = { has_country_flag = IXT_shared_watch_defense_receipt } }
+        available = { IXT_shared_watch_eligible = yes 35 = { is_owned_and_controlled_by = ROOT } }
+        cost = 15
+        days_remove = 30
+        cancel_trigger = { OR = { IXT_shared_watch_eligible = no 35 = { NOT = { is_owned_and_controlled_by = ROOT } } } }
+        remove_effect = {
+            if = {
+                limit = { IXT_shared_watch_eligible = yes 35 = { is_owned_and_controlled_by = ROOT } }
+                set_country_flag = IXT_shared_watch_defense_receipt
+                set_temp_variable = { IXT_vigilance_delta = -10 }
+                IXT_change_vigilance = yes
+                add_command_power = 15
+            }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    IXT_guardians_promise = {
+        icon = generic_political_discourse
+        allowed = { original_tag = IXT }
+        visible = { has_country_flag = IXT_shared_watch_defense_receipt NOT = { has_country_flag = IXT_skarner_trust_recovered } }
+        available = { IXT_shared_watch_eligible = yes check_variable = { IXT_paranoia < 40 } }
+        cost = 35
+        complete_effect = {
+            set_country_flag = IXT_skarner_trust_recovered
+            IXT_remove_paranoia_effect = yes
+            set_country_flag = IXT_vigilance_active
+            add_ideas = IXT_shared_watch_spirit
+            country_event = { id = IXT_shared_watch.1 }
+        }
+        ai_will_do = { factor = 16 }
+    }
+}

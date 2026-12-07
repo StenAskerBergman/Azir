@@ -1,0 +1,87 @@
+focus_tree = {
+    id = HAR_delta_focus
+    country = {
+        factor = 0
+        modifier = { add = 100 tag = HAR }
+    }
+    default = no
+    reset_on_civilwar = no
+    initial_show_position = { focus = HAR_chart_the_serpentine }
+
+    shared_focus = industrial_effort
+    shared_focus = army_effort
+    shared_focus = aviation_effort
+    shared_focus = naval_effort
+    shared_focus = political_effort
+
+    focus = {
+        id = HAR_chart_the_serpentine
+        icon = GFX_focus_HAR_chart_the_serpentine
+        x = -8
+        y = 0
+        cost = 4
+        search_filters = { FOCUS_FILTER_NAVY_XP }
+        available = { HAR_can_stage_delta_expeditions = yes }
+        cancel_if_invalid = yes
+        bypass = { has_country_flag = HAR_serpentine_surveyed }
+        ai_will_do = { factor = 5 }
+        completion_reward = { HAR_start_serpentine_survey = yes }
+    }
+
+    focus = {
+        id = HAR_seek_a_border_permit
+        icon = GFX_focus_HAR_seek_a_border_permit
+        prerequisite = { focus = HAR_chart_the_serpentine }
+        relative_position_id = HAR_chart_the_serpentine
+        x = -1
+        y = 1
+        cost = 4
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        available = { HAR_can_stage_delta_expeditions = yes country_exists = IXT NOT = { has_war_with = IXT } }
+        cancel_if_invalid = yes
+        bypass = { has_country_flag = HAR_ixtali_permit_requested }
+        ai_will_do = { factor = 4 }
+        completion_reward = { HAR_seek_ixtali_permission = yes }
+    }
+
+    focus = {
+        id = HAR_the_marked_trail
+        icon = GFX_focus_HAR_the_marked_trail
+        prerequisite = { focus = HAR_seek_a_border_permit }
+        relative_position_id = HAR_seek_a_border_permit
+        x = 0
+        y = 1
+        cost = 5
+        search_filters = { FOCUS_FILTER_ARMY_XP }
+        available = {
+            HAR_can_stage_delta_expeditions = yes
+            country_exists = IXT
+            NOT = { has_war_with = IXT }
+            has_country_flag = HAR_ixtali_survey_permit
+        }
+        cancel_if_invalid = yes
+        bypass = { has_country_flag = HAR_guided_survey_launched }
+        ai_will_do = { factor = 4 }
+        completion_reward = { HAR_launch_guided_survey = yes }
+    }
+
+    focus = {
+        id = HAR_the_noxian_commission
+        icon = GFX_focus_HAR_the_noxian_commission
+        prerequisite = { focus = HAR_chart_the_serpentine }
+        relative_position_id = HAR_chart_the_serpentine
+        x = 1
+        y = 1
+        cost = 4
+        search_filters = { FOCUS_FILTER_NAVY_XP }
+        available = {
+            HAR_can_stage_delta_expeditions = yes
+            is_subject_of = NOX
+            NOT = { has_war_with = IXT }
+        }
+        cancel_if_invalid = yes
+        bypass = { has_country_flag = HAR_noxian_commission_launched }
+        ai_will_do = { factor = 3 }
+        completion_reward = { HAR_launch_noxian_survey = yes }
+    }
+}

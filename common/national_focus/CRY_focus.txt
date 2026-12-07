@@ -1,0 +1,358 @@
+# Crystal Scar (CRY) - trade-focused national focus tree.
+# Premise (documentation/CRY Focus Tree Direction.md): a Piltover mining colony
+# whose crystal mine is operated by Clan Ferros. Three branches:
+#   The Mine (left)     - excavation and hexcrystal cutting
+#   Trade (centre)      - harbour, caravans and the Crystal Exchange (CRY_crystal_trade_house 1-3)
+#   The Colony (right)  - stay loyal to Piltover or push for merchant autonomy
+# The SHU_colonial_administration status spirit is deliberately left in place.
+
+focus_tree = {
+	id = CRY_focus
+	country = {
+		factor = 0
+		modifier = { add = 100 original_tag = CRY }
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = CRY_ferros_charter }
+
+	### ROOT ###
+	focus = {
+		id = CRY_ferros_charter
+		icon = GFX_goal_fate_of_crystal_scar
+		x = 6
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	### THE MINE ###
+	focus = {
+		id = CRY_open_the_deep_veins
+		icon = GFX_focus_generic_mining_industry_crystal
+		prerequisite = { focus = CRY_ferros_charter }
+		x = 2
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = CRY_open_the_deep_veins
+				bonus = 0.5
+				uses = 1
+				category = excavation_tech
+			}
+			118 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CRY_survey_the_living_crystal
+		icon = GFX_goal_generic_mining_crystals
+		prerequisite = { focus = CRY_open_the_deep_veins }
+		x = 1
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = CRY_survey_the_living_crystal
+				bonus = 0.5
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = CRY_hexcrystal_cutting_works
+		icon = GFX_focus_generic_mining_industry_mineral
+		prerequisite = { focus = CRY_open_the_deep_veins }
+		x = 3
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			118 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CRY_mine_wardens
+		icon = GFX_focus_generic_mining_industry_mineral3
+		prerequisite = { focus = CRY_survey_the_living_crystal }
+		x = 1
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			add_stability = 0.05
+			add_manpower = 1500
+		}
+	}
+
+	focus = {
+		id = CRY_deep_shaft_expansion
+		icon = GFX_focus_generic_mining_industry1
+		prerequisite = { focus = CRY_hexcrystal_cutting_works }
+		x = 3
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			118 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	### TRADE ###
+	focus = {
+		id = CRY_piltover_trade_compact
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = CRY_ferros_charter }
+		x = 6
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_ideas = CRY_crystal_trade_house
+			if = {
+				limit = { country_exists = PLT }
+				PLT = { add_opinion_modifier = { target = ROOT modifier = medium_increase } }
+				add_opinion_modifier = { target = PLT modifier = medium_increase }
+			}
+		}
+	}
+
+	focus = {
+		id = CRY_scar_harbour
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = CRY_piltover_trade_compact }
+		x = 5
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			118 = {
+				add_building_construction = { type = naval_base level = 2 province = 8868 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = CRY_scar_harbour
+				bonus = 0.5
+				uses = 1
+				category = tp_tech
+			}
+		}
+	}
+
+	focus = {
+		id = CRY_caravan_roads
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = CRY_piltover_trade_compact }
+		x = 7
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			118 = {
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CRY_hexgate_consignments
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = CRY_scar_harbour }
+		x = 5
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_political_power = 75
+			if = {
+				limit = { country_exists = PLT }
+				PLT = { add_opinion_modifier = { target = ROOT modifier = large_increase } }
+			}
+		}
+	}
+
+	focus = {
+		id = CRY_caravans_to_the_free_cities
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = CRY_caravan_roads }
+		x = 7
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			every_country = {
+				limit = {
+					OR = {
+						original_tag = KAL
+						original_tag = NAS
+					}
+				}
+				add_opinion_modifier = { target = ROOT modifier = medium_increase }
+				ROOT = { add_opinion_modifier = { target = PREV modifier = medium_increase } }
+			}
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CRY_the_crystal_exchange
+		icon = GFX_focus_generic_concessions
+		prerequisite = { focus = CRY_hexgate_consignments }
+		prerequisite = { focus = CRY_caravans_to_the_free_cities }
+		x = 6
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = CRY_crystal_trade_house
+				add_idea = CRY_crystal_trade_house_2
+			}
+			118 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	### THE COLONY ###
+	focus = {
+		id = CRY_ferros_ledgers
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = CRY_ferros_charter }
+		x = 10
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_political_power = 60
+		}
+	}
+
+	focus = {
+		id = CRY_loyal_to_the_city
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = CRY_ferros_ledgers }
+		mutually_exclusive = { focus = CRY_merchant_autonomy }
+		x = 9
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_stability = 0.10
+			if = {
+				limit = { country_exists = PLT }
+				PLT = { add_opinion_modifier = { target = ROOT modifier = large_increase } }
+			}
+		}
+	}
+
+	focus = {
+		id = CRY_merchant_autonomy
+		icon = GFX_focus_generic_self_management
+		prerequisite = { focus = CRY_ferros_ledgers }
+		mutually_exclusive = { focus = CRY_loyal_to_the_city }
+		x = 11
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { is_subject = yes }
+				add_autonomy_ratio = { value = 0.2 localization = CRY_merchant_autonomy }
+			}
+		}
+	}
+
+	focus = {
+		id = CRY_piltover_investment
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = CRY_loyal_to_the_city }
+		x = 9
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			118 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CRY_free_port_of_the_scar
+		icon = GFX_goal_generic_neutrality_focus
+		prerequisite = { focus = CRY_merchant_autonomy }
+		x = 11
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			add_ideas = CRY_free_port
+			if = {
+				limit = { is_subject = yes }
+				add_autonomy_ratio = { value = 0.25 localization = CRY_free_port_of_the_scar }
+			}
+		}
+	}
+
+	### FINALE ###
+	focus = {
+		id = CRY_jewel_of_the_sands
+		icon = GFX_goal_generic_mining_crystals
+		prerequisite = { focus = CRY_the_crystal_exchange }
+		prerequisite = { focus = CRY_deep_shaft_expansion }
+		prerequisite = { focus = CRY_piltover_investment focus = CRY_free_port_of_the_scar }
+		x = 6
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = CRY_crystal_trade_house_2
+				add_idea = CRY_crystal_trade_house_3
+			}
+			118 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+}

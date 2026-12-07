@@ -1,63 +1,191 @@
 on_actions = {
-    on_weekly_IXT = {
-        effect = {
-            if = {
-                limit = {
-                    IXT_petitions_available = yes
-                    IXT_vigilance_high = yes
-                    NOT = { has_country_flag = IXT_crackdown_enforced }
-                    NOT = { has_active_mission = IXT_crackdown_warning }
-                }
-                activate_mission = IXT_crackdown_warning
-                country_event = { id = IXT_yun_tal.1 }
-            }
-            if = {
-                limit = {
-                    has_country_flag = IXT_kumangra_route_pending
-                    IXT_kumangra_route_available = no
-                }
-                IXT_receive_domestic_route = yes
-            }
-        }
-    }
+	on_daily_IXT = {
+		effect = {
+			# Migrate campaigns that completed the old opening before the gauge existed.
+			if = {
+				limit = {
+					tag = IXT
+					original_tag = IXT
+					has_completed_focus = IXT_convene_yun_tal
+					has_country_flag = IXT_vigilance_active
+					NOT = { has_country_flag = IXT_paranoia_system_active_flag }
+					NOT = { has_country_flag = IXT_skarner_trust_recovered }
+					NOT = { has_country_flag = IXT_crisis_resolved }
+					has_country_leader = { character = IXT_skarner ruling_only = yes }
+				}
+				IXT_prepare_paranoia_migration = yes
+				set_variable = { IXT_paranoia = IXT_vigilance }
+				IXT_initiate_paranoia_effect = yes
+			}
+			if = {
+				limit = {
+					has_country_flag = IXT_paranoia_system_active_flag
+					has_civil_war = no
+					has_country_flag = { flag = IXT_last_purge_flag days > 15 }
+				}
+				add_to_variable = { IXT_paranoia_weekly_bucket = IXT_paranoia }
+				if = {
+					limit = { IXT_paranoia_is_medium_level = yes }
+					add_to_variable = { IXT_medium_paranoia_days = 1 }
+				}
+				else_if = {
+					limit = { IXT_paranoia_is_high_level = yes }
+					add_to_variable = { IXT_high_paranoia_days = 1 }
+				}
+			}
 
-    on_civil_war_end = {
-        effect = {
-            if = {
-                limit = {
-                    original_tag = IXT
-                    has_country_flag = IXT_war_active
-                    FROM = { original_tag = IXT }
-                }
-                IXT_resolve_civil_war = yes
-            }
-        }
-    }
+			# Preemptive Warden Crackdown Civil War if Qiyana lets Skarner's Paranoia exceed 89%
+			if = {
+				limit = {
+					has_country_flag = IXT_paranoia_system_active_flag
+					IXT_is_qiyana_opposition = yes
+					NOT = { has_country_flag = IXT_civil_war_triggered_flag }
+					NOT = { has_country_flag = IXT_war_active }
+					NOT = { has_country_flag = IXT_bedrock_strike_pending }
+					check_variable = { IXT_paranoia > 89 }
+					is_ai = no
+				}
+				random_list = {
+					80 = { }
+					20 = {
+						set_country_flag = IXT_civil_war_triggered_flag
+						country_event = { id = IXT_yun_tal.60 }
+					}
+				}
+			}
+		}
+	}
 
-    # Recover only after both seats are held and the opposing camp is gone.
-    on_weekly = {
-        effect = {
-            35 = {
-                owner = {
-                    if = {
-                        limit = {
-                            original_tag = IXT
-                            has_country_flag = IXT_war_active
-                            has_civil_war = no
-                            controls_state = 35
-                            owns_state = 40
-                            controls_state = 40
-                            NOT = {
-                                any_other_country = {
-                                    original_tag = IXT
-                                    has_country_flag = IXT_war_active
-                                }
-                            }
-                        }
-                        IXT_resolve_civil_war = yes
-                    }
-                }
-            }
-        }
-    }
+	on_weekly_IXT = {
+		effect = {
+			# Weekly Vibrational Paranoia drift from Skarner + First Warden traits
+			if = {
+				limit = {
+					has_country_flag = IXT_paranoia_system_active_flag
+					has_country_flag = IXT_paranoia_modifier_active_flag
+					has_civil_war = no
+				}
+				IXT_paranoia_modifier_increase_effect = yes
+			}
+
+			# Weekly Random Regular / Great Purge Roll
+			if = {
+				limit = {
+					has_country_flag = IXT_paranoia_system_active_flag
+					has_civil_war = no
+					NOT = { has_country_flag = IXT_civil_war_triggered_flag }
+				}
+				set_temp_variable = { IXT_temp_paranoia_days = IXT_medium_paranoia_days }
+				add_to_temp_variable = { IXT_temp_paranoia_days = IXT_high_paranoia_days }
+
+				if = {
+					limit = {
+						check_variable = { IXT_temp_paranoia_days > 3 }
+						NOT = { has_country_flag = IXT_paranoia_conducting_inspection_flag }
+						IXT_paranoia_is_finishing_purge_focus = no
+						NOT = { has_country_flag = IXT_paranoia_random_purge_cooldown_from_focus_flag }
+						NOT = { has_country_flag = IXT_paranoia_random_purge_cooldown_from_decision_flag }
+					}
+					random_list = {
+						100 = {
+							modifier = {
+								factor = 5
+								check_variable = { IXT_paranoia_weekly_bucket < 400 }
+							}
+							modifier = {
+								factor = 0.75
+								check_variable = { IXT_paranoia_weekly_bucket > 500 }
+							}
+						}
+						100 = {
+							modifier = {
+								factor = 0
+								check_variable = { IXT_medium_paranoia_days = 0 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { IXT_paranoia_weekly_bucket > 400 }
+							}
+							modifier = {
+								factor = 2
+								check_variable = { IXT_medium_paranoia_days > IXT_high_paranoia_days }
+							}
+							IXT_manage_a_regular_purge_effect = yes
+						}
+						100 = {
+							modifier = {
+								factor = 0
+								check_variable = { IXT_high_paranoia_days = 0 }
+							}
+							modifier = {
+								factor = 0.5
+								check_variable = { IXT_high_paranoia_days < 3 }
+							}
+							modifier = {
+								factor = 2
+								check_variable = { IXT_high_paranoia_days > IXT_medium_paranoia_days }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { IXT_paranoia_weekly_bucket > 400 }
+							}
+							IXT_manage_a_great_purge_effect = yes
+						}
+					}
+				}
+
+				set_variable = { IXT_medium_paranoia_days = 0 }
+				set_variable = { IXT_high_paranoia_days = 0 }
+				set_variable = { IXT_paranoia_weekly_bucket = 0 }
+			}
+
+			if = {
+				limit = {
+					has_country_flag = IXT_kumangra_route_pending
+					IXT_kumangra_route_available = no
+				}
+				IXT_receive_domestic_route = yes
+			}
+		}
+	}
+
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = IXT
+					has_country_flag = IXT_war_active
+					FROM = { original_tag = IXT }
+				}
+				IXT_resolve_civil_war = yes
+			}
+		}
+	}
+
+	# Recover only after both seats are held and the opposing camp is gone.
+	on_weekly = {
+		effect = {
+			35 = {
+				owner = {
+					if = {
+						limit = {
+							original_tag = IXT
+							has_country_flag = IXT_war_active
+							has_civil_war = no
+							controls_state = 35
+							owns_state = 40
+							controls_state = 40
+							NOT = {
+								any_other_country = {
+									original_tag = IXT
+									has_country_flag = IXT_war_active
+								}
+							}
+						}
+						IXT_resolve_civil_war = yes
+					}
+				}
+			}
+		}
+	}
 }

@@ -1,0 +1,146 @@
+###########################
+# Generic Events
+###########################
+
+# Note: vanilla ideologies have been expunged
+
+add_namespace = implant_events
+
+# Negative Happening
+country_event = {
+	immediate = { log = "[GetDateText]: [Root.GetName]: event implant_events.1" }
+	id = implant_events.1
+	title = implant_events.1.t
+	desc = implant_events.1.d
+
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					#NOT = { has_country_leader_with_trait = bos_the_smothering_storm } #Humanity's progress wont be thwarted ##Lost Hills really doesn't need protection from this consequence -ParadoxSong
+					NOT = { has_country_flag = owb_coring_source_original_tag_TVT } #The technological utopia of Nevada! C:
+					NOT = { has_country_leader_with_trait = met_power_of_fenrir } #FENRIR preserves
+					NOT = { has_country_leader_with_trait = soh_harbinger_of_ragnarok_soothsayer_of_the_end }
+				}
+				country_event = {
+					id = implant_events.1
+					days = 90
+					random_hours = 120
+				}
+			}
+		}
+	}
+
+	option = {
+		name = implant_events.1.a
+		random_list = {
+			25 = { country_event = implant_events.2 }
+			25 = { country_event = implant_events.3 }
+			25 = { country_event = implant_events.4 }
+			25 = { country_event = implant_events.5 }
+		}
+	}
+}
+# AI fault
+country_event = {
+	immediate = { log = "[GetDateText]: [Root.GetName]: event implant_events.2" }
+	id = implant_events.2
+	title = implant_events.2.t
+	desc = implant_events.2.d
+
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	immediate = {
+		add_timed_idea = {
+			idea = warform_malfunction_idea
+			days = 90
+		}
+	}
+
+	option = {
+		name = implant_events.2.a
+	}
+}
+# Head scientist Suicide
+country_event = {
+	immediate = { log = "[GetDateText]: [Root.GetName]: event implant_events.3" }
+	id = implant_events.3
+	title = implant_events.3.t
+	desc = implant_events.3.d
+
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	immediate = {
+		add_timed_idea = {
+			idea = warform_scientist_suicide_idea
+			days = 90
+		}
+	}
+
+	option = {
+		name = implant_events.3.a
+	}
+}
+# Public outcry
+country_event = {
+	immediate = { log = "[GetDateText]: [Root.GetName]: event implant_events.4" }
+	id = implant_events.4
+	title = implant_events.4.t
+	desc = implant_events.4.d
+
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	immediate = {
+		add_timed_idea = {
+			idea = warform_public_outcry_idea
+			days = 90
+		}
+	}
+
+	option = {
+		name = implant_events.4.a
+	}
+}
+# Threat to Humanity
+country_event = {
+	immediate = { log = "[GetDateText]: [Root.GetName]: event implant_events.5" }
+	id = implant_events.5
+	title = implant_events.5.t
+	desc = implant_events.5.d
+
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			random_neighbor_country = {
+				limit = {
+					OR = {
+						NOT = { is_in_faction_with = ROOT }
+						NOT = { is_subject_of = ROOT }
+					}
+				}
+				ROOT = {
+					PREV = {
+						grant_wargoals_on_core_states_of_prev = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = implant_events.5.a
+	}
+}

@@ -1,0 +1,225 @@
+ION_champion_accords = {
+	# --- Commissions. Navori keeps its own temple and roster appointments; these serve the provinces and any polity hosting a champion on loan.
+	ION_ct_commission_master_yi = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = {
+			has_character = ION_master_yi
+			ION_master_yi = { NOT = { is_unit_leader = yes } }
+			OR = { NOT = { tag = ION } has_country_flag = ION_ct_hosting_wuju_masters }
+		}
+		complete_effect = {
+			add_corps_commander_role = {
+				character = ION_master_yi
+				skill = 3
+				attack_skill = 3
+				defense_skill = 4
+				planning_skill = 3
+				logistics_skill = 2
+				traits = { infantry_officer organizer }
+				legacy_id = -1
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ION_ct_commission_wukong = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = {
+			has_character = ION_wukong
+			ION_wukong = { NOT = { is_unit_leader = yes } }
+			OR = { NOT = { tag = ION } has_country_flag = ION_ct_hosting_wuju_masters }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ION_ct_wukong_needs_yi_tt
+				has_character = ION_master_yi
+				ION_master_yi = { is_unit_leader = yes }
+			}
+		}
+		complete_effect = {
+			add_corps_commander_role = {
+				character = ION_wukong
+				skill = 3
+				attack_skill = 4
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 1
+				traits = { ambusher }
+				legacy_id = -1
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ION_ct_commission_kennen = {
+		icon = generic_political_discourse
+		cost = 40
+		visible = {
+			has_character = ION_kennen
+			ION_kennen = { NOT = { is_unit_leader = yes } }
+			OR = { NOT = { tag = ION } has_country_flag = ION_ct_hosting_kennen }
+		}
+		complete_effect = {
+			add_field_marshal_role = {
+				character = ION_kennen
+				skill = 4
+				attack_skill = 2
+				defense_skill = 4
+				planning_skill = 4
+				logistics_skill = 3
+				traits = { defensive_doctrine }
+				legacy_id = -1
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# --- Service requests. The holder decides; the masters of Wuju travel together.
+	ION_ct_request_wuju_masters = {
+		icon = generic_political_discourse
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		visible = {
+			NOT = { ION_ct_holds_wuju_masters = yes }
+			any_other_country = { ION_ct_holds_wuju_masters = yes ION_pj_is_province = yes }
+		}
+		available = {
+			NOT = { has_country_flag = ION_ct_request_pending }
+			custom_trigger_tooltip = {
+				tooltip = ION_ct_holder_friendly_tt
+				any_other_country = { ION_ct_holds_wuju_masters = yes ION_ct_friendly_with_root = yes }
+			}
+		}
+		complete_effect = {
+			set_country_flag = { flag = ION_ct_request_pending days = 30 }
+			random_other_country = {
+				limit = { ION_ct_holds_wuju_masters = yes }
+				country_event = { id = ION_champions.1 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ION_ct_request_kennen = {
+		icon = generic_political_discourse
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		visible = {
+			NOT = { has_character = ION_kennen }
+			any_other_country = { has_character = ION_kennen ION_pj_is_province = yes }
+		}
+		available = {
+			NOT = { has_country_flag = ION_ct_request_pending }
+			custom_trigger_tooltip = {
+				tooltip = ION_ct_holder_friendly_tt
+				any_other_country = { has_character = ION_kennen ION_ct_friendly_with_root = yes }
+			}
+		}
+		complete_effect = {
+			set_country_flag = { flag = ION_ct_request_pending days = 30 }
+			random_other_country = {
+				limit = { has_character = ION_kennen }
+				country_event = { id = ION_champions.2 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# --- Recalls. Only the home province can call its champions back.
+	ION_ct_recall_wuju_masters = {
+		icon = generic_political_discourse
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 90
+		visible = {
+			original_tag = BHL
+			NOT = { ION_ct_holds_wuju_masters = yes }
+			any_other_country = { ION_ct_holds_wuju_masters = yes }
+		}
+		available = {
+			NOT = { has_country_flag = ION_ct_recall_pending }
+			any_other_country = { ION_ct_holds_wuju_masters = yes NOT = { has_war_with = ROOT } }
+		}
+		complete_effect = {
+			set_country_flag = { flag = ION_ct_recall_pending days = 30 }
+			random_other_country = {
+				limit = { ION_ct_holds_wuju_masters = yes }
+				country_event = { id = ION_champions.5 }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	ION_ct_recall_kennen = {
+		icon = generic_political_discourse
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 90
+		visible = {
+			original_tag = ZHY
+			NOT = { has_character = ION_kennen }
+			any_other_country = { has_character = ION_kennen }
+		}
+		available = {
+			NOT = { has_country_flag = ION_ct_recall_pending }
+			any_other_country = { has_character = ION_kennen NOT = { has_war_with = ROOT } }
+		}
+		complete_effect = {
+			set_country_flag = { flag = ION_ct_recall_pending days = 30 }
+			random_other_country = {
+				limit = { has_character = ION_kennen }
+				country_event = { id = ION_champions.6 }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	# --- Union. One Ionian polity merges into another: its cores and champions pass to the survivor.
+	ION_ct_petition_union = {
+		icon = generic_political_discourse
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		targets = { ION BHL SXN HJO ZHY }
+		target_trigger = {
+			FROM = { NOT = { tag = ROOT } ION_ct_friendly_with_root = yes }
+		}
+		visible = { ION_pj_is_province = yes }
+		available = { NOT = { has_country_flag = ION_ct_union_pending } }
+		complete_effect = {
+			set_country_flag = { flag = ION_ct_union_pending days = 30 }
+			custom_effect_tooltip = ION_ct_petition_union_tt
+			FROM = { country_event = { id = ION_champions.9 } }
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = { add = 1 is_subject_of = FROM }
+		}
+	}
+
+	ION_ct_invite_union = {
+		icon = generic_political_discourse
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		targets = { ION BHL SXN HJO ZHY }
+		target_trigger = {
+			FROM = { NOT = { tag = ROOT } ION_ct_friendly_with_root = yes }
+		}
+		visible = { ION_pj_is_province = yes }
+		available = { NOT = { has_country_flag = ION_ct_union_pending } }
+		complete_effect = {
+			set_country_flag = { flag = ION_ct_union_pending days = 30 }
+			custom_effect_tooltip = ION_ct_invite_union_tt
+			FROM = { country_event = { id = ION_champions.10 } }
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = { add = 1 FROM = { is_subject_of = ROOT } }
+		}
+	}
+}

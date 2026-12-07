@@ -1,0 +1,232 @@
+###########################################################################
+# Chains of the Desert - leaving Lawless_slavery behind (non-Shurima holders)
+###########################################################################
+SHU_lawless_slavery_category = {
+
+	# Jakkel, Raiders, Warlords and other holders outside Xerath or Shakkal's market route
+	SHU_outlaw_lawless_slavery = {
+		icon = generic_civil_support
+		cost = 100
+		days_remove = 60
+		fire_only_once = yes
+
+		visible = {
+			has_idea = Lawless_slavery
+			NOT = { original_tag = XER }
+			NOT = {
+				OR = {
+					has_idea = SHK_slave_profiteers
+					has_idea = SHK_abhorrent_slave_empire
+				}
+			}
+		}
+
+		available = {
+			has_idea = Lawless_slavery
+			has_stability > 0.30
+			NOT = {
+				OR = {
+					has_idea = SHK_slave_profiteers
+					has_idea = SHK_abhorrent_slave_empire
+				}
+			}
+		}
+
+		remove_effect = {
+			set_country_flag = SHU_lawless_slavery_outlawed
+			remove_ideas = Lawless_slavery
+			if = {
+				limit = { has_idea = SHU_slaver_state }
+				remove_ideas = SHU_slaver_state
+			}
+			add_timed_idea = { idea = SHU_abolition_unrest days = 270 }
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_war = yes }
+		}
+	}
+
+	# Xerath: decision route to abolition (the focus route is XER_abolish_slavery)
+	XER_decree_abolition = {
+		icon = generic_political_discourse
+		cost = 150
+		days_remove = 90
+		fire_only_once = yes
+
+		visible = {
+			original_tag = XER
+			has_idea = Lawless_slavery
+			NOT = { has_country_flag = XER_slavery_abolished }
+		}
+
+		available = {
+			NOT = { has_completed_focus = XER_brutal_slavery }
+			has_stability > 0.35
+		}
+
+		remove_effect = {
+			XER_abolish_slavery_effect = yes
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_war = yes }
+			modifier = { factor = 0 has_country_flag = XER_domination_path }
+		}
+	}
+
+	# Xerath: filling the power vacuum
+	XER_seize_the_slaver_estates = {
+		icon = generic_industry
+		cost = 50
+		days_remove = 45
+		fire_only_once = yes
+
+		visible = { has_idea = XER_slavery_power_vacuum }
+		available = { has_idea = XER_slavery_power_vacuum }
+
+		remove_effect = {
+			set_country_flag = XER_slaver_estates_seized
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = -0.03
+		}
+
+		ai_will_do = { factor = 5 }
+	}
+
+	XER_enlist_the_freed = {
+		icon = generic_military
+		cost = 50
+		days_remove = 45
+		fire_only_once = yes
+
+		visible = { has_idea = XER_slavery_power_vacuum }
+		available = { has_idea = XER_slavery_power_vacuum }
+
+		remove_effect = {
+			set_country_flag = XER_freed_enlisted
+			add_manpower = 4000
+		}
+
+		ai_will_do = { factor = 5 }
+	}
+
+	XER_appoint_ascendant_magistrates = {
+		icon = generic_political_discourse
+		cost = 100
+		days_remove = 90
+		fire_only_once = yes
+
+		visible = { has_idea = XER_slavery_power_vacuum }
+		available = {
+			has_idea = XER_slavery_power_vacuum
+			has_country_flag = XER_slaver_estates_seized
+			has_country_flag = XER_freed_enlisted
+		}
+
+		remove_effect = {
+			remove_ideas = XER_slavery_power_vacuum
+			add_stability = 0.05
+		}
+
+		ai_will_do = { factor = 5 }
+	}
+}
+
+###########################################################################
+# The Flesh Markets of Shakkal - from Slaver State to slave empire
+###########################################################################
+SHK_flesh_markets_category = {
+
+	SHK_organise_the_slave_pens = {
+		icon = generic_prepare_civil_war
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+
+		visible = { has_idea = SHU_slaver_state }
+		available = { has_idea = SHU_slaver_state }
+
+		remove_effect = {
+			swap_ideas = { remove_idea = SHU_slaver_state add_idea = SHK_slave_profiteers }
+		}
+
+		ai_will_do = { factor = 5 }
+	}
+
+	# Repeatable; three hauls open the Great Flesh Market
+	SHK_send_out_the_slave_catchers = {
+		icon = generic_military
+		cost = 25
+		days_re_enable = 90
+
+		visible = {
+			OR = {
+				has_idea = SHK_slave_profiteers
+				has_idea = SHK_abhorrent_slave_empire
+			}
+		}
+
+		available = {
+			OR = {
+				has_war = yes
+				has_idea = SHU_raider_state
+				has_idea = SHK_abhorrent_slave_empire
+			}
+			NOT = { has_idea = SHK_fresh_captives }
+		}
+
+		complete_effect = {
+			add_to_variable = { SHK_captive_hauls = 1 }
+			custom_effect_tooltip = SHK_captive_hauls_tt
+			add_timed_idea = { idea = SHK_fresh_captives days = 90 }
+			every_neighbor_country = {
+				limit = { NOT = { is_subject_of = ROOT } }
+				add_opinion_modifier = { target = ROOT modifier = SHK_slave_raids }
+			}
+		}
+
+		ai_will_do = { factor = 3 }
+	}
+
+	SHK_open_the_great_flesh_market = {
+		icon = generic_industry
+		cost = 100
+		days_remove = 90
+		fire_only_once = yes
+
+		visible = { has_idea = SHK_slave_profiteers }
+
+		available = {
+			has_idea = SHK_slave_profiteers
+			custom_trigger_tooltip = {
+				tooltip = SHK_captive_hauls_req_tt
+				check_variable = { SHK_captive_hauls > 2 }
+			}
+			has_stability > 0.40
+		}
+
+		remove_effect = {
+			swap_ideas = { remove_idea = SHK_slave_profiteers add_idea = SHK_abhorrent_slave_empire }
+			if = {
+				limit = { has_idea = SHU_raider_state }
+				remove_ideas = SHU_raider_state
+			}
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			add_named_threat = { threat = 3 name = SHK_flesh_market_threat }
+			every_neighbor_country = {
+				add_opinion_modifier = { target = ROOT modifier = SHK_flesh_market }
+			}
+		}
+
+		ai_will_do = { factor = 5 }
+	}
+}

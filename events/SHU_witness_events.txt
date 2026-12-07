@@ -3,7 +3,9 @@ add_namespace = shu_witness
 country_event = {
     id = shu_witness.1
     title = shu_witness.1.t
-    desc = shu_witness.1.d
+    desc = { trigger = { has_country_leader = { character = SHU_azir ruling_only = yes } } text = shu_witness.1.d.azir }
+    desc = { trigger = { has_country_leader = { character = SHU_sivir ruling_only = yes } } text = shu_witness.1.d.sivir }
+    desc = { trigger = { NOT = { OR = { has_country_leader = { character = SHU_azir ruling_only = yes } has_country_leader = { character = SHU_sivir ruling_only = yes } } } } text = shu_witness.1.d }
     is_triggered_only = yes
     fire_only_once = yes
     immediate = { set_country_flag = SHU_witness_opened }

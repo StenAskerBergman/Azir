@@ -45,6 +45,7 @@ IMPORTED.update(f"{EQUIPMENT_DIR}/owb_{name}.txt" for name in SUPPORT_EQUIPMENT)
 IMPORTED.update(f"common/units/owb_{name}.txt" for name in SUPPORT_UNITS)
 IMPORTED.update({f"{EQUIPMENT_DIR}/owb_inf_heavy_eq.txt", f"{EQUIPMENT_DIR}/owb_railway_gun_eq.txt",
                  "common/units/owb_support_research_units.txt"})
+INTEGRATED_DOMAINS = {"common/technologies/enc_tech.txt", f"{EQUIPMENT_DIR}/convoys.txt"}
 
 
 def register(index, relative, raw, owner):
@@ -64,7 +65,8 @@ def scan(layers, include_archives=False):
         for folder in DOMAINS:
             for file in sorted((layer / folder).glob("*.txt")):
                 relative = file.relative_to(layer).as_posix()
-                if layer == ROOT and relative in IMPORTED:
+                if layer == ROOT and (relative in IMPORTED or relative in INTEGRATED_DOMAINS
+                                      or file.name.startswith("owb_")):
                     continue
                 register(index, relative, file.read_bytes(), layer.name)
         if include_archives and layer.parent == GAME / "dlc":
@@ -225,15 +227,116 @@ def verify_bodies(folder, domain, owners, catalog, references):
     return len(verified)
 
 
+def verify_integrated_unlocks(catalog):
+    layers = (GAME, WORKSHOP / "3032467701", WORKSHOP / "3297129305", ROOT,
+              WORKSHOP / "3047627784")
+    installed = {}
+    imported_technologies = {}
+    installed_units = {}
+    for folder, domain in DOMAINS.items():
+        effective = {}
+        for layer in layers:
+            effective.update({path.name: path for path in (layer / folder).glob("*.txt")})
+        all_ids = set()
+        azir_ids = set()
+        for path in effective.values():
+            source = strip_comments(path.read_text("utf-8-sig", errors="replace"))
+            for kind, body in direct_blocks(source):
+                if kind != domain:
+                    continue
+                records = dict(direct_blocks(body))
+                all_ids.update(records)
+                if domain == "sub_units":
+                    installed_units.update(records)
+                if path.is_relative_to(ROOT) and (path.name.startswith("owb_") or path.name == "convoys.txt"):
+                    if duplicates := records.keys() & azir_ids:
+                        raise ValueError(f"Duplicate Azir {domain}: {sorted(duplicates)}")
+                    azir_ids.update(records)
+                    if domain == "technologies":
+                        imported_technologies.update(records)
+        excluded = {entry["target"] for entry in catalog[domain].values()
+                    if any(path.endswith("/tech_horse.txt") for path in entry["source"])}
+        if unexpected := excluded & azir_ids:
+            raise ValueError(f"Retired Equine Technologies remain active: {sorted(unexpected)}")
+        targets = {entry["target"] for entry in catalog[domain].values()} - excluded
+        if missing := targets - azir_ids:
+            raise ValueError(f"Missing Azir {domain}: {sorted(missing)}")
+        installed[domain] = all_ids
+        print(f"{len(targets)} OWB {domain} resolve to files in the normal Azir playset.")
+
+    unlock_kinds = {"enable_equipments": "equipments", "enable_subunits": "sub_units",
+                    "enable_equipment_modules": "equipment_modules"}
+    counts = defaultdict(int)
+    research_links = defaultdict(int)
+    for technology, body in imported_technologies.items():
+        for field, targets in direct_blocks(body):
+            if field == "dependencies":
+                linked = re.findall(r'\b(\w+)\s*=', targets)
+            elif field == "XOR":
+                linked = targets.split()
+            elif field == "path":
+                linked = re.findall(r'\bleads_to_tech\s*=\s*(\w+)', targets)
+                # Some source path blocks contain only a coefficient after
+                # their destination was commented out.
+                if len(linked) > 1:
+                    raise ValueError(f"{technology}: multiple targets in one path block")
+            else:
+                linked = ()
+            for target in linked:
+                if target not in installed["technologies"]:
+                    raise ValueError(f"{technology}: {field} has unresolved technology {target!r}")
+                research_links[field] += 1
+            if field not in unlock_kinds:
+                continue
+            # HQ unlocks may carry a single DLC condition inside the list.
+            targets = re.sub(r'\blimit\s*=\s*\{\s*has_dlc\s*=\s*"[^"\n]+"\s*\}', '', targets)
+            domain = unlock_kinds[field]
+            for target in targets.split():
+                if target not in installed[domain]:
+                    raise ValueError(f"{technology}: {field} has unresolved target {target!r}")
+                counts[domain] += 1
+    print("Resolved unlocks: " + ", ".join(f"{count} {domain}" for domain, count in counts.items()))
+    print("Resolved technology links: " + ", ".join(f"{count} {field}" for field, count in research_links.items()))
+
+    reward_paths = set()
+    for body in imported_technologies.values():
+        reward_paths.update(re.findall(r'\bload_oob\s*=\s*"([^"\n]+)"', body))
+    for reward in sorted(reward_paths):
+        relative = f"history/units/{reward}.txt"
+        effective = [layer / relative for layer in layers if (layer / relative).is_file()]
+        if not effective or not effective[-1].is_relative_to(ROOT):
+            raise ValueError(f"Research reward {reward} needs an effective Azir OOB")
+        templates = [body for kind, body in direct_blocks(strip_comments(effective[-1].read_text("utf-8-sig")))
+                     if kind == "division_template"]
+        if not templates:
+            raise ValueError(f"Research reward {reward} has no division template")
+        for template in templates:
+            for kind, formation in direct_blocks(template):
+                if kind not in {"regiments", "support"}:
+                    continue
+                for unit, _ in direct_blocks(formation):
+                    if unit not in installed_units:
+                        raise ValueError(f"{reward} uses missing battalion or support company {unit}")
+                    for field, equipment in direct_blocks(installed_units[unit]):
+                        if field == "need":
+                            needs = set(re.findall(r'\b(\w+)\s*=', equipment))
+                            if missing := needs - installed["equipments"]:
+                                raise ValueError(f"{reward}: {unit} needs missing equipment {sorted(missing)}")
+    print(f"Resolved {len(reward_paths)} research-granted OOBs and their battalion equipment.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", type=Path, help="write the typed source-to-target mapping")
     parser.add_argument("--coverage", type=Path, metavar="PREVIEW", help="compare built preview and live OWB records with source")
+    parser.add_argument("--integrated", action="store_true", help="check installed OWB IDs and unlocks in the normal playset")
     args = parser.parse_args()
     result = inventory()
     for domain, ids in result.items():
         collisions = sum(bool(record["existing"]) for record in ids.values())
         print(f"{domain}: {len(ids)} source IDs, {collisions} shared with other content")
+    if args.integrated:
+        verify_integrated_unlocks(result)
     if args.coverage:
         if not (args.coverage / "descriptor.mod").is_file() or args.coverage.resolve() == ROOT.resolve():
             parser.error("--coverage requires a built preview directory distinct from Azir")

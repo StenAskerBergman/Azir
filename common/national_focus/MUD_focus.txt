@@ -1,0 +1,682 @@
+# Mudtown (MUD) national focus tree.
+# A coastal Free Town north of the Serpentine River Delta, ruled by its Local Council.
+# It sends red-shale brick clay and Nirpooti fruit to Piltover, and its gambling parlours
+# draw Bilgewater's thieves and card sharps. Twisted Fate and Graves first met at one of
+# its tables, and Ezreal once won back his gauntlet here at Krakenhand.
+#
+# Branches:
+#   Mud and Brick (left)        - shale pits, brickworks, Nirpooti groves, the Piltover run
+#   Parlours and Rogues         - gambling dens, the Card Master, Krakenhand, thieves
+#   Whose Free Town? (centre)   - Piltover semi-colony, Bilgewater compact, or independence
+#   Heed the Call (right)       - militia, brick bastions and coastal batteries
+#   So... Are You Ready?        - capstone: the mainland is waking and war is coming
+#
+# Subject routes ask the overlord by event (MUD_mudtown.20 / .23). Spirits: common/ideas/MUD_mudtown_ideas.txt.
+# Capital state: 23 (naval base province 8350).
+
+focus_tree = {
+	id = MUD_focus
+	country = {
+		factor = 0
+		modifier = { add = 100 original_tag = MUD }
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = MUD_the_clock_is_ticking }
+
+	### ROOT ###
+	focus = {
+		id = MUD_the_clock_is_ticking
+		icon = GFX_goal_politics
+		x = 9
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 50
+			country_event = { id = MUD_mudtown.1 }
+		}
+	}
+
+	### MUD AND BRICK ###
+	focus = {
+		id = MUD_dig_the_red_shale
+		icon = GFX_focus_generic_mining_industry
+		prerequisite = { focus = MUD_the_clock_is_ticking }
+		x = 2
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			23 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = MUD_dig_the_red_shale
+				bonus = 0.5
+				uses = 1
+				category = excavation_tech
+			}
+		}
+	}
+
+	focus = {
+		id = MUD_the_mudtown_brickworks
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = MUD_dig_the_red_shale }
+		x = 1
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_ideas = MUD_red_shale_exports
+			23 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = MUD_nirpooti_plantations
+		icon = GFX_goal_fruit_trade
+		prerequisite = { focus = MUD_dig_the_red_shale }
+		x = 3
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 4 }
+		available = { MUD_can_develop_nirpooti = yes }
+		bypass = { 23 = { has_state_flag = MUD_wetland_plantation } }
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = MUD_wetland_plantation_tt
+			hidden_effect = {
+				if = {
+					limit = { MUD_can_develop_nirpooti = yes }
+					MUD_wetland_plantation_complete = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MUD_five_days_to_piltover
+		icon = GFX_focus_generic_merchant_fleet
+		prerequisite = { focus = MUD_the_mudtown_brickworks }
+		x = 1
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			23 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = naval_base level = 2 province = 8350 instant_build = yes }
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = MUD_five_days_to_piltover
+				bonus = 0.5
+				uses = 1
+				category = tp_tech
+			}
+		}
+	}
+
+	focus = {
+		id = MUD_meat_never_fish
+		icon = GFX_goal_farm_boom
+		prerequisite = { focus = MUD_nirpooti_plantations }
+		x = 3
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 3 }
+		available = { MUD_can_develop_nirpooti = yes }
+		bypass = { 23 = { has_state_flag = MUD_feeding_standards } }
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = MUD_feeding_standards_tt
+			hidden_effect = {
+				if = {
+					limit = { MUD_can_develop_nirpooti = yes }
+					MUD_feeding_standards_complete = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MUD_nirpooti_for_the_north
+		icon = GFX_goal_exotic_jungle_trade
+		prerequisite = { focus = MUD_meat_never_fish }
+		x = 4
+		y = 4
+		cost = 7
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		available = { MUD_can_develop_nirpooti = yes MUD_has_piltovan_trade_ties = yes }
+		bypass = { 23 = { OR = { has_state_flag = MUD_northern_exports has_state_flag = MUD_hydroponic_works } } }
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = MUD_northern_exports_tt
+			hidden_effect = {
+				if = {
+					limit = { MUD_can_develop_nirpooti = yes MUD_has_piltovan_trade_ties = yes }
+					MUD_northern_exports_complete = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MUD_build_hydroponic_works
+		icon = GFX_focus_MUD_build_hydroponic_works
+		prerequisite = { focus = MUD_meat_never_fish }
+		x = 3
+		y = 4
+		cost = 8
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			MUD_can_develop_nirpooti = yes
+			MUD_has_hydroponic_partner = yes
+			23 = { has_state_flag = MUD_feeding_standards }
+		}
+		bypass = { 23 = { has_state_flag = MUD_hydroponic_works } }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			custom_effect_tooltip = MUD_hydroponic_works_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						MUD_can_develop_nirpooti = yes
+						MUD_has_hydroponic_partner = yes
+						23 = { NOT = { has_state_flag = MUD_hydroponic_works } }
+					}
+					MUD_hydroponic_works_complete = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MUD_raise_the_cargo_causeways
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = MUD_five_days_to_piltover }
+		prerequisite = { focus = MUD_meat_never_fish }
+		x = 2
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MUD_red_shale_exports
+				add_idea = MUD_red_shale_exports_2
+			}
+			23 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	### PARLOURS AND ROGUES ###
+	focus = {
+		id = MUD_the_gambling_parlours
+		icon = GFX_goal_illegitimate_economy
+		prerequisite = { focus = MUD_the_clock_is_ticking }
+		x = 6
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MUD_rampant_gambling
+				add_idea = MUD_gambling_dens
+			}
+		}
+	}
+
+	focus = {
+		id = MUD_legend_of_the_card_master
+		icon = GFX_goal_rolling_the_dice
+		prerequisite = { focus = MUD_the_gambling_parlours }
+		x = 5
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_political_power = 50
+			country_event = { id = MUD_mudtown.10 }
+		}
+	}
+
+	focus = {
+		id = MUD_krakenhand_tables
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = MUD_the_gambling_parlours }
+		x = 7
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MUD_krakenhand_tables
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+			}
+			country_event = { id = MUD_mudtown.11 }
+		}
+	}
+
+	focus = {
+		id = MUD_the_thieves_amnesty
+		icon = GFX_goal_smugglers
+		prerequisite = { focus = MUD_legend_of_the_card_master focus = MUD_krakenhand_tables }
+		x = 6
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_manpower = 3000
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = MUD_the_house_always_wins
+		icon = GFX_goal_tax_cuts
+		prerequisite = { focus = MUD_the_thieves_amnesty }
+		x = 6
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MUD_gambling_dens
+				add_idea = MUD_gambling_dens_2
+			}
+		}
+	}
+
+	### WHOSE FREE TOWN? ###
+	focus = {
+		id = MUD_convene_the_local_council
+		icon = GFX_focus_generic_freedom_council
+		prerequisite = { focus = MUD_the_clock_is_ticking }
+		x = 11
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	# Piltover: a semi-colony under the Medarda merchant house
+	focus = {
+		id = MUD_the_medarda_charter
+		icon = GFX_focus_generic_concessions
+		prerequisite = { focus = MUD_convene_the_local_council }
+		mutually_exclusive = { focus = MUD_the_bilgewater_compact focus = MUD_a_free_town }
+		available = {
+			country_exists = PLT
+			is_subject = no
+			NOT = { has_war_with = PLT }
+		}
+		x = 9
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+		# AI allegiance comes from the opening election (MUD_mudtown.100): a 50/50 Piltover/Bilgewater split.
+		ai_will_do = {
+			factor = 0
+			modifier = { add = 10 has_country_flag = MUD_leans_piltover }
+		}
+		completion_reward = {
+			custom_effect_tooltip = MUD_the_medarda_charter_tt
+			PLT = { country_event = { id = MUD_mudtown.20 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = MUD_sallie_one_eyes_warehouses
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = MUD_the_medarda_charter }
+		x = 9
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			23 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { country_exists = PLT }
+				PLT = { add_opinion_modifier = { target = ROOT modifier = medium_increase } }
+				add_opinion_modifier = { target = PLT modifier = medium_increase }
+			}
+		}
+	}
+
+	focus = {
+		id = MUD_bricks_for_the_city_of_progress
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = MUD_sallie_one_eyes_warehouses }
+		x = 9
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MUD_bricks_for_the_city_of_progress
+				bonus = 0.5
+				uses = 2
+				category = industry
+			}
+			add_tech_bonus = {
+				name = MUD_bricks_for_the_city_of_progress
+				bonus = 0.5
+				uses = 1
+				category = rt_cat_hextech_warfare
+			}
+		}
+	}
+
+	# Bilgewater: the parlours' best customers become the town's patrons
+	focus = {
+		id = MUD_the_bilgewater_compact
+		icon = GFX_goal_bilgewater
+		prerequisite = { focus = MUD_convene_the_local_council }
+		mutually_exclusive = { focus = MUD_the_medarda_charter focus = MUD_a_free_town }
+		available = {
+			country_exists = BLG
+			is_subject = no
+			NOT = { has_war_with = BLG }
+		}
+		x = 11
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 0
+			modifier = { add = 10 has_country_flag = MUD_leans_bilgewater }
+		}
+		completion_reward = {
+			custom_effect_tooltip = MUD_the_bilgewater_compact_tt
+			BLG = { country_event = { id = MUD_mudtown.23 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = MUD_the_smugglers_harbour
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = MUD_the_bilgewater_compact }
+		x = 11
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			23 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = MUD_the_smugglers_harbour
+				bonus = 0.5
+				uses = 1
+				category = dd_tech
+			}
+		}
+	}
+
+	focus = {
+		id = MUD_powder_from_the_serpent_isles
+		icon = GFX_goal_generic_army_artillery
+		prerequisite = { focus = MUD_the_smugglers_harbour }
+		x = 11
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MUD_powder_from_the_serpent_isles
+				bonus = 0.5
+				uses = 2
+				category = artillery
+			}
+			if = {
+				limit = { country_exists = BLG }
+				BLG = { add_opinion_modifier = { target = ROOT modifier = medium_increase } }
+				add_opinion_modifier = { target = BLG modifier = medium_increase }
+			}
+		}
+	}
+
+	# Independence: a Free Town answers to no one
+	focus = {
+		id = MUD_a_free_town
+		icon = GFX_focus_spr_masters_of_our_own_fate
+		prerequisite = { focus = MUD_convene_the_local_council }
+		mutually_exclusive = { focus = MUD_the_medarda_charter focus = MUD_the_bilgewater_compact }
+		x = 13
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		# AI fallback only: skipped while the patron chosen at the election can still be asked.
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				OR = {
+					AND = {
+						has_country_flag = MUD_leans_piltover
+						country_exists = PLT
+						NOT = { has_war_with = PLT }
+					}
+					AND = {
+						has_country_flag = MUD_leans_bilgewater
+						country_exists = BLG
+						NOT = { has_war_with = BLG }
+					}
+				}
+			}
+		}
+		completion_reward = {
+			add_ideas = MUD_free_town
+			if = {
+				limit = { is_subject = yes }
+				add_autonomy_ratio = { value = 0.25 localization = MUD_a_free_town }
+			}
+		}
+	}
+
+	focus = {
+		id = MUD_play_both_tables
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = MUD_a_free_town }
+		x = 13
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_political_power = 50
+			every_country = {
+				limit = {
+					OR = {
+						original_tag = PLT
+						original_tag = BLG
+					}
+				}
+				add_opinion_modifier = { target = ROOT modifier = medium_increase }
+				ROOT = { add_opinion_modifier = { target = PREV modifier = medium_increase } }
+			}
+		}
+	}
+
+	focus = {
+		id = MUD_free_towns_of_the_coast
+		icon = GFX_focus_generic_little_entente
+		prerequisite = { focus = MUD_play_both_tables }
+		x = 13
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_war_support = 0.05
+			if = {
+				limit = {
+					country_exists = HAR
+					NOT = { has_war_with = HAR }
+				}
+				give_guarantee = HAR
+				HAR = { add_opinion_modifier = { target = ROOT modifier = large_increase } }
+				add_opinion_modifier = { target = HAR modifier = medium_increase }
+			}
+		}
+	}
+
+	### HEED THE CALL ###
+	focus = {
+		id = MUD_the_mainland_stirs
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = MUD_the_clock_is_ticking }
+		x = 17
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			army_experience = 10
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = MUD_raise_the_town_watch
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = MUD_the_mainland_stirs }
+		x = 16
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = MUD_town_watch
+		}
+	}
+
+	focus = {
+		id = MUD_bastions_of_red_brick
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = { focus = MUD_the_mainland_stirs }
+		x = 18
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			23 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = { all_provinces = yes limit_to_border = yes }
+				}
+			}
+			add_tech_bonus = {
+				name = MUD_bastions_of_red_brick
+				bonus = 0.5
+				uses = 1
+				category = cat_fortification
+			}
+		}
+	}
+
+	focus = {
+		id = MUD_watch_every_horizon
+		icon = GFX_goal_jungle_defence
+		prerequisite = { focus = MUD_raise_the_town_watch }
+		x = 16
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			army_experience = 15
+			add_tech_bonus = {
+				name = MUD_watch_every_horizon
+				bonus = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = MUD_coastal_batteries
+		icon = GFX_focus_generic_coastal_fort
+		prerequisite = { focus = MUD_bastions_of_red_brick }
+		x = 18
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			23 = {
+				add_building_construction = {
+					type = coastal_bunker
+					level = 2
+					instant_build = yes
+					province = { all_provinces = yes limit_to_coastal = yes }
+				}
+			}
+		}
+	}
+
+	### CAPSTONE ###
+	focus = {
+		id = MUD_so_are_you_ready
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = MUD_watch_every_horizon }
+		prerequisite = { focus = MUD_coastal_batteries }
+		prerequisite = { focus = MUD_bricks_for_the_city_of_progress focus = MUD_powder_from_the_serpent_isles focus = MUD_free_towns_of_the_coast }
+		x = 15
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MUD_town_watch
+				add_idea = MUD_ready_for_the_storm
+			}
+			add_war_support = 0.10
+			army_experience = 25
+			country_event = { id = MUD_mudtown.2 }
+		}
+	}
+}

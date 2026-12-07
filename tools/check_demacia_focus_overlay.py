@@ -18,6 +18,9 @@ TARGETED = {'DEM_a_hidden_interest': (
 ), 'DEM_elevate_wisteria': (
     'custom_effect_tooltip = available_military_high_command\n\t\t\t\tcustom_effect_tooltip = "Wisteria"',
     'custom_effect_tooltip = DEM_wisteria_unavailable_tt',
+), 'DEM_peace_keeper_of_western_valoran': (
+    'prerequisite = { focus = DEM_establish_a_strategic_alliance  focus = DEM_establish_an_antimage_alliance  }',
+    'prerequisite = { focus = DEM_establish_a_strategic_alliance focus = DEM_establish_an_antimage_alliance }',
 )}
 
 

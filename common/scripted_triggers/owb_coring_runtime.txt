@@ -1,0 +1,873 @@
+@MAX_INT = 2147483
+@BASE_COST = 30
+@STATE_STRATEGIC_VALUE_DIVISOR = 5
+@STATE_POP_DIVISOR = 2
+@CORED_POP_DIVISOR = 6
+@DISTANCE_DIVISOR = 10
+@CLAIM_MULTIPLIER = 0.75
+@MAX_CORING_COST = 300
+@BASE_MOTORIZED_COST = 100
+@STATE_POP_FACTOR_MOTORIZED = 25
+@DISTANCE_FACTOR_MOTORIZED = 4
+is_coreable = {
+	
+	NOT = { is_impassable = yes }
+	
+	if = {
+		limit = {
+			OWNER = {
+				check_variable = {
+					var = modifier@pacification_system_enabled
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		NOT = { has_dynamic_modifier = { modifier = state_pacification_modifier } }
+	}
+
+}
+
+coring_resistance_compliance_trigger = {
+	
+	if = {
+		limit = {
+			check_variable = {
+				var = core_countries
+				value = 1
+				compare = greater_than_or_equals
+			}
+			ROOT = { NOT = { ignore_compliance_resistance_for_coring = yes } }
+		}
+		
+		custom_trigger_tooltip = {
+			tooltip = trigger_less_than_20_resistance
+			check_variable = {
+				var = resistance
+				value = 20
+				compare = less_than
+			}
+		}
+		set_temp_variable = { required_compliance = 95 }
+		set_temp_variable = { required_compliance_modifier = 1 }
+		add_to_temp_variable = { required_compliance_modifier = ROOT.modifier@required_compliance_for_coring_factor }
+		add_to_temp_variable = { required_compliance_modifier = modifier@local_required_compliance_for_coring_factor }
+		add_to_temp_variable = { required_compliance = ROOT.modifier@required_compliance_for_coring }
+		add_to_temp_variable = { required_compliance = modifier@local_required_compliance_for_coring }
+		multiply_temp_variable = { required_compliance = required_compliance_modifier }
+		clamp_temp_variable = {
+			var = required_compliance
+			min = 0
+			max = 100
+		}
+		custom_trigger_tooltip = {
+			tooltip = compliance_greater_then_or_equal_requirement
+			check_variable = {
+				var = compliance
+				value = required_compliance
+				compare = greater_than_or_equals
+			}
+		}
+	}
+
+}
+
+coring_can_core_trigger = {
+	NOT = { is_impassable = yes }
+	is_owned_and_controlled_by = ROOT
+	ROOT = {
+		has_civil_war = no
+		NOT = { has_country_flag = not_allowed_to_core_flag }
+	}
+
+}
+
+coring_adjacency_trigger = {
+	if = {
+		limit = {
+			NOT = { ROOT = { ignore_adjacency_for_coring = yes } }
+		}
+		OR = {
+			any_neighbor_state = {
+				OR = {
+					is_core_of = ROOT
+					custom_trigger_tooltip = {
+						tooltip = tt_is_pacified_state
+						has_variable = coring_button_is_pacified_by@ROOT
+					}
+				}
+			}
+			AND = {
+				custom_trigger_tooltip = {
+					tooltip = tt_is_not_in_home_area
+					NOT = { is_in_home_area = yes }
+				}
+				is_coastal = yes
+			}
+		}
+	}
+
+}
+
+coring_political_power_cost_trigger = {
+	hidden_trigger = {
+		
+		set_temp_variable = { coring_var_state_strategic_value = state_strategic_value }
+		set_temp_variable = { coring_var_state_strategic_value_display = state_strategic_value } 
+		round_temp_variable = coring_var_state_strategic_value_display
+
+		
+		set_temp_variable = { coring_var_state_pop = state_population_k }
+		set_temp_variable = { coring_var_state_pop_display = state_population_k } 
+		round_temp_variable = coring_var_state_pop_display
+
+		
+		
+		ROOT = {
+			set_temp_variable = { workaround_var = 0 }
+		}
+
+		ROOT = {
+			all_owned_state = {
+				OR = { 
+					NOT = { is_core_of = ROOT }
+					AND = {
+						is_core_of = ROOT
+						ROOT = { add_to_temp_variable = { workaround_var = PREV.state_population_k } }
+					}
+				}
+			}
+			set_temp_variable = { PREV.coring_var_cored_pop = workaround_var }
+		}
+
+		
+		if = {
+			limit = { check_variable = { coring_var_cored_pop < 0 } }
+			set_temp_variable = { coring_var_cored_pop = @MAX_INT }
+		}
+
+		
+		set_temp_variable = { coring_var_distance = 0 }
+		capital_scope = {
+			set_temp_variable = { coring_var_distance = THIS.distance_to@PREV }
+		}
+
+		
+		divide_temp_variable = { coring_var_state_strategic_value = @STATE_STRATEGIC_VALUE_DIVISOR }
+		divide_temp_variable = { coring_var_state_pop = @STATE_POP_DIVISOR }
+		divide_temp_variable = { coring_var_cored_pop = @CORED_POP_DIVISOR }
+		divide_temp_variable = { coring_var_distance = @DISTANCE_DIVISOR }
+
+		
+		round_temp_variable = coring_var_state_strategic_value
+		round_temp_variable = coring_var_state_pop
+		round_temp_variable = coring_var_cored_pop
+		round_temp_variable = coring_var_distance
+
+		
+		set_temp_variable = { BASE_COST = @BASE_COST } 
+		set_temp_variable = { coring_var_coring_cost = @BASE_COST } 
+		add_to_temp_variable = { coring_var_coring_cost = coring_var_state_strategic_value }
+		add_to_temp_variable = { coring_var_coring_cost = coring_var_state_pop }
+		if = {
+			limit = {
+				NOT = { ROOT = { has_country_flag = owb_coring_source_original_tag_RES } }
+			}
+			add_to_temp_variable = { coring_var_coring_cost = coring_var_cored_pop }
+		}
+		add_to_temp_variable = { coring_var_coring_cost = coring_var_distance }
+
+		
+		set_temp_variable = { coring_var_claim = 1 }
+		if = {
+			limit = { is_claimed_by = ROOT }
+			set_temp_variable = { coring_var_claim = @CLAIM_MULTIPLIER }
+			multiply_temp_variable = { coring_var_coring_cost = coring_var_claim }
+			round_temp_variable = coring_var_coring_cost
+		}
+
+		
+		set_temp_variable = { coring_cost_from_modifiers = 1 }
+		add_to_temp_variable = { coring_cost_from_modifiers = ROOT.modifier@core_creation_cost_factor }
+		add_to_temp_variable = { coring_cost_from_modifiers = local_core_creation_cost_factor }
+		
+
+		if = {
+			limit = {
+				check_variable = { coring_cost_from_modifiers < 0.05 }
+			}
+			
+			set_temp_variable = { coring_cost_from_modifiers = 0.05 }
+		}
+		multiply_temp_variable = { coring_var_coring_cost = coring_cost_from_modifiers }
+		round_temp_variable = coring_var_coring_cost
+		
+		
+		
+		set_temp_variable = { coring_cost_from_modifiers_for_display = coring_cost_from_modifiers }
+		if = {
+			limit = {
+				check_variable = { coring_cost_from_modifiers_for_display < -0.95 }
+			}
+			set_temp_variable = { coring_cost_from_modifiers_for_display = -0.95 }
+		}
+
+		
+		set_temp_variable = { maximum_coring_cost = @MAX_CORING_COST }
+		add_to_temp_variable = { maximum_coring_cost = ROOT.modifier@maxium_core_cost_increase }
+		if = {
+			limit = { check_variable = { maximum_coring_cost < 0 } }
+			set_temp_variable = { maximum_coring_cost = 0 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { maximum_coring_cost > 2000 }
+			}
+			set_temp_variable = { maximum_coring_cost = 2000 }
+		}
+
+		
+		if = {
+			limit = { check_variable = { coring_var_coring_cost < 0 } }
+			set_temp_variable = { coring_var_coring_cost = 0 }
+		}
+		else_if = {
+			limit = { check_variable = { coring_var_coring_cost > maximum_coring_cost } }
+			set_temp_variable = { coring_var_coring_cost = maximum_coring_cost }
+		}
+
+		coring_efficiency_trigger = yes
+
+		check_variable = {
+			var = ROOT.political_power
+			value = coring_var_coring_cost
+			compare = greater_than_or_equals
+		}
+	}
+
+}
+
+coring_energy_cost_triggger = {
+	hidden_trigger = {
+		set_temp_variable = { coring_var_energy_cost = 60 }
+		if = {
+			limit = {
+				ROOT = {
+					has_country_flag = owb_coring_source_tag_RRG
+					has_country_flag = owb_coring_source_cosmetic_RRG_rosado
+				}
+			}
+			add_to_temp_variable = { coring_var_energy_cost = 10 }
+		}
+
+		
+		set_temp_variable = { coring_cost_from_modifiers = 1 }
+		add_to_temp_variable = { coring_cost_from_modifiers = ROOT.modifier@core_creation_cost_factor }
+		add_to_temp_variable = { coring_cost_from_modifiers = local_core_creation_cost_factor }
+
+		if = {
+			limit = {
+				check_variable = { coring_cost_from_modifiers < 0.05 }
+			}
+			
+			set_temp_variable = { coring_cost_from_modifiers = 0.05 }
+		}
+		multiply_temp_variable = { coring_var_energy_cost = coring_cost_from_modifiers }
+		round_temp_variable = coring_var_energy_cost
+		set_temp_variable = { coring_cost_from_modifiers_for_display = ROOT.modifier@core_creation_cost_factor }
+		add_to_temp_variable = { coring_cost_from_modifiers_for_display = local_core_creation_cost_factor }
+		if = {
+			limit = {
+				check_variable = { coring_cost_from_modifiers_for_display < -0.95 }
+			}
+			set_temp_variable = { coring_cost_from_modifiers_for_display = -0.95 }
+		}
+
+		
+		add_to_temp_variable = { coring_var_energy_cost = ROOT.coring_var_energy_cost_from_coring }
+
+		set_temp_variable = { free_energy_for_coring = ROOT.resource_produced@coal }
+		subtract_from_temp_variable = { free_energy_for_coring = ROOT.resource_exported@coal }
+		subtract_from_temp_variable = { free_energy_for_coring = ROOT.resource_consumed@coal }
+		subtract_from_temp_variable = { free_energy_for_coring = ROOT.resource_imported@coal }
+		subtract_from_temp_variable = { free_energy_for_coring = ROOT.coring_var_energy_cost }
+	}
+	custom_trigger_tooltip = {
+		tooltip = HAS_ENOUGH_ENERGY_TO_CORE_STATE
+		NOT = { check_variable = { coring_var_energy_cost > free_energy_for_coring } }
+	}
+
+}
+
+coring_infrastructure_trigger = {
+	
+	set_temp_variable = { required_infrastructure = 7 }
+	add_to_temp_variable = { required_infrastructure = ROOT.modifier@required_infrastructure_for_coring }
+	add_to_temp_variable = { required_infrastructure = modifier@local_required_required_infrastructure_for_coring }
+	clamp_temp_variable = {
+		var = required_infrastructure
+		min = 0
+		max = 10
+	}
+	custom_trigger_tooltip = {
+		tooltip = trigger_infrastructure_coring
+		check_variable = {
+			var = infrastructure_level
+			value = required_infrastructure
+			compare = greater_than_or_equals
+		}
+	}
+
+}
+
+coring_equipment_cost_trigger = {
+	hidden_trigger = {
+		set_temp_variable = { coring_var_state_strategic_value = state_strategic_value }
+		set_temp_variable = { coring_var_state_strategic_value_display = state_strategic_value }
+		round_temp_variable = coring_var_state_strategic_value_display
+
+		set_temp_variable = { coring_var_state_pop = state_population_k }
+		multiply_temp_variable = { coring_var_state_pop = @STATE_POP_FACTOR_MOTORIZED }
+		round_temp_variable = coring_var_state_pop
+
+		set_temp_variable = { coring_var_state_pop_display = state_population_k }
+		round_temp_variable = coring_var_state_pop_display
+
+		
+		set_temp_variable = { coring_var_distance = 0 }
+		capital_scope = {
+			set_temp_variable = { coring_var_distance = THIS.distance_to@PREV }
+		}
+		multiply_temp_variable = { coring_var_distance = @DISTANCE_FACTOR_MOTORIZED }
+		round_temp_variable = coring_var_distance
+
+		
+		set_temp_variable = { BASE_COST = @BASE_MOTORIZED_COST } 
+		set_temp_variable = { coring_var_motorized_cost = @BASE_MOTORIZED_COST } 
+		add_to_temp_variable = { coring_var_motorized_cost = coring_var_state_strategic_value }
+		add_to_temp_variable = { coring_var_motorized_cost = coring_var_state_pop }
+		add_to_temp_variable = { coring_var_motorized_cost = coring_var_distance }
+
+		
+		set_temp_variable = { coring_cost_from_modifiers = 1 }
+		add_to_temp_variable = { coring_cost_from_modifiers = ROOT.modifier@core_creation_cost_factor }
+		add_to_temp_variable = { coring_cost_from_modifiers = local_core_creation_cost_factor }
+		add_to_temp_variable = { coring_cost_from_modifiers = coring_cost_targeted_state_factor@ROOT }
+
+		if = {
+			limit = {
+				check_variable = { coring_cost_from_modifiers < 0.05 }
+			}
+			
+			set_temp_variable = { coring_cost_from_modifiers = 0.05 }
+		}
+		multiply_temp_variable = { coring_var_motorized_cost = coring_cost_from_modifiers }
+		round_temp_variable = coring_var_motorized_cost
+		set_temp_variable = { coring_cost_from_modifiers_for_display = ROOT.modifier@core_creation_cost_factor }
+		add_to_temp_variable = { coring_cost_from_modifiers_for_display = local_core_creation_cost_factor }
+		add_to_temp_variable = { coring_cost_from_modifiers_for_display = coring_cost_targeted_state_factor@ROOT }
+		if = {
+			limit = {
+				check_variable = { coring_cost_from_modifiers_for_display < -0.95 }
+			}
+			set_temp_variable = { coring_cost_from_modifiers_for_display = -0.95 }
+		}
+
+		check_variable = {
+			var = ROOT.num_equipment@owb_motorized_equipment
+			value = coring_var_motorized_cost
+			compare = greater_than_or_equals
+		}
+	}
+
+}
+
+coring_food_cost_trigger = {
+	hidden_trigger = {
+		set_temp_variable = { coring_var_food_cost = 24 }
+
+		
+		set_temp_variable = { coring_var_state_pop = state_population_k }
+		set_temp_variable = { coring_var_state_pop_display = state_population_k } 
+		round_temp_variable = coring_var_state_pop_display
+
+		divide_temp_variable = { coring_var_state_pop = @STATE_POP_DIVISOR }
+		round_temp_variable = coring_var_state_pop
+		add_to_temp_variable = { coring_var_food_cost = coring_var_state_pop }
+
+
+		
+		set_temp_variable = { coring_cost_from_modifiers = 1 }
+		add_to_temp_variable = { coring_cost_from_modifiers = ROOT.modifier@core_creation_cost_factor }
+		add_to_temp_variable = { coring_cost_from_modifiers = local_core_creation_cost_factor }
+
+		if = {
+			limit = {
+				check_variable = { coring_cost_from_modifiers < 0.05 }
+			}
+			
+			set_temp_variable = { coring_cost_from_modifiers = 0.05 }
+		}
+		add_to_temp_variable = { coring_var_food_cost = coring_cost_from_modifiers }
+		round_temp_variable = coring_var_food_cost
+		set_temp_variable = { coring_cost_from_modifiers_for_display = ROOT.modifier@core_creation_cost_factor }
+		add_to_temp_variable = { coring_cost_from_modifiers_for_display = local_core_creation_cost_factor }
+		if = {
+			limit = {
+				check_variable = { coring_cost_from_modifiers_for_display < -0.95 }
+			}
+			set_temp_variable = { coring_cost_from_modifiers_for_display = -0.95 }
+		}
+
+		
+		add_to_temp_variable = { coring_var_food_cost = ROOT.coring_var_food_cost_from_coring }
+
+		set_temp_variable = { free_food_for_coring = ROOT.ton_reliance_exports_total }
+		subtract_from_temp_variable = { free_food_for_coring = ROOT.coring_var_food_cost }
+	}
+	custom_trigger_tooltip = {
+		tooltip = HAS_ENOUGH_FOOD_TO_CORE_STATE
+		NOT = { check_variable = { coring_var_food_cost > ROOT.ton_reliance_exports_total } }
+	}
+
+}
+
+add_core_visibility_trigger = {
+	NOT = { has_variable = block_coring_from@ROOT }
+	ROOT = {
+		NOT = { has_country_flag = coring_button_hidden }
+		NOT = { has_country_flag = use_tlaloc_coring_button }
+		NOT = {
+			has_country_flag = owb_coring_source_tag_TLA
+			has_country_flag = owb_coring_source_tag_ARM
+			has_country_flag = owb_coring_source_tag_MAX
+			has_country_flag = owb_coring_source_tag_MOC
+			has_country_flag = owb_coring_source_tag_ZAP
+			AND = {
+				has_country_flag = owb_coring_source_tag_RRG
+				has_country_flag = owb_coring_source_cosmetic_RRG_rosado
+			}
+			has_country_flag = owb_coring_source_tag_TWO
+			has_country_flag = owb_coring_source_tag_RES
+			AND = {
+				has_country_flag = owb_coring_source_tag_TON
+				has_country_flag = owb_coring_source_focus_ton_tohono_triumphant
+			}
+		}
+	}
+
+}
+
+add_core_trigger = {
+	coring_can_core_trigger = yes
+	coring_adjacency_trigger = yes
+	coring_resistance_compliance_trigger = yes
+	coring_political_power_cost_trigger = yes
+
+}
+
+add_core_tlaloc_visibility_trigger = {
+	ROOT = {
+		NOT = { has_country_flag = coring_button_hidden }
+		OR = {
+			has_country_flag = owb_coring_source_tag_ARM
+			has_country_flag = owb_coring_source_tag_MAX
+			has_country_flag = owb_coring_source_tag_MOC
+			has_country_flag = owb_coring_source_tag_ZAP
+			AND = {
+				has_country_flag = owb_coring_source_tag_RRG
+				has_country_flag = owb_coring_source_cosmetic_RRG_rosado
+			}
+			has_country_flag = use_tlaloc_coring_button
+		}
+	}
+
+}
+
+add_core_tlaloc_trigger = {
+	coring_can_core_trigger = yes
+	coring_adjacency_trigger = yes
+	coring_resistance_compliance_trigger = yes
+	coring_energy_cost_triggger = yes
+
+}
+
+add_core_two_visibility_trigger = {
+	ROOT = {
+		NOT = { has_country_flag = coring_button_hidden }
+		has_country_flag = owb_coring_source_tag_TWO
+	}
+
+}
+
+add_core_res_visibility_trigger = {
+	ROOT = {
+		has_country_flag = owb_coring_source_tag_RES
+		has_country_flag = RES_coring_unlocked_flag
+	}
+
+}
+
+add_core_ton_visibility_trigger = {
+	ROOT = {
+		has_country_flag = owb_coring_source_tag_TON
+		has_country_flag = owb_coring_source_focus_ton_tohono_triumphant
+	}
+
+}
+
+add_core_ton_trigger = {
+	coring_can_core_trigger = yes
+	coring_adjacency_trigger = yes
+	coring_resistance_compliance_trigger = yes
+	coring_food_cost_trigger = yes
+
+}
+
+add_core_res_trigger = {
+	coring_can_core_trigger = yes
+	coring_adjacency_trigger = yes
+	coring_resistance_compliance_trigger = yes
+	coring_political_power_cost_trigger = yes
+
+}
+
+add_core_two_trigger = {
+	coring_can_core_trigger = yes
+	coring_adjacency_trigger = yes
+	coring_infrastructure_trigger = yes
+	coring_resistance_compliance_trigger = yes
+	coring_equipment_cost_trigger = yes
+
+}
+
+ignore_compliance_resistance_for_coring = {
+	OR = {
+		has_country_flag = owb_coring_source_original_tag_TNK
+		has_country_flag = owb_coring_source_cosmetic_SHA_cosmetic
+		has_country_flag = ignore_compliance_resistance_for_coring_flag
+	}
+
+}
+
+ignore_adjacency_for_coring = {
+	OR = {
+		has_country_flag = owb_coring_source_original_tag_TNK
+		has_country_flag = ignore_adjacency_for_coring_flag
+	}
+
+}
+
+coring_efficiency_trigger = {
+	hidden_trigger = {
+		set_temp_variable = { coring_cost_factor = 1 } 
+
+		
+
+		if = {
+			limit = { has_variable = coring_cost_targeted_state_factor@ROOT }
+			add_to_temp_variable = { coring_cost_factor = coring_cost_targeted_state_factor@ROOT }
+		}
+		if = {
+			limit = { has_variable = coring_cost_state_factor }
+			add_to_temp_variable = { coring_cost_factor = coring_cost_state_factor }
+		}
+		if = {
+			limit = { ROOT = { has_variable = coring_cost_country_factor } }
+			add_to_temp_variable = { coring_cost_factor = ROOT.coring_cost_country_factor }
+		}
+
+		
+		
+
+		
+		if = {
+			limit = {
+				ROOT = { has_country_flag = core_pacific_ocean_states_for_free }
+				is_coastal_to_the_pacific_ocean = yes
+			}
+			set_temp_variable = { coring_cost_factor = 0 } 
+		}
+		
+		if = {
+			limit = {
+				ROOT = { has_country_flag = reduced_texas_coring_cost }
+				is_texan_state = yes
+			}
+			multiply_temp_variable = { coring_cost_factor = 0.7 } 
+		}
+
+		
+		if = {
+			limit = {
+				ROOT = { has_country_flag = reduced_cmc_coring_cost }
+				is_red_river_economic_zone = yes
+			}
+			multiply_temp_variable = { coring_cost_factor = 0.7 } 
+		}
+		
+		if = {
+			limit = {
+				ROOT = { has_country_flag = vlt_reduced_wilds_campaign_coring_cost }
+				is_taming_the_wilds_target = yes
+			}
+			multiply_temp_variable = { coring_cost_factor = 0.75 } 
+		}
+		if = {
+			limit = {
+				ROOT = { has_country_flag = vlt_reduced_crime_campaign_coring_cost }
+				is_war_against_crime_target = yes
+			}
+			multiply_temp_variable = { coring_cost_factor = 0.75 } 
+		}
+
+		
+		set_temp_variable = { coring_cost_factor_gui = coring_cost_factor }
+		if = {
+			limit = { check_variable = { coring_cost_factor_gui < 0 } }
+			multiply_temp_variable = { coring_cost_factor_gui = -1 }
+		}
+
+		
+		multiply_temp_variable = { coring_var_coring_cost = coring_cost_factor }
+		round_temp_variable = coring_var_coring_cost
+
+		
+		set_temp_variable = { maximum_coring_cost = @MAX_CORING_COST }
+		add_to_temp_variable = { maximum_coring_cost = ROOT.modifier@maxium_core_cost_increase }
+		if = {
+			limit = { check_variable = { maximum_coring_cost < 0 } }
+			set_temp_variable = { maximum_coring_cost = 0 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { maximum_coring_cost > 2000 }
+			}
+			set_temp_variable = { maximum_coring_cost = 2000 }
+		}
+		
+		if = {
+			limit = {
+				has_dynamic_modifier = { modifier = state_pacification_modifier }
+			}
+			set_temp_variable = { coring_var_coring_cost = 50 }
+		}
+
+		
+		if = {
+			limit = { check_variable = { coring_var_coring_cost < 0 } }
+			set_temp_variable = { coring_var_coring_cost = 0 }
+		}
+		else_if = {
+			limit = { check_variable = { coring_var_coring_cost > maximum_coring_cost } }
+			set_temp_variable = { coring_var_coring_cost = maximum_coring_cost }
+		}
+	}
+
+}
+
+is_coastal_to_the_pacific_ocean = {
+	AND = {
+		AND = { has_state_flag = owb_coring_source_state_registered has_state_flag = owb_coring_source_coastal }
+		OR = {
+			has_state_flag = owb_coring_source_region_7
+			has_state_flag = owb_coring_source_region_8
+			has_state_flag = owb_coring_source_region_11
+			has_state_flag = owb_coring_source_region_13
+			has_state_flag = owb_coring_source_region_14
+			has_state_flag = owb_coring_source_region_16
+			has_state_flag = owb_coring_source_region_17
+			has_state_flag = owb_coring_source_region_37
+			has_state_flag = owb_coring_source_region_50
+			has_state_flag = owb_coring_source_region_51
+			has_state_flag = owb_coring_source_region_53
+			has_state_flag = owb_coring_source_region_60
+			has_state_flag = owb_coring_source_region_61
+			has_state_flag = owb_coring_source_region_91
+			has_state_flag = owb_coring_source_region_92
+			has_state_flag = owb_coring_source_region_116
+			has_state_flag = owb_coring_source_region_117
+			has_state_flag = owb_coring_source_region_118
+			has_state_flag = owb_coring_source_region_142
+		}
+		NOT = {
+			OR = { 
+				has_state_flag = owb_coring_source_state_1
+				has_state_flag = owb_coring_source_state_7
+				has_state_flag = owb_coring_source_state_19
+				has_state_flag = owb_coring_source_state_23
+				has_state_flag = owb_coring_source_state_27
+				has_state_flag = owb_coring_source_state_56
+				has_state_flag = owb_coring_source_state_65
+				has_state_flag = owb_coring_source_state_66
+				has_state_flag = owb_coring_source_state_132
+				has_state_flag = owb_coring_source_state_177
+				has_state_flag = owb_coring_source_state_182
+				has_state_flag = owb_coring_source_state_205
+				has_state_flag = owb_coring_source_state_206
+				has_state_flag = owb_coring_source_state_227
+				has_state_flag = owb_coring_source_state_230
+				has_state_flag = owb_coring_source_state_238
+				has_state_flag = owb_coring_source_state_251
+				has_state_flag = owb_coring_source_state_254
+				has_state_flag = owb_coring_source_state_272
+				has_state_flag = owb_coring_source_state_283
+				has_state_flag = owb_coring_source_state_288
+				has_state_flag = owb_coring_source_state_292
+				has_state_flag = owb_coring_source_state_297
+				has_state_flag = owb_coring_source_state_312
+				has_state_flag = owb_coring_source_state_338
+				has_state_flag = owb_coring_source_state_351
+				has_state_flag = owb_coring_source_state_357
+				has_state_flag = owb_coring_source_state_360
+				has_state_flag = owb_coring_source_state_387
+				has_state_flag = owb_coring_source_state_407
+				has_state_flag = owb_coring_source_state_432
+				has_state_flag = owb_coring_source_state_441
+				has_state_flag = owb_coring_source_state_451
+				has_state_flag = owb_coring_source_state_468
+				has_state_flag = owb_coring_source_state_471
+				has_state_flag = owb_coring_source_state_509
+				has_state_flag = owb_coring_source_state_511
+				has_state_flag = owb_coring_source_state_540
+				has_state_flag = owb_coring_source_state_555
+				has_state_flag = owb_coring_source_state_557
+				has_state_flag = owb_coring_source_state_564
+				has_state_flag = owb_coring_source_state_606
+				has_state_flag = owb_coring_source_state_682
+				has_state_flag = owb_coring_source_state_685
+				has_state_flag = owb_coring_source_state_740
+				has_state_flag = owb_coring_source_state_741
+				has_state_flag = owb_coring_source_state_767
+				has_state_flag = owb_coring_source_state_781
+				has_state_flag = owb_coring_source_state_785
+				has_state_flag = owb_coring_source_state_787
+				has_state_flag = owb_coring_source_state_802
+				has_state_flag = owb_coring_source_state_806
+				has_state_flag = owb_coring_source_state_812
+				has_state_flag = owb_coring_source_state_813
+				has_state_flag = owb_coring_source_state_814
+				has_state_flag = owb_coring_source_state_828
+			}
+		}
+	}
+
+}
+
+is_texan_state = {
+	OR = {
+		has_state_flag = owb_coring_source_region_106 
+		has_state_flag = owb_coring_source_region_107 
+		has_state_flag = owb_coring_source_region_105 
+		has_state_flag = owb_coring_source_region_49 
+		has_state_flag = owb_coring_source_region_6 
+		has_state_flag = owb_coring_source_state_429 
+		has_state_flag = owb_coring_source_state_265 
+		has_state_flag = owb_coring_source_state_234 
+		has_state_flag = owb_coring_source_state_871 
+		has_state_flag = owb_coring_source_state_872 
+	}
+
+}
+
+is_red_river_economic_zone = {
+	OR = {
+		
+		has_state_flag = owb_coring_source_state_886
+		has_state_flag = owb_coring_source_state_887
+		has_state_flag = owb_coring_source_state_888
+		
+		has_state_flag = owb_coring_source_state_898
+		has_state_flag = owb_coring_source_state_899
+		has_state_flag = owb_coring_source_state_902
+		
+		has_state_flag = owb_coring_source_state_108
+		has_state_flag = owb_coring_source_state_676
+		has_state_flag = owb_coring_source_state_937
+	}
+
+}
+
+is_taming_the_wilds_target = {
+	OR = {
+		
+		has_state_flag = owb_coring_source_state_367
+		has_state_flag = owb_coring_source_state_73
+		has_state_flag = owb_coring_source_state_567
+		has_state_flag = owb_coring_source_state_375
+		has_state_flag = owb_coring_source_state_406
+		
+		has_state_flag = owb_coring_source_state_598
+		
+		has_state_flag = owb_coring_source_state_223
+		has_state_flag = owb_coring_source_state_458
+		has_state_flag = owb_coring_source_state_273
+		
+		has_state_flag = owb_coring_source_state_100
+		has_state_flag = owb_coring_source_state_363
+		has_state_flag = owb_coring_source_state_612
+	}
+
+}
+
+is_war_against_crime_target = {
+	OR = {
+		
+		has_state_flag = owb_coring_source_state_382
+		has_state_flag = owb_coring_source_state_126
+		
+		has_state_flag = owb_coring_source_state_585
+		has_state_flag = owb_coring_source_state_118
+		
+		has_state_flag = owb_coring_source_state_475
+		
+		has_state_flag = owb_coring_source_state_284
+		has_state_flag = owb_coring_source_state_160
+		has_state_flag = owb_coring_source_state_327
+		has_state_flag = owb_coring_source_state_226
+		has_state_flag = owb_coring_source_state_947
+		has_state_flag = owb_coring_source_state_161
+		
+		has_state_flag = owb_coring_source_state_59
+		has_state_flag = owb_coring_source_state_57
+		
+		has_state_flag = owb_coring_source_state_184
+		has_state_flag = owb_coring_source_state_295
+		has_state_flag = owb_coring_source_state_159
+		has_state_flag = owb_coring_source_state_285
+		has_state_flag = owb_coring_source_state_614
+		
+		has_state_flag = owb_coring_source_state_156
+		has_state_flag = owb_coring_source_state_171
+		has_state_flag = owb_coring_source_state_735
+	}
+
+}
+
+calculate_land_distance_of_prev = {
+	set_temp_variable = { distance_in_km = modifier@diplomacy_distance }
+	multiply_temp_variable = { distance_in_km = modifier@diplomacy_distance_factor }
+	set_temp_variable = { distance = distance_in_km }
+	divide_temp_variable = { distance = 1.793 }
+
+}
+
+within_reachable_land_distance_of_prev = {
+	if = {
+		limit = {
+			is_neighbor_of = PREV
+		}
+		custom_trigger_tooltip = {
+			tooltip = is_neighbor_of_prev_tt
+			
+		}
+	}
+	else = {
+		calculate_land_distance_of_prev = yes
+		custom_trigger_tooltip = {
+			check_variable = { closest_distance_to@PREV < distance }
+			tooltip = within_reachable_land_distance_of_prev_tt
+		}
+	}
+
+}

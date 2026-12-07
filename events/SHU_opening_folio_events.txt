@@ -1,0 +1,50 @@
+add_namespace = SHU_opening_folio
+
+# Called by We Remember Shurima after its existing one-day delay.
+country_event = {
+    id = SHU_opening_folio.1
+    is_triggered_only = yes
+    hide_window = yes
+
+    immediate = {
+        SHU_opening_show_remembrance_folio = yes
+    }
+}
+
+# Match the native first-available-option default if a folio is unanswered.
+country_event = {
+    id = SHU_opening_folio.2
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = { has_country_flag = SHU_opening_remembrance_pending }
+    immediate = { SHU_opening_choose_traditions = yes }
+}
+
+country_event = {
+    id = SHU_opening_folio.3
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = { has_country_flag = SHU_opening_oasis_pending }
+    immediate = { SHU_opening_choose_nazumah_respect = yes }
+}
+
+country_event = {
+    id = SHU_opening_folio.4
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = { has_country_flag = SHU_opening_crown_pending }
+
+    immediate = {
+        if = {
+            limit = { has_character = SHU_azir }
+            SHU_opening_choose_azir = yes
+        }
+        else_if = {
+            limit = { has_character = SHU_sivir }
+            SHU_opening_choose_sivir = yes
+        }
+        else = {
+            clr_country_flag = SHU_opening_crown_pending
+        }
+    }
+}

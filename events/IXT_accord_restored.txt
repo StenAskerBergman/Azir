@@ -1,0 +1,100 @@
+add_namespace = IXT_council_hearing
+
+country_event = {
+    id = IXT_council_hearing.1
+    title = IXT_yun_tal.3.t
+    desc = IXT_yun_tal.3.d
+    is_triggered_only = yes
+    option = { name = IXT_yun_tal_acknowledge }
+}
+
+country_event = {
+    id = IXT_council_hearing.2
+    title = IXT_yun_tal.2.t
+    desc = IXT_yun_tal.2.d
+    is_triggered_only = yes
+    option = { name = IXT_yun_tal_acknowledge }
+}
+
+country_event = {
+    id = IXT_council_hearing.4
+    title = IXT_yun_tal.4.t
+    desc = IXT_yun_tal.4.d
+    is_triggered_only = yes
+    timeout_days = 7
+    trigger = { IXT_can_ratify_accord = yes has_country_flag = IXT_accord_vote_pending }
+
+    option = {
+        name = IXT_adjourn_accord_vote
+        IXT_end_accord_vote = yes
+        ai_chance = { factor = 0 }
+    }
+    option = {
+        name = IXT_yun_tal.4.a
+        IXT_reject_accord = yes
+        ai_chance = { factor = 1 }
+    }
+    option = {
+        name = IXT_yun_tal.4.b
+        trigger = { IXT_can_ratify_accord = yes has_country_flag = IXT_accord_vote_pending }
+        if = {
+            limit = { IXT_can_ratify_accord = yes has_country_flag = IXT_accord_vote_pending }
+            set_country_flag = IXT_guardian_signed
+            country_event = { id = IXT_council_hearing.5 }
+        }
+        else = { IXT_end_accord_vote = yes }
+        ai_chance = {
+            factor = 10
+            modifier = { factor = 0.3 has_country_flag = IXT_tikras_razed }
+        }
+    }
+}
+
+country_event = {
+    id = IXT_council_hearing.5
+    title = IXT_yun_tal.5.t
+    desc = IXT_yun_tal.5.d
+    is_triggered_only = yes
+    timeout_days = 7
+    trigger = {
+        IXT_can_ratify_accord = yes
+        has_country_flag = IXT_guardian_signed
+        has_country_flag = IXT_accord_vote_pending
+    }
+
+    option = {
+        name = IXT_adjourn_accord_vote
+        IXT_end_accord_vote = yes
+        ai_chance = { factor = 0 }
+    }
+    option = {
+        name = IXT_yun_tal.5.a
+        IXT_reject_accord = yes
+        ai_chance = {
+            factor = 1
+            modifier = { factor = 3 num_divisions > 23 }
+        }
+    }
+    option = {
+        name = IXT_yun_tal.5.b
+        trigger = {
+            IXT_can_ratify_accord = yes
+            has_country_flag = IXT_guardian_signed
+            has_country_flag = IXT_accord_vote_pending
+        }
+        IXT_accept_accord = yes
+        IXT_end_accord_vote = yes
+        ai_chance = {
+            factor = 12
+            modifier = { factor = 3 num_divisions < 16 }
+        }
+    }
+}
+
+country_event = {
+    id = IXT_council_hearing.7
+    title = IXT_yun_tal.7.t
+    desc = IXT_yun_tal.7.d
+    is_triggered_only = yes
+    option = { name = IXT_yun_tal_acknowledge }
+}

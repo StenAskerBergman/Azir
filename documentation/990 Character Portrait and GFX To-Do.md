@@ -8,7 +8,7 @@ Give ordinary recruits, cabinet appointments and common military graphics a regi
 - [ ] **GFX.** Build a common icon set for industry, trade, research, recruitment, supply, defense and diplomacy. Make the standard infantry, reconnaissance, support and naval counters readable at map scale. Export the required sizes and selected, unavailable or shine states wherever the consuming interface uses them.
 - [ ] **Integration.** Bind each country to its name and portrait pools. Check a newly generated officer, an appointed adviser, the common focus icons and a deployed division for each country. Include flags at all three sizes and check the fallback when a named champion is unavailable.
 
-- [ ] **Jakkel tag migration.** Rename Jungle Path (current tag `JGL`, spelled Jakkal in the country files) to Jakkel (`JKL`). Update the tag registration, country and state histories, localization, map color, army and portrait references, and all three flag sizes together. Check the merged build for an inherited `JGL` registration and verify ownership and cores in a fresh 990 start.
+- [x] **Jakkel tag migration (source complete 2 December 2026).** Renamed the local registration, country history, state owner/core references, localization, map color, army/character gates, raider focus IDs, portrait path and three flag sizes to `JKL`; shadowed the inherited JGL country-history file; carried the inherited Shuriman names, formation checks, raider trigger, war names and character sprite references through local overrides. No local `JGL` source references remain. Still requires merged-build startup and fresh 990 ownership/core verification.
 
 ## Officer corps and succession decisions — 25 November 2026
 

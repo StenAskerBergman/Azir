@@ -1,0 +1,103 @@
+IXT_enforce_crackdown = {
+    set_country_flag = IXT_crackdown_enforced
+    add_political_power = -25
+    add_stability = -0.06
+    add_ideas = IXT_restricted_council
+    IXT_close_inner_routes_effect = yes
+    set_temp_variable = { IXT_vigilance_delta = -10 }
+    IXT_change_vigilance = yes
+    country_event = { id = IXT_council_hearing.2 }
+    if = {
+        limit = { IXT_can_hold_final_hearing = yes }
+        IXT_close_final_hearing = yes
+    }
+}
+
+IXT_open_challenge = {
+    if = {
+        limit = { IXT_petitions_available = yes has_country_flag = IXT_prefectural_backing }
+        set_country_flag = IXT_challenge_pending
+        clr_country_flag = IXT_challenge_withdrawn
+        clr_country_flag = IXT_accord_rejected
+        country_event = { id = IXT_council_hearing.1 }
+        activate_mission = IXT_final_hearing
+    }
+}
+
+IXT_cancel_challenge = {
+    clr_country_flag = IXT_challenge_pending
+    clr_country_flag = IXT_split_offer
+    IXT_end_accord_vote = yes
+}
+
+IXT_end_accord_vote = {
+    clr_country_flag = IXT_guardian_signed
+    clr_country_flag = IXT_accord_vote_pending
+}
+
+IXT_present_accord = {
+    if = {
+        limit = { IXT_can_present_accord = yes }
+        set_country_flag = IXT_accord_vote_pending
+        country_event = { id = IXT_council_hearing.4 }
+    }
+}
+
+IXT_reject_accord = {
+    if = {
+        limit = {
+            IXT_can_hold_final_hearing = yes
+            has_country_flag = IXT_accord_vote_pending
+        }
+        set_country_flag = IXT_accord_rejected
+    }
+    IXT_end_accord_vote = yes
+}
+
+IXT_withdraw_qiyana = {
+    IXT_cancel_challenge = yes
+    clr_country_flag = IXT_prefectural_backing
+    set_country_flag = IXT_challenge_withdrawn
+    set_temp_variable = { IXT_vigilance_delta = -10 }
+    IXT_change_vigilance = yes
+    if = {
+        limit = { has_active_mission = IXT_final_hearing }
+        remove_mission = IXT_final_hearing
+    }
+}
+
+IXT_close_final_hearing = {
+    if = {
+        limit = { IXT_can_hold_final_hearing = yes }
+        if = {
+            limit = { IXT_can_split = yes }
+            set_country_flag = IXT_split_offer
+            IXT_end_accord_vote = yes
+            if = {
+                limit = { has_active_mission = IXT_final_hearing }
+                remove_mission = IXT_final_hearing
+            }
+            country_event = { id = IXT_yun_tal.6 }
+        }
+        else = {
+            IXT_withdraw_qiyana = yes
+            country_event = { id = IXT_council_hearing.7 }
+        }
+    }
+}
+
+IXT_accept_accord = {
+    if = {
+        limit = { IXT_can_ratify_accord = yes has_country_flag = IXT_guardian_signed }
+        set_country_flag = IXT_preserve_paranoia_for_accord
+        IXT_finish_crisis = yes
+        clr_country_flag = IXT_preserve_paranoia_for_accord
+        IXT_cancel_challenge = yes
+        clr_country_flag = IXT_prefectural_backing
+        clr_country_flag = IXT_petitions_open
+        set_country_flag = IXT_accord_ratified
+        clr_country_flag = IXT_gate_closed
+        add_ideas = IXT_yun_tal_settlement
+        add_stability = 0.04
+    }
+}

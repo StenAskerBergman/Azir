@@ -1,9 +1,47 @@
-# Noxian colonial states in northern Shurima (applied on startup).
-# Switches itself off once Noxus no longer owns the state.
-SHU_noxian_colonial_holding = {
+# Noxian colonies of northern Shurima (states 99-103), applied on startup.
+# Each colony carries its own burden of Noxian rule. A modifier stays active
+# while Noxus or one of its subjects (Bel'zhun / North Shurima) owns the state,
+# and switches itself off once a free power takes the land back.
+
+# 99 Bel'zhun - the port's cargo is tribute bound for Noxus
+SHU_noxian_trifarix_tithe = {
+	icon = GFX_modifiers_RAJ_aden_treaty_port
+	enable = { ROOT = { owner = { OR = { tag = NOX is_subject_of = NOX } } } } # ROOT is the state
+	local_resources_factor = -0.25
+	state_production_speed_buildings_factor = -0.10
+	local_manpower = -0.10
+}
+
+# 100 Desert Port Villages - the legions take the strongest youths
+SHU_noxian_legion_levy = {
+	icon = GFX_modifiers_JAP_army_control
+	enable = { ROOT = { owner = { OR = { tag = NOX is_subject_of = NOX } } } }
+	local_manpower = -0.40
+	state_production_speed_buildings_factor = -0.10
+}
+
+# 101 The Desert's Keep - a warhost quartered on the townsfolk
+SHU_noxian_quartered_warhost = {
 	icon = GFX_modifiers_bul_arranged_bulgarian_occupation
-	enable = { ROOT = { is_owned_by = NOX } } # ROOT is the state
-	local_manpower = -0.30
+	enable = { ROOT = { owner = { OR = { tag = NOX is_subject_of = NOX } } } }
+	state_production_speed_buildings_factor = -0.25
+	local_resources_factor = -0.15
+	local_manpower = -0.10
+}
+
+# 102 Outer Shuriman Colony - seized land handed to Noxian veterans
+SHU_noxian_spoils_of_the_victors = {
+	icon = GFX_modifiers_CZE_uneven_economic_development
+	enable = { ROOT = { owner = { OR = { tag = NOX is_subject_of = NOX } } } }
+	local_building_slots_factor = -0.25
+	local_manpower = -0.20
+}
+
+# 103 The Sai's Hold - Noxian law ends at the hold's walls
+SHU_noxian_writ_ends_at_the_walls = {
+	icon = GFX_modifiers_INS_state_militia_activity_2
+	enable = { ROOT = { owner = { OR = { tag = NOX is_subject_of = NOX } } } }
+	local_resources_factor = -0.20
 	state_production_speed_buildings_factor = -0.20
-	local_resources_factor = -0.10
+	local_manpower = -0.10
 }

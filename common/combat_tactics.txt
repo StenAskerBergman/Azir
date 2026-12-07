@@ -1,0 +1,470 @@
+#### COMBAT TACTICS ###########################################################
+#
+# NOTE: tactics must start with "tactic_" in their name to work with techs.
+###############################################################################
+
+
+# Basic Tactics
+phases = { # phase = no is the standard phase
+	close_combat
+	tactical_withdrawal
+	seize_bridge
+	hold_bridge
+}
+
+tactic_basic_attack = {
+	is_attacker = yes
+	trigger = { # combined scope for both country and combatant
+		is_attacker = yes
+		phase = no
+	}
+	active = yes
+	base =  { factor = 1 }
+	picture = attack
+	attacker = 0.05
+}
+
+tactic_basic_defend = {
+	is_attacker = no
+	trigger = {
+		is_attacker = no
+		phase = no
+	}
+	active = yes
+	base =  { factor = 1 }
+	picture = defend
+
+	defender = 0.05
+}
+
+tactic_basic_mindless_assault = {
+	is_attacker = yes
+	trigger = { # combined scope for both country and combatant
+		is_attacker = yes
+		phase = no
+	}
+	active = yes
+	base =  { factor = 1 }
+	picture = attack
+	countered_by = tactic_basic_dispersed_defence
+	attacker = 0.15
+}
+
+tactic_basic_dispersed_defence = {
+	is_attacker = no
+	trigger = {
+		is_attacker = no
+		phase = no
+	}
+	active = yes
+	base =  { factor = 1 }
+	picture = defend
+	countered_by = tactic_basic_focused_assault
+	defender = 0.15
+}
+
+tactic_basic_focused_assault = {
+	is_attacker = yes
+	trigger = { # combined scope for both country and combatant
+		is_attacker = yes
+		phase = no
+	}
+	active = yes
+	base =  { factor = 1 }
+	picture = attack
+	countered_by = tactic_basic_concentrated_defence
+	attacker = 0.15
+}
+
+tactic_basic_concentrated_defence = {
+	is_attacker = no
+	trigger = {
+		is_attacker = no
+		phase = no
+	}
+	active = yes
+	base =  { factor = 1 }
+	picture = defend
+	countered_by = tactic_basic_mindless_assault
+	defender = 0.15
+}
+
+tactic_basic_steel_assault = {
+	is_attacker = yes
+	trigger = { # combined scope for both country and combatant
+		is_attacker = yes
+		phase = no
+	}
+	active = no
+	base = {
+		factor = 1
+		modifier = {
+			add = 2
+			has_trait = robotics_expert_trait
+		}
+	}
+	picture = attack
+	countered_by = tactic_basic_ambush_defense
+	attacker = 0.25
+}
+
+tactic_basic_steel_defence = {
+	is_attacker = no
+	trigger = {
+		is_attacker = no
+		phase = no
+	}
+	active = no
+	base = {
+		factor = 1
+		modifier = {
+			add = 2
+			has_trait = robotics_expert_trait
+		}
+	}
+	picture = defend
+	countered_by = tactic_basic_fire_and_movement
+	defender = 0.25
+}
+
+tactic_basic_fire_and_movement = {
+	is_attacker = yes
+	trigger = { # combined scope for both country and combatant
+		is_attacker = yes
+		phase = no
+	}
+	active = no
+	base = {
+		factor = 1
+		modifier = {
+			add = 2
+			has_trait = pain_train_trait
+		}
+	}
+	picture = attack
+	countered_by = tactic_basic_overwhelming_firepower_defense
+	attacker = 0.25
+}
+
+tactic_basic_defensive_hardpoints = {
+	is_attacker = no
+	trigger = {
+		is_attacker = no
+		phase = no
+	}
+	active = no
+	base = {
+		factor = 1
+		modifier = {
+			add = 2
+			has_trait = pain_train_trait
+		}
+	}
+	picture = defend
+	countered_by = tactic_basic_steel_assault
+	defender = 0.25
+}
+
+tactic_basic_overwhelming_firepower_attack = {
+	is_attacker = yes
+	trigger = { # combined scope for both country and combatant
+		is_attacker = yes
+		phase = no
+	}
+	active = no
+	base = {
+		factor = 1
+		modifier = {
+			add = 2
+			has_trait = gun_nut_trait
+		}
+	}
+	picture = attack
+	countered_by = tactic_basic_defensive_hardpoints
+	attacker = 0.25
+}
+
+tactic_basic_overwhelming_firepower_defense = {
+	is_attacker = no
+	trigger = {
+		is_attacker = no
+		phase = no
+	}
+	active = no
+	base = {
+		factor = 1
+		modifier = {
+			add = 2
+			has_trait = gun_nut_trait
+		}
+	}
+	picture = defend
+	countered_by = tactic_basic_ambush_attack
+	defender = 0.25
+}
+
+tactic_basic_ambush_attack = {
+	is_attacker = yes
+	trigger = { # combined scope for both country and combatant
+		is_attacker = yes
+		phase = no
+	}
+	active = no
+	base = {
+		factor = 1
+		modifier = {
+			add = 2
+			has_trait = gun_nut_trait
+		}
+	}
+	picture = attack
+	countered_by = tactic_basic_steel_defence
+	attacker = 0.25
+}
+
+tactic_basic_ambush_defense = {
+	is_attacker = no
+	trigger = {
+		is_attacker = no
+		phase = no
+	}
+	active = no
+	base = {
+		factor = 1
+		modifier = {
+			add = 2
+			has_trait = gun_nut_trait
+		}
+	}
+	picture = defend
+	countered_by = tactic_basic_overwhelming_firepower_attack
+	defender = 0.25
+}
+
+tactic_basic_mutant_attack = {
+	is_attacker = yes
+	trigger = { # combined scope for both country and combatant
+		is_attacker = yes
+		phase = no
+	}
+	active = no
+	base = {
+		factor = 3
+	}
+	picture = attack
+	attacker = 0.25
+}
+
+tactic_basic_mutant_defence = {
+	is_attacker = no
+	trigger = {
+		is_attacker = no
+		phase = no
+	}
+	active = no
+	base = {
+		factor = 3
+	}
+	picture = defend
+	defender = 0.25
+}
+
+###close combat tactics here
+tactic_cc_attack = {
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		phase = close_combat
+	}
+
+	active = yes
+
+	base =  { factor = 4 }
+	picture = cc_attack
+	display_phase = close_combat
+
+	attacker = 0.02
+}
+tactic_cc_defend = {
+	is_attacker = no
+	trigger = {
+		is_attacker = no
+		phase = close_combat
+	}
+
+	active = yes
+
+	base =  { factor = 4 }
+	picture = cc_defend
+	display_phase = close_combat
+
+	defender = 0.02
+}
+
+###tactical withdrawal tactics
+tactic_tw_attack = {
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		phase = tactical_withdrawal
+	}
+
+	base =  { factor = 4 }
+	picture = tw_attack
+	display_phase = tactical_withdrawal
+
+	combat_width = -0.25
+	attacker = -0.1
+	defender = -0.1
+}
+tactic_tw_defend = {
+	is_attacker = no
+	trigger = {
+		is_attacker = no
+		phase = tactical_withdrawal
+	}
+
+	base =  { factor = 4 }
+	picture = tw_defend
+	display_phase = tactical_withdrawal
+
+	combat_width = -0.25
+	attacker = -0.1
+	defender = -0.1
+}
+
+# Seize Bridge
+tactic_seize_bridge = {
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		has_combat_modifier = river_crossing
+		phase = no
+		OR = {
+			skill > 3
+			AND = {
+				has_trait = agile_trait
+				skill > 2
+			}
+		}
+	}
+
+	base =  { factor = 2 }
+	picture = seize_bridge
+
+	phase = seize_bridge
+
+	attacker_movement_speed = 0.1
+	combat_width = -0.25
+	attacker = 0.2
+}
+
+tactic_attacker_sb_hold = {
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		phase = seize_bridge
+	}
+
+	base =  { factor = 4 }
+	picture = attacker_sb_hold
+	display_phase = seize_bridge
+
+	combat_width = -0.25
+	attacker = 0.2
+}
+tactic_defender_sb_assault = {
+	is_attacker = no
+	trigger = {
+		is_attacker = no
+		phase = seize_bridge
+	}
+
+	base =  { factor = 4 }
+	picture = defender_sb_assault
+	display_phase = seize_bridge
+
+	combat_width = -0.25
+	defender = -0.05
+}
+tactic_attacker_hb_attack = {
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		phase = hold_bridge
+	}
+
+	base =  { factor = 4 }
+	picture = attacker_hb_attack
+	display_phase = hold_bridge
+
+	combat_width = -0.25
+	attacker = 0.1
+}
+tactic_hold_bridge = {
+	is_attacker = no
+	trigger = {
+		has_combat_modifier = river_crossing
+		is_attacker = no
+		phase = no
+		OR = {
+			skill > 2
+			has_trait = lucky_trait
+		}
+	}
+
+	base =  { factor = 2 }
+	picture = tactic_hold_bridge
+
+	phase = hold_bridge
+
+	attacker_movement_speed = 0.1
+	combat_width = -0.25
+	attacker = 0.2
+	defender = -0.05
+}
+
+tactic_counterattack = { is_attacker = no active = no picture = counterattack trigger = { always = no } base = { factor = 0 } }
+tactic_assault = { is_attacker = yes active = no picture = assault trigger = { always = no } base = { factor = 0 } }
+tactic_cc_storm = { is_attacker = yes active = no picture = cc_storm trigger = { always = no } base = { factor = 0 } }
+tactic_cc_local_strong_point = { is_attacker = no active = no picture = cc_local_strong_point trigger = { always = no } base = { factor = 0 } }
+tactic_cc_withdraw = { is_attacker = yes active = no picture = cc_withdraw trigger = { always = no } base = { factor = 0 } }
+tactic_encirclement = { is_attacker = yes active = no picture = encircle trigger = { always = no } base = { factor = 0 } }
+tactic_delay = { is_attacker = no active = no picture = delay trigger = { always = no } base = { factor = 0 } }
+tactic_shock = { is_attacker = yes active = no picture = shock trigger = { always = no } base = { factor = 0 } }
+tactic_tactical_withdrawal = { is_attacker = no active = no picture = withdraw trigger = { always = no } base = { factor = 0 } }
+tactic_tw_chase = { is_attacker = yes active = no picture = tw_chase trigger = { always = no } base = { factor = 0 } }
+tactic_tw_evade = { is_attacker = no active = no picture = tw_evade trigger = { always = no } base = { factor = 0 } }
+tactic_tw_intercept = { is_attacker = yes active = no picture = tw_intercept trigger = { always = no } base = { factor = 0 } }
+tactic_breakthrough = { is_attacker = yes active = no picture = breakthrough trigger = { always = no } base = { factor = 0 } }
+tactic_ambush = { is_attacker = no active = no picture = ambush trigger = { always = no } base = { factor = 0 } }
+tactic_blitz = { is_attacker = yes active = no picture = blitz trigger = { always = no } base = { factor = 0 } }
+tactic_elastic_defense = { is_attacker = no active = no picture = elastic_defence trigger = { always = no } base = { factor = 0 } }
+tactic_backhand_blow = { is_attacker = no active = no picture = backhand_blow trigger = { always = no } base = { factor = 0 } }
+tactic_attacker_sb_skillful_defence = { is_attacker = yes active = no picture = attacker_sb_skillful_defence trigger = { always = no } base = { factor = 0 } }
+tactic_defender_sb_reckless_assault = { is_attacker = no active = no picture = defender_sb_reckless_assault trigger = { always = no } base = { factor = 0 } }
+tactic_defender_sb_retake_bridge = { is_attacker = no active = no picture = defender_sb_retake_bridge trigger = { always = no } base = { factor = 0 } }
+tactic_attacker_hb_rush = { is_attacker = yes active = no picture = attacker_hb_rush trigger = { always = no } base = { factor = 0 } }
+tactic_attacker_hb_storm = { is_attacker = yes active = no picture = attacker_hb_storm trigger = { always = no } base = { factor = 0 } }
+tactic_defender_hb_hold = { is_attacker = no active = no picture = defender_hb_hold trigger = { always = no } base = { factor = 0 } }
+tactic_defender_hb_skillful_defence = { is_attacker = no active = no picture = defender_hb_skillful_defence trigger = { always = no } base = { factor = 0 } }
+tactic_guerrilla_tactics = { is_attacker = no active = no picture = tactic_guerrilla_tactics trigger = { always = no } base = { factor = 0 } }
+tactic_human_wave_tactics = { is_attacker = yes active = no picture = tactic_human_wave_tactics trigger = { always = no } base = { factor = 0 } }
+tactic_banzai_charge = { is_attacker = yes active = no picture = tactic_banzai_charge trigger = { always = no } base = { factor = 0 } }
+tactic_grand_banzai_charge = { is_attacker = yes active = no picture = tactic_banzai_charge trigger = { always = no } base = { factor = 0 } }
+tactic_infantry_charge = { is_attacker = yes active = no picture = tactic_infantry_charge trigger = { always = no } base = { factor = 0 } }
+tactic_planned_attack = { is_attacker = yes active = no picture = tactic_planned_attack trigger = { always = no } base = { factor = 0 } }
+tactic_relentless_assault = { is_attacker = yes active = no picture = tactic_relentless_assault trigger = { always = no } base = { factor = 0 } }
+tactic_unexpected_thrust = { is_attacker = yes active = no picture = tactic_unexpected_thrust trigger = { always = no } base = { factor = 0 } }
+tactic_overwhelming_fire = { is_attacker = no active = no picture = tactic_overwhelming_fire trigger = { always = no } base = { factor = 0 } }
+tactic_barrage = { is_attacker = yes active = no picture = tactic_barrage trigger = { always = no } base = { factor = 0 } }
+tactic_masterful_blitz = { is_attacker = yes active = no picture = SOV_tank_desant_blitz trigger = { always = no } base = { factor = 0 } }
+tactic_masterful_delay = { is_attacker = no active = no picture = delay trigger = { always = no } base = { factor = 0 } }
+tactic_urban_defense = { is_attacker = no active = no picture = tactic_urban_defense trigger = { always = no } base = { factor = 0 } }
+tactic_sf_storm = { is_attacker = yes active = no picture = tactic_sf_storm trigger = { always = no } base = { factor = 0 } }
+tactic_sf_barrage = { is_attacker = yes active = no picture = tactic_sf_barrage trigger = { always = no } base = { factor = 0 } }
+tactic_sf_armor_supported_assault = { is_attacker = yes active = no picture = tactic_sf_armor_supported_assault trigger = { always = no } base = { factor = 0 } }
+tactic_sf_mouse_holing = { is_attacker = yes active = no picture = tactic_sf_mouse_holing trigger = { always = no } base = { factor = 0 } }
+tactic_sf_defense = { is_attacker = no active = no picture = tactic_sf_defense trigger = { always = no } base = { factor = 0 } }
+tactic_sf_fortify = { is_attacker = no active = no picture = tactic_sf_fortify trigger = { always = no } base = { factor = 0 } }
+tactic_sf_ambush = { is_attacker = no active = no picture = tactic_sf_ambush trigger = { always = no } base = { factor = 0 } }

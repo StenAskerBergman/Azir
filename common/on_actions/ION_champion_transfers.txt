@@ -1,0 +1,26 @@
+on_actions = {
+	# ROOT is the winner, FROM is annexed.
+	on_annex = {
+		effect = {
+			if = {
+				limit = { FROM = { ION_ct_holds_home_champion = yes } }
+				if = {
+					limit = { ION_pj_is_province = yes }
+					save_event_target_as = ION_ct_receiver
+					FROM = { ION_ct_transfer_home_champions = yes }
+				}
+				else = {
+					FROM = { ION_ct_shelter_home_champions = yes }
+				}
+			}
+		}
+	}
+
+	# ROOT is the attacking side, FROM the defending side.
+	on_war_relation_added = {
+		effect = {
+			ROOT = { ION_ct_return_champions_from_war = yes }
+			FROM = { ION_ct_return_champions_from_war = yes }
+		}
+	}
+}

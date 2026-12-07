@@ -121,7 +121,12 @@ def load_localization(root: Path) -> tuple[dict[str, list[tuple[Path, int]]], li
             errors.append(f"{relative}: English localization must be UTF-8 with BOM")
         text = raw.decode("utf-8-sig", errors="replace")
         first_content = next(
-            (line.strip() for line in text.splitlines() if line.strip()), ""
+            (
+                line.strip()
+                for line in text.splitlines()
+                if line.strip() and not line.lstrip().startswith("#")
+            ),
+            "",
         )
         if first_content != "l_english:":
             errors.append(f"{relative}: first content line must be 'l_english:'")
