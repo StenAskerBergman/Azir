@@ -13,18 +13,19 @@ from openpyxl.utils import get_column_letter
 states = json.load(open(sys.argv[1]))
 OUT = sys.argv[2]
 
-SHARED = ["Iron", "Timber", "Coal and Powder", "Chemtech", "Arcane Reagents", "Advanced Components"]
+SHARED = ["Iron", "Wood", "Stone", "Coal", "Oil", "Runes", "Advanced Components"]
 
 RESOURCES = [
     # key, name, kind, realm, what it is, why not too powerful, gear use, phase, source
-    ("steel", "Iron", "Shared (vanilla renamed)", "All", "Ore, iron and bronze", "Common metal", "Every army's base metal", 1, "-"),
-    ("rubber", "Timber", "Shared (vanilla renamed)", "All", "Hardwoods, shipwood, bowstaves", "Common", "Hafts, bows, ships, carts", 1, "-"),
-    ("coal", "Coal and Powder", "Shared (vanilla renamed)", "All", "Furnace coal and black powder", "Common", "Forges and firearms", 1, "-"),
-    ("oil", "Chemtech", "Shared (vanilla renamed)", "All", "Chemical fuel and alchemical feedstock", "Industrial, not magic", "Fuel; Zaun's raw material for Shimmer", 1, "-"),
-    ("aluminium", "Arcane Reagents", "Shared (vanilla renamed)", "All", "Herbs, inks, charged dusts", "Ordinary magic materials", "Enchanted and alchemical gear", 1, "-"),
-    ("advanced_components", "Advanced Components", "Shared (new, from OWB)", "All", "Precision parts, springs, lenses, gearing", "Manufactured, not magic", "Final tier for everyone; made in industrial hubs", 1, "OWB 'advanced'"),
-    ("tungsten", "Petricite", "Regional (repurposed key)", "Demacia (DEM, MRE)", "Petricite-grove wood mixed with ash and lime", "Dampens magic; grants none", "Armour and anti-mage gear", 1, "wiki Universe:Petricite"),
-    ("chromium", "Hexite Crystals", "Regional (repurposed key)", "Piltover (PLT); mined at the Crystal Scar (CRY)", "Volatile blue crystal that powers hextech (current canon)", "Refined crystal; the Hexcore is a project, not a resource", "Hextech gear; Hexcore tier costs extra", 1, "wiki Universe:Hextech; Crystal Scar"),
+    ("steel", "Iron", "Shared (base-mod name)", "All", "Ore, iron and bronze", "Common metal", "Every army's base metal", 1, "Runeterra base mod"),
+    ("tungsten", "Wood", "Shared (base-mod name)", "All", "Hardwoods, shipwood, bowstaves", "Common", "Hafts, bows, ships, carts", 1, "Runeterra base mod"),
+    ("rubber", "Stone", "Shared (base-mod name)", "All", "Quarried stone", "Common", "Fortifications and heavy equipment", 1, "Runeterra base mod"),
+    ("coal", "Coal", "Shared (base-mod name)", "All", "Furnace coal and black powder", "Common", "Forges and firearms", 1, "Runeterra base mod"),
+    ("oil", "Oil", "Shared (base-mod name)", "All", "Fuel and chemtech feedstock", "Industrial, not magic", "Fuel; Zaun's raw material for Shimmer", 1, "Runeterra base mod"),
+    ("aluminium", "Runes", "Shared (base-mod name)", "All", "Ordinary magical materials", "Shared base resource, not regional", "Enchanted gear", 1, "Runeterra base mod"),
+    ("advanced_components", "Advanced Components", "Shared (new, from OWB)", "All", "Precision parts, springs, lenses, gearing", "Manufactured, not magic", "Final tier; made in industrial hubs", 1, "OWB 'advanced'"),
+    ("petricite", "Petricite", "Regional (new)", "Demacia (DEM, MRE)", "Petricite-grove wood mixed with ash and lime", "Dampens magic; grants none", "Armour and anti-mage gear", 1, "wiki Universe:Petricite"),
+    ("chromium", "Hexite Crystals", "Regional (base-mod Hexite)", "Piltover (PLT); mined at the Crystal Scar (CRY)", "Volatile blue crystal that powers hextech (current canon)", "Refined crystal; the Hexcore is a project, not a resource", "Hextech gear; Hexcore tier costs extra", 1, "wiki Universe:Hextech; Crystal Scar"),
     ("azirite", "Azirite (blood glass)", "Regional (new)", "Shurima (SHU, NAZ, NAS, GWS, GES, GSD; nomads at low tiers) and Xerath (XER)", "Red, sharp glass from Tereshni's foundries (state 101); smaller deposit at Nerimazeth (139)", "Glasswork craft good", "Shurima blades and Ascended arms; Xerath arcane constructs", 1, "wiki Universe:Tereshni"),
     ("whipwillow", "Whipwillow (living wood)", "Regional (new)", "Ionian provinces (ION, BHL, SXN, HJO, ZHY; NIO when Ionian)", "Living wood shaped by woodweavers", "Shaped wood, not a spirit", "Shared Ionian line; pooled by the Compact", 1, "wiki Universe:Ionia"),
     ("shimmer", "Shimmer", "Regional (new, manufactured)", "Zaun / Undercity (ZAU)", "Corrosive chemtech by-product", "Dangerous; costs its maker stability", "Shimmer tier gear; made from Chemtech", 1, "Fandom / wiki Piltover"),
@@ -36,20 +37,20 @@ RESOURCES = [
 
 REALMS = [
     # realm, tags, material, mix vs generic Iron-heavy recipe, company, special tier, phase
-    ("Ionian provinces", "ION BHL SXN HJO ZHY NIO*", "Whipwillow", "Timber + Arcane Reagents + Whipwillow; Iron at most 1", "Shared provincial workshop: -15% resource need, -10% capacity", "Ionian Compact: +1 Timber and +1 Arcane per other member (cap +6); shared tech group", 1),
-    ("Shurima", "SHU NAZ NAS GWS GES GSD", "Azirite", "Iron + Arcane Reagents + Azirite; Timber almost absent", "Sun-forges: steadier efficiency", "SHU only: Ascended arms after the Sun Disc", 1),
+    ("Ionian provinces", "ION BHL SXN HJO ZHY NIO*", "Whipwillow", "Wood + Runes + Whipwillow; Iron at most 1", "Shared provincial workshop: -15% resource need, -10% capacity", "Ionian Compact: +1 Wood and +1 Arcane per other member (cap +6); shared tech group", 1),
+    ("Shurima", "SHU NAZ NAS GWS GES GSD", "Azirite", "Iron + Runes + Azirite; Wood almost absent", "Sun-forges: steadier efficiency", "SHU only: Ascended arms after the Sun Disc", 1),
     ("Shuriman nomads", "SHK JGL RAI WRL", "Azirite (low tiers)", "Shurima mix at lower cost", "Caravan smiths: -10% production cost", "-", 1),
     ("Piltover", "PLT", "Hexite Crystals", "Iron + Hexite Crystals + Advanced Components", "Hextech licensers: +reliability", "Hexcore (Twin Cities Tier 3)", 1),
-    ("Zaun / Undercity", "ZAU", "Shimmer", "Chemtech + Iron + Shimmer; little Timber", "Chem-barons: +capacity, -reliability", "Shimmer (Twin Cities Tier 2-3)", 1),
+    ("Zaun / Undercity", "ZAU", "Shimmer", "Oil + Iron + Shimmer; little Wood", "Chem-barons: +capacity, -reliability", "Shimmer (Twin Cities Tier 2-3)", 1),
     ("Demacia", "DEM MRE", "Petricite", "Iron + Petricite", "Royal armouries", "Petricite anti-mage line", 1),
-    ("Xerath's Arcane Order", "XER", "Azirite (contested with Shurima)", "Arcane Reagents + Azirite; almost no Iron or Timber", "-", "Arcane constructs", 2),
-    ("Ixtal", "IXT", "Earthdrawn Metal", "Timber + Arcane Reagents + Earthdrawn Metal; never Chemtech", "Elemental Engineering Company (decided 26 Nov)", "Inside the IXT signature packet", 2),
+    ("Xerath's Arcane Order", "XER", "Azirite (contested with Shurima)", "Runes + Azirite; almost no Iron or Wood", "-", "Arcane constructs", 2),
+    ("Ixtal", "IXT", "Earthdrawn Metal", "Wood + Runes + Earthdrawn Metal; never Oil", "Elemental Engineering Company (decided 26 Nov)", "Inside the IXT signature packet", 2),
     ("Avarosa", "AVA", "Tusk and Hide", "Balanced Iron + Tusk and Hide", "Hearth smiths: +efficiency", "-", 2),
     ("Winter's Claw", "WIN", "Tusk and Hide", "Heavy Tusk and Hide, light Iron", "Raid salvage: -15% cost, -reliability", "-", 2),
     ("Ursine", "URS", "Tusk and Hide", "Most Tusk and Hide, least Iron", "-", "Beast lines", 2),
     ("Frostguard", "FRO", "Tusk and Hide", "Freljord base", "Fortress quarries: fortification and artillery", "No True Ice", 2),
-    ("Targon", "TAR", "Targonite", "Iron + Targonite + Timber (lowlands)", "Rakkor armourers", "Lunari moonsilver elite (extra Targonite)", 2),
-    ("Bilgewater", "BLG", "Serpent Oil", "Iron + Timber + Coal and Powder + Serpent Oil", "Salvage yards: -10% cost", "Powder-heavy artillery and demolitions", 2),
+    ("Targon", "TAR", "Targonite", "Iron + Targonite + Wood (lowlands)", "Rakkor armourers", "Lunari moonsilver elite (extra Targonite)", 2),
+    ("Bilgewater", "BLG", "Serpent Oil", "Iron + Wood + Coal + Serpent Oil", "Salvage yards: -10% cost", "Powder-heavy artillery and demolitions", 2),
     ("Aurma", "AUR", "Serpent Oil or Aurman leather", "Bilgewater maritime mix", "Shared with Bilgewater", "Needs author OK: AUR closed", 3),
 ]
 GROUP = {}
@@ -62,45 +63,45 @@ CLIMATES = [
     ("Polar / tundra", "mean temp <= 0 C or snow+blizzard >= 0.30",
      "Siberia, Arctic Canada, Greenland, Svalbard, Lapland",
      "Furs and hides; walrus and mammoth ivory (Siberian ivory trade); whale and seal oil; fish; reindeer; iron and nickel (Norilsk); coal (Svalbard); diamonds (Yakutia); gold (Klondike, Kolyma)",
-     {"Iron": 3, "Timber": 1, "Coal and Powder": 2, "Chemtech": 1, "Arcane Reagents": 0, "Advanced Components": 0},
-     "Tusk and Hide", "Seal and whale oil count as Chemtech-grade fuel at low output. Little manufacturing."),
+     {"Iron": 3, "Stone": 1, "Wood": 1, "Coal": 2, "Oil": 1, "Runes": 0, "Advanced Components": 0},
+     "Tusk and Hide", "Seal and whale oil count as oil-grade fuel at low output. Little manufacturing."),
     ("Boreal / cold", "mean temp < 8 C or snow+blizzard >= 0.12",
      "Scandinavia, Finland, Russian taiga, Canadian Shield",
      "Conifer timber, furs, iron ore (Kiruna), copper, peat, coal, fish",
-     {"Iron": 2, "Timber": 3, "Coal and Powder": 2, "Chemtech": 0, "Arcane Reagents": 1, "Advanced Components": 0},
+     {"Iron": 2, "Stone": 1, "Wood": 3, "Coal": 2, "Oil": 0, "Runes": 1, "Advanced Components": 0},
      "Tusk and Hide (fringe)", "No current state is classed boreal; kept for map edits."),
     ("Hot arid", "sandstorm >= 0.05, or rain < 0.15 and mean temp >= 18 C",
      "Sahara, Arabia, Atacama, Mesopotamia, Egypt",
      "Crude oil and gas (Persian Gulf); copper (Timna, Atacama); gold (Nubia); salt and natron; silica sand for glass (Egyptian and Phoenician glassmaking); nitrates/saltpetre for gunpowder (Atacama); phosphate; gypsum; lithium (salt flats)",
-     {"Iron": 2, "Timber": 0, "Coal and Powder": 2, "Chemtech": 3, "Arcane Reagents": 2, "Advanced Components": 0},
+     {"Iron": 2, "Stone": 2, "Wood": 0, "Coal": 2, "Oil": 3, "Runes": 2, "Advanced Components": 0},
      "Azirite", "Desert glassmaking on Earth is the direct analogue for Azirite. Nitrates give powder without coal."),
     ("Tropical humid", "mean temp >= 22 C and rain >= 0.30",
      "Amazon, Congo, Southeast Asia, Caribbean",
      "Hardwoods (teak, mahogany); natural rubber; palm oil; spices, cacao; medicinal plants (quinine); bauxite from laterite soil; tin (Malaya); gold and gemstones; guano and saltpetre on islands; fish, pearls",
-     {"Iron": 1, "Timber": 3, "Coal and Powder": 1, "Chemtech": 1, "Arcane Reagents": 3, "Advanced Components": 0},
+     {"Iron": 1, "Stone": 1, "Wood": 3, "Coal": 1, "Oil": 1, "Runes": 3, "Advanced Components": 0},
      "Earthdrawn Metal, Serpent Oil", "Laterite metals suit Ixtal's earth-drawn metal; tropical seas and guano islands suit Bilgewater's serpent oil and powder."),
     ("Warm temperate", "mean temp >= 18 C (not arid or tropical)",
      "Mediterranean, California, central Chile",
      "Olive oil, wine; marble; salt; sulphur (Sicily) for powder; mercury (Almaden); copper (Cyprus); silver; cork",
-     {"Iron": 2, "Timber": 1, "Coal and Powder": 2, "Chemtech": 1, "Arcane Reagents": 2, "Advanced Components": 1},
+     {"Iron": 2, "Stone": 2, "Wood": 1, "Coal": 2, "Oil": 1, "Runes": 2, "Advanced Components": 1},
      "-", "Only the Shadow Isles are classed here; their output is a separate design (Black Mist)."),
     ("Cool temperate", "everything else",
      "Western and central Europe, New England, Japan and Korea, the Alps' foothills",
      "Iron ore and coal (Ruhr, Wales, Lorraine); oak timber; limestone and lime; tin and copper (Cornwall); salt; clay; grain and wool",
-     {"Iron": 3, "Timber": 2, "Coal and Powder": 3, "Chemtech": 1, "Arcane Reagents": 1, "Advanced Components": 1},
+     {"Iron": 3, "Stone": 2, "Wood": 2, "Coal": 3, "Oil": 1, "Runes": 1, "Advanced Components": 1},
      "Petricite, Whipwillow, Targonite, Hexite Crystals, Shimmer", "Lime and forest is exactly petricite's recipe; Japan-like forested islands suit Ionia's whipwillow."),
 ]
 CLIMATE_W = {c[0]: c[4] for c in CLIMATES}
 
 TERRAIN = [
     ("plains", "Grain, horses, cattle, leather; few minerals", {}, "Farmland: lower total output, no bonus"),
-    ("hills", "Ore veins, quarries, pasture, wool", {"Iron": 1, "Coal and Powder": 1}, "Most ore and coal"),
-    ("mountain", "Copper, silver, gold (Andes, Potosi); salt mines (Hallstatt); gemstones (Kashmir); stone; yak and llama wool", {"Iron": 1, "Arcane Reagents": 1, "Timber": -1}, "Rare minerals; Targonite's home"),
-    ("forest", "Timber, game furs, resin, herbs", {"Timber": 1, "Arcane Reagents": 1}, "Wood and herbs"),
-    ("jungle", "Hardwoods, rubber, medicinal plants; poor soil for mining", {"Timber": 1, "Arcane Reagents": 1, "Iron": -1}, "Richest timber and reagents"),
-    ("desert", "Oil, nitrates, salt, glass sand", {"Chemtech": 1, "Timber": -1}, "Fuel and powder; no wood"),
-    ("marsh", "Peat (fuel), bog iron (medieval Europe's major iron source), reeds, marsh gas", {"Coal and Powder": 1, "Iron": 1, "Chemtech": 1}, "Bog iron and peat"),
-    ("urban", "Workshops and factories", {"Advanced Components": 3, "Timber": -1, "Iron": -1}, "Where Advanced Components are made"),
+    ("hills", "Ore veins, quarries, pasture, wool", {"Iron": 1, "Coal": 1, "Stone": 1}, "Most ore, coal and quarries"),
+    ("mountain", "Copper, silver, gold (Andes, Potosi); salt mines (Hallstatt); gemstones (Kashmir); stone; yak and llama wool", {"Iron": 1, "Stone": 2, "Runes": 1, "Wood": -1}, "Rare minerals; Targonite's home"),
+    ("forest", "Wood, game furs, resin, herbs", {"Wood": 1, "Runes": 1}, "Wood and herbs"),
+    ("jungle", "Hardwoods, rubber, medicinal plants; poor soil for mining", {"Wood": 1, "Runes": 1, "Iron": -1}, "Richest timber and reagents"),
+    ("desert", "Oil, nitrates, salt, glass sand", {"Oil": 1, "Wood": -1}, "Fuel and powder; no wood"),
+    ("marsh", "Peat (fuel), bog iron (medieval Europe's major iron source), reeds, marsh gas", {"Coal": 1, "Iron": 1, "Oil": 1}, "Bog iron and peat"),
+    ("urban", "Workshops and factories", {"Advanced Components": 3, "Wood": -1, "Iron": -1}, "Where Advanced Components are made"),
 ]
 TERRAIN_A = {t[0]: t[2] for t in TERRAIN}
 

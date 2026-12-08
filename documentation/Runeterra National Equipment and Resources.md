@@ -13,11 +13,11 @@ Checked against vanilla HOI4 1.20 files and `documentation/*_documentation.md`:
 
 ## Resource names
 
-Superseded by [Runeterra Regional Resources](Runeterra%20Regional%20Resources.md) (8 December 2026). That design keeps five renamed vanilla resources plus Advanced Components for everyone, and gives each realm one material from its own lore. The realm mixes in the table below still describe the identity; their materials follow the new doc.
+Superseded by [Runeterra Regional Resources](Runeterra%20Regional%20Resources.md) (8 December 2026). That design keeps the base mod's seven resources (Iron, Wood, Stone, Coal, Oil, Runes, Hexite) plus Advanced Components for everyone, and gives each realm one material from its own lore. The realm mixes in the table below still describe the identity; their materials follow the new doc.
 
 ## Balance rule
 
-A national version keeps the generic tier's stats and its total resource units. Only the mix changes. Example: generic `ballistic_equipment_2` costs Iron 3 and Timber 1, four units. A national version also costs four units, in the realm's own materials.
+A national version keeps the generic tier's stats and its total resource units. Only the mix changes. Example: generic `ballistic_equipment_2` costs Iron 3 and Wood 1, four units. A national version also costs four units, in the realm's own materials.
 
 Stat changes belong to companies and to the gated special tiers below, not to the base versions.
 
@@ -27,20 +27,20 @@ Tags use `original_tag`, as the Ixtal and Twin Cities packets already do, so rel
 
 | Realm | Tags | Gear identity | Mix instead of the generic Iron-heavy recipe | Company | Special tier |
 | --- | --- | --- | --- | --- | --- |
-| **Ionian provinces** | ION, BHL, SXN, HJO, ZHY; NIO once it leaves Noxian administration | Spirit-crafted, hand-made | Timber and Arcane Reagents, at most 1 Iron | Shared provincial workshop: −15% resource need, −10% production capacity | The Ionian Compact (below) |
-| **Shurima** | SHU, NAZ, NAS, GWS, GES, GSD | Sun-forged desert bronze | Iron and Arcane Reagents; Timber almost absent | Sun-forges: steadier production efficiency | **SHU only:** Ascended arms after the Sun Disc is restored; more Arcane Reagents and Crystals, top stats |
+| **Ionian provinces** | ION, BHL, SXN, HJO, ZHY; NIO once it leaves Noxian administration | Spirit-crafted, hand-made | Wood and Runes, at most 1 Iron | Shared provincial workshop: −15% resource need, −10% production capacity | The Ionian Compact (below) |
+| **Shurima** | SHU, NAZ, NAS, GWS, GES, GSD | Sun-forged desert bronze | Iron and Runes; Wood almost absent | Sun-forges: steadier production efficiency | **SHU only:** Ascended arms after the Sun Disc is restored; more Runes and Crystals, top stats |
 | **Shuriman nomads** | SHK, JGL, RAI, WRL | Scavenged and caravan-traded | Shurima's mix at lower cost | Caravan smiths: −10% production cost | None |
-| **Xerath's Arcane Order** | XER | Arcane constructs, not forged steel | Arcane Reagents and Azirite, contested with Azir; almost no Iron or Timber | None, because the Order's identity is the material | Arcane constructs on the existing `support_robot_equipment` line |
-| **Ixtal** | IXT | Elemental engineering | Timber, Arcane Reagents and Crystals; never Chemtech | The Elemental Engineering Company already decided on 26 November | Belongs inside `IXT Signature Research Packet.md`, not a second system |
-| **Freljord base** | AVA, WIN, URS, FRO | Cold-hardened tribal gear | Iron and Timber | One per tribe, below | None |
+| **Xerath's Arcane Order** | XER | Arcane constructs, not forged steel | Runes and Azirite, contested with Azir; almost no Iron or Wood | None, because the Order's identity is the material | Arcane constructs on the existing `support_robot_equipment` line |
+| **Ixtal** | IXT | Elemental engineering | Wood, Runes and Earthdrawn Metal; never Oil | The Elemental Engineering Company already decided on 26 November | Belongs inside `IXT Signature Research Packet.md`, not a second system |
+| **Freljord base** | AVA, WIN, URS, FRO | Cold-hardened tribal gear | Iron and Wood | One per tribe, below | None |
 | **Avarosa** | AVA | Organised tribal muster | Freljord base | Hearth smiths: better production efficiency | None |
 | **Winter's Claw** | WIN | Raiders | Mostly Iron, light | Raid salvage: −15% production cost, −reliability | None |
-| **Ursine** | URS | Few smiths; strength over steel | Timber-heavy, little Iron | None | Leans on the existing beast and creature lines |
+| **Ursine** | URS | Few smiths; strength over steel | Wood-heavy, little Iron | None | Leans on the existing beast and creature lines |
 | **Frostguard** | FRO | True Ice | Freljord base; elite gear swaps Iron for Crystals | Ice-sworn artisans | True Ice arms, behind the planned focus *Account for the True Ice* |
-| **Targon** | TAR | Mountain warriors | Iron and Crystals (Mountain Gemstones), Timber for the lowlands | Rakkor armourers | Star-touched elite gear after Targon's Aspect milestones |
-| **Bilgewater** | BLG | Salvage, shipwood and powder | Iron, Timber and Coal and Powder; Chemtech only by import | Salvage yards: −10% production cost | Powder-heavy artillery and demolitions |
+| **Targon** | TAR | Mountain warriors | Iron and Targonite, Wood for the lowlands | Rakkor armourers | Star-touched elite gear after Targon's Aspect milestones |
+| **Bilgewater** | BLG | Salvage, shipwood and powder | Iron, Wood and Coal; Oil only by import | Salvage yards: −10% production cost | Powder-heavy artillery and demolitions |
 | **Aurma** | AUR | Maritime raiders | Joins the Bilgewater maritime group | Shared with Bilgewater | **Needs your OK:** AUR is marked closed in the Completion Map |
-| **Zaun / Undercity** | ZAU; no separate Undercity tag exists | Chemtech | Chemtech and Iron, little Timber | Chem-barons: higher production capacity, lower reliability | **Shimmer:** the Twin Cities Tier 2–3 plan; Shimmer gear costs extra Chemtech and Coal and Powder |
+| **Zaun / Undercity** | ZAU; no separate Undercity tag exists | Chemtech | Oil and Iron, little Wood | Chem-barons: higher production capacity, lower reliability | **Shimmer:** the Twin Cities Tier 2–3 plan; Shimmer gear costs extra Chemtech and Coal |
 | **Piltover** | PLT | Hextech | Iron and Hexite Crystals | Hextech licensers: higher reliability | **Hexcore:** the Twin Cities Tier 3 milestone; Hexcore gear costs extra Hexite Crystals |
 
 Same pattern, if wanted later:
@@ -55,7 +55,7 @@ Zaun and Piltover already have national lines (`azir_zau_carbine_equipment`, `az
 Ionia's provinces are many small countries with little heavy industry, recovering from the Noxian occupation. Individually none can feed a modern army. Three parts, all shared:
 
 1. **One Ionian line for every province.** The flag `azir_gear_ionian`, set from `original_tag`, gives each province the same spirit-crafted versions. NIO uses the Noxian line until it leaves Noxian administration. It then switches, never holding both.
-2. **The Ionian Compact pools materials.** Each member gets a dynamic modifier: +1 Timber and +1 Arcane Reagents per other member, capped at +6 each. It is recalculated when a province joins, leaves, or is occupied. Two provinces alone gain little; the whole Compact can equip a real army. Leaving costs every remaining member. NIO's existing decision *Propose an Ionian Compact* is the natural entry point.
+2. **The Ionian Compact pools materials.** Each member gets a dynamic modifier: +1 Wood and +1 Runes per other member, capped at +6 each. It is recalculated when a province joins, leaves, or is occupied. Two provinces alone gain little; the whole Compact can equip a real army. Leaving costs every remaining member. NIO's existing decision *Propose an Ionian Compact* is the natural entry point.
 3. **Shared research.** Compact members join one tech-sharing group (`add_to_tech_sharing_group = azir_ionian_compact`). A small province that falls behind on research is not locked out of its own gear.
 
 The shared workshop company trades production capacity for material efficiency, so Ionia stays an artisan economy rather than an industrial one.
