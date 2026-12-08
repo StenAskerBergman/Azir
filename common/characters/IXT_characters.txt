@@ -77,6 +77,7 @@ characters = {
 
 	IXT_aliay_qunlan = {
 		name = IXT_aliay_qunlan_name
+		gender = male
 		portraits = {
 			civilian = { small = "GFX_portrait_ixt_aliay_qunlan_small" }
 		}
@@ -84,6 +85,14 @@ characters = {
 			slot = political_advisor
 			idea_token = IXT_aliay_qunlan
 			allowed = { original_tag = IXT }
+			# Runeterra Prime: Aliay is a Semchul initiate under Mivasim until the
+			# Vidalion inducts him (The Axiomata, about 997 AN).
+			visible = {
+				OR = {
+					has_country_flag = IXT_aliay_inducted
+					date > 997.1.1
+				}
+			}
 			available = {
 				NOT = { has_country_flag = IXT_isolation_reasserted }
 			}

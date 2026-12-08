@@ -3,6 +3,7 @@ IXT_enforce_crackdown = {
     add_political_power = -25
     add_stability = -0.06
     add_ideas = IXT_restricted_council
+    IXT_trust_loss_large = yes
     IXT_close_inner_routes_effect = yes
     set_temp_variable = { IXT_vigilance_delta = -10 }
     IXT_change_vigilance = yes
@@ -64,6 +65,19 @@ IXT_withdraw_qiyana = {
         limit = { has_active_mission = IXT_final_hearing }
         remove_mission = IXT_final_hearing
     }
+    # A withdrawn challenge no longer undermines Skarner (Vibrational Paranoia extension).
+    if = {
+        limit = { has_country_flag = IXT_authority_challenged }
+        clr_country_flag = IXT_authority_challenged
+        if = {
+            limit = {
+                has_country_leader_with_trait = IXT_skarner_authority_undermined
+                NOT = { has_country_flag = IXT_undermined_by_conspiracy }
+            }
+            set_temp_variable = { IXT_target_paranoia_stage = 1 }
+            IXT_set_skarner_paranoia_stage = yes
+        }
+    }
 }
 
 IXT_close_final_hearing = {
@@ -99,5 +113,6 @@ IXT_accept_accord = {
         clr_country_flag = IXT_gate_closed
         add_ideas = IXT_yun_tal_settlement
         add_stability = 0.04
+        IXT_trust_gain_large = yes
     }
 }

@@ -1,0 +1,80 @@
+NOX_trifarix_category = {
+
+	NOX_demonstrate_our_might = {
+		icon = generic_army_support
+		allowed = { original_tag = NOX }
+		visible = { NOX_trifarix_mechanic_active = yes }
+		available = { check_variable = { NOX_trifarix_might < 100 } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 90
+		complete_effect = {
+			NOX_trifarix_gain_might_10 = yes
+		}
+		ai_will_do = {
+			factor = 1
+			# keep a political power reserve
+			modifier = { factor = 0.25 has_political_power < 100 }
+			# below tier II
+			modifier = { factor = 2 check_variable = { NOX_trifarix_might < 40 } }
+			# weakest principle first
+			modifier = { factor = 3 check_variable = { NOX_trifarix_might < NOX_trifarix_vision } check_variable = { NOX_trifarix_might < NOX_trifarix_guile } }
+			# decaying right now
+			modifier = { factor = 2 NOT = { has_country_flag = NOX_trifarix_might_invested } }
+			# specialisation follows the situation
+			modifier = { factor = 1.5 has_war = yes }
+		}
+	}
+
+	NOX_cultivate_our_vision = {
+		icon = generic_political_discourse
+		allowed = { original_tag = NOX }
+		visible = { NOX_trifarix_mechanic_active = yes }
+		available = { check_variable = { NOX_trifarix_vision < 100 } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 90
+		complete_effect = {
+			NOX_trifarix_gain_vision_10 = yes
+		}
+		ai_will_do = {
+			factor = 1
+			# keep a political power reserve
+			modifier = { factor = 0.25 has_political_power < 100 }
+			# below tier II
+			modifier = { factor = 2 check_variable = { NOX_trifarix_vision < 40 } }
+			# weakest principle first
+			modifier = { factor = 3 check_variable = { NOX_trifarix_vision < NOX_trifarix_might } check_variable = { NOX_trifarix_vision < NOX_trifarix_guile } }
+			# decaying right now
+			modifier = { factor = 2 NOT = { has_country_flag = NOX_trifarix_vision_invested } }
+			# specialisation follows the situation
+			modifier = { factor = 1.5 has_war = no }
+		}
+	}
+
+	NOX_exercise_our_guile = {
+		icon = generic_operation
+		allowed = { original_tag = NOX }
+		visible = { NOX_trifarix_mechanic_active = yes }
+		available = { check_variable = { NOX_trifarix_guile < 100 } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 90
+		complete_effect = {
+			NOX_trifarix_gain_guile_10 = yes
+		}
+		ai_will_do = {
+			factor = 1
+			# keep a political power reserve
+			modifier = { factor = 0.25 has_political_power < 100 }
+			# below tier II
+			modifier = { factor = 2 check_variable = { NOX_trifarix_guile < 40 } }
+			# weakest principle first
+			modifier = { factor = 3 check_variable = { NOX_trifarix_guile < NOX_trifarix_might } check_variable = { NOX_trifarix_guile < NOX_trifarix_vision } }
+			# decaying right now
+			modifier = { factor = 2 NOT = { has_country_flag = NOX_trifarix_guile_invested } }
+			# specialisation follows the situation
+			modifier = { factor = 1.5 has_intelligence_agency = yes }
+		}
+	}
+}

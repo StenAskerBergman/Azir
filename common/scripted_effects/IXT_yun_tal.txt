@@ -3,6 +3,10 @@
 #################################################################
 
 # Legacy delta caller compatibility (Piltover / Zaun / Tikras / Focuses)
+# Central change effect. Set temp IXT_vigilance_delta first; the tooltip shows the
+# signed change so focus, decision and event tooltips state it before selection.
+# After the meter is resolved (Shared Watch, oversight, doctrine or Qiyana), legacy
+# callers no longer move a hidden value.
 IXT_change_vigilance = {
 	if = {
 		limit = {
@@ -10,7 +14,9 @@ IXT_change_vigilance = {
 				has_country_flag = IXT_paranoia_system_active_flag
 				IXT_yun_tal_active = yes
 			}
+			NOT = { has_country_flag = IXT_paranoia_resolved }
 		}
+		custom_effect_tooltip = IXT_change_vigilance_tt
 		add_to_variable = { IXT_paranoia = IXT_vigilance_delta }
 		IXT_paranoia_clamp_and_update_ui_effect = yes
 	}
@@ -314,6 +320,7 @@ IXT_initiate_paranoia_effect = {
 	if = {
 		limit = { NOT = { has_country_flag = IXT_paranoia_system_active_flag } }
 		set_country_flag = IXT_paranoia_system_active_flag
+		clr_country_flag = IXT_paranoia_resolved
 		set_country_flag = IXT_paranoia_modifier_active_flag
 		clr_country_flag = IXT_last_purge_flag
 		set_country_flag = IXT_last_purge_flag
@@ -351,6 +358,9 @@ IXT_initiate_paranoia_effect = {
 
 IXT_remove_paranoia_effect = {
 	custom_effect_tooltip = IXT_remove_paranoia_system_tt
+	set_country_flag = IXT_paranoia_resolved
+	clr_country_flag = IXT_ultimatum_spent
+	clr_country_flag = IXT_undermined_by_conspiracy
 	clr_country_flag = IXT_paranoia_system_active_flag
 	clr_country_flag = IXT_paranoia_modifier_active_flag
 	clr_country_flag = IXT_vigilance_active
@@ -425,6 +435,15 @@ IXT_paranoia_increase_purge_counter_regular = {
 IXT_paranoia_increase_purge_counter_great = {
 	add_to_variable = { IXT_great_purge_counter = 1 }
 	add_to_variable = { IXT_total_purge_counter = 1 }
+	# Stage 2: a second great purge hardens Skarner's suspicion.
+	if = {
+		limit = {
+			check_variable = { IXT_great_purge_counter > 1 }
+			has_country_leader_with_trait = IXT_skarner_vibrational_paranoia
+		}
+		set_temp_variable = { IXT_target_paranoia_stage = 2 }
+		IXT_set_skarner_paranoia_stage = yes
+	}
 }
 
 IXT_reset_purge_cooldown_flag = {
@@ -562,6 +581,26 @@ IXT_sync_army_support_pct = {
 	round_variable = IXT_qiyana_army_support_pct
 	set_variable = { IXT_skarner_army_support_pct = 100 }
 	subtract_from_variable = { IXT_skarner_army_support_pct = IXT_qiyana_army_support_pct }
+	# Stage 3: when half the Elemental Host leans to Qiyana, Skarner's authority is undermined.
+	if = {
+		limit = {
+			IXT_is_qiyana_opposition = yes
+			check_variable = { IXT_qiyana_army_support > 0.49 }
+			NOT = { has_country_leader_with_trait = IXT_skarner_authority_undermined }
+		}
+		set_country_flag = IXT_undermined_by_conspiracy
+		set_temp_variable = { IXT_target_paranoia_stage = 3 }
+		IXT_set_skarner_paranoia_stage = yes
+	}
+	else_if = {
+		limit = {
+			has_country_flag = IXT_undermined_by_conspiracy
+			check_variable = { IXT_qiyana_army_support < 0.40 }
+		}
+		clr_country_flag = IXT_undermined_by_conspiracy
+		set_temp_variable = { IXT_target_paranoia_stage = 1 }
+		IXT_set_skarner_paranoia_stage = yes
+	}
 }
 
 IXT_increase_qiyana_army_support_small = {

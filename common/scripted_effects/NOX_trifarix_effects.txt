@@ -1,0 +1,536 @@
+# Noxus - Trifarix progression system.
+# HOI4 scripted effects take no parameters, so callers pass the amount in the temp variable
+# NOX_trifarix_delta and call NOX_trifarix_apply_<principle>. The wrapper effects at the end
+# (NOX_trifarix_gain_might_10 etc.) do that and show a readable tooltip.
+# Scores: NOX_trifarix_might / _vision / _guile, 0-100, persistent country variables.
+# Recent investment: timed country flags NOX_trifarix_<principle>_invested (180 days).
+
+# Safe to call any number of times; never resets existing scores (older saves included).
+NOX_trifarix_initialize = {
+	if = {
+		limit = { tag = NOX NOT = { has_country_flag = NOX_trifarix_initialized } }
+		set_country_flag = NOX_trifarix_initialized
+		if = { limit = { NOT = { has_variable = NOX_trifarix_might } } set_variable = { NOX_trifarix_might = 25 } }
+		set_country_flag = { flag = NOX_trifarix_might_invested days = 180 }
+		if = { limit = { NOT = { has_variable = NOX_trifarix_vision } } set_variable = { NOX_trifarix_vision = 25 } }
+		set_country_flag = { flag = NOX_trifarix_vision_invested days = 180 }
+		if = { limit = { NOT = { has_variable = NOX_trifarix_guile } } set_variable = { NOX_trifarix_guile = 25 } }
+		set_country_flag = { flag = NOX_trifarix_guile_invested days = 180 }
+		NOX_trifarix_check_council = yes
+		NOX_trifarix_refresh = yes
+	}
+}
+
+NOX_trifarix_refresh = {
+	NOX_trifarix_refresh_might = yes
+	NOX_trifarix_refresh_vision = yes
+	NOX_trifarix_refresh_guile = yes
+	NOX_trifarix_refresh_balance = yes
+}
+
+# Input: temp variable NOX_trifarix_delta (positive or negative).
+NOX_trifarix_apply_might = {
+	if = {
+		limit = { NOX_trifarix_mechanic_active = yes }
+		add_to_variable = { NOX_trifarix_might = NOX_trifarix_delta }
+		clamp_variable = { var = NOX_trifarix_might min = 0 max = 100 }
+		if = {
+			limit = { check_variable = { NOX_trifarix_delta > 0 } }
+			set_country_flag = { flag = NOX_trifarix_might_invested days = 180 }
+		}
+		NOX_trifarix_refresh = yes
+	}
+}
+
+NOX_trifarix_refresh_might = {
+	if = {
+		limit = { check_variable = { var = NOX_trifarix_might value = 90 compare = greater_than_or_equals } }
+		if = {
+			limit = { NOT = { has_idea = NOX_the_invincible_hand } }
+			if = { limit = { has_idea = NOX_principle_of_might } swap_ideas = { remove_idea = NOX_principle_of_might add_idea = NOX_the_invincible_hand } }
+			else_if = { limit = { has_idea = NOX_unyielding_might } swap_ideas = { remove_idea = NOX_unyielding_might add_idea = NOX_the_invincible_hand } }
+			else_if = { limit = { has_idea = NOX_overwhelming_might } swap_ideas = { remove_idea = NOX_overwhelming_might add_idea = NOX_the_invincible_hand } }
+			else = { add_ideas = NOX_the_invincible_hand }
+		}
+		# safety: never more than one idea of this group
+		if = { limit = { has_idea = NOX_principle_of_might } remove_ideas = NOX_principle_of_might }
+		if = { limit = { has_idea = NOX_unyielding_might } remove_ideas = NOX_unyielding_might }
+		if = { limit = { has_idea = NOX_overwhelming_might } remove_ideas = NOX_overwhelming_might }
+	}
+	else_if = {
+		limit = { check_variable = { var = NOX_trifarix_might value = 65 compare = greater_than_or_equals } }
+		if = {
+			limit = { NOT = { has_idea = NOX_overwhelming_might } }
+			if = { limit = { has_idea = NOX_principle_of_might } swap_ideas = { remove_idea = NOX_principle_of_might add_idea = NOX_overwhelming_might } }
+			else_if = { limit = { has_idea = NOX_unyielding_might } swap_ideas = { remove_idea = NOX_unyielding_might add_idea = NOX_overwhelming_might } }
+			else_if = { limit = { has_idea = NOX_the_invincible_hand } swap_ideas = { remove_idea = NOX_the_invincible_hand add_idea = NOX_overwhelming_might } }
+			else = { add_ideas = NOX_overwhelming_might }
+		}
+		# safety: never more than one idea of this group
+		if = { limit = { has_idea = NOX_principle_of_might } remove_ideas = NOX_principle_of_might }
+		if = { limit = { has_idea = NOX_unyielding_might } remove_ideas = NOX_unyielding_might }
+		if = { limit = { has_idea = NOX_the_invincible_hand } remove_ideas = NOX_the_invincible_hand }
+	}
+	else_if = {
+		limit = { check_variable = { var = NOX_trifarix_might value = 40 compare = greater_than_or_equals } }
+		if = {
+			limit = { NOT = { has_idea = NOX_unyielding_might } }
+			if = { limit = { has_idea = NOX_principle_of_might } swap_ideas = { remove_idea = NOX_principle_of_might add_idea = NOX_unyielding_might } }
+			else_if = { limit = { has_idea = NOX_overwhelming_might } swap_ideas = { remove_idea = NOX_overwhelming_might add_idea = NOX_unyielding_might } }
+			else_if = { limit = { has_idea = NOX_the_invincible_hand } swap_ideas = { remove_idea = NOX_the_invincible_hand add_idea = NOX_unyielding_might } }
+			else = { add_ideas = NOX_unyielding_might }
+		}
+		# safety: never more than one idea of this group
+		if = { limit = { has_idea = NOX_principle_of_might } remove_ideas = NOX_principle_of_might }
+		if = { limit = { has_idea = NOX_overwhelming_might } remove_ideas = NOX_overwhelming_might }
+		if = { limit = { has_idea = NOX_the_invincible_hand } remove_ideas = NOX_the_invincible_hand }
+	}
+	else = {
+		if = {
+			limit = { NOT = { has_idea = NOX_principle_of_might } }
+			if = { limit = { has_idea = NOX_unyielding_might } swap_ideas = { remove_idea = NOX_unyielding_might add_idea = NOX_principle_of_might } }
+			else_if = { limit = { has_idea = NOX_overwhelming_might } swap_ideas = { remove_idea = NOX_overwhelming_might add_idea = NOX_principle_of_might } }
+			else_if = { limit = { has_idea = NOX_the_invincible_hand } swap_ideas = { remove_idea = NOX_the_invincible_hand add_idea = NOX_principle_of_might } }
+			else = { add_ideas = NOX_principle_of_might }
+		}
+		# safety: never more than one idea of this group
+		if = { limit = { has_idea = NOX_unyielding_might } remove_ideas = NOX_unyielding_might }
+		if = { limit = { has_idea = NOX_overwhelming_might } remove_ideas = NOX_overwhelming_might }
+		if = { limit = { has_idea = NOX_the_invincible_hand } remove_ideas = NOX_the_invincible_hand }
+	}
+}
+
+# Input: temp variable NOX_trifarix_delta (positive or negative).
+NOX_trifarix_apply_vision = {
+	if = {
+		limit = { NOX_trifarix_mechanic_active = yes }
+		add_to_variable = { NOX_trifarix_vision = NOX_trifarix_delta }
+		clamp_variable = { var = NOX_trifarix_vision min = 0 max = 100 }
+		if = {
+			limit = { check_variable = { NOX_trifarix_delta > 0 } }
+			set_country_flag = { flag = NOX_trifarix_vision_invested days = 180 }
+		}
+		NOX_trifarix_refresh = yes
+	}
+}
+
+NOX_trifarix_refresh_vision = {
+	if = {
+		limit = { check_variable = { var = NOX_trifarix_vision value = 90 compare = greater_than_or_equals } }
+		if = {
+			limit = { NOT = { has_idea = NOX_the_all_seeing_eye } }
+			if = { limit = { has_idea = NOX_principle_of_vision } swap_ideas = { remove_idea = NOX_principle_of_vision add_idea = NOX_the_all_seeing_eye } }
+			else_if = { limit = { has_idea = NOX_unclouded_vision } swap_ideas = { remove_idea = NOX_unclouded_vision add_idea = NOX_the_all_seeing_eye } }
+			else_if = { limit = { has_idea = NOX_unrivalled_vision } swap_ideas = { remove_idea = NOX_unrivalled_vision add_idea = NOX_the_all_seeing_eye } }
+			else = { add_ideas = NOX_the_all_seeing_eye }
+		}
+		# safety: never more than one idea of this group
+		if = { limit = { has_idea = NOX_principle_of_vision } remove_ideas = NOX_principle_of_vision }
+		if = { limit = { has_idea = NOX_unclouded_vision } remove_ideas = NOX_unclouded_vision }
+		if = { limit = { has_idea = NOX_unrivalled_vision } remove_ideas = NOX_unrivalled_vision }
+	}
+	else_if = {
+		limit = { check_variable = { var = NOX_trifarix_vision value = 65 compare = greater_than_or_equals } }
+		if = {
+			limit = { NOT = { has_idea = NOX_unrivalled_vision } }
+			if = { limit = { has_idea = NOX_principle_of_vision } swap_ideas = { remove_idea = NOX_principle_of_vision add_idea = NOX_unrivalled_vision } }
+			else_if = { limit = { has_idea = NOX_unclouded_vision } swap_ideas = { remove_idea = NOX_unclouded_vision add_idea = NOX_unrivalled_vision } }
+			else_if = { limit = { has_idea = NOX_the_all_seeing_eye } swap_ideas = { remove_idea = NOX_the_all_seeing_eye add_idea = NOX_unrivalled_vision } }
+			else = { add_ideas = NOX_unrivalled_vision }
+		}
+		# safety: never more than one idea of this group
+		if = { limit = { has_idea = NOX_principle_of_vision } remove_ideas = NOX_principle_of_vision }
+		if = { limit = { has_idea = NOX_unclouded_vision } remove_ideas = NOX_unclouded_vision }
+		if = { limit = { has_idea = NOX_the_all_seeing_eye } remove_ideas = NOX_the_all_seeing_eye }
+	}
+	else_if = {
+		limit = { check_variable = { var = NOX_trifarix_vision value = 40 compare = greater_than_or_equals } }
+		if = {
+			limit = { NOT = { has_idea = NOX_unclouded_vision } }
+			if = { limit = { has_idea = NOX_principle_of_vision } swap_ideas = { remove_idea = NOX_principle_of_vision add_idea = NOX_unclouded_vision } }
+			else_if = { limit = { has_idea = NOX_unrivalled_vision } swap_ideas = { remove_idea = NOX_unrivalled_vision add_idea = NOX_unclouded_vision } }
+			else_if = { limit = { has_idea = NOX_the_all_seeing_eye } swap_ideas = { remove_idea = NOX_the_all_seeing_eye add_idea = NOX_unclouded_vision } }
+			else = { add_ideas = NOX_unclouded_vision }
+		}
+		# safety: never more than one idea of this group
+		if = { limit = { has_idea = NOX_principle_of_vision } remove_ideas = NOX_principle_of_vision }
+		if = { limit = { has_idea = NOX_unrivalled_vision } remove_ideas = NOX_unrivalled_vision }
+		if = { limit = { has_idea = NOX_the_all_seeing_eye } remove_ideas = NOX_the_all_seeing_eye }
+	}
+	else = {
+		if = {
+			limit = { NOT = { has_idea = NOX_principle_of_vision } }
+			if = { limit = { has_idea = NOX_unclouded_vision } swap_ideas = { remove_idea = NOX_unclouded_vision add_idea = NOX_principle_of_vision } }
+			else_if = { limit = { has_idea = NOX_unrivalled_vision } swap_ideas = { remove_idea = NOX_unrivalled_vision add_idea = NOX_principle_of_vision } }
+			else_if = { limit = { has_idea = NOX_the_all_seeing_eye } swap_ideas = { remove_idea = NOX_the_all_seeing_eye add_idea = NOX_principle_of_vision } }
+			else = { add_ideas = NOX_principle_of_vision }
+		}
+		# safety: never more than one idea of this group
+		if = { limit = { has_idea = NOX_unclouded_vision } remove_ideas = NOX_unclouded_vision }
+		if = { limit = { has_idea = NOX_unrivalled_vision } remove_ideas = NOX_unrivalled_vision }
+		if = { limit = { has_idea = NOX_the_all_seeing_eye } remove_ideas = NOX_the_all_seeing_eye }
+	}
+}
+
+# Input: temp variable NOX_trifarix_delta (positive or negative).
+NOX_trifarix_apply_guile = {
+	if = {
+		limit = { NOX_trifarix_mechanic_active = yes }
+		add_to_variable = { NOX_trifarix_guile = NOX_trifarix_delta }
+		clamp_variable = { var = NOX_trifarix_guile min = 0 max = 100 }
+		if = {
+			limit = { check_variable = { NOX_trifarix_delta > 0 } }
+			set_country_flag = { flag = NOX_trifarix_guile_invested days = 180 }
+		}
+		NOX_trifarix_refresh = yes
+	}
+}
+
+NOX_trifarix_refresh_guile = {
+	if = {
+		limit = { check_variable = { var = NOX_trifarix_guile value = 90 compare = greater_than_or_equals } }
+		if = {
+			limit = { NOT = { has_idea = NOX_the_unseen_blade } }
+			if = { limit = { has_idea = NOX_principle_of_guile } swap_ideas = { remove_idea = NOX_principle_of_guile add_idea = NOX_the_unseen_blade } }
+			else_if = { limit = { has_idea = NOX_unseen_guile } swap_ideas = { remove_idea = NOX_unseen_guile add_idea = NOX_the_unseen_blade } }
+			else_if = { limit = { has_idea = NOX_unfathomable_guile } swap_ideas = { remove_idea = NOX_unfathomable_guile add_idea = NOX_the_unseen_blade } }
+			else = { add_ideas = NOX_the_unseen_blade }
+		}
+		# safety: never more than one idea of this group
+		if = { limit = { has_idea = NOX_principle_of_guile } remove_ideas = NOX_principle_of_guile }
+		if = { limit = { has_idea = NOX_unseen_guile } remove_ideas = NOX_unseen_guile }
+		if = { limit = { has_idea = NOX_unfathomable_guile } remove_ideas = NOX_unfathomable_guile }
+	}
+	else_if = {
+		limit = { check_variable = { var = NOX_trifarix_guile value = 65 compare = greater_than_or_equals } }
+		if = {
+			limit = { NOT = { has_idea = NOX_unfathomable_guile } }
+			if = { limit = { has_idea = NOX_principle_of_guile } swap_ideas = { remove_idea = NOX_principle_of_guile add_idea = NOX_unfathomable_guile } }
+			else_if = { limit = { has_idea = NOX_unseen_guile } swap_ideas = { remove_idea = NOX_unseen_guile add_idea = NOX_unfathomable_guile } }
+			else_if = { limit = { has_idea = NOX_the_unseen_blade } swap_ideas = { remove_idea = NOX_the_unseen_blade add_idea = NOX_unfathomable_guile } }
+			else = { add_ideas = NOX_unfathomable_guile }
+		}
+		# safety: never more than one idea of this group
+		if = { limit = { has_idea = NOX_principle_of_guile } remove_ideas = NOX_principle_of_guile }
+		if = { limit = { has_idea = NOX_unseen_guile } remove_ideas = NOX_unseen_guile }
+		if = { limit = { has_idea = NOX_the_unseen_blade } remove_ideas = NOX_the_unseen_blade }
+	}
+	else_if = {
+		limit = { check_variable = { var = NOX_trifarix_guile value = 40 compare = greater_than_or_equals } }
+		if = {
+			limit = { NOT = { has_idea = NOX_unseen_guile } }
+			if = { limit = { has_idea = NOX_principle_of_guile } swap_ideas = { remove_idea = NOX_principle_of_guile add_idea = NOX_unseen_guile } }
+			else_if = { limit = { has_idea = NOX_unfathomable_guile } swap_ideas = { remove_idea = NOX_unfathomable_guile add_idea = NOX_unseen_guile } }
+			else_if = { limit = { has_idea = NOX_the_unseen_blade } swap_ideas = { remove_idea = NOX_the_unseen_blade add_idea = NOX_unseen_guile } }
+			else = { add_ideas = NOX_unseen_guile }
+		}
+		# safety: never more than one idea of this group
+		if = { limit = { has_idea = NOX_principle_of_guile } remove_ideas = NOX_principle_of_guile }
+		if = { limit = { has_idea = NOX_unfathomable_guile } remove_ideas = NOX_unfathomable_guile }
+		if = { limit = { has_idea = NOX_the_unseen_blade } remove_ideas = NOX_the_unseen_blade }
+	}
+	else = {
+		if = {
+			limit = { NOT = { has_idea = NOX_principle_of_guile } }
+			if = { limit = { has_idea = NOX_unseen_guile } swap_ideas = { remove_idea = NOX_unseen_guile add_idea = NOX_principle_of_guile } }
+			else_if = { limit = { has_idea = NOX_unfathomable_guile } swap_ideas = { remove_idea = NOX_unfathomable_guile add_idea = NOX_principle_of_guile } }
+			else_if = { limit = { has_idea = NOX_the_unseen_blade } swap_ideas = { remove_idea = NOX_the_unseen_blade add_idea = NOX_principle_of_guile } }
+			else = { add_ideas = NOX_principle_of_guile }
+		}
+		# safety: never more than one idea of this group
+		if = { limit = { has_idea = NOX_unseen_guile } remove_ideas = NOX_unseen_guile }
+		if = { limit = { has_idea = NOX_unfathomable_guile } remove_ideas = NOX_unfathomable_guile }
+		if = { limit = { has_idea = NOX_the_unseen_blade } remove_ideas = NOX_the_unseen_blade }
+	}
+}
+
+# Priority: Noxus Ascendant > A Fractured Trifarix (all below 15) > Three Pillars (spread <= 20)
+# > uniquely highest principle > A Fractured Trifarix (tied leaders while unbalanced).
+NOX_trifarix_refresh_balance = {
+	if = {
+		limit = { NOX_trifarix_mechanic_active = no }
+		if = { limit = { has_idea = NOX_three_pillars_of_strength } remove_ideas = NOX_three_pillars_of_strength }
+		if = { limit = { has_idea = NOX_empire_of_iron } remove_ideas = NOX_empire_of_iron }
+		if = { limit = { has_idea = NOX_empire_of_ambition } remove_ideas = NOX_empire_of_ambition }
+		if = { limit = { has_idea = NOX_empire_of_shadows } remove_ideas = NOX_empire_of_shadows }
+		if = { limit = { has_idea = NOX_fractured_trifarix } remove_ideas = NOX_fractured_trifarix }
+		if = { limit = { has_idea = NOX_noxus_ascendant } remove_ideas = NOX_noxus_ascendant }
+	}
+	else = {
+		set_temp_variable = { NOX_trifarix_highest = NOX_trifarix_might }
+		set_temp_variable = { NOX_trifarix_lowest = NOX_trifarix_might }
+		if = { limit = { check_variable = { NOX_trifarix_vision > NOX_trifarix_highest } } set_temp_variable = { NOX_trifarix_highest = NOX_trifarix_vision } }
+		if = { limit = { check_variable = { NOX_trifarix_vision < NOX_trifarix_lowest } } set_temp_variable = { NOX_trifarix_lowest = NOX_trifarix_vision } }
+		if = { limit = { check_variable = { NOX_trifarix_guile > NOX_trifarix_highest } } set_temp_variable = { NOX_trifarix_highest = NOX_trifarix_guile } }
+		if = { limit = { check_variable = { NOX_trifarix_guile < NOX_trifarix_lowest } } set_temp_variable = { NOX_trifarix_lowest = NOX_trifarix_guile } }
+		set_temp_variable = { NOX_trifarix_spread = NOX_trifarix_highest }
+		subtract_from_temp_variable = { NOX_trifarix_spread = NOX_trifarix_lowest }
+		if = {
+			limit = { check_variable = { var = NOX_trifarix_lowest value = 90 compare = greater_than_or_equals } }
+			if = {
+				limit = { NOT = { has_idea = NOX_noxus_ascendant } }
+				if = { limit = { has_idea = NOX_three_pillars_of_strength } swap_ideas = { remove_idea = NOX_three_pillars_of_strength add_idea = NOX_noxus_ascendant } }
+				else_if = { limit = { has_idea = NOX_empire_of_iron } swap_ideas = { remove_idea = NOX_empire_of_iron add_idea = NOX_noxus_ascendant } }
+				else_if = { limit = { has_idea = NOX_empire_of_ambition } swap_ideas = { remove_idea = NOX_empire_of_ambition add_idea = NOX_noxus_ascendant } }
+				else_if = { limit = { has_idea = NOX_empire_of_shadows } swap_ideas = { remove_idea = NOX_empire_of_shadows add_idea = NOX_noxus_ascendant } }
+				else_if = { limit = { has_idea = NOX_fractured_trifarix } swap_ideas = { remove_idea = NOX_fractured_trifarix add_idea = NOX_noxus_ascendant } }
+				else = { add_ideas = NOX_noxus_ascendant }
+			}
+			# safety: never more than one idea of this group
+			if = { limit = { has_idea = NOX_three_pillars_of_strength } remove_ideas = NOX_three_pillars_of_strength }
+			if = { limit = { has_idea = NOX_empire_of_iron } remove_ideas = NOX_empire_of_iron }
+			if = { limit = { has_idea = NOX_empire_of_ambition } remove_ideas = NOX_empire_of_ambition }
+			if = { limit = { has_idea = NOX_empire_of_shadows } remove_ideas = NOX_empire_of_shadows }
+			if = { limit = { has_idea = NOX_fractured_trifarix } remove_ideas = NOX_fractured_trifarix }
+		}
+		else_if = {
+			limit = { check_variable = { NOX_trifarix_highest < 15 } }
+			if = {
+				limit = { NOT = { has_idea = NOX_fractured_trifarix } }
+				if = { limit = { has_idea = NOX_three_pillars_of_strength } swap_ideas = { remove_idea = NOX_three_pillars_of_strength add_idea = NOX_fractured_trifarix } }
+				else_if = { limit = { has_idea = NOX_empire_of_iron } swap_ideas = { remove_idea = NOX_empire_of_iron add_idea = NOX_fractured_trifarix } }
+				else_if = { limit = { has_idea = NOX_empire_of_ambition } swap_ideas = { remove_idea = NOX_empire_of_ambition add_idea = NOX_fractured_trifarix } }
+				else_if = { limit = { has_idea = NOX_empire_of_shadows } swap_ideas = { remove_idea = NOX_empire_of_shadows add_idea = NOX_fractured_trifarix } }
+				else_if = { limit = { has_idea = NOX_noxus_ascendant } swap_ideas = { remove_idea = NOX_noxus_ascendant add_idea = NOX_fractured_trifarix } }
+				else = { add_ideas = NOX_fractured_trifarix }
+			}
+			# safety: never more than one idea of this group
+			if = { limit = { has_idea = NOX_three_pillars_of_strength } remove_ideas = NOX_three_pillars_of_strength }
+			if = { limit = { has_idea = NOX_empire_of_iron } remove_ideas = NOX_empire_of_iron }
+			if = { limit = { has_idea = NOX_empire_of_ambition } remove_ideas = NOX_empire_of_ambition }
+			if = { limit = { has_idea = NOX_empire_of_shadows } remove_ideas = NOX_empire_of_shadows }
+			if = { limit = { has_idea = NOX_noxus_ascendant } remove_ideas = NOX_noxus_ascendant }
+		}
+		else_if = {
+			limit = { check_variable = { NOX_trifarix_spread < 20.001 } }
+			if = {
+				limit = { NOT = { has_idea = NOX_three_pillars_of_strength } }
+				if = { limit = { has_idea = NOX_empire_of_iron } swap_ideas = { remove_idea = NOX_empire_of_iron add_idea = NOX_three_pillars_of_strength } }
+				else_if = { limit = { has_idea = NOX_empire_of_ambition } swap_ideas = { remove_idea = NOX_empire_of_ambition add_idea = NOX_three_pillars_of_strength } }
+				else_if = { limit = { has_idea = NOX_empire_of_shadows } swap_ideas = { remove_idea = NOX_empire_of_shadows add_idea = NOX_three_pillars_of_strength } }
+				else_if = { limit = { has_idea = NOX_fractured_trifarix } swap_ideas = { remove_idea = NOX_fractured_trifarix add_idea = NOX_three_pillars_of_strength } }
+				else_if = { limit = { has_idea = NOX_noxus_ascendant } swap_ideas = { remove_idea = NOX_noxus_ascendant add_idea = NOX_three_pillars_of_strength } }
+				else = { add_ideas = NOX_three_pillars_of_strength }
+			}
+			# safety: never more than one idea of this group
+			if = { limit = { has_idea = NOX_empire_of_iron } remove_ideas = NOX_empire_of_iron }
+			if = { limit = { has_idea = NOX_empire_of_ambition } remove_ideas = NOX_empire_of_ambition }
+			if = { limit = { has_idea = NOX_empire_of_shadows } remove_ideas = NOX_empire_of_shadows }
+			if = { limit = { has_idea = NOX_fractured_trifarix } remove_ideas = NOX_fractured_trifarix }
+			if = { limit = { has_idea = NOX_noxus_ascendant } remove_ideas = NOX_noxus_ascendant }
+		}
+		else_if = {
+			limit = { check_variable = { NOX_trifarix_might > NOX_trifarix_vision } check_variable = { NOX_trifarix_might > NOX_trifarix_guile } }
+			if = {
+				limit = { NOT = { has_idea = NOX_empire_of_iron } }
+				if = { limit = { has_idea = NOX_three_pillars_of_strength } swap_ideas = { remove_idea = NOX_three_pillars_of_strength add_idea = NOX_empire_of_iron } }
+				else_if = { limit = { has_idea = NOX_empire_of_ambition } swap_ideas = { remove_idea = NOX_empire_of_ambition add_idea = NOX_empire_of_iron } }
+				else_if = { limit = { has_idea = NOX_empire_of_shadows } swap_ideas = { remove_idea = NOX_empire_of_shadows add_idea = NOX_empire_of_iron } }
+				else_if = { limit = { has_idea = NOX_fractured_trifarix } swap_ideas = { remove_idea = NOX_fractured_trifarix add_idea = NOX_empire_of_iron } }
+				else_if = { limit = { has_idea = NOX_noxus_ascendant } swap_ideas = { remove_idea = NOX_noxus_ascendant add_idea = NOX_empire_of_iron } }
+				else = { add_ideas = NOX_empire_of_iron }
+			}
+			# safety: never more than one idea of this group
+			if = { limit = { has_idea = NOX_three_pillars_of_strength } remove_ideas = NOX_three_pillars_of_strength }
+			if = { limit = { has_idea = NOX_empire_of_ambition } remove_ideas = NOX_empire_of_ambition }
+			if = { limit = { has_idea = NOX_empire_of_shadows } remove_ideas = NOX_empire_of_shadows }
+			if = { limit = { has_idea = NOX_fractured_trifarix } remove_ideas = NOX_fractured_trifarix }
+			if = { limit = { has_idea = NOX_noxus_ascendant } remove_ideas = NOX_noxus_ascendant }
+		}
+		else_if = {
+			limit = { check_variable = { NOX_trifarix_vision > NOX_trifarix_might } check_variable = { NOX_trifarix_vision > NOX_trifarix_guile } }
+			if = {
+				limit = { NOT = { has_idea = NOX_empire_of_ambition } }
+				if = { limit = { has_idea = NOX_three_pillars_of_strength } swap_ideas = { remove_idea = NOX_three_pillars_of_strength add_idea = NOX_empire_of_ambition } }
+				else_if = { limit = { has_idea = NOX_empire_of_iron } swap_ideas = { remove_idea = NOX_empire_of_iron add_idea = NOX_empire_of_ambition } }
+				else_if = { limit = { has_idea = NOX_empire_of_shadows } swap_ideas = { remove_idea = NOX_empire_of_shadows add_idea = NOX_empire_of_ambition } }
+				else_if = { limit = { has_idea = NOX_fractured_trifarix } swap_ideas = { remove_idea = NOX_fractured_trifarix add_idea = NOX_empire_of_ambition } }
+				else_if = { limit = { has_idea = NOX_noxus_ascendant } swap_ideas = { remove_idea = NOX_noxus_ascendant add_idea = NOX_empire_of_ambition } }
+				else = { add_ideas = NOX_empire_of_ambition }
+			}
+			# safety: never more than one idea of this group
+			if = { limit = { has_idea = NOX_three_pillars_of_strength } remove_ideas = NOX_three_pillars_of_strength }
+			if = { limit = { has_idea = NOX_empire_of_iron } remove_ideas = NOX_empire_of_iron }
+			if = { limit = { has_idea = NOX_empire_of_shadows } remove_ideas = NOX_empire_of_shadows }
+			if = { limit = { has_idea = NOX_fractured_trifarix } remove_ideas = NOX_fractured_trifarix }
+			if = { limit = { has_idea = NOX_noxus_ascendant } remove_ideas = NOX_noxus_ascendant }
+		}
+		else_if = {
+			limit = { check_variable = { NOX_trifarix_guile > NOX_trifarix_might } check_variable = { NOX_trifarix_guile > NOX_trifarix_vision } }
+			if = {
+				limit = { NOT = { has_idea = NOX_empire_of_shadows } }
+				if = { limit = { has_idea = NOX_three_pillars_of_strength } swap_ideas = { remove_idea = NOX_three_pillars_of_strength add_idea = NOX_empire_of_shadows } }
+				else_if = { limit = { has_idea = NOX_empire_of_iron } swap_ideas = { remove_idea = NOX_empire_of_iron add_idea = NOX_empire_of_shadows } }
+				else_if = { limit = { has_idea = NOX_empire_of_ambition } swap_ideas = { remove_idea = NOX_empire_of_ambition add_idea = NOX_empire_of_shadows } }
+				else_if = { limit = { has_idea = NOX_fractured_trifarix } swap_ideas = { remove_idea = NOX_fractured_trifarix add_idea = NOX_empire_of_shadows } }
+				else_if = { limit = { has_idea = NOX_noxus_ascendant } swap_ideas = { remove_idea = NOX_noxus_ascendant add_idea = NOX_empire_of_shadows } }
+				else = { add_ideas = NOX_empire_of_shadows }
+			}
+			# safety: never more than one idea of this group
+			if = { limit = { has_idea = NOX_three_pillars_of_strength } remove_ideas = NOX_three_pillars_of_strength }
+			if = { limit = { has_idea = NOX_empire_of_iron } remove_ideas = NOX_empire_of_iron }
+			if = { limit = { has_idea = NOX_empire_of_ambition } remove_ideas = NOX_empire_of_ambition }
+			if = { limit = { has_idea = NOX_fractured_trifarix } remove_ideas = NOX_fractured_trifarix }
+			if = { limit = { has_idea = NOX_noxus_ascendant } remove_ideas = NOX_noxus_ascendant }
+		}
+		else = {
+			if = {
+				limit = { NOT = { has_idea = NOX_fractured_trifarix } }
+				if = { limit = { has_idea = NOX_three_pillars_of_strength } swap_ideas = { remove_idea = NOX_three_pillars_of_strength add_idea = NOX_fractured_trifarix } }
+				else_if = { limit = { has_idea = NOX_empire_of_iron } swap_ideas = { remove_idea = NOX_empire_of_iron add_idea = NOX_fractured_trifarix } }
+				else_if = { limit = { has_idea = NOX_empire_of_ambition } swap_ideas = { remove_idea = NOX_empire_of_ambition add_idea = NOX_fractured_trifarix } }
+				else_if = { limit = { has_idea = NOX_empire_of_shadows } swap_ideas = { remove_idea = NOX_empire_of_shadows add_idea = NOX_fractured_trifarix } }
+				else_if = { limit = { has_idea = NOX_noxus_ascendant } swap_ideas = { remove_idea = NOX_noxus_ascendant add_idea = NOX_fractured_trifarix } }
+				else = { add_ideas = NOX_fractured_trifarix }
+			}
+			# safety: never more than one idea of this group
+			if = { limit = { has_idea = NOX_three_pillars_of_strength } remove_ideas = NOX_three_pillars_of_strength }
+			if = { limit = { has_idea = NOX_empire_of_iron } remove_ideas = NOX_empire_of_iron }
+			if = { limit = { has_idea = NOX_empire_of_ambition } remove_ideas = NOX_empire_of_ambition }
+			if = { limit = { has_idea = NOX_empire_of_shadows } remove_ideas = NOX_empire_of_shadows }
+			if = { limit = { has_idea = NOX_noxus_ascendant } remove_ideas = NOX_noxus_ascendant }
+		}
+	}
+}
+
+# The Trifarix is abolished when Noxus is no longer led under the Trifarix ideology
+# (for example after a government change). The principle spirits stay as Noxian cultural
+# identity but are frozen; the decisions and the balance spirit are disabled until it returns.
+NOX_trifarix_check_council = {
+	if = {
+		limit = { tag = NOX has_country_flag = NOX_trifarix_initialized NOT = { has_country_flag = NOX_trifarix_abolished } NOX_trifarix_council_governs = no }
+		set_country_flag = NOX_trifarix_abolished
+		NOX_trifarix_refresh_balance = yes
+	}
+	else_if = {
+		limit = { tag = NOX has_country_flag = NOX_trifarix_abolished NOX_trifarix_council_governs = yes }
+		clr_country_flag = NOX_trifarix_abolished
+		set_country_flag = { flag = NOX_trifarix_might_invested days = 180 }
+		set_country_flag = { flag = NOX_trifarix_vision_invested days = 180 }
+		set_country_flag = { flag = NOX_trifarix_guile_invested days = 180 }
+		NOX_trifarix_refresh = yes
+	}
+}
+
+NOX_trifarix_gain_might_10 = {
+	custom_effect_tooltip = NOX_trifarix_gain_might_10_tt
+	hidden_effect = {
+		set_temp_variable = { NOX_trifarix_delta = 10 }
+		NOX_trifarix_apply_might = yes
+	}
+}
+
+NOX_trifarix_gain_might_5 = {
+	custom_effect_tooltip = NOX_trifarix_gain_might_5_tt
+	hidden_effect = {
+		set_temp_variable = { NOX_trifarix_delta = 5 }
+		NOX_trifarix_apply_might = yes
+	}
+}
+
+NOX_trifarix_lose_might_15 = {
+	custom_effect_tooltip = NOX_trifarix_lose_might_15_tt
+	hidden_effect = {
+		set_temp_variable = { NOX_trifarix_delta = -15 }
+		NOX_trifarix_apply_might = yes
+	}
+}
+
+NOX_trifarix_lose_might_5 = {
+	custom_effect_tooltip = NOX_trifarix_lose_might_5_tt
+	hidden_effect = {
+		set_temp_variable = { NOX_trifarix_delta = -5 }
+		NOX_trifarix_apply_might = yes
+	}
+}
+
+NOX_trifarix_gain_vision_10 = {
+	custom_effect_tooltip = NOX_trifarix_gain_vision_10_tt
+	hidden_effect = {
+		set_temp_variable = { NOX_trifarix_delta = 10 }
+		NOX_trifarix_apply_vision = yes
+	}
+}
+
+NOX_trifarix_gain_vision_5 = {
+	custom_effect_tooltip = NOX_trifarix_gain_vision_5_tt
+	hidden_effect = {
+		set_temp_variable = { NOX_trifarix_delta = 5 }
+		NOX_trifarix_apply_vision = yes
+	}
+}
+
+NOX_trifarix_lose_vision_10 = {
+	custom_effect_tooltip = NOX_trifarix_lose_vision_10_tt
+	hidden_effect = {
+		set_temp_variable = { NOX_trifarix_delta = -10 }
+		NOX_trifarix_apply_vision = yes
+	}
+}
+
+NOX_trifarix_lose_vision_5 = {
+	custom_effect_tooltip = NOX_trifarix_lose_vision_5_tt
+	hidden_effect = {
+		set_temp_variable = { NOX_trifarix_delta = -5 }
+		NOX_trifarix_apply_vision = yes
+	}
+}
+
+NOX_trifarix_gain_guile_10 = {
+	custom_effect_tooltip = NOX_trifarix_gain_guile_10_tt
+	hidden_effect = {
+		set_temp_variable = { NOX_trifarix_delta = 10 }
+		NOX_trifarix_apply_guile = yes
+	}
+}
+
+NOX_trifarix_gain_guile_5 = {
+	custom_effect_tooltip = NOX_trifarix_gain_guile_5_tt
+	hidden_effect = {
+		set_temp_variable = { NOX_trifarix_delta = 5 }
+		NOX_trifarix_apply_guile = yes
+	}
+}
+
+NOX_trifarix_lose_guile_5 = {
+	custom_effect_tooltip = NOX_trifarix_lose_guile_5_tt
+	hidden_effect = {
+		set_temp_variable = { NOX_trifarix_delta = -5 }
+		NOX_trifarix_apply_guile = yes
+	}
+}
+
+# Called from on_monthly_NOX only. One-time milestones (flags NOX_trifarix_ms_*) reward reforms and
+# institutions once; neglected principles (no positive change for 180 days) lose 5 points a month.
+NOX_trifarix_monthly = {
+	NOX_trifarix_initialize = yes
+	NOX_trifarix_check_council = yes
+	if = {
+		limit = { NOX_trifarix_mechanic_active = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_army_effort } has_completed_focus = army_effort } set_country_flag = NOX_trifarix_ms_army_effort NOX_trifarix_gain_might_5 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_doctrine_effort } has_completed_focus = doctrine_effort } set_country_flag = NOX_trifarix_ms_doctrine_effort NOX_trifarix_gain_might_5 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_doctrine_effort_2 } has_completed_focus = doctrine_effort_2 } set_country_flag = NOX_trifarix_ms_doctrine_effort_2 NOX_trifarix_gain_might_5 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_special_forces } has_completed_focus = special_forces } set_country_flag = NOX_trifarix_ms_special_forces NOX_trifarix_gain_might_5 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_extensive_conscription } OR = { has_idea = extensive_conscription has_idea = service_by_requirement has_idea = all_adults_serve has_idea = scraping_the_barrel } } set_country_flag = NOX_trifarix_ms_extensive_conscription NOX_trifarix_gain_might_5 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_service_by_requirement } OR = { has_idea = service_by_requirement has_idea = all_adults_serve has_idea = scraping_the_barrel } } set_country_flag = NOX_trifarix_ms_service_by_requirement NOX_trifarix_gain_might_5 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_political_effort } has_completed_focus = political_effort } set_country_flag = NOX_trifarix_ms_political_effort NOX_trifarix_gain_vision_10 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_political_reform } OR = { has_completed_focus = FOCUS_rt_oligarchy_2 has_completed_focus = FOCUS_rt_neutrality_2 has_completed_focus = FOCUS_rt_democratic_2 has_completed_focus = FOCUS_rt_absolutists_2 has_completed_focus = FOCUS_rt_fascism_2 has_completed_focus = FOCUS_rt_mages_2 has_completed_focus = FOCUS_rt_theocracy_2 has_completed_focus = FOCUS_rt_royalist_2 has_completed_focus = FOCUS_rt_chiefdom_2 has_completed_focus = FOCUS_rt_communism_2 has_completed_focus = FOCUS_rt_desolation_2 } } set_country_flag = NOX_trifarix_ms_political_reform NOX_trifarix_gain_vision_10 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_research_slot_4 } amount_research_slots > 3 } set_country_flag = NOX_trifarix_ms_research_slot_4 NOX_trifarix_gain_vision_5 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_research_slot_5 } amount_research_slots > 4 } set_country_flag = NOX_trifarix_ms_research_slot_5 NOX_trifarix_gain_vision_5 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_research_slot_6 } amount_research_slots > 5 } set_country_flag = NOX_trifarix_ms_research_slot_6 NOX_trifarix_gain_vision_5 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_technology_sharing } has_completed_focus = technology_sharing } set_country_flag = NOX_trifarix_ms_technology_sharing NOX_trifarix_gain_vision_5 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_intelligence_agency } has_intelligence_agency = yes } set_country_flag = NOX_trifarix_ms_intelligence_agency NOX_trifarix_gain_guile_10 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_clientelism } has_completed_focus = FOCUS_rt_oligarchy_3 } set_country_flag = NOX_trifarix_ms_clientelism NOX_trifarix_gain_guile_5 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_interventionism } has_completed_focus = interventionism_focus } set_country_flag = NOX_trifarix_ms_interventionism NOX_trifarix_gain_guile_5 = yes }
+		# Political crisis: stability below 30%, at most once every 180 days
+		if = {
+			limit = { has_stability < 0.30 NOT = { has_country_flag = NOX_trifarix_crisis_cooldown } }
+			set_country_flag = { flag = NOX_trifarix_crisis_cooldown days = 180 }
+			NOX_trifarix_lose_vision_10 = yes
+		}
+		# Neglect
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_might_invested } check_variable = { NOX_trifarix_might > 0 } } NOX_trifarix_lose_might_5 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_vision_invested } check_variable = { NOX_trifarix_vision > 0 } } NOX_trifarix_lose_vision_5 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_guile_invested } check_variable = { NOX_trifarix_guile > 0 } } NOX_trifarix_lose_guile_5 = yes }
+	}
+}

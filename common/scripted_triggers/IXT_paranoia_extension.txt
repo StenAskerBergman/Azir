@@ -1,0 +1,130 @@
+#################################################################
+# IXTAL VIBRATIONAL PARANOIA - EXTENSION TRIGGERS
+# Engine purge thresholds stay 25 / 75 (IXT_paranoia_is_*_level).
+# The five tiers below are presentation and narrative gates only.
+#################################################################
+
+### NAMED TIERS (Skarner's perception) ###
+IXT_paranoia_tier_watchful = {
+	check_variable = { IXT_paranoia < 25 }
+}
+IXT_paranoia_tier_suspicion = {
+	check_variable = { IXT_paranoia > 24 }
+	check_variable = { IXT_paranoia < 50 }
+}
+IXT_paranoia_tier_under_watch = {
+	check_variable = { IXT_paranoia > 49 }
+	check_variable = { IXT_paranoia < 75 }
+}
+IXT_paranoia_tier_any_cost = {
+	check_variable = { IXT_paranoia > 74 }
+	check_variable = { IXT_paranoia < 100 }
+}
+IXT_paranoia_tier_ultimatum = {
+	check_variable = { IXT_paranoia > 99 }
+}
+
+### NATIONAL SECURITY (actual conditions; computed on demand, never stored) ###
+IXT_security_threatened = {
+	OR = {
+		NOT = { controls_state = 35 }
+		any_owned_state = {
+			is_core_of = ROOT
+			NOT = { is_controlled_by = ROOT }
+		}
+		AND = {
+			has_war = yes
+			surrender_progress > 0.1
+		}
+	}
+}
+
+IXT_security_contested = {
+	NOT = { IXT_security_threatened = yes }
+	OR = {
+		has_war = yes
+		has_country_flag = IXT_incursion_confirmed
+		any_neighbor_country = { has_wargoal_against = ROOT }
+	}
+}
+
+IXT_security_secure = {
+	NOT = { IXT_security_threatened = yes }
+	NOT = { IXT_security_contested = yes }
+}
+
+### YUN TAL TRUST BANDS ###
+IXT_trust_at_least_30 = {
+	custom_trigger_tooltip = {
+		tooltip = IXT_trust_at_least_30_tt
+		check_variable = { IXT_yun_tal_trust > 29 }
+	}
+}
+IXT_trust_at_least_40 = {
+	custom_trigger_tooltip = {
+		tooltip = IXT_trust_at_least_40_tt
+		check_variable = { IXT_yun_tal_trust > 39 }
+	}
+}
+IXT_trust_at_least_50 = {
+	custom_trigger_tooltip = {
+		tooltip = IXT_trust_at_least_50_tt
+		check_variable = { IXT_yun_tal_trust > 49 }
+	}
+}
+IXT_trust_at_least_60 = {
+	custom_trigger_tooltip = {
+		tooltip = IXT_trust_at_least_60_tt
+		check_variable = { IXT_yun_tal_trust > 59 }
+	}
+}
+
+### SKARNER STILL RULES AS GUARDIAN ###
+IXT_skarner_guardian_rules = {
+	has_country_leader = { character = IXT_skarner ruling_only = yes }
+	IXT_is_skarner_regime = yes
+}
+
+### NARRATIVE EVENT ELIGIBILITY ###
+IXT_story_echoes_eligible = {
+	NOT = { has_country_flag = IXT_echoes_cooldown }
+}
+
+IXT_story_memories_eligible = {
+	NOT = { has_country_flag = IXT_memories_done }
+	OR = {
+		has_country_flag = IXT_history_vidalion_heard
+		date > 991.1.1
+	}
+}
+
+IXT_story_dissension_eligible = {
+	NOT = { has_country_flag = IXT_dissension_cooldown }
+	check_variable = { IXT_paranoia > 24 }
+	IXT_skarner_guardian_rules = yes
+}
+
+IXT_story_sins_eligible = {
+	NOT = { has_country_flag = IXT_sins_done }
+	date > 990.6.1
+}
+
+IXT_story_guardian_eligible = {
+	NOT = { has_country_flag = IXT_nidalee_done }
+	date > 990.4.1
+}
+
+IXT_story_stranger_eligible = {
+	NOT = { has_country_flag = IXT_stranger_done }
+	check_variable = { IXT_paranoia > 24 }
+}
+
+### PROTECTION AT ANY COST (paranoia 100) ###
+IXT_ultimatum_can_fire = {
+	has_country_flag = IXT_paranoia_system_active_flag
+	has_civil_war = no
+	IXT_skarner_guardian_rules = yes
+	IXT_is_qiyana_opposition = no
+	NOT = { has_country_flag = IXT_ultimatum_spent }
+	check_variable = { IXT_paranoia > 99 }
+}

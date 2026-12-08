@@ -13,6 +13,7 @@ IXT_paranoia_system = {
                 set_country_flag = IXT_shared_watch_warden_receipt
                 set_temp_variable = { IXT_vigilance_delta = -10 }
                 IXT_change_vigilance = yes
+                IXT_trust_gain_small = yes
             }
         }
         ai_will_do = { factor = 12 }
@@ -31,6 +32,7 @@ IXT_paranoia_system = {
                 set_country_flag = IXT_shared_watch_relief_receipt
                 set_temp_variable = { IXT_vigilance_delta = -10 }
                 IXT_change_vigilance = yes
+                IXT_trust_gain_small = yes
                 add_stability = 0.02
             }
         }
@@ -50,7 +52,14 @@ IXT_paranoia_system = {
                 set_country_flag = IXT_shared_watch_defense_receipt
                 set_temp_variable = { IXT_vigilance_delta = -10 }
                 IXT_change_vigilance = yes
+                IXT_trust_gain_small = yes
                 add_command_power = 15
+                # Seeing others defend Ixtal softens deepening suspicion.
+                if = {
+                    limit = { has_country_leader_with_trait = IXT_skarner_vibrational_paranoia_advanced }
+                    set_temp_variable = { IXT_target_paranoia_stage = 1 }
+                    IXT_set_skarner_paranoia_stage = yes
+                }
             }
         }
         ai_will_do = { factor = 12 }
@@ -59,10 +68,29 @@ IXT_paranoia_system = {
         icon = generic_political_discourse
         allowed = { original_tag = IXT }
         visible = { has_country_flag = IXT_shared_watch_defense_receipt NOT = { has_country_flag = IXT_skarner_trust_recovered } }
-        available = { IXT_shared_watch_eligible = yes check_variable = { IXT_paranoia < 40 } }
+        available = {
+            IXT_shared_watch_eligible = yes
+            IXT_trust_at_least_50 = yes
+            custom_trigger_tooltip = {
+                tooltip = IXT_guardians_promise_paranoia_tt
+                OR = {
+                    check_variable = { IXT_paranoia < 40 }
+                    AND = {
+                        has_country_flag = IXT_outside_world_acknowledged
+                        check_variable = { IXT_paranoia < 50 }
+                    }
+                }
+            }
+            custom_trigger_tooltip = {
+                tooltip = IXT_guardians_promise_security_tt
+                NOT = { IXT_security_threatened = yes }
+            }
+        }
         cost = 35
         complete_effect = {
             set_country_flag = IXT_skarner_trust_recovered
+            custom_effect_tooltip = IXT_guardians_promise_tt
+            IXT_trust_gain_medium = yes
             IXT_remove_paranoia_effect = yes
             set_country_flag = IXT_vigilance_active
             add_ideas = IXT_shared_watch_spirit

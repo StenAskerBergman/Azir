@@ -1,0 +1,197 @@
+#################################################################
+# IXTAL VIBRATIONAL PARANOIA - EXTENSION (December 2026)
+# Extends the existing system in IXT_yun_tal.txt; it does not replace it.
+#   - Skarner's three paranoia stages (basic / deepening / undermined)
+#   - Yun Tal Trust: event-driven, never ticks
+#   - Narrative event picker driven from the existing on_weekly_IXT hook
+#   - Endings that resolve or transform the meter
+#################################################################
+
+### SKARNER'S PARANOIA STAGES ###
+# Set temp IXT_target_paranoia_stage = 1 (Vibrational Paranoia, +1 weekly),
+# 2 (Deepening Vibrational Paranoia, +2 weekly) or 3 (Authority Undermined, +2 weekly).
+IXT_set_skarner_paranoia_stage = {
+	if = {
+		limit = {
+			has_country_flag = IXT_paranoia_system_active_flag
+			has_country_leader = { character = IXT_skarner ruling_only = yes }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_country_leader_with_trait = IXT_skarner_vibrational_paranoia }
+				remove_country_leader_trait = IXT_skarner_vibrational_paranoia
+			}
+			if = {
+				limit = { has_country_leader_with_trait = IXT_skarner_vibrational_paranoia_advanced }
+				remove_country_leader_trait = IXT_skarner_vibrational_paranoia_advanced
+			}
+			if = {
+				limit = { has_country_leader_with_trait = IXT_skarner_authority_undermined }
+				remove_country_leader_trait = IXT_skarner_authority_undermined
+			}
+		}
+		if = {
+			limit = { check_variable = { IXT_target_paranoia_stage = 3 } }
+			add_country_leader_trait = IXT_skarner_authority_undermined
+		}
+		else_if = {
+			limit = { check_variable = { IXT_target_paranoia_stage = 2 } }
+			add_country_leader_trait = IXT_skarner_vibrational_paranoia_advanced
+		}
+		else = {
+			add_country_leader_trait = IXT_skarner_vibrational_paranoia
+		}
+		IXT_paranoia_clamp_and_update_ui_effect = yes
+	}
+}
+
+### YUN TAL TRUST (event-driven, 0-100) ###
+# Set temp IXT_trust_delta first.
+IXT_change_yun_tal_trust = {
+	if = {
+		limit = { NOT = { has_variable = IXT_yun_tal_trust } }
+		set_variable = { IXT_yun_tal_trust = 40 }
+	}
+	custom_effect_tooltip = IXT_change_yun_tal_trust_tt
+	add_to_variable = { IXT_yun_tal_trust = IXT_trust_delta }
+	clamp_variable = {
+		var = IXT_yun_tal_trust
+		min = 0
+		max = 100
+	}
+}
+
+IXT_trust_gain_small = {
+	set_temp_variable = { IXT_trust_delta = 5 }
+	IXT_change_yun_tal_trust = yes
+}
+IXT_trust_gain_medium = {
+	set_temp_variable = { IXT_trust_delta = 10 }
+	IXT_change_yun_tal_trust = yes
+}
+IXT_trust_gain_large = {
+	set_temp_variable = { IXT_trust_delta = 15 }
+	IXT_change_yun_tal_trust = yes
+}
+IXT_trust_loss_small = {
+	set_temp_variable = { IXT_trust_delta = -5 }
+	IXT_change_yun_tal_trust = yes
+}
+IXT_trust_loss_medium = {
+	set_temp_variable = { IXT_trust_delta = -10 }
+	IXT_change_yun_tal_trust = yes
+}
+IXT_trust_loss_large = {
+	set_temp_variable = { IXT_trust_delta = -15 }
+	IXT_change_yun_tal_trust = yes
+}
+IXT_trust_loss_severe = {
+	set_temp_variable = { IXT_trust_delta = -20 }
+	IXT_change_yun_tal_trust = yes
+}
+
+### SAVE MIGRATION (cheap, runs from on_weekly_IXT until done) ###
+IXT_ensure_paranoia_extension_state = {
+	if = {
+		limit = { NOT = { has_variable = IXT_yun_tal_trust } }
+		set_variable = { IXT_yun_tal_trust = 40 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = IXT_named_purge_protection_v1 } }
+		set_country_flag = IXT_named_purge_protection_v1
+		hidden_effect = {
+			if = { limit = { has_character = IXT_mivasim } IXT_mivasim = { set_character_flag = IXT_safe_from_purge_flag } }
+			if = { limit = { has_character = IXT_aliay_qunlan } IXT_aliay_qunlan = { set_character_flag = IXT_safe_from_purge_flag } }
+			if = { limit = { has_character = IXT_inessa } IXT_inessa = { set_character_flag = IXT_safe_from_purge_flag } }
+			if = { limit = { has_character = IXT_mara } IXT_mara = { set_character_flag = IXT_safe_from_purge_flag } }
+		}
+	}
+}
+
+### NARRATIVE EVENT PICKER ###
+# Called weekly with a low chance; each event keeps its own once-only flag or
+# cooldown and the picker applies a shared 60-day cooldown.
+IXT_pick_vibrational_story_event = {
+	random_list = {
+		20 = { } # quiet week
+		30 = {
+			modifier = { factor = 0 IXT_story_echoes_eligible = no }
+			set_country_flag = { flag = IXT_vibrational_story_cooldown days = 60 }
+			country_event = { id = IXT_vibrational.1 }
+		}
+		25 = {
+			modifier = { factor = 0 IXT_story_memories_eligible = no }
+			set_country_flag = { flag = IXT_vibrational_story_cooldown days = 60 }
+			country_event = { id = IXT_vibrational.3 }
+		}
+		25 = {
+			modifier = { factor = 0 IXT_story_dissension_eligible = no }
+			modifier = { factor = 2 IXT_paranoia_is_high_level = yes }
+			set_country_flag = { flag = IXT_vibrational_story_cooldown days = 60 }
+			country_event = { id = IXT_vibrational.4 }
+		}
+		15 = {
+			modifier = { factor = 0 IXT_story_sins_eligible = no }
+			set_country_flag = { flag = IXT_vibrational_story_cooldown days = 60 }
+			country_event = { id = IXT_vibrational.5 }
+		}
+		15 = {
+			modifier = { factor = 0 IXT_story_guardian_eligible = no }
+			set_country_flag = { flag = IXT_vibrational_story_cooldown days = 60 }
+			country_event = { id = IXT_vibrational.6 }
+		}
+		15 = {
+			modifier = { factor = 0 IXT_story_stranger_eligible = no }
+			set_country_flag = { flag = IXT_vibrational_story_cooldown days = 60 }
+			country_event = { id = IXT_vibrational.7 }
+		}
+	}
+}
+
+### QIYANA ROUTE: STAND DOWN INSTEAD OF WAR ###
+IXT_abandon_qiyana_conspiracy = {
+	clr_country_flag = IXT_qiyana_conspiracy_active
+	clr_country_flag = IXT_civil_war_triggered_flag
+	set_country_flag = IXT_conspiracy_abandoned
+	IXT_withdraw_qiyana = yes
+	set_variable = { IXT_qiyana_army_support = 0.15 }
+	IXT_sync_army_support_pct = yes
+	if = {
+		limit = { has_country_flag = IXT_undermined_by_conspiracy }
+		clr_country_flag = IXT_undermined_by_conspiracy
+		set_temp_variable = { IXT_target_paranoia_stage = 1 }
+		IXT_set_skarner_paranoia_stage = yes
+	}
+	if = {
+		limit = { has_idea = IXT_bayal }
+		deactivate_advisor = IXT_bayal
+	}
+	custom_effect_tooltip = IXT_abandon_qiyana_conspiracy_tt
+}
+
+### ENDINGS THAT TRANSFORM THE METER ###
+# Accord route endpoint (A Common Mandate): Skarner's warnings become one voice
+# before a council that can refuse him. He remains guardian.
+IXT_transform_paranoia_to_oversight = {
+	if = {
+		limit = { has_country_flag = IXT_paranoia_system_active_flag }
+		custom_effect_tooltip = IXT_transform_paranoia_to_oversight_tt
+		IXT_remove_paranoia_effect = yes
+		set_country_flag = IXT_paranoia_became_oversight
+		set_country_flag = IXT_vigilance_active # as in The Guardian's Promise
+		IXT_trust_gain_medium = yes
+	}
+}
+
+# Isolation route endpoint (Keep the Watch): suspicion hardens into a standing
+# security doctrine. The meter stops; its outlook becomes permanent policy.
+IXT_transform_paranoia_to_doctrine = {
+	if = {
+		limit = { has_country_flag = IXT_paranoia_system_active_flag }
+		custom_effect_tooltip = IXT_transform_paranoia_to_doctrine_tt
+		IXT_remove_paranoia_effect = yes
+		set_country_flag = IXT_paranoia_became_doctrine
+		set_country_flag = IXT_vigilance_active # as in The Guardian's Promise
+		add_ideas = IXT_doctrine_of_the_unbroken_watch
+	}
+}

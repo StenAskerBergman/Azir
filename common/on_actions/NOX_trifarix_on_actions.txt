@@ -1,0 +1,109 @@
+# Noxus - Trifarix progression hooks. Every hook is limited to Noxus; the only recurring
+# check is on_monthly_NOX. Scopes verified against the installed 1.20 on_actions comments.
+on_actions = {
+	on_startup = {
+		effect = {
+			NOX = { NOX_trifarix_initialize = yes }
+		}
+	}
+
+	on_monthly_NOX = {
+		effect = {
+			NOX_trifarix_monthly = yes
+		}
+	}
+
+	# ROOT = country whose ruling party changed
+	on_ruling_party_change = {
+		effect = {
+			if = { limit = { tag = NOX } NOX_trifarix_check_council = yes }
+		}
+	}
+
+	# ROOT = capitulated country, FROM = winner
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = { tag = NOX NOX_trifarix_mechanic_active = yes }
+				NOX_trifarix_lose_might_15 = yes
+			}
+			FROM = {
+				if = {
+					limit = {
+						tag = NOX
+						NOX_trifarix_mechanic_active = yes
+						NOT = { has_country_flag = NOX_trifarix_victory_cooldown }
+					}
+					set_country_flag = { flag = NOX_trifarix_victory_cooldown days = 90 }
+					NOX_trifarix_gain_might_10 = yes
+				}
+			}
+		}
+	}
+
+	# ROOT = new faction member, FROM = faction leader (join requests only, not add_to_faction)
+	on_join_faction = {
+		effect = {
+			FROM = {
+				if = {
+					limit = { tag = NOX NOX_trifarix_mechanic_active = yes NOT = { has_country_flag = NOX_trifarix_diplomacy_cooldown } }
+					set_country_flag = { flag = NOX_trifarix_diplomacy_cooldown days = 90 }
+					NOX_trifarix_gain_vision_5 = yes
+				}
+			}
+		}
+	}
+
+	# ROOT = nation being puppeted, FROM = overlord
+	on_puppet = {
+		effect = {
+			FROM = {
+				if = {
+					limit = { tag = NOX NOX_trifarix_mechanic_active = yes NOT = { has_country_flag = NOX_trifarix_diplomacy_cooldown } }
+					set_country_flag = { flag = NOX_trifarix_diplomacy_cooldown days = 90 }
+					NOX_trifarix_gain_vision_5 = yes
+				}
+			}
+		}
+	}
+
+	# THIS = operation, ROOT = initiating country, FROM = target. Fires when an operation reaches
+	# its outcome; aborted or failed operations never complete and are not rewarded.
+	on_operation_completed = {
+		effect = {
+			ROOT = {
+				if = {
+					limit = { tag = NOX NOX_trifarix_mechanic_active = yes NOT = { has_country_flag = NOX_trifarix_espionage_cooldown } }
+					set_country_flag = { flag = NOX_trifarix_espionage_cooldown days = 60 }
+					NOX_trifarix_gain_guile_5 = yes
+				}
+			}
+		}
+	}
+
+	# ROOT = country whose cipher was broken, FROM = decrypting country
+	on_fully_decrypted_cipher = {
+		effect = {
+			FROM = {
+				if = {
+					limit = { tag = NOX NOX_trifarix_mechanic_active = yes NOT = { has_country_flag = NOX_trifarix_espionage_cooldown } }
+					set_country_flag = { flag = NOX_trifarix_espionage_cooldown days = 60 }
+					NOX_trifarix_gain_guile_5 = yes
+				}
+			}
+		}
+	}
+
+	# SCOPE = operative, ROOT = country that caught it, FROM = country the operative works for
+	on_operative_captured = {
+		effect = {
+			FROM = {
+				if = {
+					limit = { tag = NOX NOX_trifarix_mechanic_active = yes NOT = { has_country_flag = NOX_trifarix_compromise_cooldown } }
+					set_country_flag = { flag = NOX_trifarix_compromise_cooldown days = 30 }
+					NOX_trifarix_lose_guile_5 = yes
+				}
+			}
+		}
+	}
+}

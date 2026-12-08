@@ -1,0 +1,450 @@
+#################################################################
+# IXTAL VIBRATIONAL PARANOIA - NARRATIVE EVENTS
+# Gameplay adaptations, not claims that these scenes are canon.
+# Fired by IXT_pick_vibrational_story_event (weekly, low chance, 60-day
+# shared cooldown), by the paranoia-100 check, or by Aliay's induction date.
+#################################################################
+
+add_namespace = IXT_vibrational
+
+### 1 - ECHOES BENEATH IXAOCAN ###
+# Whether the disturbance is real is decided in secret; the options state both
+# outcomes and the wardens' report (event 2) reveals which one happened.
+country_event = {
+	id = IXT_vibrational.1
+	title = IXT_vibrational.1.t
+	desc = IXT_vibrational.1.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = { flag = IXT_echoes_cooldown days = 240 }
+			clr_country_flag = IXT_echo_is_real
+			clr_country_flag = IXT_echo_result_real
+			clr_country_flag = IXT_echo_result_false
+			clr_country_flag = IXT_echo_ignored_real
+			random_list = {
+				30 = {
+					modifier = {
+						factor = 2.5
+						NOT = { IXT_security_secure = yes }
+					}
+					set_country_flag = IXT_echo_is_real
+				}
+				70 = { }
+			}
+		}
+	}
+
+	# Investigate: costs effort, learns the truth, builds trust.
+	option = {
+		name = IXT_vibrational.1.a
+		trigger = { command_power > 9 }
+		add_command_power = -10
+		IXT_trust_gain_small = yes
+		custom_effect_tooltip = IXT_vibrational.1.a_tt
+		hidden_effect = {
+			if = {
+				limit = { has_country_flag = IXT_echo_is_real }
+				set_country_flag = IXT_echo_result_real
+				set_country_flag = { flag = IXT_incursion_confirmed days = 180 }
+				set_temp_variable = { IXT_vigilance_delta = 5 }
+				IXT_change_vigilance = yes
+			}
+			else = {
+				set_country_flag = IXT_echo_result_false
+				IXT_paranoia_low_decrease_effect = yes
+			}
+			country_event = { id = IXT_vibrational.2 days = 7 }
+		}
+		ai_chance = { base = 10 }
+	}
+
+	# Reinforce: immediate reassurance, nothing learned.
+	option = {
+		name = IXT_vibrational.1.b
+		trigger = { command_power > 14 }
+		add_command_power = -15
+		IXT_paranoia_low_decrease_effect = yes
+		custom_effect_tooltip = IXT_vibrational.1.b_tt
+		ai_chance = { base = 6 }
+	}
+
+	# Dismiss: the council asserts its judgment; risky if the threat is real.
+	option = {
+		name = IXT_vibrational.1.c
+		set_temp_variable = { IXT_vigilance_delta = 5 }
+		IXT_change_vigilance = yes
+		IXT_trust_gain_small = yes
+		custom_effect_tooltip = IXT_vibrational.1.c_tt
+		hidden_effect = {
+			if = {
+				limit = { has_country_flag = IXT_echo_is_real }
+				set_country_flag = IXT_echo_ignored_real
+				country_event = { id = IXT_vibrational.2 days = 30 }
+			}
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+### 2 - THE WARDENS' REPORT (feedback for event 1) ###
+country_event = {
+	id = IXT_vibrational.2
+	title = IXT_vibrational.2.t
+	desc = { trigger = { has_country_flag = IXT_echo_result_real } text = IXT_vibrational.2.d_real }
+	desc = { trigger = { has_country_flag = IXT_echo_result_false } text = IXT_vibrational.2.d_false }
+	desc = { trigger = { has_country_flag = IXT_echo_ignored_real } text = IXT_vibrational.2.d_ignored }
+	is_triggered_only = yes
+
+	option = {
+		name = IXT_vibrational.2.a
+		if = {
+			limit = { has_country_flag = IXT_echo_ignored_real }
+			set_country_flag = { flag = IXT_incursion_confirmed days = 180 }
+			set_temp_variable = { IXT_vigilance_delta = 15 }
+			IXT_change_vigilance = yes
+			IXT_trust_loss_medium = yes
+		}
+		hidden_effect = {
+			clr_country_flag = IXT_echo_is_real
+			clr_country_flag = IXT_echo_result_real
+			clr_country_flag = IXT_echo_result_false
+			clr_country_flag = IXT_echo_ignored_real
+		}
+	}
+}
+
+### 3 - MEMORIES OF A DEAD WORLD ###
+# Inspired by The Axiomata. The finder is an unnamed Semchul initiate; this event
+# does not claim Aliay Qunlan's later trial has happened.
+country_event = {
+	id = IXT_vibrational.3
+	title = IXT_vibrational.3.t
+	desc = IXT_vibrational.3.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = { set_country_flag = IXT_memories_done }
+	}
+
+	option = {
+		name = IXT_vibrational.3.a
+		IXT_paranoia_low_decrease_effect = yes
+		IXT_trust_loss_small = yes
+		set_country_flag = IXT_outside_evidence_suppressed
+		custom_effect_tooltip = IXT_vibrational.3.a_tt
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = IXT_vibrational.3.b
+		set_temp_variable = { IXT_vigilance_delta = 5 }
+		IXT_change_vigilance = yes
+		IXT_trust_gain_small = yes
+		set_country_flag = IXT_outside_evidence_preserved
+		custom_effect_tooltip = IXT_vibrational.3.b_tt
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = IXT_vibrational.3.c
+		trigger = { IXT_trust_at_least_40 = yes }
+		IXT_paranoia_low_increase_effect = yes
+		IXT_trust_gain_medium = yes
+		set_country_flag = IXT_outside_evidence_preserved
+		set_country_flag = IXT_doctrine_reconsidered
+		custom_effect_tooltip = IXT_vibrational.3.b_tt
+		ai_chance = { base = 3 }
+	}
+}
+
+### 4 - DISSENSION WITHIN THE YUN TAL ###
+country_event = {
+	id = IXT_vibrational.4
+	title = IXT_vibrational.4.t
+	desc = IXT_vibrational.4.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = { set_country_flag = { flag = IXT_dissension_cooldown days = 365 } }
+	}
+
+	# Repression: fast reassurance, lasting damage to trust.
+	option = {
+		name = IXT_vibrational.4.a
+		IXT_paranoia_medium_decrease_effect = yes
+		IXT_trust_loss_large = yes
+		if = {
+			limit = { NOT = { has_idea = IXT_hollowed_yun_tal_magistracy } }
+			add_timed_idea = { idea = IXT_hollowed_yun_tal_magistracy days = 365 }
+		}
+		else = {
+			add_stability = -0.03
+		}
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = IXT_vibrational.4.b
+		add_political_power = -25
+		IXT_paranoia_low_increase_effect = yes
+		IXT_trust_gain_small = yes
+		ai_chance = { base = 3 }
+	}
+
+	# Reconciliation: costly, sustainable.
+	option = {
+		name = IXT_vibrational.4.c
+		trigger = {
+			IXT_trust_at_least_30 = yes
+			has_political_power > 49
+		}
+		add_political_power = -50
+		IXT_paranoia_low_decrease_effect = yes
+		IXT_trust_gain_medium = yes
+		add_stability = 0.02
+		ai_chance = { base = 8 }
+	}
+}
+
+### 5 - THE SINS OF THE FAMILY ###
+# Lupe's exile and Lune's imprisonment happened before 985 AN. This is a review,
+# not a new punishment.
+country_event = {
+	id = IXT_vibrational.5
+	title = IXT_vibrational.5.t
+	desc = IXT_vibrational.5.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = { set_country_flag = IXT_sins_done }
+	}
+
+	option = {
+		name = IXT_vibrational.5.a
+		set_temp_variable = { IXT_vigilance_delta = -5 }
+		IXT_change_vigilance = yes
+		IXT_trust_loss_small = yes
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = IXT_vibrational.5.b
+		IXT_paranoia_low_increase_effect = yes
+		IXT_trust_gain_medium = yes
+		add_stability = 0.01
+		set_country_flag = IXT_lupe_exile_lifted
+		custom_effect_tooltip = IXT_vibrational.5.b_tt
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = IXT_vibrational.5.c
+		trigger = { IXT_trust_at_least_50 = yes }
+		set_temp_variable = { IXT_vigilance_delta = 15 }
+		IXT_change_vigilance = yes
+		IXT_trust_gain_small = yes
+		set_country_flag = IXT_lune_case_reopened
+		custom_effect_tooltip = IXT_vibrational.5.c_tt
+		ai_chance = { base = 1 }
+	}
+}
+
+### 6 - A DIFFERENT KIND OF GUARDIAN (Nidalee) ###
+country_event = {
+	id = IXT_vibrational.6
+	title = IXT_vibrational.6.t
+	desc = IXT_vibrational.6.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = { set_country_flag = IXT_nidalee_done }
+	}
+
+	option = {
+		name = IXT_vibrational.6.a
+		set_temp_variable = { IXT_vigilance_delta = 5 }
+		IXT_change_vigilance = yes
+		IXT_trust_gain_small = yes
+		add_timed_idea = { idea = IXT_kashdaji_canopy_watch days = 730 }
+		set_country_flag = IXT_nidalee_coexistence
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = IXT_vibrational.6.b
+		IXT_paranoia_low_decrease_effect = yes
+		IXT_trust_loss_small = yes
+		set_country_flag = IXT_nidalee_refused
+		custom_effect_tooltip = IXT_vibrational.6.b_tt
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = IXT_vibrational.6.c
+		custom_effect_tooltip = IXT_vibrational.6.c_tt
+		ai_chance = { base = 3 }
+	}
+}
+
+### 7 - A STRANGER AMONG US ###
+# Skarner suspects an infiltrator. The event never confirms one.
+country_event = {
+	id = IXT_vibrational.7
+	title = IXT_vibrational.7.t
+	desc = IXT_vibrational.7.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = { set_country_flag = IXT_stranger_done }
+	}
+
+	option = {
+		name = IXT_vibrational.7.a
+		IXT_paranoia_low_decrease_effect = yes
+		IXT_trust_loss_medium = yes
+		add_stability = -0.02
+		custom_effect_tooltip = IXT_vibrational.7.a_tt
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = IXT_vibrational.7.b
+		IXT_paranoia_low_increase_effect = yes
+		IXT_trust_gain_small = yes
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = IXT_vibrational.7.c
+		trigger = {
+			OR = {
+				has_country_flag = IXT_outside_world_acknowledged
+				IXT_trust_at_least_60 = yes
+			}
+		}
+		set_temp_variable = { IXT_vigilance_delta = 15 }
+		IXT_change_vigilance = yes
+		IXT_trust_gain_medium = yes
+		add_stability = 0.02
+		ai_chance = { base = 2 }
+	}
+}
+
+### 8 - PROTECTION AT ANY COST (paranoia reaches 100) ###
+# Re-armed only after paranoia falls below 75. Never starts a war by itself.
+country_event = {
+	id = IXT_vibrational.8
+	title = IXT_vibrational.8.t
+	desc = IXT_vibrational.8.d
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = { set_country_flag = IXT_ultimatum_spent }
+	}
+
+	# Emergency powers: the repressive answer.
+	option = {
+		name = IXT_vibrational.8.a
+		IXT_paranoia_high_decrease_effect = yes
+		IXT_trust_loss_severe = yes
+		add_timed_idea = { idea = IXT_guardians_emergency_powers days = 365 }
+		if = {
+			limit = { NOT = { has_country_leader_with_trait = IXT_skarner_authority_undermined } }
+			set_temp_variable = { IXT_target_paranoia_stage = 2 }
+			IXT_set_skarner_paranoia_stage = yes
+		}
+		if = {
+			limit = { NOT = { has_country_flag = IXT_wardens_mandate } }
+			IXT_close_inner_routes_effect = yes
+			custom_effect_tooltip = IXT_gate_closed_tt
+		}
+		ai_chance = { base = 10 }
+	}
+
+	# Negotiated limits: costly, keeps Skarner as guardian under council review.
+	option = {
+		name = IXT_vibrational.8.b
+		trigger = {
+			IXT_trust_at_least_40 = yes
+			has_political_power > 74
+		}
+		add_political_power = -75
+		IXT_paranoia_medium_decrease_effect = yes
+		IXT_trust_gain_medium = yes
+		set_temp_variable = { IXT_target_paranoia_stage = 1 }
+		IXT_set_skarner_paranoia_stage = yes
+		set_country_flag = IXT_skarner_bound_by_council
+		ai_chance = { base = 6 }
+	}
+
+	# Challenge: opens the existing prefectural challenge; does not start a war.
+	option = {
+		name = IXT_vibrational.8.c
+		trigger = {
+			has_completed_focus = IXT_hear_the_prefectures
+			NOT = { has_country_flag = IXT_prefectural_backing }
+			NOT = { has_country_flag = IXT_challenge_pending }
+		}
+		IXT_trust_gain_small = yes
+		add_stability = -0.03
+		set_country_flag = IXT_authority_challenged
+		set_temp_variable = { IXT_target_paranoia_stage = 3 }
+		IXT_set_skarner_paranoia_stage = yes
+		custom_effect_tooltip = IXT_vibrational.8.c_tt
+		ai_chance = { base = 0 }
+	}
+
+	# Hold him to the Shared Watch he agreed to.
+	option = {
+		name = IXT_vibrational.8.e
+		trigger = { has_country_flag = IXT_shared_watch_authorized }
+		set_temp_variable = { IXT_vigilance_delta = -15 }
+		IXT_change_vigilance = yes
+		IXT_trust_gain_small = yes
+		ai_chance = { base = 8 }
+	}
+}
+
+### 9 - BENEATH THE VIDALION (Aliay Qunlan's induction, about 997 AN) ###
+country_event = {
+	id = IXT_vibrational.9
+	title = IXT_vibrational.9.t
+	desc = IXT_vibrational.9.d
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = IXT_aliay_inducted
+			if = {
+				limit = {
+					has_character = IXT_aliay_qunlan
+					OR = {
+						IXT_is_qiyana_opposition = yes
+						has_country_flag = IXT_qiyana_in_power
+					}
+				}
+				IXT_aliay_qunlan = { set_character_flag = IXT_aligned_qiyana_flag }
+			}
+		}
+	}
+
+	option = {
+		name = IXT_vibrational.9.a
+		custom_effect_tooltip = IXT_vibrational.9_tt
+		IXT_trust_gain_small = yes
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = IXT_vibrational.9.b
+		trigger = { has_country_flag = IXT_paranoia_system_active_flag }
+		custom_effect_tooltip = IXT_vibrational.9_tt
+		set_temp_variable = { IXT_vigilance_delta = -5 }
+		IXT_change_vigilance = yes
+		IXT_trust_loss_small = yes
+		ai_chance = { base = 3 }
+	}
+}

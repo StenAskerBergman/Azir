@@ -139,6 +139,58 @@ on_actions = {
 				set_variable = { IXT_paranoia_weekly_bucket = 0 }
 			}
 
+			### Vibrational Paranoia extension (flag/variable checks only; no scans) ###
+			if = {
+				limit = {
+					original_tag = IXT
+					OR = {
+						NOT = { has_variable = IXT_yun_tal_trust }
+						NOT = { has_country_flag = IXT_named_purge_protection_v1 }
+					}
+				}
+				IXT_ensure_paranoia_extension_state = yes
+			}
+
+			# Aliay Qunlan's Vidalion induction (The Axiomata, about 997 AN).
+			if = {
+				limit = {
+					original_tag = IXT
+					date > 997.1.1
+					has_civil_war = no
+					NOT = { has_country_flag = IXT_aliay_inducted }
+					has_character = IXT_aliay_qunlan
+				}
+				country_event = { id = IXT_vibrational.9 }
+			}
+
+			# Protection at Any Cost: once per crossing of 100, re-armed below 75.
+			if = {
+				limit = {
+					has_country_flag = IXT_ultimatum_spent
+					check_variable = { IXT_paranoia < 75 }
+				}
+				clr_country_flag = IXT_ultimatum_spent
+			}
+			if = {
+				limit = { IXT_ultimatum_can_fire = yes }
+				country_event = { id = IXT_vibrational.8 }
+			}
+
+			# Narrative events: about one in eight weeks, 60-day shared cooldown,
+			# never in the same fortnight as a purge.
+			else_if = {
+				limit = {
+					has_country_flag = IXT_paranoia_system_active_flag
+					has_civil_war = no
+					NOT = { has_country_flag = IXT_vibrational_story_cooldown }
+					has_country_flag = { flag = IXT_last_purge_flag days > 14 }
+				}
+				random_list = {
+					88 = { }
+					12 = { IXT_pick_vibrational_story_event = yes }
+				}
+			}
+
 			if = {
 				limit = {
 					has_country_flag = IXT_kumangra_route_pending

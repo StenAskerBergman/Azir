@@ -227,6 +227,7 @@ country_event = {
 
 	option = {
 		name = IXT_yun_tal.21.a
+		IXT_trust_loss_small = yes
 		ai_chance = { base = 10 }
 
 		custom_effect_tooltip = IXT_characters_will_be_purged_tt
@@ -282,6 +283,7 @@ country_event = {
 
 	option = {
 		name = IXT_yun_tal.22.a
+		IXT_trust_loss_small = yes
 		ai_chance = { base = 10 }
 
 		add_timed_idea = {
@@ -324,6 +326,7 @@ country_event = {
 
 	option = {
 		name = IXT_yun_tal.23.a
+		IXT_trust_loss_small = yes
 		ai_chance = { base = 10 }
 
 		if = {
@@ -403,6 +406,7 @@ country_event = {
 
 	option = {
 		name = IXT_yun_tal.29.a
+		IXT_trust_loss_medium = yes
 		ai_chance = { base = 15 }
 
 		if = {
@@ -468,6 +472,7 @@ country_event = {
 
 	option = {
 		name = IXT_yun_tal.31.a
+		IXT_trust_loss_small = yes
 		ai_chance = { base = 10 }
 
 		custom_effect_tooltip = IXT_characters_will_be_purged_tt
@@ -525,6 +530,7 @@ country_event = {
 
 	option = {
 		name = IXT_yun_tal.32.a
+		IXT_trust_loss_small = yes
 		ai_chance = { base = 10 }
 
 		add_ideas = IXT_unorthodox_axiomata_banned_army
@@ -562,6 +568,7 @@ country_event = {
 
 	option = {
 		name = IXT_yun_tal.33.a
+		IXT_trust_loss_small = yes
 		ai_chance = { base = 10 }
 
 		add_timed_idea = {
@@ -601,6 +608,7 @@ country_event = {
 
 	option = {
 		name = IXT_yun_tal.38.a
+		IXT_trust_loss_medium = yes
 		ai_chance = { base = 12 }
 
 		if = {
@@ -664,6 +672,7 @@ country_event = {
 
 	option = {
 		name = IXT_yun_tal.39.a
+		IXT_trust_loss_medium = yes
 		ai_chance = { base = 12 }
 
 		if = {
@@ -724,6 +733,7 @@ country_event = {
 
 	option = {
 		name = IXT_yun_tal.41.a
+		IXT_trust_loss_small = yes
 		ai_chance = { base = 10 }
 
 		add_timed_idea = {
@@ -763,6 +773,7 @@ country_event = {
 
 	option = {
 		name = IXT_yun_tal.48.a
+		IXT_trust_loss_medium = yes
 		ai_chance = { base = 12 }
 
 		set_country_flag = IXT_great_flotilla_purge_done
@@ -815,6 +826,7 @@ country_event = {
 
 	option = {
 		name = IXT_yun_tal.51.a
+		IXT_trust_loss_small = yes
 		ai_chance = { base = 10 }
 
 		add_stability = -0.03
@@ -852,6 +864,7 @@ country_event = {
 
 	option = {
 		name = IXT_yun_tal.58.a
+		IXT_trust_loss_medium = yes
 		ai_chance = { base = 12 }
 
 		clr_country_flag = IXT_arcology_workshops_sealed_flag
@@ -897,14 +910,29 @@ country_event = {
 	desc = IXT_yun_tal.60.d
 	is_triggered_only = yes
 
+	# Fight: the existing outcome (split if possible, otherwise Skarner's isolation).
 	option = {
 		name = IXT_yun_tal.60.a
+		custom_effect_tooltip = IXT_yun_tal.60.a_tt
 		if = {
 			limit = { IXT_is_qiyana_opposition = yes has_civil_war = no }
 			IXT_decrease_qiyana_army_support = yes
 			if = { limit = { IXT_can_split = yes } IXT_play_as_qiyana = yes }
 			else = { IXT_confirm_isolation = yes }
 		}
+		ai_chance = { factor = 5 }
+	}
+
+	# Stand down: no war. The conspiracy ends; Skarner keeps power and his paranoia.
+	option = {
+		name = IXT_yun_tal.60.b
+		if = {
+			limit = { IXT_is_qiyana_opposition = yes has_civil_war = no }
+			add_stability = -0.03
+			IXT_trust_loss_medium = yes
+			IXT_abandon_qiyana_conspiracy = yes
+		}
+		ai_chance = { factor = 5 }
 	}
 }
 

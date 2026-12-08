@@ -1,0 +1,78 @@
+#################################################################
+# Vibrational Paranoia panel: tier, threshold, trust, security, resolutions
+#################################################################
+
+defined_text = {
+	name = GetIXTParanoiaTierName
+	text = { trigger = { IXT_paranoia_tier_ultimatum = yes } localization_key = IXT_tier_ultimatum }
+	text = { trigger = { IXT_paranoia_tier_any_cost = yes } localization_key = IXT_tier_any_cost }
+	text = { trigger = { IXT_paranoia_tier_under_watch = yes } localization_key = IXT_tier_under_watch }
+	text = { trigger = { IXT_paranoia_tier_suspicion = yes } localization_key = IXT_tier_suspicion }
+	text = { localization_key = IXT_tier_watchful }
+}
+
+defined_text = {
+	name = GetIXTParanoiaNextThreshold
+	text = { trigger = { IXT_paranoia_tier_ultimatum = yes } localization_key = IXT_next_threshold_ultimatum }
+	text = { trigger = { IXT_paranoia_tier_any_cost = yes } localization_key = IXT_next_threshold_100 }
+	text = { trigger = { IXT_paranoia_tier_under_watch = yes } localization_key = IXT_next_threshold_75 }
+	text = { trigger = { IXT_paranoia_tier_suspicion = yes } localization_key = IXT_next_threshold_50 }
+	text = { localization_key = IXT_next_threshold_25 }
+}
+
+defined_text = {
+	name = GetIXTTrustBand
+	text = { trigger = { check_variable = { IXT_yun_tal_trust > 59 } } localization_key = IXT_trust_band_confident }
+	text = { trigger = { check_variable = { IXT_yun_tal_trust > 39 } } localization_key = IXT_trust_band_guarded }
+	text = { trigger = { check_variable = { IXT_yun_tal_trust > 19 } } localization_key = IXT_trust_band_strained }
+	text = { localization_key = IXT_trust_band_broken }
+}
+
+defined_text = {
+	name = GetIXTSecurityLevel
+	text = { trigger = { IXT_security_threatened = yes } localization_key = IXT_security_level_threatened }
+	text = { trigger = { IXT_security_contested = yes } localization_key = IXT_security_level_contested }
+	text = { localization_key = IXT_security_level_secure }
+}
+
+# Skarner's perception (the meter) against actual conditions.
+defined_text = {
+	name = GetIXTPerceptionGap
+	text = {
+		trigger = {
+			check_variable = { IXT_paranoia > 49 }
+			IXT_security_secure = yes
+		}
+		localization_key = IXT_perception_exceeds
+	}
+	text = {
+		trigger = {
+			check_variable = { IXT_paranoia < 25 }
+			IXT_security_threatened = yes
+		}
+		localization_key = IXT_perception_lags
+	}
+	text = { localization_key = IXT_perception_matches }
+}
+
+defined_text = {
+	name = GetIXTSharedWatchStatus
+	text = {
+		trigger = { NOT = { has_country_flag = IXT_shared_watch_authorized } }
+		localization_key = IXT_resolution_shared_locked
+	}
+	text = {
+		trigger = { NOT = { has_country_flag = IXT_shared_watch_defense_receipt } }
+		localization_key = IXT_resolution_shared_progress
+	}
+	text = { localization_key = IXT_resolution_shared_ready }
+}
+
+defined_text = {
+	name = GetIXTQiyanaRouteStatus
+	text = {
+		trigger = { IXT_is_qiyana_opposition = yes }
+		localization_key = IXT_resolution_qiyana_conspiracy
+	}
+	text = { localization_key = IXT_resolution_qiyana_default }
+}

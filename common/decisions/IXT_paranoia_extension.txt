@@ -1,0 +1,99 @@
+#################################################################
+# THE WATCHER BENEATH IXAOCAN - additional decisions
+# Same category as the existing Vibrational Paranoia decisions
+# (IXT_paranoia_system), in the way IXT_shared_watch.txt adds to it.
+#################################################################
+
+IXT_paranoia_system = {
+
+	# The Nasiana are the outsiders; the barrier tended by the Semchul gardeners
+	# keeps them out. Credible, but slow and expensive, security work.
+	IXT_strengthen_the_veil = {
+		priority = 305
+		icon = generic_fortification
+
+		allowed = { original_tag = IXT }
+
+		visible = {
+			has_country_flag = IXT_paranoia_system_active_flag
+		}
+
+		available = {
+			has_country_flag = IXT_paranoia_system_active_flag
+			has_civil_war = no
+			owns_state = 35
+			controls_state = 35
+		}
+
+		cost = 50
+		days_remove = 60
+		days_re_enable = 180
+
+		complete_effect = {
+			custom_effect_tooltip = IXT_strengthen_the_veil_tt
+		}
+
+		cancel_trigger = {
+			OR = {
+				has_civil_war = yes
+				NOT = { controls_state = 35 }
+			}
+		}
+
+		remove_effect = {
+			if = {
+				limit = {
+					has_country_flag = IXT_paranoia_system_active_flag
+					controls_state = 35
+				}
+				IXT_paranoia_low_decrease_effect = yes
+				add_timed_idea = { idea = IXT_veil_strengthened days = 180 }
+			}
+		}
+
+		ai_will_do = {
+			base = 4
+			modifier = { add = 6 check_variable = { IXT_paranoia > 49 } }
+			modifier = { factor = 0 has_political_power < 80 }
+		}
+	}
+
+	# Constructive and risky: Skarner is shown that the world beyond survived.
+	IXT_present_outside_evidence = {
+		priority = 304
+		icon = generic_research
+
+		allowed = { original_tag = IXT }
+
+		visible = {
+			has_country_flag = IXT_paranoia_system_active_flag
+			has_country_flag = IXT_outside_evidence_preserved
+			NOT = { has_country_flag = IXT_outside_world_acknowledged }
+		}
+
+		available = {
+			has_country_flag = IXT_paranoia_system_active_flag
+			IXT_skarner_guardian_rules = yes
+			IXT_trust_at_least_30 = yes
+			custom_trigger_tooltip = {
+				tooltip = IXT_present_outside_evidence_paranoia_tt
+				check_variable = { IXT_paranoia < 90 }
+			}
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			IXT_paranoia_low_increase_effect = yes
+			IXT_trust_gain_large = yes
+			set_country_flag = IXT_outside_world_acknowledged
+			custom_effect_tooltip = IXT_present_outside_evidence_tt
+		}
+
+		ai_will_do = {
+			base = 0
+			modifier = { add = 8 check_variable = { IXT_yun_tal_trust > 39 } check_variable = { IXT_paranoia < 60 } }
+		}
+	}
+}
