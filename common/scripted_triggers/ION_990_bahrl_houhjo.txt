@@ -1,0 +1,74 @@
+BHL_990_wuju_teacher_eligible = {
+    has_character = ION_master_yi
+    OR = {
+        AND = {
+            NOT = { has_country_flag = BHL_wuju_hillside }
+            67 = { is_owned_and_controlled_by = BHL }
+        }
+        AND = {
+            has_country_flag = BHL_wuju_hillside
+            66 = { is_owned_and_controlled_by = BHL }
+        }
+    }
+    NOT = { ION = { has_country_flag = ION_orders_groves_wuju_school_active } }
+}
+
+BHL_990_wuju_school_available = {
+    has_country_flag = BHL_990_yi_consented
+    BHL_990_wuju_teacher_eligible = yes
+}
+
+BHL_990_passage_live = {
+    has_country_flag = BHL_990_passage_accepted
+    has_idea = BHL_province_shelter_network
+    NOT = { has_war_with = NIO }
+    NOT = { has_war_with = NOX }
+    OR = {
+        AND = {
+            has_country_flag = BHL_990_passage_signed_nio
+            68 = { is_owned_and_controlled_by = NIO }
+        }
+        AND = {
+            has_country_flag = BHL_990_passage_signed_nox
+            68 = { is_owned_and_controlled_by = NOX }
+        }
+    }
+}
+
+HJO_990_seated = {
+    tag = HJO
+    has_capitulated = no
+    has_civil_war = no
+    59 = { is_owned_and_controlled_by = HJO }
+}
+
+HJO_990_has_port = {
+    OR = {
+        56 = { is_owned_and_controlled_by = HJO }
+        58 = { is_owned_and_controlled_by = HJO }
+        59 = { is_owned_and_controlled_by = HJO }
+    }
+}
+
+HJO_990_pallas_foreign_host = {
+    NOT = { tag = HJO }
+    exists = yes
+    is_subject = no
+    has_capitulated = no
+    has_civil_war = no
+    NOT = { has_war_with = HJO }
+    57 = { is_owned_and_controlled_by = PREV }
+}
+
+HJO_990_commerce_eligible = {
+    exists = yes
+    is_subject = no
+    has_capitulated = no
+    has_civil_war = no
+    NOT = { has_war_with = HJO }
+    OR = {
+        AND = { tag = ION 85 = { is_owned_and_controlled_by = ION } }
+        AND = { tag = BHL 66 = { is_owned_and_controlled_by = BHL } }
+        AND = { tag = ZHY 60 = { is_owned_and_controlled_by = ZHY } }
+    }
+}

@@ -6,20 +6,27 @@ focus_tree = {
 	}
 	reset_on_civilwar = no
 	initial_show_position = { focus = BHL_province_council }
-	continuous_focus_position = { x = 0 y = 950 }
+	continuous_focus_position = { x = 0 y = 1900 }
 	shared_focus = ION_provinces_joint_root
+	shared_focus = ION_reg_first_letters
 
 	focus = {
 		id = BHL_province_council
 		icon = GFX_goal_generic_political_pressure
-		x = 4
+		x = 16
 		y = 0
 		cost = 2
 		available = { BHL_province_local_council = yes }
 		cancel_if_invalid = yes
 		completion_reward = {
 			add_political_power = 35
-			66 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			if = {
+				limit = { 66 = { is_owned_and_controlled_by = BHL free_building_slots = { building = infrastructure size > 0 } } }
+				66 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			else = {
+				add_political_power = 10
+			}
 		}
 		ai_will_do = { factor = 4 }
 	}
@@ -28,7 +35,7 @@ focus_tree = {
 		id = BHL_province_open_shelters
 		icon = GFX_goal_generic_construct_civ_factory
 		prerequisite = { focus = BHL_province_council }
-		x = 4
+		x = 16
 		y = 1
 		cost = 3
 		available = { BHL_province_local_council = yes }
@@ -46,7 +53,7 @@ focus_tree = {
 		id = BHL_province_civilian_register
 		icon = GFX_goal_generic_national_unity
 		prerequisite = { focus = BHL_province_open_shelters }
-		x = 4
+		x = 16
 		y = 2
 		cost = 2
 		available = { BHL_province_local_council = yes }
@@ -62,7 +69,7 @@ focus_tree = {
 		icon = GFX_goal_generic_defence
 		prerequisite = { focus = BHL_province_civilian_register }
 		mutually_exclusive = { focus = BHL_province_command_charter }
-		x = 2
+		x = 14
 		y = 3
 		cost = 3
 		available = { BHL_province_local_council = yes }
@@ -71,7 +78,7 @@ focus_tree = {
 			add_stability = 0.04
 			add_war_support = 0.02
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 3 modifier = { factor = 2.67 is_historical_focus_on = yes } }
 	}
 
 	focus = {
@@ -79,7 +86,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = BHL_province_civilian_register }
 		mutually_exclusive = { focus = BHL_province_defensive_charter }
-		x = 6
+		x = 18
 		y = 3
 		cost = 3
 		available = { BHL_province_local_council = yes }
@@ -99,7 +106,7 @@ focus_tree = {
 		id = BHL_province_keep_the_halls_open
 		icon = GFX_goal_generic_national_unity
 		prerequisite = { focus = BHL_province_defensive_charter focus = BHL_province_command_charter }
-		x = 4
+		x = 16
 		y = 4
 		cost = 4
 		available = {
@@ -121,4 +128,635 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 5 }
 	}
+
+    focus = {
+        id = BHL_elder_hearings
+        icon = GFX_goal_capital_building
+        x = 6
+        y = 1
+        cost = 2
+        prerequisite = { focus = BHL_province_council }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 25
+        }
+        ai_will_do = {
+            factor = 3
+            modifier = { factor = 2.66667 is_historical_focus_on = yes }
+        }
+    }
+
+    focus = {
+        id = BHL_hall_accounts
+        icon = GFX_goal_books
+        x = 4
+        y = 2
+        cost = 2
+        prerequisite = { focus = BHL_elder_hearings }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+            add_ideas = BHL_halls_1
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_sealed_copies
+        icon = GFX_goal_big_bookstack
+        x = 10
+        y = 3
+        cost = 3
+        prerequisite = { focus = BHL_province_civilian_register }
+        prerequisite = { focus = BHL_elder_hearings }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 10
+            set_country_flag = BHL_990_hall_privacy
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_ward_stores
+        icon = GFX_goal_food_banks
+        x = 4
+        y = 3
+        cost = 3
+        prerequisite = { focus = BHL_hall_accounts }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = support_equipment amount = 80 producer = ROOT }
+            swap_ideas = { remove_idea = BHL_halls_1 add_idea = BHL_halls_2 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_ferry_keepers
+        icon = GFX_goal_generic_construct_naval_dockyard
+        x = 10
+        y = 4
+        cost = 2
+        prerequisite = { focus = BHL_sealed_copies }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = convoy amount = 10 producer = ROOT }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_moot_review
+        icon = GFX_goal_court_order
+        x = 7
+        y = 5
+        cost = 3
+        prerequisite = { focus = BHL_ward_stores }
+        prerequisite = { focus = BHL_ferry_keepers }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 25
+            swap_ideas = { remove_idea = BHL_halls_2 add_idea = BHL_halls_3 }
+        }
+        ai_will_do = {
+            factor = 3
+            modifier = { factor = 2.66667 is_historical_focus_on = yes }
+        }
+    }
+
+    focus = {
+        id = BHL_village_schools
+        icon = GFX_goal_books
+        x = 1
+        y = 2
+        cost = 3
+        prerequisite = { focus = BHL_elder_hearings }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_tech_bonus = { name = BHL_village_schools bonus = 0.5 uses = 1 category = industry }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_shared_granaries
+        icon = GFX_goal_rice_bowl
+        x = 1
+        y = 3
+        cost = 3
+        prerequisite = { focus = BHL_hall_accounts }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = {
+                limit = { 66 = { is_owned_and_controlled_by = BHL free_building_slots = { building = industrial_complex size > 0 } } }
+                66 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+            }
+            else = {
+                add_equipment_to_stockpile = { type = support_equipment amount = 40 producer = ROOT }
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_wuju_ruins
+        icon = GFX_goal_generic_fortify_city
+        x = 13
+        y = 5
+        cost = 2
+        prerequisite = { focus = BHL_province_civilian_register }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            army_experience = 5
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_memorial
+        icon = GFX_goal_religious_solidarity
+        x = 13
+        y = 6
+        cost = 3
+        prerequisite = { focus = BHL_wuju_ruins }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+        }
+        ai_will_do = {
+            factor = 3
+            modifier = { factor = 2.66667 is_historical_focus_on = yes }
+        }
+    }
+
+    focus = {
+        id = BHL_teacher_invitation
+        icon = GFX_goal_books
+        x = 13
+        y = 7
+        cost = 3
+        prerequisite = { focus = BHL_memorial }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = {
+                limit = { BHL_990_wuju_teacher_eligible = yes }
+                set_country_flag = { flag = BHL_990_yi_pending days = 14 }
+                country_event = { id = BHL_990_councils.1 }
+            }
+            else = {
+                add_political_power = 10
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_restore_school
+        icon = GFX_goal_generic_fortify_city
+        x = 13
+        y = 8
+        cost = 5
+        prerequisite = { focus = BHL_teacher_invitation }
+        available = { BHL_province_local_council = yes NOT = { has_country_flag = BHL_990_yi_pending } OR = { NOT = { BHL_990_wuju_school_available = yes } has_political_power > 19.99 } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = {
+                limit = { BHL_990_wuju_school_available = yes has_political_power > 19.99 }
+                add_political_power = -20
+                add_stability = -0.02
+                army_experience = 10
+                set_country_flag = BHL_990_school_funded
+            }
+            else = {
+                custom_effect_tooltip = BHL_990_memorial_retained_tt
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_wuju_disciplines
+        icon = GFX_goal_elite_samurai
+        x = 13
+        y = 9
+        cost = 3
+        prerequisite = { focus = BHL_restore_school }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = {
+                limit = { has_country_flag = BHL_990_school_funded BHL_990_wuju_school_available = yes }
+                swap_ideas = { remove_idea = BHL_ashes_of_wuju add_idea = BHL_wuju_school_1 }
+            }
+            else = {
+                army_experience = 5
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_student_volunteers
+        icon = GFX_goal_elite_samurai
+        x = 13
+        y = 10
+        cost = 3
+        prerequisite = { focus = BHL_wuju_disciplines }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            army_experience = 8
+            if = {
+                limit = {
+                    has_character = ION_wukong
+                    BHL_990_wuju_school_available = yes
+                    has_country_flag = BHL_990_school_funded
+                }
+                country_event = { id = BHL_990_councils.2 }
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_wuju_legacy
+        icon = GFX_goal_golden_emblem
+        x = 13
+        y = 11
+        cost = 3
+        prerequisite = { focus = BHL_student_volunteers }
+        prerequisite = { focus = BHL_village_schools }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = {
+                limit = { has_idea = BHL_wuju_school_1 BHL_990_wuju_school_available = yes }
+                swap_ideas = { remove_idea = BHL_wuju_school_1 add_idea = BHL_wuju_school_2 }
+            }
+            else = {
+                add_stability = 0.02
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_epool_witnesses
+        icon = GFX_goal_generic_investigation
+        x = 24
+        y = 3
+        cost = 2
+        prerequisite = { focus = BHL_province_civilian_register }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            army_experience = 5
+        }
+        ai_will_do = {
+            factor = 3
+            modifier = { factor = 2.66667 is_historical_focus_on = yes }
+        }
+    }
+
+    focus = {
+        id = BHL_hidden_routes
+        icon = GFX_goal_generic_construct_infrastructure
+        x = 21
+        y = 4
+        cost = 3
+        prerequisite = { focus = BHL_epool_witnesses }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = support_equipment amount = 50 producer = ROOT }
+        }
+        ai_will_do = {
+            factor = 2
+            modifier = { factor = 4 has_defensive_war = yes }
+        }
+    }
+
+    focus = {
+        id = BHL_veteran_stewards
+        icon = GFX_goal_generic_army_doctrines
+        x = 24
+        y = 4
+        cost = 3
+        prerequisite = { focus = BHL_epool_witnesses }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_command_power = 10
+            add_war_support = 0.02
+        }
+        ai_will_do = {
+            factor = 2
+            modifier = { factor = 4 has_defensive_war = yes }
+        }
+    }
+
+    focus = {
+        id = BHL_civilian_watch
+        icon = GFX_goal_shield_generic
+        x = 23
+        y = 5
+        cost = 3
+        prerequisite = { focus = BHL_hidden_routes }
+        prerequisite = { focus = BHL_veteran_stewards }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            swap_ideas = { remove_idea = BHL_shadow_of_bahrli_outpost add_idea = BHL_frontier_watch_1 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_stocked_crossings
+        icon = GFX_goal_food_banks
+        x = 21
+        y = 6
+        cost = 3
+        prerequisite = { focus = BHL_civilian_watch }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = infantry_equipment amount = 100 producer = ROOT }
+            army_experience = 5
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_returning_families
+        icon = GFX_goal_refugee_management
+        x = 19
+        y = 5
+        cost = 3
+        prerequisite = { focus = BHL_hidden_routes }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_terms_to_neighbors
+        icon = GFX_goal_foreign_diplomacy
+        x = 7
+        y = 6
+        cost = 2
+        prerequisite = { focus = BHL_moot_review }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 10
+            custom_effect_tooltip = BHL_990_covenant_terms_tt
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_provincial_voice
+        icon = GFX_goal_tribal_handshake
+        x = 7
+        y = 7
+        cost = 3
+        prerequisite = { focus = BHL_terms_to_neighbors }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 15
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_local_guarantee
+        icon = GFX_goal_new_treaty
+        x = 7
+        y = 8
+        cost = 3
+        prerequisite = { focus = BHL_provincial_voice }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_covenant_review
+        icon = GFX_goal_new_treaty
+        x = 7
+        y = 9
+        cost = 3
+        prerequisite = { focus = BHL_local_guarantee }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = {
+                limit = { ION_pj_joint_available = yes }
+                add_timed_idea = { idea = BHL_covenant_review_spirit days = 180 }
+            }
+            else = {
+                add_political_power = 25
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_outpost_petition
+        icon = GFX_goal_foreign_diplomacy
+        x = 29
+        y = 5
+        cost = 3
+        prerequisite = { focus = BHL_province_defensive_charter focus = BHL_province_command_charter }
+        prerequisite = { focus = BHL_epool_witnesses }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            BHL_990_send_passage_offer = yes
+        }
+        ai_will_do = {
+            factor = 3
+            modifier = { factor = 2.66667 is_historical_focus_on = yes }
+        }
+    }
+
+    focus = {
+        id = BHL_inland_route
+        icon = GFX_goal_generic_construct_infrastructure
+        x = 31
+        y = 6
+        cost = 2
+        prerequisite = { focus = BHL_outpost_petition }
+        available = { BHL_province_local_council = yes NOT = { has_country_flag = BHL_province_passage_pending } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = {
+                limit = { NOT = { BHL_990_passage_live = yes } }
+                add_stability = 0.01
+                add_equipment_to_stockpile = { type = support_equipment amount = 50 producer = ROOT }
+            }
+            else = {
+                add_equipment_to_stockpile = { type = support_equipment amount = 25 producer = ROOT }
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_passage_account
+        icon = GFX_goal_court_order
+        x = 27
+        y = 6
+        cost = 3
+        prerequisite = { focus = BHL_outpost_petition }
+        available = { BHL_province_local_council = yes NOT = { has_country_flag = BHL_province_passage_pending } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = {
+                limit = { BHL_990_passage_live = yes }
+                custom_effect_tooltip = BHL_990_crossing_receipt_tt
+            }
+            else = {
+                custom_effect_tooltip = BHL_990_inland_receipt_tt
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_border_settlement
+        icon = GFX_goal_foreign_diplomacy
+        x = 25
+        y = 7
+        cost = 3
+        prerequisite = { focus = BHL_passage_account }
+        prerequisite = { focus = BHL_civilian_watch }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            swap_ideas = { remove_idea = BHL_frontier_watch_1 add_idea = BHL_frontier_watch_2 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_halls_endure
+        icon = GFX_goal_capital_building
+        x = 16
+        y = 12
+        cost = 4
+        prerequisite = { focus = BHL_moot_review }
+        prerequisite = { focus = BHL_wuju_legacy }
+        prerequisite = { focus = BHL_border_settlement }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 30
+            if = {
+                limit = { has_country_flag = BHL_province_register_breached }
+                custom_effect_tooltip = BHL_990_breach_unresolved_tt
+            }
+            else = {
+                if = {
+                    limit = { has_country_flag = BHL_province_register_restitution }
+                    custom_effect_tooltip = BHL_province_restitution_record_tt
+                }
+                else = {
+                    custom_effect_tooltip = BHL_990_register_kept_tt
+                }
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_elders_seal
+        icon = GFX_goal_country_deal
+        x = 3
+        y = 13
+        cost = 4
+        prerequisite = { focus = BHL_moot_review }
+        mutually_exclusive = { focus = BHL_school_seal focus = BHL_epool_seal focus = BHL_covenant_seal }
+        available = { BHL_province_local_council = yes NOT = { has_country_flag = BHL_province_register_breached } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = BHL_elders_seal_spirit
+        }
+        ai_will_do = {
+            factor = 2
+            modifier = { factor = 4 is_historical_focus_on = yes }
+        }
+    }
+
+    focus = {
+        id = BHL_school_seal
+        icon = GFX_goal_golden_emblem
+        x = 12
+        y = 13
+        cost = 4
+        prerequisite = { focus = BHL_wuju_legacy }
+        mutually_exclusive = { focus = BHL_elders_seal focus = BHL_epool_seal focus = BHL_covenant_seal }
+        available = { BHL_province_local_council = yes has_idea = BHL_wuju_school_2 BHL_990_wuju_school_available = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = BHL_school_seal_spirit
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_epool_seal
+        icon = GFX_goal_shield_generic2
+        x = 25
+        y = 13
+        cost = 4
+        prerequisite = { focus = BHL_border_settlement }
+        mutually_exclusive = { focus = BHL_elders_seal focus = BHL_school_seal focus = BHL_covenant_seal }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = {
+                limit = { 68 = { is_owned_and_controlled_by = BHL } }
+                BHL_990_begin_epool_reconstruction = yes
+            }
+            else = { add_ideas = BHL_epool_seal_spirit }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = BHL_covenant_seal
+        icon = GFX_goal_new_treaty
+        x = 7
+        y = 13
+        cost = 4
+        prerequisite = { focus = BHL_covenant_review }
+        mutually_exclusive = { focus = BHL_elders_seal focus = BHL_school_seal focus = BHL_epool_seal }
+        available = { BHL_province_local_council = yes ION_pj_joint_available = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = BHL_covenant_seal_spirit
+        }
+        ai_will_do = { factor = 2 }
+    }
 }

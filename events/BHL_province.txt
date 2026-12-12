@@ -16,7 +16,13 @@ country_event = {
 		if = {
 			limit = { BHL_province_passage_acceptance_valid = yes }
 			add_stability = 0.01
+			if = {
+				limit = { tag = NIO }
+				BHL = { set_country_flag = BHL_990_passage_signed_nio }
+			}
+			else = { BHL = { set_country_flag = BHL_990_passage_signed_nox } }
 			BHL = {
+				set_country_flag = BHL_990_passage_accepted
 				clr_country_flag = BHL_province_passage_pending
 				add_stability = 0.025
 				country_event = { id = BHL_province.3 }
@@ -28,7 +34,7 @@ country_event = {
 		ai_chance = { factor = 2 }
 		if = {
 			limit = {
-				tag = NIO
+				BHL_province_passage_recipient = yes
 				BHL = { has_country_flag = BHL_province_passage_pending }
 			}
 			BHL = {
@@ -46,7 +52,10 @@ country_event = {
 	title = BHL_province.2.t
 	desc = BHL_province.2.d
 	picture = GFX_report_event_generic_read_write
-	immediate = { clr_country_flag = BHL_province_passage_pending }
+	immediate = {
+		clr_country_flag = BHL_province_passage_pending
+		set_country_flag = BHL_990_passage_offered
+	}
 	option = { name = BHL_province.passage_acknowledge }
 }
 

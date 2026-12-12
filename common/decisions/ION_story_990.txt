@@ -1,0 +1,55 @@
+ION_story_990_hearings = {
+	ION_story_990_open_hearing = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = { NOT = { has_country_flag = ION_story_990_opened } }
+		available = { ION_campaign_council_seated = yes }
+		complete_effect = {
+			set_country_flag = ION_story_990_opened
+			country_event = { id = ionia_story_990.1 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	ION_story_990_answer_rolls = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			OR = {
+				has_country_flag = ION_story_990_public_hearing
+				has_country_flag = ION_story_990_closed_hearing
+			}
+			NOT = { has_country_flag = ION_story_990_rolls_heard }
+		}
+		available = {
+			ION_campaign_council_seated = yes
+			NOT = { has_country_flag = ION_story_990_waiting_on_rolls }
+		}
+		complete_effect = {
+			set_country_flag = ION_story_990_rolls_heard
+			country_event = { id = ionia_story_990.2 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	ION_story_990_publish_settlement = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = {
+			OR = {
+				has_country_flag = ION_story_990_public_audit
+				has_country_flag = ION_story_990_supply_office
+			}
+			NOT = { has_country_flag = ION_story_990_settlement_called }
+		}
+		available = {
+			ION_campaign_council_seated = yes
+			has_country_flag = ION_constitution_ratified
+		}
+		complete_effect = {
+			set_country_flag = ION_story_990_settlement_called
+			country_event = { id = ionia_story_990.3 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+}

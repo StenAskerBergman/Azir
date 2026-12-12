@@ -1,0 +1,67 @@
+add_namespace = ZHY_story_990
+
+country_event = {
+    id = ZHY_story_990.1
+    is_triggered_only = yes
+    timeout_days = 14
+    title = ZHY_story_990.1.t
+    picture = GFX_report_event_generic_read_write
+
+    desc = ZHY_story_990.1.d
+
+    option = {
+        name = ZHY_story_990.1.a
+        ai_chance = { base = 1 }
+        set_country_flag = ZHY_story_990_heard
+        add_ideas = ZHY_story_990_provisional_orders
+    }
+}
+
+country_event = {
+    id = ZHY_story_990.2
+    is_triggered_only = yes
+    timeout_days = 14
+    title = ZHY_story_990.2.t
+    picture = GFX_report_event_generic_read_write
+
+    desc = ZHY_story_990.2.d
+
+    option = {
+        name = ZHY_story_990.2.a
+        ai_chance = { base = 3 }
+        set_country_flag = ZHY_story_990_funded
+        swap_ideas = { remove_idea = ZHY_story_990_provisional_orders add_idea = ZHY_story_990_shared_yards }
+        add_equipment_to_stockpile = { type = support_equipment amount = 50 producer = ZHY }
+    }
+
+    option = {
+        name = ZHY_story_990.2.b
+        ai_chance = { base = 2 }
+        set_country_flag = ZHY_story_990_funded
+        swap_ideas = { remove_idea = ZHY_story_990_provisional_orders add_idea = ZHY_story_990_armory_commission }
+        add_equipment_to_stockpile = { type = infantry_equipment amount = 100 producer = ZHY }
+    }
+}
+
+country_event = {
+    id = ZHY_story_990.3
+    is_triggered_only = yes
+    timeout_days = 14
+    title = ZHY_story_990.3.t
+    picture = GFX_report_event_generic_read_write
+
+    desc = ZHY_story_990.3.d
+
+    option = {
+        name = ZHY_story_990.3.a
+        ai_chance = { base = 1 }
+        set_country_flag = ZHY_story_990_sealed
+        if = {
+            limit = { has_idea = ZHY_story_990_shared_yards }
+            swap_ideas = { remove_idea = ZHY_story_990_shared_yards add_idea = ZHY_story_990_grove_apprenticeships }
+        }
+        else = {
+            swap_ideas = { remove_idea = ZHY_story_990_armory_commission add_idea = ZHY_story_990_kashuri_standards }
+        }
+    }
+}

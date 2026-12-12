@@ -164,9 +164,19 @@ country_event = {
 	picture = GFX_report_event_generic_sign_treaty1
 	is_triggered_only = yes
 
+	timeout_days = 29
+	# The default on silence is refusal. Only the affirmative option transfers a country.
+	option = {
+		name = ION_champions.9.b
+		ai_chance = { base = 20 }
+		FROM = {
+			clr_country_flag = ION_ct_union_pending
+			country_event = { id = ION_champions.11 }
+		}
+	}
 	option = {
 		name = ION_champions.9.a
-		trigger = { FROM = { exists = yes ION_ct_friendly_with_root = yes } }
+		trigger = { FROM = { exists = yes has_country_flag = ION_ct_union_pending ION_ct_friendly_with_root = yes } }
 		ai_chance = { base = 80 }
 		save_event_target_as = ION_ct_receiver
 		FROM = {
@@ -176,15 +186,9 @@ country_event = {
 		}
 		clr_country_flag = ION_ct_hosting_wuju_masters
 		clr_country_flag = ION_ct_hosting_kennen
+		set_country_flag = ION_reg_received_union
+		set_country_flag = { flag = ION_reg_union_interval days = 90 }
 		annex_country = { target = FROM transfer_troops = yes }
-	}
-	option = {
-		name = ION_champions.9.b
-		ai_chance = { base = 20 }
-		FROM = {
-			clr_country_flag = ION_ct_union_pending
-			country_event = { id = ION_champions.11 }
-		}
 	}
 }
 
@@ -196,9 +200,19 @@ country_event = {
 	picture = GFX_report_event_generic_sign_treaty1
 	is_triggered_only = yes
 
+	timeout_days = 29
+	# The default on silence is refusal. Only the affirmative option transfers a country.
+	option = {
+		name = ION_champions.10.b
+		ai_chance = { base = 90 }
+		FROM = {
+			clr_country_flag = ION_ct_union_pending
+			country_event = { id = ION_champions.11 }
+		}
+	}
 	option = {
 		name = ION_champions.10.a
-		trigger = { FROM = { exists = yes ION_ct_friendly_with_root = yes } }
+		trigger = { FROM = { exists = yes has_country_flag = ION_ct_union_pending ION_ct_friendly_with_root = yes } }
 		ai_chance = {
 			base = 10
 			modifier = { factor = 5 is_subject_of = FROM }
@@ -213,15 +227,7 @@ country_event = {
 		}
 		every_owned_state = { add_core_of = FROM }
 		ION_ct_transfer_home_champions = yes
-		FROM = { annex_country = { target = ROOT transfer_troops = yes } }
-	}
-	option = {
-		name = ION_champions.10.b
-		ai_chance = { base = 90 }
-		FROM = {
-			clr_country_flag = ION_ct_union_pending
-			country_event = { id = ION_champions.11 }
-		}
+		FROM = { set_country_flag = ION_reg_received_union set_country_flag = { flag = ION_reg_union_interval days = 90 } annex_country = { target = ROOT transfer_troops = yes } }
 	}
 }
 

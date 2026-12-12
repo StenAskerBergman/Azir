@@ -1,0 +1,129 @@
+BHL_990_send_passage_offer = {
+    if = {
+        limit = {
+            NOT = { has_country_flag = BHL_990_passage_offered }
+            NOT = { has_country_flag = BHL_province_passage_pending }
+            BHL_province_local_council = yes
+            has_idea = BHL_province_shelter_network
+            NOT = { has_war_with = NIO }
+            NOT = { has_war_with = NOX }
+        }
+        if = {
+            limit = { BHL_province_passage_eligible = yes }
+            set_country_flag = BHL_990_passage_offered
+            set_country_flag = BHL_province_passage_pending
+            NIO = { country_event = { id = BHL_province.1 } }
+            country_event = { id = BHL_province.2 days = 14 }
+        }
+        else_if = {
+            limit = {
+                country_exists = NOX
+                68 = { is_owned_and_controlled_by = NOX }
+                NOX = { has_capitulated = no has_civil_war = no }
+            }
+            set_country_flag = BHL_990_passage_offered
+            set_country_flag = BHL_990_passage_sent_nox
+            set_country_flag = BHL_province_passage_pending
+            NOX = { country_event = { id = BHL_province.1 } }
+            country_event = { id = BHL_province.2 days = 14 }
+        }
+        else = { custom_effect_tooltip = BHL_990_inland_receipt_tt }
+    }
+}
+
+HJO_990_request_pallas_visit = {
+    if = {
+        limit = { 57 = { is_owned_and_controlled_by = HJO } }
+        set_country_flag = HJO_990_pallas_consent_home
+    }
+    else_if = {
+        limit = { 57 = { owner = { HJO_990_pallas_foreign_host = yes } } }
+        set_country_flag = { flag = HJO_990_pallas_pending days = 21 }
+        57 = {
+            owner = {
+                set_country_flag = HJO_990_pallas_request_received
+                country_event = { id = HJO_990_councils.1 }
+            }
+        }
+    }
+    else = { custom_effect_tooltip = HJO_990_home_receipt_tt }
+}
+
+HJO_990_finish_pallas_visit = {
+    if = {
+        limit = {
+            OR = {
+                AND = {
+                    has_country_flag = HJO_990_pallas_consent_home
+                    57 = { is_owned_and_controlled_by = HJO }
+                }
+                57 = {
+                    owner = {
+                        HJO_990_pallas_foreign_host = yes
+                        has_country_flag = HJO_990_pallas_consent
+                    }
+                }
+            }
+        }
+        set_country_flag = HJO_990_pallas_visit_recorded
+        custom_effect_tooltip = HJO_990_visit_receipt_tt
+        57 = {
+            owner = {
+                if = {
+                    limit = {
+                        HJO_990_pallas_foreign_host = yes
+                        has_country_flag = HJO_990_pallas_consent
+                        NOR = {
+                            has_country_flag = HJO_990_pallas_host_receipt_paid
+                            has_country_flag = ION_spirit_road_pallas_hear_the_hosts
+                        }
+                    }
+                    set_country_flag = HJO_990_pallas_host_receipt_paid
+                    add_stability = 0.01
+                }
+            }
+        }
+    }
+    else = { custom_effect_tooltip = HJO_990_home_receipt_tt }
+    add_stability = 0.01
+}
+
+HJO_990_offer_commerce = {
+    random_other_country = {
+        limit = { HJO_990_commerce_eligible = yes }
+        HJO = { set_country_flag = { flag = HJO_990_commerce_pending days = 21 } }
+        set_country_flag = HJO_990_commerce_request_received
+        country_event = { id = HJO_990_councils.2 }
+    }
+}
+
+HJO_990_settle_commerce = {
+    if = {
+        limit = {
+            any_other_country = {
+                HJO_990_commerce_eligible = yes
+                has_country_flag = HJO_990_commerce_consent
+            }
+        }
+        every_other_country = {
+            limit = {
+                HJO_990_commerce_eligible = yes
+                has_country_flag = HJO_990_commerce_consent
+            }
+            add_equipment_to_stockpile = { type = convoy amount = 10 producer = THIS }
+        }
+        add_equipment_to_stockpile = { type = convoy amount = 10 producer = ROOT }
+    }
+    else = {
+        add_equipment_to_stockpile = { type = convoy amount = 5 producer = ROOT }
+    }
+}
+
+BHL_990_begin_epool_reconstruction = {
+    if = {
+        limit = { NOT = { has_country_flag = BHL_990_epool_reconstruction_awarded } }
+        set_country_flag = BHL_990_epool_reconstruction_awarded
+        remove_ideas = BHL_epool_seal_spirit
+        add_timed_idea = { idea = BHL_epool_reconstruction_spirit days = 180 }
+    }
+}

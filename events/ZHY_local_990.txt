@@ -1,0 +1,130 @@
+add_namespace = zhy_provincial_990
+
+country_event = {
+    id = zhy_provincial_990.2
+    title = ZHY_local_2_title
+    desc = ZHY_local_2_desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = ZHY_local_2_option_1
+        ai_chance = { base = 1  }
+        ZHY = { clr_country_flag = ZHY_inquiry_pending }
+    }
+
+    option = {
+        name = ZHY_local_2_option_2
+        trigger = { ZHY = { is_subject = no 60 = { is_owned_and_controlled_by = ZHY } has_country_flag = ZHY_inquiry_pending } NOT = { has_war_with = ZHY } ION_orders_groves_kinkou_site = yes has_country_flag = ION_orders_groves_wards_active }
+        ai_chance = { base = 9 }
+        ZHY = { clr_country_flag = ZHY_inquiry_pending set_country_flag = ZHY_inquiry_accepted  }
+    }
+}
+
+country_event = {
+    id = zhy_provincial_990.4
+    title = ZHY_local_4_title
+    desc = ZHY_local_4_desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = ZHY_local_4_option_1
+        ai_chance = { base = 1 modifier = { factor = 100 is_historical_focus_on = yes } }
+        ZHY = { clr_country_flag = ZHY_sponsor_pending }
+    }
+
+    option = {
+        name = ZHY_local_4_option_2
+        trigger = { ZHY = { is_subject = no 60 = { is_owned_and_controlled_by = ZHY } has_country_flag = ZHY_sponsor_pending } NOT = { has_war_with = ZHY } ION_orders_groves_shadow_site = yes has_country_flag = ION_orders_groves_shadow_covert }
+        ai_chance = { base = 9 }
+        ZHY = { clr_country_flag = ZHY_sponsor_pending set_country_flag = ZHY_sponsor_accepted  }
+    }
+}
+
+country_event = {
+    id = zhy_provincial_990.6
+    title = ZHY_local_6_title
+    desc = ZHY_local_6_desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = ZHY_local_6_option_1
+        ai_chance = { base = 1  }
+        ZHY = { clr_country_flag = ZHY_yanlei_pending }
+    }
+
+    option = {
+        name = ZHY_local_6_option_2
+        trigger = { ZHY = { is_subject = no 60 = { is_owned_and_controlled_by = ZHY } has_country_flag = ZHY_yanlei_pending } NOT = { has_war_with = ZHY } ION_orders_groves_shadow_site = yes has_country_flag = ION_orders_groves_shadow_public }
+        ai_chance = { base = 9 }
+        ZHY = { clr_country_flag = ZHY_yanlei_pending set_country_flag = ZHY_yanlei_accepted  }
+    }
+}
+
+country_event = {
+    id = zhy_provincial_990.3
+    title = ZHY_local_3_title
+    desc = ZHY_local_3_desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    immediate = { set_country_flag = { flag = ZHY_sponsor_wait days = 45 } }
+
+    option = {
+        name = ZHY_local_3_option_1
+        ai_chance = { base = 8 }
+    }
+
+    option = {
+        name = ZHY_local_3_option_2
+        trigger = { is_subject = no 60 = { is_owned_and_controlled_by = ZHY } has_political_power > 14 ION = { exists = yes NOT = { has_war_with = ZHY } ION_orders_groves_shadow_site = yes has_country_flag = ION_orders_groves_shadow_covert } }
+        ai_chance = { base = 2 modifier = { factor = 0 is_historical_focus_on = yes } }
+        add_political_power = -15
+        if = { limit = { ION = { exists = yes NOT = { has_war_with = ZHY } ION_orders_groves_shadow_site = yes has_country_flag = ION_orders_groves_shadow_covert } } set_country_flag = { flag = ZHY_sponsor_pending days = 15 } set_country_flag = { flag = ZHY_sponsor_wait days = 45 } ION = { country_event = { id = zhy_provincial_990.4 } } }
+    }
+}
+
+country_event = {
+    id = zhy_provincial_990.5
+    title = ZHY_local_5_title
+    desc = ZHY_local_5_desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    immediate = { set_country_flag = { flag = ZHY_yanlei_wait days = 45 } }
+
+    option = {
+        name = ZHY_local_5_option_1
+        ai_chance = { base = 8 }
+    }
+
+    option = {
+        name = ZHY_local_5_option_2
+        trigger = { is_subject = no 60 = { is_owned_and_controlled_by = ZHY } has_political_power > 14 ION = { exists = yes NOT = { has_war_with = ZHY } ION_orders_groves_shadow_site = yes has_country_flag = ION_orders_groves_shadow_public } }
+        ai_chance = { base = 2 modifier = { factor = 0 is_historical_focus_on = yes } }
+        add_political_power = -15
+        if = { limit = { ION = { exists = yes NOT = { has_war_with = ZHY } ION_orders_groves_shadow_site = yes has_country_flag = ION_orders_groves_shadow_public } } set_country_flag = { flag = ZHY_yanlei_pending days = 15 } set_country_flag = { flag = ZHY_yanlei_wait days = 45 } ION = { country_event = { id = zhy_provincial_990.6 } } }
+    }
+}
+
+country_event = {
+    id = zhy_provincial_990.1
+    title = ZHY_local_1_title
+    desc = ZHY_local_1_desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = ZHY_local_1_option_1
+        ai_chance = { base = 1 }
+        set_country_flag = ZHY_register_reviewed
+    }
+}

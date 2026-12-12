@@ -1,0 +1,88 @@
+ION_reg_seated = {
+	exists = yes
+	is_subject = no
+	has_capitulated = no
+	has_civil_war = no
+	OR = {
+		AND = { tag = ION original_tag = ION 85 = { is_owned_and_controlled_by = ION } }
+		AND = { tag = BHL original_tag = BHL 66 = { is_owned_and_controlled_by = BHL } }
+		AND = { tag = SXN original_tag = SXN 79 = { is_owned_and_controlled_by = SXN } }
+		AND = { tag = HJO original_tag = HJO 59 = { is_owned_and_controlled_by = HJO } }
+		AND = { tag = ZHY original_tag = ZHY 60 = { is_owned_and_controlled_by = ZHY } }
+	}
+}
+
+ION_reg_opened = {
+	OR = {
+		AND = { tag = ION has_completed_focus = ION_navori_river_assembly }
+		AND = { tag = BHL has_completed_focus = BHL_province_council }
+		AND = { tag = SXN has_completed_focus = SXN_province_provincial_moot }
+		AND = { tag = HJO has_completed_focus = HJO_province_houhjo_council }
+		AND = { tag = ZHY has_completed_focus = ZHY_province_council_of_zhyun }
+	}
+}
+
+ION_reg_all_seats = {
+	85 = { is_owned_and_controlled_by = PREV is_core_of = PREV }
+	66 = { is_owned_and_controlled_by = PREV is_core_of = PREV }
+	79 = { is_owned_and_controlled_by = PREV is_core_of = PREV }
+	59 = { is_owned_and_controlled_by = PREV is_core_of = PREV }
+	60 = { is_owned_and_controlled_by = PREV is_core_of = PREV }
+}
+
+# A signature survives temporary loss of the seat. A live right always requires both signatures.
+ION_reg_clerk_live = {
+	ION_reg_seated = yes
+	OR = {
+		AND = { has_country_flag = ION_reg_clerk_with@ION ION = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_clerk_with@PREV } }
+		AND = { has_country_flag = ION_reg_clerk_with@BHL BHL = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_clerk_with@PREV } }
+		AND = { has_country_flag = ION_reg_clerk_with@SXN SXN = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_clerk_with@PREV } }
+		AND = { has_country_flag = ION_reg_clerk_with@HJO HJO = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_clerk_with@PREV } }
+		AND = { has_country_flag = ION_reg_clerk_with@ZHY ZHY = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_clerk_with@PREV } }
+	}
+}
+
+ION_reg_trade_live = {
+	ION_reg_seated = yes
+	OR = {
+		AND = { has_country_flag = ION_reg_trade_with@ION ION = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_trade_with@PREV } }
+		AND = { has_country_flag = ION_reg_trade_with@BHL BHL = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_trade_with@PREV } }
+		AND = { has_country_flag = ION_reg_trade_with@SXN SXN = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_trade_with@PREV } }
+		AND = { has_country_flag = ION_reg_trade_with@HJO HJO = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_trade_with@PREV } }
+		AND = { has_country_flag = ION_reg_trade_with@ZHY ZHY = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_trade_with@PREV } }
+	}
+}
+
+ION_reg_relief_live = {
+	ION_reg_seated = yes
+	OR = {
+		AND = { has_country_flag = ION_reg_relief_with@ION ION = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_relief_with@PREV } }
+		AND = { has_country_flag = ION_reg_relief_with@BHL BHL = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_relief_with@PREV } }
+		AND = { has_country_flag = ION_reg_relief_with@SXN SXN = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_relief_with@PREV } }
+		AND = { has_country_flag = ION_reg_relief_with@HJO HJO = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_relief_with@PREV } }
+		AND = { has_country_flag = ION_reg_relief_with@ZHY ZHY = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_relief_with@PREV } }
+	}
+}
+
+ION_reg_observers_live = {
+	ION_reg_seated = yes
+	OR = {
+		AND = { has_country_flag = ION_reg_observers_with@ION ION = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_observers_with@PREV } }
+		AND = { has_country_flag = ION_reg_observers_with@BHL BHL = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_observers_with@PREV } }
+		AND = { has_country_flag = ION_reg_observers_with@SXN SXN = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_observers_with@PREV } }
+		AND = { has_country_flag = ION_reg_observers_with@HJO HJO = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_observers_with@PREV } }
+		AND = { has_country_flag = ION_reg_observers_with@ZHY ZHY = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_observers_with@PREV } }
+	}
+}
+
+ION_reg_federal_live = {
+	ION_reg_seated = yes
+	ION_pj_is_member = yes
+	OR = {
+		AND = { has_country_flag = ION_reg_federal_with@ION ION = { ION_reg_seated = yes NOT = { has_war_with = PREV } ION_pj_is_member = yes is_in_faction_with = PREV has_country_flag = ION_reg_federal_with@PREV } }
+		AND = { has_country_flag = ION_reg_federal_with@BHL BHL = { ION_reg_seated = yes NOT = { has_war_with = PREV } ION_pj_is_member = yes is_in_faction_with = PREV has_country_flag = ION_reg_federal_with@PREV } }
+		AND = { has_country_flag = ION_reg_federal_with@SXN SXN = { ION_reg_seated = yes NOT = { has_war_with = PREV } ION_pj_is_member = yes is_in_faction_with = PREV has_country_flag = ION_reg_federal_with@PREV } }
+		AND = { has_country_flag = ION_reg_federal_with@HJO HJO = { ION_reg_seated = yes NOT = { has_war_with = PREV } ION_pj_is_member = yes is_in_faction_with = PREV has_country_flag = ION_reg_federal_with@PREV } }
+		AND = { has_country_flag = ION_reg_federal_with@ZHY ZHY = { ION_reg_seated = yes NOT = { has_war_with = PREV } ION_pj_is_member = yes is_in_faction_with = PREV has_country_flag = ION_reg_federal_with@PREV } }
+	}
+}

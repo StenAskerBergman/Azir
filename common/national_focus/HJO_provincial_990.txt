@@ -6,13 +6,14 @@ focus_tree = {
     }
     reset_on_civilwar = no
     initial_show_position = { focus = HJO_province_houhjo_council }
-    continuous_focus_position = { x = 0 y = 750 }
+    continuous_focus_position = { x = 0 y = 1750 }
     shared_focus = ION_provinces_joint_root
+    shared_focus = ION_reg_first_letters
 
     focus = {
         id = HJO_province_houhjo_council
         icon = GFX_goal_generic_political_pressure
-        x = 4
+        x = 16
         y = 0
         cost = 2
         available = { 59 = { is_owned_and_controlled_by = HJO } }
@@ -32,7 +33,7 @@ focus_tree = {
     focus = {
         id = HJO_province_defensive_charter
         icon = GFX_goal_generic_defence
-        x = 2
+        x = 14
         y = 1
         cost = 2
         prerequisite = { focus = HJO_province_houhjo_council }
@@ -41,13 +42,13 @@ focus_tree = {
             set_country_flag = ION_province_defensive_charter
             add_stability = 0.04
         }
-        ai_will_do = { factor = 4 }
+        ai_will_do = { factor = 4 modifier = { factor = 2 is_historical_focus_on = yes } }
     }
 
     focus = {
         id = HJO_province_command_charter
         icon = GFX_goal_generic_forceful_treaty
-        x = 6
+        x = 18
         y = 1
         cost = 2
         prerequisite = { focus = HJO_province_houhjo_council }
@@ -63,7 +64,7 @@ focus_tree = {
     focus = {
         id = HJO_province_serpentleaf_healers
         icon = GFX_goal_generic_consumer_goods
-        x = 2
+        x = 13
         y = 2
         cost = 3
         prerequisite = { focus = HJO_province_defensive_charter }
@@ -76,18 +77,19 @@ focus_tree = {
     focus = {
         id = HJO_province_sudaro_ferries
         icon = GFX_goal_generic_construct_naval_dockyard
-        x = 4
-        y = 2
+        x = 9
+        y = 1
         cost = 3
         prerequisite = { focus = HJO_province_houhjo_council }
-        available = { 56 = { is_owned_and_controlled_by = HJO } }
+        available = { HJO_990_seated = yes }
         cancel_if_invalid = yes
         completion_reward = {
-            56 = {
-                if = {
-                    limit = { free_building_slots = { building = infrastructure size > 0 } }
-                    add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-                }
+            if = {
+                limit = { 56 = { is_owned_and_controlled_by = HJO free_building_slots = { building = infrastructure size > 0 } } }
+                56 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+            }
+            else = {
+                add_equipment_to_stockpile = { type = convoy amount = 5 producer = ROOT }
             }
             add_ideas = HJO_island_ferries
         }
@@ -97,7 +99,7 @@ focus_tree = {
     focus = {
         id = HJO_province_remember_pallas
         icon = GFX_goal_generic_fortify_city
-        x = 6
+        x = 18
         y = 2
         cost = 3
         prerequisite = { focus = HJO_province_command_charter }
@@ -111,16 +113,19 @@ focus_tree = {
     focus = {
         id = HJO_province_rebuild_sudaro
         icon = GFX_goal_generic_construct_civ_factory
-        x = 2
+        x = 13
         y = 3
         cost = 3
         prerequisite = { focus = HJO_province_serpentleaf_healers }
-        available = { 56 = { is_owned_and_controlled_by = HJO } }
+        available = { HJO_990_seated = yes }
         cancel_if_invalid = yes
         completion_reward = {
-            56 = {
-                add_extra_state_shared_building_slots = 1
-                add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+            if = {
+                limit = { 56 = { is_owned_and_controlled_by = HJO } }
+                56 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+            }
+            else = {
+                add_equipment_to_stockpile = { type = support_equipment amount = 50 producer = ROOT }
             }
         }
         ai_will_do = { factor = 2 }
@@ -129,18 +134,19 @@ focus_tree = {
     focus = {
         id = HJO_province_ghetu_caravans
         icon = GFX_goal_generic_construct_infrastructure
-        x = 4
-        y = 3
+        x = 9
+        y = 2
         cost = 3
         prerequisite = { focus = HJO_province_sudaro_ferries }
-        available = { 58 = { is_owned_and_controlled_by = HJO } }
+        available = { HJO_990_seated = yes }
         cancel_if_invalid = yes
         completion_reward = {
-            58 = {
-                if = {
-                    limit = { free_building_slots = { building = infrastructure size > 0 } }
-                    add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-                }
+            if = {
+                limit = { 58 = { is_owned_and_controlled_by = HJO free_building_slots = { building = infrastructure size > 0 } } }
+                58 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+            }
+            else = {
+                add_equipment_to_stockpile = { type = support_equipment amount = 35 producer = ROOT }
             }
             add_tech_bonus = { name = HJO_province_ghetu_caravans bonus = 0.50 uses = 1 category = industry }
         }
@@ -150,7 +156,7 @@ focus_tree = {
     focus = {
         id = HJO_province_nistaram_hunters
         icon = GFX_goal_generic_construct_mil_factory
-        x = 6
+        x = 18
         y = 3
         cost = 3
         prerequisite = { focus = HJO_province_remember_pallas }
@@ -168,7 +174,7 @@ focus_tree = {
     focus = {
         id = HJO_province_houhjo_accord
         icon = GFX_goal_generic_national_unity
-        x = 4
+        x = 16
         y = 4
         cost = 4
         prerequisite = { focus = HJO_province_rebuild_sudaro focus = HJO_province_nistaram_hunters }
@@ -180,9 +186,598 @@ focus_tree = {
                 limit = { has_idea = HJO_two_island_councils }
                 swap_ideas = { remove_idea = HJO_two_island_councils add_idea = HJO_houhjo_accord }
             }
+            else_if = {
+                limit = { has_idea = HJO_councils_2 }
+                swap_ideas = { remove_idea = HJO_councils_2 add_idea = HJO_houhjo_accord }
+            }
             else = { add_ideas = HJO_houhjo_accord }
             add_stability = 0.02
         }
         ai_will_do = { factor = 3 }
+    }
+
+    focus = {
+        id = HJO_ferry_delegates
+        icon = GFX_goal_generic_political_pressure
+        x = 25
+        y = 1
+        cost = 2
+        prerequisite = { focus = HJO_province_houhjo_council }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 15
+        }
+        ai_will_do = {
+            factor = 3
+            modifier = { factor = 2.66667 is_historical_focus_on = yes }
+        }
+    }
+
+    focus = {
+        id = HJO_sudaro_charter
+        icon = GFX_goal_country_deal
+        x = 20
+        y = 3
+        cost = 3
+        prerequisite = { focus = HJO_ferry_delegates }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_galrin_charter
+        icon = GFX_goal_country_deal
+        x = 23
+        y = 3
+        cost = 3
+        prerequisite = { focus = HJO_ferry_delegates }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = support_equipment amount = 50 producer = ROOT }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_common_ledger
+        icon = GFX_goal_books
+        x = 22
+        y = 4
+        cost = 3
+        prerequisite = { focus = HJO_sudaro_charter }
+        prerequisite = { focus = HJO_galrin_charter }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 20
+            if = {
+                limit = { has_idea = HJO_two_island_councils }
+                swap_ideas = { remove_idea = HJO_two_island_councils add_idea = HJO_councils_2 }
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_council_audit
+        icon = GFX_goal_generic_investigation
+        x = 21
+        y = 5
+        cost = 2
+        prerequisite = { focus = HJO_common_ledger }
+        prerequisite = { focus = HJO_province_sudaro_ferries }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = convoy amount = 5 producer = ROOT }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_public_accord
+        icon = GFX_goal_country_deal
+        x = 18
+        y = 6
+        cost = 3
+        prerequisite = { focus = HJO_council_audit }
+        prerequisite = { focus = HJO_province_houhjo_accord }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            swap_ideas = { remove_idea = HJO_houhjo_accord add_idea = HJO_accord_2 }
+            add_stability = 0.02
+        }
+        ai_will_do = {
+            factor = 3
+            modifier = { factor = 2.66667 is_historical_focus_on = yes }
+        }
+    }
+
+    focus = {
+        id = HJO_healer_stations
+        icon = GFX_goal_refugee_management
+        x = 26
+        y = 3
+        cost = 3
+        prerequisite = { focus = HJO_ferry_delegates }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = support_equipment amount = 75 producer = ROOT }
+        }
+        ai_will_do = {
+            factor = 3
+            modifier = { factor = 2.66667 is_historical_focus_on = yes }
+        }
+    }
+
+    focus = {
+        id = HJO_ghetu_wells
+        icon = GFX_goal_generic_construct_infrastructure
+        x = 9
+        y = 3
+        cost = 3
+        prerequisite = { focus = HJO_province_ghetu_caravans }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_tech_bonus = { name = HJO_ghetu_wells bonus = 0.5 uses = 1 category = industry }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_caravan_stores
+        icon = GFX_goal_food_banks
+        x = 9
+        y = 4
+        cost = 3
+        prerequisite = { focus = HJO_ghetu_wells }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = infantry_equipment amount = 100 producer = ROOT }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_sudaro_yards
+        icon = GFX_goal_dockyard
+        x = 4
+        y = 4
+        cost = 3
+        prerequisite = { focus = HJO_province_sudaro_ferries }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = {
+                limit = { 56 = { is_owned_and_controlled_by = HJO free_building_slots = { building = dockyard size > 0 } } }
+                56 = { add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+            }
+            else = {
+                add_equipment_to_stockpile = { type = convoy amount = 5 producer = ROOT }
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_open_routes
+        icon = GFX_goal_island_deal
+        x = 13
+        y = 6
+        cost = 2
+        prerequisite = { focus = HJO_council_audit }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            HJO_990_offer_commerce = yes
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_port_terms
+        icon = GFX_goal_island_deal
+        x = 12
+        y = 7
+        cost = 3
+        prerequisite = { focus = HJO_open_routes }
+        available = { HJO_990_seated = yes NOT = { has_country_flag = HJO_990_commerce_pending } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 10
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_maritime_league
+        icon = GFX_goal_naval_fleet
+        x = 8
+        y = 8
+        cost = 3
+        prerequisite = { focus = HJO_port_terms }
+        prerequisite = { focus = HJO_sudaro_yards }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            HJO_990_settle_commerce = yes
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_storm_reserves
+        icon = GFX_goal_generic_construct_naval_dockyard
+        x = 8
+        y = 9
+        cost = 3
+        prerequisite = { focus = HJO_maritime_league }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            swap_ideas = { remove_idea = HJO_island_ferries add_idea = HJO_ferries_2 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_harbor_compact
+        icon = GFX_goal_new_treaty
+        x = 9
+        y = 10
+        cost = 3
+        prerequisite = { focus = HJO_storm_reserves }
+        prerequisite = { focus = HJO_public_accord }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 25
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_pallas_survivors
+        icon = GFX_goal_refugee_management
+        x = 30
+        y = 2
+        cost = 2
+        prerequisite = { focus = HJO_ferry_delegates }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.01
+        }
+        ai_will_do = {
+            factor = 3
+            modifier = { factor = 2.66667 is_historical_focus_on = yes }
+        }
+    }
+
+    focus = {
+        id = HJO_grove_wardens
+        icon = GFX_goal_religious_rights
+        x = 31
+        y = 3
+        cost = 3
+        prerequisite = { focus = HJO_pallas_survivors }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            army_experience = 5
+            add_equipment_to_stockpile = { type = infantry_equipment amount = 50 producer = ROOT }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_guardian_oath
+        icon = GFX_goal_religious_agreement
+        x = 31
+        y = 4
+        cost = 3
+        prerequisite = { focus = HJO_grove_wardens }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = HJO_guardians_1
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_witness_request
+        icon = GFX_goal_foreign_diplomacy
+        x = 26
+        y = 5
+        cost = 3
+        prerequisite = { focus = HJO_pallas_survivors }
+        prerequisite = { focus = HJO_province_sudaro_ferries }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            HJO_990_request_pallas_visit = yes
+        }
+        ai_will_do = {
+            factor = 3
+            modifier = { factor = 2.66667 is_historical_focus_on = yes }
+        }
+    }
+
+    focus = {
+        id = HJO_names_at_home
+        icon = GFX_goal_books
+        x = 27
+        y = 6
+        cost = 2
+        prerequisite = { focus = HJO_witness_request }
+        available = { HJO_990_seated = yes NOT = { has_country_flag = HJO_990_pallas_pending } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            HJO_990_finish_pallas_visit = yes
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_guardian_training
+        icon = GFX_goal_elite_samurai
+        x = 30
+        y = 7
+        cost = 3
+        prerequisite = { focus = HJO_guardian_oath }
+        prerequisite = { focus = HJO_names_at_home }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            army_experience = 10
+            swap_ideas = { remove_idea = HJO_guardians_1 add_idea = HJO_guardians_2 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_warded_shores
+        icon = GFX_goal_shield_navy_generic
+        x = 32
+        y = 8
+        cost = 3
+        prerequisite = { focus = HJO_guardian_training }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_timed_idea = { idea = HJO_warded_shores_spirit days = 180 }
+        }
+        ai_will_do = {
+            factor = 2
+            modifier = { factor = 4 has_defensive_war = yes }
+        }
+    }
+
+    focus = {
+        id = HJO_terms_to_neighbors
+        icon = GFX_goal_foreign_diplomacy
+        x = 16
+        y = 7
+        cost = 2
+        prerequisite = { focus = HJO_public_accord }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 10
+            custom_effect_tooltip = HJO_990_covenant_terms_tt
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_island_voice
+        icon = GFX_goal_tribal_handshake
+        x = 16
+        y = 8
+        cost = 3
+        prerequisite = { focus = HJO_terms_to_neighbors }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 15
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_covenant_review
+        icon = GFX_goal_new_treaty
+        x = 16
+        y = 9
+        cost = 3
+        prerequisite = { focus = HJO_island_voice }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = {
+                limit = { ION_pj_joint_available = yes }
+                add_timed_idea = { idea = HJO_covenant_review_spirit days = 180 }
+            }
+            else = {
+                add_political_power = 25
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_three_voices
+        icon = GFX_goal_tribal_handshake
+        x = 25
+        y = 7
+        cost = 2
+        prerequisite = { focus = HJO_names_at_home }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 5
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_family_testimony
+        icon = GFX_goal_big_bookstack
+        x = 25
+        y = 8
+        cost = 3
+        prerequisite = { focus = HJO_three_voices }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.01
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_safe_message
+        icon = GFX_goal_generic_political_pressure
+        x = 23
+        y = 9
+        cost = 3
+        prerequisite = { focus = HJO_family_testimony }
+        mutually_exclusive = { focus = HJO_warded_approach }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            set_country_flag = HJO_990_safe_channel
+            add_political_power = 10
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_warded_approach
+        icon = GFX_goal_generic_defence
+        x = 27
+        y = 9
+        cost = 3
+        prerequisite = { focus = HJO_family_testimony }
+        mutually_exclusive = { focus = HJO_safe_message }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_war_support = 0.025
+            add_timed_idea = { idea = HJO_warded_shores_spirit days = 240 }
+        }
+        ai_will_do = {
+            factor = 2
+            modifier = { factor = 4 has_defensive_war = yes }
+        }
+    }
+
+    focus = {
+        id = HJO_islands_remember
+        icon = GFX_goal_religious_solidarity
+        x = 21
+        y = 11
+        cost = 4
+        prerequisite = { focus = HJO_harbor_compact }
+        prerequisite = { focus = HJO_guardian_training }
+        prerequisite = { focus = HJO_safe_message focus = HJO_warded_approach }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 30
+            if = {
+                limit = { has_country_flag = HJO_990_pallas_visit_recorded }
+                custom_effect_tooltip = HJO_990_visit_receipt_tt
+            }
+            else = {
+                custom_effect_tooltip = HJO_990_home_receipt_tt
+            }
+            if = {
+                limit = { ION_pj_joint_available = yes }
+                custom_effect_tooltip = HJO_990_league_receipt_tt
+            }
+            else = {
+                custom_effect_tooltip = HJO_990_local_receipt_tt
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_island_seal
+        icon = GFX_goal_golden_emblem
+        x = 18
+        y = 12
+        cost = 4
+        prerequisite = { focus = HJO_public_accord }
+        mutually_exclusive = { focus = HJO_merchant_seal focus = HJO_guardian_seal focus = HJO_covenant_seal }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = HJO_island_seal_spirit
+        }
+        ai_will_do = {
+            factor = 2
+            modifier = { factor = 4 is_historical_focus_on = yes }
+        }
+    }
+
+    focus = {
+        id = HJO_merchant_seal
+        icon = GFX_goal_naval_fleet
+        x = 6
+        y = 12
+        cost = 4
+        prerequisite = { focus = HJO_maritime_league }
+        mutually_exclusive = { focus = HJO_island_seal focus = HJO_guardian_seal focus = HJO_covenant_seal }
+        available = { HJO_990_seated = yes HJO_990_has_port = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = HJO_merchant_seal_spirit
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_guardian_seal
+        icon = GFX_goal_shield_generic
+        x = 30
+        y = 12
+        cost = 4
+        prerequisite = { focus = HJO_guardian_training }
+        mutually_exclusive = { focus = HJO_island_seal focus = HJO_merchant_seal focus = HJO_covenant_seal }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = HJO_guardian_seal_spirit
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_covenant_seal
+        icon = GFX_goal_new_treaty
+        x = 14
+        y = 12
+        cost = 4
+        prerequisite = { focus = HJO_covenant_review }
+        mutually_exclusive = { focus = HJO_island_seal focus = HJO_merchant_seal focus = HJO_guardian_seal }
+        available = { HJO_990_seated = yes ION_pj_joint_available = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = HJO_covenant_seal_spirit
+        }
+        ai_will_do = { factor = 2 }
     }
 }

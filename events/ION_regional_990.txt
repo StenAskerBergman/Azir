@@ -1,0 +1,324 @@
+add_namespace = ion_reg
+
+country_event = {
+	id = ion_reg.1
+	title = ion_reg.1.t
+	desc = ion_reg.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.1.a
+		ai_chance = { base = 15 }
+		FROM = { clr_country_flag = ION_reg_clerk_request@ROOT country_event = { id = ion_reg.31 } }
+	}
+	option = {
+		name = ion_reg.1.b
+		ai_chance = { base = 85 }
+		trigger = { ION_reg_seated = yes NOT = { has_war_with = FROM } FROM = { ION_reg_seated = yes has_country_flag = ION_reg_clerk_request@ROOT } }
+		clr_country_flag = ION_reg_written@FROM
+		clr_country_flag = ION_reg_retried@FROM
+		set_country_flag = ION_reg_clerk_with@FROM
+		FROM = { clr_country_flag = ION_reg_clerk_request@ROOT clr_country_flag = ION_reg_written@ROOT clr_country_flag = ION_reg_retried@ROOT set_country_flag = ION_reg_clerk_with@ROOT ION_reg_refresh = yes country_event = { id = ion_reg.11 } }
+		ION_reg_refresh = yes
+	}
+}
+
+country_event = {
+	id = ion_reg.11
+	title = ion_reg.11.t
+	desc = ion_reg.11.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.11.a
+		ai_chance = { base = 1 }
+
+	}
+}
+
+country_event = {
+	id = ion_reg.31
+	title = ion_reg.31.t
+	desc = ion_reg.31.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.31.a
+		ai_chance = { base = 1 }
+
+	}
+}
+
+country_event = {
+	id = ion_reg.2
+	title = ion_reg.2.t
+	desc = ion_reg.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.2.a
+		ai_chance = { base = 15 }
+		FROM = { clr_country_flag = ION_reg_trade_request@ROOT country_event = { id = ion_reg.32 } }
+	}
+	option = {
+		name = ion_reg.2.b
+		ai_chance = { base = 85 }
+		trigger = { ION_reg_seated = yes NOT = { has_war_with = FROM } FROM = { ION_reg_seated = yes has_country_flag = ION_reg_trade_request@ROOT } }
+		set_country_flag = ION_reg_trade_with@FROM
+		FROM = { clr_country_flag = ION_reg_trade_request@ROOT set_country_flag = ION_reg_trade_with@ROOT ION_reg_refresh = yes country_event = { id = ion_reg.12 } }
+		ION_reg_refresh = yes
+	}
+}
+
+country_event = {
+	id = ion_reg.12
+	title = ion_reg.12.t
+	desc = ion_reg.12.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.12.a
+		ai_chance = { base = 1 }
+
+	}
+}
+
+country_event = {
+	id = ion_reg.32
+	title = ion_reg.32.t
+	desc = ion_reg.32.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.32.a
+		ai_chance = { base = 1 }
+
+	}
+}
+
+country_event = {
+	id = ion_reg.3
+	title = ion_reg.3.t
+	desc = ion_reg.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.3.a
+		ai_chance = { base = 15 }
+		FROM = { clr_country_flag = ION_reg_relief_request@ROOT country_event = { id = ion_reg.33 } }
+	}
+	option = {
+		name = ion_reg.3.b
+		ai_chance = { base = 85 }
+		trigger = { ION_reg_seated = yes NOT = { has_war_with = FROM } FROM = { ION_reg_seated = yes has_country_flag = ION_reg_relief_request@ROOT } }
+		set_country_flag = ION_reg_relief_with@FROM
+		FROM = { clr_country_flag = ION_reg_relief_request@ROOT set_country_flag = ION_reg_relief_with@ROOT ION_reg_refresh = yes country_event = { id = ion_reg.13 } }
+		ION_reg_refresh = yes
+	}
+}
+
+country_event = {
+	id = ion_reg.13
+	title = ion_reg.13.t
+	desc = ion_reg.13.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.13.a
+		ai_chance = { base = 1 }
+
+	}
+}
+
+country_event = {
+	id = ion_reg.33
+	title = ion_reg.33.t
+	desc = ion_reg.33.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.33.a
+		ai_chance = { base = 1 }
+
+	}
+}
+
+country_event = {
+	id = ion_reg.4
+	title = ion_reg.4.t
+	desc = ion_reg.4.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.4.a
+		ai_chance = { base = 15 }
+		FROM = { clr_country_flag = ION_reg_observers_request@ROOT country_event = { id = ion_reg.34 } }
+	}
+	option = {
+		name = ion_reg.4.b
+		ai_chance = { base = 85 }
+		trigger = { ION_reg_seated = yes NOT = { has_war_with = FROM } FROM = { ION_reg_seated = yes has_country_flag = ION_reg_observers_request@ROOT } }
+		set_country_flag = ION_reg_observers_with@FROM
+		FROM = { clr_country_flag = ION_reg_observers_request@ROOT set_country_flag = ION_reg_observers_with@ROOT ION_reg_refresh = yes country_event = { id = ion_reg.14 } }
+		ION_reg_refresh = yes
+	}
+}
+
+country_event = {
+	id = ion_reg.14
+	title = ion_reg.14.t
+	desc = ion_reg.14.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.14.a
+		ai_chance = { base = 1 }
+
+	}
+}
+
+country_event = {
+	id = ion_reg.34
+	title = ion_reg.34.t
+	desc = ion_reg.34.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.34.a
+		ai_chance = { base = 1 }
+
+	}
+}
+
+country_event = {
+	id = ion_reg.5
+	title = ion_reg.5.t
+	desc = ion_reg.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.5.a
+		ai_chance = { base = 15 }
+		FROM = { clr_country_flag = ION_reg_federal_request@ROOT country_event = { id = ion_reg.35 } }
+	}
+	option = {
+		name = ion_reg.5.b
+		ai_chance = { base = 85 }
+		trigger = { ION_reg_seated = yes NOT = { has_war_with = FROM } FROM = { ION_reg_seated = yes has_country_flag = ION_reg_federal_request@ROOT } ION_pj_is_member = yes is_in_faction_with = FROM NOT = { has_country_flag = ION_reg_autonomy } FROM = { ION_pj_is_member = yes NOT = { has_country_flag = ION_reg_autonomy } } }
+		set_country_flag = ION_reg_federal_with@FROM
+		FROM = { clr_country_flag = ION_reg_federal_request@ROOT set_country_flag = ION_reg_federal_with@ROOT ION_reg_refresh = yes country_event = { id = ion_reg.15 } }
+		ION_reg_refresh = yes
+	}
+}
+
+country_event = {
+	id = ion_reg.15
+	title = ion_reg.15.t
+	desc = ion_reg.15.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.15.a
+		ai_chance = { base = 1 }
+
+	}
+}
+
+country_event = {
+	id = ion_reg.35
+	title = ion_reg.35.t
+	desc = ion_reg.35.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.35.a
+		ai_chance = { base = 1 }
+
+	}
+}
+
+country_event = {
+	id = ion_reg.20
+	title = ion_reg.20.t
+	desc = ion_reg.20.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.20.a
+		ai_chance = { base = 35 }
+		clr_country_flag = ION_reg_keep_pending
+		add_political_power = 5
+	}
+	option = {
+		name = ion_reg.20.b
+		ai_chance = { base = 65 }
+		trigger = { ION_reg_seated = yes has_country_flag = ION_reg_keep_pending has_political_power > 9 }
+		clr_country_flag = ION_reg_keep_pending
+		add_political_power = -10
+		set_country_flag = ION_reg_path_open
+	}
+}
+
+country_event = {
+	id = ion_reg.21
+	title = ion_reg.21.t
+	desc = ion_reg.21.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.21.a
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+	}
+	option = {
+		name = ion_reg.21.b
+		ai_chance = { base = 60 }
+		trigger = { ION_reg_clerk_live = yes }
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = ion_reg.22
+	title = ion_reg.22.t
+	desc = ion_reg.22.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.22.a
+		ai_chance = { base = 1 }
+
+	}
+}
+
+country_event = {
+	id = ion_reg.23
+	title = ion_reg.23.t
+	desc = ion_reg.23.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = ion_reg.23.a
+		ai_chance = { base = 1 }
+
+	}
+}

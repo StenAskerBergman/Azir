@@ -1,0 +1,7 @@
+# Zhyun public works decisions
+
+Jhin’s imprisonment at Tuula, the Spirit Blossom festival in Zhyun and Kashuri’s adoption of new techniques are grounded in Runeterra Prime. The workshop contracts and public procurement policy are new 990 campaign events. The procurement chain uses what the council can learn from the existing Tuula review and leaves Jhin’s present whereabouts unconfirmed. [Zhyun](https://wiki.leagueoflegends.com/en-us/Universe%3AZhyun) · [Jhin](https://wiki.leagueoflegends.com/en-us/Universe%3AJhin)
+
+Open **Workshops and Shrine Roads** after the Council of Zhyun. Hear the record keepers for 15 political power once Tuula’s register has been reviewed and the docket protected. After Grove Custodians and either Kashuri Armories or Workshop Tools, spend 25 political power to fund shared workshops or commission Kashuri. Shared work improves production efficiency growth and supports stability. The Kashuri commission increases factory output at a stability cost. Close the existing docket and spend 25 political power to replace the interim spirit with permanent standards. Kashuri then also gains a higher production efficiency cap.
+
+Playtest both charters and contracts. Check that the alternate Workshop Tools path works when the armory focus is unavailable and that the interim spirit is replaced. Save after selecting a contract, reload and verify that the final decision is still available once the docket is closed.

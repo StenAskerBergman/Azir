@@ -8,6 +8,7 @@ ION_champion_accords = {
 			ION_master_yi = { NOT = { is_unit_leader = yes } }
 			OR = { NOT = { tag = ION } has_country_flag = ION_ct_hosting_wuju_masters }
 		}
+		available = { has_defensive_war = yes }
 		complete_effect = {
 			add_corps_commander_role = {
 				character = ION_master_yi
@@ -189,7 +190,11 @@ ION_champion_accords = {
 			FROM = { NOT = { tag = ROOT } ION_ct_friendly_with_root = yes }
 		}
 		visible = { ION_pj_is_province = yes }
-		available = { NOT = { has_country_flag = ION_ct_union_pending } }
+		available = {
+			NOT = { has_country_flag = ION_ct_union_pending }
+			NOT = { has_country_flag = ION_reg_union_interval }
+			FROM = { NOT = { has_country_flag = ION_reg_union_interval } }
+		}
 		complete_effect = {
 			set_country_flag = { flag = ION_ct_union_pending days = 30 }
 			custom_effect_tooltip = ION_ct_petition_union_tt
@@ -211,7 +216,11 @@ ION_champion_accords = {
 			FROM = { NOT = { tag = ROOT } ION_ct_friendly_with_root = yes }
 		}
 		visible = { ION_pj_is_province = yes }
-		available = { NOT = { has_country_flag = ION_ct_union_pending } }
+		available = {
+			NOT = { has_country_flag = ION_ct_union_pending }
+			NOT = { has_country_flag = ION_reg_union_interval }
+			FROM = { NOT = { has_country_flag = ION_reg_union_interval } }
+		}
 		complete_effect = {
 			set_country_flag = { flag = ION_ct_union_pending days = 30 }
 			custom_effect_tooltip = ION_ct_invite_union_tt

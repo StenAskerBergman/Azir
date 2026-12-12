@@ -1,0 +1,73 @@
+add_namespace = HJO_990_councils
+
+country_event = {
+    id = HJO_990_councils.1
+    is_triggered_only = yes
+    title = HJO_990_councils.1.t
+    desc = HJO_990_councils.1.d
+    picture = GFX_report_event_generic_read_write
+    option = {
+        name = HJO_990_councils.1.a
+        trigger = {
+            HJO_990_pallas_foreign_host = yes
+            has_country_flag = HJO_990_pallas_request_received
+            HJO = { HJO_990_seated = yes has_country_flag = HJO_990_pallas_pending }
+        }
+        ai_chance = { factor = 4 }
+        if = {
+            limit = {
+                HJO_990_pallas_foreign_host = yes
+                has_country_flag = HJO_990_pallas_request_received
+                HJO = { HJO_990_seated = yes has_country_flag = HJO_990_pallas_pending }
+            }
+            set_country_flag = HJO_990_pallas_consent
+            HJO = { clr_country_flag = HJO_990_pallas_pending }
+        }
+        clr_country_flag = HJO_990_pallas_request_received
+    }
+    option = {
+        name = HJO_990_councils.1.b
+        ai_chance = { factor = 1 }
+        if = {
+            limit = { has_country_flag = HJO_990_pallas_request_received }
+            HJO = { clr_country_flag = HJO_990_pallas_pending }
+            clr_country_flag = HJO_990_pallas_request_received
+        }
+    }
+}
+
+country_event = {
+    id = HJO_990_councils.2
+    is_triggered_only = yes
+    title = HJO_990_councils.2.t
+    desc = HJO_990_councils.2.d
+    picture = GFX_report_event_generic_read_write
+    option = {
+        name = HJO_990_councils.2.a
+        trigger = {
+            HJO_990_commerce_eligible = yes
+            has_country_flag = HJO_990_commerce_request_received
+            HJO = { HJO_990_seated = yes has_country_flag = HJO_990_commerce_pending }
+        }
+        ai_chance = { factor = 4 }
+        if = {
+            limit = {
+                HJO_990_commerce_eligible = yes
+                has_country_flag = HJO_990_commerce_request_received
+                HJO = { HJO_990_seated = yes has_country_flag = HJO_990_commerce_pending }
+            }
+            set_country_flag = HJO_990_commerce_consent
+            HJO = { clr_country_flag = HJO_990_commerce_pending }
+        }
+        clr_country_flag = HJO_990_commerce_request_received
+    }
+    option = {
+        name = HJO_990_councils.2.b
+        ai_chance = { factor = 1 }
+        if = {
+            limit = { has_country_flag = HJO_990_commerce_request_received }
+            HJO = { clr_country_flag = HJO_990_commerce_pending }
+            clr_country_flag = HJO_990_commerce_request_received
+        }
+    }
+}

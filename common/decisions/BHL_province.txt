@@ -4,8 +4,12 @@ BHL_province_stewardship = {
 		cost = 15
 		fire_only_once = yes
 		visible = { country_exists = NIO }
-		available = { BHL_province_passage_eligible = yes }
+		available = {
+			BHL_province_passage_eligible = yes
+			NOT = { has_country_flag = BHL_990_passage_offered }
+		}
 		complete_effect = {
+			set_country_flag = BHL_990_passage_offered
 			set_country_flag = BHL_province_passage_pending
 			NIO = { country_event = { id = BHL_province.1 } }
 			country_event = { id = BHL_province.2 days = 30 }

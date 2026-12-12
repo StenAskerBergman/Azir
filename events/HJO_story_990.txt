@@ -1,0 +1,69 @@
+add_namespace = HJO_story_990
+
+country_event = {
+    id = HJO_story_990.1
+    is_triggered_only = yes
+    timeout_days = 14
+    title = HJO_story_990.1.t
+    picture = GFX_report_event_generic_read_write
+
+    desc = HJO_story_990.1.d
+
+    option = {
+        name = HJO_story_990.1.a
+        ai_chance = { base = 1 }
+        set_country_flag = HJO_story_990_heard
+        add_ideas = HJO_story_990_makeshift_wards
+    }
+}
+
+country_event = {
+    id = HJO_story_990.2
+    is_triggered_only = yes
+    timeout_days = 14
+    title = HJO_story_990.2.t
+    picture = GFX_report_event_generic_read_write
+
+    desc = HJO_story_990.2.d
+
+    option = {
+        name = HJO_story_990.2.a
+        ai_chance = { base = 2 }
+        set_country_flag = HJO_story_990_funded
+        swap_ideas = { remove_idea = HJO_story_990_makeshift_wards add_idea = HJO_story_990_ferry_wards }
+        add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = HJO }
+    }
+
+    option = {
+        name = HJO_story_990.2.b
+        ai_chance = { base = 3 }
+        set_country_flag = HJO_story_990_funded
+        swap_ideas = { remove_idea = HJO_story_990_makeshift_wards add_idea = HJO_story_990_host_halls }
+        add_stability = 0.015
+    }
+}
+
+country_event = {
+    id = HJO_story_990.3
+    is_triggered_only = yes
+    timeout_days = 14
+    title = HJO_story_990.3.t
+    picture = GFX_report_event_generic_read_write
+
+    desc = { trigger = { has_country_flag = HJO_990_pallas_visit_recorded } text = HJO_story_990.3.d1 }
+    desc = { trigger = { NOT = { has_country_flag = HJO_990_pallas_visit_recorded } 57 = { is_owned_and_controlled_by = HJO } } text = HJO_story_990.3.d2 }
+    desc = { trigger = { NOT = { has_country_flag = HJO_990_pallas_visit_recorded } NOT = { 57 = { is_owned_and_controlled_by = HJO } } } text = HJO_story_990.3.d3 }
+
+    option = {
+        name = HJO_story_990.3.a
+        ai_chance = { base = 1 }
+        set_country_flag = HJO_story_990_sealed
+        if = {
+            limit = { has_idea = HJO_story_990_ferry_wards }
+            swap_ideas = { remove_idea = HJO_story_990_ferry_wards add_idea = HJO_story_990_relief_flotilla }
+        }
+        else = {
+            swap_ideas = { remove_idea = HJO_story_990_host_halls add_idea = HJO_story_990_resettlement_council }
+        }
+    }
+}

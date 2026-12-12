@@ -1,0 +1,70 @@
+on_actions = {
+    # Seat and teacher checks are local to Bahrl. This also covers ownership changes
+    # at a peace conference when the controller already held the state.
+    on_weekly_BHL = {
+        effect = {
+            # Resume the same intake after a loan or a loss of the site.
+            if = {
+                limit = {
+                    has_country_flag = BHL_990_school_funded
+                    BHL_990_wuju_school_available = yes
+                }
+                if = {
+                    limit = { has_country_flag = BHL_wuju_guests_welcome NOT = { has_idea = BHL_wuju_guest } }
+                    add_ideas = BHL_wuju_guest
+                }
+                else_if = {
+                    limit = { has_country_flag = BHL_wuju_six_pupils NOT = { has_idea = BHL_wuju_small } }
+                    add_ideas = BHL_wuju_small
+                }
+            }
+            if = {
+                limit = {
+                    has_country_flag = BHL_990_school_funded
+                    has_completed_focus = BHL_wuju_disciplines
+                }
+                if = {
+                    limit = { BHL_990_wuju_school_available = yes }
+                    remove_ideas = BHL_ashes_of_wuju
+                    if = {
+                        limit = {
+                            has_completed_focus = BHL_wuju_legacy
+                            NOT = { has_idea = BHL_wuju_school_2 }
+                        }
+                        remove_ideas = BHL_wuju_school_1
+                        add_ideas = BHL_wuju_school_2
+                    }
+                    else_if = {
+                        limit = {
+                            NOT = { has_completed_focus = BHL_wuju_legacy }
+                            NOT = { has_idea = BHL_wuju_school_1 }
+                        }
+                        add_ideas = BHL_wuju_school_1
+                    }
+                    if = {
+                        limit = {
+                            has_completed_focus = BHL_school_seal
+                            NOT = { has_idea = BHL_school_seal_spirit }
+                        }
+                        add_ideas = BHL_school_seal_spirit
+                    }
+                }
+                else_if = {
+                    limit = { NOT = { has_idea = BHL_ashes_of_wuju } }
+                    remove_ideas = BHL_wuju_school_1
+                    remove_ideas = BHL_wuju_school_2
+                    remove_ideas = BHL_school_seal_spirit
+                    add_ideas = BHL_ashes_of_wuju
+                }
+            }
+            if = {
+                limit = {
+                    68 = { is_owned_and_controlled_by = BHL }
+                    has_completed_focus = BHL_epool_seal
+                    NOT = { has_country_flag = BHL_990_epool_reconstruction_awarded }
+                }
+                BHL_990_begin_epool_reconstruction = yes
+            }
+        }
+    }
+}

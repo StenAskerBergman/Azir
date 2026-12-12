@@ -1,0 +1,112 @@
+"""Rebuild the five standalone Ionian focus maps from the live script and English names."""
+import json
+import re
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+focus_dir = root / "common/national_focus"
+countries = {"ION": ("Navori", 98), "BHL": ("Bahrl", 72), "SXN": ("Shon-Xan", 80),
+             "HJO": ("Houhjo", 76), "ZHY": ("Zhyun", 83)}
+names = {}
+for tag in countries:
+    for path in (root / "localisation/english").glob(tag+"*.yml"):
+        names.update(re.findall(r'(?m)^\s*(\w+):\d*\s+"(.*)"', path.read_text(encoding="utf-8-sig")))
+
+
+def build(tag, title, expected):
+    shared = (focus_dir / "ION_provincial_990.txt").read_text(encoding="utf-8-sig")
+    own = next(focus_dir.glob(tag+"*provinc*.txt")).read_text(encoding="utf-8-sig")
+    opening = re.search(r"initial_show_position\s*=\s*\{\s*focus = (\w+)", own)[1]
+    source = shared if tag == "ION" else own + "\n" + shared
+    nodes = {}
+    pattern = r"(?m)^[ \t]*(?:shared_|joint_)?focus = \{\s*id = (\w+)"
+    for match in re.finditer(pattern, source):
+        key = match[1]
+        if tag != "ION" and key.startswith("ION_") and not key.startswith(("ION_reg_", "ION_pj_", "ION_provinces_joint_")):
+            continue
+        depth = 1
+        for end in range(match.end(), len(source)):
+            depth += (source[end] == "{") - (source[end] == "}")
+            if not depth:
+                break
+        block = source[match.start():end+1]
+        fields = dict(re.findall(r"(?m)^\s*(x|y|cost|relative_position_id) = (-?\w+)", block))
+        groups = re.findall(r"prerequisite\s*=\s*\{([^}]+)", block)
+        exclusions = re.findall(r"mutually_exclusive\s*=\s*\{([^}]+)", block)
+        assert key not in nodes
+        nodes[key] = dict(name=names[key], desc=names[key+"_desc"], days=int(fields["cost"])*7,
+                          parent=fields.get("relative_position_id"), x=int(fields["x"])+(26 if tag == "ION" and "offset = { x = 26" in block else 0), y=int(fields["y"]),
+                          needs=[re.findall(r"focus = (\w+)", g) for g in groups],
+                          excludes=re.findall(r"focus = (\w+)", " ".join(exclusions)), script=block.strip())
+
+    def position(key):
+        node = nodes[key]
+        x, y = position(node["parent"]) if node["parent"] else (0, 0)
+        return x + node["x"], y + node["y"]
+
+    assert len(nodes) == expected, (tag, len(nodes), expected)
+    assert all(f"shared_focus = {anchor}" in own for anchor in ("ION_reg_first_letters", "ION_provinces_joint_root"))
+    coords = {k: position(k) for k in nodes}
+    left = min(x for x, y in coords.values())
+    for key, (x, y) in coords.items():
+        for other, (ox, oy) in coords.items():
+            assert other == key or y != oy or abs(x-ox) >= 2, (tag, key, other)
+        for other in nodes[key]["excludes"]:
+            assert key in nodes[other]["excludes"], (key, other)
+        nodes[key].update(x=(x-left+1)*100, y=y*128+30)
+        for group in nodes[key]["needs"]:
+            assert all(coords[p][1] < y for p in group), (tag,key,group)
+
+    # Local country content must never become a descendant of a shared root.
+    links = {"ION_provinces_joint_root", "ION_reg_first_letters"}
+    for _ in range(len(nodes)):
+        links.update(k for k, v in nodes.items() if any(links.intersection(group) for group in v["needs"]))
+    assert len(links) == 32 and all(k.startswith(("ION_reg_", "ION_pj_", "ION_provinces_")) for k in links), links
+    assert "ION_navori_public_budget" not in links
+    assert all(len(v["name"]) > 0 and v["desc"] for v in nodes.values())
+    print(title, len(nodes), "focuses", len(links), "regional")
+    return nodes, opening
+
+
+page = r"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navori · 990</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0d1920;color:#e3e7df;font:15px system-ui;display:flex;flex-direction:column;height:100dvh}
+header,footer{display:flex;align-items:center;gap:12px;padding:14px 20px;flex-wrap:wrap;background:#13262e}
+h1,h2{font:normal 24px Georgia;margin:0;color:#ffdfa9}header span{margin-right:auto}button,input{color:inherit;background:#203943;border:1px solid #49606a;padding:9px 13px;border-radius:5px;font:inherit}button{cursor:pointer}button:hover,button:focus{border-color:#e3bc77}
+main{flex:1;overflow:auto;background:radial-gradient(ellipse at top,#193940,transparent 70%)}#frame{position:relative}#map{transform-origin:top left;position:absolute}svg,.node{position:absolute}.node{width:178px;height:80px;text-align:center;padding:6px;line-height:1.15;font-size:15px;border-top:3px solid #69bcae;background:#17323a}
+.node small{display:block;color:#a6c2bf;font-size:12px;margin-top:4px}.choice{border-top-color:#e29082}.active{background:#54452b;border-color:#efc37a}.prior{border-color:#85ecce}.fade{opacity:.35}footer{align-items:flex-start;max-height:30vh;overflow:auto}#info{flex:1;min-width:270px;line-height:1.55}small,header span{color:#97bdb9}details{max-width:100%}pre{white-space:pre-wrap;font-size:13px}#legend{font-size:13px;line-height:1.7;color:#9ac8c0}
+</style><header><h1>Navori · 990</h1><span id="count"></span><input id="find" placeholder="Find a focus or ID" aria-label="Search focuses"><button id="opening">Opening</button><button id="region">Congress</button><button id="fit">Whole tree</button><button id="minus">−</button><button id="plus">+</button></header>
+<main><div id="frame"><div id="map"><svg id="edges"></svg></div></div></main>
+<footer><section id="info"><h2></h2><div id="desc"></div><small id="conditions"></small><details><summary>Focus script and rewards</summary><pre></pre></details></section><div id="legend">Solid · required<br>Dashed · any one in group<br><span style="color:#e29082">Coral · mutually exclusive</span><br>Days at normal focus income</div></footer>
+<script>
+const data=DATA_HERE, $=s=>document.querySelector(s), main=$('main'),map=$('#map'),frame=$('#frame'),svg=$('svg'),btn={},keys=Object.keys(data);
+const W=Math.max(...keys.map(k=>data[k].x))+240,H=Math.max(...keys.map(k=>data[k].y))+120;
+let zoom=1,selected='ION_navori_river_assembly';
+$('#count').textContent=keys.length+' focuses · source preview';
+svg.setAttribute('width',W);svg.setAttribute('height',H);map.style.width=W+'px';map.style.height=H+'px';
+function line(d,color,dash=''){let p=document.createElementNS(svg.namespaceURI,'path');for(let [k,v] of Object.entries({d,stroke:color,fill:'none','stroke-width':2,'stroke-dasharray':dash}))p.setAttribute(k,v);svg.append(p)}
+for(let k of keys){
+ let n=data[k],b=btn[k]=document.createElement('button');b.className='node'+(n.excludes.length?' choice':'');b.style.left=n.x+'px';b.style.top=n.y+'px';b.textContent=n.name;b.title=n.desc;
+ let day=document.createElement('small');day.textContent=n.days+' days';b.append(day);b.onclick=()=>select(k);map.append(b);
+ for(let g of n.needs)for(let id of g){let p=data[id];line('M'+(p.x+89)+' '+(p.y+80)+' V'+(n.y-24)+' H'+(n.x+89)+' V'+n.y,'#7cb8b5',g.length>1?'6 6':'none')}
+ let other=n.excludes.map(id=>data[id]).filter(e=>e.x>n.x).sort((a,b)=>a.x-b.x)[0];if(other)line('M'+(n.x+178)+' '+(n.y+40)+' H'+other.x,'#e29082')
+}
+function select(k){
+ selected=k;let n=data[k],name=id=>data[id].name;
+ for(let id of keys){btn[id].classList.toggle('active',id===k);btn[id].classList.toggle('prior',n.needs.flat().includes(id))}
+ $('h2').textContent=n.name+' · '+n.days+' days';$('#desc').textContent=n.desc;$('pre').textContent=n.script;
+ $('#conditions').textContent=k==='ION_reg_first_letters'?'Requires the local opening council and control of the provincial seat.':(n.needs.length?'Requires '+n.needs.map(g=>g.map(name).join(' or ')).join(' AND '):'Entry point · see script for conditions')+(n.excludes.length?' · Excludes '+n.excludes.map(name).join(', '):'')
+}
+function view(z,k){zoom=Math.max(.08,Math.min(1.6,z));map.style.transform='scale('+zoom+')';frame.style.width=W*zoom+'px';frame.style.height=H*zoom+'px';main.scrollTo(k?(data[k].x+89)*zoom-main.clientWidth/2:0,k?(data[k].y+40)*zoom-main.clientHeight/2:0)}
+$('#region').onclick=()=>{select('ION_reg_first_letters');view(Math.min(1,main.clientWidth/1950),selected)};
+$('#fit').onclick=()=>view(Math.min((main.clientWidth-20)/W,(main.clientHeight-20)/H));
+$('#opening').onclick=()=>{select('ION_navori_river_assembly');view(Math.min(1,main.clientWidth/1950),selected)};
+$('#minus').onclick=()=>view(zoom/1.3,selected);$('#plus').onclick=()=>view(zoom*1.3,selected);
+$('#find').oninput=e=>{let q=e.target.value.toLowerCase(),hits=keys.filter(k=>(k+' '+data[k].name).toLowerCase().includes(q));keys.forEach(k=>btn[k].classList.toggle('fade',!hits.includes(k)));if(q&&hits.length){select(hits[0]);view(.9,selected)}};
+$('#opening').click()
+</script></html>"""
+for tag, (title, count) in countries.items():
+    nodes, opening = build(tag, title, count)
+    output = page.replace("Navori · 990", title+" · 990").replace("ION_navori_river_assembly", opening)
+    (root / f"documentation/{title} Focus Tree.html").write_text(
+        output.replace("DATA_HERE", json.dumps(nodes).replace("</", "<\\/")), encoding="utf-8")

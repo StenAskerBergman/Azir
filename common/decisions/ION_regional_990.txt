@@ -1,0 +1,244 @@
+ION_reg_correspondence = {
+	ION_reg_clerk_offer = {
+		icon = generic_decision
+		targets = { ION BHL SXN HJO ZHY }
+		target_root_trigger = { ION_reg_seated = yes }
+		target_trigger = { FROM = { NOT = { tag = ROOT } ION_reg_seated = yes NOT = { has_war_with = ROOT } } }
+		visible = { has_completed_focus = ION_reg_first_letters NOT = { has_country_flag = ION_reg_clerk_with@FROM } }
+		available = { NOT = { has_country_flag = ION_reg_clerk_request@FROM } FROM = { NOT = { has_country_flag = ION_reg_clerk_request@ROOT } } OR = { NOT = { has_country_flag = ION_reg_written@FROM } AND = { has_completed_focus = ION_reg_empty_chairs NOT = { has_country_flag = ION_reg_retried@FROM } } } }
+		days_re_enable = 45
+		fire_only_once = no
+		cost = 0
+		complete_effect = {
+			if = { limit = { has_country_flag = ION_reg_written@FROM } set_country_flag = ION_reg_retried@FROM }
+			set_country_flag = ION_reg_written@FROM
+			set_country_flag = { flag = ION_reg_clerk_request@FROM days = 15 }
+			FROM = { country_event = { id = ion_reg.1 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	ION_reg_clerk_recall = {
+		icon = generic_decision
+		targets = { ION BHL SXN HJO ZHY }
+		target_root_trigger = { ION_reg_seated = yes }
+		target_trigger = { FROM = { NOT = { tag = ROOT } ION_reg_seated = yes NOT = { has_war_with = ROOT } } }
+		visible = { has_country_flag = ION_reg_clerk_with@FROM }
+		available = { always = yes }
+		days_re_enable = 45
+		fire_only_once = no
+		cost = 0
+		complete_effect = {
+			clr_country_flag = ION_reg_clerk_with@FROM
+			FROM = { clr_country_flag = ION_reg_clerk_with@ROOT ION_reg_refresh = yes }
+			ION_reg_refresh = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ION_reg_trade_offer = {
+		icon = generic_decision
+		targets = { ION BHL SXN HJO ZHY }
+		target_root_trigger = { ION_reg_seated = yes }
+		target_trigger = { FROM = { NOT = { tag = ROOT } ION_reg_seated = yes NOT = { has_war_with = ROOT } } }
+		visible = { has_completed_focus = ION_reg_scales NOT = { has_country_flag = ION_reg_trade_with@FROM } }
+		available = { NOT = { has_country_flag = ION_reg_trade_request@FROM } FROM = { NOT = { has_country_flag = ION_reg_trade_request@ROOT } } }
+		days_re_enable = 45
+		fire_only_once = no
+		cost = 0
+		complete_effect = {
+			set_country_flag = { flag = ION_reg_trade_request@FROM days = 15 }
+			FROM = { country_event = { id = ion_reg.2 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	ION_reg_trade_recall = {
+		icon = generic_decision
+		targets = { ION BHL SXN HJO ZHY }
+		target_root_trigger = { ION_reg_seated = yes }
+		target_trigger = { FROM = { NOT = { tag = ROOT } ION_reg_seated = yes NOT = { has_war_with = ROOT } } }
+		visible = { has_country_flag = ION_reg_trade_with@FROM }
+		available = { always = yes }
+		days_re_enable = 45
+		fire_only_once = no
+		cost = 0
+		complete_effect = {
+			clr_country_flag = ION_reg_trade_with@FROM
+			FROM = { clr_country_flag = ION_reg_trade_with@ROOT ION_reg_refresh = yes }
+			ION_reg_refresh = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ION_reg_relief_offer = {
+		icon = generic_decision
+		targets = { ION BHL SXN HJO ZHY }
+		target_root_trigger = { ION_reg_seated = yes }
+		target_trigger = { FROM = { NOT = { tag = ROOT } ION_reg_seated = yes NOT = { has_war_with = ROOT } } }
+		visible = { has_completed_focus = ION_reg_boats NOT = { has_country_flag = ION_reg_relief_with@FROM } }
+		available = { NOT = { has_country_flag = ION_reg_relief_request@FROM } FROM = { NOT = { has_country_flag = ION_reg_relief_request@ROOT } } }
+		days_re_enable = 45
+		fire_only_once = no
+		cost = 0
+		complete_effect = {
+			set_country_flag = { flag = ION_reg_relief_request@FROM days = 15 }
+			FROM = { country_event = { id = ion_reg.3 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	ION_reg_relief_recall = {
+		icon = generic_decision
+		targets = { ION BHL SXN HJO ZHY }
+		target_root_trigger = { ION_reg_seated = yes }
+		target_trigger = { FROM = { NOT = { tag = ROOT } ION_reg_seated = yes NOT = { has_war_with = ROOT } } }
+		visible = { has_country_flag = ION_reg_relief_with@FROM }
+		available = { always = yes }
+		days_re_enable = 45
+		fire_only_once = no
+		cost = 0
+		complete_effect = {
+			clr_country_flag = ION_reg_relief_with@FROM
+			FROM = { clr_country_flag = ION_reg_relief_with@ROOT ION_reg_refresh = yes }
+			ION_reg_refresh = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ION_reg_observers_offer = {
+		icon = generic_decision
+		targets = { ION BHL SXN HJO ZHY }
+		target_root_trigger = { ION_reg_seated = yes }
+		target_trigger = { FROM = { NOT = { tag = ROOT } ION_reg_seated = yes NOT = { has_war_with = ROOT } } }
+		visible = { has_completed_focus = ION_reg_observers NOT = { has_country_flag = ION_reg_observers_with@FROM } }
+		available = { NOT = { has_country_flag = ION_reg_observers_request@FROM } FROM = { NOT = { has_country_flag = ION_reg_observers_request@ROOT } } }
+		days_re_enable = 45
+		fire_only_once = no
+		cost = 0
+		complete_effect = {
+			set_country_flag = { flag = ION_reg_observers_request@FROM days = 15 }
+			FROM = { country_event = { id = ion_reg.4 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	ION_reg_observers_recall = {
+		icon = generic_decision
+		targets = { ION BHL SXN HJO ZHY }
+		target_root_trigger = { ION_reg_seated = yes }
+		target_trigger = { FROM = { NOT = { tag = ROOT } ION_reg_seated = yes NOT = { has_war_with = ROOT } } }
+		visible = { has_country_flag = ION_reg_observers_with@FROM }
+		available = { always = yes }
+		days_re_enable = 45
+		fire_only_once = no
+		cost = 0
+		complete_effect = {
+			clr_country_flag = ION_reg_observers_with@FROM
+			FROM = { clr_country_flag = ION_reg_observers_with@ROOT ION_reg_refresh = yes }
+			ION_reg_refresh = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ION_reg_federal_offer = {
+		icon = generic_decision
+		targets = { ION BHL SXN HJO ZHY }
+		target_root_trigger = { ION_reg_seated = yes }
+		target_trigger = { FROM = { NOT = { tag = ROOT } ION_reg_seated = yes NOT = { has_war_with = ROOT } } }
+		visible = { has_completed_focus = ION_reg_federation NOT = { has_country_flag = ION_reg_federal_with@FROM } }
+		available = { NOT = { has_country_flag = ION_reg_federal_request@FROM } FROM = { NOT = { has_country_flag = ION_reg_federal_request@ROOT } } ION_pj_is_member = yes FROM = { ION_pj_eligible_partner = yes NOT = { has_country_flag = ION_reg_autonomy } } NOT = { has_country_flag = ION_reg_autonomy } }
+		days_re_enable = 45
+		fire_only_once = no
+		cost = 0
+		complete_effect = {
+			set_country_flag = { flag = ION_reg_federal_request@FROM days = 15 }
+			FROM = { country_event = { id = ion_reg.5 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	ION_reg_federal_recall = {
+		icon = generic_decision
+		targets = { ION BHL SXN HJO ZHY }
+		target_root_trigger = { ION_reg_seated = yes }
+		target_trigger = { FROM = { NOT = { tag = ROOT } ION_reg_seated = yes NOT = { has_war_with = ROOT } } }
+		visible = { has_country_flag = ION_reg_federal_with@FROM }
+		available = { always = yes }
+		days_re_enable = 45
+		fire_only_once = no
+		cost = 0
+		complete_effect = {
+			clr_country_flag = ION_reg_federal_with@FROM
+			FROM = { clr_country_flag = ION_reg_federal_with@ROOT ION_reg_refresh = yes }
+			ION_reg_refresh = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ION_reg_reopen = {
+		icon = generic_decision
+		cost = 15
+		days_re_enable = 90
+		fire_only_once = no
+		visible = { OR = { has_country_flag = ION_reg_autonomy has_country_flag = ION_reg_league_authorized } }
+		available = { ION_reg_seated = yes ION_pj_province_ready = yes NOT = { has_country_flag = ION_reg_settlement_pause } NOT = { has_country_flag = ION_reg_federal_member } }
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = ION_reg_autonomy }
+				clr_country_flag = ION_reg_autonomy
+				set_country_flag = ION_reg_league_authorized
+			}
+			else = { clr_country_flag = ION_reg_league_authorized set_country_flag = ION_reg_autonomy }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ZHY_sponsor_retry = {
+		icon = generic_decision
+		allowed = { original_tag = ZHY }
+		visible = {
+			tag = ZHY
+			has_completed_focus = ZHY_patron_inquiry
+			NOT = { has_country_flag = ZHY_sponsor_accepted }
+		}
+		available = {
+			ION_reg_seated = yes
+			NOT = { has_country_flag = ZHY_sponsor_pending }
+			NOT = { has_country_flag = ZHY_sponsor_wait }
+			ION = { exists = yes NOT = { has_war_with = ZHY } ION_orders_groves_shadow_site = yes has_country_flag = ION_orders_groves_shadow_covert }
+		}
+		cost = 15
+		fire_only_once = no
+		days_re_enable = 45
+		complete_effect = {
+			set_country_flag = { flag = ZHY_sponsor_pending days = 15 }
+			ION = { country_event = { id = zhy_provincial_990.4 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ZHY_yanlei_retry = {
+		icon = generic_decision
+		allowed = { original_tag = ZHY }
+		visible = {
+			tag = ZHY
+			has_completed_focus = ZHY_young_recruits
+			NOT = { has_country_flag = ZHY_yanlei_accepted }
+		}
+		available = {
+			ION_reg_seated = yes
+			NOT = { has_country_flag = ZHY_yanlei_pending }
+			NOT = { has_country_flag = ZHY_yanlei_wait }
+			ION = { exists = yes NOT = { has_war_with = ZHY } ION_orders_groves_shadow_site = yes has_country_flag = ION_orders_groves_shadow_public }
+		}
+		cost = 15
+		fire_only_once = no
+		days_re_enable = 45
+		complete_effect = {
+			set_country_flag = { flag = ZHY_yanlei_pending days = 15 }
+			ION = { country_event = { id = zhy_provincial_990.6 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

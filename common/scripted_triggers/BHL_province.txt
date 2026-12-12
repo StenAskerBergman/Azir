@@ -19,8 +19,35 @@ BHL_province_passage_eligible = {
 	NIO = { NIO_coast_government = yes }
 }
 
+BHL_province_passage_recipient = {
+    OR = {
+        AND = {
+            tag = NIO
+            BHL = { NOT = { has_country_flag = BHL_990_passage_sent_nox } }
+        }
+        AND = {
+            tag = NOX
+            BHL = { has_country_flag = BHL_990_passage_sent_nox }
+        }
+    }
+}
+
 BHL_province_passage_acceptance_valid = {
-	tag = NIO
-	BHL_province_passage_eligible = yes
-	BHL = { has_country_flag = BHL_province_passage_pending }
+    BHL_province_passage_recipient = yes
+    BHL = {
+        BHL_province_local_council = yes
+        has_idea = BHL_province_shelter_network
+        has_country_flag = BHL_province_passage_pending
+        NOT = { has_war_with = NIO }
+        NOT = { has_war_with = NOX }
+    }
+    OR = {
+        AND = { tag = NIO BHL_province_passage_eligible = yes }
+        AND = {
+            tag = NOX
+            has_capitulated = no
+            has_civil_war = no
+            68 = { is_owned_and_controlled_by = NOX }
+        }
+    }
 }

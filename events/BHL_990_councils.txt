@@ -1,0 +1,62 @@
+add_namespace = BHL_990_councils
+
+country_event = {
+    id = BHL_990_councils.1
+    is_triggered_only = yes
+    title = BHL_990_councils.1.t
+    desc = BHL_990_councils.1.d
+    picture = GFX_report_event_generic_read_write
+    option = {
+        name = BHL_990_councils.1.a
+        trigger = {
+            has_country_flag = BHL_990_yi_pending
+            BHL_990_wuju_teacher_eligible = yes
+        }
+        ai_chance = { factor = 4 }
+        if = {
+            limit = {
+                has_country_flag = BHL_990_yi_pending
+                BHL_990_wuju_teacher_eligible = yes
+            }
+            set_country_flag = BHL_990_yi_consented
+            clr_country_flag = BHL_990_yi_pending
+        }
+    }
+    option = {
+        name = BHL_990_councils.1.b
+        ai_chance = { factor = 1 }
+        if = {
+            limit = { has_country_flag = BHL_990_yi_pending }
+            clr_country_flag = BHL_990_yi_pending
+            add_political_power = 10
+        }
+    }
+}
+
+country_event = {
+    id = BHL_990_councils.2
+    is_triggered_only = yes
+    title = BHL_990_councils.2.t
+    desc = BHL_990_councils.2.d
+    picture = GFX_report_event_generic_read_write
+    option = {
+        name = BHL_990_councils.2.a
+        trigger = {
+            has_character = ION_wukong
+            BHL_990_wuju_school_available = yes
+        }
+        ai_chance = { factor = 4 }
+        if = {
+            limit = {
+                BHL_province_local_council = yes
+                has_character = ION_wukong
+                BHL_990_wuju_school_available = yes
+            }
+            army_experience = 4
+        }
+    }
+    option = {
+        name = BHL_990_councils.2.b
+        ai_chance = { factor = 1 }
+    }
+}

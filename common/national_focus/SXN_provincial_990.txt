@@ -6,13 +6,14 @@ focus_tree = {
     }
     reset_on_civilwar = no
     initial_show_position = { focus = SXN_province_provincial_moot }
-    continuous_focus_position = { x = 0 y = 650 }
+    continuous_focus_position = { x = 0 y = 3100 }
     shared_focus = ION_provinces_joint_root
+    shared_focus = ION_reg_first_letters
 
     focus = {
         id = SXN_province_provincial_moot
         icon = GFX_goal_generic_political_pressure
-        x = 4
+        x = 16
         y = 0
         cost = 2
         available = { 79 = { is_owned_and_controlled_by = SXN } }
@@ -27,7 +28,7 @@ focus_tree = {
     focus = {
         id = SXN_province_provincial_charter
         icon = GFX_goal_generic_defence
-        x = 2
+        x = 12
         y = 1
         cost = 2
         prerequisite = { focus = SXN_province_provincial_moot }
@@ -42,7 +43,7 @@ focus_tree = {
     focus = {
         id = SXN_province_command_charter
         icon = GFX_goal_generic_forceful_treaty
-        x = 6
+        x = 20
         y = 1
         cost = 2
         prerequisite = { focus = SXN_province_provincial_moot }
@@ -58,7 +59,7 @@ focus_tree = {
     focus = {
         id = SXN_province_grain_moots
         icon = GFX_goal_generic_construct_civ_factory
-        x = 2
+        x = 12
         y = 2
         cost = 3
         prerequisite = { focus = SXN_province_provincial_charter }
@@ -74,7 +75,7 @@ focus_tree = {
     focus = {
         id = SXN_province_practice_yards
         icon = GFX_goal_generic_construct_mil_factory
-        x = 6
+        x = 20
         y = 2
         cost = 3
         prerequisite = { focus = SXN_province_command_charter }
@@ -90,8 +91,8 @@ focus_tree = {
     focus = {
         id = SXN_province_highland_relays
         icon = GFX_goal_generic_construction2
-        x = 4
-        y = 2
+        x = 22
+        y = 1
         cost = 2
         prerequisite = { focus = SXN_province_provincial_moot }
         available = { 78 = { is_owned_and_controlled_by = SXN } }
@@ -106,7 +107,7 @@ focus_tree = {
     focus = {
         id = SXN_province_settlement_review
         icon = GFX_goal_generic_political_pressure
-        x = 4
+        x = 16
         y = 3
         cost = 3
         prerequisite = { focus = SXN_province_grain_moots focus = SXN_province_practice_yards focus = SXN_province_highland_relays }
@@ -118,5 +119,683 @@ focus_tree = {
             add_political_power = 20
         }
         ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = SXN_seats
+        icon = GFX_goal_generic_political_pressure
+        x = 6
+        y = 1
+        cost = 3
+        prerequisite = { focus = SXN_province_provincial_moot }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 15
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 4 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_village_rolls
+        icon = GFX_goal_books
+        x = 4
+        y = 2
+        cost = 3
+        prerequisite = { focus = SXN_seats }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_school_voice
+        icon = GFX_goal_big_bookstack
+        x = 6
+        y = 2
+        cost = 3
+        prerequisite = { focus = SXN_seats }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            army_experience = 10
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_tribal_voice
+        icon = GFX_goal_tribal_handshake
+        x = 8
+        y = 2
+        cost = 3
+        prerequisite = { focus = SXN_seats }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+            add_political_power = 5
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_moot_rules
+        icon = GFX_goal_constitutional_guarantees
+        x = 6
+        y = 3
+        cost = 3
+        prerequisite = { focus = SXN_village_rolls }
+        prerequisite = { focus = SXN_school_voice }
+        prerequisite = { focus = SXN_tribal_voice }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = { limit = { has_idea = SXN_councils_schools_and_tribes } swap_ideas = { remove_idea = SXN_councils_schools_and_tribes add_idea = SXN_consulted_moot } }
+            else = { add_ideas = SXN_consulted_moot }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 4 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_moot_budget
+        icon = GFX_goal_generic_political_pressure
+        x = 6
+        y = 4
+        cost = 3
+        prerequisite = { focus = SXN_moot_rules }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 25
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 4 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_hill_depots
+        icon = GFX_goal_generic_construction2
+        x = 16
+        y = 4
+        cost = 3
+        prerequisite = { focus = SXN_province_settlement_review }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = infantry_equipment amount = 100 producer = SXN }
+            add_equipment_to_stockpile = { type = support_equipment amount = 30 producer = SXN }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 4 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_grain_accounts
+        icon = GFX_goal_rice_bowl
+        x = 14
+        y = 5
+        cost = 3
+        prerequisite = { focus = SXN_hill_depots }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+            add_equipment_to_stockpile = { type = support_equipment amount = 30 producer = SXN }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 4 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_pass_keepers
+        icon = GFX_goal_shield_generic2
+        x = 18
+        y = 5
+        cost = 3
+        prerequisite = { focus = SXN_hill_depots }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            army_experience = 10
+            add_command_power = 5
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_village_watch
+        icon = GFX_goal_shield_generic
+        x = 12
+        y = 6
+        cost = 3
+        prerequisite = { focus = SXN_pass_keepers }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } has_completed_focus = SXN_province_provincial_charter }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = infantry_equipment amount = 200 producer = SXN }
+            add_manpower = 250
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_yard_captains
+        icon = GFX_goal_officers
+        x = 20
+        y = 6
+        cost = 3
+        prerequisite = { focus = SXN_pass_keepers }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } has_completed_focus = SXN_province_command_charter }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_command_power = 15
+            army_experience = 10
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_road_shelters
+        icon = GFX_goal_refugee_management
+        x = 14
+        y = 6
+        cost = 3
+        prerequisite = { focus = SXN_grain_accounts }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = support_equipment amount = 50 producer = SXN }
+            add_stability = 0.01
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 4 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_darha_letter
+        icon = GFX_goal_religious_solidarity
+        x = 0
+        y = 3
+        cost = 3
+        prerequisite = { focus = SXN_seats }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            set_country_flag = { flag = SXN_letter_pending days = 37 }
+            country_event = { id = sxn_provincial_990.1 }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 4 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_cost_hearing
+        icon = GFX_goal_generic_investigation
+        x = 0
+        y = 4
+        cost = 3
+        prerequisite = { focus = SXN_darha_letter }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } NOT = { has_country_flag = SXN_letter_pending } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = { limit = { has_country_flag = SXN_letter_witnessed ION = { has_character = ION_karma 85 = { is_owned_and_controlled_by = ION } NOT = { has_war_with = SXN } } }
+            set_country_flag = { flag = SXN_darha_pending days = 16 }
+            ION = { country_event = { id = sxn_provincial_990.3 } }
+            }
+            else = {
+            add_stability = 0.01
+            }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_carry_questions
+        icon = GFX_goal_books
+        x = 0
+        y = 5
+        cost = 3
+        prerequisite = { focus = SXN_cost_hearing }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 15
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 4 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_hands_not_votes
+        icon = GFX_goal_religious_solidarity
+        x = 0
+        y = 6
+        cost = 3
+        prerequisite = { focus = SXN_carry_questions }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } NOT = { has_country_flag = SXN_darha_pending } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_xuanain_path
+        icon = GFX_goal_religious_rights
+        x = 24
+        y = 2
+        cost = 3
+        prerequisite = { focus = SXN_province_provincial_moot }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 10
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 4 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_refuge_stores
+        icon = GFX_goal_food_banks
+        x = 24
+        y = 3
+        cost = 3
+        prerequisite = { focus = SXN_xuanain_path }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = support_equipment amount = 50 producer = SXN }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 4 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_guardian_terms
+        icon = GFX_goal_religious_agreement
+        x = 24
+        y = 4
+        cost = 3
+        prerequisite = { focus = SXN_refuge_stores }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = { limit = { ION = { exists = yes NOT = { has_war_with = SXN } ION_orders_groves_kinkou_site = yes has_country_flag = ION_orders_groves_wards_active } } set_country_flag = { flag = SXN_guardian_pending days = 15 } ION = { country_event = { id = sxn_provincial_990.4 } } }
+            else = { add_political_power = 5 }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 4 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_neutral_shelter
+        icon = GFX_goal_refugee_management
+        x = 22
+        y = 5
+        cost = 3
+        prerequisite = { focus = SXN_guardian_terms }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } NOT = { has_country_flag = SXN_guardian_pending } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+            add_equipment_to_stockpile = { type = support_equipment amount = 25 producer = SXN }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 4 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_ward_routes
+        icon = GFX_goal_generic_defence
+        x = 26
+        y = 5
+        cost = 3
+        prerequisite = { focus = SXN_guardian_terms }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } NOT = { has_country_flag = SXN_guardian_pending } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = { limit = { has_country_flag = SXN_guardian_accepted ION = { exists = yes NOT = { has_war_with = SXN } ION_orders_groves_kinkou_site = yes has_country_flag = ION_orders_groves_wards_active } }
+            add_ideas = SXN_refuge_cooperation
+            }
+            else = {
+            add_political_power = 10
+            }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 4 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_shadow_offer
+        icon = GFX_goal_generic_forceful_treaty
+        x = 28
+        y = 2
+        cost = 3
+        prerequisite = { focus = SXN_province_provincial_moot }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = { limit = { ION = { exists = yes NOT = { has_war_with = SXN } ION_orders_groves_shadow_site = yes has_country_flag = ION_orders_groves_shadow_public } } set_country_flag = { flag = SXN_shadow_pending days = 15 } ION = { country_event = { id = sxn_provincial_990.5 } } }
+            else = { army_experience = 5 }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_shadow_terms
+        icon = GFX_goal_generic_defence
+        x = 28
+        y = 3
+        cost = 3
+        prerequisite = { focus = SXN_shadow_offer }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } NOT = { has_country_flag = SXN_shadow_pending } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = { limit = { has_country_flag = SXN_shadow_accepted ION = { exists = yes NOT = { has_war_with = SXN } ION_orders_groves_shadow_site = yes has_country_flag = ION_orders_groves_shadow_public } }
+            add_ideas = SXN_shadow_accord
+            }
+            else = {
+            army_experience = 10
+            }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_no_secret_warrants
+        icon = GFX_goal_court_order
+        x = 28
+        y = 4
+        cost = 3
+        prerequisite = { focus = SXN_shadow_terms }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+            add_political_power = 10
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_vlonqo_market
+        icon = GFX_goal_new_markets
+        x = 32
+        y = 2
+        cost = 3
+        prerequisite = { focus = SXN_province_provincial_moot }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 15
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_flower_contracts
+        icon = GFX_goal_silk_trade
+        x = 32
+        y = 3
+        cost = 3
+        prerequisite = { focus = SXN_vlonqo_market }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_vlonqo_treaty
+        icon = GFX_goal_new_treaty
+        x = 32
+        y = 4
+        cost = 3
+        prerequisite = { focus = SXN_flower_contracts }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            set_country_flag = { flag = SXN_vlonqo_pending days = 16 }
+            country_event = { id = sxn_provincial_990.6 }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_vlonqo_consent
+        icon = GFX_goal_tribal_handshake
+        x = 32
+        y = 5
+        cost = 3
+        prerequisite = { focus = SXN_vlonqo_treaty }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } NOT = { has_country_flag = SXN_vlonqo_pending } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = { limit = { has_country_flag = SXN_vlonqo_accepted }
+            add_ideas = SXN_treaty_trade
+            }
+            else = {
+            add_political_power = 15
+            }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_petal_boats
+        icon = GFX_goal_island_deal
+        x = 30
+        y = 3
+        cost = 3
+        prerequisite = { focus = SXN_vlonqo_market }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = convoy_1 amount = 4 producer = SXN }
+            add_equipment_to_stockpile = { type = support_equipment amount = 25 producer = SXN }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_puboe_accounts
+        icon = GFX_goal_generic_investigation
+        x = 10
+        y = 3
+        cost = 3
+        prerequisite = { focus = SXN_seats }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 15
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_witness_shelter
+        icon = GFX_goal_refugee_management
+        x = 10
+        y = 4
+        cost = 3
+        prerequisite = { focus = SXN_puboe_accounts }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+            add_equipment_to_stockpile = { type = support_equipment amount = 20 producer = SXN }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_wehle_trail
+        icon = GFX_goal_generic_political_pressure
+        x = 10
+        y = 5
+        cost = 3
+        prerequisite = { focus = SXN_witness_shelter }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 10
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_public_reckoning
+        icon = GFX_goal_court_order
+        x = 10
+        y = 6
+        cost = 3
+        prerequisite = { focus = SXN_wehle_trail }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_local_charter
+        icon = GFX_goal_new_treaty
+        x = 8
+        y = 7
+        cost = 4
+        prerequisite = { focus = SXN_moot_budget }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } has_completed_focus = SXN_road_shelters }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = { limit = { has_idea = SXN_consulted_moot } swap_ideas = { remove_idea = SXN_consulted_moot add_idea = SXN_settled_moot } }
+            else = { add_ideas = SXN_settled_moot }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 4 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_local_defence
+        icon = GFX_goal_shield_generic
+        x = 12
+        y = 8
+        cost = 3
+        prerequisite = { focus = SXN_local_charter }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } OR = { has_completed_focus = SXN_village_watch has_completed_focus = SXN_yard_captains } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            army_experience = 15
+            add_equipment_to_stockpile = { type = infantry_equipment amount = 200 producer = SXN }
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_open_moot
+        icon = GFX_goal_capital_building
+        x = 16
+        y = 8
+        cost = 3
+        prerequisite = { focus = SXN_local_charter }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } has_completed_focus = SXN_neutral_shelter }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+            add_political_power = 15
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 1 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_moot_seal
+        icon = GFX_goal_golden_emblem
+        x = 8
+        y = 9
+        cost = 4
+        prerequisite = { focus = SXN_local_charter }
+        mutually_exclusive = { focus = SXN_darha_seal }
+        mutually_exclusive = { focus = SXN_refuge_seal }
+        mutually_exclusive = { focus = SXN_shadow_seal }
+        mutually_exclusive = { focus = SXN_vlonqo_seal }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = { limit = { has_idea = SXN_settled_moot } swap_ideas = { remove_idea = SXN_settled_moot add_idea = SXN_moot_mandate } }
+            else = { add_ideas = SXN_moot_mandate }
+        }
+        ai_will_do = { factor = 1 modifier = { factor = 8 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_darha_seal
+        icon = GFX_goal_religious_agreement
+        x = 0
+        y = 9
+        cost = 4
+        prerequisite = { focus = SXN_hands_not_votes }
+        mutually_exclusive = { focus = SXN_moot_seal }
+        mutually_exclusive = { focus = SXN_refuge_seal }
+        mutually_exclusive = { focus = SXN_shadow_seal }
+        mutually_exclusive = { focus = SXN_vlonqo_seal }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } has_country_flag = SXN_darha_accepted ION = { has_character = ION_karma 85 = { is_owned_and_controlled_by = ION } NOT = { has_war_with = SXN } } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = SXN_darha_mandate
+        }
+        ai_will_do = { factor = 1 modifier = { factor = 2 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_refuge_seal
+        icon = GFX_goal_shield_generic2
+        x = 26
+        y = 9
+        cost = 4
+        prerequisite = { focus = SXN_ward_routes }
+        mutually_exclusive = { focus = SXN_moot_seal }
+        mutually_exclusive = { focus = SXN_darha_seal }
+        mutually_exclusive = { focus = SXN_shadow_seal }
+        mutually_exclusive = { focus = SXN_vlonqo_seal }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } has_idea = SXN_refuge_cooperation }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = SXN_refuge_mandate
+        }
+        ai_will_do = { factor = 1 modifier = { factor = 2 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_shadow_seal
+        icon = GFX_goal_secret_agents
+        x = 28
+        y = 9
+        cost = 4
+        prerequisite = { focus = SXN_no_secret_warrants }
+        mutually_exclusive = { focus = SXN_moot_seal }
+        mutually_exclusive = { focus = SXN_darha_seal }
+        mutually_exclusive = { focus = SXN_refuge_seal }
+        mutually_exclusive = { focus = SXN_vlonqo_seal }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } has_idea = SXN_shadow_accord }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = SXN_shadow_mandate
+        }
+        ai_will_do = { factor = 1 modifier = { factor = 2 is_historical_focus_on = yes } }
+    }
+
+    focus = {
+        id = SXN_vlonqo_seal
+        icon = GFX_goal_silk_trade
+        x = 32
+        y = 9
+        cost = 4
+        prerequisite = { focus = SXN_vlonqo_consent }
+        mutually_exclusive = { focus = SXN_moot_seal }
+        mutually_exclusive = { focus = SXN_darha_seal }
+        mutually_exclusive = { focus = SXN_refuge_seal }
+        mutually_exclusive = { focus = SXN_shadow_seal }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } has_idea = SXN_treaty_trade }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = SXN_vlonqo_mandate
+        }
+        ai_will_do = { factor = 1 modifier = { factor = 2 is_historical_focus_on = yes } }
     }
 }

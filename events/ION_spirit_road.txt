@@ -79,7 +79,11 @@ country_event = {
 		set_country_flag = ION_spirit_road_pallas_resolved
 		set_country_flag = ION_spirit_road_pallas_hear_the_hosts
 		add_political_power = 35
-		add_stability = 0.01
+		if = {
+			limit = { NOT = { has_country_flag = HJO_990_pallas_host_receipt_paid } }
+			set_country_flag = HJO_990_pallas_host_receipt_paid
+			add_stability = 0.01
+		}
 	}
 	option = {
 		name = ionia_spirit_road.3.deny_the_path

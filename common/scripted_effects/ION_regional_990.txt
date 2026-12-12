@@ -1,0 +1,142 @@
+ION_reg_refresh = {
+	if = { limit = { ION_reg_clerk_live = yes } set_country_flag = ION_reg_clerk_active }
+	else = { clr_country_flag = ION_reg_clerk_active }
+	if = { limit = { ION_reg_trade_live = yes } set_country_flag = ION_reg_trade_active }
+	else = { clr_country_flag = ION_reg_trade_active }
+	if = { limit = { ION_reg_relief_live = yes } set_country_flag = ION_reg_relief_active }
+	else = { clr_country_flag = ION_reg_relief_active }
+	if = { limit = { ION_reg_observers_live = yes } set_country_flag = ION_reg_observers_active }
+	else = { clr_country_flag = ION_reg_observers_active }
+	if = { limit = { ION_reg_federal_live = yes } set_country_flag = ION_reg_federal_member }
+	else = { clr_country_flag = ION_reg_federal_member }
+	if = {
+		limit = { has_country_flag = ION_reg_trade_active }
+		if = {
+			limit = { has_completed_focus = ION_reg_market }
+			if = { limit = { has_idea = ION_reg_measures } remove_ideas = ION_reg_measures }
+			if = { limit = { NOT = { has_idea = ION_reg_markets } } add_ideas = ION_reg_markets }
+		}
+		else_if = { limit = { NOT = { has_idea = ION_reg_measures } } add_ideas = ION_reg_measures }
+	}
+	else = {
+		if = { limit = { has_idea = ION_reg_measures } remove_ideas = ION_reg_measures }
+		if = { limit = { has_idea = ION_reg_markets } remove_ideas = ION_reg_markets }
+	}
+	if = {
+		limit = { has_country_flag = ION_reg_federal_member NOT = { has_idea = ION_reg_federal } }
+		add_ideas = ION_reg_federal
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = ION_reg_federal_member } has_idea = ION_reg_federal }
+		remove_ideas = ION_reg_federal
+	}
+}
+
+ION_reg_send_supplies = {
+	if = {
+		limit = { has_country_flag = ION_reg_relief_with@ION ION = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_relief_with@PREV } }
+		ION = {
+			add_equipment_to_stockpile = { type = support_equipment amount = 20 producer = PREV }
+			country_event = { id = ion_reg.23 }
+		}
+		add_stability = 0.02
+	}
+	else_if = {
+		limit = { has_country_flag = ION_reg_relief_with@BHL BHL = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_relief_with@PREV } }
+		BHL = {
+			add_equipment_to_stockpile = { type = support_equipment amount = 20 producer = PREV }
+			country_event = { id = ion_reg.23 }
+		}
+		add_stability = 0.02
+	}
+	else_if = {
+		limit = { has_country_flag = ION_reg_relief_with@SXN SXN = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_relief_with@PREV } }
+		SXN = {
+			add_equipment_to_stockpile = { type = support_equipment amount = 20 producer = PREV }
+			country_event = { id = ion_reg.23 }
+		}
+		add_stability = 0.02
+	}
+	else_if = {
+		limit = { has_country_flag = ION_reg_relief_with@HJO HJO = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_relief_with@PREV } }
+		HJO = {
+			add_equipment_to_stockpile = { type = support_equipment amount = 20 producer = PREV }
+			country_event = { id = ion_reg.23 }
+		}
+		add_stability = 0.02
+	}
+	else_if = {
+		limit = { has_country_flag = ION_reg_relief_with@ZHY ZHY = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_relief_with@PREV } }
+		ZHY = {
+			add_equipment_to_stockpile = { type = support_equipment amount = 20 producer = PREV }
+			country_event = { id = ion_reg.23 }
+		}
+		add_stability = 0.02
+	}
+	else = { add_stability = 0.01 }
+}
+
+ION_reg_review = {
+	ION_reg_refresh = yes
+	if = {
+		limit = { has_defensive_war = yes has_completed_focus = ION_reg_signals ION_reg_seated = yes }
+		if = {
+			limit = {
+				has_country_flag = ION_reg_observers_with@ION
+				NOT = { has_country_flag = ION_reg_bells_rung@ION }
+				ION = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_observers_with@PREV }
+			}
+			set_country_flag = ION_reg_bells_rung@ION
+			ION = { country_event = { id = ion_reg.22 } }
+		}
+		if = {
+			limit = {
+				has_country_flag = ION_reg_observers_with@BHL
+				NOT = { has_country_flag = ION_reg_bells_rung@BHL }
+				BHL = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_observers_with@PREV }
+			}
+			set_country_flag = ION_reg_bells_rung@BHL
+			BHL = { country_event = { id = ion_reg.22 } }
+		}
+		if = {
+			limit = {
+				has_country_flag = ION_reg_observers_with@SXN
+				NOT = { has_country_flag = ION_reg_bells_rung@SXN }
+				SXN = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_observers_with@PREV }
+			}
+			set_country_flag = ION_reg_bells_rung@SXN
+			SXN = { country_event = { id = ion_reg.22 } }
+		}
+		if = {
+			limit = {
+				has_country_flag = ION_reg_observers_with@HJO
+				NOT = { has_country_flag = ION_reg_bells_rung@HJO }
+				HJO = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_observers_with@PREV }
+			}
+			set_country_flag = ION_reg_bells_rung@HJO
+			HJO = { country_event = { id = ion_reg.22 } }
+		}
+		if = {
+			limit = {
+				has_country_flag = ION_reg_observers_with@ZHY
+				NOT = { has_country_flag = ION_reg_bells_rung@ZHY }
+				ZHY = { ION_reg_seated = yes NOT = { has_war_with = PREV } has_country_flag = ION_reg_observers_with@PREV }
+			}
+			set_country_flag = ION_reg_bells_rung@ZHY
+			ZHY = { country_event = { id = ion_reg.22 } }
+		}
+	}
+	else_if = {
+		limit = { has_defensive_war = no }
+		clr_country_flag = ION_reg_bells_rung@ION
+		clr_country_flag = ION_reg_bells_rung@BHL
+		clr_country_flag = ION_reg_bells_rung@SXN
+		clr_country_flag = ION_reg_bells_rung@HJO
+		clr_country_flag = ION_reg_bells_rung@ZHY
+	}
+	if = {
+		limit = { has_country_flag = ION_reg_received_union ION_reg_all_seats = yes NOT = { has_idea = ION_reg_united } }
+		add_ideas = ION_reg_united
+	}
+	else_if = { limit = { has_idea = ION_reg_united ION_reg_all_seats = no } remove_ideas = ION_reg_united }
+}

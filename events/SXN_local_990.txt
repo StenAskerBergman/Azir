@@ -1,0 +1,141 @@
+add_namespace = sxn_provincial_990
+
+country_event = {
+    id = sxn_provincial_990.4
+    title = SXN_local_4_title
+    desc = SXN_local_4_desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = SXN_local_4_option_1
+        ai_chance = { base = 1  }
+        SXN = { clr_country_flag = SXN_guardian_pending }
+    }
+
+    option = {
+        name = SXN_local_4_option_2
+        trigger = { SXN = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } has_country_flag = SXN_guardian_pending } NOT = { has_war_with = SXN } ION_orders_groves_kinkou_site = yes has_country_flag = ION_orders_groves_wards_active }
+        ai_chance = { base = 9 }
+        SXN = { clr_country_flag = SXN_guardian_pending set_country_flag = SXN_guardian_accepted  }
+    }
+}
+
+country_event = {
+    id = sxn_provincial_990.5
+    title = SXN_local_5_title
+    desc = SXN_local_5_desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = SXN_local_5_option_1
+        ai_chance = { base = 1  }
+        SXN = { clr_country_flag = SXN_shadow_pending }
+    }
+
+    option = {
+        name = SXN_local_5_option_2
+        trigger = { SXN = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } has_country_flag = SXN_shadow_pending } NOT = { has_war_with = SXN } ION_orders_groves_shadow_site = yes has_country_flag = ION_orders_groves_shadow_public }
+        ai_chance = { base = 9 }
+        SXN = { clr_country_flag = SXN_shadow_pending set_country_flag = SXN_shadow_accepted  }
+    }
+}
+
+country_event = {
+    id = sxn_provincial_990.1
+    title = SXN_local_1_title
+    desc = SXN_local_1_desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = SXN_local_1_option_1
+        ai_chance = { base = 2 }
+        clr_country_flag = SXN_letter_pending
+    }
+
+    option = {
+        name = SXN_local_1_option_2
+        trigger = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } has_political_power > 9 ION = { exists = yes has_character = ION_karma 85 = { is_owned_and_controlled_by = ION } NOT = { has_war_with = SXN } } }
+        ai_chance = { base = 8 }
+        add_political_power = -10
+        ION = { country_event = { id = sxn_provincial_990.2 days = 7 } }
+    }
+}
+
+country_event = {
+    id = sxn_provincial_990.2
+    title = SXN_local_2_title
+    desc = SXN_local_2_desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = SXN_local_2_option_1
+        ai_chance = { base = 2 }
+        if = {
+            limit = { has_character = ION_karma 85 = { is_owned_and_controlled_by = ION } NOT = { has_war_with = SXN } }
+            SXN = { if = { limit = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } has_country_flag = SXN_letter_pending } add_political_power = 5 } }
+        }
+        SXN = { clr_country_flag = SXN_letter_pending }
+    }
+
+    option = {
+        name = SXN_local_2_option_2
+        trigger = { has_character = ION_karma 85 = { is_owned_and_controlled_by = ION } NOT = { has_war_with = SXN } SXN = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } has_country_flag = SXN_letter_pending } has_political_power > 14 }
+        ai_chance = { base = 8 }
+        add_political_power = -15
+        SXN = { clr_country_flag = SXN_letter_pending set_country_flag = SXN_letter_witnessed add_stability = 0.01 }
+    }
+}
+
+country_event = {
+    id = sxn_provincial_990.3
+    title = SXN_local_3_title
+    desc = SXN_local_3_desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = SXN_local_3_option_1
+        ai_chance = { base = 2 }
+        SXN = { clr_country_flag = SXN_darha_pending }
+    }
+
+    option = {
+        name = SXN_local_3_option_2
+        trigger = { has_character = ION_karma 85 = { is_owned_and_controlled_by = ION } NOT = { has_war_with = SXN } SXN = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } has_country_flag = SXN_darha_pending } }
+        ai_chance = { base = 8 }
+        SXN = { clr_country_flag = SXN_darha_pending set_country_flag = SXN_darha_accepted }
+    }
+}
+
+country_event = {
+    id = sxn_provincial_990.6
+    title = SXN_local_6_title
+    desc = SXN_local_6_desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = SXN_local_6_option_1
+        ai_chance = { base = 2 }
+        clr_country_flag = SXN_vlonqo_pending
+    }
+
+    option = {
+        name = SXN_local_6_option_2
+        trigger = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } has_political_power > 9 has_country_flag = SXN_vlonqo_pending }
+        ai_chance = { base = 8 }
+        add_political_power = -10
+        clr_country_flag = SXN_vlonqo_pending
+        set_country_flag = SXN_vlonqo_accepted
+    }
+}

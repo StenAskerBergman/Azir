@@ -1,0 +1,102 @@
+BHL_legacy_of_wuju = {
+    BHL_legacy_garden = {
+        icon = generic_political_discourse
+        cost = 5
+        visible = { NOT = { has_country_flag = BHL_legacy_garden_done } NOT = { has_country_flag = BHL_legacy_garden_pending } }
+        available = { BHL_province_local_council = yes has_character = ION_master_yi }
+        complete_effect = {
+            set_country_flag = BHL_legacy_garden_pending
+            country_event = { id = bhl_legacy.1 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+    BHL_legacy_pupil = {
+        icon = generic_political_discourse
+        cost = 10
+        visible = { has_country_flag = BHL_legacy_garden_done NOT = { has_country_flag = BHL_legacy_pupil_done } NOT = { has_country_flag = BHL_legacy_pupil_pending } }
+        available = { BHL_province_local_council = yes has_character = ION_master_yi has_character = ION_wukong }
+        complete_effect = {
+            set_country_flag = BHL_legacy_pupil_pending
+            country_event = { id = bhl_legacy.2 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+    BHL_legacy_pupils = {
+        icon = generic_political_discourse
+        cost = 15
+        visible = { has_country_flag = BHL_legacy_garden_done NOT = { has_country_flag = BHL_legacy_pupils_done } NOT = { has_country_flag = BHL_legacy_pupils_pending } }
+        available = { BHL_province_local_council = yes BHL_990_wuju_school_available = yes has_country_flag = BHL_990_school_funded }
+        complete_effect = {
+            set_country_flag = BHL_legacy_pupils_pending
+            country_event = { id = bhl_legacy.3 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+    BHL_legacy_night = {
+        icon = generic_political_discourse
+        cost = 10
+        visible = { has_country_flag = BHL_legacy_pupils_done NOT = { has_country_flag = BHL_legacy_night_done } NOT = { has_country_flag = BHL_legacy_night_pending } }
+        available = { BHL_province_local_council = yes BHL_990_wuju_school_available = yes has_country_flag = BHL_990_school_funded has_defensive_war = yes }
+        complete_effect = {
+            set_country_flag = BHL_legacy_night_pending
+            country_event = { id = bhl_legacy.4 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+    BHL_legacy_sanctuary = {
+        icon = generic_political_discourse
+        cost = 15
+        visible = {
+            has_completed_focus = BHL_memorial
+            NOT = { has_country_flag = BHL_wuju_hillside }
+        }
+        available = {
+            BHL_province_local_council = yes
+            has_character = ION_master_yi
+            NOT = { ION = { has_country_flag = ION_orders_groves_wuju_school_active } }
+        }
+        complete_effect = {
+            set_country_flag = BHL_wuju_hillside
+            add_stability = 0.01
+        }
+        ai_will_do = { factor = 0 modifier = { add = 5 NOT = { 67 = { is_owned_and_controlled_by = BHL } } } }
+    }
+    BHL_legacy_return = {
+        icon = generic_political_discourse
+        cost = 10
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = BHL_teacher_invitation
+            NOT = { has_country_flag = BHL_990_yi_consented }
+            NOT = { has_country_flag = BHL_990_yi_pending }
+        }
+        available = {
+            BHL_province_local_council = yes
+            BHL_990_wuju_teacher_eligible = yes
+            has_country_flag = BHL_legacy_pupil_done
+        }
+        complete_effect = {
+            set_country_flag = { flag = BHL_990_yi_pending days = 14 }
+            country_event = { id = BHL_990_councils.1 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+    BHL_legacy_fund = {
+        icon = generic_political_discourse
+        cost = 20
+        visible = {
+            has_completed_focus = BHL_restore_school
+            NOT = { has_country_flag = BHL_990_school_funded }
+        }
+        available = {
+            BHL_province_local_council = yes
+            BHL_990_wuju_school_available = yes
+        }
+        complete_effect = {
+            set_country_flag = BHL_990_school_funded
+            add_stability = -0.02
+            army_experience = 10
+        }
+        ai_will_do = { factor = 3 }
+    }
+}

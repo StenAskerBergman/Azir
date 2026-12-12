@@ -1,0 +1,134 @@
+add_namespace = bhl_legacy
+
+country_event = {
+    id = bhl_legacy.1
+    is_triggered_only = yes
+    title = bhl_legacy.1.t
+    desc = bhl_legacy.1.d
+    picture = GFX_report_event_generic_read_write
+    option = {
+        name = bhl_legacy.1.a
+        trigger = { BHL_province_local_council = yes has_character = ION_master_yi }
+        ai_chance = { factor = 4 }
+        clr_country_flag = BHL_legacy_garden_pending
+        set_country_flag = BHL_legacy_garden_done
+        add_timed_idea = { idea = BHL_silent_garden days = 90 } add_stability = 0.01
+    }
+    option = {
+        name = bhl_legacy.1.b
+        trigger = { BHL_province_local_council = yes has_character = ION_master_yi }
+        ai_chance = { factor = 2 }
+        clr_country_flag = BHL_legacy_garden_pending
+        set_country_flag = BHL_legacy_garden_done
+        add_political_power = 12
+    }
+    option = {
+        name = bhl_legacy.1.c
+        trigger = { NOT = { AND = { BHL_province_local_council = yes has_character = ION_master_yi } } }
+        clr_country_flag = BHL_legacy_garden_pending
+        add_political_power = 5
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = bhl_legacy.2
+    is_triggered_only = yes
+    title = bhl_legacy.2.t
+    desc = bhl_legacy.2.d
+    picture = GFX_report_event_generic_read_write
+    option = {
+        name = bhl_legacy.2.a
+        trigger = { BHL_province_local_council = yes has_character = ION_master_yi has_character = ION_wukong }
+        ai_chance = { factor = 4 }
+        clr_country_flag = BHL_legacy_pupil_pending
+        set_country_flag = BHL_legacy_pupil_done
+        add_timed_idea = { idea = BHL_wandering_class days = 120 }
+    }
+    option = {
+        name = bhl_legacy.2.b
+        trigger = { BHL_province_local_council = yes has_character = ION_master_yi has_character = ION_wukong }
+        ai_chance = { factor = 2 }
+        clr_country_flag = BHL_legacy_pupil_pending
+        set_country_flag = BHL_legacy_pupil_done
+        army_experience = 6
+    }
+    option = {
+        name = bhl_legacy.2.c
+        trigger = { NOT = { AND = { BHL_province_local_council = yes has_character = ION_master_yi has_character = ION_wukong } } }
+        clr_country_flag = BHL_legacy_pupil_pending
+        add_political_power = 10
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = bhl_legacy.3
+    is_triggered_only = yes
+    title = bhl_legacy.3.t
+    desc = bhl_legacy.3.d
+    picture = GFX_report_event_generic_read_write
+    option = {
+        name = bhl_legacy.3.a
+        trigger = { BHL_province_local_council = yes BHL_990_wuju_school_available = yes has_country_flag = BHL_990_school_funded }
+        ai_chance = { factor = 4 }
+        clr_country_flag = BHL_legacy_pupils_pending
+        set_country_flag = BHL_legacy_pupils_done
+        add_ideas = BHL_wuju_guest set_country_flag = BHL_wuju_guests_welcome
+    }
+    option = {
+        name = bhl_legacy.3.b
+        trigger = { BHL_province_local_council = yes BHL_990_wuju_school_available = yes has_country_flag = BHL_990_school_funded }
+        ai_chance = { factor = 2 }
+        clr_country_flag = BHL_legacy_pupils_pending
+        set_country_flag = BHL_legacy_pupils_done
+        add_ideas = BHL_wuju_small set_country_flag = BHL_wuju_six_pupils
+    }
+    option = {
+        name = bhl_legacy.3.c
+        trigger = { NOT = { AND = { BHL_province_local_council = yes BHL_990_wuju_school_available = yes has_country_flag = BHL_990_school_funded } } }
+        clr_country_flag = BHL_legacy_pupils_pending
+        add_political_power = 15
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = bhl_legacy.4
+    is_triggered_only = yes
+    title = bhl_legacy.4.t
+    desc = {
+        trigger = { has_country_flag = BHL_wuju_guests_welcome }
+        text = bhl_legacy.4.guest
+    }
+    desc = {
+        trigger = { NOT = { has_country_flag = BHL_wuju_guests_welcome } }
+        text = bhl_legacy.4.d
+    }
+    picture = GFX_report_event_generic_read_write
+    option = {
+        name = bhl_legacy.4.a
+        trigger = { BHL_province_local_council = yes BHL_990_wuju_school_available = yes has_country_flag = BHL_990_school_funded has_defensive_war = yes }
+        ai_chance = { factor = 4 }
+        clr_country_flag = BHL_legacy_night_pending
+        set_country_flag = BHL_legacy_night_done
+        if = { limit = { has_country_flag = BHL_wuju_guests_welcome } add_stability = 0.01 }
+        add_timed_idea = { idea = BHL_wuju_relief days = 90 }
+    }
+    option = {
+        name = bhl_legacy.4.b
+        trigger = { BHL_province_local_council = yes BHL_990_wuju_school_available = yes has_country_flag = BHL_990_school_funded has_defensive_war = yes }
+        ai_chance = { factor = 2 }
+        clr_country_flag = BHL_legacy_night_pending
+        set_country_flag = BHL_legacy_night_done
+        if = { limit = { has_country_flag = BHL_wuju_six_pupils } army_experience = 5 }
+        add_timed_idea = { idea = BHL_wuju_watch days = 90 }
+    }
+    option = {
+        name = bhl_legacy.4.c
+        trigger = { NOT = { AND = { BHL_province_local_council = yes BHL_990_wuju_school_available = yes has_country_flag = BHL_990_school_funded has_defensive_war = yes } } }
+        clr_country_flag = BHL_legacy_night_pending
+        add_political_power = 10
+        ai_chance = { factor = 1 }
+    }
+}
