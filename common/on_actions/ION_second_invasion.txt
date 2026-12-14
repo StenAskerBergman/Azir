@@ -1,0 +1,43 @@
+on_actions = {
+    on_war_relation_added = {
+        effect = {
+            if = {
+                limit = { OR = { tag = NOX tag = NIO } FROM = { ION_pj_is_province = yes } }
+                FROM = { set_country_flag = ION_bell_defending }
+            }
+        }
+    }
+    on_daily_ION = {
+        effect = { ION_bell_daily = yes }
+    }
+    on_daily_BHL = {
+        effect = { ION_bell_daily = yes }
+    }
+    on_daily_HJO = {
+        effect = { ION_bell_daily = yes }
+    }
+    on_daily_SXN = {
+        effect = { ION_bell_daily = yes }
+    }
+    on_daily_ZHY = {
+        effect = { ION_bell_daily = yes }
+    }
+    on_weekly_NIO = {
+        effect = {
+            if = {
+                limit = { ION_bell_harbour = yes NOT = { has_country_flag = ION_bell_books } }
+                set_country_flag = ION_bell_books
+                country_event = { id = ionia_bell.9 }
+            }
+        }
+    }
+    on_daily_NOX = {
+        effect = {
+            if = {
+                limit = { has_offensive_war_with = ION NOX_coast_empire = yes NOT = { has_country_flag = ION_bell_crossing } }
+                set_country_flag = ION_bell_crossing
+                country_event = { id = ionia_bell.12 }
+            }
+        }
+    }
+}

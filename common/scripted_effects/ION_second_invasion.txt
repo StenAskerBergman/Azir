@@ -1,0 +1,158 @@
+# Country scope throughout. Record only the coasts the province actually holds at entry.
+ION_bell_begin = {
+    if = {
+        limit = { NOT = { has_country_flag = ION_bell_active } }
+        clr_country_flag = ION_bell_kept_roll
+        clr_country_flag = ION_bell_private
+        clr_country_flag = ION_bell_signatory
+        clr_country_flag = ION_bell_relief
+        set_variable = { var = ION_bell_count value = 0 }
+        set_country_flag = ION_bell_active
+        every_owned_state = {
+            limit = { ION_bell_coastal_state = yes is_controlled_by = ROOT }
+            set_state_flag = ION_bell_held@ROOT
+        }
+        if = {
+            limit = { tag = ION has_country_flag = ION_bell_defending }
+            BHL = { if = { limit = { ION_reg_seated = yes NOT = { has_war_with = ION } } country_event = { id = ionia_bell.8 days = 1 } } }
+            SXN = { if = { limit = { ION_reg_seated = yes NOT = { has_war_with = ION } } country_event = { id = ionia_bell.8 days = 1 } } }
+            HJO = { if = { limit = { ION_reg_seated = yes NOT = { has_war_with = ION } } country_event = { id = ionia_bell.8 days = 1 } } }
+            ZHY = { if = { limit = { ION_reg_seated = yes NOT = { has_war_with = ION } } country_event = { id = ionia_bell.8 days = 1 } } }
+        }
+    }
+}
+
+# A change of controller needs two consecutive observations. Tagged records survive a second front.
+ION_bell_observe = {
+    every_owned_state = {
+        limit = { has_state_flag = ION_bell_held@ROOT }
+        if = {
+            limit = { is_controlled_by = NOX ROOT = { has_war_with = NOX } }
+            if = {
+                limit = { has_state_flag = ION_bell_pending_NOX@ROOT }
+                clr_state_flag = ION_bell_held@ROOT
+                clr_state_flag = ION_bell_pending_NOX@ROOT
+                set_state_flag = ION_bell_lost@ROOT
+                ROOT = {
+                    add_to_variable = { var = ION_bell_count value = 1 }
+                    if = {
+                        limit = { NOT = { has_country_flag = ION_bell_loss } }
+                        set_country_flag = ION_bell_loss
+                    }
+                }
+            }
+            else = { set_state_flag = ION_bell_pending_NOX@ROOT }
+        }
+        else = { clr_state_flag = ION_bell_pending_NOX@ROOT }
+        if = {
+            limit = { is_controlled_by = NIO ROOT = { has_war_with = NIO } }
+            if = {
+                limit = { has_state_flag = ION_bell_pending_NIO@ROOT }
+                clr_state_flag = ION_bell_held@ROOT
+                clr_state_flag = ION_bell_pending_NIO@ROOT
+                set_state_flag = ION_bell_lost@ROOT
+                ROOT = {
+                    add_to_variable = { var = ION_bell_count value = 1 }
+                    if = {
+                        limit = { NOT = { has_country_flag = ION_bell_loss } }
+                        set_country_flag = ION_bell_loss
+                    }
+                }
+            }
+            else = { set_state_flag = ION_bell_pending_NIO@ROOT }
+        }
+        else = { clr_state_flag = ION_bell_pending_NIO@ROOT }
+    }
+}
+ION_bell_daily = {
+    if = {
+        limit = { ION_bell_at_war = yes }
+        if = {
+            limit = { NOT = { has_country_flag = ION_bell_active } }
+            ION_bell_begin = yes
+        }
+        if = {
+            limit = { ION_reg_seated = yes NOT = { has_country_flag = ION_bell_heard } }
+            set_country_flag = ION_bell_heard
+            country_event = { id = ionia_bell.1 }
+        }
+        ION_bell_observe = yes
+        if = {
+            limit = {
+                tag = ION
+                ION_reg_seated = yes
+                NOT = { has_country_flag = ION_bell_rumour }
+                NOX = {
+                    NOX_coast_empire = yes
+                    has_offensive_war_with = ION
+                    has_completed_focus = NOX_unleash_the_juggernaut
+                    has_idea = NOX_undead_juggernaut
+                }
+                any_owned_state = { has_state_flag = ION_bell_lost@ROOT is_controlled_by = NOX }
+            }
+            set_country_flag = ION_bell_rumour
+            country_event = { id = ionia_bell.14 }
+        }
+        if = {
+            limit = { has_country_flag = ION_bell_loss ION_reg_seated = yes NOT = { has_country_flag = ION_bell_hearing } }
+            set_country_flag = ION_bell_hearing
+            country_event = { id = ionia_bell.2 }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = ION_bell_active }
+        clr_country_flag = ION_bell_active
+        if = { limit = { has_idea = ION_bell_command } set_country_flag = ION_bell_kept_roll remove_ideas = ION_bell_command }
+        if = { limit = { has_idea = ION_bell_sanctuary } remove_ideas = ION_bell_sanctuary }
+        if = { limit = { has_idea = ION_bell_volunteers } remove_ideas = ION_bell_volunteers }
+        if = {
+            limit = { has_country_flag = ION_bell_loss }
+            if = {
+                limit = { any_owned_state = { has_state_flag = ION_bell_lost@ROOT is_controlled_by = ROOT } }
+                country_event = { id = ionia_bell.6 }
+            }
+            else = { country_event = { id = ionia_bell.5 } }
+        }
+        # Once at peace, clear records even on states ceded by treaty.
+        every_state = {
+            limit = { ION_bell_coastal_state = yes }
+            clr_state_flag = ION_bell_held@ROOT
+            if = {
+                limit = { has_state_flag = ION_bell_lost@ROOT NOT = { is_owned_and_controlled_by = ROOT } }
+                set_state_flag = ION_bell_missing@ROOT
+                ROOT = { set_country_flag = ION_bell_claim }
+            }
+            clr_state_flag = ION_bell_lost@ROOT
+            clr_state_flag = ION_bell_pending_NOX@ROOT
+            clr_state_flag = ION_bell_pending_NIO@ROOT
+        }
+        if = { limit = { ION_reg_seated = yes } country_event = { id = ionia_bell.4 } }
+        ION_bell_reset = yes
+    }
+    else_if = {
+        limit = { has_country_flag = ION_bell_claim ION_reg_seated = yes }
+        if = {
+            limit = { any_owned_state = { has_state_flag = ION_bell_missing@ROOT is_controlled_by = ROOT } }
+            clr_country_flag = ION_bell_claim
+            every_state = {
+                limit = { has_state_flag = ION_bell_missing@ROOT }
+                if = {
+                    limit = { NOT = { is_owned_and_controlled_by = ROOT } }
+                    ROOT = { set_country_flag = ION_bell_claim }
+                }
+                else = { clr_state_flag = ION_bell_missing@ROOT }
+            }
+            country_event = { id = ionia_bell.6 }
+        }
+    }
+}
+ION_bell_reset = {
+    clr_country_flag = ION_bell_rumour
+    clr_country_flag = ION_bell_hearing
+    clr_country_flag = ION_bell_heard
+    clr_country_flag = ION_bell_loss
+    clr_country_flag = ION_bell_defending
+    clr_country_flag = ION_bell_hosted
+    clr_country_flag = ION_bell_prepared
+    set_variable = { var = ION_bell_count value = 0 }
+}

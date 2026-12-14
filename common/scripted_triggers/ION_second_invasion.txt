@@ -1,0 +1,71 @@
+ION_bell_at_war = {
+    OR = { has_war_with = NOX has_war_with = NIO }
+}
+ION_bell_threat = {
+    OR = {
+        ION_bell_at_war = yes
+        NOX = { exists = yes has_completed_focus = NOX_return_to_ionia has_wargoal_against = ION NOT = { is_in_faction_with = ION } }
+    }
+}
+ION_bell_coastal_state = {
+    OR = {
+        state = 56
+        state = 57
+        state = 58
+        state = 59
+        state = 60
+        state = 62
+        state = 63
+        state = 64
+        state = 65
+        state = 66
+        state = 67
+        state = 68
+        state = 69
+        state = 70
+        state = 71
+        state = 72
+        state = 73
+        state = 74
+        state = 75
+        state = 76
+        state = 77
+        state = 78
+        state = 79
+        state = 80
+        state = 82
+        state = 83
+        state = 84
+        state = 85
+        state = 88
+        state = 89
+        state = 90
+    }
+}
+ION_bell_host_ready = {
+    ION_reg_seated = yes
+    OR = {
+        AND = { tag = ION NOT = { has_country_flag = ION_bahrl_refuge_breached } }
+        AND = { tag = BHL has_completed_focus = BHL_province_civilian_register NOT = { ION = { has_country_flag = ION_bahrl_refuge_breached } } }
+        AND = { tag = SXN has_completed_focus = SXN_province_provincial_moot }
+        AND = { tag = HJO has_completed_focus = HJO_province_sudaro_ferries }
+        AND = { tag = ZHY has_completed_focus = ZHY_province_council_of_zhyun }
+    }
+}
+ION_bell_help_possible = {
+    ION_bell_host_ready = yes
+    FROM = {
+        ION_reg_seated = yes
+        ION_bell_at_war = yes
+        has_country_flag = ION_bell_loss
+        NOT = { has_country_flag = ION_bell_hosted }
+        NOT = { has_war_with = ROOT }
+    }
+}
+
+ION_bell_harbour = {
+    NIO_coast_government = yes
+    69 = { is_owned_and_controlled_by = NIO }
+    ION_coast_colony_dialogue = yes
+    ION = { ION_bell_threat = yes }
+}

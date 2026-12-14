@@ -1,0 +1,56 @@
+ION_bell_category = {
+    ION_bell_roll = {
+        icon = generic_decision
+        fire_only_once = no
+        visible = {
+            ION_bell_threat = yes
+            NOT = { has_country_flag = ION_bell_prepared }
+            NOT = { has_country_flag = ION_bell_loss }
+        }
+        cost = 10
+        days_remove = 7
+        cancel_trigger = { OR = { NOT = { ION_reg_seated = yes } NOT = { ION_bell_threat = yes } has_country_flag = ION_bell_loss } }
+        cancel_effect = { add_political_power = 10 }
+        remove_effect = { set_country_flag = ION_bell_prepared }
+        ai_will_do = { factor = 4 }
+    }
+    ION_bell_host = {
+        icon = generic_decision
+        fire_only_once = no
+        targets = { ION BHL HJO SXN ZHY }
+        target_root_trigger = { ION_reg_seated = yes }
+        target_trigger = { FROM = { NOT = { tag = ROOT } ION_bell_at_war = yes has_country_flag = ION_bell_loss } }
+        visible = { FROM = { NOT = { has_country_flag = ION_bell_hosted } } }
+        available = { ION_bell_help_possible = yes }
+        cost = 10
+        ai_will_do = { factor = 1 modifier = { factor = 4 has_country_flag = ION_bell_room } modifier = { factor = 0 has_political_power < 30 } }
+        days_remove = 7
+        cancel_trigger = { NOT = { ION_bell_help_possible = yes } }
+        cancel_effect = { add_political_power = 10 }
+        remove_effect = {
+            if = {
+                limit = { ION_bell_help_possible = yes }
+                FROM = {
+                    set_country_flag = ION_bell_hosted
+                    country_event = { id = ionia_bell.3 }
+                }
+            }
+            else = { add_political_power = 10 }
+        }
+    }
+    ION_bell_treaty = {
+        icon = generic_decision
+        fire_only_once = no
+        targets = { ION BHL HJO SXN ZHY }
+        target_root_trigger = { ION_reg_seated = yes has_country_flag = ION_bell_signatory ION_bell_at_war = no }
+        target_trigger = { FROM = { NOT = { tag = ROOT } ION_reg_seated = yes ION_bell_at_war = no NOT = { has_war_with = ROOT } } }
+        visible = { NOT = { has_country_flag = ION_bell_invited@FROM } }
+        available = { NOT = { has_idea = ION_bell_federal } FROM = { NOT = { has_idea = ION_bell_federal } } }
+        cost = 0
+        complete_effect = {
+            set_country_flag = ION_bell_invited@FROM
+            FROM = { set_country_flag = ION_bell_invited@ROOT country_event = { id = ionia_bell.7 } }
+        }
+        ai_will_do = { factor = 2 }
+    }
+}

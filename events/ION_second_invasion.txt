@@ -1,0 +1,295 @@
+add_namespace = ionia_bell
+
+country_event = {
+    id = ionia_bell.1
+    title = ionia_bell.1.t
+    desc = ionia_bell.1.d
+    is_triggered_only = yes
+    trigger = { ION_bell_at_war = yes has_country_flag = ION_bell_active ION_reg_seated = yes }
+    option = {
+        name = ionia_bell.1.a
+
+        ai_chance = { factor = 4 }
+        if = { limit = { ION_bell_at_war = yes ION_reg_seated = yes } add_ideas = ION_bell_volunteers }
+    }
+    option = {
+        name = ionia_bell.1.b
+
+        ai_chance = { factor = 2 modifier = { factor = 4 OR = { has_country_flag = ION_navori_levy_platform has_country_flag = ION_zed_order_platform has_country_flag = ION_province_command_charter } } }
+        if = { limit = { ION_bell_at_war = yes ION_reg_seated = yes } add_ideas = ION_bell_command }
+    }
+    option = {
+        name = ionia_bell.1.c
+
+        ai_chance = { factor = 2 modifier = { factor = 3 OR = { has_country_flag = ION_constitution_vastayan has_country_flag = ION_province_defensive_charter } } }
+        if = { limit = { ION_bell_at_war = yes ION_reg_seated = yes } add_ideas = ION_bell_sanctuary }
+    }
+}
+
+country_event = {
+    id = ionia_bell.2
+    title = ionia_bell.2.t
+    desc = ionia_bell.2.d
+    is_triggered_only = yes
+    trigger = { ION_bell_at_war = yes has_country_flag = ION_bell_active ION_reg_seated = yes }
+    option = {
+        name = ionia_bell.2.a
+        trigger = { OR = { has_country_flag = ION_bell_prepared has_idea = ION_bell_sanctuary } }
+        ai_chance = { factor = 6 }
+        set_country_flag = ION_bell_relief add_stability = 0.01
+    }
+    option = {
+        name = ionia_bell.2.b
+        trigger = { has_political_power > 14 NOT = { has_country_flag = ION_bell_prepared } NOT = { has_idea = ION_bell_sanctuary } }
+        ai_chance = { factor = 2 }
+        add_political_power = -15 set_country_flag = ION_bell_relief add_stability = 0.01
+    }
+    option = {
+        name = ionia_bell.2.c
+
+        ai_chance = { factor = 1 }
+        set_country_flag = ION_bell_private
+    }
+}
+
+country_event = {
+    id = ionia_bell.3
+    title = ionia_bell.3.t
+    desc = ionia_bell.3.d
+    is_triggered_only = yes
+
+    option = {
+        name = ionia_bell.3.a
+        trigger = { ION_reg_seated = yes ION_bell_at_war = yes FROM = { ION_bell_host_ready = yes NOT = { has_war_with = ROOT } } }
+        ai_chance = { factor = 4 }
+        set_country_flag = ION_bell_relief add_timed_idea = { idea = ION_bell_guest_halls days = 90 } FROM = { set_country_flag = ION_bell_helped add_timed_idea = { idea = ION_bell_guest_halls days = 90 } }
+    }
+    option = {
+        name = ionia_bell.3.b
+
+        ai_chance = { factor = 1 }
+        set_country_flag = ION_bell_private
+    }
+}
+
+country_event = {
+    id = ionia_bell.4
+    title = ionia_bell.4.t
+    desc = ionia_bell.4.d
+    is_triggered_only = yes
+    trigger = { ION_bell_at_war = no ION_reg_seated = yes }
+    option = {
+        name = ionia_bell.4.a
+
+        ai_chance = { factor = 4 }
+        add_timed_idea = { idea = ION_bell_home days = 120 }
+        if = { limit = { has_country_flag = ION_bell_private } add_political_power = 5 }
+    }
+    option = {
+        name = ionia_bell.4.b
+        trigger = { OR = { has_country_flag = ION_bell_helped has_country_flag = ION_bell_relief has_country_flag = ION_constitution_assembly has_country_flag = ION_constitution_compact } }
+        ai_chance = { factor = 4 }
+        add_timed_idea = { idea = ION_bell_league days = 180 } set_country_flag = ION_bell_signatory
+    }
+    option = {
+        name = ionia_bell.4.c
+        trigger = { OR = { has_country_flag = ION_bell_kept_roll has_country_flag = ION_constitution_mandate } }
+        ai_chance = { factor = 1 modifier = { factor = 5 has_country_flag = ION_navori_levy_platform } }
+        add_timed_idea = { idea = ION_bell_revenge days = 180 }
+    }
+}
+
+country_event = {
+    id = ionia_bell.5
+    title = ionia_bell.5.t
+    desc = ionia_bell.5.d
+    is_triggered_only = yes
+
+    option = {
+        name = ionia_bell.5.a
+
+        ai_chance = { factor = 1 }
+        add_timed_idea = { idea = ION_bell_absent days = 120 }
+    }
+}
+
+country_event = {
+    id = ionia_bell.6
+    title = ionia_bell.6.t
+    desc = ionia_bell.6.d
+    is_triggered_only = yes
+
+    option = {
+        name = ionia_bell.6.a
+
+        ai_chance = { factor = 1 }
+        add_timed_idea = { idea = ION_bell_home days = 90 }
+    }
+}
+
+country_event = {
+    id = ionia_bell.7
+    title = ionia_bell.7.t
+    desc = ionia_bell.7.d
+    is_triggered_only = yes
+
+    option = {
+        name = ionia_bell.7.a
+        trigger = { ION_reg_seated = yes ION_bell_at_war = no NOT = { has_idea = ION_bell_federal } FROM = { ION_reg_seated = yes ION_bell_at_war = no NOT = { has_war_with = ROOT } NOT = { has_idea = ION_bell_federal } } }
+        ai_chance = { factor = 4 }
+        add_timed_idea = { idea = ION_bell_federal days = 180 } FROM = { add_timed_idea = { idea = ION_bell_federal days = 180 } }
+    }
+    option = {
+        name = ionia_bell.7.b
+
+        ai_chance = { factor = 2 }
+        custom_effect_tooltip = ION_bell_refusal
+    }
+}
+
+country_event = {
+    id = ionia_bell.8
+    title = ionia_bell.8.t
+    desc = ionia_bell.8.d
+    is_triggered_only = yes
+    trigger = { ION_reg_seated = yes ION = { ION_bell_at_war = yes NOT = { has_war_with = ROOT } } }
+    option = {
+        name = ionia_bell.8.a
+        ai_chance = { factor = 2 }
+        custom_effect_tooltip = ION_bell_local_tt
+    }
+    option = {
+        name = ionia_bell.8.b
+        trigger = { ION_bell_host_ready = yes }
+        ai_chance = { factor = 4 }
+        set_country_flag = { flag = ION_bell_room days = 90 }
+        custom_effect_tooltip = ION_bell_room_tt
+    }
+}
+
+
+
+country_event = {
+    id = ionia_bell.9
+    title = ionia_bell.9.t
+    desc = ionia_bell.9.d
+    is_triggered_only = yes
+    trigger = { ION_bell_harbour = yes }
+    option = {
+        name = ionia_bell.9.a
+        trigger = { has_political_power > 9 ION_bell_harbour = yes }
+        ai_chance = { factor = 2 modifier = { factor = 4 has_country_flag = NIO_settlement_council } }
+        add_political_power = -10 add_stability = 0.02 ION = { country_event = { id = ionia_bell.10 } }
+    }
+    option = {
+        name = ionia_bell.9.b
+
+        ai_chance = { factor = 2 modifier = { factor = 4 OR = { has_country_flag = NIO_rose_directorate has_country_flag = NIO_imperial_charter has_country_flag = NIO_military_directorate } } }
+        add_war_support = 0.02 add_stability = -0.01 if = { limit = { ION_bell_harbour = yes } ION = { country_event = { id = ionia_bell.11 } } }
+    }
+}
+
+country_event = {
+    id = ionia_bell.10
+    title = ionia_bell.10.t
+    desc = ionia_bell.10.d
+    is_triggered_only = yes
+
+    option = {
+        name = ionia_bell.10.a
+
+        ai_chance = { factor = 3 }
+        add_stability = 0.01 set_country_flag = { flag = ION_bell_room days = 90 }
+    }
+    option = {
+        name = ionia_bell.10.b
+
+        ai_chance = { factor = 1 }
+        add_war_support = 0.01
+    }
+}
+
+country_event = {
+    id = ionia_bell.11
+    title = ionia_bell.11.t
+    desc = ionia_bell.11.d
+    is_triggered_only = yes
+
+    option = {
+        name = ionia_bell.11.a
+        trigger = { has_political_power > 9 }
+        ai_chance = { factor = 3 }
+        add_political_power = -10 add_stability = 0.01
+    }
+    option = {
+        name = ionia_bell.11.b
+
+        ai_chance = { factor = 1 modifier = { factor = 5 has_country_flag = ION_navori_levy_platform } }
+        add_war_support = 0.03 add_stability = -0.02
+    }
+}
+
+country_event = {
+    id = ionia_bell.12
+    title = ionia_bell.12.t
+    desc = ionia_bell.12.d
+    is_triggered_only = yes
+    trigger = { NOX_coast_empire = yes has_offensive_war_with = ION }
+    option = {
+        name = ionia_bell.12.a
+        trigger = { has_political_power > 24 }
+        ai_chance = { factor = 3 }
+        add_political_power = -25 add_timed_idea = { idea = ION_bell_supply days = 90 }
+    }
+    option = {
+        name = ionia_bell.12.b
+        trigger = { NIO = { NIO_coast_government = yes is_subject_of = NOX has_war_with = ION } 69 = { is_owned_and_controlled_by = NIO } }
+        ai_chance = { factor = 2 }
+        add_timed_idea = { idea = ION_bell_supply days = 45 } NIO = { country_event = { id = ionia_bell.13 } }
+    }
+    option = {
+        name = ionia_bell.12.c
+
+        ai_chance = { factor = 1 }
+        custom_effect_tooltip = ION_bell_no_call_tt
+    }
+}
+
+country_event = {
+    id = ionia_bell.13
+    title = ionia_bell.13.t
+    desc = ionia_bell.13.d
+    is_triggered_only = yes
+
+    option = {
+        name = ionia_bell.13.a
+        trigger = { has_political_power > 14 }
+        ai_chance = { factor = 3 }
+        add_political_power = -15
+    }
+    option = {
+        name = ionia_bell.13.b
+
+        ai_chance = { factor = 1 }
+        add_stability = -0.02
+    }
+}
+
+country_event = {
+    id = ionia_bell.14
+    title = ionia_bell.14.t
+    desc = ionia_bell.14.d
+    is_triggered_only = yes
+    option = {
+        name = ionia_bell.14.a
+        ai_chance = { factor = 4 }
+        add_political_power = -10
+        add_stability = 0.01
+    }
+    option = {
+        name = ionia_bell.14.b
+        ai_chance = { factor = 1 modifier = { factor = 4 has_country_flag = ION_navori_levy_platform } }
+        add_war_support = 0.03
+        add_stability = -0.02
+    }
+}
