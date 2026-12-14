@@ -212,12 +212,28 @@ def complete_runtime_localization(source, outputs, source_tags, catalogue):
     return additions
 
 
+def economy_catalogue(base):
+    """Follow the loaded infantry model when the host consolidates archetypes."""
+    catalogue = json.loads((ROOT / "documentation/OWB Economy Research Aliases.json").read_text("utf-8"))
+    equipment = catalogue["equipments"]
+    model = equipment["infantry_equipment_1"]["target"]
+    source = base / "common/units/equipment/owb_inf_infantry_eq.txt"
+    records = assignments(read(source))
+    models = next(item for item in records if item.key == "equipments")
+    infantry = next(item for item in assignments(models.value[1:-1]) if item.key == model)
+    archetype = next(item.value for item in assignments(infantry.value[1:-1]) if item.key == "archetype")
+    if archetype not in {"infantry_equipment", "owb_infantry_equipment"}:
+        raise ValueError(f"Unknown economy infantry archetype {archetype}")
+    equipment["infantry_equipment"]["target"] = archetype
+    return catalogue
+
+
 def build(source=SOURCE, host=HOST, base=BASE):
     from owb_economy_presentation import build_presentation
 
     if not (base / "descriptor.mod").is_file():
         raise ValueError(f"Missing research baseline {base}")
-    catalogue = json.loads((ROOT / "documentation/OWB Economy Research Aliases.json").read_text("utf-8"))
+    catalogue = economy_catalogue(base)
     outputs = {}
     build_map(outputs)
     layers = (GAME, WORKSHOP / "3032467701", WORKSHOP / "3297129305", host, base)

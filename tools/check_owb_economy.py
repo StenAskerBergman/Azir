@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import re
 
-from build_owb_economy import BASE, GAME, HOST, ROOT, SOURCE, WORKSHOP, build
+from build_owb_economy import BASE, GAME, HOST, ROOT, SOURCE, WORKSHOP, build, economy_catalogue
 from check_owb_economy_runtime import check_runtime
 from owb_economy_currencies import check_currencies
 from owb_economy_runeterra_theme import check_theme
@@ -32,7 +32,7 @@ def check(source=SOURCE, host=HOST, base=BASE, preview=None):
             actual = preview / relative
             if not actual.is_file() or actual.read_bytes() != expected:
                 raise ValueError(f"Regeneration differs: {actual}")
-    catalogue = json.loads((ROOT / "documentation/OWB Economy Research Aliases.json").read_text("utf-8"))
+    catalogue = economy_catalogue(base)
     report = json.loads(outputs["owb_economy_build_report.json"])
     presentation = report["presentation"]
     runtime = check_runtime(source, outputs, catalogue=catalogue, base=base,
