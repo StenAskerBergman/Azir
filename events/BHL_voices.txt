@@ -1,0 +1,183 @@
+add_namespace = bhl_voices
+
+country_event = {
+    id = bhl_voices.1
+    is_triggered_only = yes
+    timeout_days = 14
+    title = bhl_voices.1.t
+    desc = {
+        trigger = { has_character = ION_master_yi }
+        text = bhl_voices.1.d
+    }
+    desc = {
+        trigger = { NOT = { has_character = ION_master_yi } }
+        text = bhl_voices.1.absent
+    }
+    picture = GFX_report_event_generic_read_write
+    option = {
+        name = bhl_voices.1.a
+        trigger = { BHL_province_local_council = yes }
+        ai_chance = { factor = 4 }
+        add_stability = 0.01
+        if = {
+            limit = { has_country_flag = BHL_legacy_garden_done }
+            add_political_power = 5
+        }
+    }
+    option = {
+        name = bhl_voices.1.b
+        trigger = { BHL_province_local_council = yes }
+        ai_chance = { factor = 2 }
+        add_political_power = 15
+    }
+    option = {
+        name = bhl_voices.close
+        trigger = { BHL_province_local_council = no }
+    }
+}
+
+country_event = {
+    id = bhl_voices.2
+    is_triggered_only = yes
+    timeout_days = 14
+    title = bhl_voices.2.t
+    desc = bhl_voices.2.d
+    picture = GFX_report_event_generic_read_write
+    option = {
+        name = bhl_voices.2.a
+        trigger = { BHL_province_local_council = yes }
+        clr_country_flag = BHL_voices_patterns_pending
+        ai_chance = { factor = 3 }
+        set_country_flag = BHL_voices_craft_workshops
+        add_timed_idea = { idea = BHL_voices_repair_apprentices days = 180 }
+    }
+    option = {
+        name = bhl_voices.2.b
+        trigger = { BHL_province_local_council = yes }
+        clr_country_flag = BHL_voices_patterns_pending
+        ai_chance = { factor = 3 }
+        add_stability = 0.015
+    }
+    option = {
+        name = bhl_voices.close
+        trigger = { BHL_province_local_council = no }
+        clr_country_flag = BHL_voices_patterns_pending
+    }
+}
+
+country_event = {
+    id = bhl_voices.3
+    is_triggered_only = yes
+    timeout_days = 14
+    title = bhl_voices.3.t
+    desc = {
+        trigger = { has_character = ION_master_yi has_character = ION_wukong }
+        text = bhl_voices.3.d
+    }
+    desc = {
+        trigger = { NOT = { AND = { has_character = ION_master_yi has_character = ION_wukong } } }
+        text = bhl_voices.3.absent
+    }
+    picture = GFX_report_event_generic_read_write
+    option = {
+        name = bhl_voices.3.a
+        trigger = { BHL_province_local_council = yes has_character = ION_master_yi has_character = ION_wukong }
+        ai_chance = { factor = 4 }
+        army_experience = 4
+        if = {
+            limit = { has_country_flag = BHL_legacy_pupil_done }
+            add_stability = 0.01
+        }
+    }
+    option = {
+        name = bhl_voices.3.b
+        trigger = { BHL_province_local_council = yes }
+        ai_chance = { factor = 2 }
+        add_political_power = 12
+    }
+    option = {
+        name = bhl_voices.close
+        trigger = { BHL_province_local_council = no }
+    }
+}
+
+country_event = {
+    id = bhl_voices.4
+    is_triggered_only = yes
+    timeout_days = 14
+    title = bhl_voices.4.t
+    desc = bhl_voices.4.d
+    picture = GFX_report_event_generic_read_write
+    option = {
+        name = bhl_voices.4.a
+        trigger = { BHL_province_local_council = yes }
+        clr_country_flag = BHL_voices_testimony_pending
+        ai_chance = { factor = 4 }
+        set_country_flag = BHL_voices_epool_public
+        add_stability = 0.01
+    }
+    option = {
+        name = bhl_voices.4.b
+        trigger = { BHL_province_local_council = yes }
+        clr_country_flag = BHL_voices_testimony_pending
+        ai_chance = { factor = 2 }
+        army_experience = 6
+    }
+    option = {
+        name = bhl_voices.close
+        trigger = { BHL_province_local_council = no }
+        clr_country_flag = BHL_voices_testimony_pending
+    }
+}
+
+country_event = {
+    id = bhl_voices.5
+    is_triggered_only = yes
+    timeout_days = 14
+    title = bhl_voices.5.t
+    desc = {
+        trigger = {
+            OR = {
+                68 = { is_owned_and_controlled_by = NIO }
+                68 = { is_owned_and_controlled_by = NOX }
+            }
+        }
+        text = bhl_voices.5.occupied
+    }
+    desc = {
+        trigger = { 68 = { is_owned_and_controlled_by = BHL } }
+        text = bhl_voices.5.returned
+    }
+    desc = {
+        trigger = {
+            NOT = {
+                OR = {
+                    68 = { is_owned_and_controlled_by = NIO }
+                    68 = { is_owned_and_controlled_by = NOX }
+                    68 = { is_owned_and_controlled_by = BHL }
+                }
+            }
+        }
+        text = bhl_voices.5.unsettled
+    }
+    picture = GFX_report_event_generic_read_write
+    option = {
+        name = bhl_voices.5.a
+        trigger = { BHL_province_local_council = yes }
+        clr_country_flag = BHL_voices_households_pending
+        ai_chance = { factor = 4 }
+        add_stability = 0.01
+    }
+    option = {
+        name = bhl_voices.5.b
+        trigger = { BHL_province_local_council = yes }
+        clr_country_flag = BHL_voices_households_pending
+        ai_chance = { factor = 2 }
+        add_political_power = 10
+    }
+    option = {
+        name = bhl_voices.close
+        trigger = { BHL_province_local_council = no }
+        clr_country_flag = BHL_voices_households_pending
+    }
+}

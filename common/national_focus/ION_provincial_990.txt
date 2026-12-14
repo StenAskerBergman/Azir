@@ -1,4 +1,4 @@
-# Navori | 98 focuses | Search for the numbered sections below.
+# Navori | 128 focuses | Search for the numbered sections below.
 # Shared definitions also serve the legacy Council and the four provincial partners.
 
 # 01  Navori in 990
@@ -126,6 +126,614 @@ focus_tree = {
         completion_reward = {
             add_tech_bonus = { name = ION_navori_public_budget bonus = 0.50 uses = 1 category = industry }
             add_political_power = 30
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    # The ferry, the Shojin and the two watches
+    focus = {
+        id = ION_voice_ribbon
+        icon = GFX_goal_refugee_management
+        x = 18
+        y = 5
+        cost = 3
+        prerequisite = { focus = ION_navori_public_budget }
+        available = {
+            ION_campaign_council_seated = yes
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = ion_voices.1 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_debt
+        icon = GFX_goal_generic_political_pressure
+        x = 18
+        y = 7
+        cost = 3
+        prerequisite = { focus = ION_voice_ribbon }
+        available = {
+            ION_campaign_council_seated = yes
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 15
+            if = { limit = { has_country_flag = ION_voice_boatman_safe } add_stability = 0.02 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_step
+        icon = GFX_goal_national_unity
+        x = 18
+        y = 9
+        cost = 3
+        prerequisite = { focus = ION_voice_debt }
+        mutually_exclusive = { focus = ION_voice_darha focus = ION_voice_levy }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_irelia
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = ion_voices.2 }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = ION_voice_walk
+        icon = GFX_goal_generic_defence
+        x = 17
+        y = 10
+        cost = 3
+        prerequisite = { focus = ION_voice_step }
+        mutually_exclusive = { focus = ION_voice_captains }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_irelia
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_war_support = -0.025
+            add_stability = 0.035
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_captains
+        icon = GFX_goal_generic_military_deal
+        x = 19
+        y = 10
+        cost = 3
+        prerequisite = { focus = ION_voice_step }
+        mutually_exclusive = { focus = ION_voice_walk }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_irelia
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = -20
+            army_experience = 10
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_dance
+        icon = GFX_goal_golden_emblem
+        x = 18
+        y = 11
+        cost = 3
+        prerequisite = { focus = ION_voice_walk focus = ION_voice_captains }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_irelia
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = ion_voices.3 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_darha
+        icon = GFX_goal_religious_solidarity
+        x = 22
+        y = 9
+        cost = 3
+        prerequisite = { focus = ION_voice_debt }
+        mutually_exclusive = { focus = ION_voice_step focus = ION_voice_levy }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_karma
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = ion_voices.4 }
+        }
+        ai_will_do = { factor = 4 }
+    }
+
+    focus = {
+        id = ION_voice_altar
+        icon = GFX_goal_religious_rights
+        x = 21
+        y = 10
+        cost = 3
+        prerequisite = { focus = ION_voice_darha }
+        mutually_exclusive = { focus = ION_voice_vow }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_karma
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = ION_voice_sanctuary
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_vow
+        icon = GFX_goal_country_deal
+        x = 23
+        y = 10
+        cost = 3
+        prerequisite = { focus = ION_voice_darha }
+        mutually_exclusive = { focus = ION_voice_altar }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_karma
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = ION_voice_tied
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_bowl
+        icon = GFX_goal_religious_agreement
+        x = 22
+        y = 11
+        cost = 3
+        prerequisite = { focus = ION_voice_altar focus = ION_voice_vow }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_karma
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = ion_voices.5 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_levy
+        icon = GFX_goal_generic_forceful_treaty
+        x = 26
+        y = 9
+        cost = 3
+        prerequisite = { focus = ION_voice_debt }
+        mutually_exclusive = { focus = ION_voice_step focus = ION_voice_darha }
+        available = {
+            ION_campaign_council_seated = yes
+            has_completed_focus = ION_navori_unified_command
+            has_character = ION_irelia
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_manpower = 1200
+            add_stability = -0.04
+            add_ideas = ION_voice_fear
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = ION_voice_hunt
+        icon = GFX_goal_generic_political_pressure
+        x = 25
+        y = 10
+        cost = 3
+        prerequisite = { focus = ION_voice_levy }
+        mutually_exclusive = { focus = ION_voice_split }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_irelia
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_war_support = 0.03
+            add_stability = -0.035
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = ION_voice_split
+        icon = GFX_goal_generic_military_sphere
+        x = 27
+        y = 10
+        cost = 3
+        prerequisite = { focus = ION_voice_levy }
+        mutually_exclusive = { focus = ION_voice_hunt }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_irelia
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = -15
+            add_stability = 0.02
+        }
+        ai_will_do = { factor = 4 }
+    }
+
+    focus = {
+        id = ION_voice_beacon
+        icon = GFX_goal_generic_position_armies
+        x = 26
+        y = 11
+        cost = 3
+        prerequisite = { focus = ION_voice_hunt focus = ION_voice_split }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_irelia
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = ion_voices.6 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_dragon
+        icon = GFX_goal_religious_solidarity
+        x = 14
+        y = 9
+        cost = 3
+        prerequisite = { focus = ION_spirit_road_the_long_witness }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_lee_sin
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = ion_voices.7 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_shelter
+        icon = GFX_goal_refugee_management
+        x = 13
+        y = 10
+        cost = 3
+        prerequisite = { focus = ION_voice_dragon }
+        mutually_exclusive = { focus = ION_voice_stand }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_lee_sin
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = ION_voice_beds
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_stand
+        icon = GFX_goal_generic_defence
+        x = 15
+        y = 10
+        cost = 3
+        prerequisite = { focus = ION_voice_dragon }
+        mutually_exclusive = { focus = ION_voice_shelter }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_lee_sin
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = ION_voice_discipline
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_lesson
+        icon = GFX_goal_books
+        x = 14
+        y = 11
+        cost = 3
+        prerequisite = { focus = ION_voice_shelter focus = ION_voice_stand }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_lee_sin
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = ion_voices.8 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_bank
+        icon = GFX_goal_religious_rights
+        x = 45
+        y = 8
+        cost = 3
+        prerequisite = { focus = ION_orders_groves_independent_wards }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_shen
+            ION_orders_groves_kinkou_site = yes
+            has_country_flag = ION_orders_groves_wards_active
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = ion_voices.9 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_veil
+        icon = GFX_goal_religious_agreement
+        x = 44
+        y = 9
+        cost = 3
+        prerequisite = { focus = ION_voice_bank }
+        mutually_exclusive = { focus = ION_voice_pier }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_shen
+            ION_orders_groves_kinkou_site = yes
+            has_country_flag = ION_orders_groves_wards_active
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 20
+            add_stability = -0.01
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_pier
+        icon = GFX_goal_generic_defence
+        x = 46
+        y = 9
+        cost = 3
+        prerequisite = { focus = ION_voice_bank }
+        mutually_exclusive = { focus = ION_voice_veil }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_shen
+            ION_orders_groves_kinkou_site = yes
+            has_country_flag = ION_orders_groves_wards_active
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+            add_political_power = -10
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_reckon
+        icon = GFX_goal_books
+        x = 45
+        y = 10
+        cost = 3
+        prerequisite = { focus = ION_voice_veil focus = ION_voice_pier }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_shen
+            ION_orders_groves_kinkou_site = yes
+            has_country_flag = ION_orders_groves_wards_active
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = ion_voices.10 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_morning
+        icon = GFX_goal_generic_intelligence_exchange
+        x = 49
+        y = 8
+        cost = 3
+        prerequisite = { focus = ION_orders_groves_shadow_terms }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_zed
+            ION_orders_groves_shadow_site = yes
+            OR = { has_country_flag = ION_orders_groves_shadow_public has_country_flag = ION_orders_groves_shadow_covert }
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = ion_voices.11 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_consent
+        icon = GFX_goal_country_deal
+        x = 48
+        y = 9
+        cost = 3
+        prerequisite = { focus = ION_voice_morning }
+        mutually_exclusive = { focus = ION_voice_network }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_zed
+            ION_orders_groves_shadow_site = yes
+            OR = { has_country_flag = ION_orders_groves_shadow_public has_country_flag = ION_orders_groves_shadow_covert }
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = ION_voice_keys
+            if = { limit = { has_country_flag = ION_voice_house } add_stability = 0.015 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_network
+        icon = GFX_goal_generic_military_sphere
+        x = 50
+        y = 9
+        cost = 3
+        prerequisite = { focus = ION_voice_morning }
+        mutually_exclusive = { focus = ION_voice_consent }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_zed
+            ION_orders_groves_shadow_site = yes
+            OR = { has_country_flag = ION_orders_groves_shadow_public has_country_flag = ION_orders_groves_shadow_covert }
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = ION_voice_roads
+            if = { limit = { has_country_flag = ION_voice_house } add_political_power = 15 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = ION_voice_epool
+        icon = GFX_goal_generic_military_deal
+        x = 49
+        y = 10
+        cost = 3
+        prerequisite = { focus = ION_voice_consent focus = ION_voice_network }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_zed
+            ION_orders_groves_shadow_site = yes
+            OR = { has_country_flag = ION_orders_groves_shadow_public has_country_flag = ION_orders_groves_shadow_covert }
+            has_character = ION_kayn
+            NOT = { has_global_flag = ION_faelor_crises_blade_rhaast }
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = ion_voices.12 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_student
+        icon = GFX_goal_generic_army_doctrines
+        x = 48
+        y = 11
+        cost = 3
+        prerequisite = { focus = ION_voice_epool }
+        mutually_exclusive = { focus = ION_voice_release }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_zed
+            ION_orders_groves_shadow_site = yes
+            OR = { has_country_flag = ION_orders_groves_shadow_public has_country_flag = ION_orders_groves_shadow_covert }
+            has_character = ION_kayn
+            NOT = { has_global_flag = ION_faelor_crises_blade_rhaast }
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            army_experience = 8
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_release
+        icon = GFX_goal_refugee_management
+        x = 50
+        y = 11
+        cost = 3
+        prerequisite = { focus = ION_voice_epool }
+        mutually_exclusive = { focus = ION_voice_student }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_zed
+            ION_orders_groves_shadow_site = yes
+            OR = { has_country_flag = ION_orders_groves_shadow_public has_country_flag = ION_orders_groves_shadow_covert }
+            has_character = ION_kayn
+            NOT = { has_global_flag = ION_faelor_crises_blade_rhaast }
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.015
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_answer
+        icon = GFX_goal_golden_emblem
+        x = 49
+        y = 12
+        cost = 3
+        prerequisite = { focus = ION_voice_student focus = ION_voice_release }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_zed
+            ION_orders_groves_shadow_site = yes
+            OR = { has_country_flag = ION_orders_groves_shadow_public has_country_flag = ION_orders_groves_shadow_covert }
+            has_character = ION_kayn
+            NOT = { has_global_flag = ION_faelor_crises_blade_rhaast }
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = ion_voices.13 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = ION_voice_truce
+        icon = GFX_goal_generic_alliance
+        x = 45
+        y = 13
+        cost = 3
+        prerequisite = { focus = ION_voice_reckon }
+        prerequisite = { focus = ION_voice_answer }
+        available = {
+            ION_campaign_council_seated = yes
+            has_character = ION_shen
+            ION_orders_groves_kinkou_site = yes
+            has_country_flag = ION_orders_groves_wards_active
+            has_character = ION_zed
+            ION_orders_groves_shadow_site = yes
+            OR = { has_country_flag = ION_orders_groves_shadow_public has_country_flag = ION_orders_groves_shadow_covert }
+            custom_trigger_tooltip = {
+                tooltip = ION_orders_groves_joint_participants_tt
+                ION_orders_groves_joint_participants = yes
+            }
+        }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = ion_voices.14 }
         }
         ai_will_do = { factor = 2 }
     }

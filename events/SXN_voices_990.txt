@@ -1,0 +1,170 @@
+add_namespace = sxn_voices
+
+country_event = {
+    id = sxn_voices.1
+    title = SXN_voices_puboe_title
+    desc = SXN_voices_puboe_report
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = SXN_voices_puboe_paid
+        trigger = { tag = SXN is_subject = no 79 = { is_owned_and_controlled_by = SXN } NOT = { has_political_power < 15 } }
+        ai_chance = { factor = 8 }
+        add_political_power = -15
+        add_stability = 0.02
+    }
+
+    option = {
+        name = SXN_voices_puboe_free
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = sxn_voices.2
+    title = SXN_voices_finding_title
+    desc = { trigger = { tag = SXN is_subject = no 79 = { is_owned_and_controlled_by = SXN } has_idea = SXN_voices_reviewed_roads } text = SXN_voices_finding_joint }
+    desc = { trigger = { tag = SXN is_subject = no 79 = { is_owned_and_controlled_by = SXN } has_idea = SXN_voices_village_escorts } text = SXN_voices_finding_village }
+    desc = { trigger = { NOT = { OR = { has_idea = SXN_voices_reviewed_roads has_idea = SXN_voices_village_escorts } } } text = SXN_voices_finding_local }
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = SXN_voices_finding_archive
+        trigger = { tag = SXN is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        ai_chance = { factor = 10 }
+        add_political_power = 15
+    }
+
+    option = {
+        name = SXN_voices_file_later
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = sxn_voices.3
+    title = SXN_voices_current_title
+    desc = { trigger = { ION = { exists = yes has_character = ION_xayah has_character = ION_rakan NOT = { has_war_with = SXN } } } text = SXN_voices_current_witnesses }
+    desc = { trigger = { NOT = { ION = { exists = yes has_character = ION_xayah has_character = ION_rakan NOT = { has_war_with = SXN } } } } text = SXN_voices_current_delegates }
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = SXN_voices_current_sign_trial
+        trigger = { tag = SXN is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } has_country_flag = SXN_vlonqo_accepted }
+        ai_chance = { factor = 4 }
+        set_country_flag = SXN_voices_channel_authorized
+        custom_effect_tooltip = SXN_voices_current_sign_trial_tt
+    }
+
+    option = {
+        name = SXN_voices_current_mark
+        trigger = { tag = SXN is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        ai_chance = { factor = 10 }
+        add_political_power = 10
+    }
+
+    option = {
+        name = SXN_voices_file_later
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = sxn_voices.4
+    title = SXN_voices_sluice_title
+    desc = SXN_voices_sluice_report
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = SXN_voices_sluice_repairs
+        trigger = { tag = SXN is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } NOT = { has_political_power < 15 } }
+        ai_chance = { factor = 8 }
+        add_political_power = -15
+        add_stability = 0.02
+    }
+
+    option = {
+        name = SXN_voices_sluice_existing
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = sxn_voices.5
+    title = SXN_voices_waterline_title
+    desc = { trigger = { has_completed_focus = SXN_voices_open_side_channel } text = SXN_voices_waterline_open }
+    desc = { trigger = { has_completed_focus = SXN_voices_move_the_lower_houses } text = SXN_voices_waterline_houses }
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = SXN_voices_waterline_file
+        trigger = { tag = SXN is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        ai_chance = { factor = 10 }
+        add_stability = 0.01
+    }
+
+    option = {
+        name = SXN_voices_file_later
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = sxn_voices.6
+    title = SXN_voices_refuge_title
+    desc = SXN_voices_refuge_report
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = SXN_voices_refuge_tags
+        trigger = { tag = SXN is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        ai_chance = { factor = 10 }
+        add_political_power = 10
+    }
+
+    option = {
+        name = SXN_voices_file_later
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = sxn_voices.7
+    title = SXN_voices_gate_title
+    desc = SXN_voices_gate_report
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 14
+
+    option = {
+        name = SXN_voices_gate_joint
+        trigger = { tag = SXN is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } has_idea = SXN_refuge_cooperation NOT = { has_political_power < 15 } }
+        ai_chance = { factor = 7 }
+        add_political_power = -15
+        add_ideas = SXN_voices_shared_gate
+    }
+
+    option = {
+        name = SXN_voices_gate_civil
+        trigger = { tag = SXN is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        ai_chance = { factor = 3 }
+        add_ideas = SXN_voices_civil_gate
+    }
+
+    option = {
+        name = SXN_voices_file_later
+        ai_chance = { factor = 0 }
+    }
+}

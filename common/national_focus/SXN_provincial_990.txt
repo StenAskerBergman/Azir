@@ -798,4 +798,168 @@ focus_tree = {
         }
         ai_will_do = { factor = 1 modifier = { factor = 2 is_historical_focus_on = yes } }
     }
+
+    focus = {
+        id = SXN_voices_puboe_docket
+        icon = GFX_goal_generic_investigation
+        x = 10
+        y = 10
+        cost = 2
+        prerequisite = { focus = SXN_public_reckoning }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = sxn_voices.1 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+    focus = {
+        id = SXN_voices_independent_escorts
+        icon = GFX_goal_shield_generic
+        x = 8
+        y = 11
+        cost = 3
+        prerequisite = { focus = SXN_voices_puboe_docket }
+        mutually_exclusive = { focus = SXN_voices_reviewed_patrols }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = SXN_voices_village_escorts
+            army_experience = 10
+        }
+        ai_will_do = { factor = 4 }
+    }
+    focus = {
+        id = SXN_voices_reviewed_patrols
+        icon = GFX_goal_court_order
+        x = 12
+        y = 11
+        cost = 3
+        prerequisite = { focus = SXN_voices_puboe_docket }
+        mutually_exclusive = { focus = SXN_voices_independent_escorts }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } has_idea = SXN_shadow_accord }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = SXN_voices_reviewed_roads
+            add_command_power = 15
+        }
+        ai_will_do = { factor = 2 }
+    }
+    focus = {
+        id = SXN_voices_close_docket
+        icon = GFX_goal_books
+        x = 10
+        y = 12
+        cost = 2
+        prerequisite = { focus = SXN_voices_independent_escorts focus = SXN_voices_reviewed_patrols }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = sxn_voices.2 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+    focus = {
+        id = SXN_voices_listen_for_water
+        icon = GFX_goal_religious_agreement
+        x = 34
+        y = 7
+        cost = 2
+        prerequisite = { focus = SXN_vlonqo_consent }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = sxn_voices.3 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+    focus = {
+        id = SXN_voices_open_side_channel
+        icon = GFX_goal_religious_rights
+        x = 34
+        y = 8
+        cost = 3
+        prerequisite = { focus = SXN_voices_listen_for_water }
+        mutually_exclusive = { focus = SXN_voices_move_the_lower_houses }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } has_country_flag = SXN_vlonqo_accepted has_country_flag = SXN_voices_channel_authorized }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = SXN_voices_returned_current
+            country_event = { id = sxn_voices.4 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+    focus = {
+        id = SXN_voices_move_the_lower_houses
+        icon = GFX_goal_refugee_management
+        x = 36
+        y = 8
+        cost = 3
+        prerequisite = { focus = SXN_voices_listen_for_water }
+        mutually_exclusive = { focus = SXN_voices_open_side_channel }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = SXN_voices_lower_shelters
+            add_equipment_to_stockpile = { type = support_equipment amount = 30 producer = SXN }
+        }
+        ai_will_do = { factor = 4 }
+    }
+    focus = {
+        id = SXN_voices_record_the_waterline
+        icon = GFX_goal_books
+        x = 35
+        y = 10
+        cost = 2
+        prerequisite = { focus = SXN_voices_open_side_channel focus = SXN_voices_move_the_lower_houses }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = sxn_voices.5 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+    focus = {
+        id = SXN_voices_no_names_at_the_door
+        icon = GFX_goal_refugee_management
+        x = 22
+        y = 7
+        cost = 2
+        prerequisite = { focus = SXN_neutral_shelter }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = sxn_voices.6 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+    focus = {
+        id = SXN_voices_keep_the_lower_lamps
+        icon = GFX_goal_food_banks
+        x = 22
+        y = 8
+        cost = 3
+        prerequisite = { focus = SXN_voices_no_names_at_the_door }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = support_equipment amount = 40 producer = SXN }
+            add_ideas = SXN_voices_lantern_stores
+        }
+        ai_will_do = { factor = 2 }
+    }
+    focus = {
+        id = SXN_voices_the_second_gate
+        icon = GFX_goal_shield_generic2
+        x = 22
+        y = 10
+        cost = 3
+        prerequisite = { focus = SXN_voices_keep_the_lower_lamps }
+        available = { is_subject = no 79 = { is_owned_and_controlled_by = SXN } 78 = { is_owned_and_controlled_by = SXN } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = sxn_voices.7 }
+        }
+        ai_will_do = { factor = 2 }
+    }
 }

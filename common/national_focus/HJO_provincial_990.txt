@@ -780,4 +780,130 @@ focus_tree = {
         }
         ai_will_do = { factor = 2 }
     }
+
+    focus = {
+        id = HJO_voices_lanterns_for_the_displaced
+        icon = GFX_goal_refugee_management
+        x = 34
+        y = 3
+        cost = 2
+        prerequisite = { focus = HJO_pallas_survivors }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = hjo_voices.1 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_voices_ask_the_trackers
+        icon = GFX_goal_generic_investigation
+        x = 34
+        y = 4
+        cost = 3
+        prerequisite = { focus = HJO_voices_lanterns_for_the_displaced }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = support_equipment amount = 25 producer = HJO }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_voices_keep_the_threshold
+        icon = GFX_goal_religious_rights
+        x = 32
+        y = 5
+        cost = 3
+        prerequisite = { focus = HJO_voices_ask_the_trackers }
+        mutually_exclusive = { focus = HJO_voices_watch_the_landings }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = HJO_voices_threshold_keepers
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_voices_watch_the_landings
+        icon = GFX_goal_shield_navy_generic
+        x = 36
+        y = 5
+        cost = 3
+        prerequisite = { focus = HJO_voices_ask_the_trackers }
+        mutually_exclusive = { focus = HJO_voices_keep_the_threshold }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_ideas = HJO_voices_landing_watch
+        }
+        ai_will_do = { factor = 2 modifier = { factor = 4 has_defensive_war = yes } }
+    }
+
+    focus = {
+        id = HJO_voices_return_the_lamps
+        icon = GFX_goal_religious_solidarity
+        x = 32
+        y = 6
+        cost = 3
+        prerequisite = { focus = HJO_voices_keep_the_threshold }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_stability = 0.02
+            country_event = { id = hjo_voices.3 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_voices_sound_the_shore_bell
+        icon = GFX_goal_generic_defence
+        x = 36
+        y = 6
+        cost = 3
+        prerequisite = { focus = HJO_voices_watch_the_landings }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_command_power = 10
+            add_equipment_to_stockpile = { type = convoy_1 amount = 3 producer = HJO }
+            country_event = { id = hjo_voices.4 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_voices_a_home_after_pallas
+        icon = GFX_goal_tribal_handshake
+        x = 34
+        y = 7
+        cost = 3
+        prerequisite = { focus = HJO_voices_return_the_lamps focus = HJO_voices_sound_the_shore_bell }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = hjo_voices.2 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    focus = {
+        id = HJO_voices_the_lamp_stays_lit
+        icon = GFX_goal_generic_national_unity
+        x = 34
+        y = 8
+        cost = 3
+        prerequisite = { focus = HJO_voices_a_home_after_pallas }
+        available = { HJO_990_seated = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_political_power = 20
+            add_stability = 0.01
+        }
+        ai_will_do = { factor = 2 }
+    }
 }

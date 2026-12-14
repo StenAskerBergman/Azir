@@ -759,4 +759,175 @@ focus_tree = {
         }
         ai_will_do = { factor = 2 }
     }
+
+    focus = {
+        id = BHL_voices_what_the_ashes_kept
+        icon = GFX_goal_religious_solidarity
+        x = 10
+        y = 7
+        cost = 2
+        prerequisite = { focus = BHL_memorial }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = bhl_voices.1 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = BHL_voices_doran_patterns
+        icon = GFX_goal_books
+        x = 10
+        y = 8
+        cost = 2
+        prerequisite = { focus = BHL_voices_what_the_ashes_kept }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            set_country_flag = { flag = BHL_voices_patterns_pending days = 15 }
+            country_event = { id = bhl_voices.2 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = BHL_voices_staff_and_sword
+        icon = GFX_goal_elite_samurai
+        x = 10
+        y = 9
+        cost = 3
+        prerequisite = { focus = BHL_voices_doran_patterns }
+        prerequisite = { focus = BHL_teacher_invitation }
+        available = { BHL_province_local_council = yes NOT = { has_country_flag = BHL_voices_patterns_pending } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            country_event = { id = bhl_voices.3 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = BHL_voices_carry_the_craft
+        icon = GFX_goal_generic_construct_civ_factory
+        x = 10
+        y = 10
+        cost = 2
+        prerequisite = { focus = BHL_voices_staff_and_sword }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = {
+                limit = { has_country_flag = BHL_voices_craft_workshops }
+                add_equipment_to_stockpile = { type = support_equipment amount = 60 producer = ROOT }
+            }
+            else = { add_political_power = 15 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = BHL_voices_the_boy_at_epool
+        icon = GFX_goal_generic_investigation
+        x = 26
+        y = 4
+        cost = 2
+        prerequisite = { focus = BHL_epool_witnesses }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            set_country_flag = { flag = BHL_voices_testimony_pending days = 15 }
+            country_event = { id = bhl_voices.4 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = BHL_voices_the_names_on_both_banks
+        icon = GFX_goal_books
+        x = 26
+        y = 5
+        cost = 2
+        prerequisite = { focus = BHL_voices_the_boy_at_epool }
+        available = { BHL_province_local_council = yes NOT = { has_country_flag = BHL_voices_testimony_pending } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = {
+                limit = { has_country_flag = BHL_voices_epool_public }
+                add_stability = 0.02
+            }
+            else = { add_political_power = 15 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = BHL_voices_a_watch_that_answers
+        icon = GFX_goal_shield_generic2
+        x = 23
+        y = 7
+        cost = 3
+        prerequisite = { focus = BHL_civilian_watch }
+        prerequisite = { focus = BHL_voices_the_names_on_both_banks }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            if = {
+                limit = { has_country_flag = BHL_voices_epool_public }
+                add_timed_idea = { idea = BHL_voices_village_review days = 180 }
+            }
+            else = { add_timed_idea = { idea = BHL_voices_veteran_instruction days = 180 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = BHL_voices_houses_below_the_post
+        icon = GFX_goal_refugee_management
+        x = 33
+        y = 6
+        cost = 2
+        prerequisite = { focus = BHL_outpost_petition }
+        available = { BHL_province_local_council = yes }
+        cancel_if_invalid = yes
+        completion_reward = {
+            set_country_flag = { flag = BHL_voices_households_pending days = 15 }
+            country_event = { id = bhl_voices.5 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = BHL_voices_keep_the_night_ferries
+        icon = GFX_goal_generic_construct_naval_dockyard
+        x = 32
+        y = 7
+        cost = 3
+        prerequisite = { focus = BHL_voices_houses_below_the_post }
+        mutually_exclusive = { focus = BHL_voices_stock_the_upper_road }
+        available = { BHL_province_local_council = yes NOT = { has_country_flag = BHL_voices_households_pending } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = convoy amount = 5 producer = ROOT }
+            add_timed_idea = { idea = BHL_voices_ferry_relief days = 180 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = BHL_voices_stock_the_upper_road
+        icon = GFX_goal_food_banks
+        x = 35
+        y = 7
+        cost = 3
+        prerequisite = { focus = BHL_voices_houses_below_the_post }
+        mutually_exclusive = { focus = BHL_voices_keep_the_night_ferries }
+        available = { BHL_province_local_council = yes NOT = { has_country_flag = BHL_voices_households_pending } }
+        cancel_if_invalid = yes
+        completion_reward = {
+            add_equipment_to_stockpile = { type = support_equipment amount = 50 producer = ROOT }
+            add_timed_idea = { idea = BHL_voices_inland_stores days = 180 }
+        }
+        ai_will_do = { factor = 1 }
+    }
 }
