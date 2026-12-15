@@ -259,6 +259,69 @@ TAR_main_cat = {
 		ai_will_do = { factor = 1 }
 	}
 
+	#####################################################################
+	# Leona's Reform: keeping the pledges made at Path of Mending (tar_unified.20)
+	# Deadlines run from the hearing: warning at 60 days, breach at 90, cure 30.
+	#####################################################################
+
+	TAR_open_the_temples = {
+		icon = generic_decision
+		allowed = { original_tag = TAR }
+		visible = {
+			has_country_flag = TAR_mandate_reform
+			has_country_flag = TAR_pledge_worship
+			NOT = { has_country_flag = TAR_pledge_worship_kept }
+		}
+		available = { has_civil_war = no }
+		cost = 25
+		fire_only_once = yes
+		days_remove = 14
+		remove_effect = {
+			country_event = { id = tar_unified.24 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	TAR_free_the_prisoners = {
+		icon = generic_decision
+		allowed = { original_tag = TAR }
+		visible = {
+			has_country_flag = TAR_mandate_reform
+			has_country_flag = TAR_pledge_release
+			NOT = { has_country_flag = TAR_pledge_release_kept }
+		}
+		available = { has_civil_war = no }
+		cost = 25
+		fire_only_once = yes
+		days_remove = 14
+		remove_effect = {
+			country_event = { id = tar_unified.25 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	TAR_road_to_diana = {
+		icon = generic_decision
+		allowed = { original_tag = TAR }
+		visible = {
+			has_country_flag = TAR_mandate_reform
+			has_country_flag = TAR_pledge_hearing_done
+			NOT = { has_country_flag = TAR_diana_reform_delegate }
+			NOT = { has_country_flag = TAR_diana_testimony_proxy }
+		}
+		available = {
+			TAR_reform_pledges_fulfilled = yes
+			has_civil_war = no
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 30
+		complete_effect = {
+			country_event = { id = tar_unified.26 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
 	TAR_reconvene_mediation = {
 		icon = generic_decision
 		allowed = { original_tag = TAR }
@@ -268,7 +331,13 @@ TAR_main_cat = {
 			NOT = { has_country_flag = TAR_mediation_accepted }
 		}
 		available = {
-			has_country_flag = TAR_corridor_protected
+			if = {
+				limit = { has_country_flag = TAR_mandate_reform }
+				TAR_reform_pledges_fulfilled = yes
+			}
+			else = {
+				has_country_flag = TAR_corridor_protected
+			}
 			has_civil_war = no
 		}
 		cost = 25

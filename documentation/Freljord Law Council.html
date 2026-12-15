@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freljord • Law council study</title>
+<style>
+*{box-sizing:border-box}body{background:#101a21;color:#eee8d8;font:16px/1.45 system-ui;margin:4vw auto;max-width:1160px;padding:0 18px}
+h1,h2,h3,p{margin:0 0 12px}h1{font:36px Georgia}small,h3{color:#d7b583;letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+button{color:inherit;background:#20313b;border:1px solid #43545a;border-radius:4px;padding:11px;cursor:pointer;font:inherit}
+button:hover,button[aria-pressed=true]{border-color:#e4bd7c;background:#3e413b;color:#ffe0a6}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}
+main{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+section{padding:18px;background:#17242d;border:1px solid #3a4b53;border-radius:6px;position:sticky;top:15px}
+.row{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-bottom:12px}
+.row button{padding:6px 2px;font-size:12px;min-height:59px;overflow-wrap:anywhere}
+h3{margin:0 0 5px}#cards{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:16px 0}
+#cards button{text-align:left;font-size:14px}span{display:block;color:#bbcbd2;font-size:14px;margin-top:5px}
+#note{border-left:3px solid #d7b583;padding-left:13px}#intro{color:#b4cad3}b{color:#f2cc92}
+@media(max-width:900px){main{display:flex;flex-direction:column}section{position:static;order:-1;width:100%}.row{grid-template-columns:repeat(3,1fr)}article{width:100%}}
+</style>
+<small>Runeterra &nbsp; / &nbsp; 990 &nbsp; / &nbsp; Design preview</small>
+<h1>The Freljord at council</h1>
+<p id="intro">Choose a faction and a seat or law. Compare proposed choices in pairs. Nothing here changes a save.</p>
+<nav id="tags"></nav>
+<main><article id="panel"></article><section aria-live="polite"><small id="where"></small><h2 id="title"></h2><p id="context"></p><div id="cards"></div><p id="note"></p><span id="gate"></span></section></main>
+<script>
+const rows=[
+['War Council','Army','Navy','Air','High Command I','High Command II','High Command III'],
+['Government','Administration','Public Order','Authority','Adviser I','Adviser II','Adviser III'],
+['Peoples & Rights','Recognition','Treatment','Adoption','Servitude','Subject Rights','Passage'],
+['Army Recruitment','Conscription','Recruitment','Mage Service','Auxiliaries','Officer Entry','Army Pay'],
+['Magic Laws','Mage Status','Practice','Teaching','Oaths','Artifacts','Forbidden Arts'],
+['Religion & Spirits','Faith','Rituals','Spirit Walkers','Sacred Sites','Burials','Shrine Rights'],
+['Economy & Trade','Economy','Trade','Labour','Land','Workshops','Hiring'],
+['Civil Law & Culture','Courts','Sentencing','Substances','Social Order','Education','Public Speech'],
+['Military Policies','Training','War Stance','Army Supply','Service Term','Reserves','Equipment'],
+['Research & Production','Armour','Ships','Aircraft','Materiel','Industry','Theorist']]
+const factions={
+'Avarosans':['Can a family that joined last winter speak at the assembly and lead the next muster?','Adopted Hearths','Admitted families can serve and claim winter stores. Existing hearths share the cost.','Shared Granaries','Put food security ahead of workshop expansion.','Harvest Exchange','Sell surplus to secure tools. A thin harvest leaves fewer reserves.','Hearth Speakers','After adoption, hear new families before calling their levy. The existing stores event already grants manpower.'],
+"Winter’s Claw":['Who will hunt while the raiding parties are away?','Seasonal Warbands','Call experienced riders for one campaign. Release them for the summer hunt.','Raid Shares','Feed the hungry first. Captains have less to distribute to retainers.','Crossing Bargains','Pay for passage. A crossing agreement gives no claim to Ursine fighters.','Scarmothers’ Muster','The river bargain grants a 90-day crossing. Only the oath offer can carry the bear oath.'],
+'Ursine':['Can a hunter feed the gathering without surrendering to the storm?','Hunters of the Gathering','Take scouts and trackers without demanding transformation. Only sworn volunteers enter the deeper rites.','Unfenced Hunting Grounds','Follow herds freely. Permanent workshops have less certainty.','Passage Tribute','Accept goods for safe passage. The gathering must honour the crossing.','The Thousand-Pierced Oath','Respect the mediation or closed-shrine outcome. A pact with Winter’s Claw leaves the gathering independent.'],
+'Frostguard':['Who can stand the watch, who can enter the vault, and who gets to know why?','Lodge Selection','Assign trained keepers to the seal. Fewer specialists remain for duties abroad.','Citadel Requisitions','Prioritise the vigil at the expense of civilian stores.','Sealed Cargoes','Trade provisions while withholding relics. Fewer merchants qualify.','The Deep Seal','Living troll aid lasts 365 or 730 days. Custody of Frozen Thralls separately requires The Price of the Seal.']}
+const choices={
+Conscription:'Volunteers|One per Hearth|Seasonal Levy|Standing Host|Emergency Muster|Last Defence',
+Recruitment:'Local Levies|Paid Retainers|Integrated Levies',Economy:'Household Stores|Pay Workshops|Public Granaries|Emergency Requisitions|Campaign Supply',Trade:'Local Barter|Open Markets|Licensed Caravans|Treaty Ports|Essential Imports',
+Hiring:'Household Nomination|Guild Apprentices|Open Trials|Sworn Specialists',Recognition:'Independent Peoples|Protected Guests|Treaty Partners|Equal Membership',
+Treatment:'Separate Courts|Guest Protection|Common Justice|Local Jurisdiction',Adoption:'Sponsor Required|Full Adoption|Council Hearing|Seasonal Shelter',
+Servitude:'Free Service|Winter Service|Abolition', 'Subject Rights':'Local Law|Negotiated Quotas|Joint Council',
+'Mage Status':'Persecuted|Protected|Registered|Equal Standing',Practice:'Local Traditions|Licensed Orders|Restricted Schools|Open Practice',
+'Mage Service':'Civilian Exemption|Voluntary Service|Sworn Orders|Compulsory Service',
+Artifacts:'Local Custody|Sworn Custodians|Sealed Vaults|Licensed Study',Faith:'Local Observances|Patronage|Orthodoxy',
+Rituals:'Household Rites|Public Rites|Witnessed Rites|Forbidden Rites','Spirit Walkers':'Independent Counsel|Council Seat|Restricted Access',
+Auxiliaries:'No Foreign Levy|Paid Volunteers|Treaty Contingents|Subject Quotas','Officer Entry':'Local Commissions|Field Promotion|Academy Trials|Clan Nomination'}
+let tag='Frostguard',slot='Recruitment'
+const el=id=>document.getElementById(id)
+function button(parent,label,active,click){const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',active);b.onclick=click;parent.append(b)}
+function draw(){
+ const f=factions[tag],r=rows.find(a=>a.slice(1).includes(slot))
+ for(const id of ['tags','panel','cards'])el(id).replaceChildren()
+ for(const t in factions)button(el('tags'),t,t===tag,()=>{tag=t;draw()})
+ for(const [name,...slots] of rows){
+ const h=document.createElement('h3');h.textContent=name;el('panel').append(h)
+ const div=document.createElement('div');div.className='row';el('panel').append(div)
+ for(const s of slots)button(div,s,s===slot,()=>{slot=s;draw();if(innerWidth<=900)el('where').scrollIntoView()})
+ }
+ el('where').textContent=tag+' / '+r[0];el('title').textContent=slot;el('context').textContent=f[0]
+ const pair=({Recruitment:1,Economy:3,Trade:5})[slot]
+ let list=choices[slot]?.split('|')||[]
+ if(pair)list.unshift(f[pair])
+ if(slot==='Artifacts'&&tag==='Frostguard')list.unshift('Custody of Frozen Thralls')
+ if(slot==='Auxiliaries'&&tag==='Frostguard')list.unshift('Living Troll Compact')
+ if(slot==='Rituals'&&tag==='Ursine')list.unshift(f[7])
+ if(slot==='Servitude'&&tag==='Avarosans')list.unshift('Adoption Instead of Thrall-Taking')
+ const note=el('note')
+ note.textContent=pair?f[pair+1]:list.length?'Select an option to preview its scope.':'Layout only. Retain the existing seat or review this field during the next design pass.'
+ for(const label of list)button(el('cards'),label,label===f[pair],e=>{
+ for(const b of el('cards').children)b.setAttribute('aria-pressed',b===e.target)
+ note.textContent=label===f[pair]?f[pair+1]:label+' • '+(detail[label]||scope[slot]||'Candidate choice for '+slot+'. Requires a compatible national route and an eligible population.')
+ })
+ el('gate').textContent=f[7]+' • '+f[8]
+}
+const detail={'Custody of Frozen Thralls':'Magical custody after the seal focus. Civil abolition remains independent.','Living Troll Compact':'Ends with the auxiliary agreement. Adds no second manpower reward.','Open Trials':'Qualified applicants compete on skill. Training takes time.','Subject Quotas':'Requires a current subject and agreement. Independence ends future quotas.','Adoption Instead of Thrall-Taking':'Full members gain a voice and a claim on supplies.','One per Hearth':'Broader service spreads the burden across households and draws workers from the harvest.','Paid Retainers':'Reliable service draws on the payroll year round.','Sealed Vaults':'Keep dangerous objects out of circulation at the cost of study.'}
+const scope={Trade:'Controls market access. Relic custody still applies.',Economy:'Sets priorities for scarce labour and stores.',Recruitment:'Determines eligibility. Conscription sets the number called.',Recognition:'Determines political standing. Treatment governs actual protections.',Treatment:'Governs justice and protection even for people who cannot enlist.',Artifacts:'Requires an object or a documented custodial mandate.',Practice:'Controls teaching and use independently of a mage’s civil rights.',Auxiliaries:'An agreement must exist before a foreign community supplies people.'}
+draw()
+</script></html>

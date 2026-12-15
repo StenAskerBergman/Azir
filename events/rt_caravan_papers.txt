@@ -1,0 +1,110 @@
+add_namespace = rt_caravan
+
+# Local rulings leave the national legislation and the existing witness chain intact.
+country_event = {
+    id = rt_caravan.1
+    title = rt_caravan.1.t
+    desc = rt_caravan.1.d
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = rt_caravan.1.hear
+        custom_effect_tooltip = rt_caravan.1.hear_tt
+        set_country_flag = rt_caravan_testimony_preserved
+        add_political_power = -10
+        ai_chance = { base = 2 }
+    }
+    option = {
+        name = rt_caravan.1.enforce
+        add_stability = -0.01
+        ai_chance = { base = 1 }
+    }
+}
+
+country_event = {
+    id = rt_caravan.2
+    title = rt_caravan.2.t
+    desc = {
+        trigger = { has_country_flag = rt_caravan_ever_licensed }
+        text = rt_caravan.2.former
+    }
+    desc = {
+        trigger = {
+            has_country_flag = rt_caravan_register_complete
+            NOT = { has_country_flag = rt_caravan_ever_licensed }
+        }
+        text = rt_caravan.2.forged
+    }
+    desc = {
+        trigger = {
+            NOR = { has_country_flag = rt_caravan_register_complete has_country_flag = rt_caravan_ever_licensed }
+        }
+        text = rt_caravan.2.unknown
+    }
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = rt_caravan.2.publish
+        trigger = { has_country_flag = rt_caravan_ever_licensed }
+        if = {
+            limit = { has_country_flag = rt_caravan_testimony_preserved }
+            add_political_power = -15
+        }
+        else = { add_political_power = -25 }
+        set_country_flag = rt_caravan_restitution
+        set_country_flag = rt_caravan_well_trust
+        ai_chance = { base = 3 }
+    }
+    option = {
+        name = rt_caravan.2.defend
+        trigger = { has_country_flag = rt_caravan_ever_licensed }
+        custom_effect_tooltip = rt_caravan.2.defend_tt
+        set_country_flag = rt_caravan_well_refusal
+        ai_chance = { base = 1 }
+    }
+    option = {
+        name = rt_caravan.2.investigate
+        trigger = {
+            has_country_flag = rt_caravan_register_complete
+            NOT = { has_country_flag = rt_caravan_ever_licensed }
+        }
+        add_political_power = -5
+        set_country_flag = rt_caravan_well_trust
+        ai_chance = { base = 1 }
+    }
+    option = {
+        name = rt_caravan.2.inquiry
+        trigger = {
+            NOR = { has_country_flag = rt_caravan_register_complete has_country_flag = rt_caravan_ever_licensed }
+        }
+        set_country_flag = rt_caravan_inquiry
+        ai_chance = { base = 1 }
+    }
+    after = { country_event = { id = rt_caravan.3 days = 30 } }
+}
+
+country_event = {
+    id = rt_caravan.3
+    title = rt_caravan.3.t
+    desc = { trigger = { has_country_flag = rt_caravan_well_trust } text = rt_caravan.3.trust }
+    desc = { trigger = { has_country_flag = rt_caravan_well_refusal } text = rt_caravan.3.refusal }
+    desc = { trigger = { has_country_flag = rt_caravan_inquiry } text = rt_caravan.3.inquiry }
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = rt_caravan.3.hire
+        trigger = { has_country_flag = rt_caravan_well_trust }
+        add_stability = 0.01
+    }
+    option = {
+        name = rt_caravan.3.detour
+        trigger = { has_country_flag = rt_caravan_well_refusal }
+        add_political_power = -10
+        add_stability = -0.01
+    }
+    option = {
+        name = rt_caravan.3.protect
+        trigger = { has_country_flag = rt_caravan_inquiry }
+        add_political_power = -5
+    }
+}

@@ -14,6 +14,21 @@ FOLDER = "fallout_tech_level_folder"
 ASSETS = "gfx/interface/owb_baseline"
 
 
+def research_scene(path: str) -> str | None:
+    """Keep campaign wallpapers on the local exports across OWB imports."""
+    stem = Path(path).stem
+    if stem == "strategic_destruction_bg":
+        key = "strategic_destruction"
+    elif stem.startswith("techtree_bg_") and stem != "techtree_bg_horse_technology":
+        key = stem.removeprefix("techtree_bg_")
+    else:
+        return None
+    scene = f"gfx/interface/techtree/rt_scene_{key}.dds"
+    if not (ROOT / scene).is_file():
+        raise FileNotFoundError(f"{scene} missing. Run tools/build_rt_research_scenes.ps1")
+    return scene
+
+
 def named_block(text: str, kind: str, name: str) -> str:
     pattern = (rf'(?im)^(?P<i>\t*){kind}\s*=\s*\{{\n(?P=i)\tname\s*=\s*"{name}"'
                rf'[^\n]*\n[\s\S]*?^(?P=i)\}}[ \t]*$')
@@ -107,6 +122,8 @@ def source_outputs(source: Path, root: Path) -> dict[str, bytes]:
 
     def relocate_texture(match):
         old = Path(match[1]).as_posix()
+        if scene := research_scene(old):
+            return match[0].replace(match[1], scene)
         src_path = source / old
         if not src_path.is_file():
             if not (GAME / old).is_file():

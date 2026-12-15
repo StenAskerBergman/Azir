@@ -1,0 +1,44 @@
+rt_contingent_agreements = {
+	rt_contingent_request = {
+		icon = rt_badge_compact
+		target_array = subjects
+		target_trigger = { FROM = { is_subject_of = ROOT } }
+		visible = {
+			OR = { has_idea = rt_subject_compact has_idea = rt_subject_quota }
+			FROM = { is_subject_of = ROOT }
+		}
+		available = {
+			has_political_power > 24.999
+			FROM = { NOT = { has_country_flag = rt_contingent_cooldown } }
+		}
+		# The subject may refuse. The agreed price is paid only on delivery.
+		cost = 0
+		days_re_enable = 180
+		complete_effect = {
+			if = {
+				limit = {
+					has_political_power > 24.999
+					OR = { has_idea = rt_subject_compact has_idea = rt_subject_quota }
+					FROM = {
+						exists = yes
+						is_subject_of = ROOT
+						NOT = { has_country_flag = rt_contingent_cooldown }
+					}
+				}
+				FROM = {
+					set_country_flag = { flag = rt_contingent_cooldown days = 180 }
+					if = {
+						limit = { ROOT = { has_idea = rt_subject_compact } }
+						set_country_flag = { flag = rt_contingent_compact_pending days = 45 }
+					}
+					else = { set_country_flag = { flag = rt_contingent_quota_pending days = 45 } }
+					country_event = { id = rt_contingent.1 }
+				}
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 1 has_war = yes has_political_power > 200 }
+		}
+	}
+}

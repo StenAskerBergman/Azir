@@ -5,8 +5,8 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 focus_dir = root / "common/national_focus"
-countries = {"ION": ("Navori", 98), "BHL": ("Bahrl", 72), "SXN": ("Shon-Xan", 80),
-             "HJO": ("Houhjo", 76), "ZHY": ("Zhyun", 83)}
+countries = {"ION": ("Navori", 128), "BHL": ("Bahrl", 82), "SXN": ("Shon-Xan", 91),
+             "HJO": ("Houhjo", 84), "ZHY": ("Zhyun", 91)}
 names = {}
 for tag in countries:
     for path in (root / "localisation/english").glob(tag+"*.yml"):

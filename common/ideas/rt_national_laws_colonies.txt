@@ -1,0 +1,515 @@
+ideas = {
+	courts_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_coast_customs = {
+			picture = generic_constitutional_guarantees
+			allowed = { OR = { original_tag = BLZ original_tag = TRS original_tag = UZR } }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_coast = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_coast_survey
+					has_idea = rt_nlaw_coast_billets
+				}
+			}
+			available = {
+				rt_law_set_coast = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				trade_opinion_factor = 0.12
+				political_power_factor = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_courts_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+
+		rt_nlaw_cry_compensation = {
+			picture = rt_badge_scales
+			allowed = { original_tag = CRY }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_cry = yes }
+			available = {
+				rt_law_set_cry = yes
+				has_idea = rt_nlaw_cry_claim
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				stability_factor = 0.04
+				industrial_capacity_factory = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_courts_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+
+		rt_nlaw_zau_lift = {
+			picture = generic_constitutional_guarantees
+			allowed = { original_tag = ZAU }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_zau = yes }
+			available = {
+				rt_law_set_zau = yes
+				has_idea = rt_nlaw_zau_dispensary
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				trade_opinion_factor = 0.15
+				political_power_factor = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_courts_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+
+		rt_nlaw_mud_charter = {
+			picture = rt_badge_contracts
+			allowed = { original_tag = MUD }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_mud = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_mud_flood
+					has_idea = rt_nlaw_mud_pilots
+				}
+			}
+			available = {
+				rt_law_set_mud = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				compliance_gain = 0.02
+				political_power_factor = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_courts_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	land_tenure_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_coast_survey = {
+			picture = generic_agrarian_reform
+			allowed = { OR = { original_tag = BLZ original_tag = TRS original_tag = UZR } }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_coast = yes }
+			available = {
+				rt_law_set_coast = yes
+				has_idea = rt_nlaw_coast_customs
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				resistance_target = -0.05
+				production_speed_buildings_factor = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_tenure_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+
+		rt_nlaw_cry_claim = {
+			picture = rt_badge_muster
+			allowed = { original_tag = CRY }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_cry = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_cry_compensation
+					has_idea = rt_nlaw_cry_cutters
+				}
+			}
+			available = {
+				rt_law_set_cry = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				local_resources_factor = 0.08
+				political_power_factor = -0.04
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_tenure_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+
+		rt_nlaw_mud_flood = {
+			picture = generic_agrarian_reform
+			allowed = { original_tag = MUD }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_mud = yes }
+			available = {
+				rt_law_set_mud = yes
+				has_idea = rt_nlaw_mud_charter
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				stability_factor = 0.04
+				consumer_goods_factor = 0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_tenure_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	army_supply_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_coast_billets = {
+			picture = rt_badge_banner
+			allowed = { OR = { original_tag = BLZ original_tag = TRS original_tag = UZR } }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_coast = yes }
+			available = {
+				rt_law_set_coast = yes
+				has_idea = rt_nlaw_coast_customs
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				supply_consumption_factor = -0.05
+				consumer_goods_factor = 0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_supply_local }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	administration_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_nio_rolls = {
+			picture = rt_badge_muster
+			allowed = { original_tag = NIO }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_nio = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_nio_groves
+					has_idea = rt_nlaw_nio_repairs
+				}
+			}
+			available = {
+				rt_law_set_nio = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				required_garrison_factor = -0.08
+				political_power_factor = -0.04
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_admin_local_rule }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	rites_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_nio_groves = {
+			picture = rt_badge_grove
+			allowed = { original_tag = NIO }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_nio = yes }
+			available = {
+				rt_law_set_nio = yes
+				has_idea = rt_nlaw_nio_rolls
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				compliance_gain = 0.02
+				production_speed_buildings_factor = -0.04
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_rites_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	workshop_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_nio_repairs = {
+			picture = generic_supply_lines
+			allowed = { original_tag = NIO }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_nio = yes }
+			available = {
+				rt_law_set_nio = yes
+				has_idea = rt_nlaw_nio_rolls
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				industrial_capacity_factory = 0.05
+				consumer_goods_factor = 0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_workshop_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+
+		rt_nlaw_cry_cutters = {
+			picture = generic_production_bonus
+			allowed = { original_tag = CRY }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_cry = yes }
+			available = {
+				rt_law_set_cry = yes
+				has_idea = rt_nlaw_cry_claim
+				has_completed_focus = CRY_ferros_charter
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+				production_factory_efficiency_gain_factor = -0.04
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_workshop_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+
+		rt_nlaw_zau_ventilation = {
+			picture = rt_badge_works
+			allowed = { original_tag = ZAU }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_zau = yes }
+			available = {
+				rt_law_set_zau = yes
+				has_idea = rt_nlaw_zau_dispensary
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				stability_factor = 0.04
+				production_speed_buildings_factor = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_workshop_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	substances_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_zau_dispensary = {
+			picture = generic_goods_red_bonus
+			allowed = { original_tag = ZAU }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_zau = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_zau_lift
+					has_idea = rt_nlaw_zau_ventilation
+				}
+			}
+			available = {
+				rt_law_set_zau = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				army_morale_factor = 0.05
+				consumer_goods_factor = 0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_substances_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	education_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_mud_pilots = {
+			picture = generic_research_bonus
+			allowed = { original_tag = MUD }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_mud = yes }
+			available = {
+				rt_law_set_mud = yes
+				has_idea = rt_nlaw_mud_charter
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				research_speed_factor = 0.03
+				political_power_factor = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_education_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+}

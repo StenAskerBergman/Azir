@@ -1,0 +1,65 @@
+# A provincial army, an expedition and a stranded garrison
+
+12 December 2026 · Proposed replacement for the five-command section of [the research book](<990 Research Pages.md>).
+
+The [original design](../Planner.md#research-page-split---implemented-in-part-2-december-2026) gives an Ionian commander two independent choices. How should the army organize its recruits? Which traditions of magic can its teachers sustain? The [live folder list](../common/technology_tags/00_technology.txt) suppresses both pages. The [interface](../interface/countrytechtreeview.gui) still contains both containers. Restore them in the single-row navigation and use the authored artwork. Keep the 84 imported command records for old campaigns.
+
+## Three openings
+
+**ION defending the mountain roads.** Research Stronghold Warfare, Field Works, Layered Lines, Covered Retreats, Stone and Earth, Reserve Bastions and Last Line. Seven projects cost 14 base units. The initial speed penalty of 5% matters if the council calls levies from the far coast. The finished path gives three extra entrenchment, 20% faster entrenchment, 5% front-line defense, elastic defense, two points of reinforcement rate and five front-line organization. Choosing Guarded Passes and Watchtowers instead of the last pair trades the last two benefits for 5% army defense and 5% reconnaissance. The provinces keep their own choices when lending troops. Voting for a league never transfers research.
+
+In parallel, Navori can choose Arcane Cadres, Battlemage Training, Runic Wards, Warding Circles, Scrying Networks, Healing Rites, Cabal Command, Spirit Pacts and Ascendant Magi. The middle fork gives elastic defense, 5% front-line defense, 10% planning speed and reconnaissance, two points of reinforcement rate and 10% less experience loss. Learning elastic defense twice yields one tactic. The final pair reduces organization loss on the march by 10%, grants light infantry 5% defense, adds 5% army morale and five organization. The full magic route costs another 22.5 units. Spending both queues here delays replacements and ships. A treaty can still withhold guides under [the Spirit Road](<990 Ionia - The Spirit Road.md>).
+
+**NOX returning by sea.** Expeditionary Warfare → Route Survey → Guarded Convoys → Relay Stations → Distant Command → Forward Depots → The Long Road costs 14. Three grants of twelve hours give 36 extra hours of supply grace. The army trains 5% slower, gains 5% reconnaissance, consumes 5% less supply, plans 5% faster and gains five organization. This cannot conjure shipping or grant passage through state 69. Local Sustainment and Field Repair replace the convoy and relay pair with 5% less attrition and 5% support reliability. With no invasion, an army investing at home can choose Elite Army and the fortified route to Legendary Companies instead. It pays 22.5 units and gets no expeditionary supply allowance. Commissioning a new expedition after that choice leaves the army committed to its original method.
+
+**NIO left on its own.** A garrison that expects to hold the last port favors Stronghold. A government trying to protect inland villages can instead take Irregular Warfare → Local Scouts → Territorial Resistance → Hidden Paths → Scattered Cells → Village Warnings → People of the Land for 14. It trades 5% maximum planning for 5% night attack, 5% reconnaissance, 10% militia defense, twelve hours of supply grace, 5% less attrition, two points of reinforcement rate and five militia organization. Its existing Trifarian divisions use infantry. The two militia rewards matter only after a militia formation enters service. Display this before the first fork. A handover preserves the garrison’s record if the country survives. Its successor has no automatic claim on it.
+
+## Rules for every route
+
+[The 162 project records](<technology-990/990 methods and magic.csv>) preserve 147 Army Methods projects, fourteen Arcane studies and one Ixtali design. Use the exact costs, paths, effects and exclusions in the sheet except for the explicit changes below. The Ixtali design appears again in [regional projects](<990 Regional Projects.md>) to show production. Count it once and display it only on National Projects.
+
+[All 54 sequences](<technology-990/990 method paths.csv>) list 44 principal army paths, four operational pairs, the Guard sequence, four magic paths and Ixtal’s design. Read the branch and condition columns together. A merge accepts either incoming predecessor. A choice at one fork leaves both exits of the next fork open if otherwise eligible. Preserve the army experience option on all 161 method and magic nodes. Each boosted project costs 25 experience for a 0.5 research bonus. Charge once when selected. The costs below assume no boost. Use research slots and keep these purchases separate from the independent doctrine interface.
+
+| Army root | Immediate trade or benefit | AI preference when eligible |
+|---|---|---|
+| Elite Army | Planned attack, elastic defense, +10% planning speed and five army organization | SHU, DEM, TAR, NAZ and NOX concentrating at home |
+| Grand Army | Two mass tactics, +5% conscription factor and +5% light infantry defense | Default for an established territorial army |
+| Engineered Warfare | Two maneuver tactics, +5% speed and +10% breakthrough on the specified machines | PLT or ZAU with an operating machine line |
+| Void Swarm | Two mass tactics, −10% supply use and +5% light infantry soft attack | An eligible embraced host |
+| Irregular Warfare | +5% night attack, −5% maximum planning | GES, GWS, JKL or an inland resistance |
+| Warband Command | +0.02 reinforcement rate, −5% maximum planning | A coalition with at least two active provincial loans |
+| Mobile Maneuver | +5% speed and +5% supply use | Mounted battalions in at least one quarter of deployed line battalions |
+| Stronghold Warfare | +2 entrenchment, −5% speed | ION protecting the roads or NIO defending its last port |
+| Siege Warfare | +5% maximum planning and +5% supply use | A declared war against a neighbor with a fortified border and available artillery |
+| Expeditionary Warfare | +12 hours of supply grace, +5% training time | NOX with a funded expedition and a usable port |
+| Integrated Host | +5% coordination, +5% training time | Three different support company types deployed and supplied |
+
+Require an active slot and I for the eleven principal methods. The first four have four nine-study paths each at 22.5. The other seven have four seven-study paths each at 14. A root reserves the family while queued. Release on cancellation. Enforce all ten sibling exclusions at selection and again when resolving research. Use the same rule for each paired fork. A government change never resets the choice.
+
+- **Operations.** After one principal method, choose exactly one pair costing 4 total. Prepared Campaigns gives +5% maximum planning then +5% planning speed. Levy Assault gives +3% light infantry breakthrough then +0.02 reinforcement rate. Mobile Campaigns gives +3% speed then −5% organization loss on the march. Concentrated Fire gives +5% artillery soft attack at +2% supply consumption then +3% artillery breakthrough. A Guard or Arcane study alone fails this condition.
+- **Elite Guard.** Independent six-node sequence, proposed F entry requirement and active slot. For 12 total earn +0.02 special forces cap, five specialist organization, 5% specialist defense, soft attack and breakthrough in successive studies, then 5% less experience loss. No free national armour recipe.
+- **Arcane Magic.** Keep [startup access](../common/on_actions/rt_land_doctrine_on_actions.txt) for ION, XER, MRE, ICA and IXT on genuine activation. Preserve the MRE fallback, existing knowledge and explicit practice flag. Require a slot. The final Spirit Pacts fork is restricted to original ION, rt_magic_spirit_pacts or existing knowledge. Other eligible countries take Storm Callers and Cataclysm Rites. Neither rt_creature_spirit_beast_access nor a provincial vote satisfies this test. Never infer membership from occupied land. The two Spirit Pacts project names should read “Pacts of the Spirit Orders” here and “Pacts with Riding Beasts” on the animal page.
+- **Void.** Preserve [the existing predicate](../common/scripted_triggers/rt_land_doctrine_triggers.txt). Resistance or its completed focus rules out Swarm even with a stale visibility flag. Otherwise require embrace, explicit visibility or prior knowledge. Delay the VOI AI’s root decision until Embrace or Resist. Resistance may qualify for the [two hybrid studies](<990 Armies and Husbandry.md>) independently. Never preselect Swarm for an unresolved start.
+
+At a free slot score eligible roots at 1, add 4 for each matching table preference and 8 for an active funded expedition, last-port defense or a resolved embraced host on the associated row. Break ties in table order, with Grand Army as the fallback when nothing matches. For a successor with only unit-specific effects and no fielded recipient, prefer another legal exit or wait until a recipient is trainable. Operations prefer Prepared for static defense, Mobile for mounted armies, Fire for supplied artillery and Levy otherwise. Preserve existing national magic preferences separately. Recheck at each free slot and keep a valid order in progress.
+
+## Which battalions actually receive the bonus?
+
+[The recipient sheet](<technology-990/990 method recipients.csv>) checks sixteen scopes in a 70-unit sample. This includes the four directly deployed types, retained research unlocks and authored regional unit unlocks, with duplicate IDs counted once. It excludes legacy-only imported units and the two imported command upgrades. Category membership is a source comparison. It cannot prove the engine applied a modifier.
+
+Use the listed additions **only in the named project effects** through extra, non-overlapping unit scopes. Apply the same additions to the city projects where they use those categories. Redirect new-game IDs under the [personnel proposal](<990 Armies and Husbandry.md>). Do not globally add tags to units. Every existing category member keeps one grant. Preserve unlisted members outside the sample. In particular:
+
+- Only the Bramble Crawler in the sample has category_all_armor. Add the three listed line constructs. The tank and vehicle-infantry categories have zero members here. Extend Spearhead to combat constructs and crawlers, and the two vehicle-infantry bonuses to the five listed armoured infantry types. The movement bonuses grant no Hextech production.
+- Extend light infantry benefits to ordinary imported foot and militia units. Heavy foot stays out of that subset. Extend the two support scopes to the nineteen omitted support types each. Include recon and headquarters recon in the scouting bonus. Include the two fireteam types for artillery effects and the line type alone for line artillery effects.
+- Retain fuel savings as fuel savings. An army operating only animals sees zero fuel benefit. No free rider stock or machine substitutions.
+
+## Existing campaigns and verification
+
+Fresh starts suppress all five imported roots. Keep a save with one imported command on that command’s original 84-record graph and bar a second principal method or operational pair. Permit independent Guard and Arcane work if eligible. Preserve its radio equipment, forward firebase and command robot upgrades with the original conditions. In a save containing both principal systems preserve earned effects, allow existing paid queues to finish and close further imported choices. Never confiscate stores or grant another command on conversion. The six communication studies from communication_engineering through _5 should apply their existing elite AI multiplier to rt_elite_army or the legacy elite_army once. They are the only references to these command IDs found in the retained ordinary, owner, child and school rows.
+
+1. With two free slots, try two roots, two fork siblings and two operations pairs on the same day. Save before completion. Compare both clients for one charge and one outcome per conflict. Check an Arcane and military order running together.
+2. Run the three examples above. Compare a basic foot unit, militia, machine, mounted company and specialist before and after each relevant project. Check no doubled effect on a crawler or Ixtali engineer.
+3. Give a released province the host’s old capital. Compare both Spirit permissions, the guide treaty and researched knowledge. Each must follow its own owner. Repeat VOI on both routes and with conflicting historical flags.
+4. Load an imported command save with the radio order active. Compare inventory and reinforcement demand before and after completion. Test one new save with the same science levels and confirm the order cannot be started.
+
+Static enumeration verified reciprocal exclusions, links to defined successors, absence of cycles on enumerated paths, route costs and coverage of all 162 records. It did not evaluate game triggers, rendering, research duration or multiplayer execution.

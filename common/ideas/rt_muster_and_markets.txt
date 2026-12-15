@@ -1,0 +1,74 @@
+ideas = {
+	mobilization_laws = {
+		law = yes
+		use_list_view = no
+		rt_hearth_muster = {
+			picture = citizen_militia_1
+			visible = { always = yes }
+			available = { OR = { has_idea = volunteer_only has_idea = limited_conscription has_idea = rt_hearth_muster has_idea = rt_paid_host } has_idea = rt_service_term_season }
+			cost = 150
+			removal_cost = -1
+			cancel_if_invalid = no
+			modifier = { conscription = 0.02 training_time_factor = 0.03 }
+			ai_will_do = { factor = 0 }
+		}
+		rt_paid_host = {
+			picture = rt_badge_banner
+			visible = { always = yes }
+			available = { OR = { has_idea = volunteer_only has_idea = limited_conscription has_idea = rt_hearth_muster has_idea = rt_paid_host } has_idea = rt_service_term_career }
+			cost = 150
+			removal_cost = -1
+			cancel_if_invalid = no
+			modifier = { conscription = 0.025 army_org_factor = 0.02 consumer_goods_expected_value = 0.04 }
+			ai_will_do = { factor = 0 }
+		}
+	}
+	economy = {
+		law = yes
+		use_list_view = no
+		rt_granaries = {
+			picture = rt_badge_harvest
+			visible = { OR = { has_idea = civilian_economy has_idea = low_economic_mobilisation has_idea = partial_economic_mobilisation has_idea = rt_granaries has_idea = rt_contracts } }
+			available = { OR = { has_idea = civilian_economy has_idea = low_economic_mobilisation has_idea = partial_economic_mobilisation has_idea = rt_granaries has_idea = rt_contracts } has_idea = rt_supply_depots }
+			cost = 150
+			removal_cost = -1
+			cancel_if_invalid = no
+			modifier = { consumer_goods_expected_value = 0.32 production_speed_industrial_complex_factor = -0.15 production_speed_arms_factory_factor = -0.2 supply_consumption_factor = -0.035 fuel_gain_factor = -0.25 }
+			ai_will_do = { factor = 0 }
+		}
+		rt_contracts = {
+			picture = rt_badge_works
+			visible = { OR = { has_idea = civilian_economy has_idea = low_economic_mobilisation has_idea = partial_economic_mobilisation has_idea = rt_granaries has_idea = rt_contracts } }
+			available = { OR = { has_idea = civilian_economy has_idea = low_economic_mobilisation has_idea = partial_economic_mobilisation has_idea = rt_granaries has_idea = rt_contracts } has_idea = rt_labour_guild_charters }
+			cost = 150
+			removal_cost = -1
+			cancel_if_invalid = no
+			modifier = { consumer_goods_expected_value = 0.32 production_speed_industrial_complex_factor = -0.25 production_speed_arms_factory_factor = -0.15 industrial_capacity_factory = 0.04 fuel_gain_factor = -0.25 }
+			ai_will_do = { factor = 0 }
+		}
+	}
+	trade_laws = {
+		law = yes
+		use_list_view = no
+		rt_licensed_caravans = {
+			picture = rt_badge_ingots
+			visible = { rt_use_generic_trade_laws = yes }
+			available = { rt_use_generic_trade_laws = yes rt_contact_reform_permitted = yes NOT = { has_idea = rt_contact_closed } }
+			cost = 150
+			removal_cost = -1
+			cancel_if_invalid = no
+			modifier = { min_export = 0.35 industrial_capacity_factory = 0.075 industrial_capacity_dockyard = 0.05 production_speed_buildings_factor = 0.06 research_speed_factor = 0.025 civilian_intel_to_others = 15 }
+			ai_will_do = { factor = 0 }
+		}
+		rt_scholars = {
+			picture = generic_research_bonus
+			visible = { rt_use_generic_trade_laws = yes }
+			available = { rt_use_generic_trade_laws = yes rt_contact_reform_permitted = yes has_idea = rt_contact_open }
+			cost = 150
+			removal_cost = -1
+			cancel_if_invalid = no
+			modifier = { min_export = 0.55 industrial_capacity_factory = 0.05 industrial_capacity_dockyard = 0.05 production_speed_buildings_factor = 0.05 research_speed_factor = 0.08 civilian_intel_to_others = 25 }
+			ai_will_do = { factor = 0 }
+		}
+	}
+}

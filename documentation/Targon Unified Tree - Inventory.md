@@ -2,6 +2,8 @@
 
 **Awaiting author approval · 28 November 2026**
 
+> **Status, 8 December 2026:** this document describes the 62/77-ID unified proposal (built once as commit `fd8ba0b`). The live tree is the 55-focus completion of the October hybrid; see [Targon Completion Audit](<Targon Completion Audit.md>) §5 for what was kept, recovered or deferred.
+
 [Visual tree](<Targon Unified Focus Tree.html>) · [Narrative, prologue and crisis rules](<Targon Unified Tree - Narrative.md>)
 
 **77 distinct scripted IDs** across the October tree, November alpha, testing archive, local 21 draft and live tree. Commented focus definitions are included. Alternate versions with the same ID share a row. Chat-only and new proposal IDs are identified in the source column.

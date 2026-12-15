@@ -197,7 +197,8 @@ country_event = {
 
 ### OPENING CHAIN ###
 
-# The Local Council elects a Mayor.
+# The Local Council elects a Mayor. Fired 30 days after startup; until then the Empty Chair
+# leads and No Oversight applies. Each option seats its candidate and clears both.
 country_event = {
 	id = MUD_mudtown.100
 	title = MUD_mudtown.100.t
@@ -209,7 +210,11 @@ country_event = {
 	option = {
 		name = MUD_mudtown.100.a
 		ai_chance = { base = 0 }
+		if = { limit = { NOT = { has_character = MUD_rafael_quintero } } recruit_character = MUD_rafael_quintero }
 		set_politics = { ruling_party = democratic elections_allowed = yes }
+		promote_character = MUD_rafael_quintero
+		retire_character = MUD_empty_chair
+		remove_ideas = MUD_no_oversight
 		add_popularity = { ideology = democratic popularity = 0.10 }
 		set_country_flag = MUD_leans_free
 		country_event = { id = MUD_mudtown.101 days = 1 }
@@ -218,7 +223,11 @@ country_event = {
 	option = {
 		name = MUD_mudtown.100.b
 		ai_chance = { base = 50 }
+		if = { limit = { NOT = { has_character = MUD_esteban_carbajal } } recruit_character = MUD_esteban_carbajal }
 		set_politics = { ruling_party = oligarchy elections_allowed = yes }
+		promote_character = MUD_esteban_carbajal
+		retire_character = MUD_empty_chair
+		remove_ideas = MUD_no_oversight
 		add_popularity = { ideology = oligarchy popularity = 0.25 }
 		set_country_flag = MUD_leans_piltover
 		country_event = { id = MUD_mudtown.101 days = 1 }
@@ -227,7 +236,11 @@ country_event = {
 	option = {
 		name = MUD_mudtown.100.c
 		ai_chance = { base = 50 }
+		if = { limit = { NOT = { has_character = MUD_dario_montoya } } recruit_character = MUD_dario_montoya }
 		set_politics = { ruling_party = neutrality elections_allowed = yes }
+		promote_character = MUD_dario_montoya
+		retire_character = MUD_empty_chair
+		remove_ideas = MUD_no_oversight
 		add_popularity = { ideology = neutrality popularity = 0.35 }
 		set_country_flag = MUD_leans_bilgewater
 		country_event = { id = MUD_mudtown.101 days = 1 }

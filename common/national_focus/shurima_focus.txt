@@ -3862,85 +3862,47 @@ completion_reward = {
 		}
 	}
 
-	# # Rebuild Trade Routes
-	# focus = {
-	# 	id = SHU_rebuild_trade_routes
-	# 	icon = GFX_goal_generic_construct_infrastructure
-	# 	x = 1
-	# 	y = 1
-	# 	relative_position_id = SHU_rebuild_armory
-	# 	cost = 5
+	# Rebuild Trade Routes
+	focus = {
+		id = SHU_rebuild_trade_routes
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 32
+		y = 8
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 
-	# 	ai_will_do = {
-	# 		factor = 1
-	# 	}
+		# Both guilds require Shuriman Guilds. Keep the distant revival check off the connector lines.
+		prerequisite = {
+			focus = SHU_craft_guild
+			focus = SHU_trade_guild
+		}
+		available = { has_completed_focus = SHU_economic_revival }
+		ai_will_do = { factor = 1 }
 
-	# 	prerequisite = {
-	# 		focus = SHU_shuriman_legions
-	# 	}
-	# 	available = {
-	# 		# Add any conditions for the focus to be available here
-	# 	}
-
-	# 	completion_reward = {
-	# 		131 = {
-	# 			add_building_construction = {
-	# 				type = infrastructure
-	# 				level = 1
-	# 				instant_build = yes
-	# 			}
-	# 		}
-	# 		130 = {
-	# 			add_building_construction = {
-	# 				type = infrastructure
-	# 				level = 1
-	# 				instant_build = yes
-	# 			}
-	# 		}
-	# 		132 = {
-	# 			add_building_construction = {
-	# 				type = infrastructure
-	# 				level = 1
-	# 				instant_build = yes
-	# 			}
-	# 		}
-	# 		143 = {
-	# 			add_building_construction = {
-	# 				type = infrastructure
-	# 				level = 1
-	# 				instant_build = yes
-	# 			}
-	# 		}
-	# 		145 = {
-	# 			add_building_construction = {
-	# 				type = infrastructure
-	# 				level = 1
-	# 				instant_build = yes
-	# 			}
-	# 		}
-	# 		147 = {
-	# 			add_building_construction = {
-	# 				type = infrastructure
-	# 				level = 1
-	# 				instant_build = yes
-	# 			}
-	# 		}
-	# 		146 = {
-	# 			add_building_construction = {
-	# 				type = infrastructure
-	# 				level = 1
-	# 				instant_build = yes
-	# 			}
-	# 		}
-	# 		144 = {
-	# 			add_building_construction = {
-	# 				type = infrastructure
-	# 				level = 1
-	# 				instant_build = yes
-	# 			}
-	# 		}
-	# 	}
-	# }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_tech = tools_tech_level_tribal } }
+				set_technology = { tools_tech_level_tribal = 1 popup = no }
+			}
+			every_owned_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					infrastructure < 5
+					OR = {
+						state = 130
+						state = 131
+						state = 132
+						state = 143
+						state = 144
+						state = 145
+						state = 146
+						state = 147
+					}
+				}
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
 
 	# # Its time we start rebuilding our fleets to their former glory!
 	# focus = {

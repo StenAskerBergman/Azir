@@ -1,0 +1,650 @@
+ideas = {
+	standing_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_standing_custom = {
+			picture = rt_badge_standing
+			allowed = { rt_use_generic_standing_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_standing_guest = {
+			picture = generic_constitutional_guarantees
+			allowed = { rt_use_generic_standing_laws = yes }
+			modifier = { stability_factor = 0.015 political_power_gain = -0.02 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { base = 1 modifier = { factor = 0 NOT = { AND = { has_political_power > 400 has_idea = rt_standing_custom } } } }
+		}
+
+		rt_standing_citizen = {
+			picture = rt_badge_scales
+			allowed = { rt_use_generic_standing_laws = yes }
+			available = { has_idea = rt_courts_code }
+			modifier = { compliance_gain = 0.015 political_power_gain = -0.04 }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	jurisdiction_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_jurisdiction_custom = {
+			picture = generic_agrarian_society
+			allowed = { rt_use_generic_jurisdiction_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_jurisdiction_bench = {
+			picture = generic_local_self_management
+			allowed = { rt_use_generic_jurisdiction_laws = yes }
+			modifier = { resistance_target = -0.02 political_power_gain = -0.02 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { base = 1 modifier = { factor = 0 NOT = { AND = { has_political_power > 400 has_idea = rt_jurisdiction_custom } } } }
+		}
+
+		rt_jurisdiction_appeal = {
+			picture = generic_constitutional_guarantees
+			allowed = { rt_use_generic_jurisdiction_laws = yes }
+			modifier = { stability_factor = 0.015 political_power_gain = -0.03 }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	treaty_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_treaty_custom = {
+			picture = generic_flexible_foreign_policy
+			allowed = { rt_use_generic_treaty_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_treaty_witness = {
+			picture = rt_badge_contracts
+			allowed = { rt_use_generic_treaty_laws = yes }
+			available = { rt_contact_reform_permitted = yes }
+			modifier = { trade_opinion_factor = 0.05 political_power_gain = -0.02 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_treaty_charter = {
+			picture = YUG_federal_defense_council
+			allowed = { rt_use_generic_treaty_laws = yes }
+			available = { rt_contact_reform_permitted = yes }
+			modifier = { compliance_gain = 0.01 political_power_gain = -0.03 }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	foreign_service_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_foreign_service_custom = {
+			picture = generic_manpower_bonus
+			allowed = { rt_use_generic_foreign_service_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_foreign_service_company = {
+			picture = generic_volunteer_expedition_bonus
+			allowed = { rt_use_generic_foreign_service_laws = yes }
+			available = { rt_contact_reform_permitted = yes }
+			modifier = { non_core_manpower = 0.02 planning_speed = -0.02 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_foreign_service_oath = {
+			picture = generic_women_in_the_army
+			allowed = { rt_use_generic_foreign_service_laws = yes }
+			available = { rt_contact_reform_permitted = yes rt_has_common_drill = yes }
+			modifier = { non_core_manpower = 0.03 training_time_factor = 0.03 }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	subject_service_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_subject_custom = {
+			picture = rt_badge_pact
+			allowed = { rt_use_generic_subject_service_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_subject_compact = {
+			picture = rt_badge_compact
+			allowed = { rt_use_generic_subject_service_laws = yes }
+			available = { num_subjects > 0 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { base = 1 modifier = { factor = 0 NOT = { AND = { has_political_power > 400 has_idea = rt_subject_custom } } } }
+		}
+
+		rt_subject_quota = {
+			picture = generic_central_management
+			allowed = { rt_use_generic_subject_service_laws = yes }
+			available = { num_subjects > 0 has_idea = rt_wages_regular }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	mage_service_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_mage_service_custom = {
+			picture = rt_badge_channel
+			allowed = { rt_use_generic_mage_service_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_mage_service_volunteer = {
+			picture = generic_morale_bonus
+			allowed = { rt_use_generic_mage_service_laws = yes }
+			available = { rt_magic_reform_permitted = yes OR = { has_idea = rt_mage_status_equal has_idea = rt_magic_registered_mages has_idea = rt_magic_sanctioned_orders } }
+			modifier = { army_org_factor = 0.01 research_speed_factor = -0.01 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_mage_service_order = {
+			picture = rt_badge_sceptre
+			allowed = { rt_use_generic_mage_service_laws = yes }
+			available = { rt_magic_reform_permitted = yes has_idea = rt_magic_sanctioned_orders }
+			modifier = { planning_speed = 0.04 research_speed_factor = -0.015 }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	service_term_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_service_term_custom = {
+			picture = YUG_local_militias
+			allowed = { rt_use_generic_service_term_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_service_term_season = {
+			picture = generic_agrarian_reform
+			allowed = { rt_use_generic_service_term_laws = yes }
+			modifier = { training_time_factor = -0.04 army_org_factor = -0.01 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { base = 1 modifier = { factor = 0 NOT = { AND = { has_political_power > 400 has_idea = rt_service_term_custom } } } }
+		}
+
+		rt_service_term_career = {
+			picture = generic_infantry_bonus
+			allowed = { rt_use_generic_service_term_laws = yes }
+			available = { OR = { has_idea = rt_wages_regular has_idea = rt_wages_retainer } }
+			modifier = { army_org_factor = 0.02 training_time_factor = 0.05 }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	reserves_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_reserves_custom = {
+			picture = generic_reserve_divisions
+			allowed = { rt_use_generic_reserves_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_reserves_drills = {
+			picture = rt_badge_militia
+			allowed = { rt_use_generic_reserves_laws = yes }
+			modifier = { mobilization_speed = 0.05 industrial_capacity_factory = -0.01 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { base = 1 modifier = { factor = 0 NOT = { AND = { has_political_power > 400 has_idea = rt_reserves_custom } } } }
+		}
+
+		rt_reserves_watch = {
+			picture = generic_fortify_the_borders
+			allowed = { rt_use_generic_reserves_laws = yes }
+			modifier = { dig_in_speed_factor = 0.04 mobilization_speed = -0.03 }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	kit_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_kit_custom = {
+			picture = generic_supply_depot
+			allowed = { rt_use_generic_kit_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_kit_common = {
+			picture = generic_supply_lines
+			allowed = { rt_use_generic_kit_laws = yes }
+			modifier = { supply_consumption_factor = -0.02 training_time_factor = 0.02 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { base = 1 modifier = { factor = 0 NOT = { AND = { has_political_power > 400 has_idea = rt_kit_custom } } } }
+		}
+
+		rt_kit_field = {
+			picture = generic_production_bonus
+			allowed = { rt_use_generic_kit_laws = yes }
+			modifier = { attrition = -0.02 industrial_capacity_factory = -0.01 }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	arcane_teaching_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_arcane_teaching_custom = {
+			picture = generic_research_bonus
+			allowed = { rt_use_generic_arcane_teaching_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_arcane_teaching_guild = {
+			picture = generic_license_production
+			allowed = { rt_use_generic_arcane_teaching_laws = yes }
+			available = { rt_magic_reform_permitted = yes }
+			modifier = { research_speed_factor = 0.01 political_power_gain = -0.02 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { base = 1 modifier = { factor = 0 NOT = { AND = { has_political_power > 400 has_idea = rt_arcane_teaching_custom } } } }
+		}
+
+		rt_arcane_teaching_school = {
+			picture = growing_mage_support
+			allowed = { rt_use_generic_arcane_teaching_laws = yes }
+			available = { rt_magic_reform_permitted = yes has_idea = rt_mage_status_equal }
+			modifier = { research_speed_factor = 0.02 stability_factor = -0.01 }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	wild_magic_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_wild_magic_custom = {
+			picture = generic_agrarian_reform
+			allowed = { rt_use_generic_wild_magic_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_wild_magic_survey = {
+			picture = generic_build_infrastructure
+			allowed = { rt_use_generic_wild_magic_laws = yes }
+			available = { rt_magic_reform_permitted = yes }
+			modifier = { production_speed_infrastructure_factor = 0.04 political_power_gain = -0.025 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_wild_magic_groves = {
+			picture = rt_badge_grove
+			allowed = { rt_use_generic_wild_magic_laws = yes }
+			available = { rt_magic_reform_permitted = yes NOT = { has_country_flag = rt_grove_breached } }
+			modifier = { stability_factor = 0.015 production_speed_infrastructure_factor = -0.04 }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	artifact_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_artifact_custom = {
+			picture = generic_king_handled
+			allowed = { rt_use_generic_artifact_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_artifact_vault = {
+			picture = generic_fortify_the_borders
+			allowed = { rt_use_generic_artifact_laws = yes }
+			modifier = { stability_factor = 0.01 research_speed_factor = -0.01 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_artifact_study = {
+			picture = rt_badge_petition
+			allowed = { rt_use_generic_artifact_laws = yes }
+			available = { rt_magic_reform_permitted = yes }
+			modifier = { research_speed_factor = 0.015 political_power_gain = -0.03 }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	forbidden_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_forbidden_custom = {
+			picture = mageseekersLoom
+			allowed = { rt_use_generic_forbidden_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_forbidden_code = {
+			picture = generic_constitutional_guarantees
+			allowed = { rt_use_generic_forbidden_laws = yes }
+			available = { rt_magic_reform_permitted = yes }
+			modifier = { stability_factor = 0.01 political_power_gain = -0.015 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_forbidden_review = {
+			picture = generic_research_bonus
+			allowed = { rt_use_generic_forbidden_laws = yes }
+			available = { rt_magic_reform_permitted = yes has_idea = rt_courts_mediation }
+			modifier = { research_speed_factor = 0.01 political_power_gain = -0.02 }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	spiritual_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_spiritual_custom = {
+			picture = YUG_orthodox_church_support
+			allowed = { rt_use_generic_spiritual_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_spiritual_voice = {
+			picture = generic_political_support
+			allowed = { rt_use_generic_spiritual_laws = yes }
+			modifier = { stability_factor = 0.015 political_power_gain = -0.03 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_spiritual_walkers = {
+			picture = SOV_church_and_mosque
+			allowed = { rt_use_generic_spiritual_laws = yes }
+			available = { OR = { original_tag = URS original_tag = WIN } NOT = { has_country_flag = URS_shrines_closed } }
+			modifier = { war_support_factor = 0.02 planning_speed = -0.02 }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	sacred_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_sacred_custom = {
+			picture = generic_wall_line
+			allowed = { rt_use_generic_sacred_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_sacred_wards = {
+			picture = generic_fortify_the_borders
+			allowed = { rt_use_generic_sacred_laws = yes }
+			modifier = { stability_factor = 0.01 production_speed_buildings_factor = -0.01 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { base = 1 modifier = { factor = 0 NOT = { AND = { has_political_power > 400 has_idea = rt_sacred_custom } } } }
+		}
+
+		rt_sacred_pilgrim = {
+			picture = generic_build_infrastructure
+			allowed = { rt_use_generic_sacred_laws = yes }
+			available = { rt_contact_reform_permitted = yes NOT = { has_country_flag = URS_shrines_closed } }
+			modifier = { trade_opinion_factor = 0.06 political_power_gain = -0.02 }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	burial_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_burial_custom = {
+			picture = generic_agrarian_society
+			allowed = { rt_use_generic_burial_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_burial_return = {
+			picture = generic_morale_bonus
+			allowed = { rt_use_generic_burial_laws = yes }
+			modifier = { war_support_factor = 0.015 supply_consumption_factor = 0.01 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { base = 1 modifier = { factor = 0 NOT = { AND = { has_political_power > 400 has_idea = rt_burial_custom } } } }
+		}
+
+		rt_burial_record = {
+			picture = generic_intel_bonus
+			allowed = { rt_use_generic_burial_laws = yes }
+			modifier = { stability_factor = 0.01 political_power_gain = -0.02 }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	shrine_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_shrine_custom = {
+			picture = MEX_church_power_5
+			allowed = { rt_use_generic_shrine_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_shrine_open = {
+			picture = YUG_orthodox_church_support
+			allowed = { rt_use_generic_shrine_laws = yes }
+			available = { NOT = { has_country_flag = URS_shrines_closed } }
+			modifier = { stability_factor = 0.01 political_power_gain = -0.02 }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_shrine_keepers = {
+			picture = generic_king_handled
+			allowed = { rt_use_generic_shrine_laws = yes }
+			available = { NOT = { has_country_flag = URS_shrines_closed } }
+			modifier = { political_power_gain = 0.025 trade_opinion_factor = -0.05 }
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+}

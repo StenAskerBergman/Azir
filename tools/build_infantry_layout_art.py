@@ -1,4 +1,4 @@
-"""Prepare Infantry folder tier backgrounds and subdued accent overlays.
+"""Prepare Infantry folder tier backgrounds and bright accent overlays.
 
 Run with: python -B tools/build_infantry_layout_art.py
 The wide original armory artwork is cropped to the Basic panel. The Unique
@@ -21,12 +21,13 @@ OUT = ROOT / "gfx/interface/techtree"
 PANEL = (835, 1240)
 BASIC_BACKGROUND = (1295, PANEL[1])
 ACCENTS = {
-    "basic": (178, 133, 54),
-    "intermediate": (65, 138, 82),
-    "advanced": (57, 116, 179),
-    "sophisticated": (165, 88, 65),
-    "unique": (130, 77, 171),
+    "basic": ((178, 133, 54), (255, 158, 47)),
+    "intermediate": ((65, 138, 82), (102, 255, 83)),
+    "advanced": ((57, 116, 179), (60, 222, 255)),
+    "sophisticated": ((165, 88, 65), (255, 106, 73)),
+    "unique": ((130, 77, 171), (184, 110, 255)),
 }
+HEADER_COLOR = (255, 191, 96)  # Matches owb_levels_32.
 
 
 def fit_panel(source: Path, target: Path, crop_left: bool = False, brightness: float = 1.0,
@@ -48,19 +49,21 @@ def fit_panel(source: Path, target: Path, crop_left: bool = False, brightness: f
     image.save(target, quality=95)
 
 
-def accent(slug: str, color: tuple[int, int, int], size: tuple[int, int]) -> Path:
+def accent(slug: str, tint: tuple[int, int, int], edge: tuple[int, int, int],
+           size: tuple[int, int]) -> Path:
     width, height = size
     body_alpha = 18
-    image = Image.new("RGBA", size, (*color, body_alpha))
+    image = Image.new("RGBA", size, (*tint, body_alpha))
     draw = ImageDraw.Draw(image)
-    # Keep the wallpaper clear and put most of the color in a beveled frame.
     for y in range(0, 82):
         alpha = body_alpha + round(24 * (1 - y / 82))
-        draw.line((0, y, width - 1, y), fill=(*color, alpha))
-    bevel_opacity = (42, 105, 206, 245, 245, 181, 100, 54, 29)
-    for inset, opacity in enumerate(bevel_opacity):
+        draw.line((0, y, width - 1, y), fill=(*tint, alpha))
+    # Back the opaque highlight with a dark edge so it also reads over bright skies.
+    shadow = (10, 12, 16, 220)
+    frame = (shadow, shadow, (*edge, 255), (*edge, 255), shadow, (*edge, 68), (*edge, 28))
+    for inset, color in enumerate(frame):
         draw.rounded_rectangle((inset, inset, width - 1 - inset, height - 1 - inset),
-                               radius=max(1, 8 - inset), outline=(*color, opacity))
+                               radius=max(1, 8 - inset), outline=color)
     target = INFANTRY / f"tier-accent-{slug}.png"
     image.save(target)
     return target
@@ -82,10 +85,10 @@ def dds(source: Path, target: Path) -> None:
 
 def build_accents() -> None:
     fonts = ["spriteTypes = {"]
-    for slug, color in ACCENTS.items():
-        target = accent(slug, color, (850, 1240) if slug == "unique" else PANEL)
+    red, green, blue = HEADER_COLOR
+    for slug, (tint, edge) in ACCENTS.items():
+        target = accent(slug, tint, edge, (850, 1240) if slug == "unique" else PANEL)
         dds(target, OUT / f"rt_infantry_tier_{slug}_accent.dds")
-        red, green, blue = color
         fonts.extend([
             "    bitmapfont = {",
             f'        name = "rt_infantry_{slug}_header"',
@@ -94,7 +97,9 @@ def build_accents() -> None:
             "    }",
         ])
     fonts.append("}")
-    (ROOT / "interface/rt_infantry_tier_fonts.gfx").write_text("\n".join(fonts) + "\n", encoding="utf-8")
+    (ROOT / "interface/rt_infantry_tier_fonts.gfx").write_text(
+        "\n".join(fonts) + "\n", encoding="utf-8", newline="\n"
+    )
 
 
 def build() -> None:

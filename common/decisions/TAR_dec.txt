@@ -269,7 +269,7 @@ TAR_main_cat = { # Normal decisions
         allowed = { original_tag = TAR }
         visible = {
             tag = TAR
-            has_completed_focus = TAR_prep_for_war
+            TAR_eclipse_council_ready = yes
             TAR_eclipse_cause_recorded = yes
             NOT = { has_country_flag = TAR_remembrance_underway }
             NOT = { has_completed_focus = TAR_change_of_hearts }
@@ -288,6 +288,8 @@ TAR_main_cat = { # Normal decisions
             set_country_flag = TAR_eclipse_council_open
             country_event = { id = TAR_eclipse.1 }
         }
+        # UNFINISHED AI BEHAVIOUR (D13, temporary): an AI Targon never convenes the council,
+        # and TAR_eclipse.1 gives every war option ai_chance 0. Revisit after the AI playtest.
         ai_will_do = { factor = 0 }
     }
 
@@ -521,7 +523,7 @@ TAR_main_cat = { # Normal decisions
  	# Decisions to influence the balance of power between Solari and Lunari
 
     TAR_activate_rakkor_tenacity = {
-        icon = GFX_decision_rakkor_tenacity
+        icon = generic_military
         visible = { OR = { has_completed_focus = TAR_path_of_mending has_completed_focus = TAR_strengthen_the_solari has_completed_focus = TAR_strengthen_the_lunari } }
         allowed = {
 			original_tag = TAR
@@ -537,9 +539,12 @@ TAR_main_cat = { # Normal decisions
 
 
     TAR_activate_celestial_pilgrimage = {
-        icon = GFX_decision_celestial_pilgrimage
+        icon = generic_civil_support
         visible = {
-            has_completed_focus = TAR_balance_restored
+            OR = {
+                has_completed_focus = TAR_balance_restored
+                has_completed_focus = TAR_integrate_opposition
+            }
         }
         allowed = {
 			original_tag = TAR

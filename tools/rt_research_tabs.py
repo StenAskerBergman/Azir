@@ -13,7 +13,7 @@ FRAME_SIZE = (91, 61)
 SHEET_SIZE = (182, 61)
 ROW_Y = 0
 TAB_HEIGHT = 78
-PAGE_Y = 95
+PAGE_Y = 60  # strip y=7 + 54 visible pixels, with one pixel of overlap
 PAGE_BOTTOM = 24  # The top offset already reduces the remaining viewport height.
 CUSTOM_TABS = [
     'rt_land_doctrine_folder', 'rt_arcane_magic_folder',
@@ -39,6 +39,10 @@ def normalize_layout(data: str) -> str:
     positions = {f'{folder}_tab': tab_position(i, False)
                  for i, group in enumerate(ORIGINAL_COLUMNS) for folder in group}
     positions.update({f'{folder}_tab': tab_position(i) for i, folder in enumerate(CUSTOM_TABS)})
+    campaign = 'name = "fallout_infantry_folder_tab"' in data
+    if campaign:
+        # OWB owns the foreground strip. Its access button is column 13.
+        positions["fallout_tech_level_folder_tab"] = tab_position(12, False)
     buttons = re.compile(r'(?ms)^\t\t\tbuttonType = \{\n.*?^\t\t\t\}')
     def button(match):
         text = match[0]
@@ -49,10 +53,10 @@ def normalize_layout(data: str) -> str:
         return text
     data = buttons.sub(button, data)
     panel = re.compile(r'(?m)^(\s*name = "(?:\w+folder|mtgnavalsupportfolder)"\n\s*)'
-                       r'position = \{ x=0 y=(?:47|82|95|144) \}'
+                       r'position = \{ x=0 y=(?:47|60|82|95|144) \}'
                        r'(\n\s*size = \{ width = 100%% height = 100%% \}\n\s*)'
                        r'margin = \{ top = 13 left = (0|13) bottom = (?:24|59|121) right = 25 ?\}')
-    data, count = panel.subn(r'\g<1>position = { x=0 y=95 }\g<2>margin = { top = 13 left = \g<3> bottom = 24 right = 25 }', data)
+    data, count = panel.subn(r'\g<1>position = { x=0 y=%d }\g<2>margin = { top = 13 left = \g<3> bottom = 24 right = 25 }' % PAGE_Y, data)
     assert count >= 12, f'Expected research panels, found {count}'
     data, count = re.subn(r'(name = "folder_tabs"\n\s*position = \{ x=0 y=7 \}\n\s*)'
                          r'size = \{ width = 100%% height = (?:30|65|78|127) \}',
@@ -62,6 +66,8 @@ def normalize_layout(data: str) -> str:
                        r'(?:\n\s*horizontalScrollbar = "bottom_horizontal_slider")?')
     data, count = strip.subn(r'\1\n\t\t\thorizontalScrollbar = "bottom_horizontal_slider"', data)
     assert count == 1, 'Expected tab-strip scrollbar'
+    if campaign:
+        return data  # The campaign builder positions its five tutorial glows.
     for folder, x in [('infantry',22), ('engineering',659), ('industry',750)]:
         pattern = rf'(name = "highlight_{folder}_folder"\n\s*spriteType = "[^"]+"\n\s*)position = \{{[^}}]*\}}'
         data = re.sub(pattern, rf'\g<1>position = {{ x={x} y={-5 if folder=="infantry" else 0} }}', data)

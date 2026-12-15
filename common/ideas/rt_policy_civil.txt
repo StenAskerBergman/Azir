@@ -1,0 +1,394 @@
+ideas = {
+	courts_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_courts_custom = {
+			picture = generic_local_self_management
+			allowed = { rt_use_generic_courts_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_courts_code = {
+			picture = rt_badge_scales
+			allowed = { rt_use_generic_courts_laws = yes }
+			available = {
+				has_stability > 0.35
+			}
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				compliance_gain = 0.01
+				political_power_factor = -0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_courts_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 350 }
+				}
+			}
+		}
+
+		rt_courts_mediation = {
+			picture = rt_badge_compact
+			allowed = { rt_use_generic_courts_laws = yes }
+			available = {
+				has_war = no
+			}
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				stability_factor = 0.03
+				political_power_factor = -0.04
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_courts_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 350 }
+				}
+			}
+		}
+	}
+	sentence_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_sentence_custom = {
+			picture = generic_political_support
+			allowed = { rt_use_generic_sentence_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_sentence_stay = {
+			picture = generic_constitutional_guarantees
+			allowed = { rt_use_generic_sentence_laws = yes }
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				stability_factor = 0.02
+				political_power_factor = -0.02
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_sentence_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 350 }
+				}
+			}
+		}
+
+		rt_sentence_abolition = {
+			picture = generic_pp_unity_bonus
+			allowed = { rt_use_generic_sentence_laws = yes }
+			available = {
+				has_idea = rt_sentence_stay
+			}
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				stability_factor = 0.04
+				political_power_factor = -0.05
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+	mage_status_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_mage_status_custom = {
+			picture = rt_badge_channel
+			allowed = { rt_use_generic_mage_status_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_mage_status_ward = {
+			picture = mageseekersLoom
+			allowed = { rt_use_generic_mage_status_laws = yes }
+			available = {
+				rt_magic_reform_permitted = yes
+			}
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				stability_factor = 0.02
+				research_speed_factor = -0.02
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_mage_status_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 350 }
+				}
+			}
+		}
+
+		rt_mage_status_equal = {
+			picture = generic_constitutional_guarantees
+			allowed = { rt_use_generic_mage_status_laws = yes }
+			available = {
+				rt_magic_reform_permitted = yes
+			}
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				research_speed_factor = 0.03
+				stability_factor = -0.02
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_mage_status_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 350 }
+				}
+			}
+		}
+	}
+	bondage_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_bondage_custom = {
+			picture = rt_badge_contracts
+			allowed = { rt_use_generic_bondage_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_bondage_terms = {
+			picture = rt_badge_bondage
+			allowed = { rt_use_generic_bondage_laws = yes }
+			available = {
+				rt_labour_reform_permitted = yes
+			}
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				compliance_gain = 0.01
+				industrial_capacity_factory = -0.02
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_bondage_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 350 }
+				}
+			}
+		}
+
+		rt_bondage_free = {
+			picture = rt_badge_freedom
+			allowed = { rt_use_generic_bondage_laws = yes }
+			available = {
+				rt_labour_reform_permitted = yes
+			}
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				stability_factor = 0.03
+				political_power_factor = -0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_bondage_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 350 }
+				}
+			}
+		}
+	}
+	substances_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_substances_custom = {
+			picture = generic_goods_red_bonus
+			allowed = { rt_use_generic_substances_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_substances_licence = {
+			picture = generic_research_bonus
+			allowed = { rt_use_generic_substances_laws = yes }
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				army_morale_factor = 0.04
+				consumer_goods_factor = 0.02
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_substances_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 350 }
+				}
+			}
+		}
+
+		rt_substances_ban = {
+			picture = generic_secret_police
+			allowed = { rt_use_generic_substances_laws = yes }
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				stability_factor = 0.02
+				political_power_factor = -0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_substances_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 350 }
+				}
+			}
+		}
+	}
+	rites_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_rites_custom = {
+			picture = rt_badge_offering
+			allowed = { rt_use_generic_rites_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_rites_custodians = {
+			picture = generic_local_self_management
+			allowed = { rt_use_generic_rites_laws = yes }
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				resistance_target = -0.04
+				political_power_factor = -0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_rites_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 350 }
+				}
+			}
+		}
+
+		rt_rites_circles = {
+			picture = generic_research_bonus
+			allowed = { rt_use_generic_rites_laws = yes }
+			available = {
+				rt_magic_reform_permitted = yes
+			}
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				research_speed_factor = 0.02
+				political_power_factor = -0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_rites_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 350 }
+				}
+			}
+		}
+	}
+}

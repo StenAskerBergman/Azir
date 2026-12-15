@@ -1,0 +1,250 @@
+ideas = {
+	magic_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_hybrid_accord = {
+			picture = rt_badge_hybrid
+			allowed = { always = yes }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_hybrid = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_hybrid_witness
+					has_idea = rt_nlaw_hybrid_guides
+				}
+			}
+			available = {
+				rt_law_set_hybrid = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				army_morale_factor = 0.05
+				stability_factor = -0.02
+			}
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_nlaw_purist_vow = {
+			picture = rt_badge_lamp
+			allowed = { always = yes }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_purist = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_purist_lamp
+					has_idea = rt_nlaw_purist_archive
+				}
+			}
+			available = {
+				rt_law_set_purist = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				army_core_defence_factor = 0.05
+				research_speed_factor = -0.02
+			}
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_nlaw_void_tithe = {
+			picture = rt_badge_rift
+			allowed = { always = yes }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_void = yes }
+			available = {
+				rt_law_set_void = yes
+				has_idea = rt_nlaw_void_chorus
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				research_speed_factor = 0.04
+				political_power_factor = -0.05
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_magic_customary }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	mage_status_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_hybrid_witness = {
+			picture = rt_badge_hybrid
+			allowed = { always = yes }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_hybrid = yes }
+			available = {
+				rt_law_set_hybrid = yes
+				has_idea = rt_nlaw_hybrid_accord
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				compliance_gain = 0.02
+				political_power_factor = -0.04
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+	army_supply_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_hybrid_guides = {
+			picture = rt_badge_path
+			allowed = { always = yes }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_hybrid = yes }
+			available = {
+				rt_law_set_hybrid = yes
+				has_idea = rt_nlaw_hybrid_accord
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				out_of_supply_factor = -0.10
+				training_time_factor = 0.04
+			}
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_nlaw_void_brood = {
+			picture = rt_face_VOI_9
+			allowed = { always = yes }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_void = yes }
+			available = {
+				rt_law_set_void = yes
+				has_idea = rt_nlaw_void_chorus
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				supply_consumption_factor = -0.08
+				industrial_capacity_factory = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_supply_local }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	rites_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_purist_lamp = {
+			picture = rt_badge_lamp
+			allowed = { always = yes }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_purist = yes }
+			available = {
+				rt_law_set_purist = yes
+				has_idea = rt_nlaw_purist_vow
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				stability_factor = 0.04
+				planning_speed = -0.04
+			}
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_nlaw_void_chorus = {
+			picture = rt_badge_rift
+			allowed = { always = yes }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_void = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_void_tithe
+					has_idea = rt_nlaw_void_brood
+				}
+			}
+			available = {
+				rt_law_set_void = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				mobilization_speed = 0.12
+				stability_factor = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_rites_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	education_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_purist_archive = {
+			picture = rt_face_ICA_10
+			allowed = { always = yes }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_purist = yes }
+			available = {
+				rt_law_set_purist = yes
+				has_idea = rt_nlaw_purist_vow
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				army_org_factor = 0.05
+				training_time_factor = 0.07
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+}

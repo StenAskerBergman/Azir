@@ -647,6 +647,15 @@ country_event = { # Recognize the Moon
 		}
 		custom_effect_tooltip = tar_unified.33.b.tt
 		set_country_flag = TAR_solari_refused_recognition
+		# After Shadow Uprising, a fresh refusal is a newly broken agreement the council can hear (D14).
+		if = {
+			limit = {
+				has_completed_focus = TAR_shadow_uprising
+				NOT = { has_country_flag = TAR_eclipse_cause_lunari_challenge }
+			}
+			custom_effect_tooltip = TAR_eclipse_cause_lunari_challenge_tt
+			set_country_flag = TAR_eclipse_cause_lunari_challenge
+		}
 	}
 }
 
@@ -779,8 +788,9 @@ country_event = { # Rakkor Mediation
 		set_country_flag = TAR_mediation_refused
 		ai_chance = { factor = 20 }
 	}
-	option = { # Repudiate the corridor and demand war
+	option = { # Repudiate the corridor and demand war (Atreus only: Taric and Soraka's Mending stays peace-only)
 		name = tar_unified.53.c
+		trigger = { has_country_flag = TAR_mandate_rakkor }
 		custom_effect_tooltip = TAR_eclipse_cause_corridor_tt
 		set_country_flag = TAR_mediation_refused
 		set_country_flag = TAR_eclipse_cause_corridor
@@ -827,7 +837,16 @@ country_event = { # Prepare for Eclipse
 			limit = { has_country_flag = TAR_eclipse_cause_corridor }
 			custom_effect_tooltip = TAR_cause_corridor_tt
 		}
-		custom_effect_tooltip = TAR_eclipse_council_qualified_tt
+		if = {
+			limit = {
+				TAR_eclipse_cause_recorded = yes
+				TAR_eclipse_council_ready = yes
+			}
+			custom_effect_tooltip = TAR_eclipse_council_qualified_tt
+		}
+		else = {
+			custom_effect_tooltip = TAR_eclipse_no_cause_yet_tt
+		}
 	}
 }
 

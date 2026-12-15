@@ -2,6 +2,8 @@
 
 Design proposal for author review · 990 Runeterra adaptation
 
+> **Status, 8 December 2026:** this document describes the 62/77-ID unified proposal (built once as commit `fd8ba0b`). The live tree is the 55-focus completion of the October hybrid; see [Targon Completion Audit](<Targon Completion Audit.md>) §5 for what was kept, recovered or deferred.
+
 Leona opens the campaign at the head of a Solari government that relies on Rakkor villages for soldiers, supplies and consent. Lunari families survived persecution and can now make claims of their own. The shared mountain gives all three constituencies something to defend. Rakkor is the wider society. Both a devout Solari veteran and a Lunari sanctuary keeper can answer to the same village council. Celestial office and civil authority are different claims. Leona's relationship with Diana creates room for an invitation and makes a broken promise personal. It gives neither of them a predetermined political program.
 
 The following scenes, targets and numeric effects are proposed campaign design unless identified as existing. A promise names its beneficiary, the required action, its deadline and the consequence of breaking it. The player sees those terms in the event and while the promise is active. Balance of power measures Solari against Lunari influence. Village consent is recorded through specific confirmed pledges and supplies the Rakkor outcome gates.

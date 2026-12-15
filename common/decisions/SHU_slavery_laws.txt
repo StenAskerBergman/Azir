@@ -1,6 +1,6 @@
 SHU_labor_law_category = {
     SHU_pass_child_enslavement_bill = {
-        icon = generic_political_discourse
+        icon = rt_badge_standing
         cost = 50
         days_remove = 45
         fire_only_once = yes
@@ -13,13 +13,14 @@ SHU_labor_law_category = {
         remove_effect = {
             add_ideas = SHU_trade_protected
             add_ideas = SHU_child_protection_law
+            rt_review_freedom = yes
         }
 
         ai_will_do = { factor = 3 }
     }
 
     SHU_pass_slave_rights_act = {
-        icon = generic_political_discourse
+        icon = rt_badge_scales
         cost = 75
         days_remove = 60
         fire_only_once = yes
@@ -32,12 +33,20 @@ SHU_labor_law_category = {
         }
 
         remove_effect = {
+            # Recover evidence from a licence granted before the register was added.
+            if = {
+                limit = { OR = { has_idea = SHU_slaver_licensing_law has_idea = SHU_trade_licensed } }
+                set_country_flag = rt_caravan_ever_licensed
+            }
             remove_ideas = SHU_slaver_licensing_law
             remove_ideas = SHU_captive_register
             remove_ideas = SHU_security_seals
             remove_ideas = SHU_redemption_tariff
             add_ideas = SHU_trade_rights
             add_ideas = SHU_slave_rights_law
+            rt_review_freedom = yes
+            set_country_flag = rt_caravan_review_called
+            country_event = { id = rt_caravan.2 days = 10 }
             if = {
                 limit = { has_country_flag = SHU_witness_petition_answered }
                 country_event = shu_witness.2
@@ -51,7 +60,7 @@ SHU_labor_law_category = {
     }
 
     SHU_pass_slaver_rights_act = {
-        icon = generic_political_discourse
+        icon = rt_badge_bondage
         cost = 65
         days_remove = 60
         fire_only_once = yes
@@ -67,6 +76,9 @@ SHU_labor_law_category = {
         remove_effect = {
             add_ideas = SHU_trade_licensed
             add_ideas = SHU_slaver_licensing_law
+            set_country_flag = rt_caravan_ever_licensed
+            rt_review_freedom = yes
+            country_event = rt_caravan.1
         }
 
         ai_will_do = {
@@ -76,7 +88,7 @@ SHU_labor_law_category = {
     }
 
     SHU_establish_sun_service = {
-        icon = generic_political_discourse
+        icon = rt_badge_sun
         cost = 85
         days_remove = 60
         fire_only_once = yes
@@ -90,13 +102,14 @@ SHU_labor_law_category = {
         remove_effect = {
             add_ideas = SHU_trade_service
             add_ideas = SHU_sun_service_programme
+            rt_review_freedom = yes
         }
 
         ai_will_do = { factor = 3 }
     }
 
     SHU_enforce_emancipation = {
-        icon = generic_political_discourse
+        icon = rt_badge_freedom
         cost = 105
         days_remove = 90
         fire_only_once = yes
@@ -117,8 +130,33 @@ SHU_labor_law_category = {
             add_ideas = limited_exports
             add_ideas = SHU_emancipation_law
             add_timed_idea = { idea = SHU_emancipation_transition days = 120 }
+            rt_review_freedom = yes
         }
 
         ai_will_do = { factor = 3 }
+    }
+}
+
+# The labour category closes at emancipation. Keep the one-time records inquiry
+# available to campaigns which already passed rights before this update.
+SHU_main_cat = {
+    rt_caravan_check_register = {
+        icon = rt_badge_muster
+        cost = 0
+        fire_only_once = yes
+        visible = {
+            original_tag = SHU
+            NOT = { has_country_flag = rt_caravan_review_called }
+            OR = {
+                has_idea = SHU_slave_rights_law
+                has_country_flag = SHU_emancipation_enforced
+            }
+            NOR = { has_idea = SHU_slaver_licensing_law has_idea = SHU_trade_licensed }
+        }
+        complete_effect = {
+            set_country_flag = rt_caravan_review_called
+            country_event = rt_caravan.2
+        }
+        ai_will_do = { factor = 1 }
     }
 }

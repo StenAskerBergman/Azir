@@ -1,0 +1,432 @@
+ideas = {
+	magic_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_magic_customary = {
+			picture = rt_badge_arcana
+			allowed = { rt_use_generic_magic_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_magic_registered_mages = {
+			picture = rt_badge_muster
+			allowed = { rt_use_generic_magic_laws = yes }
+			available = {
+				rt_magic_reform_permitted = yes
+			}
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				stability_factor = 0.02
+				research_speed_factor = -0.01
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_magic_customary
+							has_political_power > 300
+							has_stability < 0.45
+						}
+					}
+				}
+			}
+		}
+
+		rt_magic_sanctioned_orders = {
+			picture = rt_badge_sceptre
+			allowed = { rt_use_generic_magic_laws = yes }
+			available = {
+				rt_magic_reform_permitted = yes
+				OR = {
+					has_government = mages
+					custom_trigger_tooltip = {
+						tooltip = rt_magic_practice_tt
+						has_country_flag = rt_magic_practice_access
+					}
+					AND = {
+						has_idea = rt_magic_registered_mages
+						has_stability > 0.6
+					}
+				}
+			}
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				research_speed_factor = 0.05
+				stability_factor = -0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							OR = { has_idea = rt_magic_registered_mages has_idea = rt_magic_customary }
+							has_political_power > 300
+							has_stability > 0.65
+						}
+					}
+				}
+			}
+		}
+	}
+	faith_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_faith_folk_worship = {
+			picture = rt_badge_offering
+			allowed = { rt_use_generic_faith_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_faith_state_cult = {
+			picture = rt_badge_eclipse
+			allowed = { rt_use_generic_faith_laws = yes }
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				stability_factor = 0.03
+				political_power_factor = 0.03
+				research_speed_factor = -0.02
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_faith_folk_worship
+							has_political_power > 300
+							has_government = theocracy
+						}
+					}
+				}
+			}
+		}
+
+		rt_faith_enforced_orthodoxy = {
+			picture = MEX_church_power_5
+			allowed = { rt_use_generic_faith_laws = yes }
+			available = {
+				has_government = theocracy
+				has_idea = rt_faith_state_cult
+			}
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				stability_factor = 0.05
+				war_support_factor = 0.03
+				drift_defence_factor = 0.10
+				research_speed_factor = -0.05
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+	foreign_contact_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_contact_customary = {
+			picture = rt_badge_caravan
+			allowed = { rt_use_generic_foreign_contact_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_contact_open = {
+			picture = generic_foreign_capital
+			allowed = { rt_use_generic_foreign_contact_laws = yes }
+			available = {
+				rt_contact_reform_permitted = yes
+			}
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				trade_opinion_factor = 0.10
+				research_speed_factor = 0.02
+				drift_defence_factor = -0.10
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_contact_customary
+							has_political_power > 300
+							has_war = no
+						}
+					}
+				}
+			}
+		}
+
+		rt_contact_closed = {
+			picture = generic_fortify_the_borders
+			allowed = { rt_use_generic_foreign_contact_laws = yes }
+			available = {
+				rt_contact_reform_permitted = yes
+				has_war = no
+			}
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				drift_defence_factor = 0.25
+				stability_factor = 0.03
+				trade_opinion_factor = -0.25
+				research_speed_factor = -0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_contact_customary
+							has_political_power > 300
+							has_stability < 0.4
+						}
+					}
+				}
+			}
+		}
+	}
+
+	social_order_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_society_custom = {
+			picture = generic_morale_bonus
+			allowed = { rt_use_generic_social_order_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_society_houses = {
+			picture = rt_badge_crown
+			allowed = { rt_use_generic_social_order_laws = yes }
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				drift_defence_factor = 0.12
+				research_speed_factor = -0.02
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_society_custom
+							has_political_power > 300
+							has_government = royalist
+						}
+					}
+				}
+			}
+		}
+
+		rt_society_service = {
+			picture = generic_manpower_bonus
+			allowed = { rt_use_generic_social_order_laws = yes }
+			available = { has_stability > 0.4 }
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				conscription_factor = 0.05
+				stability_factor = -0.02
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_society_custom
+							has_political_power > 300
+							has_war = yes
+						}
+					}
+				}
+			}
+		}
+	}
+
+	education_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_education_custom = {
+			picture = generic_agrarian_society
+			allowed = { rt_use_generic_education_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_education_schools = {
+			picture = generic_research_bonus
+			allowed = { rt_use_generic_education_laws = yes }
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				research_speed_factor = 0.03
+				consumer_goods_factor = 0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_education_custom
+							has_political_power > 300
+							has_war = no
+						}
+					}
+				}
+			}
+		}
+
+		rt_education_apprentices = {
+			picture = generic_economic_increase
+			allowed = { rt_use_generic_education_laws = yes }
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.05
+				industrial_capacity_factory = -0.02
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_education_custom
+							has_political_power > 300
+							has_war = yes
+						}
+					}
+				}
+			}
+		}
+	}
+
+	public_speech_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_speech_custom = {
+			picture = generic_spy_political
+			allowed = { rt_use_generic_public_speech_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_speech_forums = {
+			picture = generic_democratic_opposition
+			allowed = { rt_use_generic_public_speech_laws = yes }
+			available = { has_war = no }
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				stability_factor = 0.03
+				drift_defence_factor = -0.10
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_speech_custom
+							has_political_power > 300
+							has_stability < 0.5
+						}
+					}
+				}
+			}
+		}
+
+		rt_speech_bulletins = {
+			picture = generic_intel_bonus
+			allowed = { rt_use_generic_public_speech_laws = yes }
+			available = { has_war = yes }
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				war_support_factor = 0.04
+				political_power_factor = -0.04
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_speech_custom
+							has_political_power > 300
+							has_war_support < 0.5
+						}
+					}
+				}
+			}
+		}
+	}
+}

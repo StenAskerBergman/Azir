@@ -1,0 +1,220 @@
+ideas = {
+	magic_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_order_conclave = {
+			picture = rt_badge_arcana
+			allowed = { original_tag = XER }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_order = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_order_exams
+					has_idea = rt_nlaw_order_petitions
+				}
+			}
+			available = {
+				rt_law_set_order = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				research_speed_factor = 0.04
+				stability_factor = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_magic_customary }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	social_order_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_order_exams = {
+			picture = generic_research_bonus
+			allowed = { original_tag = XER }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_order = yes }
+			available = {
+				rt_law_set_order = yes
+				has_idea = rt_nlaw_order_conclave
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				political_power_factor = 0.05
+				consumer_goods_factor = 0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_society_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	bondage_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_order_petitions = {
+			picture = rt_badge_petition
+			allowed = { original_tag = XER }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_order = yes }
+			available = {
+				rt_law_set_order = yes
+				has_idea = rt_nlaw_order_conclave
+				has_country_flag = XER_slavery_abolished
+				rt_labour_reform_permitted = yes
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				compliance_gain = 0.02
+				political_power_factor = -0.04
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_bondage_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	council_authority_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_enclave_standards = {
+			picture = generic_war_preparation
+			allowed = { original_tag = XER }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_enclave = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_enclave_water
+					has_idea = rt_nlaw_enclave_refuge
+				}
+			}
+			available = {
+				rt_law_set_enclave = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				army_morale_factor = 0.06
+				planning_speed = -0.04
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_council_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	courts_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_enclave_water = {
+			picture = rt_face_SHU_9
+			allowed = { original_tag = XER }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_enclave = yes }
+			available = {
+				rt_law_set_enclave = yes
+				has_idea = rt_nlaw_enclave_standards
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				stability_factor = 0.04
+				political_power_factor = -0.04
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_courts_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	land_tenure_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_enclave_refuge = {
+			picture = rt_badge_citadel
+			allowed = { original_tag = XER }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_enclave = yes }
+			available = {
+				rt_law_set_enclave = yes
+				has_idea = rt_nlaw_enclave_standards
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				supply_consumption_factor = -0.05
+				local_resources_factor = -0.04
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_tenure_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+}

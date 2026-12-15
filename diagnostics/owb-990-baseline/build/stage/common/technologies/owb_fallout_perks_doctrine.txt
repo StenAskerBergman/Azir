@@ -1,0 +1,5985 @@
+technologies = {
+	@Col_tactics_start = -1
+	@Col_infantry = 0
+	@Col_special_forces = 2
+	@Col_robot = 4
+	@Col_vehicle = 6
+	@Col_mutant = 8
+	@Col_creature = 10
+	@Col_tactics = 12
+	@Col_tactics2 = 14
+	@Col_tactics3 = 16
+
+	@Row_1 = 0
+	@Row_2 = 2
+	@Row_3 = 4
+	@Row_4 = 6
+	@Row_5 = 8
+	@Row_6 = 10
+	@Row_7 = 12
+
+	@Row_tactics_left_2 = 16
+	@Row_tactics_left_1 = 18
+	@Row_tactics_middle = 20
+	@Row_tactics_right_1 = 22
+	@Row_tactics_right_2 = 24
+
+	#pocket_penalty = -0.2 Works (Reduction of encirlcement penalty
+	#army_leader_start_level = 2 Works
+	#army_intel_to_others = -5.0 Works
+	#army_leader_cost_factor = -0.3 Works
+	#unit_leader_as_advisor_cp_cost_factor = -0.25 No idea if this works
+	#army_advisor_cost_factor = -0.25 Works
+	###UNIT TYPE PERKS
+
+	infantry_perk_tech_1 = {
+
+		allow = {
+			has_army_experience > 24
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		on_research_complete = {
+        	army_experience = -25
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_owb_infantry_design_cost_factor = -0.1
+			unit_heavy_infantry_design_cost_factor = -0.1
+			unit_dog_infantry_design_cost_factor = -0.1
+			unit_owb_fake_intel_unit_design_cost_factor = -0.1
+			unit_gary_unit_design_cost_factor = -0.1
+			unit_ghoul_infantry_design_cost_factor = -0.1
+			unit_police_infantry_design_cost_factor = -0.1
+			unit_owb_militia_design_cost_factor = -0.1
+			experience_gain_owb_infantry_combat_factor = 0.03
+			experience_gain_heavy_infantry_combat_factor = 0.03
+			experience_gain_dog_infantry_combat_factor = 0.03
+			experience_gain_owb_fake_intel_unit_combat_factor = 0.03
+			experience_gain_gary_unit_combat_factor = 0.03
+			experience_gain_ghoul_infantry_combat_factor = 0.03
+			experience_gain_police_infantry_combat_factor = 0.03
+			experience_gain_owb_militia_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = infantry_perk_tech_modifier_tt
+
+		category_leg_infantry = {
+			supply_consumption = -0.03
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_1 y = @Col_infantry }
+		}
+
+		path = {
+			leads_to_tech = infantry_perk_tech_2
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 2
+			modifier = {
+				factor = 20
+				OR = {
+					has_tech = grand_army
+					has_tech = terror_tactics
+				}
+			}
+			modifier = {
+				factor = 0
+				has_country_flag = owb_coring_source_original_tag_TBH
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_long_road }
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_hard_road }
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_alamo_was_right }
+				NOT = { has_country_flag = owb_coring_source_focus_tree_nf_texan_republic }
+			}
+		}
+	}
+
+	infantry_perk_tech_2 = {
+		allow = {
+			has_army_experience > 24
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		on_research_complete = {
+        	army_experience = -25
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_owb_infantry_design_cost_factor = -0.1
+			unit_heavy_infantry_design_cost_factor = -0.1
+			unit_dog_infantry_design_cost_factor = -0.1
+			unit_owb_fake_intel_unit_design_cost_factor = -0.1
+			unit_gary_unit_design_cost_factor = -0.1
+			unit_ghoul_infantry_design_cost_factor = -0.1
+			unit_police_infantry_design_cost_factor = -0.1
+			unit_owb_militia_design_cost_factor = -0.1
+			experience_gain_owb_infantry_combat_factor = 0.03
+			experience_gain_heavy_infantry_combat_factor = 0.03
+			experience_gain_dog_infantry_combat_factor = 0.03
+			experience_gain_owb_fake_intel_unit_combat_factor = 0.03
+			experience_gain_gary_unit_combat_factor = 0.03
+			experience_gain_ghoul_infantry_combat_factor = 0.03
+			experience_gain_police_infantry_combat_factor = 0.03
+			experience_gain_owb_militia_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = infantry_perk_tech_modifier_tt
+
+		category_leg_infantry = {
+			supply_consumption = -0.03
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_2 y = @Col_infantry }
+		}
+
+		path = {
+			leads_to_tech = infantry_perk_tech_3
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	infantry_perk_tech_3 = {
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_owb_infantry_design_cost_factor = -0.1
+			unit_heavy_infantry_design_cost_factor = -0.1
+			unit_dog_infantry_design_cost_factor = -0.1
+			unit_owb_fake_intel_unit_design_cost_factor = -0.1
+			unit_gary_unit_design_cost_factor = -0.1
+			unit_ghoul_infantry_design_cost_factor = -0.1
+			unit_police_infantry_design_cost_factor = -0.1
+			unit_owb_militia_design_cost_factor = -0.1
+			experience_gain_owb_infantry_combat_factor = 0.03
+			experience_gain_heavy_infantry_combat_factor = 0.03
+			experience_gain_dog_infantry_combat_factor = 0.03
+			experience_gain_owb_fake_intel_unit_combat_factor = 0.03
+			experience_gain_gary_unit_combat_factor = 0.03
+			experience_gain_ghoul_infantry_combat_factor = 0.03
+			experience_gain_police_infantry_combat_factor = 0.03
+			experience_gain_owb_militia_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = infantry_perk_tech_modifier_tt
+
+		category_leg_infantry = {
+			max_organisation = 2
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_3 y = @Col_infantry }
+		}
+
+		path = {
+			leads_to_tech = infantry_perk_tech_4
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	infantry_perk_tech_4 = {
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_owb_infantry_design_cost_factor = -0.1
+			unit_heavy_infantry_design_cost_factor = -0.1
+			unit_dog_infantry_design_cost_factor = -0.1
+			unit_owb_fake_intel_unit_design_cost_factor = -0.1
+			unit_gary_unit_design_cost_factor = -0.1
+			unit_ghoul_infantry_design_cost_factor = -0.1
+			unit_police_infantry_design_cost_factor = -0.1
+			unit_owb_militia_design_cost_factor = -0.1
+			experience_gain_owb_infantry_combat_factor = 0.03
+			experience_gain_heavy_infantry_combat_factor = 0.03
+			experience_gain_dog_infantry_combat_factor = 0.03
+			experience_gain_owb_fake_intel_unit_combat_factor = 0.03
+			experience_gain_gary_unit_combat_factor = 0.03
+			experience_gain_ghoul_infantry_combat_factor = 0.03
+			experience_gain_police_infantry_combat_factor = 0.03
+			experience_gain_owb_militia_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = infantry_perk_tech_modifier_tt
+
+		category_leg_infantry = {
+			max_organisation = 2
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_4 y = @Col_infantry }
+		}
+
+		path = {
+			leads_to_tech = infantry_perk_tech_5
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	infantry_perk_tech_5 = {
+
+		allow = {
+			has_army_experience > 74
+		}
+		xp_research_type = army
+		xp_unlock_cost = 75
+		on_research_complete = {
+        	army_experience = -75
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_owb_infantry_design_cost_factor = -0.1
+			unit_heavy_infantry_design_cost_factor = -0.1
+			unit_dog_infantry_design_cost_factor = -0.1
+			unit_owb_fake_intel_unit_design_cost_factor = -0.1
+			unit_gary_unit_design_cost_factor = -0.1
+			unit_ghoul_infantry_design_cost_factor = -0.1
+			unit_police_infantry_design_cost_factor = -0.1
+			unit_owb_militia_design_cost_factor = -0.1
+			experience_gain_owb_infantry_combat_factor = 0.03
+			experience_gain_heavy_infantry_combat_factor = 0.03
+			experience_gain_dog_infantry_combat_factor = 0.03
+			experience_gain_owb_fake_intel_unit_combat_factor = 0.03
+			experience_gain_gary_unit_combat_factor = 0.03
+			experience_gain_ghoul_infantry_combat_factor = 0.03
+			experience_gain_police_infantry_combat_factor = 0.03
+			experience_gain_owb_militia_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = infantry_perk_tech_modifier_tt
+
+		category_leg_infantry = {
+			default_morale = 0.02
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_5 y = @Col_infantry }
+		}
+
+		path = {
+			leads_to_tech = infantry_perk_tech_6
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	infantry_perk_tech_6 = {
+
+		allow = {
+			has_army_experience > 74
+		}
+		xp_research_type = army
+		xp_unlock_cost = 75
+		on_research_complete = {
+        	army_experience = -75
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_owb_infantry_design_cost_factor = -0.1
+			unit_heavy_infantry_design_cost_factor = -0.1
+			unit_dog_infantry_design_cost_factor = -0.1
+			unit_owb_fake_intel_unit_design_cost_factor = -0.1
+			unit_gary_unit_design_cost_factor = -0.1
+			unit_ghoul_infantry_design_cost_factor = -0.1
+			unit_police_infantry_design_cost_factor = -0.1
+			unit_owb_militia_design_cost_factor = -0.1
+			experience_gain_owb_infantry_combat_factor = 0.03
+			experience_gain_heavy_infantry_combat_factor = 0.03
+			experience_gain_dog_infantry_combat_factor = 0.03
+			experience_gain_owb_fake_intel_unit_combat_factor = 0.03
+			experience_gain_gary_unit_combat_factor = 0.03
+			experience_gain_ghoul_infantry_combat_factor = 0.03
+			experience_gain_police_infantry_combat_factor = 0.03
+			experience_gain_owb_militia_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = infantry_perk_tech_modifier_tt
+
+		category_leg_infantry = {
+			default_morale = 0.02
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_6 y = @Col_infantry }
+		}
+
+		path = {
+			leads_to_tech = infantry_perk_tech_7
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	infantry_perk_tech_7 = {
+
+		allow = {
+			has_army_experience > 99
+		}
+		xp_research_type = army
+		xp_unlock_cost = 100
+		on_research_complete = {
+        	army_experience = -100
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_owb_infantry_design_cost_factor = -0.1
+			unit_heavy_infantry_design_cost_factor = -0.1
+			unit_dog_infantry_design_cost_factor = -0.1
+			unit_owb_fake_intel_unit_design_cost_factor = -0.1
+			unit_gary_unit_design_cost_factor = -0.1
+			unit_ghoul_infantry_design_cost_factor = -0.1
+			unit_police_infantry_design_cost_factor = -0.1
+			unit_owb_militia_design_cost_factor = -0.1
+			experience_gain_owb_infantry_combat_factor = 0.03
+			experience_gain_heavy_infantry_combat_factor = 0.03
+			experience_gain_dog_infantry_combat_factor = 0.03
+			experience_gain_owb_fake_intel_unit_combat_factor = 0.03
+			experience_gain_gary_unit_combat_factor = 0.03
+			experience_gain_ghoul_infantry_combat_factor = 0.03
+			experience_gain_police_infantry_combat_factor = 0.03
+			experience_gain_owb_militia_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = infantry_perk_tech_modifier_tt
+
+		category_leg_infantry = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+		}
+
+		#enable_subunits = {
+		#	elite_infantry
+		#}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_7 y = @Col_infantry }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	special_forces_perk_tech_1 = {
+		allow = {
+			has_army_experience > 24
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		on_research_complete = {
+        	army_experience = -25
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_power_armour_design_cost_factor = -0.1
+			unit_power_armour_demolitions_infantry_design_cost_factor = -0.1
+			unit_power_armour_fireteam_infantry_design_cost_factor = -0.1
+			unit_spec_ops_design_cost_factor = -0.1
+			unit_spec_ops_cavalry_design_cost_factor = -0.1
+			unit_ghoul_paratrooper_design_cost_factor = -0.1
+			unit_super_mutant_nightkin_infantry_design_cost_factor = -0.1
+			unit_behemoth_design_cost_factor = -0.1
+			unit_alamo_defenders_design_cost_factor = -0.1
+			unit_paladin_unit_design_cost_factor = -0.1
+			unit_Paladin_fireteam_unit_design_cost_factor = -0.1
+			unit_Paladin_demo_unit_design_cost_factor = -0.1
+			unit_crusader_unit_design_cost_factor = -0.1
+			experience_gain_power_armour_combat_factor = 0.03
+			experience_gain_power_armour_demolitions_infantry_combat_factor = 0.03
+			experience_gain_power_armour_fireteam_infantry_combat_factor = 0.03
+			experience_gain_spec_ops_combat_factor = 0.03
+			experience_gain_spec_ops_cavalry_combat_factor = 0.03
+			experience_gain_ghoul_paratrooper_combat_factor = 0.03
+			experience_gain_super_mutant_nightkin_infantry_combat_factor = 0.03
+			experience_gain_behemoth_combat_factor = 0.03
+			experience_gain_alamo_defenders_combat_factor = 0.03
+			experience_gain_paladin_unit_combat_factor = 0.03
+			experience_gain_Paladin_fireteam_unit_combat_factor = 0.03
+			experience_gain_Paladin_demo_unit_combat_factor = 0.03
+			experience_gain_crusader_unit_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = special_forces_perk_tech_modifier_tt
+
+		category_special_forces = {
+			supply_consumption = -0.03
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_1 y = @Col_special_forces }
+		}
+
+		path = {
+			leads_to_tech = special_forces_perk_tech_2
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 2
+			modifier = {
+				factor = 20
+				has_tech = elite_army
+			}
+			modifier = {
+				factor = 0
+				has_country_flag = owb_coring_source_original_tag_TBH
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_long_road }
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_hard_road }
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_alamo_was_right }
+				NOT = { has_country_flag = owb_coring_source_focus_tree_nf_texan_republic }
+			}
+		}
+	}
+
+	special_forces_perk_tech_2 = {
+		allow = {
+			has_army_experience > 24
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		on_research_complete = {
+        	army_experience = -25
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_power_armour_design_cost_factor = -0.1
+			unit_power_armour_demolitions_infantry_design_cost_factor = -0.1
+			unit_power_armour_fireteam_infantry_design_cost_factor = -0.1
+			unit_spec_ops_design_cost_factor = -0.1
+			unit_spec_ops_cavalry_design_cost_factor = -0.1
+			unit_ghoul_paratrooper_design_cost_factor = -0.1
+			unit_super_mutant_nightkin_infantry_design_cost_factor = -0.1
+			unit_behemoth_design_cost_factor = -0.1
+			unit_alamo_defenders_design_cost_factor = -0.1
+			unit_paladin_unit_design_cost_factor = -0.1
+			unit_Paladin_fireteam_unit_design_cost_factor = -0.1
+			unit_Paladin_demo_unit_design_cost_factor = -0.1
+			unit_crusader_unit_design_cost_factor = -0.1
+			experience_gain_power_armour_combat_factor = 0.03
+			experience_gain_power_armour_demolitions_infantry_combat_factor = 0.03
+			experience_gain_power_armour_fireteam_infantry_combat_factor = 0.03
+			experience_gain_spec_ops_combat_factor = 0.03
+			experience_gain_spec_ops_cavalry_combat_factor = 0.03
+			experience_gain_ghoul_paratrooper_combat_factor = 0.03
+			experience_gain_super_mutant_nightkin_infantry_combat_factor = 0.03
+			experience_gain_behemoth_combat_factor = 0.03
+			experience_gain_alamo_defenders_combat_factor = 0.03
+			experience_gain_paladin_unit_combat_factor = 0.03
+			experience_gain_Paladin_fireteam_unit_combat_factor = 0.03
+			experience_gain_Paladin_demo_unit_combat_factor = 0.03
+			experience_gain_crusader_unit_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = special_forces_perk_tech_modifier_tt
+
+		category_special_forces = {
+			supply_consumption = -0.03
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_2 y = @Col_special_forces }
+		}
+
+		path = {
+			leads_to_tech = special_forces_perk_tech_3
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	special_forces_perk_tech_3 = {
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_power_armour_design_cost_factor = -0.1
+			unit_power_armour_demolitions_infantry_design_cost_factor = -0.1
+			unit_power_armour_fireteam_infantry_design_cost_factor = -0.1
+			unit_spec_ops_design_cost_factor = -0.1
+			unit_spec_ops_cavalry_design_cost_factor = -0.1
+			unit_ghoul_paratrooper_design_cost_factor = -0.1
+			unit_super_mutant_nightkin_infantry_design_cost_factor = -0.1
+			unit_behemoth_design_cost_factor = -0.1
+			unit_alamo_defenders_design_cost_factor = -0.1
+			unit_paladin_unit_design_cost_factor = -0.1
+			unit_Paladin_fireteam_unit_design_cost_factor = -0.1
+			unit_Paladin_demo_unit_design_cost_factor = -0.1
+			unit_crusader_unit_design_cost_factor = -0.1
+			experience_gain_power_armour_combat_factor = 0.03
+			experience_gain_power_armour_demolitions_infantry_combat_factor = 0.03
+			experience_gain_power_armour_fireteam_infantry_combat_factor = 0.03
+			experience_gain_spec_ops_combat_factor = 0.03
+			experience_gain_spec_ops_cavalry_combat_factor = 0.03
+			experience_gain_ghoul_paratrooper_combat_factor = 0.03
+			experience_gain_super_mutant_nightkin_infantry_combat_factor = 0.03
+			experience_gain_behemoth_combat_factor = 0.03
+			experience_gain_alamo_defenders_combat_factor = 0.03
+			experience_gain_paladin_unit_combat_factor = 0.03
+			experience_gain_Paladin_fireteam_unit_combat_factor = 0.03
+			experience_gain_Paladin_demo_unit_combat_factor = 0.03
+			experience_gain_crusader_unit_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = special_forces_perk_tech_modifier_tt
+
+		category_special_forces = {
+			max_organisation = 2
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_3 y = @Col_special_forces }
+		}
+
+		path = {
+			leads_to_tech = special_forces_perk_tech_4
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	special_forces_perk_tech_4 = {
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_power_armour_design_cost_factor = -0.1
+			unit_power_armour_demolitions_infantry_design_cost_factor = -0.1
+			unit_power_armour_fireteam_infantry_design_cost_factor = -0.1
+			unit_spec_ops_design_cost_factor = -0.1
+			unit_spec_ops_cavalry_design_cost_factor = -0.1
+			unit_ghoul_paratrooper_design_cost_factor = -0.1
+			unit_super_mutant_nightkin_infantry_design_cost_factor = -0.1
+			unit_behemoth_design_cost_factor = -0.1
+			unit_alamo_defenders_design_cost_factor = -0.1
+			unit_paladin_unit_design_cost_factor = -0.1
+			unit_Paladin_fireteam_unit_design_cost_factor = -0.1
+			unit_Paladin_demo_unit_design_cost_factor = -0.1
+			unit_crusader_unit_design_cost_factor = -0.1
+			experience_gain_power_armour_combat_factor = 0.03
+			experience_gain_power_armour_demolitions_infantry_combat_factor = 0.03
+			experience_gain_power_armour_fireteam_infantry_combat_factor = 0.03
+			experience_gain_spec_ops_combat_factor = 0.03
+			experience_gain_spec_ops_cavalry_combat_factor = 0.03
+			experience_gain_ghoul_paratrooper_combat_factor = 0.03
+			experience_gain_super_mutant_nightkin_infantry_combat_factor = 0.03
+			experience_gain_behemoth_combat_factor = 0.03
+			experience_gain_alamo_defenders_combat_factor = 0.03
+			experience_gain_paladin_unit_combat_factor = 0.03
+			experience_gain_Paladin_fireteam_unit_combat_factor = 0.03
+			experience_gain_Paladin_demo_unit_combat_factor = 0.03
+			experience_gain_crusader_unit_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = special_forces_perk_tech_modifier_tt
+
+		category_special_forces = {
+			max_organisation = 2
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_4 y = @Col_special_forces }
+		}
+
+		path = {
+			leads_to_tech = special_forces_perk_tech_5
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	special_forces_perk_tech_5 = {
+
+		allow = {
+			has_army_experience > 74
+		}
+		xp_research_type = army
+		xp_unlock_cost = 75
+		on_research_complete = {
+        	army_experience = -75
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_power_armour_design_cost_factor = -0.1
+			unit_power_armour_demolitions_infantry_design_cost_factor = -0.1
+			unit_power_armour_fireteam_infantry_design_cost_factor = -0.1
+			unit_spec_ops_design_cost_factor = -0.1
+			unit_spec_ops_cavalry_design_cost_factor = -0.1
+			unit_ghoul_paratrooper_design_cost_factor = -0.1
+			unit_super_mutant_nightkin_infantry_design_cost_factor = -0.1
+			unit_behemoth_design_cost_factor = -0.1
+			unit_alamo_defenders_design_cost_factor = -0.1
+			unit_paladin_unit_design_cost_factor = -0.1
+			unit_Paladin_fireteam_unit_design_cost_factor = -0.1
+			unit_Paladin_demo_unit_design_cost_factor = -0.1
+			unit_crusader_unit_design_cost_factor = -0.1
+			experience_gain_power_armour_combat_factor = 0.03
+			experience_gain_power_armour_demolitions_infantry_combat_factor = 0.03
+			experience_gain_power_armour_fireteam_infantry_combat_factor = 0.03
+			experience_gain_spec_ops_combat_factor = 0.03
+			experience_gain_spec_ops_cavalry_combat_factor = 0.03
+			experience_gain_ghoul_paratrooper_combat_factor = 0.03
+			experience_gain_super_mutant_nightkin_infantry_combat_factor = 0.03
+			experience_gain_behemoth_combat_factor = 0.03
+			experience_gain_alamo_defenders_combat_factor = 0.03
+			experience_gain_paladin_unit_combat_factor = 0.03
+			experience_gain_Paladin_fireteam_unit_combat_factor = 0.03
+			experience_gain_Paladin_demo_unit_combat_factor = 0.03
+			experience_gain_crusader_unit_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = special_forces_perk_tech_modifier_tt
+
+		category_special_forces = {
+			default_morale = 0.02
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_5 y = @Col_special_forces }
+		}
+
+		path = {
+			leads_to_tech = special_forces_perk_tech_6
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	special_forces_perk_tech_6 = {
+
+		allow = {
+			has_army_experience > 74
+		}
+		xp_research_type = army
+		xp_unlock_cost = 75
+		on_research_complete = {
+        	army_experience = -75
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_power_armour_design_cost_factor = -0.1
+			unit_power_armour_demolitions_infantry_design_cost_factor = -0.1
+			unit_power_armour_fireteam_infantry_design_cost_factor = -0.1
+			unit_spec_ops_design_cost_factor = -0.1
+			unit_spec_ops_cavalry_design_cost_factor = -0.1
+			unit_ghoul_paratrooper_design_cost_factor = -0.1
+			unit_super_mutant_nightkin_infantry_design_cost_factor = -0.1
+			unit_behemoth_design_cost_factor = -0.1
+			unit_alamo_defenders_design_cost_factor = -0.1
+			unit_paladin_unit_design_cost_factor = -0.1
+			unit_Paladin_fireteam_unit_design_cost_factor = -0.1
+			unit_Paladin_demo_unit_design_cost_factor = -0.1
+			unit_crusader_unit_design_cost_factor = -0.1
+			experience_gain_power_armour_combat_factor = 0.03
+			experience_gain_power_armour_demolitions_infantry_combat_factor = 0.03
+			experience_gain_power_armour_fireteam_infantry_combat_factor = 0.03
+			experience_gain_spec_ops_combat_factor = 0.03
+			experience_gain_spec_ops_cavalry_combat_factor = 0.03
+			experience_gain_ghoul_paratrooper_combat_factor = 0.03
+			experience_gain_super_mutant_nightkin_infantry_combat_factor = 0.03
+			experience_gain_behemoth_combat_factor = 0.03
+			experience_gain_alamo_defenders_combat_factor = 0.03
+			experience_gain_paladin_unit_combat_factor = 0.03
+			experience_gain_Paladin_fireteam_unit_combat_factor = 0.03
+			experience_gain_Paladin_demo_unit_combat_factor = 0.03
+			experience_gain_crusader_unit_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = special_forces_perk_tech_modifier_tt
+
+		category_special_forces = {
+			default_morale = 0.02
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_6 y = @Col_special_forces }
+		}
+
+		path = {
+			leads_to_tech = special_forces_perk_tech_7
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	special_forces_perk_tech_7 = {
+
+		allow = {
+			has_army_experience > 99
+		}
+		xp_research_type = army
+		xp_unlock_cost = 100
+		on_research_complete = {
+        	army_experience = -100
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_power_armour_design_cost_factor = -0.1
+			unit_power_armour_demolitions_infantry_design_cost_factor = -0.1
+			unit_power_armour_fireteam_infantry_design_cost_factor = -0.1
+			unit_spec_ops_design_cost_factor = -0.1
+			unit_spec_ops_cavalry_design_cost_factor = -0.1
+			unit_ghoul_paratrooper_design_cost_factor = -0.1
+			unit_super_mutant_nightkin_infantry_design_cost_factor = -0.1
+			unit_behemoth_design_cost_factor = -0.1
+			unit_alamo_defenders_design_cost_factor = -0.1
+			unit_paladin_unit_design_cost_factor = -0.1
+			unit_Paladin_fireteam_unit_design_cost_factor = -0.1
+			unit_Paladin_demo_unit_design_cost_factor = -0.1
+			unit_crusader_unit_design_cost_factor = -0.1
+			experience_gain_power_armour_combat_factor = 0.03
+			experience_gain_power_armour_demolitions_infantry_combat_factor = 0.03
+			experience_gain_power_armour_fireteam_infantry_combat_factor = 0.03
+			experience_gain_spec_ops_combat_factor = 0.03
+			experience_gain_spec_ops_cavalry_combat_factor = 0.03
+			experience_gain_ghoul_paratrooper_combat_factor = 0.03
+			experience_gain_super_mutant_nightkin_infantry_combat_factor = 0.03
+			experience_gain_behemoth_combat_factor = 0.03
+			experience_gain_alamo_defenders_combat_factor = 0.03
+			experience_gain_paladin_unit_combat_factor = 0.03
+			experience_gain_Paladin_fireteam_unit_combat_factor = 0.03
+			experience_gain_Paladin_demo_unit_combat_factor = 0.03
+			experience_gain_crusader_unit_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = special_forces_perk_tech_modifier_tt
+
+		category_special_forces = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+		}
+
+		#enable_subunits = {
+		#	elite_spec_ops
+		#	elite_power_armour
+		#}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_7 y = @Col_special_forces }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	robot_perk_tech_1 = {
+		allow = {
+			has_army_experience > 24
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		on_research_complete = {
+        	army_experience = -25
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_combat_robot_design_cost_factor = -0.1
+			unit_support_robot_design_cost_factor = -0.1
+			unit_security_robot_design_cost_factor = -0.1
+			unit_super_heavy_robot_design_cost_factor = -0.1
+			experience_gain_combat_robot_combat_factor = 0.03
+			experience_gain_support_robot_combat_factor = 0.03
+			experience_gain_security_robot_combat_factor = 0.03
+			experience_gain_super_heavy_robot_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = robot_perk_tech_modifier_tt
+
+		category_front_line_robots = {
+			supply_consumption = -0.03
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_1 y = @Col_robot }
+		}
+
+		path = {
+			leads_to_tech = robot_perk_tech_2
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 40
+				has_tech = automated_warfare
+			}
+			modifier = {
+				factor = 0
+				has_country_flag = owb_coring_source_original_tag_TBH
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_long_road }
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_hard_road }
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_alamo_was_right }
+				NOT = { has_country_flag = owb_coring_source_focus_tree_nf_texan_republic }
+			}
+		}
+	}
+
+	robot_perk_tech_2 = {
+		allow = {
+			has_army_experience > 24
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		on_research_complete = {
+        	army_experience = -25
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_combat_robot_design_cost_factor = -0.1
+			unit_support_robot_design_cost_factor = -0.1
+			unit_security_robot_design_cost_factor = -0.1
+			unit_super_heavy_robot_design_cost_factor = -0.1
+			experience_gain_combat_robot_combat_factor = 0.03
+			experience_gain_support_robot_combat_factor = 0.03
+			experience_gain_security_robot_combat_factor = 0.03
+			experience_gain_super_heavy_robot_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = robot_perk_tech_modifier_tt
+
+		category_front_line_robots = {
+			supply_consumption = -0.03
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_2 y = @Col_robot }
+		}
+
+		path = {
+			leads_to_tech = robot_perk_tech_3
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	robot_perk_tech_3 = {
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_combat_robot_design_cost_factor = -0.1
+			unit_support_robot_design_cost_factor = -0.1
+			unit_security_robot_design_cost_factor = -0.1
+			unit_super_heavy_robot_design_cost_factor = -0.1
+			experience_gain_combat_robot_combat_factor = 0.03
+			experience_gain_support_robot_combat_factor = 0.03
+			experience_gain_security_robot_combat_factor = 0.03
+			experience_gain_super_heavy_robot_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = robot_perk_tech_modifier_tt
+
+		category_front_line_robots = {
+			max_organisation = 2
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_3 y = @Col_robot }
+		}
+
+		path = {
+			leads_to_tech = robot_perk_tech_4
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	robot_perk_tech_4 = {
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_combat_robot_design_cost_factor = -0.1
+			unit_support_robot_design_cost_factor = -0.1
+			unit_security_robot_design_cost_factor = -0.1
+			unit_super_heavy_robot_design_cost_factor = -0.1
+			experience_gain_combat_robot_combat_factor = 0.03
+			experience_gain_support_robot_combat_factor = 0.03
+			experience_gain_security_robot_combat_factor = 0.03
+			experience_gain_super_heavy_robot_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = robot_perk_tech_modifier_tt
+
+		category_front_line_robots = {
+			max_organisation = 2
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_4 y = @Col_robot }
+		}
+
+		path = {
+			leads_to_tech = robot_perk_tech_5
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	robot_perk_tech_5 = {
+
+		allow = {
+			has_army_experience > 74
+		}
+		xp_research_type = army
+		xp_unlock_cost = 75
+		on_research_complete = {
+        	army_experience = -75
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_combat_robot_design_cost_factor = -0.1
+			unit_support_robot_design_cost_factor = -0.1
+			unit_security_robot_design_cost_factor = -0.1
+			unit_super_heavy_robot_design_cost_factor = -0.1
+			experience_gain_combat_robot_combat_factor = 0.03
+			experience_gain_support_robot_combat_factor = 0.03
+			experience_gain_security_robot_combat_factor = 0.03
+			experience_gain_super_heavy_robot_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = robot_perk_tech_modifier_tt
+
+		category_front_line_robots = {
+			default_morale = 0.02
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_5 y = @Col_robot }
+		}
+
+		path = {
+			leads_to_tech = robot_perk_tech_6
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	robot_perk_tech_6 = {
+
+		allow = {
+			has_army_experience > 74
+		}
+		xp_research_type = army
+		xp_unlock_cost = 75
+		on_research_complete = {
+        	army_experience = -75
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_combat_robot_design_cost_factor = -0.1
+			unit_support_robot_design_cost_factor = -0.1
+			unit_security_robot_design_cost_factor = -0.1
+			unit_super_heavy_robot_design_cost_factor = -0.1
+			experience_gain_combat_robot_combat_factor = 0.03
+			experience_gain_support_robot_combat_factor = 0.03
+			experience_gain_security_robot_combat_factor = 0.03
+			experience_gain_super_heavy_robot_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = robot_perk_tech_modifier_tt
+
+		category_front_line_robots = {
+			default_morale = 0.02
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_6 y = @Col_robot }
+		}
+
+		path = {
+			leads_to_tech = robot_perk_tech_7
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	robot_perk_tech_7 = {
+
+		allow = {
+			has_army_experience > 99
+		}
+		xp_research_type = army
+		xp_unlock_cost = 100
+		on_research_complete = {
+        	army_experience = -100
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_combat_robot_design_cost_factor = -0.1
+			unit_support_robot_design_cost_factor = -0.1
+			unit_security_robot_design_cost_factor = -0.1
+			unit_super_heavy_robot_design_cost_factor = -0.1
+			experience_gain_combat_robot_combat_factor = 0.03
+			experience_gain_support_robot_combat_factor = 0.03
+			experience_gain_security_robot_combat_factor = 0.03
+			experience_gain_super_heavy_robot_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = robot_perk_tech_modifier_tt
+
+		category_front_line_robots = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+		}
+
+		#enable_subunits = {
+		#	elite_robot
+		#}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_7 y = @Col_robot }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	vehicle_perk_tech_1 = {
+		allow = {
+			has_army_experience > 24
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		on_research_complete = {
+        	army_experience = -25
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_owb_motorized_design_cost_factor = -0.1
+			unit_motorized_heavy_infantry_design_cost_factor = -0.1
+			unit_motorized_fireteam_design_cost_factor = -0.1
+			unit_motorized_demoteam_design_cost_factor = -0.1
+			unit_cybernetic_warform_design_cost_factor = -0.1
+			unit_tank_design_cost_factor = -0.1
+			unit_chariot_unit_design_cost_factor = -0.1
+			experience_gain_owb_motorized_combat_factor = 0.03
+			experience_gain_motorized_heavy_infantry_combat_factor = 0.03
+			experience_gain_motorized_fireteam_combat_factor = 0.03
+			experience_gain_motorized_demoteam_combat_factor = 0.03
+			experience_gain_cybernetic_warform_combat_factor = 0.03
+			experience_gain_tank_combat_factor = 0.03
+			experience_gain_chariot_unit_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = vehicle_perk_tech_modifier_tt
+
+		category_vehicles = {
+			supply_consumption = -0.03
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_1 y = @Col_vehicle }
+		}
+
+		path = {
+			leads_to_tech = vehicle_perk_tech_2
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 20
+				has_tech = mechanized_offensive_doctrine
+			}
+			modifier = {
+				factor = 0
+				has_country_flag = owb_coring_source_original_tag_TBH
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_long_road }
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_hard_road }
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_alamo_was_right }
+				NOT = { has_country_flag = owb_coring_source_focus_tree_nf_texan_republic }
+			}
+		}
+	}
+
+	vehicle_perk_tech_2 = {
+		allow = {
+			has_army_experience > 24
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		on_research_complete = {
+        	army_experience = -25
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_owb_motorized_design_cost_factor = -0.1
+			unit_motorized_heavy_infantry_design_cost_factor = -0.1
+			unit_motorized_fireteam_design_cost_factor = -0.1
+			unit_motorized_demoteam_design_cost_factor = -0.1
+			unit_cybernetic_warform_design_cost_factor = -0.1
+			unit_tank_design_cost_factor = -0.1
+			unit_chariot_unit_design_cost_factor = -0.1
+			experience_gain_owb_motorized_combat_factor = 0.03
+			experience_gain_motorized_heavy_infantry_combat_factor = 0.03
+			experience_gain_motorized_fireteam_combat_factor = 0.03
+			experience_gain_motorized_demoteam_combat_factor = 0.03
+			experience_gain_cybernetic_warform_combat_factor = 0.03
+			experience_gain_tank_combat_factor = 0.03
+			experience_gain_chariot_unit_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = vehicle_perk_tech_modifier_tt
+
+		category_vehicles = {
+			supply_consumption = -0.03
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_2 y = @Col_vehicle }
+		}
+
+		path = {
+			leads_to_tech = vehicle_perk_tech_3
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	vehicle_perk_tech_3 = {
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_owb_motorized_design_cost_factor = -0.1
+			unit_motorized_heavy_infantry_design_cost_factor = -0.1
+			unit_motorized_fireteam_design_cost_factor = -0.1
+			unit_motorized_demoteam_design_cost_factor = -0.1
+			unit_cybernetic_warform_design_cost_factor = -0.1
+			unit_tank_design_cost_factor = -0.1
+			unit_chariot_unit_design_cost_factor = -0.1
+			experience_gain_owb_motorized_combat_factor = 0.03
+			experience_gain_motorized_heavy_infantry_combat_factor = 0.03
+			experience_gain_motorized_fireteam_combat_factor = 0.03
+			experience_gain_motorized_demoteam_combat_factor = 0.03
+			experience_gain_cybernetic_warform_combat_factor = 0.03
+			experience_gain_tank_combat_factor = 0.03
+			experience_gain_chariot_unit_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = vehicle_perk_tech_modifier_tt
+
+		category_vehicles = {
+			max_organisation = 2
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_3 y = @Col_vehicle }
+		}
+
+		path = {
+			leads_to_tech = vehicle_perk_tech_4
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	vehicle_perk_tech_4 = {
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_owb_motorized_design_cost_factor = -0.1
+			unit_motorized_heavy_infantry_design_cost_factor = -0.1
+			unit_motorized_fireteam_design_cost_factor = -0.1
+			unit_motorized_demoteam_design_cost_factor = -0.1
+			unit_cybernetic_warform_design_cost_factor = -0.1
+			unit_tank_design_cost_factor = -0.1
+			unit_chariot_unit_design_cost_factor = -0.1
+			experience_gain_owb_motorized_combat_factor = 0.03
+			experience_gain_motorized_heavy_infantry_combat_factor = 0.03
+			experience_gain_motorized_fireteam_combat_factor = 0.03
+			experience_gain_motorized_demoteam_combat_factor = 0.03
+			experience_gain_cybernetic_warform_combat_factor = 0.03
+			experience_gain_tank_combat_factor = 0.03
+			experience_gain_chariot_unit_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = vehicle_perk_tech_modifier_tt
+
+		category_vehicles = {
+			max_organisation = 2
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_4 y = @Col_vehicle }
+		}
+
+		path = {
+			leads_to_tech = vehicle_perk_tech_5
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	vehicle_perk_tech_5 = {
+
+		allow = {
+			has_army_experience > 74
+		}
+		xp_research_type = army
+		xp_unlock_cost = 75
+		on_research_complete = {
+        	army_experience = -75
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_owb_motorized_design_cost_factor = -0.1
+			unit_motorized_heavy_infantry_design_cost_factor = -0.1
+			unit_motorized_fireteam_design_cost_factor = -0.1
+			unit_motorized_demoteam_design_cost_factor = -0.1
+			unit_cybernetic_warform_design_cost_factor = -0.1
+			unit_tank_design_cost_factor = -0.1
+			unit_chariot_unit_design_cost_factor = -0.1
+			experience_gain_owb_motorized_combat_factor = 0.03
+			experience_gain_motorized_heavy_infantry_combat_factor = 0.03
+			experience_gain_motorized_fireteam_combat_factor = 0.03
+			experience_gain_motorized_demoteam_combat_factor = 0.03
+			experience_gain_cybernetic_warform_combat_factor = 0.03
+			experience_gain_tank_combat_factor = 0.03
+			experience_gain_chariot_unit_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = vehicle_perk_tech_modifier_tt
+
+		category_vehicles = {
+			default_morale = 0.02
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_5 y = @Col_vehicle }
+		}
+
+		path = {
+			leads_to_tech = vehicle_perk_tech_6
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	vehicle_perk_tech_6 = {
+
+		allow = {
+			has_army_experience > 74
+		}
+		xp_research_type = army
+		xp_unlock_cost = 75
+		on_research_complete = {
+        	army_experience = -75
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_owb_motorized_design_cost_factor = -0.1
+			unit_motorized_heavy_infantry_design_cost_factor = -0.1
+			unit_motorized_fireteam_design_cost_factor = -0.1
+			unit_motorized_demoteam_design_cost_factor = -0.1
+			unit_cybernetic_warform_design_cost_factor = -0.1
+			unit_tank_design_cost_factor = -0.1
+			unit_chariot_unit_design_cost_factor = -0.1
+			experience_gain_owb_motorized_combat_factor = 0.03
+			experience_gain_motorized_heavy_infantry_combat_factor = 0.03
+			experience_gain_motorized_fireteam_combat_factor = 0.03
+			experience_gain_motorized_demoteam_combat_factor = 0.03
+			experience_gain_cybernetic_warform_combat_factor = 0.03
+			experience_gain_tank_combat_factor = 0.03
+			experience_gain_chariot_unit_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = vehicle_perk_tech_modifier_tt
+
+		category_vehicles = {
+			default_morale = 0.02
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_6 y = @Col_vehicle }
+		}
+
+		path = {
+			leads_to_tech = vehicle_perk_tech_7
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	vehicle_perk_tech_7 = {
+
+		allow = {
+			has_army_experience > 99
+		}
+		xp_research_type = army
+		xp_unlock_cost = 100
+		on_research_complete = {
+        	army_experience = -100
+    	}
+		doctrine = yes
+
+		#enable_subunits = {
+		#	elite_motorized
+		#}
+
+		hidden_modifier = {
+			unit_owb_motorized_design_cost_factor = -0.1
+			unit_motorized_heavy_infantry_design_cost_factor = -0.1
+			unit_motorized_fireteam_design_cost_factor = -0.1
+			unit_motorized_demoteam_design_cost_factor = -0.1
+			unit_cybernetic_warform_design_cost_factor = -0.1
+			unit_tank_design_cost_factor = -0.1
+			unit_chariot_unit_design_cost_factor = -0.1
+			experience_gain_owb_motorized_combat_factor = 0.03
+			experience_gain_motorized_heavy_infantry_combat_factor = 0.03
+			experience_gain_motorized_fireteam_combat_factor = 0.03
+			experience_gain_motorized_demoteam_combat_factor = 0.03
+			experience_gain_cybernetic_warform_combat_factor = 0.03
+			experience_gain_tank_combat_factor = 0.03
+			experience_gain_chariot_unit_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = vehicle_perk_tech_modifier_tt
+
+		category_vehicles = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_7 y = @Col_vehicle }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	mutant_perk_tech_1 = {
+
+		allow = {
+			has_army_experience > 24
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		on_research_complete = {
+        	army_experience = -25
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_super_mutant_infantry_design_cost_factor = -0.1
+			unit_heavy_super_mutant_infantry_design_cost_factor = -0.1
+			unit_super_mutant_aux_infantry_design_cost_factor = -0.1
+			unit_faerie_infantry_design_cost_factor = -0.1
+			experience_gain_super_mutant_infantry_combat_factor = 0.03
+			experience_gain_heavy_super_mutant_infantry_combat_factor = 0.03
+			experience_gain_super_mutant_aux_infantry_combat_factor = 0.03
+			experience_gain_faerie_infantry_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = mutant_perk_tech_modifier_tt
+
+		category_super_mutant_infantry = {
+			supply_consumption = -0.03
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_1 y = @Col_mutant }
+		}
+
+		path = {
+			leads_to_tech = mutant_perk_tech_2
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 20
+				has_tech = outsider_warfare_doctrine
+			}
+			modifier = {
+				factor = 0
+				has_country_flag = owb_coring_source_original_tag_TBH
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_long_road }
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_hard_road }
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_alamo_was_right }
+				NOT = { has_country_flag = owb_coring_source_focus_tree_nf_texan_republic }
+			}
+		}
+	}
+
+	mutant_perk_tech_2 = {
+
+		allow = {
+			has_army_experience > 24
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		on_research_complete = {
+        	army_experience = -25
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_super_mutant_infantry_design_cost_factor = -0.1
+			unit_heavy_super_mutant_infantry_design_cost_factor = -0.1
+			unit_super_mutant_aux_infantry_design_cost_factor = -0.1
+			unit_faerie_infantry_design_cost_factor = -0.1
+			experience_gain_super_mutant_infantry_combat_factor = 0.03
+			experience_gain_heavy_super_mutant_infantry_combat_factor = 0.03
+			experience_gain_super_mutant_aux_infantry_combat_factor = 0.03
+			experience_gain_faerie_infantry_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = mutant_perk_tech_modifier_tt
+
+		category_super_mutant_infantry = {
+			supply_consumption = -0.03
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_2 y = @Col_mutant }
+		}
+
+		path = {
+			leads_to_tech = mutant_perk_tech_3
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	mutant_perk_tech_3 = {
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_super_mutant_infantry_design_cost_factor = -0.1
+			unit_heavy_super_mutant_infantry_design_cost_factor = -0.1
+			unit_super_mutant_aux_infantry_design_cost_factor = -0.1
+			unit_faerie_infantry_design_cost_factor = -0.1
+			experience_gain_super_mutant_infantry_combat_factor = 0.03
+			experience_gain_heavy_super_mutant_infantry_combat_factor = 0.03
+			experience_gain_super_mutant_aux_infantry_combat_factor = 0.03
+			experience_gain_faerie_infantry_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = mutant_perk_tech_modifier_tt
+
+		category_super_mutant_infantry = {
+			max_organisation = 2
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_3 y = @Col_mutant }
+		}
+
+		path = {
+			leads_to_tech = mutant_perk_tech_4
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	mutant_perk_tech_4 = {
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_super_mutant_infantry_design_cost_factor = -0.1
+			unit_heavy_super_mutant_infantry_design_cost_factor = -0.1
+			unit_super_mutant_aux_infantry_design_cost_factor = -0.1
+			unit_faerie_infantry_design_cost_factor = -0.1
+			experience_gain_super_mutant_infantry_combat_factor = 0.03
+			experience_gain_heavy_super_mutant_infantry_combat_factor = 0.03
+			experience_gain_super_mutant_aux_infantry_combat_factor = 0.03
+			experience_gain_faerie_infantry_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = mutant_perk_tech_modifier_tt
+
+		category_super_mutant_infantry = {
+			max_organisation = 2
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_4 y = @Col_mutant }
+		}
+
+		path = {
+			leads_to_tech = mutant_perk_tech_5
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	mutant_perk_tech_5 = {
+
+		allow = {
+			has_army_experience > 74
+		}
+		xp_research_type = army
+		xp_unlock_cost = 75
+		on_research_complete = {
+        	army_experience = -75
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_super_mutant_infantry_design_cost_factor = -0.1
+			unit_heavy_super_mutant_infantry_design_cost_factor = -0.1
+			unit_super_mutant_aux_infantry_design_cost_factor = -0.1
+			unit_faerie_infantry_design_cost_factor = -0.1
+			experience_gain_super_mutant_infantry_combat_factor = 0.03
+			experience_gain_heavy_super_mutant_infantry_combat_factor = 0.03
+			experience_gain_super_mutant_aux_infantry_combat_factor = 0.03
+			experience_gain_faerie_infantry_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = mutant_perk_tech_modifier_tt
+
+		category_super_mutant_infantry = {
+			default_morale = 0.02
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_5 y = @Col_mutant }
+		}
+
+		path = {
+			leads_to_tech = mutant_perk_tech_6
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	mutant_perk_tech_6 = {
+
+		allow = {
+			has_army_experience > 74
+		}
+		xp_research_type = army
+		xp_unlock_cost = 75
+		on_research_complete = {
+        	army_experience = -75
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_super_mutant_infantry_design_cost_factor = -0.1
+			unit_heavy_super_mutant_infantry_design_cost_factor = -0.1
+			unit_super_mutant_aux_infantry_design_cost_factor = -0.1
+			unit_faerie_infantry_design_cost_factor = -0.1
+			experience_gain_super_mutant_infantry_combat_factor = 0.03
+			experience_gain_heavy_super_mutant_infantry_combat_factor = 0.03
+			experience_gain_super_mutant_aux_infantry_combat_factor = 0.03
+			experience_gain_faerie_infantry_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = mutant_perk_tech_modifier_tt
+
+		category_super_mutant_infantry = {
+			default_morale = 0.02
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_6 y = @Col_mutant }
+		}
+
+		path = {
+			leads_to_tech = mutant_perk_tech_7
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	mutant_perk_tech_7 = {
+
+		allow = {
+			has_army_experience > 99
+		}
+		xp_research_type = army
+		xp_unlock_cost = 100
+		on_research_complete = {
+        	army_experience = -100
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_super_mutant_infantry_design_cost_factor = -0.1
+			unit_heavy_super_mutant_infantry_design_cost_factor = -0.1
+			unit_super_mutant_aux_infantry_design_cost_factor = -0.1
+			unit_faerie_infantry_design_cost_factor = -0.1
+			experience_gain_super_mutant_infantry_combat_factor = 0.03
+			experience_gain_heavy_super_mutant_infantry_combat_factor = 0.03
+			experience_gain_super_mutant_aux_infantry_combat_factor = 0.03
+			experience_gain_faerie_infantry_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = mutant_perk_tech_modifier_tt
+
+		category_super_mutant_infantry = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+		}
+
+		#enable_subunits = {
+		#	elite_infantry
+		#}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_7 y = @Col_mutant }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	creature_perk_tech_1 = {
+
+		allow = {
+			has_army_experience > 24
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		on_research_complete = {
+        	army_experience = -25
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_burrowing_beast_creature_design_cost_factor = -0.1
+			unit_insect_creature_design_cost_factor = -0.1
+			unit_amphibious_beast_creature_design_cost_factor = -0.1
+			unit_deathclaw_creature_design_cost_factor = -0.1
+			unit_deathclaw_special_forces_design_cost_factor = -0.1
+			unit_feral_ghoul_design_cost_factor = -0.1
+			unit_beast_creature_design_cost_factor = -0.1
+			experience_gain_burrowing_beast_creature_combat_factor = 0.03
+			experience_gain_insect_creature_combat_factor = 0.03
+			experience_gain_amphibious_beast_creature_combat_factor = 0.03
+			experience_gain_deathclaw_creature_combat_factor = 0.03
+			experience_gain_deathclaw_special_forces_combat_factor = 0.03
+			experience_gain_feral_ghoul_combat_factor = 0.03
+			experience_gain_beast_creature_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = creature_perk_tech_modifier_tt
+
+		category_standard_creatures = {
+			supply_consumption = -0.03
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_1 y = @Col_creature }
+		}
+
+		path = {
+			leads_to_tech = creature_perk_tech_2
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_tech = creatures_tech_level_tribal
+				}
+			}
+			modifier = {
+				factor = 0
+				has_country_flag = owb_coring_source_original_tag_TBH
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_long_road }
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_hard_road }
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_alamo_was_right }
+				NOT = { has_country_flag = owb_coring_source_focus_tree_nf_texan_republic }
+			}
+		}
+	}
+
+	creature_perk_tech_2 = {
+
+		allow = {
+			has_army_experience > 24
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		on_research_complete = {
+        	army_experience = -25
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_burrowing_beast_creature_design_cost_factor = -0.1
+			unit_insect_creature_design_cost_factor = -0.1
+			unit_amphibious_beast_creature_design_cost_factor = -0.1
+			unit_deathclaw_creature_design_cost_factor = -0.1
+			unit_deathclaw_special_forces_design_cost_factor = -0.1
+			unit_feral_ghoul_design_cost_factor = -0.1
+			unit_beast_creature_design_cost_factor = -0.1
+			experience_gain_burrowing_beast_creature_combat_factor = 0.03
+			experience_gain_insect_creature_combat_factor = 0.03
+			experience_gain_amphibious_beast_creature_combat_factor = 0.03
+			experience_gain_deathclaw_creature_combat_factor = 0.03
+			experience_gain_deathclaw_special_forces_combat_factor = 0.03
+			experience_gain_feral_ghoul_combat_factor = 0.03
+			experience_gain_beast_creature_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = creature_perk_tech_modifier_tt
+
+		category_standard_creatures = {
+			supply_consumption = -0.03
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_2 y = @Col_creature }
+		}
+
+		path = {
+			leads_to_tech = creature_perk_tech_3
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	creature_perk_tech_3 = {
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_burrowing_beast_creature_design_cost_factor = -0.1
+			unit_insect_creature_design_cost_factor = -0.1
+			unit_amphibious_beast_creature_design_cost_factor = -0.1
+			unit_deathclaw_creature_design_cost_factor = -0.1
+			unit_deathclaw_special_forces_design_cost_factor = -0.1
+			unit_feral_ghoul_design_cost_factor = -0.1
+			unit_beast_creature_design_cost_factor = -0.1
+			experience_gain_burrowing_beast_creature_combat_factor = 0.03
+			experience_gain_insect_creature_combat_factor = 0.03
+			experience_gain_amphibious_beast_creature_combat_factor = 0.03
+			experience_gain_deathclaw_creature_combat_factor = 0.03
+			experience_gain_deathclaw_special_forces_combat_factor = 0.03
+			experience_gain_feral_ghoul_combat_factor = 0.03
+			experience_gain_beast_creature_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = creature_perk_tech_modifier_tt
+
+		category_standard_creatures = {
+			max_organisation = 2
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_3 y = @Col_creature }
+		}
+
+		path = {
+			leads_to_tech = creature_perk_tech_4
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	creature_perk_tech_4 = {
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_burrowing_beast_creature_design_cost_factor = -0.1
+			unit_insect_creature_design_cost_factor = -0.1
+			unit_amphibious_beast_creature_design_cost_factor = -0.1
+			unit_deathclaw_creature_design_cost_factor = -0.1
+			unit_deathclaw_special_forces_design_cost_factor = -0.1
+			unit_feral_ghoul_design_cost_factor = -0.1
+			unit_beast_creature_design_cost_factor = -0.1
+			experience_gain_burrowing_beast_creature_combat_factor = 0.03
+			experience_gain_insect_creature_combat_factor = 0.03
+			experience_gain_amphibious_beast_creature_combat_factor = 0.03
+			experience_gain_deathclaw_creature_combat_factor = 0.03
+			experience_gain_deathclaw_special_forces_combat_factor = 0.03
+			experience_gain_feral_ghoul_combat_factor = 0.03
+			experience_gain_beast_creature_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = creature_perk_tech_modifier_tt
+
+		category_standard_creatures = {
+			max_organisation = 2
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_4 y = @Col_creature }
+		}
+
+		path = {
+			leads_to_tech = creature_perk_tech_5
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	creature_perk_tech_5 = {
+
+		allow = {
+			has_army_experience > 74
+		}
+		xp_research_type = army
+		xp_unlock_cost = 75
+		on_research_complete = {
+        	army_experience = -75
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_burrowing_beast_creature_design_cost_factor = -0.1
+			unit_insect_creature_design_cost_factor = -0.1
+			unit_amphibious_beast_creature_design_cost_factor = -0.1
+			unit_deathclaw_creature_design_cost_factor = -0.1
+			unit_deathclaw_special_forces_design_cost_factor = -0.1
+			unit_feral_ghoul_design_cost_factor = -0.1
+			unit_beast_creature_design_cost_factor = -0.1
+			experience_gain_burrowing_beast_creature_combat_factor = 0.03
+			experience_gain_insect_creature_combat_factor = 0.03
+			experience_gain_amphibious_beast_creature_combat_factor = 0.03
+			experience_gain_deathclaw_creature_combat_factor = 0.03
+			experience_gain_deathclaw_special_forces_combat_factor = 0.03
+			experience_gain_feral_ghoul_combat_factor = 0.03
+			experience_gain_beast_creature_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = creature_perk_tech_modifier_tt
+
+		category_standard_creatures = {
+			default_morale = 0.02
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_5 y = @Col_creature }
+		}
+
+		path = {
+			leads_to_tech = creature_perk_tech_6
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	creature_perk_tech_6 = {
+
+		allow = {
+			has_army_experience > 74
+		}
+		xp_research_type = army
+		xp_unlock_cost = 75
+		on_research_complete = {
+        	army_experience = -75
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_burrowing_beast_creature_design_cost_factor = -0.1
+			unit_insect_creature_design_cost_factor = -0.1
+			unit_amphibious_beast_creature_design_cost_factor = -0.1
+			unit_deathclaw_creature_design_cost_factor = -0.1
+			unit_deathclaw_special_forces_design_cost_factor = -0.1
+			unit_feral_ghoul_design_cost_factor = -0.1
+			unit_beast_creature_design_cost_factor = -0.1
+			experience_gain_burrowing_beast_creature_combat_factor = 0.03
+			experience_gain_insect_creature_combat_factor = 0.03
+			experience_gain_amphibious_beast_creature_combat_factor = 0.03
+			experience_gain_deathclaw_creature_combat_factor = 0.03
+			experience_gain_deathclaw_special_forces_combat_factor = 0.03
+			experience_gain_feral_ghoul_combat_factor = 0.03
+			experience_gain_beast_creature_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = creature_perk_tech_modifier_tt
+
+		category_standard_creatures = {
+			default_morale = 0.02
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_6 y = @Col_creature }
+		}
+
+		path = {
+			leads_to_tech = creature_perk_tech_7
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	creature_perk_tech_7 = {
+
+		allow = {
+			has_army_experience > 99
+		}
+		xp_research_type = army
+		xp_unlock_cost = 100
+		on_research_complete = {
+        	army_experience = -100
+    	}
+		doctrine = yes
+
+		hidden_modifier = {
+			unit_burrowing_beast_creature_design_cost_factor = -0.1
+			unit_insect_creature_design_cost_factor = -0.1
+			unit_amphibious_beast_creature_design_cost_factor = -0.1
+			unit_deathclaw_creature_design_cost_factor = -0.1
+			unit_deathclaw_special_forces_design_cost_factor = -0.1
+			unit_feral_ghoul_design_cost_factor = -0.1
+			unit_beast_creature_design_cost_factor = -0.1
+			experience_gain_burrowing_beast_creature_combat_factor = 0.03
+			experience_gain_insect_creature_combat_factor = 0.03
+			experience_gain_amphibious_beast_creature_combat_factor = 0.03
+			experience_gain_deathclaw_creature_combat_factor = 0.03
+			experience_gain_deathclaw_special_forces_combat_factor = 0.03
+			experience_gain_feral_ghoul_combat_factor = 0.03
+			experience_gain_beast_creature_combat_factor = 0.03
+		}
+		custom_modifier_tooltip = creature_perk_tech_modifier_tt
+
+		category_standard_creatures = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+		}
+
+		#enable_subunits = {
+		#	elite_infantry
+		#}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_7 y = @Col_creature }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	##TERRAIN AND SF PERKS
+	tactics_doctrine_tech = {
+
+		experience_gain_army_factor = 0.1
+		special_forces_training_time_factor = -0.05
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_middle y = @Col_tactics_start }
+		}
+
+		path = {
+			leads_to_tech = terrain_mountain_tech
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_mountain_tech_2
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_mountain_tech_3
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_mountain_tech_4
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_mountain_tech_5
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_mountain_tech_6
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_harsh_tech
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_harsh_tech_2
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_harsh_tech_3
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_harsh_tech_4
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_harsh_tech_5
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_harsh_tech_6
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_plains_tech
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_plains_tech_2
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_plains_tech_3
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_plains_tech_4
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_plains_tech_5
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_plains_tech_6
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_jungle_tech
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_jungle_tech_2
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_jungle_tech_3
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_jungle_tech_4
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_jungle_tech_5
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_jungle_tech_6
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tactics_spec_ops_cap_tech
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 2
+				has_army_experience > 100
+			}
+			modifier = {
+				factor = 10
+				has_army_experience > 150
+			}
+			modifier = {
+				factor = 0
+				has_country_flag = owb_coring_source_original_tag_TBH
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_long_road }
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_hard_road }
+				NOT = { has_country_flag = owb_coring_source_focus_tbh_nf_the_alamo_was_right }
+				NOT = { has_country_flag = owb_coring_source_focus_tree_nf_texan_republic }
+			}
+		}
+	}
+
+	terrain_harsh_tech = {
+		owb_infantry = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		heavy_infantry = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		dog_infantry = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		ghoul_infantry = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		skate_infantry = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		owb_fake_intel_unit = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		gary_unit = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		police_infantry = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		owb_militia = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		XOR = { terrain_mountain_tech terrain_plains_tech terrain_jungle_tech }
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_left_2 y = @Col_infantry }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech
+			}
+		}
+	}
+
+	terrain_harsh_tech_2 = {
+		spec_ops = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		spec_ops_cavalry = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		power_armour = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		power_armour_fireteam_infantry = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		power_armour_demolitions_infantry = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		ghoul_paratrooper = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		super_mutant_nightkin_infantry = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		behemoth = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		crusader_unit = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		alamo_defenders = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		paladin_unit = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		Paladin_fireteam_unit = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		Paladin_demo_unit = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_mountain_tech_2 terrain_plains_tech_2 terrain_jungle_tech_2 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_left_2 y = @Col_special_forces }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech_2
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech_2
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech_2
+			}
+		}
+	}
+
+	terrain_harsh_tech_3 = {
+		combat_robot = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		support_robot = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		security_robot = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		super_heavy_robot = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_mountain_tech_3 terrain_plains_tech_3 terrain_jungle_tech_3 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_left_2 y = @Col_robot }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech_3
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech_3
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech_3
+			}
+		}
+	}
+
+	terrain_harsh_tech_4 = {
+		owb_motorized = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		motorized_heavy_infantry = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		motorized_fireteam = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		motorized_demoteam = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		tank = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		chariot_unit = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		cybernetic_warform = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_mountain_tech_4 terrain_plains_tech_4 terrain_jungle_tech_4 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_left_2 y = @Col_vehicle }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech_4
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech_4
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech_4
+			}
+		}
+	}
+
+	terrain_harsh_tech_5 = {
+		super_mutant_infantry = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		heavy_super_mutant_infantry = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		super_mutant_aux_infantry = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		faerie_infantry = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_mountain_tech_5 terrain_plains_tech_5 terrain_jungle_tech_5 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_left_2 y = @Col_mutant }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech_5
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech_5
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech_5
+			}
+		}
+	}
+
+	terrain_harsh_tech_6 = {
+		burrowing_beast_creature = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		insect_creature = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		amphibious_beast_creature = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		deathclaw_creature = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		deathclaw_special_forces = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		feral_ghoul = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		beast_creature = {
+			default_morale = 0.01
+			urban = {
+				attack = 0.10
+				defence = 0.10
+			}
+			marsh = {
+				attack = 0.10
+				defence = 0.10
+			}
+			radiation = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_mountain_tech_6 terrain_plains_tech_6 terrain_jungle_tech_6 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_left_2 y = @Col_creature }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech_6
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech_6
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech_6
+			}
+		}
+	}
+
+	terrain_plains_tech = {
+		owb_infantry = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		heavy_infantry = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		dog_infantry = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		ghoul_infantry = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		skate_infantry = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		owb_fake_intel_unit = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		gary_unit = {
+			default_morale = 0.01
+				plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		police_infantry = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		owb_militia = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		allow = {
+			has_army_experience > 49
+		}
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		XOR = { terrain_jungle_tech terrain_mountain_tech terrain_harsh_tech }
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_left_1 y = @Col_infantry }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech
+			}
+		}
+	}
+
+	terrain_plains_tech_2 = {
+		spec_ops = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		spec_ops_cavalry = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		power_armour = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		power_armour_fireteam_infantry = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		power_armour_demolitions_infantry = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		ghoul_paratrooper = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		super_mutant_nightkin_infantry = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		behemoth = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		crusader_unit = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		alamo_defenders = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		paladin_unit = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		Paladin_fireteam_unit = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		Paladin_demo_unit = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_jungle_tech_2 terrain_mountain_tech_2 terrain_harsh_tech_2 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_left_1 y = @Col_special_forces }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech_2
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech_2
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech_2
+			}
+		}
+	}
+
+	terrain_plains_tech_3 = {
+		combat_robot = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		support_robot = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		security_robot = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		super_heavy_robot = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_jungle_tech_3 terrain_mountain_tech_3 terrain_harsh_tech_3 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_left_1 y = @Col_robot }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech_3
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech_3
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech_3
+			}
+		}
+	}
+
+	terrain_plains_tech_4 = {
+		owb_motorized = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		motorized_heavy_infantry = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		motorized_fireteam = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		motorized_demoteam = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		tank = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		chariot_unit = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		cybernetic_warform = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_jungle_tech_4 terrain_mountain_tech_4 terrain_harsh_tech_4 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_left_1 y = @Col_vehicle }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech_4
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech_4
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech_4
+			}
+		}
+	}
+
+	terrain_plains_tech_5 = {
+		super_mutant_infantry = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		heavy_super_mutant_infantry = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		super_mutant_aux_infantry = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		faerie_infantry = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_jungle_tech_5 terrain_mountain_tech_5 terrain_harsh_tech_5 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_left_1 y = @Col_mutant }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech_5
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech_5
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech_5
+			}
+		}
+	}
+
+	terrain_plains_tech_6 = {
+		burrowing_beast_creature = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		insect_creature = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		amphibious_beast_creature = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		deathclaw_creature = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		deathclaw_special_forces = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		feral_ghoul = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		beast_creature = {
+			default_morale = 0.01
+			plains = {
+				attack = 0.10
+				defence = 0.10
+			}
+			desert = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_jungle_tech_6 terrain_mountain_tech_6 terrain_harsh_tech_6 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_left_1 y = @Col_creature }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech_6
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech_6
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech_6
+			}
+		}
+	}
+
+	terrain_mountain_tech = {
+		owb_infantry = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		heavy_infantry = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		dog_infantry = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		ghoul_infantry = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		skate_infantry = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		owb_fake_intel_unit = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		gary_unit = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		police_infantry = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		owb_militia = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		XOR = { terrain_harsh_tech terrain_plains_tech terrain_jungle_tech }
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_right_1 y = @Col_infantry }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech
+			}
+		}
+	}
+
+	terrain_mountain_tech_2 = {
+		spec_ops = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		spec_ops_cavalry = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		power_armour = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		power_armour_fireteam_infantry = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		power_armour_demolitions_infantry = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		ghoul_paratrooper = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		super_mutant_nightkin_infantry = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		behemoth = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		crusader_unit = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		alamo_defenders = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		paladin_unit = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		Paladin_fireteam_unit = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		Paladin_demo_unit = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_harsh_tech_2 terrain_plains_tech_2 terrain_jungle_tech_2 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_right_1 y = @Col_special_forces }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech_2
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech_2
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech_2
+			}
+		}
+	}
+
+	terrain_mountain_tech_3 = {
+		combat_robot = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		support_robot = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		security_robot = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		super_heavy_robot = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_harsh_tech_3 terrain_plains_tech_3 terrain_jungle_tech_3 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_right_1 y = @Col_robot }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech_3
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech_3
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech_3
+			}
+		}
+	}
+
+	terrain_mountain_tech_4 = {
+		owb_motorized = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		motorized_heavy_infantry = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		motorized_fireteam = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		motorized_demoteam = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		tank = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		chariot_unit = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		cybernetic_warform = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_harsh_tech_4 terrain_plains_tech_4 terrain_jungle_tech_4 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_right_1 y = @Col_vehicle }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech_4
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech_4
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech_4
+			}
+		}
+	}
+
+	terrain_mountain_tech_5 = {
+		super_mutant_infantry = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		heavy_super_mutant_infantry = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		super_mutant_aux_infantry = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		faerie_infantry = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_harsh_tech_5 terrain_plains_tech_5 terrain_jungle_tech_5 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_right_1 y = @Col_mutant }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech_5
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech_5
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech_5
+			}
+		}
+	}
+
+	terrain_mountain_tech_6 = {
+		burrowing_beast_creature = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		insect_creature = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		amphibious_beast_creature = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		deathclaw_creature = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		deathclaw_special_forces = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		feral_ghoul = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		beast_creature = {
+			default_morale = 0.01
+			mountain = {
+				attack = 0.10
+				defence = 0.10
+			}
+			hills = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_harsh_tech_6 terrain_plains_tech_6 terrain_jungle_tech_6 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_right_1 y = @Col_creature }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech_6
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech_6
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_jungle_tech_6
+			}
+		}
+	}
+
+	terrain_jungle_tech = {
+		owb_infantry = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		heavy_infantry = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		dog_infantry = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		ghoul_infantry = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		skate_infantry = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		owb_fake_intel_unit = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		gary_unit = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		police_infantry = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		owb_militia = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		XOR = { terrain_plains_tech terrain_mountain_tech terrain_harsh_tech }
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_right_2 y = @Col_infantry }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech
+			}
+		}
+	}
+
+	terrain_jungle_tech_2 = {
+		spec_ops = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		spec_ops_cavalry = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		power_armour = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		power_armour_fireteam_infantry = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		power_armour_demolitions_infantry = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		ghoul_paratrooper = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		super_mutant_nightkin_infantry = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		behemoth = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		crusader_unit = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		alamo_defenders = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		paladin_unit = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		Paladin_fireteam_unit = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		Paladin_demo_unit = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_plains_tech_2 terrain_mountain_tech_2 terrain_harsh_tech_2 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_right_2 y = @Col_special_forces }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech_2
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech_2
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech_2
+			}
+		}
+	}
+
+	terrain_jungle_tech_3 = {
+		combat_robot = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		support_robot = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		security_robot = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		super_heavy_robot = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_plains_tech_3 terrain_mountain_tech_3 terrain_harsh_tech_3 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_right_2 y = @Col_robot }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech_3
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech_3
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech_3
+			}
+		}
+	}
+
+	terrain_jungle_tech_4 = {
+		owb_motorized = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		motorized_heavy_infantry = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		motorized_fireteam = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		motorized_demoteam = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		tank = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		chariot_unit = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		cybernetic_warform = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_plains_tech_4 terrain_mountain_tech_4 terrain_harsh_tech_4 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_right_2 y = @Col_vehicle }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech_4
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech_4
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech_4
+			}
+		}
+	}
+
+	terrain_jungle_tech_5 = {
+		super_mutant_infantry = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		heavy_super_mutant_infantry = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		super_mutant_aux_infantry = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		faerie_infantry = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_plains_tech_5 terrain_mountain_tech_5 terrain_harsh_tech_5 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_right_2 y = @Col_mutant }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech_5
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech_5
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech_5
+			}
+		}
+	}
+
+	terrain_jungle_tech_6 = {
+		burrowing_beast_creature = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		insect_creature = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		amphibious_beast_creature = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		deathclaw_creature = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		deathclaw_special_forces = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		feral_ghoul = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+		beast_creature = {
+			default_morale = 0.01
+			jungle = {
+				attack = 0.10
+				defence = 0.10
+			}
+			forest = {
+				attack = 0.10
+				defence = 0.10
+			}
+		}
+
+		XOR = { terrain_plains_tech_6 terrain_mountain_tech_6 terrain_harsh_tech_6 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_right_2 y = @Col_creature }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_tech = terrain_plains_tech_6
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_harsh_tech_6
+			}
+			modifier = {
+				factor = 0
+				has_tech = terrain_mountain_tech_6
+			}
+		}
+	}
+
+	tactics_spec_ops_cap_tech = {
+
+		special_forces_min  = 20
+		special_forces_training_time_factor = -0.1
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		path = {
+			leads_to_tech = tactics_spec_ops_cap_tech_2
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tactics_spec_ops_cap_tech_3
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tactics_spec_ops_offense_tech
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tactics_spec_ops_defense_tech
+			research_cost_coeff = 1
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_middle y = @Col_creature }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				add = 5
+				OR = {
+					has_country_flag = power_armor_doctrine_ai
+					has_country_flag = spec_ops_doctrine_ai
+				}
+			}
+			modifier = {
+				factor = 5
+				has_army_experience > 150
+			}
+		}
+	}
+
+	tactics_spec_ops_cap_tech_2 = {
+
+		special_forces_min  = 25
+		special_forces_training_time_factor = -0.05
+
+		xor = { tactics_spec_ops_defense_tech }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		path = {
+			leads_to_tech = tactics_spec_ops_heavy_tech
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tactics_spec_ops_light_tech
+			research_cost_coeff = 1
+		}
+
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_left_2 y = @Col_tactics }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				add = 5
+				OR = {
+					has_country_flag = power_armor_doctrine_ai
+					has_country_flag = spec_ops_doctrine_ai
+				}
+			}
+			modifier = {
+				factor = 5
+				has_army_experience > 150
+			}
+		}
+	}
+
+	tactics_spec_ops_cap_tech_3 = {
+
+		special_forces_min  = 25
+		special_forces_training_time_factor = -0.05
+
+		xor = { tactics_spec_ops_offense_tech }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		path = {
+			leads_to_tech = tactics_spec_ops_heavy_tech
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tactics_spec_ops_light_tech
+			research_cost_coeff = 1
+		}
+
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_left_1 y = @Col_tactics }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				add = 5
+				OR = {
+					has_country_flag = power_armor_doctrine_ai
+					has_country_flag = spec_ops_doctrine_ai
+				}
+			}
+			modifier = {
+				factor = 5
+				has_army_experience > 150
+			}
+		}
+	}
+
+	tactics_spec_ops_defense_tech = {
+
+		category_special_forces = {
+			defense = 0.1
+		}
+		special_forces_out_of_supply_factor = -0.25
+
+		xor = { tactics_spec_ops_cap_tech_2 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		path = {
+			leads_to_tech = tactics_spec_ops_heavy_tech
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tactics_spec_ops_light_tech
+			research_cost_coeff = 1
+		}
+
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_right_2 y = @Col_tactics }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				add = 5
+				OR = {
+					has_country_flag = power_armor_doctrine_ai
+					has_country_flag = spec_ops_doctrine_ai
+				}
+			}
+			modifier = {
+				factor = 5
+				has_army_experience > 150
+			}
+		}
+	}
+
+	tactics_spec_ops_offense_tech = {
+
+		category_special_forces = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+			breakthrough = 0.05
+		}
+
+		xor = { tactics_spec_ops_cap_tech_3 }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		path = {
+			leads_to_tech = tactics_spec_ops_heavy_tech
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tactics_spec_ops_light_tech
+			research_cost_coeff = 1
+		}
+
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_right_1 y = @Col_tactics }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				add = 5
+				OR = {
+					has_country_flag = power_armor_doctrine_ai
+					has_country_flag = spec_ops_doctrine_ai
+				}
+			}
+			modifier = {
+				factor = 5
+				has_army_experience > 150
+			}
+		}
+	}
+
+	tactics_spec_ops_light_tech = {
+
+		category_light_special_forces = {
+			max_organisation = 5
+		}
+		super_mutant_nightkin_infantry = {
+			max_organisation = 5
+		}
+		deathclaw_special_forces = {
+			max_organisation = 5
+		}
+
+		xor = { tactics_spec_ops_heavy_tech }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		path = {
+			leads_to_tech = tactics_spec_ops_elite_tech
+			research_cost_coeff = 1
+		}
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_left_1 y = @Col_tactics2 }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				add = 5
+				has_country_flag = spec_ops_doctrine_ai
+			}
+			modifier = {
+				factor = 5
+				has_army_experience > 150
+			}
+		}
+	}
+
+	tactics_spec_ops_heavy_tech = {
+
+		category_power_armour = {
+			max_organisation = 5
+		}
+		behemoth = {
+			max_organisation = 5
+		}
+
+		xor = { tactics_spec_ops_light_tech }
+
+		allow = {
+			has_army_experience > 49
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		on_research_complete = {
+        	army_experience = -50
+    	}
+		doctrine = yes
+
+		path = {
+			leads_to_tech = tactics_spec_ops_elite_tech
+			research_cost_coeff = 1
+		}
+
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_right_1 y = @Col_tactics2 }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				add = 5
+				has_country_flag = power_armor_doctrine_ai
+			}
+			modifier = {
+				factor = 5
+				has_army_experience > 150
+			}
+		}
+	}
+
+	tactics_spec_ops_elite_tech = {
+
+		special_forces_cap = 0.05
+		category_special_forces = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+			breakthrough = 0.05
+		}
+
+		allow = {
+			has_army_experience > 99
+		}
+		xp_research_type = army
+		xp_unlock_cost = 100
+		on_research_complete = {
+        	army_experience = -100
+    	}
+		doctrine = yes
+
+		folder = {
+			name = fallout_perks_doctrine_folder
+			position = { x = @Row_tactics_middle y = @Col_tactics3 }
+		}
+
+		categories = {
+			caf_land_doctrine_xp
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				add = 5
+				OR = {
+					has_country_flag = power_armor_doctrine_ai
+					has_country_flag = spec_ops_doctrine_ai
+				}
+			}
+			modifier = {
+				factor = 5
+				has_army_experience > 300
+			}
+		}
+	}
+}

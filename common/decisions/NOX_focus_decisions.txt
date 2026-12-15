@@ -1,0 +1,47 @@
+# Noxus - Trifarix decisions unlocked by the focus tree. They reuse the base Runeterra mod's
+# unused NOX_find_general / NOX_political_favors localisation and join the existing Trifarix category.
+NOX_trifarix_category = {
+
+	NOX_find_general = {
+		icon = generic_army_support
+		allowed = { original_tag = NOX }
+		visible = { has_completed_focus = NOX_the_hand_of_noxus }
+		available = { any_army_leader = { always = yes } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			random_army_leader = { add_skill_level = 1 }
+			NOX_trifarix_gain_might_5 = yes
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.25 has_political_power < 100 }
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
+
+	NOX_political_favors = {
+		icon = generic_political_discourse
+		allowed = { original_tag = NOX }
+		visible = { has_completed_focus = NOX_the_faceless_seat }
+		available = {
+			OR = {
+				NOT = { NOX_trifarix_mechanic_active = yes }
+				check_variable = { NOX_trifarix_guile > 14 }
+			}
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 120
+		complete_effect = {
+			add_stability = 0.05
+			NOX_trifarix_lose_guile_5 = yes
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 3 has_stability < 0.5 }
+			modifier = { factor = 0.25 has_political_power < 75 }
+		}
+	}
+}

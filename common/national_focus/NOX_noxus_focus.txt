@@ -1,0 +1,1308 @@
+# Noxus - national focus tree (990 AN). Original tree: no shared generic branches.
+# Trifarix scores come from common/scripted_effects/NOX_trifarix_effects.txt; focuses marked
+# with NOX_ms_* tooltips are counted by the monthly Trifarix milestones instead of paying directly.
+focus_tree = {
+	id = NOX_noxus_focus
+
+	country = {
+		factor = 0
+		modifier = { add = 100 original_tag = NOX }
+	}
+
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = NOX_a_new_ascension }
+
+	focus = {
+		id = NOX_ignite_the_war_machine
+		icon = GFX_goal_generic_production
+		x = 5
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NOX_ignite_the_war_machine bonus = 0.5 uses = 2 category = industry }
+			190 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_ironspike_tithes
+		icon = GFX_focus_CZE_trinec_ironwork
+		x = 2
+		y = 1
+		cost = 10
+		prerequisite = { focus = NOX_ignite_the_war_machine }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			188 = { if = { limit = { is_owned_by = ROOT } add_resource = { type = steel amount = 8 } } }
+			181 = { if = { limit = { is_owned_by = ROOT } add_resource = { type = steel amount = 4 } } }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_rokrund_saltpetre
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 5
+		y = 1
+		cost = 10
+		prerequisite = { focus = NOX_ignite_the_war_machine }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			171 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_warmason_surveys
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 8
+		y = 1
+		cost = 10
+		prerequisite = { focus = NOX_ignite_the_war_machine }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_bastion_foundries
+		icon = GFX_goal_generic_construct_military
+		x = 2
+		y = 2
+		cost = 10
+		prerequisite = { focus = NOX_the_ironspike_tithes }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_break_the_black_powder_plot
+		icon = GFX_goal_generic_army_artillery
+		x = 5
+		y = 2
+		cost = 10
+		prerequisite = { focus = NOX_rokrund_saltpetre }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_stability = 0.03
+			add_tech_bonus = { name = NOX_break_the_black_powder_plot bonus = 0.5 uses = 1 category = artillery }
+			add_tech_bonus = { name = NOX_break_the_black_powder_plot_inf bonus = 0.5 uses = 1 category = infantry_weapons }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_roads_of_conquest
+		icon = GFX_focus_ROM_the_iron_road
+		x = 8
+		y = 2
+		cost = 10
+		prerequisite = { focus = NOX_warmason_surveys }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_ideas = NOX_roads_of_conquest_idea
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_zaunite_chemtech_contracts
+		icon = GFX_focus_SIA_chemical_imports
+		x = 2
+		y = 3
+		cost = 10
+		prerequisite = { focus = NOX_the_bastion_foundries }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = NOX_zaunite_chemtech
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_tithes_of_the_provinces
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 5
+		y = 3
+		cost = 10
+		prerequisite = { focus = NOX_break_the_black_powder_plot }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_routes_around_piltover
+		icon = GFX_goal_generic_trade
+		x = 8
+		y = 3
+		cost = 10
+		prerequisite = { focus = NOX_roads_of_conquest }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = NOX_routes_around_piltover_idea
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_engine_of_empire
+		icon = GFX_goal_generic_production2
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = { focus = NOX_tithes_of_the_provinces }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			190 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_iron_academies
+		icon = GFX_goal_generic_scientific_exchange
+		x = 3
+		y = 5
+		cost = 10
+		prerequisite = { focus = NOX_the_engine_of_empire }
+		prerequisite = { focus = NOX_zaunite_chemtech_contracts }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_great_forges
+		icon = GFX_goal_generic_construct_military
+		x = 7
+		y = 5
+		cost = 10
+		prerequisite = { focus = NOX_the_engine_of_empire }
+		prerequisite = { focus = NOX_routes_around_piltover }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_expand_the_warbands
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 15
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 10
+			custom_effect_tooltip = NOX_ms_might_5_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_legion_warhost_warband
+		icon = GFX_goal_generic_army_doctrines
+		x = 12
+		y = 1
+		cost = 10
+		prerequisite = { focus = NOX_expand_the_warbands }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = NOX_legion_warhost_warband cost_reduction = 0.5 uses = 2 category = land_doctrine }
+			custom_effect_tooltip = NOX_ms_might_5_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_warmason_corps
+		icon = GFX_goal_generic_construction2
+		x = 15
+		y = 1
+		cost = 10
+		prerequisite = { focus = NOX_expand_the_warbands }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = NOX_warmason_corps
+			add_tech_bonus = { name = NOX_the_warmason_corps bonus = 0.5 uses = 1 category = engineers_tech }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_chieftains_of_the_warbands
+		icon = GFX_focus_IRQ_approach_tribes_for_support
+		x = 18
+		y = 1
+		cost = 10
+		prerequisite = { focus = NOX_expand_the_warbands }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_ideas = NOX_warband_chieftains
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_trifarian_doctrine
+		icon = GFX_goal_generic_position_armies
+		x = 12
+		y = 2
+		cost = 10
+		prerequisite = { focus = NOX_legion_warhost_warband }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = NOX_the_trifarian_doctrine cost_reduction = 0.5 uses = 1 category = land_doctrine }
+			army_experience = 15
+			custom_effect_tooltip = NOX_ms_might_5_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_siege_engines_of_noxus
+		icon = GFX_goal_generic_army_artillery2
+		x = 15
+		y = 2
+		cost = 10
+		prerequisite = { focus = NOX_the_warmason_corps }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NOX_siege_engines_of_noxus bonus = 0.5 uses = 2 category = artillery }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = ROOT }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_arm_the_legions
+		icon = GFX_goal_generic_small_arms
+		x = 18
+		y = 2
+		cost = 10
+		prerequisite = { focus = NOX_chieftains_of_the_warbands }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NOX_arm_the_legions bonus = 0.5 uses = 2 category = infantry_weapons }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ROOT }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_arcane_fist
+		icon = GFX_goal_generic_secret_weapon
+		x = 12
+		y = 3
+		cost = 10
+		prerequisite = { focus = NOX_the_trifarian_doctrine }
+		prerequisite = { focus = NOX_siege_engines_of_noxus }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = NOX_arcane_fist
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_xamari_redblades
+		icon = GFX_goal_generic_special_forces
+		x = 15
+		y = 3
+		cost = 10
+		prerequisite = { focus = NOX_siege_engines_of_noxus }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NOX_xamari_redblades bonus = 0.5 uses = 2 category = cat_special_forces_generic }
+			army_experience = 10
+			custom_effect_tooltip = NOX_ms_might_5_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_first_legion
+		icon = GFX_focus_CZE_czechoslovak_legion_export
+		x = 18
+		y = 3
+		cost = 10
+		prerequisite = { focus = NOX_arm_the_legions }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MILITARY_CHARACTER }
+		completion_reward = {
+			army_experience = 15
+			if = { limit = { has_character = kled } kled = { add_skill_level = 1 } }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_drakkengate_aeries
+		icon = GFX_goal_generic_build_airforce
+		x = 21
+		y = 1
+		cost = 10
+		prerequisite = { focus = NOX_expand_the_warbands }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			199 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+			air_experience = 15
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_draconic_trainers
+		icon = GFX_goal_generic_air_fighter
+		x = 21
+		y = 2
+		cost = 10
+		prerequisite = { focus = NOX_drakkengate_aeries }
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NOX_draconic_trainers bonus = 0.5 uses = 2 category = light_fighter }
+			air_experience = 15
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_wings_over_valoran
+		icon = GFX_goal_generic_CAS
+		x = 21
+		y = 3
+		cost = 10
+		prerequisite = { focus = NOX_draconic_trainers }
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NOX_wings_over_valoran bonus = 0.5 uses = 2 category = cas_bomber }
+			add_doctrine_cost_reduction = { name = NOX_wings_over_valoran cost_reduction = 0.5 uses = 1 category = air_doctrine }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_unbroken_legions
+		icon = GFX_goal_generic_military_sphere
+		x = 15
+		y = 4
+		cost = 10
+		prerequisite = { focus = NOX_the_arcane_fist }
+		prerequisite = { focus = NOX_xamari_redblades }
+		prerequisite = { focus = NOX_the_first_legion }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = NOX_unbroken_legions
+			army_experience = 20
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_a_new_ascension
+		icon = GFX_focus_JAP_claim_the_raven_crown
+		x = 31
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = newAscension
+			add_political_power = 50
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	focus = {
+		id = NOX_convene_the_trifarix
+		icon = GFX_focus_JAP_supreme_council_for_direction_of_war
+		x = 31
+		y = 1
+		cost = 5
+		prerequisite = { focus = NOX_a_new_ascension }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.05
+			custom_effect_tooltip = NOX_ms_vision_10_tt
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	focus = {
+		id = NOX_focus_on_might
+		icon = GFX_goal_generic_army_doctrines
+		x = 26
+		y = 2
+		cost = 10
+		prerequisite = { focus = NOX_convene_the_trifarix }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			NOX_trifarix_gain_might_10 = yes
+			army_experience = 10
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_focus_on_vision
+		icon = GFX_goal_generic_political_pressure
+		x = 31
+		y = 2
+		cost = 10
+		prerequisite = { focus = NOX_convene_the_trifarix }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			NOX_trifarix_gain_vision_10 = yes
+			add_political_power = 50
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_focus_on_guile
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 36
+		y = 2
+		cost = 10
+		prerequisite = { focus = NOX_convene_the_trifarix }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = { limit = { has_intelligence_agency = no } create_intelligence_agency = yes custom_effect_tooltip = NOX_ms_agency_tt }
+			else = { NOX_trifarix_gain_guile_10 = yes }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_hand_of_noxus
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 24
+		y = 3
+		cost = 10
+		prerequisite = { focus = NOX_focus_on_might }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MILITARY_CHARACTER }
+		completion_reward = {
+			if = { limit = { has_character = darius } darius = { add_skill_level = 1 } }
+			unlock_decision_tooltip = NOX_find_general
+			NOX_trifarix_gain_might_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_reckoner_arenas
+		icon = GFX_goal_generic_propaganda
+		x = 28
+		y = 3
+		cost = 10
+		prerequisite = { focus = NOX_focus_on_might }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_ideas = NOX_reckoner_arenas
+			NOX_trifarix_gain_might_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_trifarian_legion
+		icon = GFX_focus_CZE_czechoslovak_legion
+		x = 24
+		y = 4
+		cost = 10
+		prerequisite = { focus = NOX_the_hand_of_noxus }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = NOX_trifarian_legion
+			NOX_trifarix_gain_might_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_drakehound_packs
+		icon = GFX_goal_generic_cavalry
+		x = 28
+		y = 4
+		cost = 10
+		prerequisite = { focus = NOX_the_reckoner_arenas }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = NOX_drakehound_packs_idea
+			add_tech_bonus = { name = NOX_drakehound_packs bonus = 0.5 uses = 1 category = recon_tech }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_basilisk_riders
+		icon = GFX_goal_generic_army_tanks
+		x = 24
+		y = 5
+		cost = 10
+		prerequisite = { focus = NOX_the_trifarian_legion }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NOX_basilisk_riders bonus = 0.5 uses = 2 category = armor }
+			NOX_trifarix_gain_might_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_property_of_kled
+		icon = GFX_focus_ITA_cavalry_charge
+		x = 28
+		y = 5
+		cost = 10
+		prerequisite = { focus = NOX_drakehound_packs }
+		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			if = { limit = { has_character = kled } kled = { add_skill_level = 1 } }
+			army_experience = 10
+			NOX_trifarix_gain_might_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_unleash_the_juggernaut
+		icon = GFX_focus_RAJ_i_am_death
+		x = 26
+		y = 6
+		cost = 10
+		prerequisite = { focus = NOX_basilisk_riders }
+		prerequisite = { focus = NOX_property_of_kled }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_timed_idea = { idea = NOX_undead_juggernaut days = 365 }
+			add_stability = -0.03
+			NOX_trifarix_gain_might_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_grand_generals_design
+		icon = GFX_goal_generic_military_sphere
+		x = 29
+		y = 3
+		cost = 10
+		prerequisite = { focus = NOX_focus_on_vision }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			NOX_trifarix_gain_vision_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_audience_chamber
+		icon = GFX_goal_generic_national_unity
+		x = 31
+		y = 3
+		cost = 10
+		prerequisite = { focus = NOX_focus_on_vision }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.05
+			custom_effect_tooltip = NOX_ms_vision_10_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_ravens_watch
+		icon = GFX_focus_POL_expand_polish_intelligence
+		x = 33
+		y = 3
+		cost = 10
+		prerequisite = { focus = NOX_focus_on_vision }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = NOX_ravens_watch
+			NOX_trifarix_gain_vision_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_stewards_of_the_provinces
+		icon = GFX_goal_generic_forceful_treaty
+		x = 29
+		y = 4
+		cost = 10
+		prerequisite = { focus = NOX_the_grand_generals_design }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_ideas = NOX_provincial_stewards
+			NOX_trifarix_gain_vision_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_citizenship_through_service
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 31
+		y = 4
+		cost = 10
+		prerequisite = { focus = NOX_the_audience_chamber }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_ideas = NOX_citizenship_through_service_idea
+			NOX_trifarix_gain_vision_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_council_of_strategists
+		icon = GFX_goal_generic_scientific_exchange
+		x = 33
+		y = 4
+		cost = 10
+		prerequisite = { focus = NOX_the_ravens_watch }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+			custom_effect_tooltip = NOX_ms_vision_5_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_raise_the_noxtoraa
+		icon = GFX_goal_generic_fortify_city
+		x = 29
+		y = 5
+		cost = 10
+		prerequisite = { focus = NOX_stewards_of_the_provinces }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			every_owned_state = { limit = { NOT = { is_core_of = ROOT } is_fully_controlled_by = ROOT } add_compliance = 10 }
+			NOX_trifarix_gain_vision_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_lesson_of_hvardis
+		icon = GFX_focus_JAP_okadas_military_purge_speech
+		x = 31
+		y = 5
+		cost = 10
+		prerequisite = { focus = NOX_citizenship_through_service }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_strength_in_many_forms
+		icon = GFX_goal_generic_neutrality_focus
+		x = 33
+		y = 5
+		cost = 10
+		prerequisite = { focus = NOX_the_council_of_strategists }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_ideas = NOX_strength_in_many_forms_idea
+			NOX_trifarix_gain_vision_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_faceless_seat
+		icon = GFX_goal_generic_dangerous_deal
+		x = 35
+		y = 3
+		cost = 10
+		prerequisite = { focus = NOX_focus_on_guile }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			unlock_decision_tooltip = NOX_political_favors
+			NOX_trifarix_gain_guile_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_bind_house_du_couteau
+		icon = GFX_focus_JAP_seek_yakuza_support
+		x = 38
+		y = 3
+		cost = 10
+		prerequisite = { focus = NOX_focus_on_guile }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = NOX_du_couteau_blades
+			NOX_trifarix_gain_guile_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_black_rose_question
+		icon = GFX_focus_JAP_secretly_rebuild_the_party
+		x = 35
+		y = 4
+		cost = 10
+		prerequisite = { focus = NOX_the_faceless_seat }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = corruptingInf
+			add_political_power = 50
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_whispers_in_foreign_courts
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 38
+		y = 4
+		cost = 10
+		prerequisite = { focus = NOX_bind_house_du_couteau }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = NOX_whispers_abroad
+			custom_effect_tooltip = NOX_ms_guile_5_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_purge_the_black_rose
+		icon = GFX_focus_JAP_purge_the_kodoha_faction
+		x = 34
+		y = 5
+		cost = 10
+		prerequisite = { focus = NOX_the_black_rose_question }
+		mutually_exclusive = { focus = NOX_bargain_with_the_black_rose }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			remove_ideas = corruptingInf
+			add_timed_idea = { idea = NOX_the_great_purge days = 180 }
+			NOX_trifarix_gain_vision_10 = yes
+			NOX_trifarix_lose_guile_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_bargain_with_the_black_rose
+		icon = GFX_goal_generic_secret_weapon
+		x = 36
+		y = 5
+		cost = 10
+		prerequisite = { focus = NOX_the_black_rose_question }
+		mutually_exclusive = { focus = NOX_purge_the_black_rose }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			swap_ideas = { remove_idea = corruptingInf add_idea = NOX_black_rose_compact }
+			NOX_trifarix_gain_guile_10 = yes
+			NOX_trifarix_lose_vision_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_expose_the_cabal
+		icon = GFX_focus_JAP_okadas_military_purge_speech
+		x = 34
+		y = 6
+		cost = 10
+		prerequisite = { focus = NOX_purge_the_black_rose }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			remove_ideas = NOX_the_great_purge
+			add_stability = 0.05
+			NOX_trifarix_gain_vision_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_crimson_circle
+		icon = GFX_focus_RAJ_give_me_blood_and_i_will_grant_you_freedom
+		x = 36
+		y = 6
+		cost = 10
+		prerequisite = { focus = NOX_bargain_with_the_black_rose }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = NOX_crimson_circle
+			NOX_trifarix_gain_guile_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_silken_danse
+		icon = GFX_goal_generic_dangerous_deal
+		x = 38
+		y = 5
+		cost = 10
+		prerequisite = { focus = NOX_whispers_in_foreign_courts }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			NOX_trifarix_gain_guile_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_unseen_hand
+		icon = GFX_focus_DEN_undermine_overlord_continuous_focus
+		x = 37
+		y = 7
+		cost = 10
+		prerequisite = { focus = NOX_the_silken_danse }
+		prerequisite = { focus = NOX_expose_the_cabal focus = NOX_the_crimson_circle }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = NOX_unseen_hand
+			NOX_trifarix_gain_guile_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_great_houses
+		icon = GFX_goal_generic_improve_relations
+		x = 42
+		y = 1
+		cost = 10
+		prerequisite = { focus = NOX_a_new_ascension }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			custom_effect_tooltip = NOX_ms_guile_5_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_settle_the_darkwill_loyalists
+		icon = GFX_focus_JAP_purge_the_kodoha_faction
+		x = 40
+		y = 2
+		cost = 10
+		prerequisite = { focus = NOX_the_great_houses }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.05
+			NOX_trifarix_gain_might_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_court_house_medarda
+		icon = GFX_focus_CHI_connections_with_shanghai_elites
+		x = 42
+		y = 2
+		cost = 10
+		prerequisite = { focus = NOX_the_great_houses }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			171 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			NOX_trifarix_gain_vision_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_minotaur_clans
+		icon = GFX_focus_IRQ_approach_tribes_for_support
+		x = 44
+		y = 2
+		cost = 10
+		prerequisite = { focus = NOX_the_great_houses }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 10000
+			army_experience = 5
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_oaths_of_the_great_houses
+		icon = GFX_goal_generic_national_unity
+		x = 42
+		y = 3
+		cost = 10
+		prerequisite = { focus = NOX_settle_the_darkwill_loyalists }
+		prerequisite = { focus = NOX_court_house_medarda }
+		prerequisite = { focus = NOX_the_minotaur_clans }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_political_power = 75
+			army_experience = 15
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_focus_on_unity
+		icon = GFX_goal_generic_national_unity
+		x = 31
+		y = 7
+		cost = 10
+		prerequisite = { focus = NOX_the_trifarian_legion }
+		prerequisite = { focus = NOX_stewards_of_the_provinces }
+		prerequisite = { focus = NOX_the_black_rose_question }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			if = { limit = { has_idea = newAscension } swap_ideas = { remove_idea = newAscension add_idea = noxianStrength } }
+			else = { add_ideas = noxianStrength }
+			NOX_trifarix_gain_might_5 = yes
+			NOX_trifarix_gain_vision_5 = yes
+			NOX_trifarix_gain_guile_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_noxus_will_rise
+		icon = GFX_goal_generic_major_war
+		x = 31
+		y = 8
+		cost = 10
+		prerequisite = { focus = NOX_focus_on_unity }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_war_support = 0.10
+			NOX_trifarix_gain_might_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_noxian_federation
+		icon = GFX_goal_generic_major_alliance
+		x = 25
+		y = 9
+		cost = 10
+		prerequisite = { focus = NOX_noxus_will_rise }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = { limit = { is_in_faction = no } create_faction_from_template = faction_template_NOX_federation }
+			if = { limit = { is_faction_leader = yes } every_country = { limit = { is_subject_of = ROOT is_in_faction = no } ROOT = { add_to_faction = PREV } } }
+			NOX_trifarix_gain_vision_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_return_to_ionia
+		icon = GFX_goal_generic_amphibious_assault
+		x = 28
+		y = 9
+		cost = 10
+		prerequisite = { focus = NOX_noxus_will_rise }
+		available = { ION = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { has_war_with = ION } NOT = { is_in_faction_with = ION }  }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			create_wargoal = { type = annex_everything target = ION }
+			army_experience = 10
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_demacian_reckoning
+		icon = GFX_DEM_attack_noxus
+		x = 31
+		y = 9
+		cost = 10
+		prerequisite = { focus = NOX_noxus_will_rise }
+		available = { DEM = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { has_war_with = DEM } NOT = { is_in_faction_with = DEM }  }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			create_wargoal = { type = annex_everything target = DEM }
+			army_experience = 10
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_return_to_the_freljord
+		icon = GFX_goal_generic_occupy_start_war
+		x = 34
+		y = 9
+		cost = 10
+		prerequisite = { focus = NOX_noxus_will_rise }
+		available = { WIN = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { has_war_with = WIN } NOT = { is_in_faction_with = WIN }  }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			create_wargoal = { type = annex_everything target = WIN }
+			army_experience = 10
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_serpent_isles
+		icon = GFX_goal_generic_occupy_states_coastal
+		x = 37
+		y = 9
+		cost = 10
+		prerequisite = { focus = NOX_noxus_will_rise }
+		available = { BLG = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { has_war_with = BLG } NOT = { is_in_faction_with = BLG }  }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			create_wargoal = { type = annex_everything target = BLG }
+			navy_experience = 10
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_shuriman_frontier
+		icon = GFX_goal_generic_territory_or_war
+		x = 40
+		y = 9
+		cost = 10
+		prerequisite = { focus = NOX_noxus_will_rise }
+		available = { SHU = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { has_war_with = SHU } NOT = { is_in_faction_with = SHU } OR = { SHU = { has_war = yes } SHU = { has_stability < 0.40 } } }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			create_wargoal = { type = annex_everything target = SHU }
+			army_experience = 10
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_city_of_progress
+		icon = GFX_goal_generic_scientific_exchange
+		x = 43
+		y = 9
+		cost = 10
+		prerequisite = { focus = NOX_noxus_will_rise }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NOX_the_city_of_progress bonus = 0.5 uses = 2 category = electronics }
+			add_tech_bonus = { name = NOX_the_city_of_progress_ind bonus = 0.5 uses = 1 category = industry }
+			custom_effect_tooltip = NOX_ms_vision_5_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_avenge_the_placidium
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 28
+		y = 10
+		cost = 10
+		prerequisite = { focus = NOX_return_to_ionia }
+		available = { has_war_with = ION }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_timed_idea = { idea = NOX_avenge_the_placidium_idea days = 180 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_ambush_in_the_argent_mountains
+		icon = GFX_goal_generic_special_forces
+		x = 31
+		y = 10
+		cost = 10
+		prerequisite = { focus = NOX_the_demacian_reckoning }
+		available = { DEM = { exists = yes } }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			DEM = { add_stability = -0.05 add_war_support = -0.05 }
+			NOX_trifarix_gain_guile_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_lessons_of_the_freljord
+		icon = GFX_goal_generic_defence
+		x = 34
+		y = 10
+		cost = 10
+		prerequisite = { focus = NOX_return_to_the_freljord }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = NOX_lessons_of_the_freljord_idea
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_noxtoraa_over_shurima
+		icon = GFX_goal_generic_fortify_city
+		x = 40
+		y = 10
+		cost = 10
+		prerequisite = { focus = NOX_the_shuriman_frontier }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			every_owned_state = { limit = { NOT = { is_core_of = ROOT } is_fully_controlled_by = ROOT } add_compliance = 10 }
+			army_experience = 10
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_remembered_forever
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 31
+		y = 11
+		cost = 10
+		prerequisite = { focus = NOX_avenge_the_placidium focus = NOX_ambush_in_the_argent_mountains focus = NOX_lessons_of_the_freljord focus = NOX_the_serpent_isles focus = NOX_the_noxtoraa_over_shurima }
+		available = { num_of_controlled_states > 55 has_idea = noxianStrength }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			swap_ideas = { remove_idea = noxianStrength add_idea = NOX_stand_with_noxus }
+			NOX_trifarix_gain_might_5 = yes
+			NOX_trifarix_gain_vision_5 = yes
+			NOX_trifarix_gain_guile_5 = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_after_dalu_bay
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 47
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			navy_experience = 15
+			add_doctrine_cost_reduction = { name = NOX_after_dalu_bay cost_reduction = 0.5 uses = 1 category = naval_doctrine }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_immortal_harbor
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 46
+		y = 1
+		cost = 10
+		prerequisite = { focus = NOX_after_dalu_bay }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			191 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } } }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_basilich_shipwrights
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 48
+		y = 1
+		cost = 10
+		prerequisite = { focus = NOX_after_dalu_bay }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			202 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } }
+			202 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_building_construction = { type = naval_base level = 2 instant_build = yes } } }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_leviathan_program
+		icon = GFX_goal_generic_navy_battleship
+		x = 46
+		y = 2
+		cost = 10
+		prerequisite = { focus = NOX_the_immortal_harbor }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_tech_bonus = { name = NOX_the_leviathan_program bonus = 0.5 uses = 1 category = bb_tech }
+			add_tech_bonus = { name = NOX_the_leviathan_program_ca bonus = 0.5 uses = 1 category = ca_tech }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_wolves_of_the_conquerors_sea
+		icon = GFX_goal_generic_wolf_pack
+		x = 48
+		y = 2
+		cost = 10
+		prerequisite = { focus = NOX_basilich_shipwrights }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_tech_bonus = { name = NOX_wolves_of_the_conquerors_sea bonus = 0.5 uses = 1 category = dd_tech }
+			add_tech_bonus = { name = NOX_wolves_of_the_conquerors_sea_ss bonus = 0.5 uses = 1 category = ss_tech }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_noxian_admiralty
+		icon = GFX_focus_GER_navy
+		x = 47
+		y = 3
+		cost = 10
+		prerequisite = { focus = NOX_the_leviathan_program }
+		prerequisite = { focus = NOX_wolves_of_the_conquerors_sea }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_ideas = NOX_noxian_admiralty
+			add_doctrine_cost_reduction = { name = NOX_the_noxian_admiralty cost_reduction = 0.5 uses = 1 category = naval_doctrine }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = NOX_the_ionian_crossing
+		icon = GFX_goal_generic_amphibious_assault
+		x = 47
+		y = 4
+		cost = 10
+		prerequisite = { focus = NOX_the_noxian_admiralty }
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = NOX_ionian_crossing
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+}

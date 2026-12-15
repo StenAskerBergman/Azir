@@ -1,0 +1,111 @@
+ideas = {
+	mage_status_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_mre_asylum = {
+			picture = rt_badge_channel
+			allowed = { original_tag = MRE }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_mre = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_mre_testimony
+					has_idea = rt_nlaw_mre_tunnels
+				}
+			}
+			available = {
+				rt_law_set_mre = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				stability_factor = 0.04
+				consumer_goods_factor = 0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_mage_status_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	courts_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_mre_testimony = {
+			picture = rt_badge_scales
+			allowed = { original_tag = MRE }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_mre = yes }
+			available = {
+				rt_law_set_mre = yes
+				has_idea = rt_nlaw_mre_asylum
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				compliance_gain = 0.02
+				political_power_factor = -0.04
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_courts_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	education_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_mre_tunnels = {
+			picture = rt_face_MRE_9
+			allowed = { original_tag = MRE }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_mre = yes }
+			available = {
+				rt_law_set_mre = yes
+				has_idea = rt_nlaw_mre_asylum
+				has_completed_focus = MRE_aid_the_escape
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				research_speed_factor = 0.04
+				production_speed_buildings_factor = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_education_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+}

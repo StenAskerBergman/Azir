@@ -1,0 +1,1562 @@
+rt_legislation = {
+	rt_open_book_1 = {
+		icon = rt_badge_freedom
+		visible = { NOT = { has_country_flag = rt_read_open } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_open } hidden_effect = { set_country_flag = rt_read_book_1 } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_close_book_1 = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_book_1 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_book_1 } hidden_effect = { clr_country_flag = rt_read_open } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_freedom_laws = {
+		icon = rt_badge_freedom
+		visible = { has_country_flag = rt_read_book_1 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_freedom_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_freedom_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_freedom_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_freedom_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_record_rt_freedom_abolished = {
+		icon = rt_badge_freedom
+		visible = { has_country_flag = rt_read_freedom_laws has_idea = rt_freedom_abolished }
+		available = { custom_trigger_tooltip = { tooltip = rt_settlement_tt always = no } }
+		cost = 0
+		complete_effect = { hidden_effect = { } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_record_rt_freedom_service = {
+		icon = rt_badge_freedom
+		visible = { has_country_flag = rt_read_freedom_laws has_idea = rt_freedom_service }
+		available = { custom_trigger_tooltip = { tooltip = rt_settlement_tt always = no } }
+		cost = 0
+		complete_effect = { hidden_effect = { } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_record_rt_freedom_rights = {
+		icon = rt_badge_freedom
+		visible = { has_country_flag = rt_read_freedom_laws has_idea = rt_freedom_rights }
+		available = { custom_trigger_tooltip = { tooltip = rt_settlement_tt always = no } }
+		cost = 0
+		complete_effect = { hidden_effect = { } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_record_rt_freedom_licensed = {
+		icon = rt_badge_freedom
+		visible = { has_country_flag = rt_read_freedom_laws has_idea = rt_freedom_licensed }
+		available = { custom_trigger_tooltip = { tooltip = rt_settlement_tt always = no } }
+		cost = 0
+		complete_effect = { hidden_effect = { } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_record_rt_freedom_protected = {
+		icon = rt_badge_freedom
+		visible = { has_country_flag = rt_read_freedom_laws has_idea = rt_freedom_protected }
+		available = { custom_trigger_tooltip = { tooltip = rt_settlement_tt always = no } }
+		cost = 0
+		complete_effect = { hidden_effect = { } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_record_rt_freedom_empire = {
+		icon = rt_badge_freedom
+		visible = { has_country_flag = rt_read_freedom_laws has_idea = rt_freedom_empire }
+		available = { custom_trigger_tooltip = { tooltip = rt_settlement_tt always = no } }
+		cost = 0
+		complete_effect = { hidden_effect = { } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_record_rt_freedom_pens = {
+		icon = rt_badge_freedom
+		visible = { has_country_flag = rt_read_freedom_laws has_idea = rt_freedom_pens }
+		available = { custom_trigger_tooltip = { tooltip = rt_settlement_tt always = no } }
+		cost = 0
+		complete_effect = { hidden_effect = { } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_record_rt_freedom_state = {
+		icon = rt_badge_freedom
+		visible = { has_country_flag = rt_read_freedom_laws has_idea = rt_freedom_state }
+		available = { custom_trigger_tooltip = { tooltip = rt_settlement_tt always = no } }
+		cost = 0
+		complete_effect = { hidden_effect = { } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_record_rt_freedom_lawless = {
+		icon = rt_badge_freedom
+		visible = { has_country_flag = rt_read_freedom_laws has_idea = rt_freedom_lawless }
+		available = { custom_trigger_tooltip = { tooltip = rt_settlement_tt always = no } }
+		cost = 0
+		complete_effect = { hidden_effect = { } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_record_rt_freedom_custom = {
+		icon = rt_badge_freedom
+		visible = { has_country_flag = rt_read_freedom_laws has_idea = rt_freedom_custom }
+		available = { custom_trigger_tooltip = { tooltip = rt_settlement_tt always = no } }
+		cost = 0
+		complete_effect = { hidden_effect = { } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_jurisdiction_laws = {
+		icon = rt_badge_village
+		visible = { has_country_flag = rt_read_book_1 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_jurisdiction_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_jurisdiction_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_jurisdiction_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_jurisdiction_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_jurisdiction_custom = {
+		icon = rt_badge_village
+		visible = { has_country_flag = rt_read_jurisdiction_laws rt_use_generic_jurisdiction_laws = yes }
+		available = { NOT = { has_idea = rt_jurisdiction_custom } }
+		cost = 100
+		complete_effect = { add_ideas = rt_jurisdiction_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_jurisdiction_bench = {
+		icon = rt_badge_village
+		visible = { has_country_flag = rt_read_jurisdiction_laws rt_use_generic_jurisdiction_laws = yes }
+		available = { NOT = { has_idea = rt_jurisdiction_bench } }
+		cost = 100
+		complete_effect = { add_ideas = rt_jurisdiction_bench }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_jurisdiction_appeal = {
+		icon = rt_badge_village
+		visible = { has_country_flag = rt_read_jurisdiction_laws rt_use_generic_jurisdiction_laws = yes }
+		available = { NOT = { has_idea = rt_jurisdiction_appeal } }
+		cost = 100
+		complete_effect = { add_ideas = rt_jurisdiction_appeal }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_courts_laws = {
+		icon = rt_badge_scales
+		visible = { has_country_flag = rt_read_book_1 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_courts_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_courts_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_courts_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_courts_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_courts_custom = {
+		icon = rt_badge_scales
+		visible = { has_country_flag = rt_read_courts_laws rt_use_generic_courts_laws = yes }
+		available = { NOT = { has_idea = rt_courts_custom } OR = { NOT = { has_idea = rt_nlaw_coast_customs } AND = { NOR = { has_idea = rt_nlaw_coast_survey has_idea = rt_nlaw_coast_billets } } } OR = { NOT = { has_idea = rt_nlaw_mud_charter } AND = { NOR = { has_idea = rt_nlaw_mud_flood has_idea = rt_nlaw_mud_pilots } } } OR = { NOT = { has_idea = rt_nlaw_aur_tide } AND = { NOR = { has_idea = rt_nlaw_aur_charts has_idea = rt_nlaw_aur_berths } } } }
+		cost = 150
+		complete_effect = { add_ideas = rt_courts_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_courts_code = {
+		icon = rt_badge_scales
+		visible = { has_country_flag = rt_read_courts_laws rt_use_generic_courts_laws = yes }
+		available = { NOT = { has_idea = rt_courts_code } has_stability > 0.35 OR = { NOT = { has_idea = rt_nlaw_coast_customs } AND = { NOR = { has_idea = rt_nlaw_coast_survey has_idea = rt_nlaw_coast_billets } } } OR = { NOT = { has_idea = rt_nlaw_mud_charter } AND = { NOR = { has_idea = rt_nlaw_mud_flood has_idea = rt_nlaw_mud_pilots } } } OR = { NOT = { has_idea = rt_nlaw_aur_tide } AND = { NOR = { has_idea = rt_nlaw_aur_charts has_idea = rt_nlaw_aur_berths } } } }
+		cost = 150
+		complete_effect = { add_ideas = rt_courts_code }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_courts_mediation = {
+		icon = rt_badge_compact
+		visible = { has_country_flag = rt_read_courts_laws rt_use_generic_courts_laws = yes }
+		available = { NOT = { has_idea = rt_courts_mediation } has_war = no OR = { NOT = { has_idea = rt_nlaw_coast_customs } AND = { NOR = { has_idea = rt_nlaw_coast_survey has_idea = rt_nlaw_coast_billets } } } OR = { NOT = { has_idea = rt_nlaw_mud_charter } AND = { NOR = { has_idea = rt_nlaw_mud_flood has_idea = rt_nlaw_mud_pilots } } } OR = { NOT = { has_idea = rt_nlaw_aur_tide } AND = { NOR = { has_idea = rt_nlaw_aur_charts has_idea = rt_nlaw_aur_berths } } } }
+		cost = 150
+		complete_effect = { add_ideas = rt_courts_mediation }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_coast_customs = {
+		icon = rt_badge_scales
+		visible = { has_country_flag = rt_read_courts_laws OR = { original_tag = BLZ original_tag = TRS original_tag = UZR } rt_law_set_coast = yes }
+		available = { NOT = { has_idea = rt_nlaw_coast_customs } rt_law_set_coast = yes OR = { NOT = { has_idea = rt_nlaw_coast_customs } AND = { NOR = { has_idea = rt_nlaw_coast_survey has_idea = rt_nlaw_coast_billets } } } OR = { NOT = { has_idea = rt_nlaw_mud_charter } AND = { NOR = { has_idea = rt_nlaw_mud_flood has_idea = rt_nlaw_mud_pilots } } } OR = { NOT = { has_idea = rt_nlaw_aur_tide } AND = { NOR = { has_idea = rt_nlaw_aur_charts has_idea = rt_nlaw_aur_berths } } } }
+		cost = 100
+		complete_effect = { add_ideas = rt_nlaw_coast_customs }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_cry_compensation = {
+		icon = rt_badge_scales
+		visible = { has_country_flag = rt_read_courts_laws original_tag = CRY rt_law_set_cry = yes }
+		available = { NOT = { has_idea = rt_nlaw_cry_compensation } rt_law_set_cry = yes has_idea = rt_nlaw_cry_claim OR = { NOT = { has_idea = rt_nlaw_coast_customs } AND = { NOR = { has_idea = rt_nlaw_coast_survey has_idea = rt_nlaw_coast_billets } } } OR = { NOT = { has_idea = rt_nlaw_mud_charter } AND = { NOR = { has_idea = rt_nlaw_mud_flood has_idea = rt_nlaw_mud_pilots } } } OR = { NOT = { has_idea = rt_nlaw_aur_tide } AND = { NOR = { has_idea = rt_nlaw_aur_charts has_idea = rt_nlaw_aur_berths } } } }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_cry_compensation }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_zau_lift = {
+		icon = rt_badge_scales
+		visible = { has_country_flag = rt_read_courts_laws original_tag = ZAU rt_law_set_zau = yes }
+		available = { NOT = { has_idea = rt_nlaw_zau_lift } rt_law_set_zau = yes has_idea = rt_nlaw_zau_dispensary OR = { NOT = { has_idea = rt_nlaw_coast_customs } AND = { NOR = { has_idea = rt_nlaw_coast_survey has_idea = rt_nlaw_coast_billets } } } OR = { NOT = { has_idea = rt_nlaw_mud_charter } AND = { NOR = { has_idea = rt_nlaw_mud_flood has_idea = rt_nlaw_mud_pilots } } } OR = { NOT = { has_idea = rt_nlaw_aur_tide } AND = { NOR = { has_idea = rt_nlaw_aur_charts has_idea = rt_nlaw_aur_berths } } } }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_zau_lift }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_mud_charter = {
+		icon = rt_badge_contracts
+		visible = { has_country_flag = rt_read_courts_laws original_tag = MUD rt_law_set_mud = yes }
+		available = { NOT = { has_idea = rt_nlaw_mud_charter } rt_law_set_mud = yes OR = { NOT = { has_idea = rt_nlaw_coast_customs } AND = { NOR = { has_idea = rt_nlaw_coast_survey has_idea = rt_nlaw_coast_billets } } } OR = { NOT = { has_idea = rt_nlaw_mud_charter } AND = { NOR = { has_idea = rt_nlaw_mud_flood has_idea = rt_nlaw_mud_pilots } } } OR = { NOT = { has_idea = rt_nlaw_aur_tide } AND = { NOR = { has_idea = rt_nlaw_aur_charts has_idea = rt_nlaw_aur_berths } } } }
+		cost = 100
+		complete_effect = { add_ideas = rt_nlaw_mud_charter }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_aur_tide = {
+		icon = rt_badge_scales
+		visible = { has_country_flag = rt_read_courts_laws original_tag = AUR rt_law_set_aur = yes }
+		available = { NOT = { has_idea = rt_nlaw_aur_tide } rt_law_set_aur = yes OR = { NOT = { has_idea = rt_nlaw_coast_customs } AND = { NOR = { has_idea = rt_nlaw_coast_survey has_idea = rt_nlaw_coast_billets } } } OR = { NOT = { has_idea = rt_nlaw_mud_charter } AND = { NOR = { has_idea = rt_nlaw_mud_flood has_idea = rt_nlaw_mud_pilots } } } OR = { NOT = { has_idea = rt_nlaw_aur_tide } AND = { NOR = { has_idea = rt_nlaw_aur_charts has_idea = rt_nlaw_aur_berths } } } }
+		cost = 100
+		complete_effect = { add_ideas = rt_nlaw_aur_tide }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_win_knot = {
+		icon = rt_badge_scales
+		visible = { has_country_flag = rt_read_courts_laws original_tag = WIN rt_law_set_win = yes }
+		available = { NOT = { has_idea = rt_nlaw_win_knot } rt_law_set_win = yes has_idea = rt_nlaw_win_share OR = { NOT = { has_idea = rt_nlaw_coast_customs } AND = { NOR = { has_idea = rt_nlaw_coast_survey has_idea = rt_nlaw_coast_billets } } } OR = { NOT = { has_idea = rt_nlaw_mud_charter } AND = { NOR = { has_idea = rt_nlaw_mud_flood has_idea = rt_nlaw_mud_pilots } } } OR = { NOT = { has_idea = rt_nlaw_aur_tide } AND = { NOR = { has_idea = rt_nlaw_aur_charts has_idea = rt_nlaw_aur_berths } } } }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_win_knot }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_mre_testimony = {
+		icon = rt_badge_scales
+		visible = { has_country_flag = rt_read_courts_laws original_tag = MRE rt_law_set_mre = yes }
+		available = { NOT = { has_idea = rt_nlaw_mre_testimony } rt_law_set_mre = yes has_idea = rt_nlaw_mre_asylum OR = { NOT = { has_idea = rt_nlaw_coast_customs } AND = { NOR = { has_idea = rt_nlaw_coast_survey has_idea = rt_nlaw_coast_billets } } } OR = { NOT = { has_idea = rt_nlaw_mud_charter } AND = { NOR = { has_idea = rt_nlaw_mud_flood has_idea = rt_nlaw_mud_pilots } } } OR = { NOT = { has_idea = rt_nlaw_aur_tide } AND = { NOR = { has_idea = rt_nlaw_aur_charts has_idea = rt_nlaw_aur_berths } } } }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_mre_testimony }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_enclave_water = {
+		icon = rt_badge_scales
+		visible = { has_country_flag = rt_read_courts_laws original_tag = XER rt_law_set_enclave = yes }
+		available = { NOT = { has_idea = rt_nlaw_enclave_water } rt_law_set_enclave = yes has_idea = rt_nlaw_enclave_standards OR = { NOT = { has_idea = rt_nlaw_coast_customs } AND = { NOR = { has_idea = rt_nlaw_coast_survey has_idea = rt_nlaw_coast_billets } } } OR = { NOT = { has_idea = rt_nlaw_mud_charter } AND = { NOR = { has_idea = rt_nlaw_mud_flood has_idea = rt_nlaw_mud_pilots } } } OR = { NOT = { has_idea = rt_nlaw_aur_tide } AND = { NOR = { has_idea = rt_nlaw_aur_charts has_idea = rt_nlaw_aur_berths } } } }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_enclave_water }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_sentence_laws = {
+		icon = rt_badge_prison
+		visible = { has_country_flag = rt_read_book_1 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_sentence_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_sentence_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_sentence_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_sentence_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_sentence_custom = {
+		icon = rt_badge_prison
+		visible = { has_country_flag = rt_read_sentence_laws rt_use_generic_sentence_laws = yes }
+		available = { NOT = { has_idea = rt_sentence_custom } }
+		cost = 150
+		complete_effect = { add_ideas = rt_sentence_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_sentence_stay = {
+		icon = rt_badge_prison
+		visible = { has_country_flag = rt_read_sentence_laws rt_use_generic_sentence_laws = yes }
+		available = { NOT = { has_idea = rt_sentence_stay } }
+		cost = 150
+		complete_effect = { add_ideas = rt_sentence_stay }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_sentence_abolition = {
+		icon = rt_badge_prison
+		visible = { has_country_flag = rt_read_sentence_laws rt_use_generic_sentence_laws = yes }
+		available = { NOT = { has_idea = rt_sentence_abolition } has_idea = rt_sentence_stay }
+		cost = 150
+		complete_effect = { add_ideas = rt_sentence_abolition }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_public_order_laws = {
+		icon = rt_badge_wing
+		visible = { has_country_flag = rt_read_book_1 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_public_order_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_public_order_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_public_order_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_public_order_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_order_town_watch = {
+		icon = rt_badge_wing
+		visible = { has_country_flag = rt_read_public_order_laws rt_use_generic_public_order_laws = yes }
+		available = { NOT = { has_idea = rt_order_town_watch } }
+		cost = 150
+		complete_effect = { add_ideas = rt_order_town_watch }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_order_city_guard = {
+		icon = rt_badge_officer
+		visible = { has_country_flag = rt_read_public_order_laws rt_use_generic_public_order_laws = yes }
+		available = { NOT = { has_idea = rt_order_city_guard } has_stability > 0.3 }
+		cost = 150
+		complete_effect = { add_ideas = rt_order_city_guard }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_order_martial_rule = {
+		icon = rt_badge_wing
+		visible = { has_country_flag = rt_read_public_order_laws rt_use_generic_public_order_laws = yes }
+		available = { NOT = { has_idea = rt_order_martial_rule } OR = { has_war = yes has_stability < 0.3 } }
+		cost = 150
+		complete_effect = { add_ideas = rt_order_martial_rule }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_thralls_watch = {
+		icon = rt_badge_wing
+		visible = { has_country_flag = rt_read_public_order_laws original_tag = FRO rt_law_set_thralls = yes }
+		available = { NOT = { has_idea = rt_nlaw_thralls_watch } rt_law_set_thralls = yes has_idea = rt_nlaw_thralls_custody has_completed_focus = FRO_reinforce_the_true_ice }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_thralls_watch }
+		ai_will_do = { factor = 0 }
+	}
+	rt_open_book_2 = {
+		icon = rt_badge_pact
+		visible = { NOT = { has_country_flag = rt_read_open } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_open } hidden_effect = { set_country_flag = rt_read_book_2 } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_close_book_2 = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_book_2 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_book_2 } hidden_effect = { clr_country_flag = rt_read_open } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_treaty_laws = {
+		icon = rt_badge_pact
+		visible = { has_country_flag = rt_read_book_2 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_treaty_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_treaty_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_treaty_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_treaty_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_treaty_custom = {
+		icon = rt_badge_pact
+		visible = { has_country_flag = rt_read_treaty_laws rt_use_generic_treaty_laws = yes }
+		available = { NOT = { has_idea = rt_treaty_custom } OR = { NOT = { has_idea = rt_covenant_roads } AND = { always = no } } OR = { NOT = { has_idea = rt_covenant_guards } AND = { always = no } } }
+		cost = 100
+		complete_effect = { add_ideas = rt_treaty_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_treaty_witness = {
+		icon = rt_badge_contracts
+		visible = { has_country_flag = rt_read_treaty_laws rt_use_generic_treaty_laws = yes }
+		available = { NOT = { has_idea = rt_treaty_witness } rt_contact_reform_permitted = yes OR = { NOT = { has_idea = rt_covenant_roads } AND = { always = no } } OR = { NOT = { has_idea = rt_covenant_guards } AND = { always = no } } }
+		cost = 100
+		complete_effect = { add_ideas = rt_treaty_witness }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_treaty_charter = {
+		icon = rt_badge_pact
+		visible = { has_country_flag = rt_read_treaty_laws rt_use_generic_treaty_laws = yes }
+		available = { NOT = { has_idea = rt_treaty_charter } rt_contact_reform_permitted = yes OR = { NOT = { has_idea = rt_covenant_roads } AND = { always = no } } OR = { NOT = { has_idea = rt_covenant_guards } AND = { always = no } } }
+		cost = 100
+		complete_effect = { add_ideas = rt_treaty_charter }
+		ai_will_do = { factor = 0 }
+	}
+	rt_record_rt_covenant_roads = {
+		icon = rt_badge_pact
+		visible = { has_country_flag = rt_read_treaty_laws has_idea = rt_covenant_roads }
+		available = { custom_trigger_tooltip = { tooltip = rt_settlement_tt always = no } }
+		cost = 0
+		complete_effect = { hidden_effect = { } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_record_rt_covenant_guards = {
+		icon = rt_badge_pact
+		visible = { has_country_flag = rt_read_treaty_laws has_idea = rt_covenant_guards }
+		available = { custom_trigger_tooltip = { tooltip = rt_settlement_tt always = no } }
+		cost = 0
+		complete_effect = { hidden_effect = { } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_foreign_contact_laws = {
+		icon = rt_badge_caravan
+		visible = { has_country_flag = rt_read_book_2 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_foreign_contact_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_foreign_contact_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_foreign_contact_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_foreign_contact_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_contact_customary = {
+		icon = rt_badge_caravan
+		visible = { has_country_flag = rt_read_foreign_contact_laws rt_use_generic_foreign_contact_laws = yes }
+		available = { NOT = { has_idea = rt_contact_customary } }
+		cost = 150
+		complete_effect = { add_ideas = rt_contact_customary }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_contact_open = {
+		icon = rt_badge_caravan
+		visible = { has_country_flag = rt_read_foreign_contact_laws rt_use_generic_foreign_contact_laws = yes }
+		available = { NOT = { has_idea = rt_contact_open } rt_contact_reform_permitted = yes }
+		cost = 150
+		complete_effect = { add_ideas = rt_contact_open }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_contact_closed = {
+		icon = rt_badge_caravan
+		visible = { has_country_flag = rt_read_foreign_contact_laws rt_use_generic_foreign_contact_laws = yes }
+		available = { NOT = { has_idea = rt_contact_closed } rt_contact_reform_permitted = yes has_war = no }
+		cost = 150
+		complete_effect = { add_ideas = rt_contact_closed }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_social_order_laws = {
+		icon = rt_badge_crown
+		visible = { has_country_flag = rt_read_book_2 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_social_order_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_social_order_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_social_order_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_social_order_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_society_custom = {
+		icon = rt_badge_crown
+		visible = { has_country_flag = rt_read_social_order_laws rt_use_generic_social_order_laws = yes }
+		available = { NOT = { has_idea = rt_society_custom } OR = { NOT = { has_idea = rt_nlaw_win_share } AND = { NOR = { has_idea = rt_nlaw_win_stores has_idea = rt_nlaw_win_knot } } } }
+		cost = 150
+		complete_effect = { add_ideas = rt_society_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_society_houses = {
+		icon = rt_badge_crown
+		visible = { has_country_flag = rt_read_social_order_laws rt_use_generic_social_order_laws = yes }
+		available = { NOT = { has_idea = rt_society_houses } OR = { NOT = { has_idea = rt_nlaw_win_share } AND = { NOR = { has_idea = rt_nlaw_win_stores has_idea = rt_nlaw_win_knot } } } }
+		cost = 150
+		complete_effect = { add_ideas = rt_society_houses }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_society_service = {
+		icon = rt_badge_crown
+		visible = { has_country_flag = rt_read_social_order_laws rt_use_generic_social_order_laws = yes }
+		available = { NOT = { has_idea = rt_society_service } has_stability > 0.4 OR = { NOT = { has_idea = rt_nlaw_win_share } AND = { NOR = { has_idea = rt_nlaw_win_stores has_idea = rt_nlaw_win_knot } } } }
+		cost = 150
+		complete_effect = { add_ideas = rt_society_service }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_win_share = {
+		icon = rt_badge_hearth
+		visible = { has_country_flag = rt_read_social_order_laws original_tag = WIN rt_law_set_win = yes }
+		available = { NOT = { has_idea = rt_nlaw_win_share } rt_law_set_win = yes OR = { NOT = { has_idea = rt_nlaw_win_share } AND = { NOR = { has_idea = rt_nlaw_win_stores has_idea = rt_nlaw_win_knot } } } }
+		cost = 100
+		complete_effect = { add_ideas = rt_nlaw_win_share }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_order_exams = {
+		icon = rt_badge_crown
+		visible = { has_country_flag = rt_read_social_order_laws original_tag = XER rt_law_set_order = yes }
+		available = { NOT = { has_idea = rt_nlaw_order_exams } rt_law_set_order = yes has_idea = rt_nlaw_order_conclave OR = { NOT = { has_idea = rt_nlaw_win_share } AND = { NOR = { has_idea = rt_nlaw_win_stores has_idea = rt_nlaw_win_knot } } } }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_order_exams }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_substances_laws = {
+		icon = rt_badge_market
+		visible = { has_country_flag = rt_read_book_2 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_substances_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_substances_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_substances_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_substances_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_substances_custom = {
+		icon = rt_badge_market
+		visible = { has_country_flag = rt_read_substances_laws rt_use_generic_substances_laws = yes }
+		available = { NOT = { has_idea = rt_substances_custom } OR = { NOT = { has_idea = rt_nlaw_zau_dispensary } AND = { NOR = { has_idea = rt_nlaw_zau_lift has_idea = rt_nlaw_zau_ventilation } } } }
+		cost = 150
+		complete_effect = { add_ideas = rt_substances_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_substances_licence = {
+		icon = rt_badge_market
+		visible = { has_country_flag = rt_read_substances_laws rt_use_generic_substances_laws = yes }
+		available = { NOT = { has_idea = rt_substances_licence } OR = { NOT = { has_idea = rt_nlaw_zau_dispensary } AND = { NOR = { has_idea = rt_nlaw_zau_lift has_idea = rt_nlaw_zau_ventilation } } } }
+		cost = 150
+		complete_effect = { add_ideas = rt_substances_licence }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_substances_ban = {
+		icon = rt_badge_market
+		visible = { has_country_flag = rt_read_substances_laws rt_use_generic_substances_laws = yes }
+		available = { NOT = { has_idea = rt_substances_ban } OR = { NOT = { has_idea = rt_nlaw_zau_dispensary } AND = { NOR = { has_idea = rt_nlaw_zau_lift has_idea = rt_nlaw_zau_ventilation } } } }
+		cost = 150
+		complete_effect = { add_ideas = rt_substances_ban }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_zau_dispensary = {
+		icon = rt_badge_market
+		visible = { has_country_flag = rt_read_substances_laws original_tag = ZAU rt_law_set_zau = yes }
+		available = { NOT = { has_idea = rt_nlaw_zau_dispensary } rt_law_set_zau = yes OR = { NOT = { has_idea = rt_nlaw_zau_dispensary } AND = { NOR = { has_idea = rt_nlaw_zau_lift has_idea = rt_nlaw_zau_ventilation } } } }
+		cost = 100
+		complete_effect = { add_ideas = rt_nlaw_zau_dispensary }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_public_speech_laws = {
+		icon = rt_badge_muster
+		visible = { has_country_flag = rt_read_book_2 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_public_speech_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_public_speech_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_public_speech_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_public_speech_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_speech_custom = {
+		icon = rt_badge_muster
+		visible = { has_country_flag = rt_read_public_speech_laws rt_use_generic_public_speech_laws = yes }
+		available = { NOT = { has_idea = rt_speech_custom } }
+		cost = 150
+		complete_effect = { add_ideas = rt_speech_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_speech_forums = {
+		icon = rt_badge_muster
+		visible = { has_country_flag = rt_read_public_speech_laws rt_use_generic_public_speech_laws = yes }
+		available = { NOT = { has_idea = rt_speech_forums } has_war = no }
+		cost = 150
+		complete_effect = { add_ideas = rt_speech_forums }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_speech_bulletins = {
+		icon = rt_badge_muster
+		visible = { has_country_flag = rt_read_public_speech_laws rt_use_generic_public_speech_laws = yes }
+		available = { NOT = { has_idea = rt_speech_bulletins } has_war = yes }
+		cost = 150
+		complete_effect = { add_ideas = rt_speech_bulletins }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_fro_sealed = {
+		icon = rt_badge_muster
+		visible = { has_country_flag = rt_read_public_speech_laws original_tag = FRO rt_law_set_fro = yes }
+		available = { NOT = { has_idea = rt_nlaw_fro_sealed } rt_law_set_fro = yes has_idea = rt_nlaw_fro_keepers }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_fro_sealed }
+		ai_will_do = { factor = 0 }
+	}
+	rt_open_book_3 = {
+		icon = rt_badge_banner
+		visible = { NOT = { has_country_flag = rt_read_open } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_open } hidden_effect = { set_country_flag = rt_read_book_3 } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_close_book_3 = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_book_3 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_book_3 } hidden_effect = { clr_country_flag = rt_read_open } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_foreign_service_laws = {
+		icon = rt_badge_banner
+		visible = { has_country_flag = rt_read_book_3 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_foreign_service_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_foreign_service_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_foreign_service_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_foreign_service_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_foreign_service_custom = {
+		icon = rt_badge_banner
+		visible = { has_country_flag = rt_read_foreign_service_laws rt_use_generic_foreign_service_laws = yes }
+		available = { NOT = { has_idea = rt_foreign_service_custom } }
+		cost = 100
+		complete_effect = { add_ideas = rt_foreign_service_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_foreign_service_company = {
+		icon = rt_badge_banner
+		visible = { has_country_flag = rt_read_foreign_service_laws rt_use_generic_foreign_service_laws = yes }
+		available = { NOT = { has_idea = rt_foreign_service_company } rt_contact_reform_permitted = yes }
+		cost = 100
+		complete_effect = { add_ideas = rt_foreign_service_company }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_foreign_service_oath = {
+		icon = rt_badge_banner
+		visible = { has_country_flag = rt_read_foreign_service_laws rt_use_generic_foreign_service_laws = yes }
+		available = { NOT = { has_idea = rt_foreign_service_oath } rt_contact_reform_permitted = yes rt_has_common_drill = yes }
+		cost = 100
+		complete_effect = { add_ideas = rt_foreign_service_oath }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_service_term_laws = {
+		icon = rt_badge_levy
+		visible = { has_country_flag = rt_read_book_3 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_service_term_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_service_term_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_service_term_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_service_term_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_service_term_custom = {
+		icon = rt_badge_levy
+		visible = { has_country_flag = rt_read_service_term_laws rt_use_generic_service_term_laws = yes }
+		available = { NOT = { has_idea = rt_service_term_custom } }
+		cost = 100
+		complete_effect = { add_ideas = rt_service_term_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_service_term_season = {
+		icon = rt_badge_levy
+		visible = { has_country_flag = rt_read_service_term_laws rt_use_generic_service_term_laws = yes }
+		available = { NOT = { has_idea = rt_service_term_season } }
+		cost = 100
+		complete_effect = { add_ideas = rt_service_term_season }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_service_term_career = {
+		icon = rt_badge_levy
+		visible = { has_country_flag = rt_read_service_term_laws rt_use_generic_service_term_laws = yes }
+		available = { NOT = { has_idea = rt_service_term_career } OR = { has_idea = rt_wages_regular has_idea = rt_wages_retainer } }
+		cost = 100
+		complete_effect = { add_ideas = rt_service_term_career }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_reserves_laws = {
+		icon = rt_badge_militia
+		visible = { has_country_flag = rt_read_book_3 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_reserves_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_reserves_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_reserves_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_reserves_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_reserves_custom = {
+		icon = rt_badge_militia
+		visible = { has_country_flag = rt_read_reserves_laws rt_use_generic_reserves_laws = yes }
+		available = { NOT = { has_idea = rt_reserves_custom } }
+		cost = 100
+		complete_effect = { add_ideas = rt_reserves_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_reserves_drills = {
+		icon = rt_badge_militia
+		visible = { has_country_flag = rt_read_reserves_laws rt_use_generic_reserves_laws = yes }
+		available = { NOT = { has_idea = rt_reserves_drills } }
+		cost = 100
+		complete_effect = { add_ideas = rt_reserves_drills }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_reserves_watch = {
+		icon = rt_badge_militia
+		visible = { has_country_flag = rt_read_reserves_laws rt_use_generic_reserves_laws = yes }
+		available = { NOT = { has_idea = rt_reserves_watch } }
+		cost = 100
+		complete_effect = { add_ideas = rt_reserves_watch }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_war_stance_laws = {
+		icon = rt_badge_banners
+		visible = { has_country_flag = rt_read_book_3 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_war_stance_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_war_stance_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_war_stance_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_war_stance_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_stance_custom = {
+		icon = rt_badge_banners
+		visible = { has_country_flag = rt_read_war_stance_laws rt_use_generic_war_stance_laws = yes }
+		available = { NOT = { has_idea = rt_stance_custom } }
+		cost = 150
+		complete_effect = { add_ideas = rt_stance_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_stance_defence = {
+		icon = rt_badge_wing
+		visible = { has_country_flag = rt_read_war_stance_laws rt_use_generic_war_stance_laws = yes }
+		available = { NOT = { has_idea = rt_stance_defence } }
+		cost = 150
+		complete_effect = { add_ideas = rt_stance_defence }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_stance_readiness = {
+		icon = rt_badge_banners
+		visible = { has_country_flag = rt_read_war_stance_laws rt_use_generic_war_stance_laws = yes }
+		available = { NOT = { has_idea = rt_stance_readiness } has_war_support > 0.35 }
+		cost = 150
+		complete_effect = { add_ideas = rt_stance_readiness }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_kit_laws = {
+		icon = rt_badge_training
+		visible = { has_country_flag = rt_read_book_3 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_kit_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_kit_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_kit_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_kit_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_kit_custom = {
+		icon = rt_badge_training
+		visible = { has_country_flag = rt_read_kit_laws rt_use_generic_kit_laws = yes }
+		available = { NOT = { has_idea = rt_kit_custom } }
+		cost = 100
+		complete_effect = { add_ideas = rt_kit_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_kit_common = {
+		icon = rt_badge_training
+		visible = { has_country_flag = rt_read_kit_laws rt_use_generic_kit_laws = yes }
+		available = { NOT = { has_idea = rt_kit_common } }
+		cost = 100
+		complete_effect = { add_ideas = rt_kit_common }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_kit_field = {
+		icon = rt_badge_training
+		visible = { has_country_flag = rt_read_kit_laws rt_use_generic_kit_laws = yes }
+		available = { NOT = { has_idea = rt_kit_field } }
+		cost = 100
+		complete_effect = { add_ideas = rt_kit_field }
+		ai_will_do = { factor = 0 }
+	}
+	rt_open_book_4 = {
+		icon = rt_badge_harvest
+		visible = { NOT = { has_country_flag = rt_read_open } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_open } hidden_effect = { set_country_flag = rt_read_book_4 } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_close_book_4 = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_book_4 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_book_4 } hidden_effect = { clr_country_flag = rt_read_open } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_labour_laws = {
+		icon = rt_badge_harvest
+		visible = { has_country_flag = rt_read_book_4 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_labour_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_labour_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_labour_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_labour_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_labour_customary = {
+		icon = rt_badge_harvest
+		visible = { has_country_flag = rt_read_labour_laws rt_use_generic_labour_laws = yes }
+		available = { NOT = { has_idea = rt_labour_customary } }
+		cost = 150
+		complete_effect = { add_ideas = rt_labour_customary }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_labour_corvee = {
+		icon = rt_badge_harvest
+		visible = { has_country_flag = rt_read_labour_laws rt_use_generic_labour_laws = yes }
+		available = { NOT = { has_idea = rt_labour_corvee } rt_labour_reform_permitted = yes }
+		cost = 150
+		complete_effect = { add_ideas = rt_labour_corvee }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_labour_guild_charters = {
+		icon = rt_badge_harvest
+		visible = { has_country_flag = rt_read_labour_laws rt_use_generic_labour_laws = yes }
+		available = { NOT = { has_idea = rt_labour_guild_charters } rt_labour_reform_permitted = yes has_stability > 0.5 }
+		cost = 150
+		complete_effect = { add_ideas = rt_labour_guild_charters }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_army_wages_laws = {
+		icon = rt_badge_ingots
+		visible = { has_country_flag = rt_read_book_4 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_army_wages_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_army_wages_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_army_wages_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_army_wages_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_wages_customary = {
+		icon = rt_badge_ingots
+		visible = { has_country_flag = rt_read_army_wages_laws rt_use_generic_army_wages_laws = yes }
+		available = { NOT = { has_idea = rt_wages_customary } }
+		cost = 150
+		complete_effect = { add_ideas = rt_wages_customary }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_wages_regular = {
+		icon = rt_badge_ingots
+		visible = { has_country_flag = rt_read_army_wages_laws rt_use_generic_army_wages_laws = yes }
+		available = { NOT = { has_idea = rt_wages_regular } }
+		cost = 150
+		complete_effect = { add_ideas = rt_wages_regular }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_wages_retainer = {
+		icon = rt_badge_ingots
+		visible = { has_country_flag = rt_read_army_wages_laws rt_use_generic_army_wages_laws = yes }
+		available = { NOT = { has_idea = rt_wages_retainer } has_idea = rt_wages_regular rt_has_standing_guard = yes }
+		cost = 150
+		complete_effect = { add_ideas = rt_wages_retainer }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_workshop_laws = {
+		icon = rt_badge_works
+		visible = { has_country_flag = rt_read_book_4 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_workshop_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_workshop_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_workshop_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_workshop_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_workshop_custom = {
+		icon = rt_badge_works
+		visible = { has_country_flag = rt_read_workshop_laws rt_use_generic_workshop_laws = yes }
+		available = { NOT = { has_idea = rt_workshop_custom } }
+		cost = 150
+		complete_effect = { add_ideas = rt_workshop_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_workshop_patterns = {
+		icon = rt_badge_works
+		visible = { has_country_flag = rt_read_workshop_laws rt_use_generic_workshop_laws = yes }
+		available = { NOT = { has_idea = rt_workshop_patterns } }
+		cost = 150
+		complete_effect = { add_ideas = rt_workshop_patterns }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_workshop_masters = {
+		icon = rt_badge_works
+		visible = { has_country_flag = rt_read_workshop_laws rt_use_generic_workshop_laws = yes }
+		available = { NOT = { has_idea = rt_workshop_masters } has_stability > 0.4 }
+		cost = 150
+		complete_effect = { add_ideas = rt_workshop_masters }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_nio_repairs = {
+		icon = rt_badge_works
+		visible = { has_country_flag = rt_read_workshop_laws original_tag = NIO rt_law_set_nio = yes }
+		available = { NOT = { has_idea = rt_nlaw_nio_repairs } rt_law_set_nio = yes has_idea = rt_nlaw_nio_rolls }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_nio_repairs }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_cry_cutters = {
+		icon = rt_badge_works
+		visible = { has_country_flag = rt_read_workshop_laws original_tag = CRY rt_law_set_cry = yes }
+		available = { NOT = { has_idea = rt_nlaw_cry_cutters } rt_law_set_cry = yes has_idea = rt_nlaw_cry_claim has_completed_focus = CRY_ferros_charter }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_cry_cutters }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_zau_ventilation = {
+		icon = rt_badge_works
+		visible = { has_country_flag = rt_read_workshop_laws original_tag = ZAU rt_law_set_zau = yes }
+		available = { NOT = { has_idea = rt_nlaw_zau_ventilation } rt_law_set_zau = yes has_idea = rt_nlaw_zau_dispensary }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_zau_ventilation }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_aur_berths = {
+		icon = rt_badge_works
+		visible = { has_country_flag = rt_read_workshop_laws original_tag = AUR rt_law_set_aur = yes }
+		available = { NOT = { has_idea = rt_nlaw_aur_berths } rt_law_set_aur = yes has_idea = rt_nlaw_aur_tide }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_aur_berths }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_army_supply_laws = {
+		icon = rt_badge_caravan
+		visible = { has_country_flag = rt_read_book_4 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_army_supply_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_army_supply_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_army_supply_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_army_supply_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_supply_local = {
+		icon = rt_badge_caravan
+		visible = { has_country_flag = rt_read_army_supply_laws rt_use_generic_army_supply_laws = yes }
+		available = { NOT = { has_idea = rt_supply_local } }
+		cost = 150
+		complete_effect = { add_ideas = rt_supply_local }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_supply_depots = {
+		icon = rt_badge_caravan
+		visible = { has_country_flag = rt_read_army_supply_laws rt_use_generic_army_supply_laws = yes }
+		available = { NOT = { has_idea = rt_supply_depots } }
+		cost = 150
+		complete_effect = { add_ideas = rt_supply_depots }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_supply_trains = {
+		icon = rt_badge_caravan
+		visible = { has_country_flag = rt_read_army_supply_laws rt_use_generic_army_supply_laws = yes }
+		available = { NOT = { has_idea = rt_supply_trains } rt_has_common_drill = yes }
+		cost = 150
+		complete_effect = { add_ideas = rt_supply_trains }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_coast_billets = {
+		icon = rt_badge_banner
+		visible = { has_country_flag = rt_read_army_supply_laws OR = { original_tag = BLZ original_tag = TRS original_tag = UZR } rt_law_set_coast = yes }
+		available = { NOT = { has_idea = rt_nlaw_coast_billets } rt_law_set_coast = yes has_idea = rt_nlaw_coast_customs }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_coast_billets }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_hybrid_guides = {
+		icon = rt_badge_path
+		visible = { has_country_flag = rt_read_army_supply_laws always = yes rt_law_set_hybrid = yes }
+		available = { NOT = { has_idea = rt_nlaw_hybrid_guides } rt_law_set_hybrid = yes has_idea = rt_nlaw_hybrid_accord }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_hybrid_guides }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_void_brood = {
+		icon = rt_badge_caravan
+		visible = { has_country_flag = rt_read_army_supply_laws always = yes rt_law_set_void = yes }
+		available = { NOT = { has_idea = rt_nlaw_void_brood } rt_law_set_void = yes has_idea = rt_nlaw_void_chorus }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_void_brood }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_win_stores = {
+		icon = rt_badge_caravan
+		visible = { has_country_flag = rt_read_army_supply_laws original_tag = WIN rt_law_set_win = yes }
+		available = { NOT = { has_idea = rt_nlaw_win_stores } rt_law_set_win = yes has_idea = rt_nlaw_win_share }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_win_stores }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_thralls_haul = {
+		icon = rt_badge_caravan
+		visible = { has_country_flag = rt_read_army_supply_laws original_tag = FRO rt_law_set_thralls = yes }
+		available = { NOT = { has_idea = rt_nlaw_thralls_haul } rt_law_set_thralls = yes has_idea = rt_nlaw_thralls_custody has_completed_focus = FRO_harvest_the_true_ice }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_thralls_haul }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_education_laws = {
+		icon = rt_badge_arcana
+		visible = { has_country_flag = rt_read_book_4 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_education_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_education_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_education_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_education_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_education_custom = {
+		icon = rt_badge_arcana
+		visible = { has_country_flag = rt_read_education_laws rt_use_generic_education_laws = yes }
+		available = { NOT = { has_idea = rt_education_custom } }
+		cost = 150
+		complete_effect = { add_ideas = rt_education_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_education_schools = {
+		icon = rt_badge_arcana
+		visible = { has_country_flag = rt_read_education_laws rt_use_generic_education_laws = yes }
+		available = { NOT = { has_idea = rt_education_schools } }
+		cost = 150
+		complete_effect = { add_ideas = rt_education_schools }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_education_apprentices = {
+		icon = rt_badge_arcana
+		visible = { has_country_flag = rt_read_education_laws rt_use_generic_education_laws = yes }
+		available = { NOT = { has_idea = rt_education_apprentices } }
+		cost = 150
+		complete_effect = { add_ideas = rt_education_apprentices }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_mud_pilots = {
+		icon = rt_badge_arcana
+		visible = { has_country_flag = rt_read_education_laws original_tag = MUD rt_law_set_mud = yes }
+		available = { NOT = { has_idea = rt_nlaw_mud_pilots } rt_law_set_mud = yes has_idea = rt_nlaw_mud_charter }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_mud_pilots }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_purist_archive = {
+		icon = rt_badge_arcana
+		visible = { has_country_flag = rt_read_education_laws always = yes rt_law_set_purist = yes }
+		available = { NOT = { has_idea = rt_nlaw_purist_archive } rt_law_set_purist = yes has_idea = rt_nlaw_purist_vow }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_purist_archive }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_aur_charts = {
+		icon = rt_badge_arcana
+		visible = { has_country_flag = rt_read_education_laws original_tag = AUR rt_law_set_aur = yes }
+		available = { NOT = { has_idea = rt_nlaw_aur_charts } rt_law_set_aur = yes has_idea = rt_nlaw_aur_tide }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_aur_charts }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_mre_tunnels = {
+		icon = rt_badge_arcana
+		visible = { has_country_flag = rt_read_education_laws original_tag = MRE rt_law_set_mre = yes }
+		available = { NOT = { has_idea = rt_nlaw_mre_tunnels } rt_law_set_mre = yes has_idea = rt_nlaw_mre_asylum has_completed_focus = MRE_aid_the_escape }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_mre_tunnels }
+		ai_will_do = { factor = 0 }
+	}
+	rt_open_book_5 = {
+		icon = rt_badge_channel
+		visible = { NOT = { has_country_flag = rt_read_open } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_open } hidden_effect = { set_country_flag = rt_read_book_5 } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_close_book_5 = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_book_5 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_book_5 } hidden_effect = { clr_country_flag = rt_read_open } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_mage_status_laws = {
+		icon = rt_badge_channel
+		visible = { has_country_flag = rt_read_book_5 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_mage_status_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_mage_status_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_mage_status_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_mage_status_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_mage_status_custom = {
+		icon = rt_badge_channel
+		visible = { has_country_flag = rt_read_mage_status_laws rt_use_generic_mage_status_laws = yes }
+		available = { NOT = { has_idea = rt_mage_status_custom } OR = { NOT = { has_idea = rt_nlaw_mre_asylum } AND = { NOR = { has_idea = rt_nlaw_mre_testimony has_idea = rt_nlaw_mre_tunnels } } } }
+		cost = 150
+		complete_effect = { add_ideas = rt_mage_status_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_mage_status_ward = {
+		icon = rt_badge_channel
+		visible = { has_country_flag = rt_read_mage_status_laws rt_use_generic_mage_status_laws = yes }
+		available = { NOT = { has_idea = rt_mage_status_ward } rt_magic_reform_permitted = yes OR = { NOT = { has_idea = rt_nlaw_mre_asylum } AND = { NOR = { has_idea = rt_nlaw_mre_testimony has_idea = rt_nlaw_mre_tunnels } } } }
+		cost = 150
+		complete_effect = { add_ideas = rt_mage_status_ward }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_mage_status_equal = {
+		icon = rt_badge_channel
+		visible = { has_country_flag = rt_read_mage_status_laws rt_use_generic_mage_status_laws = yes }
+		available = { NOT = { has_idea = rt_mage_status_equal } rt_magic_reform_permitted = yes OR = { NOT = { has_idea = rt_nlaw_mre_asylum } AND = { NOR = { has_idea = rt_nlaw_mre_testimony has_idea = rt_nlaw_mre_tunnels } } } }
+		cost = 150
+		complete_effect = { add_ideas = rt_mage_status_equal }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_hybrid_witness = {
+		icon = rt_badge_hybrid
+		visible = { has_country_flag = rt_read_mage_status_laws always = yes rt_law_set_hybrid = yes }
+		available = { NOT = { has_idea = rt_nlaw_hybrid_witness } rt_law_set_hybrid = yes has_idea = rt_nlaw_hybrid_accord OR = { NOT = { has_idea = rt_nlaw_mre_asylum } AND = { NOR = { has_idea = rt_nlaw_mre_testimony has_idea = rt_nlaw_mre_tunnels } } } }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_hybrid_witness }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_mre_asylum = {
+		icon = rt_badge_channel
+		visible = { has_country_flag = rt_read_mage_status_laws original_tag = MRE rt_law_set_mre = yes }
+		available = { NOT = { has_idea = rt_nlaw_mre_asylum } rt_law_set_mre = yes OR = { NOT = { has_idea = rt_nlaw_mre_asylum } AND = { NOR = { has_idea = rt_nlaw_mre_testimony has_idea = rt_nlaw_mre_tunnels } } } }
+		cost = 100
+		complete_effect = { add_ideas = rt_nlaw_mre_asylum }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_arcane_teaching_laws = {
+		icon = rt_badge_arcana
+		visible = { has_country_flag = rt_read_book_5 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_arcane_teaching_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_arcane_teaching_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_arcane_teaching_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_arcane_teaching_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_arcane_teaching_custom = {
+		icon = rt_badge_arcana
+		visible = { has_country_flag = rt_read_arcane_teaching_laws rt_use_generic_arcane_teaching_laws = yes }
+		available = { NOT = { has_idea = rt_arcane_teaching_custom } }
+		cost = 100
+		complete_effect = { add_ideas = rt_arcane_teaching_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_arcane_teaching_guild = {
+		icon = rt_badge_arcana
+		visible = { has_country_flag = rt_read_arcane_teaching_laws rt_use_generic_arcane_teaching_laws = yes }
+		available = { NOT = { has_idea = rt_arcane_teaching_guild } rt_magic_reform_permitted = yes }
+		cost = 100
+		complete_effect = { add_ideas = rt_arcane_teaching_guild }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_arcane_teaching_school = {
+		icon = rt_badge_arcana
+		visible = { has_country_flag = rt_read_arcane_teaching_laws rt_use_generic_arcane_teaching_laws = yes }
+		available = { NOT = { has_idea = rt_arcane_teaching_school } rt_magic_reform_permitted = yes has_idea = rt_mage_status_equal }
+		cost = 100
+		complete_effect = { add_ideas = rt_arcane_teaching_school }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_wild_magic_laws = {
+		icon = rt_badge_grove
+		visible = { has_country_flag = rt_read_book_5 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_wild_magic_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_wild_magic_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_wild_magic_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_wild_magic_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_wild_magic_custom = {
+		icon = rt_badge_grove
+		visible = { has_country_flag = rt_read_wild_magic_laws rt_use_generic_wild_magic_laws = yes }
+		available = { NOT = { has_idea = rt_wild_magic_custom } }
+		cost = 100
+		complete_effect = { add_ideas = rt_wild_magic_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_wild_magic_survey = {
+		icon = rt_badge_grove
+		visible = { has_country_flag = rt_read_wild_magic_laws rt_use_generic_wild_magic_laws = yes }
+		available = { NOT = { has_idea = rt_wild_magic_survey } rt_magic_reform_permitted = yes }
+		cost = 100
+		complete_effect = { add_ideas = rt_wild_magic_survey }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_wild_magic_groves = {
+		icon = rt_badge_grove
+		visible = { has_country_flag = rt_read_wild_magic_laws rt_use_generic_wild_magic_laws = yes }
+		available = { NOT = { has_idea = rt_wild_magic_groves } rt_magic_reform_permitted = yes NOT = { has_country_flag = rt_grove_breached } }
+		cost = 100
+		complete_effect = { add_ideas = rt_wild_magic_groves }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_artifact_laws = {
+		icon = rt_badge_petition
+		visible = { has_country_flag = rt_read_book_5 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_artifact_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_artifact_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_artifact_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_artifact_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_artifact_custom = {
+		icon = rt_badge_petition
+		visible = { has_country_flag = rt_read_artifact_laws rt_use_generic_artifact_laws = yes }
+		available = { NOT = { has_idea = rt_artifact_custom } }
+		cost = 100
+		complete_effect = { add_ideas = rt_artifact_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_artifact_vault = {
+		icon = rt_badge_petition
+		visible = { has_country_flag = rt_read_artifact_laws rt_use_generic_artifact_laws = yes }
+		available = { NOT = { has_idea = rt_artifact_vault } }
+		cost = 100
+		complete_effect = { add_ideas = rt_artifact_vault }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_artifact_study = {
+		icon = rt_badge_petition
+		visible = { has_country_flag = rt_read_artifact_laws rt_use_generic_artifact_laws = yes }
+		available = { NOT = { has_idea = rt_artifact_study } rt_magic_reform_permitted = yes }
+		cost = 100
+		complete_effect = { add_ideas = rt_artifact_study }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_forbidden_laws = {
+		icon = rt_badge_rift
+		visible = { has_country_flag = rt_read_book_5 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_forbidden_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_forbidden_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_forbidden_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_forbidden_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_forbidden_custom = {
+		icon = rt_badge_rift
+		visible = { has_country_flag = rt_read_forbidden_laws rt_use_generic_forbidden_laws = yes }
+		available = { NOT = { has_idea = rt_forbidden_custom } }
+		cost = 100
+		complete_effect = { add_ideas = rt_forbidden_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_forbidden_code = {
+		icon = rt_badge_rift
+		visible = { has_country_flag = rt_read_forbidden_laws rt_use_generic_forbidden_laws = yes }
+		available = { NOT = { has_idea = rt_forbidden_code } rt_magic_reform_permitted = yes }
+		cost = 100
+		complete_effect = { add_ideas = rt_forbidden_code }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_forbidden_review = {
+		icon = rt_badge_rift
+		visible = { has_country_flag = rt_read_forbidden_laws rt_use_generic_forbidden_laws = yes }
+		available = { NOT = { has_idea = rt_forbidden_review } rt_magic_reform_permitted = yes has_idea = rt_courts_mediation }
+		cost = 100
+		complete_effect = { add_ideas = rt_forbidden_review }
+		ai_will_do = { factor = 0 }
+	}
+	rt_open_book_6 = {
+		icon = rt_badge_offering
+		visible = { NOT = { has_country_flag = rt_read_open } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_open } hidden_effect = { set_country_flag = rt_read_book_6 } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_close_book_6 = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_book_6 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_book_6 } hidden_effect = { clr_country_flag = rt_read_open } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_rites_laws = {
+		icon = rt_badge_offering
+		visible = { has_country_flag = rt_read_book_6 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_rites_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_rites_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_rites_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_rites_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_rites_custom = {
+		icon = rt_badge_offering
+		visible = { has_country_flag = rt_read_rites_laws rt_use_generic_rites_laws = yes }
+		available = { NOT = { has_idea = rt_rites_custom } OR = { NOT = { has_idea = rt_nlaw_void_chorus } AND = { NOR = { has_idea = rt_nlaw_void_tithe has_idea = rt_nlaw_void_brood } } } OR = { NOT = { has_idea = rt_nlaw_urs_storm } AND = { NOR = { has_idea = rt_nlaw_urs_shrines has_idea = rt_nlaw_urs_wild } } } }
+		cost = 150
+		complete_effect = { add_ideas = rt_rites_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_rites_custodians = {
+		icon = rt_badge_offering
+		visible = { has_country_flag = rt_read_rites_laws rt_use_generic_rites_laws = yes }
+		available = { NOT = { has_idea = rt_rites_custodians } OR = { NOT = { has_idea = rt_nlaw_void_chorus } AND = { NOR = { has_idea = rt_nlaw_void_tithe has_idea = rt_nlaw_void_brood } } } OR = { NOT = { has_idea = rt_nlaw_urs_storm } AND = { NOR = { has_idea = rt_nlaw_urs_shrines has_idea = rt_nlaw_urs_wild } } } }
+		cost = 150
+		complete_effect = { add_ideas = rt_rites_custodians }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_rites_circles = {
+		icon = rt_badge_offering
+		visible = { has_country_flag = rt_read_rites_laws rt_use_generic_rites_laws = yes }
+		available = { NOT = { has_idea = rt_rites_circles } rt_magic_reform_permitted = yes OR = { NOT = { has_idea = rt_nlaw_void_chorus } AND = { NOR = { has_idea = rt_nlaw_void_tithe has_idea = rt_nlaw_void_brood } } } OR = { NOT = { has_idea = rt_nlaw_urs_storm } AND = { NOR = { has_idea = rt_nlaw_urs_shrines has_idea = rt_nlaw_urs_wild } } } }
+		cost = 150
+		complete_effect = { add_ideas = rt_rites_circles }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_nio_groves = {
+		icon = rt_badge_grove
+		visible = { has_country_flag = rt_read_rites_laws original_tag = NIO rt_law_set_nio = yes }
+		available = { NOT = { has_idea = rt_nlaw_nio_groves } rt_law_set_nio = yes has_idea = rt_nlaw_nio_rolls OR = { NOT = { has_idea = rt_nlaw_void_chorus } AND = { NOR = { has_idea = rt_nlaw_void_tithe has_idea = rt_nlaw_void_brood } } } OR = { NOT = { has_idea = rt_nlaw_urs_storm } AND = { NOR = { has_idea = rt_nlaw_urs_shrines has_idea = rt_nlaw_urs_wild } } } }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_nio_groves }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_purist_lamp = {
+		icon = rt_badge_lamp
+		visible = { has_country_flag = rt_read_rites_laws always = yes rt_law_set_purist = yes }
+		available = { NOT = { has_idea = rt_nlaw_purist_lamp } rt_law_set_purist = yes has_idea = rt_nlaw_purist_vow OR = { NOT = { has_idea = rt_nlaw_void_chorus } AND = { NOR = { has_idea = rt_nlaw_void_tithe has_idea = rt_nlaw_void_brood } } } OR = { NOT = { has_idea = rt_nlaw_urs_storm } AND = { NOR = { has_idea = rt_nlaw_urs_shrines has_idea = rt_nlaw_urs_wild } } } }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_purist_lamp }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_void_chorus = {
+		icon = rt_badge_rift
+		visible = { has_country_flag = rt_read_rites_laws always = yes rt_law_set_void = yes }
+		available = { NOT = { has_idea = rt_nlaw_void_chorus } rt_law_set_void = yes OR = { NOT = { has_idea = rt_nlaw_void_chorus } AND = { NOR = { has_idea = rt_nlaw_void_tithe has_idea = rt_nlaw_void_brood } } } OR = { NOT = { has_idea = rt_nlaw_urs_storm } AND = { NOR = { has_idea = rt_nlaw_urs_shrines has_idea = rt_nlaw_urs_wild } } } }
+		cost = 100
+		complete_effect = { add_ideas = rt_nlaw_void_chorus }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_urs_storm = {
+		icon = rt_badge_bear
+		visible = { has_country_flag = rt_read_rites_laws original_tag = URS rt_law_set_urs = yes }
+		available = { NOT = { has_idea = rt_nlaw_urs_storm } rt_law_set_urs = yes OR = { NOT = { has_idea = rt_nlaw_void_chorus } AND = { NOR = { has_idea = rt_nlaw_void_tithe has_idea = rt_nlaw_void_brood } } } OR = { NOT = { has_idea = rt_nlaw_urs_storm } AND = { NOR = { has_idea = rt_nlaw_urs_shrines has_idea = rt_nlaw_urs_wild } } } }
+		cost = 100
+		complete_effect = { add_ideas = rt_nlaw_urs_storm }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_nlaw_fro_ice = {
+		icon = rt_badge_ice
+		visible = { has_country_flag = rt_read_rites_laws original_tag = FRO rt_law_set_fro = yes }
+		available = { NOT = { has_idea = rt_nlaw_fro_ice } rt_law_set_fro = yes has_idea = rt_nlaw_fro_keepers has_completed_focus = FRO_the_frostguard_oath OR = { NOT = { has_idea = rt_nlaw_void_chorus } AND = { NOR = { has_idea = rt_nlaw_void_tithe has_idea = rt_nlaw_void_brood } } } OR = { NOT = { has_idea = rt_nlaw_urs_storm } AND = { NOR = { has_idea = rt_nlaw_urs_shrines has_idea = rt_nlaw_urs_wild } } } }
+		cost = 75
+		complete_effect = { add_ideas = rt_nlaw_fro_ice }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_spiritual_laws = {
+		icon = rt_badge_lamp
+		visible = { has_country_flag = rt_read_book_6 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_spiritual_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_spiritual_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_spiritual_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_spiritual_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_spiritual_custom = {
+		icon = rt_badge_lamp
+		visible = { has_country_flag = rt_read_spiritual_laws rt_use_generic_spiritual_laws = yes }
+		available = { NOT = { has_idea = rt_spiritual_custom } }
+		cost = 100
+		complete_effect = { add_ideas = rt_spiritual_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_spiritual_voice = {
+		icon = rt_badge_lamp
+		visible = { has_country_flag = rt_read_spiritual_laws rt_use_generic_spiritual_laws = yes }
+		available = { NOT = { has_idea = rt_spiritual_voice } }
+		cost = 100
+		complete_effect = { add_ideas = rt_spiritual_voice }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_spiritual_walkers = {
+		icon = rt_badge_lamp
+		visible = { has_country_flag = rt_read_spiritual_laws rt_use_generic_spiritual_laws = yes }
+		available = { NOT = { has_idea = rt_spiritual_walkers } OR = { original_tag = URS original_tag = WIN } NOT = { has_country_flag = URS_shrines_closed } }
+		cost = 100
+		complete_effect = { add_ideas = rt_spiritual_walkers }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_sacred_laws = {
+		icon = rt_badge_eclipse
+		visible = { has_country_flag = rt_read_book_6 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_sacred_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_sacred_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_sacred_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_sacred_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_sacred_custom = {
+		icon = rt_badge_eclipse
+		visible = { has_country_flag = rt_read_sacred_laws rt_use_generic_sacred_laws = yes }
+		available = { NOT = { has_idea = rt_sacred_custom } }
+		cost = 100
+		complete_effect = { add_ideas = rt_sacred_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_sacred_wards = {
+		icon = rt_badge_eclipse
+		visible = { has_country_flag = rt_read_sacred_laws rt_use_generic_sacred_laws = yes }
+		available = { NOT = { has_idea = rt_sacred_wards } }
+		cost = 100
+		complete_effect = { add_ideas = rt_sacred_wards }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_sacred_pilgrim = {
+		icon = rt_badge_eclipse
+		visible = { has_country_flag = rt_read_sacred_laws rt_use_generic_sacred_laws = yes }
+		available = { NOT = { has_idea = rt_sacred_pilgrim } rt_contact_reform_permitted = yes NOT = { has_country_flag = URS_shrines_closed } }
+		cost = 100
+		complete_effect = { add_ideas = rt_sacred_pilgrim }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_burial_laws = {
+		icon = rt_badge_hood
+		visible = { has_country_flag = rt_read_book_6 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_burial_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_burial_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_burial_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_burial_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_burial_custom = {
+		icon = rt_badge_hood
+		visible = { has_country_flag = rt_read_burial_laws rt_use_generic_burial_laws = yes }
+		available = { NOT = { has_idea = rt_burial_custom } }
+		cost = 100
+		complete_effect = { add_ideas = rt_burial_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_burial_return = {
+		icon = rt_badge_hood
+		visible = { has_country_flag = rt_read_burial_laws rt_use_generic_burial_laws = yes }
+		available = { NOT = { has_idea = rt_burial_return } }
+		cost = 100
+		complete_effect = { add_ideas = rt_burial_return }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_burial_record = {
+		icon = rt_badge_hood
+		visible = { has_country_flag = rt_read_burial_laws rt_use_generic_burial_laws = yes }
+		available = { NOT = { has_idea = rt_burial_record } }
+		cost = 100
+		complete_effect = { add_ideas = rt_burial_record }
+		ai_will_do = { factor = 0 }
+	}
+	rt_read_shrine_laws = {
+		icon = rt_badge_village
+		visible = { has_country_flag = rt_read_book_6 NOT = { has_country_flag = rt_read_topic } }
+		cost = 0
+		complete_effect = { hidden_effect = { set_country_flag = rt_read_topic } hidden_effect = { set_country_flag = rt_read_shrine_laws } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_leave_shrine_laws = {
+		icon = rt_badge_council
+		visible = { has_country_flag = rt_read_shrine_laws }
+		cost = 0
+		complete_effect = { hidden_effect = { clr_country_flag = rt_read_shrine_laws } hidden_effect = { clr_country_flag = rt_read_topic } }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_shrine_custom = {
+		icon = rt_badge_village
+		visible = { has_country_flag = rt_read_shrine_laws rt_use_generic_shrine_laws = yes }
+		available = { NOT = { has_idea = rt_shrine_custom } }
+		cost = 100
+		complete_effect = { add_ideas = rt_shrine_custom }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_shrine_open = {
+		icon = rt_badge_village
+		visible = { has_country_flag = rt_read_shrine_laws rt_use_generic_shrine_laws = yes }
+		available = { NOT = { has_idea = rt_shrine_open } NOT = { has_country_flag = URS_shrines_closed } }
+		cost = 100
+		complete_effect = { add_ideas = rt_shrine_open }
+		ai_will_do = { factor = 0 }
+	}
+	rt_enact_rt_shrine_keepers = {
+		icon = rt_badge_village
+		visible = { has_country_flag = rt_read_shrine_laws rt_use_generic_shrine_laws = yes }
+		available = { NOT = { has_idea = rt_shrine_keepers } NOT = { has_country_flag = URS_shrines_closed } }
+		cost = 100
+		complete_effect = { add_ideas = rt_shrine_keepers }
+		ai_will_do = { factor = 0 }
+	}
+}

@@ -14,8 +14,34 @@ SHU_moonstone_decisions = {
 		fire_only_once = yes
 		complete_effect = {
 			clr_country_flag = SHU_moonstone_search_available
+			clr_country_flag = SHU_moonstone_petition_undelivered
 			set_country_flag = SHU_moonstone_search_underway
 			country_event = { id = shurima_moonstone.6 days = 30 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	# Approved 26 Nov 2026: if an undelivered petition can reach Diana again, Nami may resend it until the search begins.
+	SHU_renew_moonstone_petition = {
+		icon = generic_decision
+		allowed = { original_tag = SHU }
+		visible = {
+			has_country_flag = SHU_moonstone_petition_undelivered
+			has_country_flag = SHU_moonstone_search_available
+			NOT = { has_country_flag = SHU_has_moonstone }
+		}
+		available = {
+			has_character = SHU_nami
+			country_exists = TAR
+			NOT = { has_war_with = TAR }
+			TAR = { has_character = TAR_diana }
+		}
+		cost = 0
+		complete_effect = {
+			clr_country_flag = SHU_moonstone_petition_undelivered
+			clr_country_flag = SHU_moonstone_search_available
+			set_country_flag = SHU_awaiting_moonstone_answer
+			TAR = { country_event = { id = shurima_moonstone.3 days = 2 } }
 		}
 		ai_will_do = { factor = 10 }
 	}

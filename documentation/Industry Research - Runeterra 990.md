@@ -6,13 +6,13 @@ Design proposal · 13 December 2026 · Static review only. Decisions below cover
 
 The author confirmed **Primitive → Basic → Intermediate → Advanced → Sophisticated**. Unique remains a separate category. This order supersedes the three-tier presentation in the earlier previews. Preserve the approved Organisation of Labour start at Basic.
 
-The inherited Industry page uses three shared tier columns. The three Construction access levels currently gate Extraction in pairs. Adding headings alone would leave the underlying access rules unchanged.
+Construction and Extraction have five row headings. The shared Industry columns are inherited. See the Construction entry for access in the current checkout.
 
 **Author decision · 15 December 2026.** Extraction uses ten ranks, two per tier. The author approved the four additions, icons and redistributed bonuses. The five captions apply to the Extraction row. Country-wide access remains tied to existing Construction technology levels.
 
 ## Author decision · 14 December 2026
 
-Tool Procurement, option A. Universal Domestic Toolmaking ends with **Interchangeable Tool Sets** in 998. Reserve **Enchanted Tools** and **Hextech Tools** for unique research. Their eligibility, effects and artwork remain open. This records the design decision only. Implementation and in-game verification are pending.
+Tool Procurement, option A. Universal Domestic Toolmaking ends with **Interchangeable Tool Sets** in 998. Reserve **Enchanted Tools** and **Hextech Tools** for unique research. Their eligibility, effects and artwork remain open. The English names, descriptions and icons are installed locally. Native verification is pending.
 
 ### Industry Planning approval · 14 December 2026
 
@@ -20,7 +20,7 @@ The author approved **Organisation of Labour** (990, Basic) and two mutually exc
 
 Reserve **Hextech Manufacturing**, **Chemtech Manufactories**, **Automated Labour**, **Elemental Manufacturing**, **Living Workshops**, **Imperial Foundries**, **Petricite Workshops** and **Runic Craftsmanship** as unique research concepts. Review each separately for lore and gameplay before deciding eligibility, dates, art or effects. The universal Toolmaking capstone and both unique tool concepts above remain unchanged.
 
-Design and previews only. No live implementation or native verification. See the separate Extraction implementation entry below. Later branches remain proposals.
+**15 December 2026.** Tools and Organisation are installed locally. Both paths retain the existing technology scripts. See [static verification and access evidence for #43](<Industry Tools and Organisation - Verification.md>). Native verification remains open.
 
 ## What should the player decide?
 
@@ -150,7 +150,7 @@ Each rank costs 1.5 base research and adds 3% construction speed to each of four
 
 The independent Extraction row uses IDs with suffixes 7, 8, 1, 2, 3, 4, 9, 5, 10 and 6 in order. All six old IDs keep their dates. Surface Gathering and River Panning start in 990 without a Construction gate. The remaining ranks require Construction I, II, III, IV, IV, V, V and VI respectively, in addition to the preceding rank. Mine Ventilation starts in 996 and Mechanised Haulage in 998. The row has its own five labels. The global Industry headers and the three inherited Construction access levels are unchanged. Static checks only. Check a fresh campaign for shared column alignment, access and tooltips.
 
-[Deep Shafts comparison](../diagnostics/industry-990/extraction/shaft-comparison.png) · [Orthographic mountain concept](../diagnostics/industry-990/extraction/mountain-cutaway.png). The mountain is an alternative pending review. The approved shaft remains installed.
+[Deep Shafts comparison](../diagnostics/industry-990/extraction/shaft-comparison.png) · [Orthographic mountain concept](../diagnostics/industry-990/extraction/mountain-cutaway.png). **15 December 2026.** The author approved the mountain cutaway. Installed it for Deep Shafts VIII using the existing extraction_industry_tech_5 sprite. The comparison above is historical. The installed preview now shows the mountain.
 
 #### Historical six-rank baseline · superseded on 15 December
 
@@ -169,6 +169,37 @@ At 2.5 research cost per rank, retain +12% local resources and +5% construction 
 
 ### Construction
 
+#### Approved and installed · 15 December 2026
+
+[Installed asset preview](../diagnostics/industry-990/construction/installed.png) · [Regional Construction icons](../diagnostics/industry-990/construction/regional.png) · [Riot regional reference gallery](../diagnostics/industry-990/regional-architecture.html)
+
+The author approved the ten names, icon subjects and redistributed bonuses, then requested regional architecture. The installed icons retain those subjects. Their regional interpretations are new and await visual review. The previous comparison below records the original proposal.
+
+The research is universal. The images use Freljord camp markers, Shuriman foundations, Ionian timber ribs, a desert kiln, Bilgewater dock fittings, Noxian masonry, a Demacian arch, Ixtali waterworks, a Piltovan truss and a Zaunite braced workshop. These are illustrated examples, with no grants of regional magic, materials or building types.
+
+[Compare the seven existing sprites and ten proposed icons](../diagnostics/industry-990/construction/comparison.png) · [Full-size artwork](../diagnostics/industry-990/construction/concepts.png)
+
+Each rank adds the listed percentage to both construction speed and repair speed. The three bold entries are new. The new IDs are rt_site_clearing, rt_load_bearing_arches and rt_long_span_roof_trusses.
+
+| Tier | Rank | Year | Technology | Icon | Each bonus | Base cost |
+|---|---|---|---|---|---:|---:|
+| Primitive | I | 990 | **Site Clearing** | Uprooted stump and spade | +5% | 1.25 |
+| Primitive | II | 990 | Surveying and Foundations | Strings, stakes and stone footings | +5% | 1.25 |
+| Basic | III | 990 | Timber Framing | Exposed timber house frame | +6% | 1.50 |
+| Basic | IV | 992 | Fired Clay | Lit kiln and curved tiles | +6% | 1.50 |
+| Intermediate | V | 993 | Iron Fittings | Iron bracket joining two beams | +6% | 1.50 |
+| Intermediate | VI | 995 | Standard Brickwork | Staggered brick courses and trowel | +7% | 1.75 |
+| Advanced | VII | 996 | **Load-Bearing Arches** | Frontal arch with a prominent keystone | +7% | 1.75 |
+| Advanced | VIII | 997 | Hydraulic Mortar | Pier with sealed joints at the waterline | +7% | 1.75 |
+| Sophisticated | IX | 998 | **Long-Span Roof Trusses** | Braced triangle with metal joint plates | +8% | 2.00 |
+| Sophisticated | X | 999 | Reinforced Structures | Cutaway hall with iron cross-bracing | +8% | 2.00 |
+
+The seven inherited IDs and years remain in place. The new steps move from preparing ground to spanning gateways and roofing large halls. The tiers represent adoption at scale. The two Primitive steps precede Basic access. The six existing links to Habitation and the Construction dependencies in Extraction are preserved. Base cost stays at 16.25 and both bonuses total 65%. Check pacing at the shared prerequisites before final balance. Timber Framing requires three selections costing 4.00 instead of two costing 3.75.
+
+Static checks cover the ten ranks, costs, text, sprites and cross-branch requirements. The working checkout uses the concurrent habitation_tech_level_advanced definition at VII and VIII. The staged snapshot omits those separate tech-level changes and inherits habitation_tech_level_scientific for both ranks. Keep the two changes coordinated before release. In-game placement, prerequisites and AI timing remain unverified.
+
+#### Existing ID mapping
+
 | Year | OWB | Proposed | Script ID |
 |---|---|---|---|
 | 990 | Construction Basics | Surveying and Foundations | `pre_construction_industry_tech` |
@@ -179,7 +210,46 @@ At 2.5 research cost per rank, retain +12% local resources and +5% construction 
 | 997 | Cement and Concrete | Hydraulic Mortar | `construction_industry_tech_5` |
 | 999 | Composites | Reinforced Structures | `construction_industry_tech_6` |
 
-### Settlement planning
+### Habitation · 15 December 2026 proposal
+
+[Compare the installed OWB icons and the ten proposals](../diagnostics/industry-990/habitation/comparison.png) · [Full size](../diagnostics/industry-990/habitation/concepts.png) · [52 regional references](../diagnostics/industry-990/regional-architecture.html)
+
+Use the architecture to show how people live together. Tier order describes the scale of the project, without ranking the cultures. The same technologies remain available across regions. No Habitation names, art or effects changed.
+
+| Tier | First | Second |
+|---|---|---|
+| Primitive | I Seasonal Camps · Freljord hide shelter with curved spars | II Travelling Homes · Shuriman dormun platform and hanging baskets |
+| Basic | III Planned Settlements · Nazumah homes around shared water | IV Communal Storehouses · Bilgewater waterfront shed on piles |
+| Intermediate | V Separated Work Yards · Ionian workshops around a living tree | VI Firebreaks · Demacian stone street between buildings |
+| Advanced | VII Cliff Dwellings · Rakkor galleries inside the mountainside | VIII Protected Warehouses · Noxian masonry around a recessed loading bay |
+| Sophisticated | IX Stacked Tenements · Zaunite homes joined by stairs and pipes | X Sheltered Production Districts · Piltovan roofed workshop courts |
+
+The new steps are I, II, VII and IX. Proposed dates are 990, 990, 996 and 998 respectively. Retain the other six dates and use the matching Construction rank for each step. The firebreak and storehouse functions are design inferences. The new illustrations do not claim specific historic buildings or a fixed 990 skyline.
+
+For review, each step costs 0.60 and gives −3% factory conversion cost in both directions, −3% industrial air damage and +6% fuel capacity. This retains the original totals of 6, −30%, −30% and +60%. The inherited exodus_nomadicity modifier totals −0.52. Its gameplay effect is unverified. Review its consumer before assigning it to mobile settlements.
+
+#### Reference notes
+
+The gallery links to Riot Universe art. Supplementary review used local Legends of Runeterra full art and the Nazumah studies in Runeterra World Art. Use the gallery titles to locate the references.
+
+| Region | Art reviewed | Design observation |
+|---|---|---|
+| [Freljord](https://universe.leagueoflegends.com/en_US/region/freljord/) | Seasonal Settlements, A Tribe on the Move | Hide panels and tall forked poles carry a camp silhouette. |
+| [Shurima](https://universe.leagueoflegends.com/en_US/region/shurima/) | Atop the Dormun, Marrowmark Market | Ropes and layered awnings distinguish moving households from permanent masonry. |
+| Nazumah | ja_nazumah_studies_final_WEB and Nazumah_Concept_01 | Tapered towers, projecting roof edges and a shared water frontage. |
+| [Bilgewater](https://universe.leagueoflegends.com/en_US/region/bilgewater/) | Life On The Water, High And Dry, Slaughter Sheds | Shoreline platforms, marine salvage and hanging gear. |
+| [Ionia](https://universe.leagueoflegends.com/en_US/region/ionia/) | Home Interior, Built Into Nature, Village Market | Curved supports and fabric stalls share a living canopy. |
+| [Demacia](https://universe.leagueoflegends.com/en_US/region/demacia/) | High Silvermere, The Grand Plaza | Pale stone, open space and rising buttresses. |
+| [Targon](https://universe.leagueoflegends.com/en_US/region/mount-targon/) | Home of the Rakkor, Carved into the Mountain | Rooms and paths follow the rock face. |
+| [Noxus](https://universe.leagueoflegends.com/en_US/region/noxus/) | Oppressive and Defensible, Layers of History | Heavy walls frame narrow entrances. |
+| [Zaun](https://universe.leagueoflegends.com/en_US/region/zaun/) | City of Iron and Glass, Entresol Level | Different heights, exposed utilities and bridges. |
+| [Piltover](https://universe.leagueoflegends.com/en_US/region/piltover/) | Bluewind Court, Workshops, Structures of Wonder | Ridged glazing, metal latticework and connected workshops. |
+| [Ixtal](https://universe.leagueoflegends.com/en_US/region/ixtal/) | Ixaocan, Mastery Over the Material Realm | Stepped surfaces above water inform Hydraulic Mortar. |
+| [Shadow Isles](https://universe.leagueoflegends.com/en_US/region/shadow-isles/) | Flooded Cities, The Library | Ruins and drowned streets are poor evidence for occupied houses. |
+| [Bandle City](https://universe.leagueoflegends.com/en_US/region/bandle-city/) | The Bandle Tree, Deep in the Bandlewood | Spiral tree thresholds suit regional art. |
+| [Void](https://universe.leagueoflegends.com/en_US/region/void/) | The Fall of Icathia, The Rupture | Destruction and intrusion provide no ordinary housing model. |
+
+#### Existing six Habitation IDs
 
 | Year | OWB | Proposed | Script ID |
 |---|---|---|---|

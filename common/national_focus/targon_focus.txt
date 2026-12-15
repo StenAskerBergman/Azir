@@ -4,7 +4,7 @@ focus_tree = {
     country = {
         factor = 0
         modifier = {
-            add = 1
+            add = 10 # Must outweigh the dependencies' generic_focus (factor = 1), or the tie can select the generic tree
             tag = TAR
         }
     }
@@ -18,23 +18,12 @@ focus_tree = {
 	# leading to a potential conflict that could reshape the political landscape of Targon; also defines the early game.
 	focus = {
         id = TAR_the_ascended_conflict
-        icon = GFX_focus_generic_alliance
+        icon = GFX_focus_TAR_our_past
         x = 8
         y = 0
         cost = 10
-	
-		allow_branch = {
-			if = {
-				limit = {
-					has_game_rule = {
-						rule = obsolete_focus_branches_visibility
-						option = HIDE
-					}
-				}
-				always = false
-			}
-		}
-	
+		# No allow_branch on the root: the obsolete-branch HIDE rule is the Quarior default, and hiding the root hides the whole tree.
+
         completion_reward = {
             add_political_power = 50
             # Prologue chain: Our Past -> Our Origins -> The Summit Decides -> Give Your Word.
@@ -64,7 +53,7 @@ focus_tree = {
     # Central Path - Path of Mending
     focus = {
         id = TAR_path_of_mending
-        icon = GFX_goal_generic_improve_relations
+        icon = GFX_focus_Targon_Rakkor_Crest # was GFX_goal_generic_improve_relations
         prerequisite = { focus = TAR_the_ascended_conflict }
         mutually_exclusive = { focus = TAR_strengthen_the_solari focus = TAR_strengthen_the_lunari }
 
@@ -89,6 +78,15 @@ focus_tree = {
         }
         completion_reward = {
             add_stability = 0.05
+            # Leona's Reform is tested by her pledges; Taric's and Atreus's commissions by the relief work.
+            if = {
+                limit = { has_country_flag = TAR_mandate_reform }
+                custom_effect_tooltip = TAR_path_of_mending_reform_tt
+                country_event = { id = tar_unified.20 }
+            }
+            else = {
+                country_event = { id = tar_unified.50 }
+            }
 			hidden_effect = { mark_focus_tree_layout_dirty = yes }
         }
 
@@ -104,6 +102,11 @@ focus_tree = {
         cost = 10
         completion_reward = {
             add_stability = 0.10
+            if = {
+                limit = { NOT = { has_country_flag = TAR_mandate_reform } }
+                custom_effect_tooltip = TAR_relief_corridor_tt
+                activate_mission = TAR_relief_corridor
+            }
         }
     }
 
@@ -115,10 +118,18 @@ focus_tree = {
 		x = 0
 		y = 1
 		cost = 10
-		completion_reward = {
-			form_political_alliance = {
-				target = Lunari
+		# Witnesses sit only once the route has kept its first promise.
+		available = {
+			if = {
+				limit = { has_country_flag = TAR_mandate_reform }
+				TAR_reform_pledges_fulfilled = yes
 			}
+			else = {
+				has_country_flag = TAR_corridor_protected
+			}
+		}
+		completion_reward = {
+			country_event = { id = tar_unified.53 }
 		}
 	}
 
@@ -132,8 +143,10 @@ focus_tree = {
         x = -2
         y = 1
         cost = 10
+        available = { has_character = TAR_taric }
         completion_reward = {
 			army_experience = 25
+			set_country_flag = TAR_taric_protection_pledged
         }
     }
 
@@ -145,11 +158,13 @@ focus_tree = {
         x = 2
         y = 1
         cost = 10
+        available = { has_character = TAR_soraka }
         completion_reward = {
 			add_popularity = {
 				ideology = absolutists
                 popularity = 0.10
             }
+			set_country_flag = TAR_soraka_aid_extended
         }
     }
 
@@ -162,6 +177,22 @@ focus_tree = {
 		x = 0
 		y = 1
 		cost = 10
+		# Both delegations agree: Mending needs the protected corridor, Reform the kept pledges and a Lunari endorsement.
+		available = {
+			OR = {
+				has_country_flag = TAR_mandate_mending
+				has_country_flag = TAR_mandate_reform
+			}
+			has_country_flag = TAR_mediation_accepted
+			if = {
+				limit = { has_country_flag = TAR_mandate_reform }
+				TAR_reform_pledges_fulfilled = yes
+				has_country_flag = TAR_lunari_endorsement
+			}
+			else = {
+				has_country_flag = TAR_corridor_protected
+			}
+		}
 		completion_reward = {
 			add_stability = 0.10
 		}
@@ -175,10 +206,29 @@ focus_tree = {
 		x = 0
 		y = 1
 		cost = 10
+		available = {
+			has_civil_war = no
+			if = {
+				limit = { has_country_flag = TAR_mandate_reform }
+				# Honor the Accord: every pledge kept, Diana's answer received, no breach outstanding.
+				TAR_reform_pledges_fulfilled = yes
+				OR = {
+					has_country_flag = TAR_diana_reform_delegate
+					has_country_flag = TAR_diana_testimony_proxy
+				}
+				NOT = { has_country_flag = TAR_eclipse_cause_breach }
+			}
+		}
 		completion_reward = {
 			add_stability = 0.10
 			add_political_power = 100
-			set_country_flag = TAR_balance_ratified
+			if = {
+				limit = { has_country_flag = TAR_mandate_reform }
+				country_event = { id = tar_unified.27 }
+			}
+			else = {
+				set_country_flag = TAR_balance_ratified
+			}
 		}
 	}
 
@@ -208,23 +258,15 @@ focus_tree = {
 				has_completed_focus = TAR_strengthen_the_lunari
 			}
 		}
+		# Atreus's mandate reaches this from Mending or from the Lunari side (offset above).
 		allow_branch = {
-			if = {
-				limit = {
-					has_game_rule = {
-						rule = obsolete_focus_branches_visibility
-						option = HIDE
-					}
-				}
-				}
-				NOT = {
-					OR = {
-						has_completed_focus = TAR_strengthen_the_solari
-						has_completed_focus = TAR_strengthen_the_lunari
-					}
-				}
-
+			NOT = { has_completed_focus = TAR_strengthen_the_solari }
+			OR = {
+				NOT = { has_completed_focus = TAR_strengthen_the_lunari }
+				has_country_flag = TAR_mandate_rakkor
+			}
 		}
+		available = { has_country_flag = TAR_mandate_rakkor }
 
 		x = 1
 		y = 1
@@ -411,8 +453,10 @@ focus_tree = {
 				has_completed_focus = TAR_strengthen_the_solari
 			}
 		}
+		available = { has_country_flag = TAR_mandate_purity }
         completion_reward = {
             army_experience = 50
+            country_event = { id = tar_unified.10 }
         }
     }
 
@@ -496,7 +540,6 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			add_ideas = TAR_solar_ascendancy
 			add_stability = 0.05
 			add_popularity = {
 				ideology = theocracy
@@ -515,13 +558,6 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		offset ={
-			relative_position_id = TAR_religious_zeal
-			x = 0
-			y = 0
-
-			trigger ={ has_completed_focus = TAR_strengthen_the_solari }
-		}
 		cost = 10
 		available = {
 			has_government = theocracy
@@ -569,8 +605,17 @@ focus_tree = {
 		x = 1
 		y = 1
 		cost = 5
+		# Daylight's Spear is Rahvun's commission; Leona's Dawn is Leona's.
+		mutually_exclusive = { focus = TAR_leonas_dawn }
+		available = {
+			has_country_flag = TAR_commission_rahvun
+			has_character = TAR_rahvun
+		}
 
-	    completion_reward = { add_ideas = TAR_daylights_crusade }
+	    completion_reward = {
+			add_ideas = TAR_daylights_crusade
+			country_event = { id = tar_unified.12 }
+		}
     }
 
 
@@ -580,18 +625,27 @@ focus_tree = {
 		id = TAR_divine_mandate
 		icon = GFX_goal_generic_improve_relations
 		prerequisite = { focus = TAR_crusade_of_light focus = TAR_find_the_heretics  }
-		prerequisite = { focus = TAR_rahvun }
+		prerequisite = { focus = TAR_rahvun focus = TAR_leonas_dawn }
 		relative_position_id = TAR_crusade_of_light
 		x = 1
 		y = 1
 		cost = 10
+		# The charter binds a settled Purist government, not one with a warrant or war demand still open.
 		available = {
 			has_government = theocracy
+			OR = {
+				has_country_flag = TAR_purist_tolerance_agreed
+				has_country_flag = TAR_warrant_closed
+				has_country_flag = TAR_war_demand_withdrawn
+				has_country_flag = TAR_eclipse_solari_victory
+			}
+			NOT = { has_active_mission = TAR_arrest_warrant }
 		}
 		completion_reward = {
 			add_stability = 0.05
 			add_political_power = 50
 			add_ideas = TAR_divine_mandate
+			country_event = { id = tar_unified.14 }
 		}
 	}
 
@@ -626,6 +680,7 @@ focus_tree = {
 
         completion_reward = {
             add_stability = 0.10
+            country_event = { id = targon.10 }
         }
     }
 
@@ -657,9 +712,15 @@ focus_tree = {
 				has_completed_focus = TAR_strengthen_the_solari
 			}
 		}
+		mutually_exclusive = { focus = TAR_rahvun }
+		available = {
+			has_country_flag = TAR_commission_leona
+			has_character = TAR_leona
+		}
 
 		completion_reward = {
             army_experience = 50
+            country_event = { id = tar_unified.13 }
         }
     }
 
@@ -667,14 +728,25 @@ focus_tree = {
     focus = {
         id = TAR_find_the_heretics
         icon = GFX_goal_generic_major_war
+        # Leona's Dawn on Leona's route; Rahvun's Purists come straight from The Rakkor Crusade.
         prerequisite = {
 			focus = TAR_leonas_dawn
+			focus = TAR_rakkor_crusade
 		}
         relative_position_id = TAR_leonas_dawn
         x = 0
         y = 1
         cost = 10
+        # Needs the arrest mandate from Enforce Solar Law (targon.10).
+        available = {
+            has_country_flag = TAR_arrest_mandate
+            has_war = no
+            NOT = { has_country_flag = TAR_warrant_closed }
+        }
+        # A tolerance settlement makes the warrant unnecessary.
+        bypass = { has_country_flag = TAR_purist_tolerance_agreed }
         completion_reward = {
+            custom_effect_tooltip = TAR_arrest_warrant_tt
             activate_mission = TAR_arrest_warrant
         }
     }
@@ -700,7 +772,7 @@ focus_tree = {
     # Path of Lunari Solidarity
     focus = {
 		id = TAR_strengthen_the_lunari
-        icon = GFX_focus_SHU_TAR
+        icon = GFX_focus_TAR_our_origin # was GFX_focus_SHU_TAR (Shuriman-framed diplomacy art)
         prerequisite = { focus = TAR_the_ascended_conflict }
         mutually_exclusive = { focus = TAR_path_of_mending focus = TAR_strengthen_the_solari }
         relative_position_id = TAR_path_of_mending
@@ -772,6 +844,13 @@ focus_tree = {
 				has_completed_focus = TAR_strengthen_the_lunari
 			}
 		}
+		# Diana's Lunari, or Atreus asking the clans from either of his routes.
+		available = {
+			OR = {
+				has_country_flag = TAR_mandate_rejectors
+				has_country_flag = TAR_mandate_rakkor
+			}
+		}
 
 		completion_reward = {
             country_event = { id = tar_unified.31 }
@@ -821,6 +900,7 @@ focus_tree = {
 			}
 		}
 		cost = 10
+		available = { has_country_flag = TAR_mandate_rejectors }
 		completion_reward = {
 			add_war_support = -0.10
 		}
@@ -839,8 +919,10 @@ focus_tree = {
 		x = 2
         y = 0
         cost = 10
+		available = { has_country_flag = TAR_mandate_rejectors }
 
         completion_reward = {
+            country_event = { id = tar_unified.30 }
             TAR_start_remembrance = yes
         }
     }
@@ -875,6 +957,7 @@ focus_tree = {
 				has_completed_focus = TAR_strengthen_the_lunari
 			}
 		}
+		available = { has_character = TAR_aphelios }
         completion_reward = {
             set_country_flag = TAR_aphelios_silent country_event = { id = tar_unified.32 }
             army_experience = 50
@@ -889,6 +972,7 @@ focus_tree = {
 		x = 2
 		y = 0
 		cost = 10
+		available = { has_country_flag = TAR_mandate_rejectors }
 		completion_reward = {
 			add_ideas = TAR_endure_the_night_spirit
 		}
@@ -925,7 +1009,9 @@ focus_tree = {
 		x = 1
 		y = 1
 		cost = 10
+		available = { has_character = TAR_aphelios }
 		completion_reward = {
+			set_country_flag = TAR_aphelios_open_strike
             country_event = { id = tar_unified.32 }
 			add_ideas = TAR_wrath_of_the_moon
 		}
@@ -939,6 +1025,18 @@ focus_tree = {
 		x = 0
 		y = 1
 		cost = 10
+		# Wartime task: only while this Targon holds the Lunari side of the Eclipse.
+		available = { has_country_flag = TAR_eclipse_lunari_side }
+		# Once no Eclipse can still be fought from this side, the focus is passed over instead of blocking the tree.
+		bypass = {
+			OR = {
+				has_country_flag = TAR_eclipse_lunari_victory
+				has_country_flag = TAR_eclipse_solari_victory
+				has_country_flag = TAR_moon_recognized
+				has_completed_focus = TAR_change_of_hearts
+				has_country_flag = TAR_eclipse_solari_side
+			}
+		}
 		completion_reward = {
 			army_experience = 50
 		}
@@ -960,6 +1058,7 @@ focus_tree = {
         cost = 10
         completion_reward = {
             custom_effect_tooltip = TAR_prep_for_war_tt
+            country_event = { id = tar_unified.60 }
         }
     }
 
@@ -1012,7 +1111,8 @@ focus_tree = {
         relative_position_id = TAR_aphelios_silent_assault
         x = -2
         y = 1
-        prerequisite = { focus = TAR_aphelios_silent_assault }
+        # Either of Aphelios's operations builds the resistance.
+        prerequisite = { focus = TAR_aphelios_silent_assault focus = TAR_aphelios_strike }
         cost = 10
         completion_reward = {
             add_political_power = 75
@@ -1021,19 +1121,23 @@ focus_tree = {
 
     focus = { # Shadow Uprising
         id = TAR_shadow_uprising
-        available = { NOT = { has_country_flag = TAR_moon_recognized } }
+        available = {
+            has_civil_war = no
+            NOT = { has_country_flag = TAR_moon_recognized }
+        }
         icon = GFX_goal_generic_political_pressure
         ai_will_do = { factor = 1 }
         relative_position_id = TAR_hidden_resistance
         x = 1
         y = 1
         prerequisite = { focus = TAR_hidden_resistance }
+        # The network from Into the Shadows rises; the Strike path cannot skip it.
+        prerequisite = { focus = TAR_into_the_shadows }
         cost = 10
         completion_reward = {
-            if = { limit = { NOT = { has_country_flag = TAR_moon_recognized } } set_country_flag = TAR_eclipse_cause_lunari_challenge }
-            add_war_support = 0.1
-            add_ideas = TAR_lunari_revolution
-            country_event = { id = targon.101 } # Unrest report. The council controls war initiation.
+            custom_effect_tooltip = TAR_eclipse_cause_lunari_challenge_tt
+            set_country_flag = TAR_eclipse_cause_lunari_challenge
+            country_event = { id = targon.101 } # Unrest report: grants the uprising spirit and war support once.
         }
     }
 
@@ -1045,7 +1149,7 @@ focus_tree = {
         relative_position_id = TAR_shadow_uprising
         x = -6
         y = 1
-        prerequisite = { focus = TAR_shadow_uprising focus = TAR_recognize_the_moon focus = TAR_shadow_rising focus = TAR_pantheon_warning  }
+        prerequisite = { focus = TAR_shadow_uprising focus = TAR_recognize_the_moon focus = TAR_pantheon_warning }
         cost = 10
         available = {
             has_civil_war = no
@@ -1083,9 +1187,17 @@ focus_tree = {
 		prerequisite = {
 			focus = TAR_hold_the_light
 			focus = TAR_tarics_shield
+			focus = TAR_pantheon_demands
 		}
 		mutually_exclusive = {
 			focus = TAR_pantheon_threat
+		}
+		# Purists answer Pantheon; Atreus makes the demand himself.
+		available = {
+			OR = {
+				has_country_flag = TAR_mandate_purity
+				has_country_flag = TAR_mandate_rakkor
+			}
 		}
 		x = 1
 		y = 1
@@ -1107,7 +1219,16 @@ focus_tree = {
 		# Another dead man talk? tsk... tsk...  - Special Event
 
 		completion_reward = {
-			add_war_support = -0.10
+			if = {
+				limit = { has_country_flag = TAR_mandate_rakkor }
+				# Atreus offers the shrines a limited guard and thirty days to hand over the rolls and stations.
+				custom_effect_tooltip = TAR_handover_warning_tt
+				set_country_flag = TAR_handover_negotiation
+				activate_mission = TAR_rakkor_handover
+			}
+			else = {
+				add_war_support = -0.10
+			}
 		}
 	}
 	focus = {
@@ -1115,12 +1236,20 @@ focus_tree = {
 		icon = GFX_goal_generic_improve_relations
 		prerequisite = {
 			focus = TAR_hold_the_light
+			focus = TAR_pantheon_demands
 		}
 		prerequisite = {
 			focus = TAR_rakkor_crusade
+			focus = TAR_pantheon_demands
 		}
 		mutually_exclusive = {
 			focus = TAR_pantheon_warning
+		}
+		available = {
+			OR = {
+				has_country_flag = TAR_mandate_purity
+				has_country_flag = TAR_mandate_rakkor
+			}
 		}
 
 		relative_position_id = TAR_hold_the_light
@@ -1156,7 +1285,17 @@ focus_tree = {
 
 
 		completion_reward = {
-			add_war_support = -0.10
+			if = {
+				limit = { has_country_flag = TAR_mandate_rakkor }
+				# Atreus's ultimatum: an order that lets the deadline pass records an Eclipse cause.
+				custom_effect_tooltip = TAR_handover_threat_tt
+				set_country_flag = TAR_handover_ultimatum
+				add_war_support = 0.05
+				activate_mission = TAR_rakkor_handover
+			}
+			else = {
+				add_war_support = -0.10
+			}
 		}
 	}
 
@@ -1174,6 +1313,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		cost = 10
+		available = { has_country_flag = TAR_mandate_purity }
 		completion_reward = {
 			add_war_support = 0.15
 			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
@@ -1254,6 +1394,8 @@ focus_tree = {
                 }
             }
         }
+        # The Purist reading of the Rakkor endgame (deferred design: successor still undefined).
+        available = { has_country_flag = TAR_mandate_purity }
         cost = 10
         completion_reward = {
             army_experience = 50
@@ -1277,12 +1419,17 @@ focus_tree = {
                 }
 			}
 		}
+        # Hidden when another route rebuffs Pantheon; Atreus's own ultimatum keeps his rise open.
         allow_branch = {
-            NOT = {
-                OR = {
-                    has_completed_focus = TAR_pantheon_threat
-                    has_completed_focus = TAR_pantheon_lies
+            OR = {
+                has_country_flag = TAR_mandate_rakkor
+                NOT = {
+                    OR = {
+                        has_completed_focus = TAR_pantheon_threat
+                        has_completed_focus = TAR_pantheon_lies
+                    }
                 }
+            }
 
 				# Read the Trotsky Code for reference
 				# AND = {
@@ -1295,7 +1442,6 @@ focus_tree = {
 					# 		has_character_flag = Prison
 					# 	}
 					# }
-            }
         }
 		# allow_branch = {
         #     NOT = {
@@ -1306,8 +1452,15 @@ focus_tree = {
         #     }
         # }
         cost = 10
+        # The clans seat Atreus only on his own mandate and after the villages have pledged.
+        available = {
+            has_country_flag = TAR_mandate_rakkor
+            has_character = TAR_pantheon
+            check_variable = { TAR_village_pledges > 1 }
+        }
         completion_reward = {
             army_experience = 50
+            country_event = { id = tar_unified.44 }
         }
     }
     focus = {
@@ -1330,8 +1483,15 @@ focus_tree = {
 		x = 2
 		y = 1
 		cost = 10
+		# Both orders must have accepted the handover, in peace, under Atreus's mandate.
+		available = {
+			has_country_flag = TAR_mandate_rakkor
+			has_country_flag = TAR_orders_accept_terms
+			has_civil_war = no
+		}
 		completion_reward = {
 			add_ideas = TAR_blessing_of_the_mountain
+			set_country_flag = TAR_rakkor_sovereignty_ratified
 		}
 	}
     focus = {
@@ -1358,6 +1518,100 @@ focus_tree = {
         cost = 10
         completion_reward = {
             army_experience = 10
+            # Atreus's council gate (D9): a refused handover ultimatum can now be heard by the Eclipse council.
+            if = {
+                limit = { has_country_flag = TAR_mandate_rakkor }
+                custom_effect_tooltip = TAR_crush_the_heretics_council_tt
+                country_event = { id = tar_unified.60 }
+            }
         }
     }
+
+	#####################################################################
+	# Postwar layer (restored from the unified build, fd8ba0b)
+	# Rebuild Targon opens once any route is settled and no crisis is open.
+	#####################################################################
+
+	focus = { # Rebuild Targon
+		id = TAR_victory_speech
+		icon = GFX_goal_generic_propaganda
+		x = 8
+		y = 10
+		cost = 10
+		available = {
+			TAR_route_resolved = yes
+			NOT = { TAR_domestic_crisis_pending = yes }
+		}
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 100
+		}
+	}
+
+	focus = { # Reconcile Sun and Moon (after a Solari victory)
+		id = TAR_integrate_opposition
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = TAR_victory_speech }
+		mutually_exclusive = { focus = TAR_purge_opposition }
+		relative_position_id = TAR_victory_speech
+		x = -1
+		y = 3
+		cost = 10
+		available = { has_country_flag = TAR_eclipse_solari_victory }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			remove_ideas = TAR_solari_supremacy
+			remove_ideas = TAR_zealous_crusader
+			add_ideas = TAR_celestial_unity
+			add_stability = 0.05
+			unlock_decision_tooltip = TAR_activate_celestial_pilgrimage
+		}
+	}
+
+	focus = { # Purge the Lunari (after a Solari victory)
+		id = TAR_purge_opposition
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = TAR_victory_speech }
+		mutually_exclusive = { focus = TAR_integrate_opposition }
+		relative_position_id = TAR_victory_speech
+		x = 1
+		y = 3
+		cost = 10
+		available = { has_country_flag = TAR_eclipse_solari_victory }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_ideas = TAR_solari_supremacy
+			if = {
+				limit = { NOT = { has_idea = TAR_solar_ascendancy } }
+				add_ideas = TAR_solar_ascendancy
+			}
+			add_war_support = 0.10
+			add_stability = -0.05
+			set_country_flag = TAR_purge_success
+		}
+	}
+
+	focus = {
+		id = TAR_the_other_side_of_the_mountain
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = TAR_victory_speech }
+		relative_position_id = TAR_victory_speech
+		x = 0
+		y = 1
+		cost = 10
+		# After a Solari victory the settlement must be chosen first; every other route goes straight to the report.
+		available = {
+			NOT = { TAR_domestic_crisis_pending = yes }
+			OR = {
+				NOT = { has_country_flag = TAR_eclipse_solari_victory }
+				has_completed_focus = TAR_integrate_opposition
+				has_completed_focus = TAR_purge_opposition
+			}
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = { id = tar_unified.80 }
+		}
+	}
 }

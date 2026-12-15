@@ -1,0 +1,197 @@
+add_namespace = rt_contingent
+
+# ROOT is the subject, FROM the requesting country. A changed law invalidates the original terms.
+country_event = {
+	id = rt_contingent.1
+	title = rt_contingent.1.t
+	desc = rt_contingent.1.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = rt_contingent.1.compact
+		trigger = {
+			has_country_flag = rt_contingent_compact_pending
+			is_subject_of = FROM
+			has_manpower > 499
+			FROM = { has_idea = rt_subject_compact has_political_power > 24.999 }
+		}
+		if = {
+			limit = {
+				has_country_flag = rt_contingent_compact_pending
+				is_subject_of = FROM
+				has_manpower > 499
+				FROM = { exists = yes has_idea = rt_subject_compact has_political_power > 24.999 }
+			}
+			clr_country_flag = rt_contingent_compact_pending
+			add_manpower = -500
+			add_political_power = 25
+			FROM = {
+				add_manpower = 500
+				add_political_power = -25
+				country_event = { id = rt_contingent.3 }
+			}
+		}
+		ai_chance = {
+			base = 6
+			modifier = { factor = 0 NOT = { has_manpower > 1500 } }
+			modifier = { factor = 0.3 has_war = yes }
+		}
+	}
+	option = {
+		name = rt_contingent.1.quota
+		trigger = {
+			has_country_flag = rt_contingent_quota_pending
+			is_subject_of = FROM
+			has_manpower > 999
+			FROM = { has_idea = rt_subject_quota has_political_power > 24.999 }
+		}
+		if = {
+			limit = {
+				has_country_flag = rt_contingent_quota_pending
+				is_subject_of = FROM
+				has_manpower > 999
+				FROM = { exists = yes has_idea = rt_subject_quota has_political_power > 24.999 }
+			}
+			clr_country_flag = rt_contingent_quota_pending
+			add_manpower = -1000
+			add_political_power = 25
+			FROM = {
+				add_manpower = 1000
+				add_political_power = -25
+				country_event = { id = rt_contingent.3 }
+			}
+		}
+		ai_chance = {
+			base = 4
+			modifier = { factor = 0 NOT = { has_manpower > 3000 } }
+			modifier = { factor = 0.3 has_war = yes }
+		}
+	}
+	option = {
+		name = rt_contingent.1.offer
+		trigger = {
+			is_subject_of = FROM
+			has_equipment = { owb_support_equipment_1 > 19 }
+			FROM = { exists = yes has_political_power > 9.999 }
+			OR = {
+				AND = { has_country_flag = rt_contingent_compact_pending FROM = { has_idea = rt_subject_compact } }
+				AND = { has_country_flag = rt_contingent_quota_pending FROM = { has_idea = rt_subject_quota } }
+			}
+		}
+		if = {
+			limit = {
+				is_subject_of = FROM
+				has_equipment = { owb_support_equipment_1 > 19 }
+				FROM = { exists = yes has_political_power > 9.999 }
+				OR = {
+					AND = { has_country_flag = rt_contingent_compact_pending FROM = { has_idea = rt_subject_compact } }
+					AND = { has_country_flag = rt_contingent_quota_pending FROM = { has_idea = rt_subject_quota } }
+				}
+			}
+			set_country_flag = { flag = rt_contingent_offer days = 45 }
+			FROM = { country_event = { id = rt_contingent.2 } }
+		}
+		ai_chance = { base = 2 }
+	}
+	option = {
+		name = rt_contingent.1.decline
+		clr_country_flag = rt_contingent_compact_pending
+		clr_country_flag = rt_contingent_quota_pending
+		if = {
+			limit = { FROM = { exists = yes } }
+			FROM = { country_event = { id = rt_contingent.4 } }
+		}
+		ai_chance = { base = 2 }
+	}
+}
+
+# ROOT is the requester. The counteroffer is valid only for the remainder of the original 45 days.
+country_event = {
+	id = rt_contingent.2
+	title = rt_contingent.2.t
+	desc = rt_contingent.2.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = rt_contingent.2.accept
+		trigger = {
+			has_political_power > 9.999
+			FROM = {
+				exists = yes
+				is_subject_of = ROOT
+				has_country_flag = rt_contingent_offer
+				has_equipment = { owb_support_equipment_1 > 19 }
+			}
+			OR = {
+				AND = { has_idea = rt_subject_compact FROM = { has_country_flag = rt_contingent_compact_pending } }
+				AND = { has_idea = rt_subject_quota FROM = { has_country_flag = rt_contingent_quota_pending } }
+			}
+		}
+		if = {
+			limit = {
+				has_political_power > 9.999
+				FROM = {
+					exists = yes
+					is_subject_of = ROOT
+					has_country_flag = rt_contingent_offer
+					has_equipment = { owb_support_equipment_1 > 19 }
+				}
+				OR = {
+					AND = { has_idea = rt_subject_compact FROM = { has_country_flag = rt_contingent_compact_pending } }
+					AND = { has_idea = rt_subject_quota FROM = { has_country_flag = rt_contingent_quota_pending } }
+				}
+			}
+			add_political_power = -10
+			add_equipment_to_stockpile = { type = owb_support_equipment_1 amount = 20 producer = FROM }
+			FROM = {
+				clr_country_flag = rt_contingent_offer
+				clr_country_flag = rt_contingent_compact_pending
+				clr_country_flag = rt_contingent_quota_pending
+				add_political_power = 10
+				add_equipment_to_stockpile = { type = owb_support_equipment_1 amount = -20 }
+				country_event = { id = rt_contingent.5 }
+			}
+		}
+		ai_chance = { base = 4 }
+	}
+	option = {
+		name = rt_contingent.2.decline
+		if = {
+			limit = { FROM = { exists = yes } }
+			FROM = {
+				clr_country_flag = rt_contingent_offer
+				clr_country_flag = rt_contingent_compact_pending
+				clr_country_flag = rt_contingent_quota_pending
+				country_event = { id = rt_contingent.4 }
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = rt_contingent.3
+	title = rt_contingent.3.t
+	desc = rt_contingent.3.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = { name = rt_contingent.received }
+}
+
+country_event = {
+	id = rt_contingent.4
+	title = rt_contingent.4.t
+	desc = rt_contingent.4.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = { name = rt_contingent.received }
+}
+
+country_event = {
+	id = rt_contingent.5
+	title = rt_contingent.5.t
+	desc = rt_contingent.5.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = { name = rt_contingent.received }
+}

@@ -34,15 +34,25 @@ TAR_establish_eclipse_rebels = {
     load_focus_tree = { tree = targon_focus copy_completed_from = TAR }
     if = {
         limit = { has_country_flag = TAR_eclipse_lunari_side }
+        # Sides (D13): Solari - Rahvun, Leona. Lunari - Diana, Aphelios, Alune, Cygnus.
+        # Kayle, Morgana, Taric, Soraka, Pantheon, Zoe, Bard and Aurelion Sol stay with TAR.
         if = {
             limit = { has_character = TAR_rahvun }
             set_nationality = { character = TAR_rahvun target_country = TAR }
+        }
+        if = {
+            limit = { has_character = TAR_leona }
+            set_nationality = { character = TAR_leona target_country = TAR }
         }
         TAR = {
             set_country_flag = TAR_eclipse_solari_side
             if = {
                 limit = { has_character = TAR_diana }
                 set_nationality = { character = TAR_diana target_country = PREV }
+            }
+            if = {
+                limit = { has_character = TAR_cygnus }
+                set_nationality = { character = TAR_cygnus target_country = PREV }
             }
             if = {
                 limit = { has_character = TAR_aphelios }
@@ -67,11 +77,19 @@ TAR_establish_eclipse_rebels = {
             limit = { has_character = TAR_Alune }
             set_nationality = { character = TAR_Alune target_country = TAR }
         }
+        if = {
+            limit = { has_character = TAR_cygnus }
+            set_nationality = { character = TAR_cygnus target_country = TAR }
+        }
         TAR = {
             set_country_flag = TAR_eclipse_lunari_side
             if = {
                 limit = { has_character = TAR_rahvun }
                 set_nationality = { character = TAR_rahvun target_country = PREV }
+            }
+            if = {
+                limit = { has_character = TAR_leona }
+                set_nationality = { character = TAR_leona target_country = PREV }
             }
         }
     }

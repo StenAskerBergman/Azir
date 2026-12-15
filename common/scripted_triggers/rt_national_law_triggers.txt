@@ -1,0 +1,108 @@
+rt_use_generic_courts_laws = { always = yes }
+
+rt_use_generic_sentence_laws = { always = yes }
+
+rt_use_generic_mage_status_laws = { always = yes }
+
+rt_use_generic_bondage_laws = { always = yes }
+
+rt_use_generic_substances_laws = { always = yes }
+
+rt_use_generic_rites_laws = { always = yes }
+
+# A civil-war country may have a dynamic tag. The original focus tree alone is not proof of allegiance.
+rt_law_resistance = {
+	OR = { original_tag = VOI original_tag = ICA has_country_flag = VOI_primary_civil_war_side }
+	has_country_flag = resisted_the_void
+	NOT = { has_country_flag = embraced_the_void }
+}
+rt_law_embrace = {
+	OR = { original_tag = VOI has_country_flag = VOI_primary_civil_war_side }
+	has_country_flag = embraced_the_void
+	NOT = { has_country_flag = resisted_the_void }
+}
+
+rt_law_set_hybrid = {
+	rt_law_resistance = yes
+	NOT = { has_idea = rt_nlaw_purist_vow }
+}
+
+rt_law_set_purist = {
+	rt_law_resistance = yes
+	NOT = { has_idea = rt_nlaw_hybrid_accord }
+	NOT = { has_country_flag = VOI_hybrid_path }
+}
+
+rt_law_set_void = {
+	rt_law_embrace = yes
+}
+
+rt_law_set_order = {
+	original_tag = XER
+	has_government = mages
+	NOT = { has_country_flag = XER_renekton_handoff_applied }
+}
+
+rt_law_set_enclave = {
+	original_tag = XER
+	has_government = chiefdom
+}
+
+rt_law_set_urs = {
+	original_tag = URS
+}
+
+rt_law_set_aur = {
+	original_tag = AUR
+}
+
+rt_law_set_fro = {
+	original_tag = FRO
+}
+
+rt_law_set_ava = {
+	original_tag = AVA
+}
+
+rt_law_set_win = {
+	original_tag = WIN
+}
+
+rt_law_set_mre = {
+	original_tag = MRE
+}
+
+rt_law_set_thralls = {
+	original_tag = FRO
+}
+
+# The Avarosans have their own adoption law in this same slot.
+rt_law_set_hearth = {
+	OR = { original_tag = WIN original_tag = URS original_tag = FRO }
+}
+
+rt_law_set_coast = {
+	OR = { original_tag = BLZ original_tag = TRS original_tag = UZR }
+	is_subject_of = NOX
+}
+
+rt_law_set_nio = {
+	original_tag = NIO
+	is_subject_of = NOX
+}
+
+rt_law_set_cry = {
+	original_tag = CRY
+	is_subject_of = PLT
+}
+
+rt_law_set_zau = {
+	original_tag = ZAU
+	is_subject_of = PLT
+}
+
+rt_law_set_mud = {
+	original_tag = MUD
+	is_subject_of = PLT
+	has_idea = MUD_medarda_charter
+}

@@ -1,0 +1,787 @@
+entity = {
+	name = "sentrybot_entity"
+	pdxmesh = "sentrybot_mesh"
+	scale = 0.8
+	default_state = "idle"
+
+	state = { name = "attack_fire"			animation = "charge"  looping = no next_state = "attack" animation_blend_time = 0.0
+	event = { time = 0.2 node="fx_othergun_01" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 0.6    node = "fx_minigun" particle = "minigun_muzzle_flash" light = "mg_muzzle_flash" sound = { soundeffect = infantry_minigun_attack } keep_particle = yes }
+	}
+	state = { name = "attack"			animation = "charge" chance = 10 looping = no next_state = "attack_fire" animation_blend_time = 0.0
+	event = { time = 0.2 node="fx_othergun_01" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 0.6    node = "fx_minigun" particle = "minigun_muzzle_flash" light = "mg_muzzle_flash" sound = { soundeffect = infantry_minigun_attack } keep_particle = yes }
+	}
+
+	state = { name = "defend"			animation = "charge" 			animation_blend_time = 0.0  animation_speed = 1.0
+	event = { time = 0.2 node="fx_othergun_01" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 0.6    node = "fx_minigun" particle = "minigun_muzzle_flash" light = "mg_muzzle_flash" sound = { soundeffect = infantry_minigun_attack } keep_particle = yes }
+	}
+
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_speed = 1.0 chance = 5 looping = no }
+
+
+}
+
+entity = {
+	name = "combat_robot_entity"
+	pdxmesh = "rt_steel_blitzcrank_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_steel_blitzcrank_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_steel_blitzcrank_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "combat_robot_3_entity"
+	pdxmesh = "rt_riot_blitzcrank_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_riot_blitzcrank_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_riot_blitzcrank_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "sentrybotmk2_entity"
+	pdxmesh = "sentrybotmk2_mesh"
+	scale = 0.8
+	default_state = "idle"
+
+	state = { name = "attack_fire"			animation = "attack"  looping = no next_state = "attack" animation_blend_time = 0.0
+	event = { time = 0.1 node="minigun_node.001" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 0.6    node = "minigun_node" particle = "minigun_muzzle_flash" light = "mg_muzzle_flash" sound = { soundeffect = infantry_minigun_attack } keep_particle = yes }
+	}
+	state = { name = "attack"			animation = "charge" chance = 10 looping = no next_state = "attack_fire" animation_blend_time = 0.0
+	event = { time = 0.1 node="minigun_node.001" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 0.6    node = "minigun_node" particle = "minigun_muzzle_flash" light = "mg_muzzle_flash" sound = { soundeffect = infantry_minigun_attack } keep_particle = yes }
+	}
+
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.0  animation_speed = 1.0
+	event = { time = 0.1 node="minigun_node.001" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 0.6    node = "minigun_node" particle = "minigun_muzzle_flash" light = "mg_muzzle_flash" sound = { soundeffect = infantry_minigun_attack } keep_particle = yes }
+	}
+
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_speed = 1.0 chance = 5 looping = no }
+
+}
+
+entity = {
+	name = "combat_robot_4_entity"
+	pdxmesh = "rt_timeless_victorious_blitzcrank_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_timeless_victorious_blitzcrank_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_timeless_victorious_blitzcrank_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "securitron_machine_gun_entity"
+	pdxmesh = "laser_beam_mesh"
+	locator = { name = muzzle position = { 0 0 0 } }
+	get_state_from_parent = yes
+	scale = 0.4
+	default_state = "idle"
+	state = { name = "idle" }
+	state = { name = "shoot"
+		looping = no
+		event = { time = 0.73 node = "muzzle"  particle = "rifle_muzzle_particle" light = "mg_muzzle_flash" keep_particle = yes sound = { soundeffect = infantry_mg_attack } }
+		event = { time = 1.03 node = "muzzle"  particle = "rifle_muzzle_particle" light = "mg_muzzle_flash" keep_particle = yes }
+	}
+	state = { name = "defend"
+		looping = no
+		event = { time = 0.33 node = "muzzle"  particle = "rifle_muzzle_particle" light = "mg_muzzle_flash" keep_particle = yes sound = { soundeffect = infantry_mg_attack } }
+		event = { time = 0.63 node = "muzzle"  particle = "rifle_muzzle_particle" light = "mg_muzzle_flash" keep_particle = yes }
+		event = { time = 1.03 node = "muzzle"  particle = "rifle_muzzle_particle" light = "mg_muzzle_flash" keep_particle = yes }
+	}
+	state = { name = "support_attack"
+
+	}
+}
+
+entity = {
+	name = "securitron_grenade_entity"
+	pdxmesh = "laser_beam_mesh"
+	scale = 0.4
+	locator = { name = muzzle position = { 0 0 0 } }
+	get_state_from_parent = yes
+	default_state = "idle"
+	state = { name = "idle" }
+	state = { name = "shoot"
+		looping = no
+		event = { time = 0.33 node = "muzzle"  particle = "heavy_tank_attack_barrel_particle" light = "mg_muzzle_flash" keep_particle = yes sound = { soundeffect =  owb_heavy_armour_fire } }
+	}
+	state = { name = "defend"
+	}
+	state = { name = "support_attack"
+		looping = no
+		event = { time = 1.06 node = "muzzle"  particle = "heavy_tank_attack_barrel_particle" light = "mg_muzzle_flash" keep_particle = yes sound = { soundeffect =  owb_heavy_armour_fire } }
+		event = { time = 1.6 node = "muzzle"  particle = "heavy_tank_attack_barrel_particle" light = "mg_muzzle_flash" keep_particle = yes sound = { soundeffect = owb_heavy_armour_fire } }
+	}
+}
+
+entity = {
+	name = "security_robot_entity"
+	pdxmesh = "rt_iblitzcrank_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_iblitzcrank_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_iblitzcrank_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "robotbehemoth_entity"
+	pdxmesh = "behemoth_mesh"
+	scale = 0.8
+	default_state = "idle"
+
+	state = { name = "attack"	animation = "attack"
+	event = { time = 1 node="fx_base_gun_01" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 1.1 node="fx_base_gun_02" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 1.2 node="fx_base_gun_03" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 1.3 node="fx_base_gun_04" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+
+	event = { time = 4 node="fx_base_gun_01" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 4.1 node="fx_base_gun_02" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 4.2 node="fx_base_gun_03" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 4.3 node="fx_base_gun_04" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+
+	event = { time = 8 node="fx_base_gun_01" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 8.1 node="fx_base_gun_02" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 8.2 node="fx_base_gun_03" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 8.3 node="fx_base_gun_04" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	}
+
+	state = { name = "defend"	animation = "defend"
+	event = { time = 1 node="fx_base_gun_01" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 1.1 node="fx_base_gun_02" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 1.2 node="fx_base_gun_03" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 1.3 node="fx_base_gun_04" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+
+	event = { time = 4 node="fx_base_gun_01" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 4.1 node="fx_base_gun_02" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 4.2 node="fx_base_gun_03" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 4.3 node="fx_base_gun_04" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+
+	event = { time = 8 node="fx_base_gun_01" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 8.1 node="fx_base_gun_02" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 8.2 node="fx_base_gun_03" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	event = { time = 8.3 node="fx_base_gun_04" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } }
+	}
+
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.2 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_speed = 1.0 animation_blend_time = 0.2  looping = yes }
+
+}
+
+entity = {
+	name = "super_heavy_robot_entity"
+	pdxmesh = "rt_lancer_paragon_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_lancer_paragon_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_lancer_paragon_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "laser_muzzle_effect_entity"
+	pdxmesh = "laser_beam_mesh"
+	scale = 0.55
+	locator = { name = "beam_1" position = { 0 0 -1.5 } }
+	locator = { name = "beam_2" position = { 0 0 -3 } }
+	locator = { name = "beam_3" position = { 0 0 -4.5 } }
+	locator = { name = "beam_4" position = { 0 0 -6 } }
+	locator = { name = "beam_5" position = { 0 0 -7.5 } }
+	locator = { name = "beam_6" position = { 0 0 -9 } }
+	locator = { name = "beam_7" position = { 0 0 -10.5 } }
+	locator = { name = "beam_8" position = { 0 0 -12 } }
+	locator = { name = "beam_9" position = { 0 0 0 } }
+	default_state = "attack"
+	get_state_from_parent = no
+	state = {
+		name = "attack" looping = no state_time = 0.2
+		event = { time = 0.0  node = beam_9 particle = "laser_beam_effect"  keep_particle = no }
+		event = { time = 0.0  node = beam_8 particle = "laser_beam_effect"  keep_particle = no }
+		event = { time = 0.0  node = beam_7 particle = "laser_beam_effect"  keep_particle = no }
+		event = { time = 0.0  node = beam_6 particle = "laser_beam_effect"  keep_particle = no }
+		event = { time = 0.0  node = beam_5 particle = "laser_beam_effect"  keep_particle = no }
+		event = { time = 0.0  node = beam_4 particle = "laser_beam_effect"  keep_particle = no }
+		event = { time = 0.0  node = beam_3 particle = "laser_beam_effect"  keep_particle = no }
+		event = { time = 0.0  node = beam_2 particle = "laser_beam_effect"  keep_particle = no }
+		event = { time = 0.0  node = beam_1 particle = "laser_beam_effect"  keep_particle = no }
+
+		#event = { time = 0.0 use_parent_nodes = yes node = muzzle particle = "laser_beam_effect" trigger_once = yes keep_particle = no }
+	}
+}
+
+entity = {
+	name = "robotbehemothlight_entity"
+	pdxmesh = "behemothlight_mesh"
+	scale = 0.8
+	default_state = "idle"
+
+	state = { name = "attack"	animation = "attack"
+	event = { time = 1.5 node="fx_variant_turret_front" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 1 node="fx_gun_buddy_f_gun_02" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 1.1 node="fx_gun_buddy_f_gun_01" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+
+	event = { time = 1.7 node="fx_variant_turret_left" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 2 node="fx_variant_turret_right" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+
+	event = { time = 6.2 node="fx_variant_turret_front" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 4 node="fx_gun_buddy_f_gun_02" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 4.1 node="fx_gun_buddy_f_gun_01" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+
+	event = { time = 5 node="fx_variant_turret_left" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 8 node="fx_variant_turret_right" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+
+	event = { time = 10 node="fx_variant_turret_front" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 9 node="fx_gun_buddy_f_gun_02" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 9.1 node="fx_gun_buddy_f_gun_01" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+
+	}
+
+	state = { name = "defend"	animation = "defend"
+	event = { time = 1 node="fx_base_gun_01" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 1.1 node="fx_base_gun_02" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 1.2 node="fx_base_gun_03" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 1.3 node="fx_base_gun_04" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+
+	event = { time = 4 node="fx_base_gun_01" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 4.1 node="fx_base_gun_02" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 4.2 node="fx_base_gun_03" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 4.3 node="fx_base_gun_04" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+
+	event = { time = 8 node="fx_base_gun_01" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 8.1 node="fx_base_gun_02" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 8.2 node="fx_base_gun_03" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	event = { time = 8.3 node="fx_base_gun_04" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	}
+
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.2 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_speed = 1.0 animation_blend_time = 0.2  looping = yes }
+
+}
+
+entity = {
+	name = "super_heavy_robot_7_entity"
+	pdxmesh = "rt_lancer_paragon_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_lancer_paragon_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_lancer_paragon_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "super_heavy_robot_8_entity"
+	pdxmesh = "rt_lancer_rogue_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_lancer_rogue_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_lancer_rogue_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "support_robot_entity"
+	pdxmesh = "rt_blitzcrank_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_blitzcrank_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_blitzcrank_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "scrapbot_entity"
+	pdxmesh = "scrapbot_mesh"
+	scale = 0.65
+	default_state = "idle"
+
+	state = { name = "attack_fire"			animation = "attack"
+	event = { time = 0.6 node="fx_fire" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	}
+	state = { name = "attack"			animation = "attack"
+	event = { time = 0.6 node="fx_fire" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	}
+
+	state = { name = "defend"			animation = "attack"
+	event = { time = 0.6 node="fx_fire" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_rifle_attack } }
+	}
+
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_speed = 1.0 chance = 5 looping = no }
+}
+
+entity = {
+	name = "support_robot_0_entity"
+	pdxmesh = "rt_chassis_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_chassis_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_chassis_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "support_robot_2_entity"
+	pdxmesh = "rt_rustier_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_rustier_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_rustier_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "support_robot_1_entity"
+	pdxmesh = "rt_rustiest_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_rustiest_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_rustiest_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "assaultron_entity"
+	pdxmesh = "assaultron_mesh"
+	scale = 0.4
+	default_state = "idle"
+
+	state = { name = "attack_fire"			animation = "attack"  looping = no next_state = "attack" animation_blend_time = 0.0
+	}
+	state = { name = "attack"			animation = "attack" chance = 10 looping = no next_state = "attack_fire" animation_blend_time = 0.0
+	}
+
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.0  animation_speed = 1.0
+	}
+
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_speed = 1.0 chance = 5 looping = no }
+}
+
+entity = {
+	name = "support_robot_3_entity"
+	pdxmesh = "rt_rusty_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_rusty_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_rusty_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "support_robot_10_entity"
+	pdxmesh = "rt_witchs_brew_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_witchs_brew_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_witchs_brew_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "support_robot_14_entity"
+    clone = "scrapbot_entity"
+
+}
+
+entity = {
+	name = "support_robot_4_entity"
+	pdxmesh = "rt_blitzcrank_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_blitzcrank_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_blitzcrank_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "support_robot_5_entity"
+	pdxmesh = "rt_zac_pink_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_zac_pink_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_zac_pink_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "support_robot_6_entity"
+	pdxmesh = "rt_zac_orange_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_zac_orange_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_zac_orange_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "support_robot_7_entity"
+	pdxmesh = "rt_zac_honey_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_zac_honey_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_zac_honey_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "support_robot_8_entity"
+	pdxmesh = "rt_zac_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_zac_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_zac_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "liberator_entity"
+	pdxmesh = "liberator_mesh"
+	scale = 0.3
+	default_state = "idle"
+
+	state = { name = "attack"			animation = "attack" chance = 4 looping = no animation_blend_time = 0.0
+		event = { time = 0.30 node = "laser_node" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_laser_rifle_attack }  }
+	}
+	state = { name = "defend"			animation = "defend" chance = 4 looping = no animation_blend_time = 0.0
+		event = { time = 0.30 node = "laser_node" entity = "laser_muzzle_effect_entity" sound = { soundeffect = infantry_laser_rifle_attack }  }
+	}
+
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.2 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_speed = 1.0 animation_blend_time = 0.2  looping = yes }
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+}
+
+entity = {
+	name = "support_robot_9_entity"
+	pdxmesh = "rt_special_weapon_zac_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_special_weapon_zac_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_special_weapon_zac_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "security_robot_1_entity"
+	pdxmesh = "rt_iblitzcrank_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_iblitzcrank_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_iblitzcrank_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "security_robot_2_entity"
+	pdxmesh = "rt_victorious_blitzcrank_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_victorious_blitzcrank_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_victorious_blitzcrank_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "combat_robot_0_entity"
+	pdxmesh = "rt_steel_blitzcrank_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_steel_blitzcrank_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_steel_blitzcrank_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "cnc_robot_1_entity"
+	pdxmesh = "rt_red_blitzcrank_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_red_blitzcrank_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_red_blitzcrank_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "cnc_robot_entity"
+	pdxmesh = "rt_red_blitzcrank_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_red_blitzcrank_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_red_blitzcrank_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "cnc_robot_2_entity"
+	pdxmesh = "rt_blue_blitzcrank_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_blue_blitzcrank_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_blue_blitzcrank_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}
+
+entity = {
+	name = "cnc_robot_3_entity"
+	pdxmesh = "rt_command_victorious_mesh"
+	scale = 0.42
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.2 }
+	state = { name = "move" animation = "move" looping = no next_state = "rt_move_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_command_victorious_move" } }
+	}
+	state = { name = "rt_move_loop" animation = "move" looping = yes }
+	state = { name = "attack" animation = "attack" looping = no next_state = "rt_attack_loop" animation_blend_time = 0.2
+		event = { time = 0.0 node = "joint0" sound = { soundeffect = "rt_machinery_command_victorious_attack" } }
+	}
+	state = { name = "rt_attack_loop" animation = "attack" looping = yes }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.2 }
+	state = { name = "support" animation = "attack" animation_blend_time = 0.2 }
+}

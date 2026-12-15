@@ -1,0 +1,286 @@
+ideas = {
+	labour_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_labour_customary = {
+			picture = generic_agrarian_society
+			allowed = { rt_use_generic_labour_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_labour_corvee = {
+			picture = generic_build_infrastructure
+			allowed = { rt_use_generic_labour_laws = yes }
+			available = {
+				rt_labour_reform_permitted = yes
+			}
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				production_speed_buildings_factor = 0.10
+				stability_factor = -0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_labour_customary
+							has_political_power > 300
+							has_stability > 0.65
+						}
+					}
+				}
+			}
+		}
+
+		rt_labour_guild_charters = {
+			picture = generic_production_bonus
+			allowed = { rt_use_generic_labour_laws = yes }
+			available = {
+				rt_labour_reform_permitted = yes
+				has_stability > 0.5
+			}
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.05
+				political_power_factor = -0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_labour_customary
+							has_political_power > 300
+							has_stability > 0.5
+						}
+					}
+				}
+			}
+		}
+	}
+	army_wages_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_wages_customary = {
+			picture = generic_supply_depot
+			allowed = { rt_use_generic_army_wages_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_wages_regular = {
+			picture = rt_badge_ingots
+			allowed = { rt_use_generic_army_wages_laws = yes }
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				army_morale_factor = 0.05
+				consumer_goods_factor = 0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_wages_customary
+							has_political_power > 300
+							has_war = yes
+						}
+					}
+				}
+			}
+		}
+
+		rt_wages_retainer = {
+			picture = generic_goods_red_bonus
+			allowed = { rt_use_generic_army_wages_laws = yes }
+			available = {
+				has_idea = rt_wages_regular
+				rt_has_standing_guard = yes
+			}
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				army_morale_factor = 0.08
+				army_org_factor = 0.02
+				consumer_goods_factor = 0.07
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_wages_regular
+							has_political_power > 300
+							has_war = yes
+						}
+					}
+				}
+			}
+		}
+	}
+
+	land_tenure_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_tenure_custom = {
+			picture = rt_badge_harvest
+			allowed = { rt_use_generic_land_tenure_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_tenure_commons = {
+			picture = gre_agricultural_communes
+			allowed = { rt_use_generic_land_tenure_laws = yes }
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				stability_factor = 0.03
+				local_resources_factor = -0.05
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_tenure_custom
+							has_political_power > 300
+							has_stability < 0.5
+						}
+					}
+				}
+			}
+		}
+
+		rt_tenure_concessions = {
+			picture = generic_exploit_mines
+			allowed = { rt_use_generic_land_tenure_laws = yes }
+			available = { has_stability > 0.4 }
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				local_resources_factor = 0.08
+				stability_factor = -0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_tenure_custom
+							has_political_power > 300
+							has_stability > 0.65
+						}
+					}
+				}
+			}
+		}
+	}
+
+	workshop_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_workshop_custom = {
+			picture = generic_license_production
+			allowed = { rt_use_generic_workshop_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_workshop_patterns = {
+			picture = generic_production_bonus
+			allowed = { rt_use_generic_workshop_laws = yes }
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				production_factory_start_efficiency_factor = 0.10
+				production_factory_max_efficiency_factor = -0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_workshop_custom
+							has_political_power > 300
+							has_war = yes
+						}
+					}
+				}
+			}
+		}
+
+		rt_workshop_masters = {
+			picture = rt_badge_works
+			allowed = { rt_use_generic_workshop_laws = yes }
+			available = { has_stability > 0.4 }
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+				production_factory_efficiency_gain_factor = -0.05
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_workshop_custom
+							has_political_power > 300
+							has_war = no
+						}
+					}
+				}
+			}
+		}
+	}
+}

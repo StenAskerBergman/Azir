@@ -1,0 +1,56 @@
+# Scouts, quartermasters and armourers
+
+12 December 2026 · Proposed Support Companies rows · [Field care and support access](<990 Field Care.md>) · [Starting governments](<Lore/Ionia and Noxus - Opening appointments.md>)
+
+The first decision for an Ionian commander is whether the next fifteen kits go to a patrol that can reach the villages or to a company that can keep the army supplied. The imperial commander faces the same choice at a different scale. Sending trained personnel overseas also creates an obligation to supply the garrison. The military research page belongs to the country training the company. An imperial instructor, an imported crate and a foreign intelligence report have different effects.
+
+## What goes on the page
+
+Use the [current Support Companies graph](../common/technologies/owb_support_research.txt) and the existing [Support Equipment root](<990 Field Care.md#research-and-issue>). Keep rows 20, 22 and 24, columns 2–7. Preserve every internal key. Use the number in the first column as the suffix of recon_company_tech_, logistics_company_tech_ and maintenance_company_tech_. Each project needs its predecessor in the same row, with Support Equipment as the common first prerequisite. Each costs 1.35 research units with the existing optional 30 army experience for a 0.30 bonus. Years indicate ahead-of-time penalties. Access requirements apply even if the player has a research bonus.
+
+The names below replace the [numbered labels](../localisation/english/owb_creature_research_l_english.yml) after I. Display the tier number in the tooltip. The figures are cumulative company values before outside effects. The logistics pair gives supply consumption factor and initiative. The armourer triple gives reliability factor, equipment capture factor and the attack modifier in each of urban and fort terrain.
+
+| Tier | Year and access | Scout project and recon | Quartermaster project and modifiers | Armourer project and modifiers |
+|---|---|---|---|---|
+| I | 990 · Local practice | Scout Companies · 1.5 | Quartermaster Companies · −15%, +10% | Armourer Companies · +5%, +10%, +5% |
+| II | 993 · Local practice | Patrol Reports · 2.5 | Company Stores · −20%, +13% | Workshop Registers · +10%, +12%, +7% |
+| III | 994 · Training network | District Maps · 3.5 | District Depots · −25%, +16% | Travelling Workshops · +15%, +14%, +9% |
+| IV | 996 · Training network | Relay Stations · 4.5 | Scheduled Deliveries · −30%, +19% | Common Measures · +20%, +16%, +11% |
+| V | 997 · Training network | Joint Surveys · 5.5 | Reserve Caravans · −35%, +22% | Regional Inspectors · +25%, +18%, +13% |
+| VI | 998 · College | School of Cartography · 6.5 | College of Supply · −40%, +25% | Master Armourers · +30%, +20%, +15% |
+
+Preserve the actual category effects. Each upgrade adds one recon to category_recon_support, −0.05 supply factor and +0.03 initiative to category_logistics_support, +0.05 reliability factor and +0.02 equipment capture factor to category_maintenance_support. The additional +0.02 urban and fort attack applies specifically to owb_maintenance_company, motorized_maintenance_company and combat_engineer_unit. A benefit on a locked unit does not unlock it. The preview should show the player’s available recipients first. Keep the existing terrain and movement modifiers on the line companies. Do not promise the final division a fixed percentage saved after other modifiers.
+
+## The company bill
+
+All three [line companies](../common/units/owb_support_non_combat_companies.txt) use 15 people, 15 support kits, 120 training time and zero combat width. Each remains mutually exclusive with its variants. A scout company also requires eight units of owb_infantry_equipment. A legacy infantry_equipment crate cannot meet this demand.
+
+| At tier I | Normal unit | Additional army headquarters choice with Thunder at Our Gates |
+|---|---|---|
+| Scouting | recon_company | owb_hq_recon adds 1 recon and leader bonuses to terrain trait experience and reconnaissance. |
+| Logistics | owb_logistics_company | owb_hq_logistics increases command capacity by two and lowers supply consumption. owb_hq_signal improves planning, entrenched reconnaissance and operative capture chance. |
+| Armourers | owb_maintenance_company | owb_hq_maintenance lowers attrition and improves equipment capture. owb_hq_engineer adds entrenchment and leader bonuses against fortifications and during coastal defense. |
+
+Each [headquarters unit](../common/units/owb_support_research_units.txt) takes 10 people and 10 kits. Recon and engineer each require another 10 infantry items. They are separate options, available only to army headquarters with the DLC. Keep their existing leader effects and omit these options entirely without the DLC. No tier I project grants a free headquarters, an operative, a Warmason or a champion.
+
+**Infantry dependency.** All three histories grant infantry_weapons, qualifying them through the startup bridge for basic infantry research. The [Infantry page](../common/technologies/owb_tech_infantry.txt) offers Basic Melee Arms (melee_weaponry_tech_1, 990, cost 1.8, optional 50 army experience for 0.50). It enables owb_militia, owb_infantry and production of [melee_equipment_1](../common/units/equipment/owb_inf_infantry_eq.txt) at 2 industrial capacity each. Use that design for the example. Any compatible model or imports meet the actual demand. The [support kit](../common/units/equipment/owb_inf_support_eq.txt) costs 5. One scout company therefore costs 91 nominal industrial capacity and one quartermaster or armourer company 75. These figures exclude the division’s line battalions.
+
+## Three playable starts
+
+**Navori.** Use two of the three slots for Basic Melee Arms and Support Equipment, reserving the third for the player’s other priorities. Open Scout Companies and Quartermaster Companies once the root completes. A single [Monastery Guard](../history/units/ION_provincial_990.txt) receiving both requires 30 more personnel, 30 support kits and eight compatible infantry items, worth 166 nominal industrial capacity. Duplicate the Kinkou template for this demonstration to avoid ordering the same change for every peasant division. Completing the two specialties qualifies Navori for **Publish a common register** at 50 political power over 70 days. The [regular supply command](../common/national_focus/ION_provincial_990.txt) currently awards 30 army experience, enough for one support boost. Its conditional 650 legacy infantry items still serve legacy battalions. Retain the sunset stability alternative. Neither replaces scout equipment. The market roads and ferry decisions remain useful even if the player never joins the national mandate.
+
+**Noxus.** Begin with the same two root projects. Prioritize Quartermaster Companies, then Scout Companies. Four [Trifarian Legion](../history/units/NOX.txt) divisions with both require 120 additional personnel, 120 kits and 32 infantry items, worth 664 nominal industrial capacity. Sending 30 kits to the colony before domestic issue leaves enough kits for three such divisions. Show the remaining shortfall. After both specialties, Noxus may use the domestic register. The separate medical route still requires its own field herbalists and reserved kits. One qualification cannot pay twice.
+
+The [Warmason Corps](../common/national_focus/NOX_noxus_focus.txt) currently grants an engineers_tech bonus, which these rows do not consume. Retain its [river and entrenchment idea](../common/ideas/NOX_focus_ideas.txt). Replace the research reward with a single choice of a 50% bonus to support_recon_tech_category or support_maintenance_tech_category. Hide completed rows. If neither has a remaining project, grant 30 army experience instead. The player sees the affected technology names before choosing. A closed port, hostile Warmason government or absent individual agent cannot remove work already learned. Warmason Surveys remains infrastructure work.
+
+**Noxian Ionia.** Start with two slots and no Local practice grant. Use imperial instruction or the domestic quartermaster decision in [Field care](<990 Field Care.md>). While waiting, pursue Basic Melee Arms. Then learn Support Equipment, Quartermaster Companies and Scouts in that order. The [Supply Officers’ School](../common/national_focus/NIO_politics.txt) follows Interior Stores and currently awards 25 army experience and 20 political power. Preserve both. The 10 experience from Remuster Garrison and 15 from Interior Stores bring the sequence to 50 before spending. A single boost leaves 20. Bulk Purchases pays 500 legacy items. It does not equip new support companies. Thirty imported kits can equip a single [Trifarian](../history/units/NIO.txt) division with both companies only once it has the eight matching infantry items and the trained specialties. Lost imperial sponsorship preserves completed projects and received stock. Production thereafter depends on local capacity or a willing trading partner.
+
+## AI, migration and checks
+
+- Use base weights 1 for Scouts I, 3 for Quartermasters I and 1 for Armourers I. Later eligible nodes start at 1. Double Scout priority for ION until the first company is available. Double Quartermaster priority for NOX or NIO while supplying overseas posts. If an intended scout template lacks any compatible infantry source, prioritize Basic Melee Arms first. With two specialties and a locked current-year tier III, prefer the register to an ahead-of-time project. Avoid comparing a unit’s country of origin with a legacy tag to decide expertise.
+- Preserve legacy templates and their stocks. Group legacy recon, logistics and maintenance variants with the corresponding new support exclusion family. Keep issued stocks after tag change. Do not rewrite deployed divisions or silently convert one stockpile into two. A saved unused Warmason bonus needs a single conversion entitlement, consumed by choosing a row. A historical completion alone cannot prove the bonus remains unused. Leave consumed and unverifiable legacy bonuses alone.
+- Check a paired save before and after the Support Equipment project. No specialty should be ready simply because tech_recon was present in history. At 29 kits, verify that the two-company example still lacks one kit. At 30 kits with only legacy infantry items it should still lack eight compatible items. Compare the same template with both supplies available.
+- Compare a 993 save with both first specialties and no register against one after completion. Tier II stays open in both. Tier III should become available only in the latter, subject to its predecessor. Inspect each numeric step through VI, with and without headquarters DLC. Check an inherited tag with country-specific localization for leftover setting references. Verify that only its assigned qualifications determine eligibility.
+- In multiplayer have the empire send supplies while the colony rejects instructors. Both players must see the same transfer result. The recipient’s research eligibility remains unchanged. Save after selecting a Warmason bonus, then reload after consuming it. Neither client can select another.
+
+The definitions and figures are from static inspection. The new rewards, access decisions, AI priorities and labels are proposals. Gameplay validation is outstanding.

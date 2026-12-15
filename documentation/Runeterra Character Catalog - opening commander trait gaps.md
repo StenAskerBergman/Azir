@@ -2,18 +2,10 @@
 
 Modeled literal history-recruit statements, including registrations later retired, are joined to exact character definitions and to modeled Base → Runeterra → Quarior → Azir → Generic trait files. This is an exact-name source join, not proof of engine loading, absence of built-in traits, active playset, later role grants, or desired mechanics. Country-leader traits are reported separately from unit-leader definitions. Do not infer replacement traits or bonuses.
 
-42 source military roles; 110 trait uses; 25 uses without an exact modeled unit-leader definition.
+44 source military roles; 114 trait uses; 17 uses without an exact modeled unit-leader definition.
 
 | Country | Character ID | Role | Unit trait without exact definition | Character source | Country-trait source lead |
 | --- | --- | --- | --- | --- | --- |
-| TAR | TAR_diana | field_marshal | guerilla_leader | C:\Users\stena\Documents\Paradox Interactive\Hearts of Iron IV\mod\Azir\common\characters\TAR_characters.txt | None in modeled country-leader files |
-| TAR | TAR_diana | field_marshal | night_operations_specialist | C:\Users\stena\Documents\Paradox Interactive\Hearts of Iron IV\mod\Azir\common\characters\TAR_characters.txt | None in modeled country-leader files |
-| TAR | TAR_aphelios | corps_commander | night_operations_specialist | C:\Users\stena\Documents\Paradox Interactive\Hearts of Iron IV\mod\Azir\common\characters\TAR_characters.txt | None in modeled country-leader files |
-| TAR | TAR_Alune | corps_commander | astral_mastery | C:\Users\stena\Documents\Paradox Interactive\Hearts of Iron IV\mod\Azir\common\characters\TAR_characters.txt | None in modeled country-leader files |
-| TAR | TAR_Alune | corps_commander | moonshadow_tactics | C:\Users\stena\Documents\Paradox Interactive\Hearts of Iron IV\mod\Azir\common\characters\TAR_characters.txt | Azir: C:\Users\stena\Documents\Paradox Interactive\Hearts of Iron IV\mod\Azir\common\country_leader\00_traits_runeterra.txt |
-| TAR | TAR_taric | corps_commander | charismatic_defender | C:\Users\stena\Documents\Paradox Interactive\Hearts of Iron IV\mod\Azir\common\characters\TAR_characters.txt | None in modeled country-leader files |
-| TAR | TAR_cygnus | corps_commander | guerilla_leader | C:\Users\stena\Documents\Paradox Interactive\Hearts of Iron IV\mod\Azir\common\characters\TAR_characters.txt | None in modeled country-leader files |
-| TAR | TAR_rahvun | corps_commander | aggressive_assault | C:\Users\stena\Documents\Paradox Interactive\Hearts of Iron IV\mod\Azir\common\characters\TAR_characters.txt | None in modeled country-leader files |
 | VOI | VOI_Reksai | corps_commander | hunter | C:\Users\stena\Documents\Paradox Interactive\Hearts of Iron IV\mod\Azir\common\characters\VOI_characters.txt | Azir: C:\Users\stena\Documents\Paradox Interactive\Hearts of Iron IV\mod\Azir\common\country_leader\Void_Traits.txt |
 | VOI | VOI_Khazix | corps_commander | guerilla | C:\Users\stena\Documents\Paradox Interactive\Hearts of Iron IV\mod\Azir\common\characters\VOI_characters.txt | Azir: C:\Users\stena\Documents\Paradox Interactive\Hearts of Iron IV\mod\Azir\common\country_leader\Void_Traits.txt |
 | VOI | VOI_Khazix | corps_commander | adaptive_strategist | C:\Users\stena\Documents\Paradox Interactive\Hearts of Iron IV\mod\Azir\common\characters\VOI_characters.txt | Azir: C:\Users\stena\Documents\Paradox Interactive\Hearts of Iron IV\mod\Azir\common\country_leader\Void_Traits.txt |

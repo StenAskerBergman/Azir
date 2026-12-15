@@ -1,0 +1,568 @@
+entity = {
+	name = "owb_propeller_anim_entity"
+	pdxmesh = "laser_beam_mesh"
+	default_state = idle
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } particle = propeller_particle keep_particle = yes }
+	}
+}
+
+entity = {
+	name = "owb_blimp_2_entity"
+	pdxmesh = "air_ship_1_mesh"
+
+	state = { name = "idle" animation = "idle"
+	}
+	state = { name = "fire" animation = "idle"
+		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
+		event = { sound = { soundeffect = airplane_light_fire } }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.5
+	attach = { 	name = "prop1"			engine1 = "owb_propeller_anim_entity" }
+	attach = { 	name = "prop1"			engine2 = "owb_propeller_anim_entity" }
+}
+
+entity = {
+	name = "owb_blimp_3_entity"
+	pdxmesh = "air_ship_2_mesh"
+
+	state = { name = "idle" animation = "idle"
+	}
+	state = { name = "fire" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+	attach = { 	name = "prop1"			engine1 = "owb_propeller_anim_entity" }
+	attach = { 	name = "prop1"			engine2 = "owb_propeller_anim_entity" }
+}
+
+entity = {
+	name = "owb_blimp_4_entity"
+	pdxmesh = "air_ship_3_mesh"
+
+	state = { name = "idle" animation = "idle"
+	}
+	state = { name = "fire" animation = "idle"
+		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
+		event = { sound = { soundeffect = airplane_light_fire } }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.7
+	attach = { 	name = "prop1"			engine1 = "owb_propeller_anim_entity" }
+}
+
+entity = {
+	name = "owb_blimp_5_entity"
+	pdxmesh = "air_ship_4_mesh"
+
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine5 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine6 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine7 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine8 }
+	}
+	state = { name = "fire" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine5 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine6 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine7 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine8 }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine5 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine6 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine7 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine8 }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.8
+	attach = { 	name = "prop1"			engine1 = "owb_propeller_anim_entity" }
+	attach = { 	name = "prop2"			engine2 = "owb_propeller_anim_entity" }
+	attach = { 	name = "prop3"			engine3 = "owb_propeller_anim_entity" }
+	attach = { 	name = "prop4"			engine4 = "owb_propeller_anim_entity" }
+}
+
+entity = {
+	name = "owb_cas_plane_entity"
+	pdxmesh = "air_cas_1_mesh"
+
+	state = { name = "idle" animation = "idle"
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+	attach = { 	name = "prop1"			propeller1 = "owb_propeller_anim_entity" }
+}
+
+entity = {
+	name = "owb_cas_plane_2_entity"
+	pdxmesh = "air_cas_2_mesh"
+
+	state = { name = "idle" animation = "idle"
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+	attach = { 	name = "prop1"			propeller1 = "owb_propeller_anim_entity" }
+}
+
+entity = {
+	name = "owb_cas_plane_3_entity"
+	pdxmesh = "air_cas_3_mesh"
+
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine1 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine2 }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine1 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine2 }
+		event = { time = 0.0 sound = { soundeffect = "infantry_minigun_attack" } particle = minigun_jet_particle  node = gun }
+	}
+	state = { name = "fire" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine1 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine2 }
+		event = { time = 0.0 sound = { soundeffect = "infantry_minigun_attack" } particle = minigun_jet_particle  node = gun }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+}
+
+entity = {
+	name = "owb_cas_plane_4_entity"
+	pdxmesh = "air_cas_4_mesh"
+
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine2.001 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine2 }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine2.001 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine2 }
+		event = { trigger_once = yes sound = { soundeffect = "artillery_unit_fire_01" } particle = box_rocket_particle keep_particle = yes node = missile1 }
+		event = { trigger_once = yes sound = { soundeffect = "artillery_unit_fire_01" } particle = box_rocket_particle keep_particle = yes node = missile2 }
+	}
+	state = { name = "fire" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine2.001 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine2 }
+		event = { trigger_once = yes sound = { soundeffect = "artillery_unit_fire_01" } particle = box_rocket_particle keep_particle = yes node = missile1 }
+		event = { trigger_once = yes sound = { soundeffect = "artillery_unit_fire_01" } particle = box_rocket_particle keep_particle = yes node = missile2 }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+}
+
+entity = {
+	name = "owb_cas_plane_5_entity"
+	pdxmesh = "air_cas_5_mesh"
+
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0.0 sound = { soundeffect = "infantry_minigun_attack" } particle = minigun_jet_particle  node = Empty }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+}
+
+entity = {
+	name = "owb_cas_plane_6_entity"
+	pdxmesh = "air_fighter_5_mesh"
+
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine1 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine2 }
+	}
+	state = { name = "fire" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine1 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine2 }
+		event = { trigger_once = yes sound = { soundeffect = "artillery_unit_fire_01" } particle = box_rocket_particle keep_particle = yes node = missile1 }
+		event = { trigger_once = yes sound = { soundeffect = "artillery_unit_fire_01" } particle = box_rocket_particle keep_particle = yes node = missile2 }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine1 }
+		event = { trigger_once = yes sound = { soundeffect = "artillery_unit_fire_01" } particle = box_rocket_particle keep_particle = yes node = missile1 }
+		event = { trigger_once = yes sound = { soundeffect = "artillery_unit_fire_01" } particle = box_rocket_particle keep_particle = yes node = missile2 }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+}
+
+entity = {
+	name = "owb_fighter_plane_entity"
+	pdxmesh = "air_fighter_1_mesh"
+
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+}
+
+entity = {
+	name = "owb_fighter_plane_1_entity"
+	pdxmesh = "air_fighter_1_mesh"
+
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
+	}
+	state = { name = "fire" animation = "idle"
+		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
+		event = { time = 0 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
+		event = { sound = { soundeffect = airplane_light_fire } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+}
+
+entity = {
+	name = "owb_fighter_plane_2_entity"
+	pdxmesh = "air_fighter_2_mesh"
+
+	state = { name = "idle" animation = "idle"
+	}
+	state = { name = "fire" animation = "idle"
+		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
+		event = { time = 0 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
+		event = { sound = { soundeffect = airplane_light_fire } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+	attach = { 	name = "prop1"			propeller1 = "owb_propeller_anim_entity" }
+}
+
+entity = {
+	name = "owb_fighter_plane_3_entity"
+	pdxmesh = "air_fighter_3_mesh"
+
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine1 }
+	}
+	state = { name = "fire" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine1 }
+		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
+		event = { time = 0 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+}
+
+entity = {
+	name = "owb_fighter_plane_4_entity"
+	pdxmesh = "air_fighter_4_mesh"
+
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine1 }
+	}
+	state = { name = "fire" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine1 }
+		event = { trigger_once = yes sound = { soundeffect = "artillery_unit_fire_01" } particle = box_rocket_particle keep_particle = yes node = missile1 }
+		event = { trigger_once = yes sound = { soundeffect = "artillery_unit_fire_01" } particle = box_rocket_particle keep_particle = yes node = missile2 }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine1 }
+		event = { trigger_once = yes sound = { soundeffect = "artillery_unit_fire_01" } particle = box_rocket_particle keep_particle = yes node = missile1 }
+		event = { trigger_once = yes sound = { soundeffect = "artillery_unit_fire_01" } particle = box_rocket_particle keep_particle = yes node = missile2 }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+}
+
+entity = {
+	name = "owb_fighter_plane_5_entity"
+	pdxmesh = "air_fighter_5_mesh"
+
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine1 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine2 }
+	}
+	state = { name = "fire" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine1 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine2 }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+}
+
+entity = {
+	name = "owb_strat_plane_1_entity"
+	pdxmesh = "air_strat_1_mesh"
+
+	state = { name = "idle" animation = "idle"
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+	attach = { 	name = "prop1"			engine1 = "owb_propeller_anim_entity" }
+	attach = { 	name = "prop2"			engine2 = "owb_propeller_anim_entity" }
+}
+
+entity = {
+	name = "owb_strat_plane_2_entity"
+	pdxmesh = "air_strat_2_mesh"
+
+	state = { name = "idle" animation = "idle"
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.5
+	attach = { 	name = "prop1"			engine1 = "owb_propeller_anim_entity" }
+	attach = { 	name = "prop2"			engine2 = "owb_propeller_anim_entity" }
+	attach = { 	name = "prop3"			engine3 = "owb_propeller_anim_entity" }
+	attach = { 	name = "prop4"			engine4 = "owb_propeller_anim_entity" }
+}
+
+entity = {
+	name = "owb_strat_plane_3_entity"
+	pdxmesh = "air_strat_3_mesh"
+
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine1 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine2 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine3 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine4 }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine1 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine2 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine3 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_exhaust_particle keep_particle = yes node = engine4 }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.4
+}
+
+entity = {
+	name = "owb_strat_plane_4_entity"
+	pdxmesh = "air_strat_4_mesh"
+
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine1 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine2 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine3 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine4 }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine1 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine2 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine3 }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } particle = jet_adv_exhaust_particle keep_particle = yes node = engine4 }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+}
+
+entity = {
+	name = "owb_transport_plane_1_entity"
+	pdxmesh = "air_transport_1_mesh"
+
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+}
+
+entity = {
+	name = "owb_transport_plane_2_entity"
+	pdxmesh = "air_transport_2_mesh"
+
+	state = { name = "idle" animation = "idle"
+	}
+	state = { name = "crash" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	attach = { 	name = "prop1"			propeller1 = "owb_propeller_anim_entity" }
+	attach = { 	name = "prop2"			propeller2  = "owb_propeller_anim_entity" }
+	scale = 0.6
+}
+
+entity = {
+	name = "owb_transport_plane_3_entity"
+	pdxmesh = "air_transport_3_mesh"
+
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+}
+
+entity = {
+	name = "owb_transport_plane_4_entity"
+	pdxmesh = "air_transport_4_mesh"
+
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
+		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	scale = 0.6
+}

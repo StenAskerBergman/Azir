@@ -1,0 +1,64 @@
+# Who gets a place at the hearth?
+
+12 December 2026 · Design study for the 990 start. [Open the interactive comparison](<Freljord Law Council.html>). The sample choices are proposals. No game files changed in this study.
+
+## What the two columns buy us
+
+The [Legacy sample](<Enclave Reborn Legacy - Law Samples.md>) found 25 mobilisation entries and three separate recruitment questions across its branches. The useful distinction is how many people are called, which communities can serve and who commands them. Copying its population categories would lose the politics of the Freljord.
+
+Legacy 3718086118 has no separate politics GUI in the inspected snapshot. [OWB 5.1.13](<E:/Local Repo/Runeterra-diagnostics/OWB-5.1.13-baseline/interface/countrypoliticsview.gui>) stacks categories in one column. Both box_grid and box_list in the opened picker use two 290 × 75 entries in a 620-wide container. [Azir](../interface/countrypoliticsview.gui) has two 231 × 74 grid entries but one 462 × 74 list entry. All 24 generic policy groups request list view. Changing only max_slots_horizontal would overlap the cards. Prototype two columns using the existing grid first, verify names, price, selected state and locks at low resolution, and leave unrelated adviser lists alone.
+
+Move military_staff to first visible position as **War Council**. Keep army, navy, air and three high command seats, including their existing eligibility. The theorist stays in Research. Reorder the header frames with the categories. Do not promise six available candidates for a landlocked tribe.
+
+The preview shows ten rows of six. Magic Laws covers rights, teaching and custody. Magic policy also appears in Army Recruitment and Religion & Spirits where the decision actually applies. A country’s unique choice sits beside its alternatives. A second Unique row would split mutually exclusive choices and could let a player collect both rewards. Use the national heading in the picker instead. Keep the existing government, industry and research appointments. Expand only slots with meaningful alternatives, leaving unbuilt rows in the preview.
+
+## Four different answers to the same winter
+
+| Faction and evidence | Who can join and lead | Who pays and what they get | A consequence for another group |
+|---|---|---|---|
+| **Avarosans** · [Ashe](https://universe.leagueoflegends.com/en_US/story/champion/ashe/) admits displaced people as members. [The Harder Path](https://universe.leagueoflegends.com/en_US/story/ashe-color-story/) shows competing expectations among pledged tribes. | A sponsor can offer shelter. Adoption confers common justice, eligibility for field promotion and a voice in council. Local captains can instead retain nominations. | Shared Granaries entitles adopted families to food. Harvest Exchange prioritises merchants and tools. Reserved stores protect the next winter at the cost of fewer new pledges. | A host who refuses a family a winter share cannot demand its levy. Keep adoption in the existing servitude settlement until a migration can preserve its dependent laws. |
+| **Winter’s Claw** · [Sejuani](https://universe.leagueoflegends.com/en_US/story/champion/sejuani/) attracts outcasts and old-god worshippers. [Her raiders](https://universe.leagueoflegends.com/en_US/story/sejuani-color-story/) leave others tending herds, hunting and fishing. | Scarmothers nominate proven riders. A seasonal muster releases hunters for summer. Permanent retainers offer readiness but take a share year-round. Let a visiting shaman advise without commanding. | First shares to hungry hearths reduce the captains’ purse. A captain’s share sustains a longer expedition but leaves fewer stores at home. | A foreign mage may earn a hearing through a local sponsor. [Shackles of Belief](https://universe.leagueoflegends.com/en_US/story/shackles-of-belief/) supports a difficult individual encounter, not blanket citizenship. |
+| **Ursine** · [Volibear](https://universe.leagueoflegends.com/en_US/story/champion/volibear/), [Stormbringer](https://universe.leagueoflegends.com/en_US/story/volibear-color-story/) and [Silence for the Damned](https://universe.leagueoflegends.com/en_US/story/silence-for-the-damned/) show worship, transformation and the price of appealing to the bear. | Hunters, guides and shrine witnesses can serve without transformation. A deeper oath opens a smaller sworn following and costs the gathering its experienced guides. | Unfenced hunting protects migration. Toll-taking supports wardens but restricts passage. A shrine protected by No Masters of the Shrines cannot charge a religious toll. | A spirit walker can negotiate passage. Refusing the rite must leave ordinary service possible. The Claw cannot pledge Ursine fighters on their behalf. |
+| **Frostguard** · [Lissandra](https://universe.leagueoflegends.com/en_US/story/champion/lissandra/) seeks Iceborn. [The Eye in the Abyss](https://universe.leagueoflegends.com/en_US/story/the-eye-in-the-abyss/) shows specialised watches. [The Dream Thief](https://universe.leagueoflegends.com/en_US/story/dream-thief/) gives Lissandra a personal burden. | Lodge selection tests fitness for the vigil. Keep a wider pool for couriers, provisioning and escorts. Iceborn ability alone gives no access to the sealed account or dreamwalking. | Citadel requisitions prioritise keepers. Sealed cargo permits ordinary trade while withholding relics. More keepers sent abroad means fewer available for the seal. | Living trolls serve under a limited pact. Ordinary household thralls have civil rights questions. Frozen Thralls have a separate magical custody decision. Abolition changes only the civil institution. |
+
+## Peoples, powers and employment
+
+Use four distinct questions for each applicant. Which community recognises them? What protection do they enjoy? What can they actually do? Which office or oath permits that work? A general stance can recognise a treaty partner while guaranteeing common justice to individuals. A court decision must matter even when the person never enlists.
+
+* [Trundle](https://universe.leagueoflegends.com/en_US/story/champion/trundle/) is a troll and Iceborn. Species, magical capacity, office and allegiance must remain independent. [Udyr](https://universe.leagueoflegends.com/en_US/story/champion/udyr/) shows why a spirit walker may oppose a ruler’s policies. Do not turn either trait into automatic command.
+* [Aurora](https://universe.leagueoflegends.com/en_US/story/champion/aurora/) is a Freljordian vastaya with unusual sight. [Xayah](https://universe.leagueoflegends.com/en_US/story/champion/xayah/) makes land and magic access political. Offer protected passage, stewardship or contested access where a community is established. Do not grant every vastaya Aurora’s gift.
+* [Nunu and Willump](https://universe.leagueoflegends.com/en_US/story/champion/nunu/) support a singular friendship and exceptional magic. A yeti encounter can open protection or sanctuary. It cannot establish a recruitable population. Treat visiting [yordles](https://wiki.leagueoflegends.com/en-us/Yordle) individually unless a settlement or pact is established. The Notai are a people with their own traditions, never a species modifier.
+* [Lux](https://universe.leagueoflegends.com/en_US/story/champion/lux/) and [Sylas](https://universe.leagueoflegends.com/en_US/story/champion/sylas/) show how Demacia can persecute magic while employing a magical talent. Keep Mageseeker reforms authoritative. A mage rebellion can offer sanctuary without requiring service. [Rell](https://universe.leagueoflegends.com/en_US/story/champion/rell/) distinguishes prestigious recruitment from a covert abusive institution. Do not make its abuses ordinary Noxian schooling.
+* [Qiyana](https://universe.leagueoflegends.com/en_US/story/champion/qiyana/) supports learned elemental arts. [Soraka](https://universe.leagueoflegends.com/en_US/story/champion/soraka/) illustrates celestial intervention. [Ryze](https://universe.leagueoflegends.com/en_US/story/champion/ryze/) shows the danger of World Runes. A school may teach a tradition. A relic requires actual custody. No purchase grants a World Rune, celestial patron or Iceborn ancestry.
+
+These are qualitative populations. There is no verified census here from which to assign percentages. Keep current 990 history separate from later biography outcomes and Legends of Runeterra’s [Frozen Thrall precedent](https://wiki.leagueoflegends.com/en-us/LoR%3A04FR001T1).
+
+## Reform the three existing laws
+
+| Decision | Candidate alternatives and costs |
+|---|---|
+| Conscription | Volunteers keep households productive. One per Hearth spreads the burden. Seasonal Levy returns workers at harvest. Standing Host needs regular pay. Emergency Muster requires an active crisis and expires with it. Last Defence imposes severe recovery and labour costs. |
+| Economy | Household Stores prioritises subsistence. Paid Workshops favour specialists. Public Granaries divert construction to resilience. Campaign Supply favours armies over markets. Emergency Requisitions trade consent for immediate supplies. |
+| Trade | Local Barter keeps resources close. Licensed Caravans support trusted merchants. Open Markets increase access and exposure. Treaty Ports need an actual port and agreement. Essential Imports prioritise scarcity. A sealed artifact remains excluded from ordinary trade. |
+| Hiring | Household nomination is fast but narrow. Guild apprenticeship takes time and delivers specialists. Open trials admit qualified outsiders with legal access. Sworn posts require the relevant oath. A civilian appointment never implies military command. |
+
+Keep existing IDs in [_manpower](../common/ideas/_manpower.txt) and [_economic](../common/ideas/_economic.txt) until focus, AI and history references are mapped. Conscription controls scale. Recruitment controls eligibility. Pay sustains service. A manpower modifier alone cannot enforce the composition of a division or the identity of an adviser. Enforce named appointments through actual eligibility checks and use separate events or recruitment decisions for contingents. Preserve existing Shuriman trade and slavery constraints.
+
+## What is actually available in 990?
+
+No starting subject verified for these four on the active Runeterra + Quarior + Azir setup. The [branch plan](<Freljord 990/Neighbors.md>) separately describes AVA–NBC, WIN–FOC, URS–BKT and FRO–ICC/DAV. Its FRT is an ally. The active tag lists lack those smaller tags. Older country histories alone cannot create a playable relationship.
+
+| Current script evidence | Proposed check |
+|---|---|
+| [AVA](../events/AVA_freljord_events.txt) · ava_freljord.4 grants 2,000 manpower on sharing, trade priority or 180 days of rationed stores | Respect the choice. Never pay the same manpower a second time. Check AVA_compact_voluntary separately from subordination. |
+| [WIN](../events/WIN_freljord_events.txt) · WIN_winter.30 grants WIN_river_crossing for 90 days on acceptance and conditionally WIN_bear_oath | Expiry closes passage benefits. WIN_river_accepted records history. Access alone cannot recruit another tribe. |
+| [URS](../events/URS_freljord_events.txt) · urs_freljord.6 offers freedom, mediation or closed shrines | Read URS_aurora_mediation and URS_shrines_closed before offering shrine access. Avoid treating personal mediation as a treaty with every vastaya. |
+| [FRO](../events/FRO_freljord_events.txt) · fro_freljord.6 checks FRO_trundle and can grant FRO_troll_auxiliaries for 365 or 730 days | Check the active idea, never just FRO_troll_aid. It already provides weekly manpower. Keep [Frozen Thrall custody](../common/ideas/rt_national_laws_north.txt) behind FRO_the_price_of_the_seal. |
+
+For a real subject, let the overlord request supplies, paid volunteers or a quota. The subject can accept, counter with provisions or refuse under its autonomy terms. Show both sides the cost before confirmation. Charge the contributor once and stop future obligations on independence, annexation or expiry. Test refusal, civil war and reload. No recurring world scan.
+
+## Decision before implementation
+
+Should the six War Council seats remain the existing military appointments, or should a tribe replace some with a spirit walker, keeper or representative of a dependent people? The preview preserves the six existing offices. Replacing seats requires candidates, eligibility, AI and a decision on where displaced chiefs go. No character changes are assumed.
+
+Start with War Council ordering and a picker test. Then compare a single recruitment choice for all four starts before adding more rows. Verify six slots, 2 × 3 choices, long names, controller or mouse selection, scroll reach, fallback laws, AI spending, save compatibility and multiplayer independently. This is a design preview, with no native UI test.

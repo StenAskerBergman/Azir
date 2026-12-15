@@ -1,0 +1,665 @@
+ideas = {
+	rites_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_urs_storm = {
+			picture = rt_badge_bear
+			allowed = { original_tag = URS }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_urs = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_urs_shrines
+					has_idea = rt_nlaw_urs_wild
+				}
+			}
+			available = {
+				rt_law_set_urs = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				mobilization_speed = 0.15
+				political_power_factor = -0.04
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_rites_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+
+		rt_nlaw_fro_ice = {
+			picture = rt_badge_ice
+			allowed = { original_tag = FRO }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_fro = yes }
+			available = {
+				rt_law_set_fro = yes
+				has_idea = rt_nlaw_fro_keepers
+				has_completed_focus = FRO_the_frostguard_oath
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				army_core_defence_factor = 0.06
+				industrial_capacity_factory = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_rites_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	faith_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_urs_shrines = {
+			picture = rt_badge_bear
+			allowed = { original_tag = URS }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_urs = yes }
+			available = {
+				rt_law_set_urs = yes
+				has_idea = rt_nlaw_urs_storm
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				drift_defence_factor = 0.15
+				research_speed_factor = -0.02
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_faith_folk_worship }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+
+		rt_nlaw_fro_keepers = {
+			picture = rt_badge_hood
+			allowed = { original_tag = FRO }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_fro = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_fro_sealed
+					has_idea = rt_nlaw_fro_ice
+				}
+			}
+			available = {
+				rt_law_set_fro = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				drift_defence_factor = 0.15
+				political_power_factor = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_faith_folk_worship }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	land_tenure_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_urs_wild = {
+			picture = rt_face_URS_9
+			allowed = { original_tag = URS }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_urs = yes }
+			available = {
+				rt_law_set_urs = yes
+				has_idea = rt_nlaw_urs_storm
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				army_speed_factor = 0.04
+				production_speed_buildings_factor = -0.04
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_tenure_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+
+		rt_nlaw_ava_harvest = {
+			picture = rt_badge_harvest
+			allowed = { original_tag = AVA }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_ava = yes }
+			available = {
+				rt_law_set_ava = yes
+				has_idea = rt_nlaw_ava_hearth
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				army_morale_factor = 0.05
+				local_resources_factor = -0.04
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_tenure_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	courts_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_aur_tide = {
+			picture = generic_constitutional_guarantees
+			allowed = { original_tag = AUR }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_aur = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_aur_charts
+					has_idea = rt_nlaw_aur_berths
+				}
+			}
+			available = {
+				rt_law_set_aur = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				trade_opinion_factor = 0.15
+				political_power_factor = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_courts_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+
+		rt_nlaw_win_knot = {
+			picture = generic_constitutional_guarantees
+			allowed = { original_tag = WIN }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_win = yes }
+			available = {
+				rt_law_set_win = yes
+				has_idea = rt_nlaw_win_share
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				war_support_factor = 0.04
+				planning_speed = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_courts_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	education_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_aur_charts = {
+			picture = generic_research_bonus
+			allowed = { original_tag = AUR }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_aur = yes }
+			available = {
+				rt_law_set_aur = yes
+				has_idea = rt_nlaw_aur_tide
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				experience_gain_navy_factor = 0.08
+				consumer_goods_factor = 0.02
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_education_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	workshop_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_aur_berths = {
+			picture = generic_coastal_navy
+			allowed = { original_tag = AUR }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_aur = yes }
+			available = {
+				rt_law_set_aur = yes
+				has_idea = rt_nlaw_aur_tide
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				industrial_capacity_dockyard = 0.08
+				production_speed_buildings_factor = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_workshop_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	public_speech_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_fro_sealed = {
+			picture = rt_face_FRC_10
+			allowed = { original_tag = FRO }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_fro = yes }
+			available = {
+				rt_law_set_fro = yes
+				has_idea = rt_nlaw_fro_keepers
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				stability_factor = 0.04
+				research_speed_factor = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_speech_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	bondage_laws = {
+		law = yes
+		use_list_view = no
+
+		# Alternative tribal settlements, not prerequisites for each other.
+		rt_nlaw_hearth_captives = {
+			picture = rt_badge_prison
+			allowed = { rt_law_set_hearth = yes }
+			visible = { rt_law_set_hearth = yes }
+			available = {
+				rt_law_set_hearth = yes
+				rt_labour_reform_permitted = yes
+				has_war = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				stability_factor = -0.05
+				resistance_target = 0.05
+			}
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_nlaw_hearth_season = {
+			picture = rt_badge_bondage
+			allowed = { rt_law_set_hearth = yes }
+			visible = { rt_law_set_hearth = yes }
+			available = {
+				rt_law_set_hearth = yes
+				rt_labour_reform_permitted = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = yes
+			modifier = {
+				army_morale_factor = 0.04
+				consumer_goods_factor = 0.03
+			}
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_nlaw_hearth_kin = {
+			picture = rt_badge_freedom
+			allowed = { rt_law_set_hearth = yes }
+			visible = { rt_law_set_hearth = yes }
+			available = {
+				rt_law_set_hearth = yes
+				rt_labour_reform_permitted = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				compliance_gain = 0.02
+				political_power_factor = -0.04
+			}
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_nlaw_ava_hearth = {
+			picture = rt_badge_hearth
+			allowed = { original_tag = AVA }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_ava = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_ava_voices
+					has_idea = rt_nlaw_ava_harvest
+				}
+			}
+			available = {
+				rt_law_set_ava = yes
+				rt_labour_reform_permitted = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				stability_factor = 0.04
+				consumer_goods_factor = 0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_bondage_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	council_authority_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_ava_voices = {
+			picture = rt_badge_council
+			allowed = { original_tag = AVA }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_ava = yes }
+			available = {
+				rt_law_set_ava = yes
+				has_idea = rt_nlaw_ava_hearth
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				compliance_gain = 0.02
+				political_power_factor = -0.04
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_council_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	social_order_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_win_share = {
+			picture = rt_badge_hearth
+			allowed = { original_tag = WIN }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_win = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_win_stores
+					has_idea = rt_nlaw_win_knot
+				}
+			}
+			available = {
+				rt_law_set_win = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				stability_factor = 0.04
+				political_power_factor = -0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_society_custom }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+	}
+	army_supply_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_win_stores = {
+			picture = rt_face_WIN_10
+			allowed = { original_tag = WIN }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_win = yes }
+			available = {
+				rt_law_set_win = yes
+				has_idea = rt_nlaw_win_share
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				out_of_supply_factor = -0.10
+				consumer_goods_factor = 0.03
+			}
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 0
+					NOT = { has_idea = rt_supply_local }
+				}
+				modifier = {
+					factor = 0
+					NOT = { has_political_power > 250 }
+				}
+			}
+		}
+
+		rt_nlaw_thralls_haul = {
+			picture = generic_supply_lines
+			allowed = { original_tag = FRO }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_thralls = yes }
+			available = {
+				rt_law_set_thralls = yes
+				has_idea = rt_nlaw_thralls_custody
+				has_completed_focus = FRO_harvest_the_true_ice
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				supply_consumption_factor = -0.06
+				army_org_factor = -0.03
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+	magic_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_thralls_custody = {
+			picture = rt_badge_ice
+			allowed = { original_tag = FRO }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_thralls = yes }
+			# Repeal the dependent statutes before replacing the founding law.
+			allowed_to_remove = {
+				NOR = {
+					has_idea = rt_nlaw_thralls_watch
+					has_idea = rt_nlaw_thralls_haul
+				}
+			}
+			available = {
+				rt_law_set_thralls = yes
+				has_completed_focus = FRO_the_price_of_the_seal
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				drift_defence_factor = 0.10
+				political_power_factor = -0.02
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+	public_order_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_nlaw_thralls_watch = {
+			picture = rt_face_FRC_9
+			allowed = { original_tag = FRO }
+			allowed_civil_war = { always = no }
+			visible = { rt_law_set_thralls = yes }
+			available = {
+				rt_law_set_thralls = yes
+				has_idea = rt_nlaw_thralls_custody
+				has_completed_focus = FRO_reinforce_the_true_ice
+			}
+			cost = 75
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = yes
+			modifier = {
+				required_garrison_factor = -0.08
+				army_speed_factor = -0.02
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+}

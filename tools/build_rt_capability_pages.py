@@ -12,6 +12,7 @@ from pathlib import Path
 
 from PIL import Image, ImageEnhance, ImageOps
 from rt_research_tabs import normalize_layout, save_tab, tab_position
+import build_rt_creature_research as creature_page
 
 ROOT = Path(__file__).resolve().parents[1]
 GUI = ROOT / "interface/countrytechtreeview.gui"
@@ -40,7 +41,8 @@ PAGES = [
     ("rt_beasts_research_folder", "Beasts & Creatures",
      "Riders, handlers and unusual creatures demand different training and care.",
      ART / "Noxus/Noxus_Basilisks.webp", "#4a3723", "rt_mounted_scouts",
-     [("rt_mounted_scouts", "Mounted Practice"), ("rt_void_hybridization", "Icathian Resistance")]),
+     # Five lanes and their titles come from tools/build_rt_creature_research.py.
+     []),
 ]
 
 
@@ -100,6 +102,9 @@ def gui_and_tags() -> None:
     end = "\t\t# END Runeterra capability pages"
     content = [begin]
     for folder, _, _, _, _, _, roots in PAGES:
+        if folder == creature_page.FOLDER:
+            content.append(creature_page.page_gui())
+            continue
         content.append(page_gui(folder, folder.removesuffix("_research_folder"), roots))
     content.append(end)
     section = "\n".join(content) + "\n\n"

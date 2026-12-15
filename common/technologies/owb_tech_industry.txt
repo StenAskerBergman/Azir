@@ -351,7 +351,7 @@ technologies = {
 		start_year = 995
 
 		dependencies = {
-			tools_tech_level_settler = 1
+			tools_tech_level_advanced = 1
 		}
 
 		path = {
@@ -1750,7 +1750,7 @@ technologies = {
 		}
 
 		dependencies = {
-			habitation_tech_level_settler = 1
+			habitation_tech_level_advanced = 1
 			construction_industry_tech_4 = 1
 		}
 
@@ -1815,7 +1815,7 @@ technologies = {
 
 		dependencies = {
 			construction_industry_tech_5 = 1
-			habitation_tech_level_scientific = 1
+			habitation_tech_level_advanced = 1
 		}
 
 		categories = {
@@ -1980,6 +1980,33 @@ technologies = {
 		}
 	}
 
+	rt_site_clearing = {
+		production_speed_buildings_factor = 0.05
+		industry_repair_factor = 0.05
+
+		path = {
+			leads_to_tech = pre_construction_industry_tech
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.25
+		start_year = 990
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_11 y = 8 }
+		}
+
+		categories = {
+			industry
+			construction_category
+			production_and_construction_category
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
 	pre_construction_industry_tech = {
 		production_speed_buildings_factor = 0.05
 		industry_repair_factor = 0.05
@@ -1989,22 +2016,17 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		dependencies = {
-			habitation_tech_level_tribal = 1
-		}
-
 		research_cost = 1.25
 		start_year = 990
 		folder = {
 			name = fallout_industry_folder
-			position = { x = @Row_11 y = @Col_1 }
+			position = { x = @Row_11 y = 10 }
 		}
 
 		categories = {
 			industry
 			construction_category
 			production_and_construction_category
-			tribal_tech_category
 		}
 
 		ai_will_do = {
@@ -2013,13 +2035,14 @@ technologies = {
 	}
 
 	construction_industry_tech_1 = {
-		production_speed_buildings_factor = 0.1
-		industry_repair_factor = 0.1
+		production_speed_buildings_factor = 0.06
+		industry_repair_factor = 0.06
 
 		path = {
 			leads_to_tech = habitation_industry_tech_1
 			research_cost_coeff = 1
 		}
+
 		path = {
 			leads_to_tech = construction_industry_tech_2
 			research_cost_coeff = 1
@@ -2029,11 +2052,11 @@ technologies = {
 			habitation_tech_level_tribal = 1
 		}
 
-		research_cost = 2.5
+		research_cost = 1.50
 		start_year = 990
 		folder = {
 			name = fallout_industry_folder
-			position = { x = @Row_11 y = @Col_2 }
+			position = { x = @Row_11 y = 13 }
 		}
 
 		categories = {
@@ -2053,13 +2076,14 @@ technologies = {
 	}
 
 	construction_industry_tech_2 = {
-		production_speed_buildings_factor = 0.1
-		industry_repair_factor = 0.1
+		production_speed_buildings_factor = 0.06
+		industry_repair_factor = 0.06
 
 		path = {
 			leads_to_tech = habitation_industry_tech_2
 			research_cost_coeff = 1
 		}
+
 		path = {
 			leads_to_tech = construction_industry_tech_3
 			research_cost_coeff = 1
@@ -2069,11 +2093,11 @@ technologies = {
 			habitation_tech_level_tribal = 1
 		}
 
-		research_cost = 2.5
+		research_cost = 1.50
 		start_year = 992
 		folder = {
 			name = fallout_industry_folder
-			position = { x = @Row_11 y = @Col_4 }
+			position = { x = @Row_11 y = 15 }
 		}
 
 		categories = {
@@ -2100,13 +2124,14 @@ technologies = {
 	}
 
 	construction_industry_tech_3 = {
-		production_speed_buildings_factor = 0.1
-		industry_repair_factor = 0.1
+		production_speed_buildings_factor = 0.06
+		industry_repair_factor = 0.06
 
 		path = {
 			leads_to_tech = habitation_industry_tech_3
 			research_cost_coeff = 1
 		}
+
 		path = {
 			leads_to_tech = construction_industry_tech_4
 			research_cost_coeff = 1
@@ -2119,11 +2144,11 @@ technologies = {
 		on_research_complete = {
 			custom_effect_tooltip = caps_unlock_dockyard_decisions
 		}
-		research_cost = 2.5
+		research_cost = 1.50
 		start_year = 993
 		folder = {
 			name = fallout_industry_folder
-			position = { x = @Row_11 y = @Col_6 }
+			position = { x = @Row_11 y = 18 }
 		}
 
 		categories = {
@@ -2143,20 +2168,21 @@ technologies = {
 	}
 
 	construction_industry_tech_4 = {
-		production_speed_buildings_factor = 0.1
-		industry_repair_factor = 0.1
+		production_speed_buildings_factor = 0.07
+		industry_repair_factor = 0.07
 
 		path = {
 			leads_to_tech = habitation_industry_tech_4
 			research_cost_coeff = 1
 		}
+
+		research_cost = 1.75
+		start_year = 995
+
 		path = {
-			leads_to_tech = construction_industry_tech_5
+			leads_to_tech = rt_load_bearing_arches
 			research_cost_coeff = 1
 		}
-
-		research_cost = 2.5
-		start_year = 995
 
 		dependencies = {
 			habitation_tech_level_settler = 1
@@ -2164,7 +2190,7 @@ technologies = {
 
 		folder = {
 			name = fallout_industry_folder
-			position = { x = @Row_11 y = @Col_8 }
+			position = { x = @Row_11 y = 20 }
 		}
 
 		categories = {
@@ -2190,28 +2216,65 @@ technologies = {
 		}
 	}
 
+	rt_load_bearing_arches = {
+		production_speed_buildings_factor = 0.07
+		industry_repair_factor = 0.07
+
+		path = {
+			leads_to_tech = construction_industry_tech_5
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			habitation_tech_level_advanced = 1
+		}
+
+		research_cost = 1.75
+		start_year = 996
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_11 y = 23 }
+		}
+
+		categories = {
+			industry
+			construction_category
+			production_and_construction_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				date < "996.1.1"
+			}
+		}
+	}
+
 	construction_industry_tech_5 = {
-		production_speed_buildings_factor = 0.1
-		industry_repair_factor = 0.1
+		production_speed_buildings_factor = 0.07
+		industry_repair_factor = 0.07
 
 		path = {
 			leads_to_tech = habitation_industry_tech_5
 			research_cost_coeff = 1
 		}
+
 		path = {
-			leads_to_tech = construction_industry_tech_6
+			leads_to_tech = rt_long_span_roof_trusses
 			research_cost_coeff = 1
 		}
 
 		dependencies = {
-			habitation_tech_level_scientific = 1
+			habitation_tech_level_advanced = 1
 		}
 
-		research_cost = 2.5
+		research_cost = 1.75
 		start_year = 997
 		folder = {
 			name = fallout_industry_folder
-			position = { x = @Row_11 y = @Col_10 }
+			position = { x = @Row_11 y = 25 }
 		}
 
 		categories = {
@@ -2230,9 +2293,45 @@ technologies = {
 		}
 	}
 
+	rt_long_span_roof_trusses = {
+		production_speed_buildings_factor = 0.08
+		industry_repair_factor = 0.08
+
+		path = {
+			leads_to_tech = construction_industry_tech_6
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			habitation_tech_level_scientific = 1
+		}
+
+		research_cost = 2.00
+		start_year = 998
+		folder = {
+			name = fallout_industry_folder
+			position = { x = @Row_11 y = 28 }
+		}
+
+		categories = {
+			industry
+			construction_category
+			production_and_construction_category
+			scientific_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				date < "998.1.1"
+			}
+		}
+	}
+
 	construction_industry_tech_6 = {
-		production_speed_buildings_factor = 0.1
-		industry_repair_factor = 0.1
+		production_speed_buildings_factor = 0.08
+		industry_repair_factor = 0.08
 
 		path = {
 			leads_to_tech = habitation_industry_tech_6
@@ -2243,11 +2342,11 @@ technologies = {
 			habitation_tech_level_scientific = 1
 		}
 
-		research_cost = 2.5
+		research_cost = 2.00
 		start_year = 999
 		folder = {
 			name = fallout_industry_folder
-			position = { x = @Row_11 y = @Col_12 }
+			position = { x = @Row_11 y = 30 }
 		}
 
 		categories = {

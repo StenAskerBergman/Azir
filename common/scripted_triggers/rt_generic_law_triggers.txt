@@ -1,0 +1,23 @@
+# Generic-law opt-out hook, after Old World Blues / Enclave Reborn Redux (01_gov_scripted_triggers):
+# the generic trade laws in common/ideas/_economic.txt are visible only while rt_use_generic_trade_laws holds.
+# A country with its own trade-law set adds itself to rt_has_unique_trade_law.
+
+rt_use_generic_trade_laws = {
+	hidden_trigger = {
+		NOT = { rt_has_unique_trade_law = yes }
+	}
+}
+
+rt_has_unique_trade_law = {
+	hidden_trigger = {
+		OR = {
+			# Shurima: the labour ladder (SHU_trade_*, common/ideas/SHU_labour_trade.txt) holds the trade slot
+			# while slavery is lawful. Emancipation or outlawing removes Lawless_slavery and reopens the generic laws.
+			AND = {
+				original_tag = SHU
+				has_idea = Lawless_slavery
+				NOT = { has_country_flag = SHU_emancipation_enforced }
+			}
+		}
+	}
+}

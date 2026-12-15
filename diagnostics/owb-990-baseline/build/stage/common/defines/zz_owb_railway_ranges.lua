@@ -1,0 +1,1 @@
+NDefines.NRailwayGun.RAILWAY_GUN_POSSIBLE_RANGES = { 30, 15, 45, 16, 24 }

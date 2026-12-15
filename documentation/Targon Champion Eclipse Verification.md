@@ -48,3 +48,22 @@ In each Eclipse choice, record which country owns Leona and whether she retains 
 Prepared observation, not sent: on the exact intended Targon playset and route, inspect the high-command adviser list after each character's existing registration and role gates are satisfied. Check Kayle, Leona, Diana, Rahvun, Taric and Aphelios separately, including Rahvun's Solari doctrine gate, their 150 PP costs and their existing traits. For Diana and Aphelios, record the appropriate civil-war side and availability separately. Compare a fresh game and, where relevant, the pre-change save. Capture the adviser list and a fresh error log, including whether the `military_high_command_cost_factor` token warning recurs. Do not infer animation or unit behavior from adviser availability. Native selection, costs, route and save behavior remain unverified.
 
 Also inspect Cygnus in the political adviser list after his existing registration and conditions are met. Verify his 150 PP cost and intended intelligence traits, that he consumes a normal political adviser slot, and whether the previously logged `espionage_expert_cost_factor` warning recurs. The source slot was corrected from the undefined `espionage_expert` value; his civilian ledger, traits and commander role were left unchanged. Native role selection and gameplay effects remain unverified.
+
+### Council gates and side assignment - 8 December 2026
+
+Source change, not a playtest. The council decision and `TAR_can_begin_eclipse` no longer require Prepare for War alone. They use `TAR_eclipse_council_ready`, which accepts any of:
+- Prepare for War;
+- a Purist war demand;
+- Crush the Heretics under Atreus's mandate;
+- an uncured Reform pledge breach.
+
+`TAR_establish_eclipse_rebels` now also transfers Leona to the Solari side and Cygnus to the Lunari side. Rahvun, Diana, Aphelios and Alune transfer as before. Kayle, Morgana, Taric, Soraka, Pantheon, Zoe, Bard and Aurelion Sol stay with TAR.
+
+Adjourning withdraws the current causes but no longer prevents a later council. Midnight Retribution needs the Lunari side and is bypassed once the Eclipse is decided.
+
+The AI still never convenes the council; this is recorded as unfinished AI behaviour.
+
+Add to each orientation test:
+- record which country owns Leona and Cygnus;
+- check whether a transferred ruling Leona leaves either side without a leader;
+- check that Diana is seated when the player keeps the Lunari side.

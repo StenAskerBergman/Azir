@@ -11,7 +11,7 @@ from PIL import Image
 from check_champion_formation_links import direct_blocks, strip_comments
 from import_owb_creature_equipment import EQUIPMENT_DIR, definitions, inherited_file
 from import_owb_support import equipment_links, localization, rename_atoms
-from import_owb_tech_levels import ASSETS, FOLDER as TECH_LEVELS, GAME, ROOT, SOURCE, insert_section, named_block
+from import_owb_tech_levels import ASSETS, FOLDER as TECH_LEVELS, GAME, ROOT, SOURCE, insert_section, named_block, research_scene
 from owb_research_ids import inventory
 from owb_equipment_presentation import country_equipment_labels, model_pictures
 from owb_doctrine_dependencies import build_doctrine_dependencies
@@ -32,7 +32,7 @@ from owb_coring_presentation import build_coring_presentation
 from owb_coring_test_scenario import build_coring_test_scenario
 from owb_research_tooltip_icons import build_research_tooltip_icons
 from owb_coring_identity import rewrite_game_identities
-from rt_research_tabs import CUSTOM_TABS, ORIGINAL_COLUMNS, normalize_layout, tab_position
+from rt_research_tabs import CUSTOM_TABS, ORIGINAL_COLUMNS, PAGE_Y, normalize_layout, tab_position
 
 CREATURES = "fallout_tech_creatures_folder"
 REWARDS = "fallout_focus_tree_folder"
@@ -254,7 +254,7 @@ def verify_preview_tabs(gui, tags, folders, bindings, outputs):
             if sheet.size != (182, 61):
                 raise ValueError(f"{folder} tab sheet is {sheet.size}")
         panel = named_block(gui, "containerWindowType", folder)
-        if "position = { x=0 y=95 }" not in panel or "bottom = 24" not in panel:
+        if f"position = {{ x=0 y={PAGE_Y} }}" not in panel or "bottom = 24" not in panel:
             raise ValueError(f"{folder} overlaps the strip or clips its viewport")
     for folder in ({key for group in ORIGINAL_COLUMNS for key in group} | set(CUSTOM_TABS)) - folders:
         if "always = no" not in dict(direct_blocks(registered[folder])).get("available", ""):
@@ -461,6 +461,8 @@ def build():
 
     def relocate(m):
         old = Path(m[1]).as_posix()
+        if scene := research_scene(old):
+            return m[0].replace(m[1], scene)
         texture = SOURCE / old
         if not texture.is_file():
             texture = GAME / old
@@ -482,7 +484,7 @@ def build():
                 outputs[rel] = encoded.getvalue()
         return m[0].replace(m[1], rel)
 
-    bindings = "\n".join(re.sub(r'texturefile\s*=\s*"([^"]+)"', relocate, sprites[k], flags=re.I)
+    bindings = "\n".join(re.sub(r'(?:texturefile|animationmaskfile)\s*=\s*"([^"]+)"', relocate, sprites[k], flags=re.I)
                          for k in sorted(sprites))
     # Tech Levels inherits the older orange Basic frame from Azir.
     outputs[ASSETS + "/tiled_research_bg.dds"] = basic_panel_texture(

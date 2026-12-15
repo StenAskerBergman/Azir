@@ -1,0 +1,46 @@
+claim_core_states_of_prev = {
+	custom_effect_tooltip = claim_core_states_of_prev_tt
+	hidden_effect = {
+		every_state = {
+			limit = {
+				NOT = { is_owned_by = PREV } 
+				is_core_of = PREV.PREV
+				is_impassable = no
+			}
+			add_claim_by = PREV
+		}
+	}
+}
+
+grant_wargoals_on_core_states_of_prev = {
+	if = {
+		limit = { country_exists = PREV }
+		custom_effect_tooltip = grant_claims_and_wargoal_for_core_states_of_prev_tt
+		hidden_effect = {
+			claim_core_states_of_prev = yes
+			create_wargoal = {
+				type = annex_everything
+				target = PREV
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			set_temp_variable = { c = THIS }
+			PREV.PREV = {
+				any_of_scopes = {
+					array = core_states
+					is_core_of = var:c
+				}
+			}
+		}
+		custom_effect_tooltip = grant_claims_and_territory_dispute_decisions_for_core_states_of_prev_tt
+		hidden_effect = {
+			claim_core_states_of_prev = yes
+			activate_targeted_decision = {
+				target = PREV
+				decision = demand_stolen_territory
+			}
+		}
+	}
+}

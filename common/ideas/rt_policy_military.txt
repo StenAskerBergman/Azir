@@ -1,0 +1,362 @@
+ideas = {
+	recruitment_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_recruit_local_levies = {
+			picture = rt_badge_levy
+			allowed = { rt_use_generic_recruitment_laws = yes }
+			default = yes
+			cost = 100
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_recruit_auxiliaries = {
+			picture = generic_volunteer_expedition_bonus
+			allowed = { rt_use_generic_recruitment_laws = yes }
+			cost = 100
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				non_core_manpower = 0.04
+				planning_speed = -0.02
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_recruit_local_levies
+							has_political_power > 300
+							has_war = yes
+							any_owned_state = { NOT = { is_core_of = ROOT } }
+							manpower_per_military_factory < 2000
+						}
+					}
+				}
+			}
+		}
+
+		rt_recruit_integrated_levies = {
+			picture = rt_badge_banners
+			allowed = { rt_use_generic_recruitment_laws = yes }
+			available = {
+				has_idea = rt_recruit_auxiliaries
+				has_stability > 0.5
+				rt_has_common_drill = yes
+			}
+			cost = 100
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				non_core_manpower = 0.08
+				training_time_factor = 0.05
+				stability_factor = -0.02
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_recruit_auxiliaries
+							has_political_power > 300
+							any_owned_state = { NOT = { is_core_of = ROOT } }
+							manpower_per_military_factory < 1500
+						}
+					}
+				}
+			}
+		}
+	}
+	officer_corps_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_officers_local = {
+			picture = rt_badge_captain
+			allowed = { rt_use_generic_officer_corps_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_officers_military_academy = {
+			picture = rt_badge_officer
+			allowed = { rt_use_generic_officer_corps_laws = yes }
+			available = {
+				has_stability > 0.4
+			}
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				experience_gain_army_factor = 0.05
+				planning_speed = 0.05
+				training_time_factor = 0.05
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_officers_local
+							has_political_power > 300
+							has_war = no
+						}
+					}
+				}
+			}
+		}
+
+		rt_officers_field_promotion = {
+			picture = generic_war_preparation
+			allowed = { rt_use_generic_officer_corps_laws = yes }
+			available = {
+				has_war = yes
+			}
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				experience_gain_army_factor = 0.10
+				army_org_factor = -0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_officers_local
+							has_political_power > 300
+							has_war = yes
+						}
+					}
+				}
+			}
+		}
+	}
+	army_training_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_training_local = {
+			picture = rt_badge_training
+			allowed = { rt_use_generic_army_training_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_training_drill = {
+			picture = rt_badge_banners
+			allowed = { rt_use_generic_army_training_laws = yes }
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				army_org_factor = 0.03
+				training_time_factor = 0.05
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_training_local
+							has_political_power > 300
+							has_war = no
+						}
+					}
+				}
+			}
+		}
+
+		rt_training_professional = {
+			picture = generic_army_war_college
+			allowed = { rt_use_generic_army_training_laws = yes }
+			available = {
+				rt_has_officer_school = yes
+				has_idea = rt_training_drill
+			}
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				army_org_factor = 0.05
+				army_morale_factor = 0.03
+				training_time_factor = 0.12
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_training_drill
+							has_political_power > 300
+							has_war = no
+						}
+					}
+				}
+			}
+		}
+	}
+
+	war_stance_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_stance_custom = {
+			picture = YUG_federal_defense_council
+			allowed = { rt_use_generic_war_stance_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_stance_defence = {
+			picture = rt_badge_wing
+			allowed = { rt_use_generic_war_stance_laws = yes }
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				army_core_defence_factor = 0.04
+				army_speed_factor = -0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_stance_custom
+							has_political_power > 300
+							has_war = yes
+						}
+					}
+				}
+			}
+		}
+
+		rt_stance_readiness = {
+			picture = generic_war_preparation
+			allowed = { rt_use_generic_war_stance_laws = yes }
+			available = { has_war_support > 0.35 }
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				mobilization_speed = 0.10
+				trade_opinion_factor = -0.10
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_stance_custom
+							has_political_power > 300
+							has_war = no
+						}
+					}
+				}
+			}
+		}
+	}
+
+	army_supply_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_supply_local = {
+			picture = generic_supply_lines
+			allowed = { rt_use_generic_army_supply_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_supply_depots = {
+			picture = generic_supply_depot
+			allowed = { rt_use_generic_army_supply_laws = yes }
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				supply_consumption_factor = -0.05
+				consumer_goods_factor = 0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_supply_local
+							has_political_power > 300
+							has_war = yes
+						}
+					}
+				}
+			}
+		}
+
+		rt_supply_trains = {
+			picture = generic_build_infrastructure
+			allowed = { rt_use_generic_army_supply_laws = yes }
+			available = { rt_has_common_drill = yes }
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				out_of_supply_factor = -0.10
+				army_speed_factor = -0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_supply_local
+							has_political_power > 300
+							has_war = no
+						}
+					}
+				}
+			}
+		}
+	}
+}

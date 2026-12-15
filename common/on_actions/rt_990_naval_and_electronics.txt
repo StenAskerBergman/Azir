@@ -1,0 +1,153 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				# Initialize opening knowledge and plans once, before the first day advances.
+				limit = {
+					date > 989.12.31
+					date < 990.1.2
+					NOT = { has_global_flag = rt_990_naval_and_electronics_initialized }
+				}
+				set_global_flag = rt_990_naval_and_electronics_initialized
+				every_country = {
+					if = {
+						limit = {
+							OR = {
+								original_tag = AUR
+								original_tag = AVA
+								original_tag = BHL
+								original_tag = BLG
+								original_tag = BLZ
+								original_tag = CQI
+								original_tag = DEM
+								original_tag = FRO
+								original_tag = HAR
+								original_tag = HJO
+								original_tag = HLD
+								original_tag = ION
+								original_tag = IXT
+								original_tag = KUM
+								original_tag = NAZ
+								original_tag = NIO
+								original_tag = NOX
+								original_tag = PLT
+								original_tag = PLY
+								original_tag = SHI
+								original_tag = SHK
+								original_tag = STO
+								original_tag = SXN
+								original_tag = TAR
+								original_tag = URS
+								original_tag = VOI
+								original_tag = WIN
+								original_tag = ZAU
+								original_tag = ZHY
+							}
+						}
+						set_technology = {
+							naval_tech_level_tribal = 1
+							popup = no
+						}
+					}
+
+					if = {
+						limit = {
+							OR = {
+								original_tag = BLG
+								original_tag = NOX
+							}
+						}
+						set_technology = {
+							naval_tech_level_settler = 1
+							popup = no
+						}
+					}
+
+					if = {
+						limit = {
+							OR = {
+								original_tag = PLT
+								original_tag = ZAU
+							}
+						}
+						set_technology = {
+							electronics_tech_level_tribal = 1
+							popup = no
+						}
+					}
+
+					if = {
+						limit = {
+							OR = {
+								original_tag = ION
+								original_tag = NIO
+								original_tag = NOX
+							}
+						}
+						set_technology = {
+							nautics_tech_1 = 1
+							naval_module_tech = 1
+							naval_support_module_tech = 1
+							light_navy_hull_tech_1 = 1
+							popup = no
+						}
+						if = {
+							limit = { has_dlc = "Man the Guns" }
+							create_equipment_variant = {
+								name = "Coastal escort I"
+								type = owb_ship_hull_light_1
+								parent_version = 0
+								modules = {
+									fixed_ship_command_slot = ship_command_module_1
+									fixed_ship_engine_slot = light_ship_oars_module
+									fixed_ship_battery_slot = ship_light_mounted_gun_module
+								}
+							}
+						}
+					}
+
+					if = {
+						limit = { original_tag = ION }
+						set_technology = {
+							naval_detection_module_tech_2 = 1
+							popup = no
+						}
+					}
+
+					if = {
+						limit = { original_tag = NOX }
+						set_technology = {
+							medium_navy_hull_tech_1 = 1
+							heavy_navy_hull_tech_1 = 1
+							naval_invasion_tech_1 = 1
+							popup = no
+						}
+						if = {
+							limit = { has_dlc = "Man the Guns" }
+							create_equipment_variant = {
+								name = "Fleet escort I"
+								type = ship_hull_medium_1
+								parent_version = 0
+								modules = {
+									fixed_ship_command_slot = ship_command_module_1
+									fixed_ship_engine_slot = medium_ship_oars_module
+									fixed_ship_battery_slot = ship_medium_mounted_gun_module
+								}
+							}
+							create_equipment_variant = {
+								name = "Capital ship I"
+								type = owb_ship_hull_heavy_1
+								parent_version = 0
+								modules = {
+									fixed_ship_command_slot = ship_command_module_1
+									fixed_ship_engine_slot = heavy_ship_oars_module
+									fixed_ship_battery_slot = ship_heavy_mounted_gun_module
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

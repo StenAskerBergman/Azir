@@ -2,8 +2,8 @@
 
 Generated from the two catalog ledgers. A row is an evidence record or lead, not proof of an approved roster, playable unit, or completed review. Character records may represent the same person in different countries.
 
-Country coverage SHA-256: `6018789b61853507236f87599ed391bbd516744c7dc1917810468f09ec1e0379`  
-Reviewed paths SHA-256: `f30ffab062186c9c2a0c0b1642452a2867ae18c015ba3c0d321992072026bbc5`
+Country coverage SHA-256: `968e89ed3b1a649a552188cf0fa5b9401322139141e39d7335fea4700145518b`  
+Reviewed paths SHA-256: `ae094c082d91565de788473ce7d700b237269277cb09f8f7bc7fcde6abcd0d50`
 
 Refresh with `python -B tools/render_character_catalog_progress.py`; check freshness with the same command plus `--check`. Run `python -B tools/character_catalog_checkpoint.py --verify-last` to check the broader source snapshot. Neither check verifies gameplay.
 
@@ -441,6 +441,22 @@ No reviewed person-country record in this ledger; this does not establish an emp
 | --- | --- | --- | --- | --- |
 | Unnamed Ice Veins leader (`legacy:[unnamed]`; add-on generic leader) | Add-on history contains an unnamed create_country_leader block; effective person and roster are not established. Source: Freljord add-on 3475789614 history/countries/ICE* | No named champion field unit established by this pass; add-on OOB missing. | No named champion model established.  | Installed add-on is not enabled in the inspected saved League playset. Scope, other layers, transfers, full roster, actual 990 ownership and native behavior remain unverified. Add-on history refers to an OOB not found by exact file name in the add-on.; ICE collides with Iceland in local vanilla-derived characters and with distinct Quarior/Runeterra ICE - Iceland.txt histories; history ordering and inherited callbacks are not established. |
 
+## Houhjo (HJO)
+
+- Roster: opening source recruits HJO_provincial_moot; full roster and routes unreviewed
+- Recruitment: unassessed
+- 3D units: unassessed
+- Native verification: unassessed
+- Notes: Registered in ION_provincial_tags.txt; HJO history sets capital 59, HJO_provincial_990 and HJO_provincial_moot. Literal state owners 56, 58, 59. Effective layer, later routes and native behavior remain unverified.
+
+| Person / record | Existing role and entry | Unit path | Model | Open evidence |
+| --- | --- | --- | --- | --- |
+| Houhjo Provincial Moot (`HJO_provincial_moot`; institution) | Opening recruit. Provincial ruling institution. Source: history/countries/HJO - Houhjo.txt:18 and common/characters/ION_provincial_councils.txt | No named field formation established for this role. | No character-specific model established. | Static source evidence. Later routes and native availability remain unverified. |
+| Kiet Arashu (`HJO_hc_kiet_arashu`; person) | Opening recruit. High-command adviser with an original-tag restriction. Source: history/countries/HJO - Houhjo.txt:26 and common/characters/azir_generic_high_command.txt | No named field formation established for this role. | No character-specific model established. | Static source evidence. Later routes and native availability remain unverified. |
+| Nhu Seiyo (`HJO_hc_nhu_seiyo`; person) | Opening recruit. High-command adviser with an original-tag restriction. Source: history/countries/HJO - Houhjo.txt:27 and common/characters/azir_generic_high_command.txt | No named field formation established for this role. | No character-specific model established. | Static source evidence. Later routes and native availability remain unverified. |
+| Bao Telen (`HJO_hc_bao_telen`; person) | Opening recruit. High-command adviser with an original-tag restriction. Source: history/countries/HJO - Houhjo.txt:28 and common/characters/azir_generic_high_command.txt | No named field formation established for this role. | No character-specific model established. | Static source evidence. Later routes and native availability remain unverified. |
+| Lien Ghetu (`HJO_hc_lien_ghetu`; person) | Opening recruit. High-command adviser with an original-tag restriction. Source: history/countries/HJO - Houhjo.txt:29 and common/characters/azir_generic_high_command.txt | No named field formation established for this role. | No character-specific model established. | Static source evidence. Later routes and native availability remain unverified. |
+
 ## Ionia (ION)
 
 - Roster: partial: 15 local starting character registrations and selected route roles indexed; full roster and exits open; opening source cross-check: 15 literal recruit statements represented in reviewed records
@@ -539,15 +555,30 @@ No reviewed person-country record in this ledger; this does not establish an emp
 
 ## Jakkal (JGL)
 
-- Roster: opening local source accounted: Ira legacy leader and no literal modern recruit; later roster open
-- Recruitment: partial: local legacy history block inspected; dynamic routes, exits and effective layer open
-- 3D units: partial: no exact-name OOB file in inspected local, Quarior or Runeterra history/units; custom model and dynamic spawn coverage remain open
+- Roster: inherited Runeterra JGL history lead; not a separate active local Azir country after the approved JKL migration
+- Recruitment: not assessed as a standalone JGL playthrough; local country-tag layer replaces the inherited tag with JKL
+- 3D units: no standalone JGL OOB review; local 990 state 108 is assigned to JKL
 - Native verification: unassessed
-- Notes: See World Country Evidence for disputed ownership and sources; local history has no explicit OOB assignment; complete routes and effective layer open. 29 November source check: local country history has no OOB assignment; Quarior assigns JGL but no exact-named OOB file was found in the three inspected layers. Planner leaves 990 ownership and OOB design unresolved; effective playset and dynamic spawns remain unverified. 29 November: opening count refers to the inspected country-history source, not generic or scripted character generation, later events, effective playset or native behavior. The legacy ruler description is the literal placeholder Currently at Blue; intended text and native display remain open.
+- Notes: Runeterra still registers JGL and retains its source country file. The local Azir country-tag layer replaces the inherited registration with JKL/Jakkel and shadows inherited JGL history. Keep this catalog row as upstream source evidence only, not as a separate active local country checklist. Effective load order and JKL native startup remain unverified.
 
 | Person / record | Existing role and entry | Unit path | Model | Open evidence |
 | --- | --- | --- | --- | --- |
 | Ira (`legacy:Ira`; person) | legacy mages_ideology ruler Source: history/countries/JGL - Jakkal.txt | Local same-path country history has no OOB assignment; Quarior assigns JGL but no exact-named OOB file was found in local, Quarior or Runeterra history/units. Dynamic spawns and effective layer are unverified. | Legacy portrait gfx/leaders/JGL/portrait_jgl_ira_large.dds exists locally and in Quarior. No exact-basename 3D asset found in the inspected archive; aliases and native rendering remain open. | full roster, political routes and ownership unverified; effective playset unverified Planner lists missing Sai/Jakkal OOBs and disputed ownership as unresolved 990 scenario design; do not infer force composition or ownership from this scan. |
+
+## Jakkel (JKL)
+
+- Roster: opening source accounted: Ira character history migrated to JKL; starting OOB absent; full roster open
+- Recruitment: partial: Ira and four JKL-gated high-command recruit calls are present locally; remaining roster and effective layer open
+- 3D units: partial: no exact-name JKL OOB/model binding found in inspected local or dependency sources; army design remains open
+- Native verification: unassessed
+- Notes: Approved local JGL-to-JKL replacement: local country history and state 108 assign Jakkel the owner/core roles. The referenced common country definition now exists; no starting OOB was found. Focus tree and recruitment source checks are recorded in the country checklist. Fresh start, effective playset and native behavior remain unverified.
+
+| Person / record | Existing role and entry | Unit path | Model | Open evidence |
+| --- | --- | --- | --- | --- |
+| Ojun Trailhand (`JKL_hc_ojun_trailhand`; person) | Opening recruit. High-command adviser with an original-tag restriction. Source: history/countries/JKL - Jakkel.txt:63 and common/characters/azir_generic_high_command.txt | No named field formation established for this role. | No character-specific model established. | Static source evidence. Later routes and native availability remain unverified. |
+| Ahdri Veylan (`JKL_hc_ahdri_veylan`; person) | Opening recruit. High-command adviser with an original-tag restriction. Source: history/countries/JKL - Jakkel.txt:64 and common/characters/azir_generic_high_command.txt | No named field formation established for this role. | No character-specific model established. | Static source evidence. Later routes and native availability remain unverified. |
+| Kovu Thal (`JKL_hc_kovu_thal`; person) | Opening recruit. High-command adviser with an original-tag restriction. Source: history/countries/JKL - Jakkel.txt:65 and common/characters/azir_generic_high_command.txt | No named field formation established for this role. | No character-specific model established. | Static source evidence. Later routes and native availability remain unverified. |
+| Nemit Arak (`JKL_hc_nemit_arak`; person) | Opening recruit. High-command adviser with an original-tag restriction. Source: history/countries/JKL - Jakkel.txt:66 and common/characters/azir_generic_high_command.txt | No named field formation established for this role. | No character-specific model established. | Static source evidence. Later routes and native availability remain unverified. |
 
 ## Kalamanda (tag conflict) (KAL)
 
@@ -1478,4 +1509,21 @@ No reviewed person-country record in this ledger; this does not establish an emp
 | Petrok Grime (`candidate:petrok_grime`; regional candidate) | Proposed role only: Conditional chem industry rival. Source basis: Older Zaun regional material. Source: documentation/Twin Cities Asset Accounting.md; Twin Cities source ledger | No recipient-specific model-bound formation established by the source ledger. | No exact champion GLB match established in source ledger. | Candidate only: continuity, authored 990 eligibility, existing identities, recruitment, role, exits and native behavior require review; proposal is not author approval. |
 | Professor von Yipp (`candidate:professor_von_yipp`; regional candidate) | Proposed role only: Cross-city automation scientist and conditional transfer of research. Source basis: Legends of Runeterra. Source: documentation/Twin Cities Asset Accounting.md; Twin Cities source ledger | No recipient-specific model-bound formation established by the source ledger. | No exact champion GLB match established in source ledger. | Candidate only: continuity, authored 990 eligibility, existing identities, recruitment, role, exits and native behavior require review; proposal is not author approval. |
 | Maryam (`candidate:maryam`; regional candidate) | Proposed role only: Temple caretaker and relief liaison. Source basis: Legends of Runeterra. Source: documentation/Twin Cities Asset Accounting.md; Twin Cities source ledger | No recipient-specific model-bound formation established by the source ledger. | No exact champion GLB match established in source ledger. | Candidate only: continuity, authored 990 eligibility, existing identities, recruitment, role, exits and native behavior require review; proposal is not author approval. |
+
+## Zhyun (ZHY)
+
+- Roster: opening source recruits ZHY_provincial_moot and ION_kennen; full roster and routes unreviewed
+- Recruitment: unassessed
+- 3D units: unassessed
+- Native verification: unassessed
+- Notes: Registered in ION_provincial_tags.txt; ZHY history sets capital 60, ZHY_provincial_990 and both opening recruits. Literal state owners 60–64. Effective layer, later routes and native behavior remain unverified.
+
+| Person / record | Existing role and entry | Unit path | Model | Open evidence |
+| --- | --- | --- | --- | --- |
+| Zhyun Provincial Moot (`ZHY_provincial_moot`; institution) | Opening recruit. Provincial ruling institution. Source: history/countries/ZHY - Zhyun.txt:17 and common/characters/ION_provincial_councils.txt | No named field formation established for this role. | No character-specific model established. | Static source evidence. Later routes and native availability remain unverified. |
+| Kennen (`ION_kennen`; person) | Opening recruit. Command can be granted through an existing accord or temple appointment if its conditions hold. Source: history/countries/ZHY - Zhyun.txt:18 and common/characters/ION_temple_appointments.txt | Existing Kennen Guard decision supports original ZHY and requires Kennen present and a unit leader. | ION_kennen_champion_entity registered and bound. | Static source evidence. Later routes and native availability remain unverified. |
+| Jin-Rae Swirlstone (`ZHY_hc_jin_rae_swirlstone`; person) | Opening recruit. High-command adviser with an original-tag restriction. Source: history/countries/ZHY - Zhyun.txt:26 and common/characters/azir_generic_high_command.txt | No named field formation established for this role. | No character-specific model established. | Static source evidence. Later routes and native availability remain unverified. |
+| Song Taelin (`ZHY_hc_song_taelin`; person) | Opening recruit. High-command adviser with an original-tag restriction. Source: history/countries/ZHY - Zhyun.txt:27 and common/characters/azir_generic_high_command.txt | No named field formation established for this role. | No character-specific model established. | Static source evidence. Later routes and native availability remain unverified. |
+| Haoran Zhyunsa (`ZHY_hc_haoran_zhyunsa`; person) | Opening recruit. High-command adviser with an original-tag restriction. Source: history/countries/ZHY - Zhyun.txt:28 and common/characters/azir_generic_high_command.txt | No named field formation established for this role. | No character-specific model established. | Static source evidence. Later routes and native availability remain unverified. |
+| Kaito Raikkon (`ZHY_hc_kaito_raikkon`; person) | Opening recruit. High-command adviser with an original-tag restriction. Source: history/countries/ZHY - Zhyun.txt:29 and common/characters/azir_generic_high_command.txt | No named field formation established for this role. | No character-specific model established. | Static source evidence. Later routes and native availability remain unverified. |
 

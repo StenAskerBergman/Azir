@@ -91,8 +91,10 @@ def inventory():
         ids = {}
         for ident, locations in sorted(records.items()):
             conflicts = installed[domain].get(ident, [])
-            canonical_convoy = domain == "equipments" and ident in {"convoy", "convoy_1"}
-            target = "owb_" + ident if conflicts and not canonical_convoy else ident
+            # Share the infantry archetype, but keep the imported first model
+            # distinct from Muster Arms, which histories and aid still grant.
+            shared = domain == "equipments" and ident in {"convoy", "convoy_1", "infantry_equipment", "support_equipment"}
+            target = "owb_" + ident if conflicts and not shared else ident
             if target != ident and (target in installed[domain] or target in records):
                 raise ValueError(f"{domain}: proposed ID {target} already exists")
             ids[ident] = {"target": target, "source": locations, "existing": conflicts}
@@ -227,9 +229,25 @@ def verify_bodies(folder, domain, owners, catalog, references):
     return len(verified)
 
 
-def verify_integrated_unlocks(catalog):
+CAMPAIGN_RENAMES = {
+    "standard_weaponry_tech": ("slingshot_weaponry_tech", "owb_infantry_equipment_1"),
+    "ballistic_weaponry_tech_1": ("bow_weaponry_tech", "ballistic_equipment_1"),
+    "ballistic_weaponry_tech_2": ("longbow_weaponry_tech", "ballistic_equipment_2"),
+    "energy_weaponry_tech_2": ("crossbow_weaponry_tech_2", "energy_equipment_2"),
+}
+# The campaign disables four Fallout-only grants and replaces the skating
+# branch with the Frostguard awards. Strict source comparison stays separate.
+CAMPAIGN_RETIRED = {
+    "spec_ops_enclave_1", "power_armour_enclave_0", "texas_brotherhood_pa_tech",
+    "midwest_pa_tech", "skater_tech", "rocket_skater_tech",
+}
+
+
+def verify_integrated_unlocks(catalog, *, campaign=False):
     layers = (GAME, WORKSHOP / "3032467701", WORKSHOP / "3297129305", ROOT,
               WORKSHOP / "3047627784")
+    if campaign:
+        layers = (GAME, WORKSHOP / "3032467701", WORKSHOP / "3297129305", ROOT)
     installed = {}
     imported_technologies = {}
     installed_units = {}
@@ -248,7 +266,7 @@ def verify_integrated_unlocks(catalog):
                 all_ids.update(records)
                 if domain == "sub_units":
                     installed_units.update(records)
-                if path.is_relative_to(ROOT) and (path.name.startswith("owb_") or path.name == "convoys.txt"):
+                if path.is_relative_to(ROOT) and (path.name.startswith("owb_") or path.name == "convoys.txt" or (domain == "equipments" and path.name == "infantry.txt")):
                     if duplicates := records.keys() & azir_ids:
                         raise ValueError(f"Duplicate Azir {domain}: {sorted(duplicates)}")
                     azir_ids.update(records)
@@ -259,6 +277,18 @@ def verify_integrated_unlocks(catalog):
         if unexpected := excluded & azir_ids:
             raise ValueError(f"Retired Equine Technologies remain active: {sorted(unexpected)}")
         targets = {entry["target"] for entry in catalog[domain].values()} - excluded
+        if campaign and domain == "technologies":
+            old = CAMPAIGN_RETIRED | CAMPAIGN_RENAMES.keys()
+            if old - targets or old & all_ids:
+                raise ValueError(f"Review campaign substitutions: {sorted((old - targets) | (old & all_ids))}")
+            targets -= old
+            targets.update({"rt_unique_true_ice", "rt_unique_dark_ice"})
+            for new, model in CAMPAIGN_RENAMES.values():
+                targets.add(new)
+                if not any(k == "enable_equipments" and model in v.split()
+                           for k, v in direct_blocks(imported_technologies.get(new, ""))):
+                    raise ValueError(f"{new} must unlock {model}")
+            print("Runeterra campaign: four renamed unlocks, six retired OWB studies, two ice awards.")
         if missing := targets - azir_ids:
             raise ValueError(f"Missing Azir {domain}: {sorted(missing)}")
         installed[domain] = all_ids
@@ -272,7 +302,7 @@ def verify_integrated_unlocks(catalog):
         for field, targets in direct_blocks(body):
             if field == "dependencies":
                 linked = re.findall(r'\b(\w+)\s*=', targets)
-            elif field == "XOR":
+            elif field.upper() == "XOR":
                 linked = targets.split()
             elif field == "path":
                 linked = re.findall(r'\bleads_to_tech\s*=\s*(\w+)', targets)
@@ -330,6 +360,7 @@ def main():
     parser.add_argument("--json", type=Path, help="write the typed source-to-target mapping")
     parser.add_argument("--coverage", type=Path, metavar="PREVIEW", help="compare built preview and live OWB records with source")
     parser.add_argument("--integrated", action="store_true", help="check installed OWB IDs and unlocks in the normal playset")
+    parser.add_argument("--campaign", action="store_true", help="check Runeterra substitutions and campaign unlocks")
     args = parser.parse_args()
     result = inventory()
     for domain, ids in result.items():
@@ -337,6 +368,8 @@ def main():
         print(f"{domain}: {len(ids)} source IDs, {collisions} shared with other content")
     if args.integrated:
         verify_integrated_unlocks(result)
+    if args.campaign:
+        verify_integrated_unlocks(result, campaign=True)
     if args.coverage:
         if not (args.coverage / "descriptor.mod").is_file() or args.coverage.resolve() == ROOT.resolve():
             parser.error("--coverage requires a built preview directory distinct from Azir")

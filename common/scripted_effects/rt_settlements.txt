@@ -1,0 +1,42 @@
+# Read the enacted settlement without reapplying its material effects.
+rt_review_freedom = {
+	if = {
+		limit = { OR = { has_country_flag = SHU_emancipation_enforced has_country_flag = XER_slavery_abolished has_country_flag = SHU_lawless_slavery_outlawed } }
+		if = { limit = { NOT = { has_idea = rt_freedom_abolished } } add_ideas = rt_freedom_abolished }
+	}
+	else_if = {
+		limit = { has_idea = SHU_trade_service }
+		if = { limit = { NOT = { has_idea = rt_freedom_service } } add_ideas = rt_freedom_service }
+	}
+	else_if = {
+		limit = { has_idea = SHU_trade_rights }
+		if = { limit = { NOT = { has_idea = rt_freedom_rights } } add_ideas = rt_freedom_rights }
+	}
+	else_if = {
+		limit = { has_idea = SHU_trade_licensed }
+		if = { limit = { NOT = { has_idea = rt_freedom_licensed } } add_ideas = rt_freedom_licensed }
+	}
+	else_if = {
+		limit = { has_idea = SHU_trade_protected }
+		if = { limit = { NOT = { has_idea = rt_freedom_protected } } add_ideas = rt_freedom_protected }
+	}
+	else_if = {
+		limit = { has_idea = SHK_abhorrent_slave_empire }
+		if = { limit = { NOT = { has_idea = rt_freedom_empire } } add_ideas = rt_freedom_empire }
+	}
+	else_if = {
+		limit = { has_idea = SHK_slave_profiteers }
+		if = { limit = { NOT = { has_idea = rt_freedom_pens } } add_ideas = rt_freedom_pens }
+	}
+	else_if = {
+		limit = { has_idea = SHU_slaver_state }
+		if = { limit = { NOT = { has_idea = rt_freedom_state } } add_ideas = rt_freedom_state }
+	}
+	else_if = {
+		limit = { has_idea = Lawless_slavery }
+		if = { limit = { NOT = { has_idea = rt_freedom_lawless } } add_ideas = rt_freedom_lawless }
+	}
+	else = {
+		if = { limit = { NOT = { has_idea = rt_freedom_custom } } add_ideas = rt_freedom_custom }
+	}
+}

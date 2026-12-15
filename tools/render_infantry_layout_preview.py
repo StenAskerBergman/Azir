@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
+from build_infantry_layout_art import HEADER_COLOR
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "documentation/research-design-reference"
@@ -61,8 +62,7 @@ def main() -> None:
         image.paste(panel, (0 if slug == "basic" else x, 0))
         accent = Image.open(ART / f"tier-accent-{slug}.png").convert("RGBA")
         image.paste(accent, (x, 0), accent)
-        red, green, blue, _ = accent.getpixel((width // 2, 100))
-        draw.text((x + 30, 18), title, font=font(32, True), fill=(red, green, blue, 255),
+        draw.text((x + 30, 18), title, font=font(32, True), fill=(*HEADER_COLOR, 255),
                   stroke_width=1, stroke_fill=(20, 25, 30, 255))
 
     draw.text((48, 120), "SHARED INFANTRY", font=font(29, True), fill=(230, 229, 220, 245))

@@ -1,0 +1,213 @@
+ideas = {
+	administration_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_admin_local_rule = {
+			picture = rt_badge_village
+			allowed = { rt_use_generic_administration_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_admin_provincial_governors = {
+			picture = generic_political_support
+			allowed = { rt_use_generic_administration_laws = yes }
+			available = {
+				has_stability > 0.4
+			}
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				political_power_factor = 0.05
+				resistance_target = -0.05
+				stability_factor = -0.02
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_admin_local_rule
+							has_political_power > 300
+							has_war = no
+						}
+					}
+				}
+			}
+		}
+
+		rt_admin_centralized_state = {
+			picture = rt_badge_citadel
+			allowed = { rt_use_generic_administration_laws = yes }
+			available = {
+				has_idea = rt_admin_provincial_governors
+				has_stability > 0.6
+				num_of_controlled_states > 5
+			}
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				political_power_factor = 0.10
+				compliance_gain = 0.02
+				stability_factor = -0.05
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_admin_provincial_governors
+							has_political_power > 300
+							has_stability > 0.7
+						}
+					}
+				}
+			}
+		}
+	}
+	public_order_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_order_town_watch = {
+			picture = YUG_local_militias
+			allowed = { rt_use_generic_public_order_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_order_city_guard = {
+			picture = rt_badge_officer
+			allowed = { rt_use_generic_public_order_laws = yes }
+			available = {
+				has_stability > 0.3
+			}
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				required_garrison_factor = -0.10
+				resistance_target = -0.05
+				political_power_factor = -0.03
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_order_town_watch
+							has_political_power > 300
+							has_war = yes
+						}
+					}
+				}
+			}
+		}
+
+		rt_order_martial_rule = {
+			picture = generic_secret_police
+			allowed = { rt_use_generic_public_order_laws = yes }
+			available = {
+				OR = { has_war = yes has_stability < 0.3 }
+			}
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				resistance_target = -0.15
+				stability_factor = 0.05
+				war_support_factor = -0.03
+				compliance_gain = -0.01
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	council_authority_laws = {
+		law = yes
+		use_list_view = no
+
+		rt_council_custom = {
+			picture = rt_badge_council
+			allowed = { rt_use_generic_council_authority_laws = yes }
+			default = yes
+			cost = 150
+			removal_cost = -1
+			level = 3
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		rt_council_assembly = {
+			picture = generic_pp_unity_bonus
+			allowed = { rt_use_generic_council_authority_laws = yes }
+			available = { has_war = no }
+			cost = 150
+			removal_cost = -1
+			level = 2
+			cancel_if_invalid = no
+			modifier = {
+				stability_factor = 0.04
+				political_power_factor = -0.05
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_council_custom
+							has_political_power > 300
+							has_stability < 0.5
+						}
+					}
+				}
+			}
+		}
+
+		rt_council_executive = {
+			picture = rt_badge_crown
+			allowed = { rt_use_generic_council_authority_laws = yes }
+			available = { has_stability > 0.5 }
+			cost = 150
+			removal_cost = -1
+			level = 1
+			cancel_if_invalid = no
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = -0.04
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_idea = rt_council_custom
+							has_political_power > 300
+							has_stability > 0.7
+						}
+					}
+				}
+			}
+		}
+	}
+}

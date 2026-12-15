@@ -1,0 +1,99 @@
+# One project in the Vastayan Hills. The original agreement and focus rewards stay intact.
+rt_grove_covenant = {
+	rt_grove_reroute = {
+		icon = rt_badge_path
+		cost = 0
+		visible = { NOT = { has_country_flag = rt_grove_project_settled } }
+		available = {
+			ION_campaign_council_seated = yes
+			77 = { is_owned_by = ION is_controlled_by = ION }
+			OR = {
+				AND = { has_country_flag = ION_vastayan_treaty_roads has_idea = ION_vastayan_guides }
+				AND = { has_country_flag = ION_vastayan_sanctuary_guards has_idea = ION_vastayan_sanctuary_patrols }
+			}
+		}
+		complete_effect = {
+			set_country_flag = rt_grove_project_settled
+			set_country_flag = rt_grove_rerouted
+			add_stability = 0.01
+			add_timed_idea = { idea = rt_grove_road_crews days = 60 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	rt_grove_negotiate = {
+		icon = rt_badge_bridge
+		cost = 20
+		visible = { NOT = { has_country_flag = rt_grove_project_settled } }
+		available = {
+			ION_campaign_council_seated = yes
+			77 = { is_owned_by = ION is_controlled_by = ION }
+			OR = {
+				AND = { has_country_flag = ION_vastayan_treaty_roads has_idea = ION_vastayan_guides }
+				AND = { has_country_flag = ION_vastayan_sanctuary_guards has_idea = ION_vastayan_sanctuary_patrols }
+			}
+		}
+		complete_effect = {
+			set_country_flag = rt_grove_project_settled
+			set_country_flag = rt_grove_corridor
+			add_timed_idea = { idea = rt_grove_road_crews days = 150 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	rt_grove_cross_boundary = {
+		icon = rt_badge_breach
+		cost = 0
+		visible = { NOT = { has_country_flag = rt_grove_project_settled } }
+		available = {
+			ION_campaign_council_seated = yes
+			77 = { is_owned_by = ION is_controlled_by = ION }
+			OR = {
+				AND = { has_country_flag = ION_vastayan_treaty_roads has_idea = ION_vastayan_guides }
+				AND = { has_country_flag = ION_vastayan_sanctuary_guards has_idea = ION_vastayan_sanctuary_patrols }
+			}
+		}
+		complete_effect = {
+			set_country_flag = rt_grove_project_settled
+			set_country_flag = rt_grove_breached
+			set_country_flag = rt_grove_ever_breached
+			if = {
+				limit = { has_country_flag = ION_vastayan_treaty_roads has_idea = ION_vastayan_guides }
+				set_country_flag = rt_grove_guides_withdrew
+				remove_ideas = ION_vastayan_guides
+			}
+			else = { remove_ideas = ION_vastayan_sanctuary_patrols }
+			if = {
+				limit = { has_idea = rt_wild_magic_groves }
+				swap_ideas = { remove_idea = rt_wild_magic_groves add_idea = rt_wild_magic_custom }
+			}
+			add_timed_idea = { idea = rt_grove_road_crews days = 240 }
+			country_event = { id = rt_grove_covenant.1 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	rt_grove_make_restitution = {
+		icon = rt_badge_grove
+		cost = 45
+		visible = { has_country_flag = rt_grove_breached }
+		available = {
+			ION_campaign_council_seated = yes
+			77 = { is_owned_by = ION is_controlled_by = ION }
+			OR = {
+				AND = { has_country_flag = rt_grove_guides_withdrew has_country_flag = ION_vastayan_treaty_roads }
+				AND = { NOT = { has_country_flag = rt_grove_guides_withdrew } has_country_flag = ION_vastayan_sanctuary_guards }
+			}
+		}
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = rt_grove_guides_withdrew }
+				add_ideas = ION_vastayan_guides
+			}
+			else = { add_ideas = ION_vastayan_sanctuary_patrols }
+			clr_country_flag = rt_grove_breached
+			set_country_flag = rt_grove_restitution
+		}
+		ai_will_do = { factor = 4 }
+	}
+}

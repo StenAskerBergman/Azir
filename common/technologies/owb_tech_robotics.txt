@@ -1572,11 +1572,13 @@ technologies = {
 	# Unique
 	#-------------------------------
 	robot_securitron_tech_1 = {
-		research_cost = 7.0
-		dependencies = {
-			blocked_unit_tech = 1
-			robotics_tech_level_settler = 1
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = rt_unique_iblitzcrank_tt
+				has_country_flag = rt_unique_iblitzcrank
+			}
 		}
+		research_cost = 7.0
 
 		enable_equipments = {
 			security_robot_securitron_equipment_1
@@ -1604,10 +1606,6 @@ technologies = {
 			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
 			custom_effect_tooltip = security_robot_tech
 		}
-		path = {
-			leads_to_tech = robot_securitron_cnp_tech
-			research_cost_coeff = 1
-		}
 
 		folder = {
 			name = fallout_robotics_folder
@@ -1627,6 +1625,12 @@ technologies = {
 	}
 
 	robot_securitron_cnp_tech = {
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = rt_unique_victorious_blitzcrank_tt
+				has_country_flag = rt_unique_victorious_blitzcrank
+			}
+		}
 
 		security_robot = {
 			maximum_speed = 0.2
@@ -1637,8 +1641,20 @@ technologies = {
 		research_cost = 2.5
 		start_year = 990
 
-		dependencies = {
-			robotics_tech_level_scientific = 1
+
+		enable_equipments = { rt_victorious_blitzcrank_equipment }
+		enable_subunits = { security_robot }
+		on_research_complete_limit = {
+			NOT = {
+				has_template_containing_unit = security_robot
+			}
+		}
+		on_research_complete = {
+			hidden_effect = {
+				load_oob = "unlock_security_robot"
+			}
+			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
+			custom_effect_tooltip = security_robot_tech
 		}
 
 		folder = {
@@ -1755,19 +1771,31 @@ technologies = {
 	}
 
 	robot_scurry_tech = {
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = rt_unique_special_weapon_zac_tt
+				has_country_flag = rt_unique_special_weapon_zac
+			}
+		}
 		research_cost = 4.0
 		start_year = 995
-		dependencies = {
-			robot_precision_motor_tech = 1
-			robotics_tech_level_settler = 1
-			scurry_robot_unlock_tech = 1
-		}
 
 		enable_equipments = {
 			support_robot_scurry_equipment
 		}
 
+
+		enable_subunits = { support_robot }
+		on_research_complete_limit = {
+			NOT = {
+				has_template_containing_unit = support_robot
+			}
+		}
 		on_research_complete = {
+			hidden_effect = {
+				load_oob = "unlock_support_robot"
+			}
+			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
 			custom_effect_tooltip = support_robot_tech
 		}
 
@@ -1786,19 +1814,31 @@ technologies = {
 	}
 
 	robot_humanoid_tech = {
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = rt_unique_witchs_brew_tt
+				has_country_flag = rt_unique_witchs_brew
+			}
+		}
 		research_cost = 4.0
 		start_year = 997
-		dependencies = {
-			robotics_tech_level_scientific = 1
-			humanoid_robot_unlock_tech = 1
-			robot_advanced_power_systems_tech = 1
-		}
 
 		enable_equipments = {
 			support_robot_humanoid_equipment
 		}
 
+
+		enable_subunits = { support_robot }
+		on_research_complete_limit = {
+			NOT = {
+				has_template_containing_unit = support_robot
+			}
+		}
 		on_research_complete = {
+			hidden_effect = {
+				load_oob = "unlock_support_robot"
+			}
+			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
 			custom_effect_tooltip = support_robot_tech
 		}
 
@@ -1817,11 +1857,13 @@ technologies = {
 	}
 
 	robot_pacification_bot_tech = {
-		research_cost = 7.0
-		dependencies = {
-			blocked_unit_tech = 1
-			robotics_tech_level_settler = 1
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = rt_unique_lancer_paragon_tt
+				has_country_flag = rt_unique_lancer_paragon
+			}
 		}
+		research_cost = 7.0
 		start_year = 995
 
 		enable_equipments = {
@@ -1841,13 +1883,9 @@ technologies = {
 				load_oob = "unlock_super_heavy_robot"
 			}
 			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
-			custom_effect_tooltip = security_robot_tech
+			custom_effect_tooltip = RT_COLOSSAL_CONSTRUCTS_TT
 		}
 
-		path = {
-			leads_to_tech = robot_behemoth_robot_tech
-			research_cost_coeff = 1
-		}
 
 		folder = {
 			name = fallout_robotics_folder
@@ -1867,17 +1905,34 @@ technologies = {
 	}
 
 	robot_behemoth_robot_tech = {
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = rt_unique_lancer_rogue_tt
+				has_country_flag = rt_unique_lancer_rogue
+			}
+		}
 
 		enable_equipments = {
 			super_heavy_robot_equipment_2
 		}
 
-		dependencies = {
-			robotics_tech_level_scientific = 1
-		}
 
 		research_cost = 2.0
 		start_year = 1000
+		enable_subunits = { super_heavy_robot }
+		on_research_complete_limit = {
+			NOT = {
+				has_template_containing_unit = super_heavy_robot
+			}
+		}
+		on_research_complete = {
+			hidden_effect = {
+				load_oob = "unlock_super_heavy_robot"
+			}
+			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
+			custom_effect_tooltip = RT_COLOSSAL_CONSTRUCTS_TT
+		}
+
 		folder = {
 			name = fallout_robotics_folder
 			position = { x = @Row_cnc y = @Col_11 }
