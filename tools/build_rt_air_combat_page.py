@@ -42,6 +42,8 @@ def art() -> None:
         background = ImageEnhance.Color(background).enhance(0.55)
         background = Image.blend(background, Image.new("RGB", background.size, "#17313c"), 0.60)
         dds(background, "rt_air_combat_page_bg")
+        subprocess.run(["pwsh", "-File", ROOT / "tools/fade_research_art.ps1",
+                        OUT / "rt_air_combat_page_bg.dds"], check=True)
         # A Piltovan airship at card scale, retained as the technology's icon.
         icon = ImageOps.fit(rgb, (64, 64), method=Image.Resampling.LANCZOS, centering=(0.61, 0.45))
         dds(icon, "rt_airship_design")

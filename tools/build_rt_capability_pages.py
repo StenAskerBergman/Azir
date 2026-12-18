@@ -164,6 +164,8 @@ def art_and_localization() -> None:
         page.save(png)
         wallpaper = OUT / f"{key}_page_bg.dds"
         subprocess.run(["magick", str(png), "-define", "dds:compression=dxt5", str(wallpaper)], check=True)
+        if key != "rt_robotics":  # The stand-alone robotics folder is disabled.
+            subprocess.run(["pwsh", "-File", ROOT / "tools/fade_research_art.ps1", wallpaper], check=True)
         with Image.open(ROOT / f"gfx/interface/doctrines/icons/{icon_id}.dds") as icon:
             save_tab(icon, OUT / f"{key}_tab.dds")
         gfx += [

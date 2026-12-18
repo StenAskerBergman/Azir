@@ -137,6 +137,8 @@ def build() -> None:
         fit_panel(source, panel, crop_left, brightness, size)
         dds(panel, OUT / f"{name}.dds")
 
+    subprocess.run(["pwsh", "-File", ROOT / "tools/fade_research_art.ps1",
+                    *(OUT / f"{name}.dds" for name in panels)], check=True)
     build_accents()
 
     print(f"Prepared {len(panels)} Infantry backgrounds and {len(ACCENTS)} tier accents")

@@ -26,6 +26,7 @@ $scenes = @(
     'doctrine_air_pa 461 1412 01PZ009 Amateur Aeronaut'
     'doctrine_air_ed 461 1412 01IO021 Windfarer Hatchling'
 )
+$wallpapers = @()
 foreach ($scene in $scenes) {
     $key, $w, $h, $id, $title = $scene -split ' ', 5
     $source = Join-Path $Archive "$id - $title - 2560x1280.jpg"
@@ -36,10 +37,12 @@ foreach ($scene in $scenes) {
     $export = @('-define','dds:mipmaps=0','-define','dds:compression=dxt5')
     $argsArt = @($source,'-resize',"$size^",'-gravity','center','-extent',$size,
         '-modulate',"$brightness,68,100",'-fill','#0b151e','-colorize','16%')
-    if (!$panel) {
-        # Soft edges keep the transition to the scrolled page unobtrusive.
+    if ($key -in 'industry','vehicles') {
+        # These two legacy pictures are no longer bound to the campaign GUI.
         $argsArt += @('(','-size',$size,'xc:white','-shave','36x36','-bordercolor','black',
             '-border','36x36','-blur','0x42','-evaluate','multiply','0.53',')','-compose','CopyOpacity','-composite')
+    } else {
+        $wallpapers += Join-Path $out "rt_scene_$key.dds"
     }
     magick @argsArt @export (Join-Path $out "rt_scene_$key.dds")
     if ($LASTEXITCODE) { throw "Failed to export $key" }
@@ -47,5 +50,7 @@ foreach ($scene in $scenes) {
         # The GUI places this smaller backing sprite under the first air panel.
         magick @argsArt -gravity northwest -crop '360x660+0+0' +repage @export (Join-Path $out 'rt_scene_strategic_destruction.dds')
         if ($LASTEXITCODE) { throw 'Failed to export air backing' }
+        $wallpapers += Join-Path $out 'rt_scene_strategic_destruction.dds'
     }
 }
+& "$PSScriptRoot/fade_research_art.ps1" -Textures $wallpapers
