@@ -1,0 +1,664 @@
+# Only the Irelia route can open the network. The five seats remain sovereign.
+nvf_open = {
+	ION = {
+		has_country_flag = ION_navori_province
+		has_completed_focus = ION_nv_united_defense
+		ION_reg_seated = yes
+	}
+}
+nvf_ready = {
+	ION_reg_seated = yes
+	NOT = { has_war_with = ION }
+	nvf_open = yes
+}
+# Invader scope. Never export an Ionian civil conflict or an offensive campaign.
+
+nvf_attacked = {
+	has_defensive_war = yes
+	any_enemy_country = { nvf_invading_PREV = yes }
+}
+# Decision ROOT is the defender, FROM the specific attacking government.
+nvf_request_valid = {
+	nvf_ready = yes
+	has_defensive_war = yes
+	FROM = {
+		nvf_invading_ROOT = yes
+		NOR = {
+			has_country_flag = nvf_called@ROOT
+			has_country_flag = nvf_recent@ROOT
+		}
+	}
+	any_other_country = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }
+	}
+}
+# Direct event recipient. Every effect checks again when the human clicks.
+
+# Signed supplies are already moving. Shon-Xan can separately volunteer guides.
+
+
+
+
+# Concrete call variants: same authored bodies with fixed arguments.
+nvf_invading_PREV = {
+	exists = yes
+	has_capitulated = no
+	has_civil_war = no
+	NOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }
+	has_country_flag = nvf_target@PREV
+	has_offensive_war_with = PREV
+}
+nvf_invading_ROOT = {
+	exists = yes
+	has_capitulated = no
+	has_civil_war = no
+	NOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }
+	has_country_flag = nvf_target@ROOT
+	has_offensive_war_with = ROOT
+}
+nvf_answer_valid_ION = {
+	nvf_ready = yes
+	NOT = { tag = ION }
+	ION = { nvf_ready = yes has_defensive_war = yes NOT = { has_war_with = ROOT } }
+	event_target:nvf_enemy = {
+		nvf_invading_ION = yes
+		has_country_flag = nvf_called@ION
+		has_country_flag = nvf_window_ION
+		NOR = {
+			has_country_flag = nvf_answer_ION@ROOT
+			is_in_faction_with = ROOT
+			has_war_together_with = ROOT
+		}
+	}
+}
+nvf_can_aid_ION = {
+	nvf_answer_valid_ION = yes
+	NOT = { has_country_flag = nvf_recalled }
+	OR = {
+		ION = { NOT = { tag = ION } }
+		NOR = {
+			AND = { tag = BHL ION = { has_country_flag = nv_signed_BHL } }
+			AND = { tag = HJO ION = { has_country_flag = nv_signed_HJO } }
+			AND = { tag = ZHY ION = { has_country_flag = nv_signed_ZHY } }
+		}
+	}
+}
+nvf_can_fight_ION = {
+	nvf_answer_valid_ION = yes
+	event_target:nvf_enemy = {
+		NOR = {
+			has_war_with = ROOT
+			has_truce_with = ROOT
+			has_non_aggression_pact_with = ROOT
+			has_guaranteed = ROOT
+			is_guaranteed_by = ROOT
+			is_subject_of = ROOT
+		}
+	}
+	OR = { is_in_faction = no ION = { is_in_faction = no } is_in_faction_with = ION }
+	NOT = { any_enemy_country = { is_in_faction_with = ION } }
+	ION = { NOT = { any_enemy_country = { is_in_faction_with = ROOT } } }
+}
+nvf_answer_valid_BHL = {
+	nvf_ready = yes
+	NOT = { tag = BHL }
+	BHL = { nvf_ready = yes has_defensive_war = yes NOT = { has_war_with = ROOT } }
+	event_target:nvf_enemy = {
+		nvf_invading_BHL = yes
+		has_country_flag = nvf_called@BHL
+		has_country_flag = nvf_window_BHL
+		NOR = {
+			has_country_flag = nvf_answer_BHL@ROOT
+			is_in_faction_with = ROOT
+			has_war_together_with = ROOT
+		}
+	}
+}
+nvf_can_aid_BHL = {
+	nvf_answer_valid_BHL = yes
+	NOT = { has_country_flag = nvf_recalled }
+	OR = {
+		BHL = { NOT = { tag = ION } }
+		NOR = {
+			AND = { tag = BHL ION = { has_country_flag = nv_signed_BHL } }
+			AND = { tag = HJO ION = { has_country_flag = nv_signed_HJO } }
+			AND = { tag = ZHY ION = { has_country_flag = nv_signed_ZHY } }
+		}
+	}
+}
+nvf_can_fight_BHL = {
+	nvf_answer_valid_BHL = yes
+	event_target:nvf_enemy = {
+		NOR = {
+			has_war_with = ROOT
+			has_truce_with = ROOT
+			has_non_aggression_pact_with = ROOT
+			has_guaranteed = ROOT
+			is_guaranteed_by = ROOT
+			is_subject_of = ROOT
+		}
+	}
+	OR = { is_in_faction = no BHL = { is_in_faction = no } is_in_faction_with = BHL }
+	NOT = { any_enemy_country = { is_in_faction_with = BHL } }
+	BHL = { NOT = { any_enemy_country = { is_in_faction_with = ROOT } } }
+}
+nvf_answer_valid_SXN = {
+	nvf_ready = yes
+	NOT = { tag = SXN }
+	SXN = { nvf_ready = yes has_defensive_war = yes NOT = { has_war_with = ROOT } }
+	event_target:nvf_enemy = {
+		nvf_invading_SXN = yes
+		has_country_flag = nvf_called@SXN
+		has_country_flag = nvf_window_SXN
+		NOR = {
+			has_country_flag = nvf_answer_SXN@ROOT
+			is_in_faction_with = ROOT
+			has_war_together_with = ROOT
+		}
+	}
+}
+nvf_can_aid_SXN = {
+	nvf_answer_valid_SXN = yes
+	NOT = { has_country_flag = nvf_recalled }
+	OR = {
+		SXN = { NOT = { tag = ION } }
+		NOR = {
+			AND = { tag = BHL ION = { has_country_flag = nv_signed_BHL } }
+			AND = { tag = HJO ION = { has_country_flag = nv_signed_HJO } }
+			AND = { tag = ZHY ION = { has_country_flag = nv_signed_ZHY } }
+		}
+	}
+}
+nvf_can_fight_SXN = {
+	nvf_answer_valid_SXN = yes
+	event_target:nvf_enemy = {
+		NOR = {
+			has_war_with = ROOT
+			has_truce_with = ROOT
+			has_non_aggression_pact_with = ROOT
+			has_guaranteed = ROOT
+			is_guaranteed_by = ROOT
+			is_subject_of = ROOT
+		}
+	}
+	OR = { is_in_faction = no SXN = { is_in_faction = no } is_in_faction_with = SXN }
+	NOT = { any_enemy_country = { is_in_faction_with = SXN } }
+	SXN = { NOT = { any_enemy_country = { is_in_faction_with = ROOT } } }
+}
+nvf_answer_valid_HJO = {
+	nvf_ready = yes
+	NOT = { tag = HJO }
+	HJO = { nvf_ready = yes has_defensive_war = yes NOT = { has_war_with = ROOT } }
+	event_target:nvf_enemy = {
+		nvf_invading_HJO = yes
+		has_country_flag = nvf_called@HJO
+		has_country_flag = nvf_window_HJO
+		NOR = {
+			has_country_flag = nvf_answer_HJO@ROOT
+			is_in_faction_with = ROOT
+			has_war_together_with = ROOT
+		}
+	}
+}
+nvf_can_aid_HJO = {
+	nvf_answer_valid_HJO = yes
+	NOT = { has_country_flag = nvf_recalled }
+	OR = {
+		HJO = { NOT = { tag = ION } }
+		NOR = {
+			AND = { tag = BHL ION = { has_country_flag = nv_signed_BHL } }
+			AND = { tag = HJO ION = { has_country_flag = nv_signed_HJO } }
+			AND = { tag = ZHY ION = { has_country_flag = nv_signed_ZHY } }
+		}
+	}
+}
+nvf_can_fight_HJO = {
+	nvf_answer_valid_HJO = yes
+	event_target:nvf_enemy = {
+		NOR = {
+			has_war_with = ROOT
+			has_truce_with = ROOT
+			has_non_aggression_pact_with = ROOT
+			has_guaranteed = ROOT
+			is_guaranteed_by = ROOT
+			is_subject_of = ROOT
+		}
+	}
+	OR = { is_in_faction = no HJO = { is_in_faction = no } is_in_faction_with = HJO }
+	NOT = { any_enemy_country = { is_in_faction_with = HJO } }
+	HJO = { NOT = { any_enemy_country = { is_in_faction_with = ROOT } } }
+}
+nvf_answer_valid_ZHY = {
+	nvf_ready = yes
+	NOT = { tag = ZHY }
+	ZHY = { nvf_ready = yes has_defensive_war = yes NOT = { has_war_with = ROOT } }
+	event_target:nvf_enemy = {
+		nvf_invading_ZHY = yes
+		has_country_flag = nvf_called@ZHY
+		has_country_flag = nvf_window_ZHY
+		NOR = {
+			has_country_flag = nvf_answer_ZHY@ROOT
+			is_in_faction_with = ROOT
+			has_war_together_with = ROOT
+		}
+	}
+}
+nvf_can_aid_ZHY = {
+	nvf_answer_valid_ZHY = yes
+	NOT = { has_country_flag = nvf_recalled }
+	OR = {
+		ZHY = { NOT = { tag = ION } }
+		NOR = {
+			AND = { tag = BHL ION = { has_country_flag = nv_signed_BHL } }
+			AND = { tag = HJO ION = { has_country_flag = nv_signed_HJO } }
+			AND = { tag = ZHY ION = { has_country_flag = nv_signed_ZHY } }
+		}
+	}
+}
+nvf_can_fight_ZHY = {
+	nvf_answer_valid_ZHY = yes
+	event_target:nvf_enemy = {
+		NOR = {
+			has_war_with = ROOT
+			has_truce_with = ROOT
+			has_non_aggression_pact_with = ROOT
+			has_guaranteed = ROOT
+			is_guaranteed_by = ROOT
+			is_subject_of = ROOT
+		}
+	}
+	OR = { is_in_faction = no ZHY = { is_in_faction = no } is_in_faction_with = ZHY }
+	NOT = { any_enemy_country = { is_in_faction_with = ZHY } }
+	ZHY = { NOT = { any_enemy_country = { is_in_faction_with = ROOT } } }
+}
+nvf_invading_ION = {
+	exists = yes
+	has_capitulated = no
+	has_civil_war = no
+	NOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }
+	has_country_flag = nvf_target@ION
+	has_offensive_war_with = ION
+}
+nvf_invading_BHL = {
+	exists = yes
+	has_capitulated = no
+	has_civil_war = no
+	NOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }
+	has_country_flag = nvf_target@BHL
+	has_offensive_war_with = BHL
+}
+nvf_invading_SXN = {
+	exists = yes
+	has_capitulated = no
+	has_civil_war = no
+	NOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }
+	has_country_flag = nvf_target@SXN
+	has_offensive_war_with = SXN
+}
+nvf_invading_HJO = {
+	exists = yes
+	has_capitulated = no
+	has_civil_war = no
+	NOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }
+	has_country_flag = nvf_target@HJO
+	has_offensive_war_with = HJO
+}
+nvf_invading_ZHY = {
+	exists = yes
+	has_capitulated = no
+	has_civil_war = no
+	NOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }
+	has_country_flag = nvf_target@ZHY
+	has_offensive_war_with = ZHY
+}
+nvf_backer_ION_ION = {
+	ION = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = ION }
+	}
+	any_enemy_country = {
+		nvf_invading_ION = yes
+		OR = {
+			has_country_flag = nvf_aid_ION@ION
+			AND = { ION = { tag = ION has_country_flag = nv_signed_ION } ION = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = ION has_war_together_with = ION }
+	}
+}
+nvf_backer_ION_BHL = {
+	BHL = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = ION }
+	}
+	any_enemy_country = {
+		nvf_invading_ION = yes
+		OR = {
+			has_country_flag = nvf_aid_ION@BHL
+			AND = { ION = { tag = ION has_country_flag = nv_signed_BHL } BHL = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = BHL has_war_together_with = BHL }
+	}
+}
+nvf_backer_ION_SXN = {
+	SXN = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = ION }
+	}
+	any_enemy_country = {
+		nvf_invading_ION = yes
+		OR = {
+			has_country_flag = nvf_aid_ION@SXN
+			AND = { ION = { tag = ION has_country_flag = nv_signed_SXN } SXN = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = SXN has_war_together_with = SXN }
+	}
+}
+nvf_backer_ION_HJO = {
+	HJO = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = ION }
+	}
+	any_enemy_country = {
+		nvf_invading_ION = yes
+		OR = {
+			has_country_flag = nvf_aid_ION@HJO
+			AND = { ION = { tag = ION has_country_flag = nv_signed_HJO } HJO = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = HJO has_war_together_with = HJO }
+	}
+}
+nvf_backer_ION_ZHY = {
+	ZHY = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = ION }
+	}
+	any_enemy_country = {
+		nvf_invading_ION = yes
+		OR = {
+			has_country_flag = nvf_aid_ION@ZHY
+			AND = { ION = { tag = ION has_country_flag = nv_signed_ZHY } ZHY = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = ZHY has_war_together_with = ZHY }
+	}
+}
+nvf_backer_BHL_ION = {
+	ION = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = BHL }
+	}
+	any_enemy_country = {
+		nvf_invading_BHL = yes
+		OR = {
+			has_country_flag = nvf_aid_BHL@ION
+			AND = { BHL = { tag = ION has_country_flag = nv_signed_ION } ION = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = ION has_war_together_with = ION }
+	}
+}
+nvf_backer_BHL_BHL = {
+	BHL = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = BHL }
+	}
+	any_enemy_country = {
+		nvf_invading_BHL = yes
+		OR = {
+			has_country_flag = nvf_aid_BHL@BHL
+			AND = { BHL = { tag = ION has_country_flag = nv_signed_BHL } BHL = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = BHL has_war_together_with = BHL }
+	}
+}
+nvf_backer_BHL_SXN = {
+	SXN = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = BHL }
+	}
+	any_enemy_country = {
+		nvf_invading_BHL = yes
+		OR = {
+			has_country_flag = nvf_aid_BHL@SXN
+			AND = { BHL = { tag = ION has_country_flag = nv_signed_SXN } SXN = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = SXN has_war_together_with = SXN }
+	}
+}
+nvf_backer_BHL_HJO = {
+	HJO = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = BHL }
+	}
+	any_enemy_country = {
+		nvf_invading_BHL = yes
+		OR = {
+			has_country_flag = nvf_aid_BHL@HJO
+			AND = { BHL = { tag = ION has_country_flag = nv_signed_HJO } HJO = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = HJO has_war_together_with = HJO }
+	}
+}
+nvf_backer_BHL_ZHY = {
+	ZHY = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = BHL }
+	}
+	any_enemy_country = {
+		nvf_invading_BHL = yes
+		OR = {
+			has_country_flag = nvf_aid_BHL@ZHY
+			AND = { BHL = { tag = ION has_country_flag = nv_signed_ZHY } ZHY = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = ZHY has_war_together_with = ZHY }
+	}
+}
+nvf_backer_SXN_ION = {
+	ION = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = SXN }
+	}
+	any_enemy_country = {
+		nvf_invading_SXN = yes
+		OR = {
+			has_country_flag = nvf_aid_SXN@ION
+			AND = { SXN = { tag = ION has_country_flag = nv_signed_ION } ION = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = ION has_war_together_with = ION }
+	}
+}
+nvf_backer_SXN_BHL = {
+	BHL = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = SXN }
+	}
+	any_enemy_country = {
+		nvf_invading_SXN = yes
+		OR = {
+			has_country_flag = nvf_aid_SXN@BHL
+			AND = { SXN = { tag = ION has_country_flag = nv_signed_BHL } BHL = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = BHL has_war_together_with = BHL }
+	}
+}
+nvf_backer_SXN_SXN = {
+	SXN = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = SXN }
+	}
+	any_enemy_country = {
+		nvf_invading_SXN = yes
+		OR = {
+			has_country_flag = nvf_aid_SXN@SXN
+			AND = { SXN = { tag = ION has_country_flag = nv_signed_SXN } SXN = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = SXN has_war_together_with = SXN }
+	}
+}
+nvf_backer_SXN_HJO = {
+	HJO = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = SXN }
+	}
+	any_enemy_country = {
+		nvf_invading_SXN = yes
+		OR = {
+			has_country_flag = nvf_aid_SXN@HJO
+			AND = { SXN = { tag = ION has_country_flag = nv_signed_HJO } HJO = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = HJO has_war_together_with = HJO }
+	}
+}
+nvf_backer_SXN_ZHY = {
+	ZHY = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = SXN }
+	}
+	any_enemy_country = {
+		nvf_invading_SXN = yes
+		OR = {
+			has_country_flag = nvf_aid_SXN@ZHY
+			AND = { SXN = { tag = ION has_country_flag = nv_signed_ZHY } ZHY = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = ZHY has_war_together_with = ZHY }
+	}
+}
+nvf_backer_HJO_ION = {
+	ION = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = HJO }
+	}
+	any_enemy_country = {
+		nvf_invading_HJO = yes
+		OR = {
+			has_country_flag = nvf_aid_HJO@ION
+			AND = { HJO = { tag = ION has_country_flag = nv_signed_ION } ION = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = ION has_war_together_with = ION }
+	}
+}
+nvf_backer_HJO_BHL = {
+	BHL = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = HJO }
+	}
+	any_enemy_country = {
+		nvf_invading_HJO = yes
+		OR = {
+			has_country_flag = nvf_aid_HJO@BHL
+			AND = { HJO = { tag = ION has_country_flag = nv_signed_BHL } BHL = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = BHL has_war_together_with = BHL }
+	}
+}
+nvf_backer_HJO_SXN = {
+	SXN = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = HJO }
+	}
+	any_enemy_country = {
+		nvf_invading_HJO = yes
+		OR = {
+			has_country_flag = nvf_aid_HJO@SXN
+			AND = { HJO = { tag = ION has_country_flag = nv_signed_SXN } SXN = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = SXN has_war_together_with = SXN }
+	}
+}
+nvf_backer_HJO_HJO = {
+	HJO = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = HJO }
+	}
+	any_enemy_country = {
+		nvf_invading_HJO = yes
+		OR = {
+			has_country_flag = nvf_aid_HJO@HJO
+			AND = { HJO = { tag = ION has_country_flag = nv_signed_HJO } HJO = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = HJO has_war_together_with = HJO }
+	}
+}
+nvf_backer_HJO_ZHY = {
+	ZHY = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = HJO }
+	}
+	any_enemy_country = {
+		nvf_invading_HJO = yes
+		OR = {
+			has_country_flag = nvf_aid_HJO@ZHY
+			AND = { HJO = { tag = ION has_country_flag = nv_signed_ZHY } ZHY = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = ZHY has_war_together_with = ZHY }
+	}
+}
+nvf_backer_ZHY_ION = {
+	ION = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = ZHY }
+	}
+	any_enemy_country = {
+		nvf_invading_ZHY = yes
+		OR = {
+			has_country_flag = nvf_aid_ZHY@ION
+			AND = { ZHY = { tag = ION has_country_flag = nv_signed_ION } ION = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = ION has_war_together_with = ION }
+	}
+}
+nvf_backer_ZHY_BHL = {
+	BHL = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = ZHY }
+	}
+	any_enemy_country = {
+		nvf_invading_ZHY = yes
+		OR = {
+			has_country_flag = nvf_aid_ZHY@BHL
+			AND = { ZHY = { tag = ION has_country_flag = nv_signed_BHL } BHL = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = BHL has_war_together_with = BHL }
+	}
+}
+nvf_backer_ZHY_SXN = {
+	SXN = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = ZHY }
+	}
+	any_enemy_country = {
+		nvf_invading_ZHY = yes
+		OR = {
+			has_country_flag = nvf_aid_ZHY@SXN
+			AND = { ZHY = { tag = ION has_country_flag = nv_signed_SXN } SXN = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = SXN has_war_together_with = SXN }
+	}
+}
+nvf_backer_ZHY_HJO = {
+	HJO = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = ZHY }
+	}
+	any_enemy_country = {
+		nvf_invading_ZHY = yes
+		OR = {
+			has_country_flag = nvf_aid_ZHY@HJO
+			AND = { ZHY = { tag = ION has_country_flag = nv_signed_HJO } HJO = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = HJO has_war_together_with = HJO }
+	}
+}
+nvf_backer_ZHY_ZHY = {
+	ZHY = {
+		ION_reg_seated = yes
+		NOR = { has_war_with = ION has_war_with = ZHY }
+	}
+	any_enemy_country = {
+		nvf_invading_ZHY = yes
+		OR = {
+			has_country_flag = nvf_aid_ZHY@ZHY
+			AND = { ZHY = { tag = ION has_country_flag = nv_signed_ZHY } ZHY = { NOT = { tag = SXN } } }
+		}
+		NOR = { is_in_faction_with = ZHY has_war_together_with = ZHY }
+	}
+}

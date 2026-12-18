@@ -1,0 +1,68 @@
+on_actions = {
+	# ROOT declares. FROM is the actual target, unlike on_war_relation_added.
+	# Record this even before United Defense so a war already in progress counts.
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = {
+					FROM = { ION_pj_is_province = yes }
+					NOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }
+				}
+				set_country_flag = nvf_target@FROM
+				add_to_array = { FROM.nvf_invaders = ROOT }
+				FROM = { set_country_flag = nvf_tracking }
+			}
+		}
+	}
+	on_daily_ION = {
+		effect = {
+			if = { limit = { has_idea = nv_reserve nvf_attacked = no NOT = { has_country_flag = ION_national_emergency } } remove_ideas = nv_reserve }
+			if = {
+				limit = { OR = { nvf_open = yes has_country_flag = nvf_tracking } }
+				nvf_review_ION = yes
+				if = { limit = { OR = { nvf_open = yes has_war = yes } } set_country_flag = nvf_tracking }
+				else = { clr_country_flag = nvf_tracking }
+			}
+		}
+	}
+	on_daily_BHL = {
+		effect = {
+			if = {
+				limit = { OR = { nvf_open = yes has_country_flag = nvf_tracking } }
+				nvf_review_BHL = yes
+				if = { limit = { OR = { nvf_open = yes has_war = yes } } set_country_flag = nvf_tracking }
+				else = { clr_country_flag = nvf_tracking }
+			}
+		}
+	}
+	on_daily_SXN = {
+		effect = {
+			if = {
+				limit = { OR = { nvf_open = yes has_country_flag = nvf_tracking } }
+				nvf_review_SXN = yes
+				if = { limit = { OR = { nvf_open = yes has_war = yes } } set_country_flag = nvf_tracking }
+				else = { clr_country_flag = nvf_tracking }
+			}
+		}
+	}
+	on_daily_HJO = {
+		effect = {
+			if = {
+				limit = { OR = { nvf_open = yes has_country_flag = nvf_tracking } }
+				nvf_review_HJO = yes
+				if = { limit = { OR = { nvf_open = yes has_war = yes } } set_country_flag = nvf_tracking }
+				else = { clr_country_flag = nvf_tracking }
+			}
+		}
+	}
+	on_daily_ZHY = {
+		effect = {
+			if = {
+				limit = { OR = { nvf_open = yes has_country_flag = nvf_tracking } }
+				nvf_review_ZHY = yes
+				if = { limit = { OR = { nvf_open = yes has_war = yes } } set_country_flag = nvf_tracking }
+				else = { clr_country_flag = nvf_tracking }
+			}
+		}
+	}
+}

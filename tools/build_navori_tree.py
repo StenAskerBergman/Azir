@@ -5,7 +5,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 focus_dir = root / "common/national_focus"
-countries = {"ION": ("Navori", 128), "BHL": ("Bahrl", 82), "SXN": ("Shon-Xan", 91),
+countries = {"ION": ("Navori", 162), "BHL": ("Bahrl", 82), "SXN": ("Shon-Xan", 91),
              "HJO": ("Houhjo", 84), "ZHY": ("Zhyun", 91)}
 names = {}
 for tag in countries:
@@ -22,6 +22,8 @@ def build(tag, title, expected):
     pattern = r"(?m)^[ \t]*(?:shared_|joint_)?focus = \{\s*id = (\w+)"
     for match in re.finditer(pattern, source):
         key = match[1]
+        if key.startswith("ION_legacy_"):
+            continue
         if tag != "ION" and key.startswith("ION_") and not key.startswith(("ION_reg_", "ION_pj_", "ION_provinces_joint_")):
             continue
         depth = 1
@@ -34,8 +36,10 @@ def build(tag, title, expected):
         groups = re.findall(r"prerequisite\s*=\s*\{([^}]+)", block)
         exclusions = re.findall(r"mutually_exclusive\s*=\s*\{([^}]+)", block)
         assert key not in nodes
+        offset = re.search(r"offset = \{ x = (-?\d+) y = (-?\d+) trigger = \{ (?:tag = ION|has_country_flag = ION_navori_province) ", block)
+        dx, dy = map(int, offset.groups()) if tag == "ION" and offset else (0, 0)
         nodes[key] = dict(name=names[key], desc=names[key+"_desc"], days=int(fields["cost"])*7,
-                          parent=fields.get("relative_position_id"), x=int(fields["x"])+(26 if tag == "ION" and "offset = { x = 26" in block else 0), y=int(fields["y"]),
+                          parent=fields.get("relative_position_id"), x=int(fields["x"])+dx, y=int(fields["y"])+dy,
                           needs=[re.findall(r"focus = (\w+)", g) for g in groups],
                           excludes=re.findall(r"focus = (\w+)", " ".join(exclusions)), script=block.strip())
 
@@ -112,8 +116,9 @@ $('#minus').onclick=()=>view(zoom/1.3,selected);$('#plus').onclick=()=>view(zoom
 $('#find').oninput=e=>{let q=e.target.value.toLowerCase(),hits=keys.filter(k=>(k+' '+data[k].name).toLowerCase().includes(q));keys.forEach(k=>btn[k].classList.toggle('fade',!hits.includes(k)));if(q&&hits.length){select(hits[0]);view(.9,selected)}};
 $('#opening').click()
 </script></html>"""
-for tag, (title, count) in countries.items():
-    nodes, opening = build(tag, title, count)
-    output = page.replace("Navori · 990", title+" · 990").replace("ION_navori_river_assembly", opening)
-    (root / f"documentation/{title} Focus Tree.html").write_text(
-        output.replace("DATA_HERE", json.dumps(nodes).replace("</", "<\\/")), encoding="utf-8")
+if __name__ == "__main__":
+    for tag, (title, count) in countries.items():
+        nodes, opening = build(tag, title, count)
+        output = page.replace("Navori · 990", title+" · 990").replace("ION_navori_river_assembly", opening)
+        (root / f"documentation/{title} Focus Tree.html").write_text(
+            output.replace("DATA_HERE", json.dumps(nodes).replace("</", "<\\/")), encoding="utf-8")

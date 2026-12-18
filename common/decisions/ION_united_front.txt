@@ -1,0 +1,42 @@
+nvf_front = {
+	nvf_prepare = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { has_war = no NOT = { has_country_flag = nvf_drilled } }
+		available = { ION_reg_seated = yes }
+		complete_effect = { set_country_flag = nvf_drilled }
+		fire_only_once = no
+		ai_will_do = { factor = 2 modifier = { factor = 3 ION_bell_threat = yes } }
+	}
+	nvf_home = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = { NOT = { tag = ION } nvf_open = yes }
+		available = { nvf_ready = yes nvf_attacked = yes NOT = { has_idea = nv_reserve } }
+		complete_effect = { add_timed_idea = { idea = nv_reserve days = 90 } }
+		days_re_enable = 90
+		ai_will_do = { factor = 4 }
+	}
+	nvf_call_for_help = {
+		icon = generic_political_discourse
+		target_array = enemies
+		target_root_trigger = { nvf_ready = yes has_defensive_war = yes }
+		target_trigger = { FROM = { nvf_invading_ROOT = yes } }
+		visible = { FROM = { NOT = { has_country_flag = nvf_called@ROOT } } }
+		available = { nvf_request_valid = yes }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { tag = ZHY } } custom_effect_tooltip = nvf_relief_cost_tt }
+			if = {
+				limit = { nvf_request_valid = yes }
+				if = { limit = { tag = ION } nvf_call_ION_1 = yes }
+				if = { limit = { tag = BHL } nvf_call_BHL_2 = yes }
+				if = { limit = { tag = SXN } nvf_call_SXN_3 = yes }
+				if = { limit = { tag = HJO } nvf_call_HJO_4 = yes }
+				if = { limit = { tag = ZHY } nvf_call_ZHY_5 = yes }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+}

@@ -120,8 +120,7 @@ ION_orders_groves_chapter = {
 		}
 		available = {
 			ION_campaign_council_seated = yes
-			ION_orders_groves_hills_site = yes
-			has_country_flag = ION_orders_groves_hills_agreed
+			OR = { has_country_flag = ION_navori_province AND = { ION_orders_groves_hills_site = yes has_country_flag = ION_orders_groves_hills_agreed } }
 			ION_orders_groves_retreat_site = yes
 		}
 		complete_effect = {
@@ -150,6 +149,7 @@ ION_orders_groves_chapter = {
 			set_country_flag = ION_orders_groves_hills_disputed
 			if = {
 				limit = {
+					NOT = { has_country_flag = ION_navori_province }
 					has_country_flag = ION_orders_groves_retreat_agreed
 				}
 				clr_country_flag = ION_orders_groves_retreat_agreed

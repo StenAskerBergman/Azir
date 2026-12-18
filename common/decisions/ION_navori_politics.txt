@@ -1,0 +1,325 @@
+nv_politics = {
+	nv_renew = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = { has_country_flag = nv_appeal_due }
+		available = { always = yes }
+		days_re_enable = 30
+		complete_effect = {
+			clr_country_flag = nv_appeal_due
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_appeal = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { has_completed_focus = ION_nv_darha_intervenes }
+		available = { NOT = { has_country_flag = nv_appeal_due } NOT = { has_idea = nv_relief } }
+		days_re_enable = 120
+		complete_effect = {
+			add_timed_idea = { idea = nv_relief days = 120 } set_country_flag = nv_appeal_due
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_watch = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = { has_completed_focus = ION_prepare_defensive_callups }
+		available = { OR = { nvf_attacked = yes has_country_flag = ION_national_emergency } }
+		days_re_enable = 150
+		complete_effect = {
+			add_timed_idea = { idea = nv_reserve days = 90 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_tradeBHL = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { has_completed_focus = ION_nv_free_provinces }
+		available = { nv_partner_BHL = yes NOT = { has_country_flag = nv_waiting_tradeBHL } NOT = { has_country_flag = nv_tradeBHL } }
+		days_re_enable = 120
+		complete_effect = {
+			set_country_flag = { flag = nv_waiting_tradeBHL days = 30 } BHL = { country_event = { id = nvpolitics.11 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_forceBHL = {
+		icon = generic_political_discourse
+		cost = 60
+		visible = { has_completed_focus = ION_nv_forced_reunification }
+		available = { nv_partner_BHL = yes NOT = { has_country_flag = nv_waiting_forceBHL } is_subject = no BHL = { NOT = { is_in_faction_with = ION } has_war = no } NOT = { has_country_flag = nv_ultimatum } NOT = { has_country_flag = nv_refused_BHL } NOT = { has_wargoal_against = BHL } }
+		days_re_enable = 180
+		complete_effect = {
+			set_country_flag = { flag = nv_ultimatum days = 30 } set_country_flag = { flag = nv_waiting_forceBHL days = 30 } BHL = { country_event = { id = nvpolitics.21 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+	nv_aidBHL = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = { has_country_flag = nv_tradeBHL }
+		available = { nv_partner_BHL = yes NOT = { has_country_flag = nv_waiting_aidBHL } has_war = yes }
+		days_re_enable = 120
+		complete_effect = {
+			set_country_flag = { flag = nv_waiting_aidBHL days = 30 } BHL = { country_event = { id = nvpolitics.31 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_tradeSXN = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { has_completed_focus = ION_nv_free_provinces }
+		available = { nv_partner_SXN = yes NOT = { has_country_flag = nv_waiting_tradeSXN } NOT = { has_country_flag = nv_tradeSXN } }
+		days_re_enable = 120
+		complete_effect = {
+			set_country_flag = { flag = nv_waiting_tradeSXN days = 30 } SXN = { country_event = { id = nvpolitics.12 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_forceSXN = {
+		icon = generic_political_discourse
+		cost = 60
+		visible = { has_completed_focus = ION_nv_forced_reunification }
+		available = { nv_partner_SXN = yes NOT = { has_country_flag = nv_waiting_forceSXN } is_subject = no SXN = { NOT = { is_in_faction_with = ION } has_war = no } NOT = { has_country_flag = nv_ultimatum } NOT = { has_country_flag = nv_refused_SXN } NOT = { has_wargoal_against = SXN } }
+		days_re_enable = 180
+		complete_effect = {
+			set_country_flag = { flag = nv_ultimatum days = 30 } set_country_flag = { flag = nv_waiting_forceSXN days = 30 } SXN = { country_event = { id = nvpolitics.22 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+	nv_aidSXN = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = { has_country_flag = nv_tradeSXN }
+		available = { nv_partner_SXN = yes NOT = { has_country_flag = nv_waiting_aidSXN } has_war = yes }
+		days_re_enable = 120
+		complete_effect = {
+			set_country_flag = { flag = nv_waiting_aidSXN days = 30 } SXN = { country_event = { id = nvpolitics.32 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_tradeHJO = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { has_completed_focus = ION_nv_free_provinces }
+		available = { nv_partner_HJO = yes NOT = { has_country_flag = nv_waiting_tradeHJO } NOT = { has_country_flag = nv_tradeHJO } }
+		days_re_enable = 120
+		complete_effect = {
+			set_country_flag = { flag = nv_waiting_tradeHJO days = 30 } HJO = { country_event = { id = nvpolitics.13 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_forceHJO = {
+		icon = generic_political_discourse
+		cost = 60
+		visible = { has_completed_focus = ION_nv_forced_reunification }
+		available = { nv_partner_HJO = yes NOT = { has_country_flag = nv_waiting_forceHJO } is_subject = no HJO = { NOT = { is_in_faction_with = ION } has_war = no } NOT = { has_country_flag = nv_ultimatum } NOT = { has_country_flag = nv_refused_HJO } NOT = { has_wargoal_against = HJO } }
+		days_re_enable = 180
+		complete_effect = {
+			set_country_flag = { flag = nv_ultimatum days = 30 } set_country_flag = { flag = nv_waiting_forceHJO days = 30 } HJO = { country_event = { id = nvpolitics.23 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+	nv_aidHJO = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = { has_country_flag = nv_tradeHJO }
+		available = { nv_partner_HJO = yes NOT = { has_country_flag = nv_waiting_aidHJO } has_war = yes }
+		days_re_enable = 120
+		complete_effect = {
+			set_country_flag = { flag = nv_waiting_aidHJO days = 30 } HJO = { country_event = { id = nvpolitics.33 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_tradeZHY = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { has_completed_focus = ION_nv_free_provinces }
+		available = { nv_partner_ZHY = yes NOT = { has_country_flag = nv_waiting_tradeZHY } NOT = { has_country_flag = nv_tradeZHY } }
+		days_re_enable = 120
+		complete_effect = {
+			set_country_flag = { flag = nv_waiting_tradeZHY days = 30 } ZHY = { country_event = { id = nvpolitics.14 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_forceZHY = {
+		icon = generic_political_discourse
+		cost = 60
+		visible = { has_completed_focus = ION_nv_forced_reunification }
+		available = { nv_partner_ZHY = yes NOT = { has_country_flag = nv_waiting_forceZHY } is_subject = no ZHY = { NOT = { is_in_faction_with = ION } has_war = no } NOT = { has_country_flag = nv_ultimatum } NOT = { has_country_flag = nv_refused_ZHY } NOT = { has_wargoal_against = ZHY } }
+		days_re_enable = 180
+		complete_effect = {
+			set_country_flag = { flag = nv_ultimatum days = 30 } set_country_flag = { flag = nv_waiting_forceZHY days = 30 } ZHY = { country_event = { id = nvpolitics.24 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+	nv_aidZHY = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = { has_country_flag = nv_tradeZHY }
+		available = { nv_partner_ZHY = yes NOT = { has_country_flag = nv_waiting_aidZHY } has_war = yes }
+		days_re_enable = 120
+		complete_effect = {
+			set_country_flag = { flag = nv_waiting_aidZHY days = 30 } ZHY = { country_event = { id = nvpolitics.34 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_recall = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			tag = HJO
+			OR = {
+				ION = { has_country_flag = nv_signed_HJO }
+				any_other_country = { ION_pj_is_province = yes has_idea = nv_boats }
+			}
+		}
+		available = { always = yes }
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = nvf_recalled
+			ION = { clr_country_flag = nv_signed_HJO }
+			every_other_country = {
+				limit = { ION_pj_is_province = yes has_idea = nv_boats }
+				remove_ideas = nv_boats
+				country_event = { id = nvpolitics.150 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	nv_override = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { has_completed_focus = ION_nv_village_keepers }
+		available = { ION_orders_groves_kinkou_site = yes NOT = { has_country_flag = nv_closed } NOT = { has_country_flag = nv_rupture } has_war = yes }
+		days_re_enable = 120
+		complete_effect = {
+			add_timed_idea = { idea = nv_camp days = 60 } set_country_flag = nv_closed country_event = { id = nvpolitics.151 } nv_update = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+	nv_inspect_again = {
+		icon = generic_political_discourse
+		cost = 35
+		visible = { OR = { has_country_flag = nv_closed has_country_flag = nv_rupture } }
+		available = { ION_orders_groves_kinkou_site = yes NOT = { has_country_flag = ION_orders_groves_hills_disputed } }
+		days_re_enable = 30
+		complete_effect = {
+			87 = { add_dynamic_modifier = { modifier = nv_repairs days = 90 } } set_country_flag = { flag = nv_pause days = 60 } clr_country_flag = nv_closed clr_country_flag = nv_rupture remove_ideas = nv_camp nv_update = yes
+		}
+		ai_will_do = { factor = 8 }
+	}
+	nv_reopen = {
+		icon = generic_political_discourse
+		cost = 35
+		visible = { has_country_flag = nv_exposed }
+		available = { ION_orders_groves_shadow_site = yes NOT = { has_country_flag = nv_pause } }
+		days_re_enable = 30
+		complete_effect = {
+			clr_country_flag = nv_exposed
+		}
+		ai_will_do = { factor = 8 }
+	}
+	nv_contact_NOX = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { has_completed_focus = ION_nv_agents_abroad NOX = { exists = yes NOT = { is_in_faction_with = ION } } }
+		available = { ION_orders_groves_shadow_site = yes NOT = { has_country_flag = ION_orders_groves_shadow_withdrawn } NOT = { has_country_flag = nv_exposed } NOT = { has_country_flag = nv_pause } NOT = { has_country_flag = nv_contact_NOX } }
+		days_re_enable = 30
+		complete_effect = {
+			random_list = { 75 = { set_country_flag = nv_contact_NOX add_intel = { target = NOX army_intel = 15 navy_intel = 15 } } 25 = { country_event = { id = nvpolitics.152 } } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_s2NOX = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { has_completed_focus = ION_nv_forbidden_arts NOX = { exists = yes NOT = { is_in_faction_with = ION } } }
+		available = { ION_orders_groves_shadow_site = yes NOT = { has_country_flag = ION_orders_groves_shadow_withdrawn } NOT = { has_country_flag = nv_exposed } NOT = { has_country_flag = nv_pause } NOT = { has_country_flag = nv_mission } }
+		days_re_enable = 90
+		complete_effect = {
+			set_country_flag = { flag = nv_mission days = 30 } random_list = { 60 = { add_intel = { target = NOX army_intel = 15 navy_intel = 15 } } 20 = { country_event = { id = nvpolitics.152 } } 20 = { clr_country_flag = nv_contact_NOX NOX = { add_timed_idea = { idea = nv_alert days = 45 } } if = { limit = { NOT = { has_completed_focus = ION_nv_hidden_paths } } set_country_flag = nv_exposed } if = { limit = { has_completed_focus = ION_nv_spirit_watch } set_country_flag = nv_breach } country_event = { id = nvpolitics.153 } nv_update = yes } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_s4NOX = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { has_completed_focus = ION_nv_cut_the_supply_lines NOX = { exists = yes NOT = { is_in_faction_with = ION } } }
+		available = { ION_orders_groves_shadow_site = yes NOT = { has_country_flag = ION_orders_groves_shadow_withdrawn } NOT = { has_country_flag = nv_exposed } NOT = { has_country_flag = nv_pause } NOT = { has_country_flag = nv_mission } has_country_flag = nv_contact_NOX }
+		days_re_enable = 90
+		complete_effect = {
+			set_country_flag = { flag = nv_mission days = 30 } random_list = { 60 = { NOX = { add_timed_idea = { idea = nv_cut days = 60 } } } 20 = { country_event = { id = nvpolitics.152 } } 20 = { clr_country_flag = nv_contact_NOX NOX = { add_timed_idea = { idea = nv_alert days = 45 } } if = { limit = { NOT = { has_completed_focus = ION_nv_hidden_paths } } set_country_flag = nv_exposed } if = { limit = { has_completed_focus = ION_nv_spirit_watch } set_country_flag = nv_breach } country_event = { id = nvpolitics.153 } nv_update = yes } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_s6NOX = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { has_completed_focus = ION_nv_hidden_army NOX = { exists = yes NOT = { is_in_faction_with = ION } } }
+		available = { ION_orders_groves_shadow_site = yes NOT = { has_country_flag = ION_orders_groves_shadow_withdrawn } NOT = { has_country_flag = nv_exposed } NOT = { has_country_flag = nv_pause } NOT = { has_country_flag = nv_mission } has_country_flag = nv_contact_NOX NOX = { has_offensive_war_with = ION } }
+		days_re_enable = 90
+		complete_effect = {
+			set_country_flag = { flag = nv_mission days = 30 } random_list = { 60 = { NOX = { add_timed_idea = { idea = nv_delay days = 45 } } } 20 = { country_event = { id = nvpolitics.152 } } 20 = { clr_country_flag = nv_contact_NOX NOX = { add_timed_idea = { idea = nv_alert days = 45 } } if = { limit = { NOT = { has_completed_focus = ION_nv_hidden_paths } } set_country_flag = nv_exposed } if = { limit = { has_completed_focus = ION_nv_spirit_watch } set_country_flag = nv_breach } country_event = { id = nvpolitics.153 } nv_update = yes } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_contact_NIO = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { has_completed_focus = ION_nv_agents_abroad NIO = { exists = yes NOT = { is_in_faction_with = ION } } }
+		available = { ION_orders_groves_shadow_site = yes NOT = { has_country_flag = ION_orders_groves_shadow_withdrawn } NOT = { has_country_flag = nv_exposed } NOT = { has_country_flag = nv_pause } NOT = { has_country_flag = nv_contact_NIO } }
+		days_re_enable = 30
+		complete_effect = {
+			random_list = { 75 = { set_country_flag = nv_contact_NIO add_intel = { target = NIO army_intel = 15 navy_intel = 15 } } 25 = { country_event = { id = nvpolitics.152 } } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_s2NIO = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { has_completed_focus = ION_nv_forbidden_arts NIO = { exists = yes NOT = { is_in_faction_with = ION } } }
+		available = { ION_orders_groves_shadow_site = yes NOT = { has_country_flag = ION_orders_groves_shadow_withdrawn } NOT = { has_country_flag = nv_exposed } NOT = { has_country_flag = nv_pause } NOT = { has_country_flag = nv_mission } }
+		days_re_enable = 90
+		complete_effect = {
+			set_country_flag = { flag = nv_mission days = 30 } random_list = { 60 = { add_intel = { target = NIO army_intel = 15 navy_intel = 15 } } 20 = { country_event = { id = nvpolitics.152 } } 20 = { clr_country_flag = nv_contact_NIO NIO = { add_timed_idea = { idea = nv_alert days = 45 } } if = { limit = { NOT = { has_completed_focus = ION_nv_hidden_paths } } set_country_flag = nv_exposed } if = { limit = { has_completed_focus = ION_nv_spirit_watch } set_country_flag = nv_breach } country_event = { id = nvpolitics.153 } nv_update = yes } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_s4NIO = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { has_completed_focus = ION_nv_cut_the_supply_lines NIO = { exists = yes NOT = { is_in_faction_with = ION } } }
+		available = { ION_orders_groves_shadow_site = yes NOT = { has_country_flag = ION_orders_groves_shadow_withdrawn } NOT = { has_country_flag = nv_exposed } NOT = { has_country_flag = nv_pause } NOT = { has_country_flag = nv_mission } has_country_flag = nv_contact_NIO }
+		days_re_enable = 90
+		complete_effect = {
+			set_country_flag = { flag = nv_mission days = 30 } random_list = { 60 = { NIO = { add_timed_idea = { idea = nv_cut days = 60 } } } 20 = { country_event = { id = nvpolitics.152 } } 20 = { clr_country_flag = nv_contact_NIO NIO = { add_timed_idea = { idea = nv_alert days = 45 } } if = { limit = { NOT = { has_completed_focus = ION_nv_hidden_paths } } set_country_flag = nv_exposed } if = { limit = { has_completed_focus = ION_nv_spirit_watch } set_country_flag = nv_breach } country_event = { id = nvpolitics.153 } nv_update = yes } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+	nv_s6NIO = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { has_completed_focus = ION_nv_hidden_army NIO = { exists = yes NOT = { is_in_faction_with = ION } } }
+		available = { ION_orders_groves_shadow_site = yes NOT = { has_country_flag = ION_orders_groves_shadow_withdrawn } NOT = { has_country_flag = nv_exposed } NOT = { has_country_flag = nv_pause } NOT = { has_country_flag = nv_mission } has_country_flag = nv_contact_NIO NIO = { has_offensive_war_with = ION } }
+		days_re_enable = 90
+		complete_effect = {
+			set_country_flag = { flag = nv_mission days = 30 } random_list = { 60 = { NIO = { add_timed_idea = { idea = nv_delay days = 45 } } } 20 = { country_event = { id = nvpolitics.152 } } 20 = { clr_country_flag = nv_contact_NIO NIO = { add_timed_idea = { idea = nv_alert days = 45 } } if = { limit = { NOT = { has_completed_focus = ION_nv_hidden_paths } } set_country_flag = nv_exposed } if = { limit = { has_completed_focus = ION_nv_spirit_watch } set_country_flag = nv_breach } country_event = { id = nvpolitics.153 } nv_update = yes } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	nv_springs = {
+		icon = generic_political_discourse
+		cost = 40
+		visible = { has_country_flag = nv_reopen_springs }
+		available = { ION_orders_groves_retreat_site = yes has_country_flag = ION_orders_groves_retreat_agreed }
+		fire_only_once = yes
+		complete_effect = {
+			clr_country_flag = nv_reopen_springs
+			set_country_flag = nv_farmers
+			nv_update = yes
+		}
+		ai_will_do = { factor = 4 }
+	}
+}

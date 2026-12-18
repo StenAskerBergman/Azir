@@ -1,0 +1,766 @@
+add_namespace = nvpolitics
+country_event = {
+	id = nvpolitics.41
+	title = nvpolitics.41.t
+	desc = nvpolitics.41.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.41.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.51
+	title = nvpolitics.51.t
+	desc = nvpolitics.51.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.51.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.1
+	title = nvpolitics.1.t
+	desc = nvpolitics.1.d
+	timeout_days = 32
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.1.a
+		trigger = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerBHL nv_partner_BHL = yes } }
+		ai_chance = { factor = 6 }
+		if = { limit = { AND = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerBHL nv_partner_BHL = yes } } } ION = { clr_country_flag = nv_waiting_offerBHL  set_country_flag = nv_signed_BHL set_country_flag = nv_reported_BHL country_event = { id = nvpolitics.51 } add_political_power = -40 BHL = { 66 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } } }
+	}
+	option = {
+		name = nvpolitics.1.b
+		trigger = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerBHL nv_partner_BHL = yes } }
+		ai_chance = { factor = 4 }
+		if = { limit = { AND = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerBHL nv_partner_BHL = yes } } } ION = { clr_country_flag = nv_waiting_offerBHL  set_country_flag = nv_reported_BHL country_event = { id = nvpolitics.41 } } }
+	}
+	option = {
+		name = nvpolitics.1.c
+		trigger = { NOT = { AND = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerBHL nv_partner_BHL = yes } } } }
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.71
+	title = nvpolitics.71.t
+	desc = nvpolitics.71.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.71.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.111
+	title = nvpolitics.111.t
+	desc = nvpolitics.111.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.111.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.11
+	title = nvpolitics.11.t
+	desc = nvpolitics.11.d
+	timeout_days = 32
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.11.a
+		trigger = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeBHL nv_partner_BHL = yes } }
+		ai_chance = { factor = 6 }
+		if = { limit = { AND = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeBHL nv_partner_BHL = yes } } } ION = { clr_country_flag = nv_waiting_tradeBHL  set_country_flag = nv_tradeBHL add_ideas = nv_market_BHL BHL = { add_ideas = nv_market_BHL } country_event = { id = nvpolitics.71 } } }
+	}
+	option = {
+		name = nvpolitics.11.b
+		trigger = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeBHL nv_partner_BHL = yes } }
+		ai_chance = { factor = 4 }
+		if = { limit = { AND = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeBHL nv_partner_BHL = yes } } } ION = { clr_country_flag = nv_waiting_tradeBHL   country_event = { id = nvpolitics.111 } } }
+	}
+	option = {
+		name = nvpolitics.11.c
+		trigger = { NOT = { AND = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeBHL nv_partner_BHL = yes } } } }
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.81
+	title = nvpolitics.81.t
+	desc = nvpolitics.81.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.81.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.121
+	title = nvpolitics.121.t
+	desc = nvpolitics.121.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.121.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.21
+	title = nvpolitics.21.t
+	desc = nvpolitics.21.d
+	timeout_days = 32
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.21.a
+		trigger = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceBHL nv_partner_BHL = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } }
+		ai_chance = { factor = 2 }
+		if = { limit = { AND = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceBHL nv_partner_BHL = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } } } ION = { clr_country_flag = nv_waiting_forceBHL clr_country_flag = nv_ultimatum puppet = BHL clr_country_flag = nv_refused_BHL country_event = { id = nvpolitics.81 } } }
+	}
+	option = {
+		name = nvpolitics.21.b
+		trigger = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceBHL nv_partner_BHL = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } }
+		ai_chance = { factor = 8 }
+		if = { limit = { AND = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceBHL nv_partner_BHL = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } } } ION = { clr_country_flag = nv_waiting_forceBHL clr_country_flag = nv_ultimatum create_wargoal = { type = annex_everything target = BHL expire = 90 } set_country_flag = { flag = nv_refused_BHL days = 90 } country_event = { id = nvpolitics.121 } } }
+	}
+	option = {
+		name = nvpolitics.21.c
+		trigger = { NOT = { AND = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceBHL nv_partner_BHL = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } } } }
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.91
+	title = nvpolitics.91.t
+	desc = nvpolitics.91.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.91.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.131
+	title = nvpolitics.131.t
+	desc = nvpolitics.131.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.131.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.31
+	title = nvpolitics.31.t
+	desc = nvpolitics.31.d
+	timeout_days = 32
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.31.a
+		trigger = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidBHL nv_partner_BHL = yes } ION = { has_war = yes has_country_flag = nv_tradeBHL } }
+		ai_chance = { factor = 6 }
+		if = { limit = { AND = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidBHL nv_partner_BHL = yes } ION = { has_war = yes has_country_flag = nv_tradeBHL } } } ION = { clr_country_flag = nv_waiting_aidBHL  add_equipment_to_stockpile = { type = infantry_equipment amount = 200 producer = THIS } BHL = { add_political_power = -25 } country_event = { id = nvpolitics.91 } } }
+	}
+	option = {
+		name = nvpolitics.31.b
+		trigger = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidBHL nv_partner_BHL = yes } ION = { has_war = yes has_country_flag = nv_tradeBHL } }
+		ai_chance = { factor = 4 }
+		if = { limit = { AND = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidBHL nv_partner_BHL = yes } ION = { has_war = yes has_country_flag = nv_tradeBHL } } } ION = { clr_country_flag = nv_waiting_aidBHL   country_event = { id = nvpolitics.131 } } }
+	}
+	option = {
+		name = nvpolitics.31.c
+		trigger = { NOT = { AND = { tag = BHL ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidBHL nv_partner_BHL = yes } ION = { has_war = yes has_country_flag = nv_tradeBHL } } } }
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.42
+	title = nvpolitics.42.t
+	desc = nvpolitics.42.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.42.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.52
+	title = nvpolitics.52.t
+	desc = nvpolitics.52.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.52.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.2
+	title = nvpolitics.2.t
+	desc = nvpolitics.2.d
+	timeout_days = 32
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.2.a
+		trigger = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerSXN nv_partner_SXN = yes } }
+		ai_chance = { factor = 6 }
+		if = { limit = { AND = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerSXN nv_partner_SXN = yes } } } ION = { clr_country_flag = nv_waiting_offerSXN  set_country_flag = nv_signed_SXN set_country_flag = nv_reported_SXN country_event = { id = nvpolitics.52 } } }
+	}
+	option = {
+		name = nvpolitics.2.b
+		trigger = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerSXN nv_partner_SXN = yes } }
+		ai_chance = { factor = 4 }
+		if = { limit = { AND = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerSXN nv_partner_SXN = yes } } } ION = { clr_country_flag = nv_waiting_offerSXN  set_country_flag = nv_reported_SXN country_event = { id = nvpolitics.42 } } }
+	}
+	option = {
+		name = nvpolitics.2.c
+		trigger = { NOT = { AND = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerSXN nv_partner_SXN = yes } } } }
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.72
+	title = nvpolitics.72.t
+	desc = nvpolitics.72.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.72.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.112
+	title = nvpolitics.112.t
+	desc = nvpolitics.112.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.112.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.12
+	title = nvpolitics.12.t
+	desc = nvpolitics.12.d
+	timeout_days = 32
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.12.a
+		trigger = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeSXN nv_partner_SXN = yes } }
+		ai_chance = { factor = 6 }
+		if = { limit = { AND = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeSXN nv_partner_SXN = yes } } } ION = { clr_country_flag = nv_waiting_tradeSXN  set_country_flag = nv_tradeSXN add_ideas = nv_market_SXN SXN = { add_ideas = nv_market_SXN } country_event = { id = nvpolitics.72 } } }
+	}
+	option = {
+		name = nvpolitics.12.b
+		trigger = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeSXN nv_partner_SXN = yes } }
+		ai_chance = { factor = 4 }
+		if = { limit = { AND = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeSXN nv_partner_SXN = yes } } } ION = { clr_country_flag = nv_waiting_tradeSXN   country_event = { id = nvpolitics.112 } } }
+	}
+	option = {
+		name = nvpolitics.12.c
+		trigger = { NOT = { AND = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeSXN nv_partner_SXN = yes } } } }
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.82
+	title = nvpolitics.82.t
+	desc = nvpolitics.82.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.82.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.122
+	title = nvpolitics.122.t
+	desc = nvpolitics.122.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.122.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.22
+	title = nvpolitics.22.t
+	desc = nvpolitics.22.d
+	timeout_days = 32
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.22.a
+		trigger = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceSXN nv_partner_SXN = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } }
+		ai_chance = { factor = 2 }
+		if = { limit = { AND = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceSXN nv_partner_SXN = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } } } ION = { clr_country_flag = nv_waiting_forceSXN clr_country_flag = nv_ultimatum puppet = SXN clr_country_flag = nv_refused_SXN country_event = { id = nvpolitics.82 } } }
+	}
+	option = {
+		name = nvpolitics.22.b
+		trigger = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceSXN nv_partner_SXN = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } }
+		ai_chance = { factor = 8 }
+		if = { limit = { AND = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceSXN nv_partner_SXN = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } } } ION = { clr_country_flag = nv_waiting_forceSXN clr_country_flag = nv_ultimatum create_wargoal = { type = annex_everything target = SXN expire = 90 } set_country_flag = { flag = nv_refused_SXN days = 90 } country_event = { id = nvpolitics.122 } } }
+	}
+	option = {
+		name = nvpolitics.22.c
+		trigger = { NOT = { AND = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceSXN nv_partner_SXN = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } } } }
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.92
+	title = nvpolitics.92.t
+	desc = nvpolitics.92.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.92.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.132
+	title = nvpolitics.132.t
+	desc = nvpolitics.132.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.132.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.32
+	title = nvpolitics.32.t
+	desc = nvpolitics.32.d
+	timeout_days = 32
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.32.a
+		trigger = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidSXN nv_partner_SXN = yes } ION = { has_war = yes has_country_flag = nv_tradeSXN } }
+		ai_chance = { factor = 6 }
+		if = { limit = { AND = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidSXN nv_partner_SXN = yes } ION = { has_war = yes has_country_flag = nv_tradeSXN } } } ION = { clr_country_flag = nv_waiting_aidSXN  add_equipment_to_stockpile = { type = infantry_equipment amount = 200 producer = THIS } SXN = { add_political_power = -25 } country_event = { id = nvpolitics.92 } } }
+	}
+	option = {
+		name = nvpolitics.32.b
+		trigger = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidSXN nv_partner_SXN = yes } ION = { has_war = yes has_country_flag = nv_tradeSXN } }
+		ai_chance = { factor = 4 }
+		if = { limit = { AND = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidSXN nv_partner_SXN = yes } ION = { has_war = yes has_country_flag = nv_tradeSXN } } } ION = { clr_country_flag = nv_waiting_aidSXN   country_event = { id = nvpolitics.132 } } }
+	}
+	option = {
+		name = nvpolitics.32.c
+		trigger = { NOT = { AND = { tag = SXN ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidSXN nv_partner_SXN = yes } ION = { has_war = yes has_country_flag = nv_tradeSXN } } } }
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.43
+	title = nvpolitics.43.t
+	desc = nvpolitics.43.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.43.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.53
+	title = nvpolitics.53.t
+	desc = nvpolitics.53.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.53.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.3
+	title = nvpolitics.3.t
+	desc = nvpolitics.3.d
+	timeout_days = 32
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.3.a
+		trigger = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerHJO nv_partner_HJO = yes } }
+		ai_chance = { factor = 6 }
+		if = { limit = { AND = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerHJO nv_partner_HJO = yes } } } ION = { clr_country_flag = nv_waiting_offerHJO  set_country_flag = nv_signed_HJO set_country_flag = nv_reported_HJO country_event = { id = nvpolitics.53 } } }
+	}
+	option = {
+		name = nvpolitics.3.b
+		trigger = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerHJO nv_partner_HJO = yes } }
+		ai_chance = { factor = 4 }
+		if = { limit = { AND = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerHJO nv_partner_HJO = yes } } } ION = { clr_country_flag = nv_waiting_offerHJO  set_country_flag = nv_reported_HJO country_event = { id = nvpolitics.43 } } }
+	}
+	option = {
+		name = nvpolitics.3.c
+		trigger = { NOT = { AND = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerHJO nv_partner_HJO = yes } } } }
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.73
+	title = nvpolitics.73.t
+	desc = nvpolitics.73.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.73.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.113
+	title = nvpolitics.113.t
+	desc = nvpolitics.113.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.113.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.13
+	title = nvpolitics.13.t
+	desc = nvpolitics.13.d
+	timeout_days = 32
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.13.a
+		trigger = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeHJO nv_partner_HJO = yes } }
+		ai_chance = { factor = 6 }
+		if = { limit = { AND = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeHJO nv_partner_HJO = yes } } } ION = { clr_country_flag = nv_waiting_tradeHJO  set_country_flag = nv_tradeHJO add_ideas = nv_market_HJO HJO = { add_ideas = nv_market_HJO } country_event = { id = nvpolitics.73 } } }
+	}
+	option = {
+		name = nvpolitics.13.b
+		trigger = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeHJO nv_partner_HJO = yes } }
+		ai_chance = { factor = 4 }
+		if = { limit = { AND = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeHJO nv_partner_HJO = yes } } } ION = { clr_country_flag = nv_waiting_tradeHJO   country_event = { id = nvpolitics.113 } } }
+	}
+	option = {
+		name = nvpolitics.13.c
+		trigger = { NOT = { AND = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeHJO nv_partner_HJO = yes } } } }
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.83
+	title = nvpolitics.83.t
+	desc = nvpolitics.83.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.83.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.123
+	title = nvpolitics.123.t
+	desc = nvpolitics.123.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.123.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.23
+	title = nvpolitics.23.t
+	desc = nvpolitics.23.d
+	timeout_days = 32
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.23.a
+		trigger = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceHJO nv_partner_HJO = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } }
+		ai_chance = { factor = 2 }
+		if = { limit = { AND = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceHJO nv_partner_HJO = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } } } ION = { clr_country_flag = nv_waiting_forceHJO clr_country_flag = nv_ultimatum puppet = HJO clr_country_flag = nv_refused_HJO country_event = { id = nvpolitics.83 } } }
+	}
+	option = {
+		name = nvpolitics.23.b
+		trigger = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceHJO nv_partner_HJO = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } }
+		ai_chance = { factor = 8 }
+		if = { limit = { AND = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceHJO nv_partner_HJO = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } } } ION = { clr_country_flag = nv_waiting_forceHJO clr_country_flag = nv_ultimatum create_wargoal = { type = annex_everything target = HJO expire = 90 } set_country_flag = { flag = nv_refused_HJO days = 90 } country_event = { id = nvpolitics.123 } } }
+	}
+	option = {
+		name = nvpolitics.23.c
+		trigger = { NOT = { AND = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceHJO nv_partner_HJO = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } } } }
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.93
+	title = nvpolitics.93.t
+	desc = nvpolitics.93.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.93.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.133
+	title = nvpolitics.133.t
+	desc = nvpolitics.133.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.133.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.33
+	title = nvpolitics.33.t
+	desc = nvpolitics.33.d
+	timeout_days = 32
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.33.a
+		trigger = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidHJO nv_partner_HJO = yes } ION = { has_war = yes has_country_flag = nv_tradeHJO } }
+		ai_chance = { factor = 6 }
+		if = { limit = { AND = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidHJO nv_partner_HJO = yes } ION = { has_war = yes has_country_flag = nv_tradeHJO } } } ION = { clr_country_flag = nv_waiting_aidHJO  add_equipment_to_stockpile = { type = infantry_equipment amount = 200 producer = THIS } HJO = { add_political_power = -25 } country_event = { id = nvpolitics.93 } } }
+	}
+	option = {
+		name = nvpolitics.33.b
+		trigger = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidHJO nv_partner_HJO = yes } ION = { has_war = yes has_country_flag = nv_tradeHJO } }
+		ai_chance = { factor = 4 }
+		if = { limit = { AND = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidHJO nv_partner_HJO = yes } ION = { has_war = yes has_country_flag = nv_tradeHJO } } } ION = { clr_country_flag = nv_waiting_aidHJO   country_event = { id = nvpolitics.133 } } }
+	}
+	option = {
+		name = nvpolitics.33.c
+		trigger = { NOT = { AND = { tag = HJO ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidHJO nv_partner_HJO = yes } ION = { has_war = yes has_country_flag = nv_tradeHJO } } } }
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.44
+	title = nvpolitics.44.t
+	desc = nvpolitics.44.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.44.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.54
+	title = nvpolitics.54.t
+	desc = nvpolitics.54.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.54.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.4
+	title = nvpolitics.4.t
+	desc = nvpolitics.4.d
+	timeout_days = 32
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.4.a
+		trigger = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerZHY nv_partner_ZHY = yes } }
+		ai_chance = { factor = 6 }
+		if = { limit = { AND = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerZHY nv_partner_ZHY = yes } } } ION = { clr_country_flag = nv_waiting_offerZHY  set_country_flag = nv_signed_ZHY set_country_flag = nv_reported_ZHY country_event = { id = nvpolitics.54 } add_political_power = -40 ZHY = { add_political_power = 40 } } }
+	}
+	option = {
+		name = nvpolitics.4.b
+		trigger = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerZHY nv_partner_ZHY = yes } }
+		ai_chance = { factor = 4 }
+		if = { limit = { AND = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerZHY nv_partner_ZHY = yes } } } ION = { clr_country_flag = nv_waiting_offerZHY  set_country_flag = nv_reported_ZHY country_event = { id = nvpolitics.44 } } }
+	}
+	option = {
+		name = nvpolitics.4.c
+		trigger = { NOT = { AND = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_offerZHY nv_partner_ZHY = yes } } } }
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.74
+	title = nvpolitics.74.t
+	desc = nvpolitics.74.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.74.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.114
+	title = nvpolitics.114.t
+	desc = nvpolitics.114.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.114.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.14
+	title = nvpolitics.14.t
+	desc = nvpolitics.14.d
+	timeout_days = 32
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.14.a
+		trigger = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeZHY nv_partner_ZHY = yes } }
+		ai_chance = { factor = 6 }
+		if = { limit = { AND = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeZHY nv_partner_ZHY = yes } } } ION = { clr_country_flag = nv_waiting_tradeZHY  set_country_flag = nv_tradeZHY add_ideas = nv_market_ZHY ZHY = { add_ideas = nv_market_ZHY } country_event = { id = nvpolitics.74 } } }
+	}
+	option = {
+		name = nvpolitics.14.b
+		trigger = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeZHY nv_partner_ZHY = yes } }
+		ai_chance = { factor = 4 }
+		if = { limit = { AND = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeZHY nv_partner_ZHY = yes } } } ION = { clr_country_flag = nv_waiting_tradeZHY   country_event = { id = nvpolitics.114 } } }
+	}
+	option = {
+		name = nvpolitics.14.c
+		trigger = { NOT = { AND = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_tradeZHY nv_partner_ZHY = yes } } } }
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.84
+	title = nvpolitics.84.t
+	desc = nvpolitics.84.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.84.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.124
+	title = nvpolitics.124.t
+	desc = nvpolitics.124.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.124.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.24
+	title = nvpolitics.24.t
+	desc = nvpolitics.24.d
+	timeout_days = 32
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.24.a
+		trigger = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceZHY nv_partner_ZHY = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } }
+		ai_chance = { factor = 2 }
+		if = { limit = { AND = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceZHY nv_partner_ZHY = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } } } ION = { clr_country_flag = nv_waiting_forceZHY clr_country_flag = nv_ultimatum puppet = ZHY clr_country_flag = nv_refused_ZHY country_event = { id = nvpolitics.84 } } }
+	}
+	option = {
+		name = nvpolitics.24.b
+		trigger = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceZHY nv_partner_ZHY = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } }
+		ai_chance = { factor = 8 }
+		if = { limit = { AND = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceZHY nv_partner_ZHY = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } } } ION = { clr_country_flag = nv_waiting_forceZHY clr_country_flag = nv_ultimatum create_wargoal = { type = annex_everything target = ZHY expire = 90 } set_country_flag = { flag = nv_refused_ZHY days = 90 } country_event = { id = nvpolitics.124 } } }
+	}
+	option = {
+		name = nvpolitics.24.c
+		trigger = { NOT = { AND = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_forceZHY nv_partner_ZHY = yes } NOT = { is_in_faction_with = ION } has_war = no ION = { is_subject = no } } } }
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.94
+	title = nvpolitics.94.t
+	desc = nvpolitics.94.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.94.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.134
+	title = nvpolitics.134.t
+	desc = nvpolitics.134.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.134.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.34
+	title = nvpolitics.34.t
+	desc = nvpolitics.34.d
+	timeout_days = 32
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.34.a
+		trigger = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidZHY nv_partner_ZHY = yes } ION = { has_war = yes has_country_flag = nv_tradeZHY } }
+		ai_chance = { factor = 6 }
+		if = { limit = { AND = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidZHY nv_partner_ZHY = yes } ION = { has_war = yes has_country_flag = nv_tradeZHY } } } ION = { clr_country_flag = nv_waiting_aidZHY  add_equipment_to_stockpile = { type = infantry_equipment amount = 200 producer = THIS } ZHY = { add_political_power = -25 } country_event = { id = nvpolitics.94 } } }
+	}
+	option = {
+		name = nvpolitics.34.b
+		trigger = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidZHY nv_partner_ZHY = yes } ION = { has_war = yes has_country_flag = nv_tradeZHY } }
+		ai_chance = { factor = 4 }
+		if = { limit = { AND = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidZHY nv_partner_ZHY = yes } ION = { has_war = yes has_country_flag = nv_tradeZHY } } } ION = { clr_country_flag = nv_waiting_aidZHY   country_event = { id = nvpolitics.134 } } }
+	}
+	option = {
+		name = nvpolitics.34.c
+		trigger = { NOT = { AND = { tag = ZHY ION = { exists = yes ION_campaign_country = yes has_country_flag = nv_waiting_aidZHY nv_partner_ZHY = yes } ION = { has_war = yes has_country_flag = nv_tradeZHY } } } }
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.150
+	title = nvpolitics.150.t
+	desc = nvpolitics.150.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.150.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.151
+	title = nvpolitics.151.t
+	desc = nvpolitics.151.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.151.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.152
+	title = nvpolitics.152.t
+	desc = nvpolitics.152.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.152.a
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = {
+	id = nvpolitics.153
+	title = nvpolitics.153.t
+	desc = nvpolitics.153.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.153.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The Retreat keepers and irrigators sign separately.
+country_event = {
+	id = nvpolitics.154
+	title = nvpolitics.154.t
+	desc = nvpolitics.154.d
+	is_triggered_only = yes
+	option = {
+		name = nvpolitics.154.a
+		ai_chance = { factor = 7 }
+		trigger = { ION_orders_groves_retreat_site = yes has_country_flag = ION_orders_groves_retreat_agreed }
+		add_political_power = -25
+		set_country_flag = nv_farmers
+		nv_update = yes
+	}
+	option = {
+		name = nvpolitics.154.b
+		ai_chance = { factor = 3 }
+		set_country_flag = nv_reopen_springs
+	}
+}

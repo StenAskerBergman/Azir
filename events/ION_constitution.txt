@@ -4,7 +4,8 @@ country_event = {
 	id = ionia_constitution.1
 	is_triggered_only = yes
 	title = ionia_constitution.1.t
-	desc = ionia_constitution.1.d
+	desc = { trigger = { has_country_flag = ION_navori_province } text = ionia_constitution.1.d_navori }
+	desc = { trigger = { NOT = { has_country_flag = ION_navori_province } } text = ionia_constitution.1.d }
 	picture = GFX_report_event_generic_read_write
 	option = {
 		name = ionia_constitution.1.a
@@ -76,6 +77,10 @@ country_event = {
 		name = ionia_constitution.4.a
 		ai_chance = { factor = 4 modifier = { factor = 0.5 has_war = yes } }
 		set_country_flag = ION_mandate_sunset
+		if = {
+			limit = { has_country_flag = ION_navori_province }
+			set_country_flag = ION_mandate_initial_rotation
+		}
 		add_ideas = ION_mandate_rotation
 	}
 	option = {
@@ -85,6 +90,12 @@ country_event = {
 		add_ideas = ION_mandate_requisition
 		add_war_support = 0.04
 		add_stability = -0.04
+		if = {
+			limit = { has_country_flag = ION_navori_province }
+			set_country_flag = ION_mandate_initial_requisitions
+			custom_effect_tooltip = ION_nv_warrant_deadline_tt
+			hidden_effect = { country_event = { id = ionia_constitution.12 days = 180 } }
+		}
 	}
 }
 
@@ -92,7 +103,8 @@ country_event = {
 	id = ionia_constitution.5
 	is_triggered_only = yes
 	title = ionia_constitution.5.t
-	desc = ionia_constitution.5.d
+	desc = { trigger = { has_country_flag = ION_navori_province } text = ionia_constitution.5.d_navori }
+	desc = { trigger = { NOT = { has_country_flag = ION_navori_province } } text = ionia_constitution.5.d }
 	picture = GFX_report_event_generic_read_write
 	option = {
 		name = ionia_constitution.5.a
@@ -152,6 +164,12 @@ country_event = {
 		ai_chance = { factor = 2 modifier = { factor = 3 has_war = yes } }
 		set_country_flag = ION_mandate_reprisals
 		set_country_flag = ION_mandate_extended
+		if = {
+			limit = { has_country_flag = ION_navori_province }
+			clr_country_flag = ION_mandate_sunset
+			custom_effect_tooltip = ION_nv_extension_deadline_tt
+			hidden_effect = { country_event = { id = ionia_constitution.13 days = 120 } }
+		}
 		remove_ideas = ION_mandate_rotation
 		add_ideas = ION_mandate_requisition
 		add_war_support = 0.045
@@ -211,5 +229,45 @@ country_event = {
 	option = {
 		name = ionia_constitution.11.a
 		ai_chance = { factor = 1 }
+	}
+}
+
+# Only the active authorization can lapse. A later vote supersedes the first deadline.
+country_event = {
+	id = ionia_constitution.12
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = ION_navori_province
+				has_country_flag = ION_mandate_reprisals
+				NOT = { has_country_flag = ION_mandate_extended }
+			}
+			clr_country_flag = ION_mandate_reprisals
+			clr_country_flag = ION_mandate_extended
+			remove_ideas = ION_mandate_requisition
+			add_ideas = ION_mandate_rotation
+		}
+	}
+}
+
+# Only the active authorization can lapse. A later vote supersedes the first deadline.
+country_event = {
+	id = ionia_constitution.13
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = ION_navori_province
+				has_country_flag = ION_mandate_reprisals
+				has_country_flag = ION_mandate_extended
+			}
+			clr_country_flag = ION_mandate_reprisals
+			clr_country_flag = ION_mandate_extended
+			remove_ideas = ION_mandate_requisition
+			add_ideas = ION_mandate_rotation
+		}
 	}
 }

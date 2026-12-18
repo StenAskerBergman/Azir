@@ -14,9 +14,19 @@ on_actions = {
 				ION_roster_initialize = yes
 			}
 			if = {
-				limit = { ION_campaign_country = yes has_government = mages has_country_flag = ION_zed_executive NOT = { ION_orders_groves_shadow_service_terms = yes } }
-				clr_country_flag = ION_zed_executive
-				ION_roster_install_shaito = yes
+				limit = {
+					ION_campaign_country = yes
+					has_government = mages
+					has_country_flag = ION_zed_executive
+					NOT = {
+						AND = {
+							has_character = ION_zed
+							ION_zed = { is_unit_leader = yes }
+							ION_orders_groves_shadow_service_terms = yes
+						}
+					}
+				}
+				ION_roster_end_zed_executive = yes
 			}
 		}
 	}

@@ -62,6 +62,22 @@ ION_roster_install_xayah = {
 	}
 }
 
+ION_roster_install_shadow_council = {
+	if = {
+		limit = { has_character = ION_placidium_council }
+		promote_character = { character = ION_placidium_council ideology = spiritualGuidance }
+	}
+}
+
+ION_roster_end_zed_executive = {
+	clr_country_flag = ION_zed_executive
+	if = {
+		limit = { has_country_flag = ION_navori_province }
+		ION_roster_install_shadow_council = yes
+	}
+	else = { ION_roster_install_shaito = yes }
+}
+
 ION_roster_initialize = {
 	if = {
 		limit = { NOT = { has_country_flag = ION_roster_updated } }
@@ -81,7 +97,7 @@ ION_roster_initialize = {
 				ION_roster_install_shaito = yes
 			}
 			else_if = {
-				limit = { has_country_flag = ION_constitution_vastayan }
+				limit = { has_country_flag = ION_constitution_vastayan NOT = { has_country_flag = ION_navori_province } }
 				ION_roster_install_xayah = yes
 			}
 			else_if = {

@@ -1,0 +1,685 @@
+# Attackers own one invitation per defender. A short lock outlasts the event,
+# so a delayed answer cannot authorize participation in a second invasion.
+
+
+nvf_explain_aid = {
+	if = { limit = { tag = ION } custom_effect_tooltip = nvfront.aid_ION }
+	if = { limit = { tag = BHL } custom_effect_tooltip = nvfront.aid_BHL }
+	if = { limit = { tag = SXN } custom_effect_tooltip = nvfront.aid_SXN }
+	if = { limit = { tag = HJO } custom_effect_tooltip = nvfront.aid_HJO }
+	if = { limit = { tag = ZHY } custom_effect_tooltip = nvfront.aid_ZHY }
+}
+
+
+
+# Track the actual pair until peace. Losing eligibility suspends benefits
+# and closes pending replies, but never refreshes an invitation.
+
+
+
+
+
+# Concrete call variants: same authored bodies with fixed arguments.
+nvf_call_ION_1 = {
+	save_event_target_as = nvf_defender
+	FROM = {
+		save_event_target_as = nvf_enemy
+		set_country_flag = nvf_called@ROOT
+		set_country_flag = { flag = nvf_recent@ROOT days = 18 }
+		set_country_flag = { flag = nvf_window_ION days = 14 }
+	}
+	every_other_country = {
+		limit = {
+			ION_reg_seated = yes
+			NOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }
+		}
+		country_event = { id = nvfront.1 }
+	}
+}
+nvf_call_BHL_2 = {
+	save_event_target_as = nvf_defender
+	FROM = {
+		save_event_target_as = nvf_enemy
+		set_country_flag = nvf_called@ROOT
+		set_country_flag = { flag = nvf_recent@ROOT days = 18 }
+		set_country_flag = { flag = nvf_window_BHL days = 14 }
+	}
+	every_other_country = {
+		limit = {
+			ION_reg_seated = yes
+			NOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }
+		}
+		country_event = { id = nvfront.2 }
+	}
+}
+nvf_call_SXN_3 = {
+	save_event_target_as = nvf_defender
+	FROM = {
+		save_event_target_as = nvf_enemy
+		set_country_flag = nvf_called@ROOT
+		set_country_flag = { flag = nvf_recent@ROOT days = 18 }
+		set_country_flag = { flag = nvf_window_SXN days = 14 }
+	}
+	every_other_country = {
+		limit = {
+			ION_reg_seated = yes
+			NOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }
+		}
+		country_event = { id = nvfront.3 }
+	}
+}
+nvf_call_HJO_4 = {
+	save_event_target_as = nvf_defender
+	FROM = {
+		save_event_target_as = nvf_enemy
+		set_country_flag = nvf_called@ROOT
+		set_country_flag = { flag = nvf_recent@ROOT days = 18 }
+		set_country_flag = { flag = nvf_window_HJO days = 14 }
+	}
+	every_other_country = {
+		limit = {
+			ION_reg_seated = yes
+			NOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }
+		}
+		country_event = { id = nvfront.4 }
+	}
+}
+nvf_call_ZHY_5 = {
+	save_event_target_as = nvf_defender
+	FROM = {
+		save_event_target_as = nvf_enemy
+		set_country_flag = nvf_called@ROOT
+		set_country_flag = { flag = nvf_recent@ROOT days = 18 }
+		set_country_flag = { flag = nvf_window_ZHY days = 14 }
+	}
+	every_other_country = {
+		limit = {
+			ION_reg_seated = yes
+			NOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }
+		}
+		country_event = { id = nvfront.5 }
+	}
+}
+nvf_answer_ION = {
+	event_target:nvf_enemy = { set_country_flag = nvf_answer_ION@ROOT }
+}
+nvf_send_aid_ION = {
+	nvf_answer_ION = yes
+	event_target:nvf_enemy = { set_country_flag = nvf_aid_ION@ROOT }
+}
+nvf_fight_ION = {
+	nvf_answer_ION = yes
+	add_to_war = {
+		targeted_alliance = ION
+		enemy = event_target:nvf_enemy
+		hostility_reason = asked_to_join
+		single_target_only = yes
+	}
+	if = {
+		limit = { has_war_with = event_target:nvf_enemy }
+		if = { limit = { has_war_support < 0.40 } add_stability = -0.03 }
+	}
+}
+nvf_answer_BHL = {
+	event_target:nvf_enemy = { set_country_flag = nvf_answer_BHL@ROOT }
+}
+nvf_send_aid_BHL = {
+	nvf_answer_BHL = yes
+	event_target:nvf_enemy = { set_country_flag = nvf_aid_BHL@ROOT }
+}
+nvf_fight_BHL = {
+	nvf_answer_BHL = yes
+	add_to_war = {
+		targeted_alliance = BHL
+		enemy = event_target:nvf_enemy
+		hostility_reason = asked_to_join
+		single_target_only = yes
+	}
+	if = {
+		limit = { has_war_with = event_target:nvf_enemy }
+		if = { limit = { has_war_support < 0.40 } add_stability = -0.03 }
+	}
+}
+nvf_answer_SXN = {
+	event_target:nvf_enemy = { set_country_flag = nvf_answer_SXN@ROOT }
+}
+nvf_send_aid_SXN = {
+	nvf_answer_SXN = yes
+	event_target:nvf_enemy = { set_country_flag = nvf_aid_SXN@ROOT }
+}
+nvf_fight_SXN = {
+	nvf_answer_SXN = yes
+	add_to_war = {
+		targeted_alliance = SXN
+		enemy = event_target:nvf_enemy
+		hostility_reason = asked_to_join
+		single_target_only = yes
+	}
+	if = {
+		limit = { has_war_with = event_target:nvf_enemy }
+		if = { limit = { has_war_support < 0.40 } add_stability = -0.03 }
+	}
+}
+nvf_answer_HJO = {
+	event_target:nvf_enemy = { set_country_flag = nvf_answer_HJO@ROOT }
+}
+nvf_send_aid_HJO = {
+	nvf_answer_HJO = yes
+	event_target:nvf_enemy = { set_country_flag = nvf_aid_HJO@ROOT }
+}
+nvf_fight_HJO = {
+	nvf_answer_HJO = yes
+	add_to_war = {
+		targeted_alliance = HJO
+		enemy = event_target:nvf_enemy
+		hostility_reason = asked_to_join
+		single_target_only = yes
+	}
+	if = {
+		limit = { has_war_with = event_target:nvf_enemy }
+		if = { limit = { has_war_support < 0.40 } add_stability = -0.03 }
+	}
+}
+nvf_answer_ZHY = {
+	event_target:nvf_enemy = { set_country_flag = nvf_answer_ZHY@ROOT }
+}
+nvf_send_aid_ZHY = {
+	nvf_answer_ZHY = yes
+	event_target:nvf_enemy = { set_country_flag = nvf_aid_ZHY@ROOT }
+}
+nvf_fight_ZHY = {
+	nvf_answer_ZHY = yes
+	add_to_war = {
+		targeted_alliance = ZHY
+		enemy = event_target:nvf_enemy
+		hostility_reason = asked_to_join
+		single_target_only = yes
+	}
+	if = {
+		limit = { has_war_with = event_target:nvf_enemy }
+		if = { limit = { has_war_support < 0.40 } add_stability = -0.03 }
+	}
+}
+nvf_review_ION = {
+	nvf_index_ION = yes
+	if = {
+		limit = { nvf_ready = yes nvf_attacked = yes }
+		set_country_flag = nvf_alarm_live
+		if = {
+			limit = { has_country_flag = nvf_drilled }
+			set_country_flag = nvf_drill_live
+			set_country_flag = nvf_drill_used
+		}
+		if = { limit = { NOT = { tag = ION } nvf_backer_ION_ION = yes } set_country_flag = nvf_columns_live }
+		if = { limit = { NOT = { tag = BHL } nvf_backer_ION_BHL = yes } set_country_flag = nv_depots_live }
+		if = { limit = { NOT = { tag = SXN } nvf_backer_ION_SXN = yes } set_country_flag = nvf_guides_live }
+		if = { limit = { NOT = { tag = HJO } HJO = { NOT = { has_country_flag = nvf_recalled } } nvf_backer_ION_HJO = yes } set_country_flag = nv_boats_live }
+		if = { limit = { NOT = { tag = ZHY } nvf_backer_ION_ZHY = yes } set_country_flag = nv_guild_live }
+	}
+	else = {
+		if = {
+			limit = { has_country_flag = nvf_drill_used }
+			clr_country_flag = nvf_drilled
+			clr_country_flag = nvf_drill_used
+		}
+		if = { limit = { NOT = { tag = ION } has_idea = nv_reserve } remove_ideas = nv_reserve }
+	}
+	if = {
+		limit = {
+			tag = SXN nvf_ready = yes
+			OR = {
+				ION = { nvf_attacked = yes OR = { has_country_flag = nv_signed_SXN nvf_backer_ION_SXN = yes } }
+				AND = { nvf_attacked = yes ION = { has_country_flag = nv_signed_SXN } }
+			}
+		}
+		set_country_flag = nv_guards_live
+	}
+	nvf_sync_nv_guards_live_nv_guards = yes
+	nvf_sync_nvf_alarm_live_nv_alarm = yes
+	nvf_sync_nvf_drill_live_nvf_drill = yes
+	nvf_sync_nvf_columns_live_nvf_columns = yes
+	nvf_sync_nv_depots_live_nv_depots = yes
+	nvf_sync_nvf_guides_live_nvf_guides = yes
+	nvf_sync_nv_boats_live_nv_boats = yes
+	nvf_sync_nv_guild_live_nv_guild = yes
+}
+nvf_review_BHL = {
+	nvf_index_BHL = yes
+	if = {
+		limit = { nvf_ready = yes nvf_attacked = yes }
+		set_country_flag = nvf_alarm_live
+		if = {
+			limit = { has_country_flag = nvf_drilled }
+			set_country_flag = nvf_drill_live
+			set_country_flag = nvf_drill_used
+		}
+		if = { limit = { NOT = { tag = ION } nvf_backer_BHL_ION = yes } set_country_flag = nvf_columns_live }
+		if = { limit = { NOT = { tag = BHL } nvf_backer_BHL_BHL = yes } set_country_flag = nv_depots_live }
+		if = { limit = { NOT = { tag = SXN } nvf_backer_BHL_SXN = yes } set_country_flag = nvf_guides_live }
+		if = { limit = { NOT = { tag = HJO } HJO = { NOT = { has_country_flag = nvf_recalled } } nvf_backer_BHL_HJO = yes } set_country_flag = nv_boats_live }
+		if = { limit = { NOT = { tag = ZHY } nvf_backer_BHL_ZHY = yes } set_country_flag = nv_guild_live }
+	}
+	else = {
+		if = {
+			limit = { has_country_flag = nvf_drill_used }
+			clr_country_flag = nvf_drilled
+			clr_country_flag = nvf_drill_used
+		}
+		if = { limit = { NOT = { tag = ION } has_idea = nv_reserve } remove_ideas = nv_reserve }
+	}
+	if = {
+		limit = {
+			tag = SXN nvf_ready = yes
+			OR = {
+				ION = { nvf_attacked = yes OR = { has_country_flag = nv_signed_SXN nvf_backer_ION_SXN = yes } }
+				AND = { nvf_attacked = yes ION = { has_country_flag = nv_signed_SXN } }
+			}
+		}
+		set_country_flag = nv_guards_live
+	}
+	nvf_sync_nv_guards_live_nv_guards = yes
+	nvf_sync_nvf_alarm_live_nv_alarm = yes
+	nvf_sync_nvf_drill_live_nvf_drill = yes
+	nvf_sync_nvf_columns_live_nvf_columns = yes
+	nvf_sync_nv_depots_live_nv_depots = yes
+	nvf_sync_nvf_guides_live_nvf_guides = yes
+	nvf_sync_nv_boats_live_nv_boats = yes
+	nvf_sync_nv_guild_live_nv_guild = yes
+}
+nvf_review_SXN = {
+	nvf_index_SXN = yes
+	if = {
+		limit = { nvf_ready = yes nvf_attacked = yes }
+		set_country_flag = nvf_alarm_live
+		if = {
+			limit = { has_country_flag = nvf_drilled }
+			set_country_flag = nvf_drill_live
+			set_country_flag = nvf_drill_used
+		}
+		if = { limit = { NOT = { tag = ION } nvf_backer_SXN_ION = yes } set_country_flag = nvf_columns_live }
+		if = { limit = { NOT = { tag = BHL } nvf_backer_SXN_BHL = yes } set_country_flag = nv_depots_live }
+		if = { limit = { NOT = { tag = SXN } nvf_backer_SXN_SXN = yes } set_country_flag = nvf_guides_live }
+		if = { limit = { NOT = { tag = HJO } HJO = { NOT = { has_country_flag = nvf_recalled } } nvf_backer_SXN_HJO = yes } set_country_flag = nv_boats_live }
+		if = { limit = { NOT = { tag = ZHY } nvf_backer_SXN_ZHY = yes } set_country_flag = nv_guild_live }
+	}
+	else = {
+		if = {
+			limit = { has_country_flag = nvf_drill_used }
+			clr_country_flag = nvf_drilled
+			clr_country_flag = nvf_drill_used
+		}
+		if = { limit = { NOT = { tag = ION } has_idea = nv_reserve } remove_ideas = nv_reserve }
+	}
+	if = {
+		limit = {
+			tag = SXN nvf_ready = yes
+			OR = {
+				ION = { nvf_attacked = yes OR = { has_country_flag = nv_signed_SXN nvf_backer_ION_SXN = yes } }
+				AND = { nvf_attacked = yes ION = { has_country_flag = nv_signed_SXN } }
+			}
+		}
+		set_country_flag = nv_guards_live
+	}
+	nvf_sync_nv_guards_live_nv_guards = yes
+	nvf_sync_nvf_alarm_live_nv_alarm = yes
+	nvf_sync_nvf_drill_live_nvf_drill = yes
+	nvf_sync_nvf_columns_live_nvf_columns = yes
+	nvf_sync_nv_depots_live_nv_depots = yes
+	nvf_sync_nvf_guides_live_nvf_guides = yes
+	nvf_sync_nv_boats_live_nv_boats = yes
+	nvf_sync_nv_guild_live_nv_guild = yes
+}
+nvf_review_HJO = {
+	nvf_index_HJO = yes
+	if = {
+		limit = { nvf_ready = yes nvf_attacked = yes }
+		set_country_flag = nvf_alarm_live
+		if = {
+			limit = { has_country_flag = nvf_drilled }
+			set_country_flag = nvf_drill_live
+			set_country_flag = nvf_drill_used
+		}
+		if = { limit = { NOT = { tag = ION } nvf_backer_HJO_ION = yes } set_country_flag = nvf_columns_live }
+		if = { limit = { NOT = { tag = BHL } nvf_backer_HJO_BHL = yes } set_country_flag = nv_depots_live }
+		if = { limit = { NOT = { tag = SXN } nvf_backer_HJO_SXN = yes } set_country_flag = nvf_guides_live }
+		if = { limit = { NOT = { tag = HJO } HJO = { NOT = { has_country_flag = nvf_recalled } } nvf_backer_HJO_HJO = yes } set_country_flag = nv_boats_live }
+		if = { limit = { NOT = { tag = ZHY } nvf_backer_HJO_ZHY = yes } set_country_flag = nv_guild_live }
+	}
+	else = {
+		if = {
+			limit = { has_country_flag = nvf_drill_used }
+			clr_country_flag = nvf_drilled
+			clr_country_flag = nvf_drill_used
+		}
+		if = { limit = { NOT = { tag = ION } has_idea = nv_reserve } remove_ideas = nv_reserve }
+	}
+	if = {
+		limit = {
+			tag = SXN nvf_ready = yes
+			OR = {
+				ION = { nvf_attacked = yes OR = { has_country_flag = nv_signed_SXN nvf_backer_ION_SXN = yes } }
+				AND = { nvf_attacked = yes ION = { has_country_flag = nv_signed_SXN } }
+			}
+		}
+		set_country_flag = nv_guards_live
+	}
+	nvf_sync_nv_guards_live_nv_guards = yes
+	nvf_sync_nvf_alarm_live_nv_alarm = yes
+	nvf_sync_nvf_drill_live_nvf_drill = yes
+	nvf_sync_nvf_columns_live_nvf_columns = yes
+	nvf_sync_nv_depots_live_nv_depots = yes
+	nvf_sync_nvf_guides_live_nvf_guides = yes
+	nvf_sync_nv_boats_live_nv_boats = yes
+	nvf_sync_nv_guild_live_nv_guild = yes
+}
+nvf_review_ZHY = {
+	nvf_index_ZHY = yes
+	if = {
+		limit = { nvf_ready = yes nvf_attacked = yes }
+		set_country_flag = nvf_alarm_live
+		if = {
+			limit = { has_country_flag = nvf_drilled }
+			set_country_flag = nvf_drill_live
+			set_country_flag = nvf_drill_used
+		}
+		if = { limit = { NOT = { tag = ION } nvf_backer_ZHY_ION = yes } set_country_flag = nvf_columns_live }
+		if = { limit = { NOT = { tag = BHL } nvf_backer_ZHY_BHL = yes } set_country_flag = nv_depots_live }
+		if = { limit = { NOT = { tag = SXN } nvf_backer_ZHY_SXN = yes } set_country_flag = nvf_guides_live }
+		if = { limit = { NOT = { tag = HJO } HJO = { NOT = { has_country_flag = nvf_recalled } } nvf_backer_ZHY_HJO = yes } set_country_flag = nv_boats_live }
+		if = { limit = { NOT = { tag = ZHY } nvf_backer_ZHY_ZHY = yes } set_country_flag = nv_guild_live }
+	}
+	else = {
+		if = {
+			limit = { has_country_flag = nvf_drill_used }
+			clr_country_flag = nvf_drilled
+			clr_country_flag = nvf_drill_used
+		}
+		if = { limit = { NOT = { tag = ION } has_idea = nv_reserve } remove_ideas = nv_reserve }
+	}
+	if = {
+		limit = {
+			tag = SXN nvf_ready = yes
+			OR = {
+				ION = { nvf_attacked = yes OR = { has_country_flag = nv_signed_SXN nvf_backer_ION_SXN = yes } }
+				AND = { nvf_attacked = yes ION = { has_country_flag = nv_signed_SXN } }
+			}
+		}
+		set_country_flag = nv_guards_live
+	}
+	nvf_sync_nv_guards_live_nv_guards = yes
+	nvf_sync_nvf_alarm_live_nv_alarm = yes
+	nvf_sync_nvf_drill_live_nvf_drill = yes
+	nvf_sync_nvf_columns_live_nvf_columns = yes
+	nvf_sync_nv_depots_live_nv_depots = yes
+	nvf_sync_nvf_guides_live_nvf_guides = yes
+	nvf_sync_nv_boats_live_nv_boats = yes
+	nvf_sync_nv_guild_live_nv_guild = yes
+}
+nvf_index_ION = {
+	for_each_scope_loop = {
+		array = ION.nvf_invaders
+		if = {
+			limit = { NOT = { has_war_with = ION } }
+			nvf_clear_call_ION = yes
+		}
+		else_if = {
+			limit = {
+				has_country_flag = nvf_window_ION
+				OR = { NOT = { nvf_invading_ION = yes } ION = { nvf_ready = no } }
+			}
+			clr_country_flag = nvf_window_ION
+		}
+	}
+	clear_array = nvf_invaders
+	every_enemy_country = {
+		limit = { has_country_flag = nvf_target@ION }
+		add_to_array = { ION.nvf_invaders = THIS }
+	}
+}
+nvf_sync_nv_guards_live_nv_guards = {
+	if = {
+		limit = { has_country_flag = nv_guards_live NOT = { has_idea = nv_guards } }
+		add_ideas = nv_guards
+	}
+	else_if = {
+		limit = { has_idea = nv_guards NOT = { has_country_flag = nv_guards_live } }
+		remove_ideas = nv_guards
+	}
+	clr_country_flag = nv_guards_live
+}
+nvf_sync_nvf_alarm_live_nv_alarm = {
+	if = {
+		limit = { has_country_flag = nvf_alarm_live NOT = { has_idea = nv_alarm } }
+		add_ideas = nv_alarm
+	}
+	else_if = {
+		limit = { has_idea = nv_alarm NOT = { has_country_flag = nvf_alarm_live } }
+		remove_ideas = nv_alarm
+	}
+	clr_country_flag = nvf_alarm_live
+}
+nvf_sync_nvf_drill_live_nvf_drill = {
+	if = {
+		limit = { has_country_flag = nvf_drill_live NOT = { has_idea = nvf_drill } }
+		add_ideas = nvf_drill
+	}
+	else_if = {
+		limit = { has_idea = nvf_drill NOT = { has_country_flag = nvf_drill_live } }
+		remove_ideas = nvf_drill
+	}
+	clr_country_flag = nvf_drill_live
+}
+nvf_sync_nvf_columns_live_nvf_columns = {
+	if = {
+		limit = { has_country_flag = nvf_columns_live NOT = { has_idea = nvf_columns } }
+		add_ideas = nvf_columns
+	}
+	else_if = {
+		limit = { has_idea = nvf_columns NOT = { has_country_flag = nvf_columns_live } }
+		remove_ideas = nvf_columns
+	}
+	clr_country_flag = nvf_columns_live
+}
+nvf_sync_nv_depots_live_nv_depots = {
+	if = {
+		limit = { has_country_flag = nv_depots_live NOT = { has_idea = nv_depots } }
+		add_ideas = nv_depots
+	}
+	else_if = {
+		limit = { has_idea = nv_depots NOT = { has_country_flag = nv_depots_live } }
+		remove_ideas = nv_depots
+	}
+	clr_country_flag = nv_depots_live
+}
+nvf_sync_nvf_guides_live_nvf_guides = {
+	if = {
+		limit = { has_country_flag = nvf_guides_live NOT = { has_idea = nvf_guides } }
+		add_ideas = nvf_guides
+	}
+	else_if = {
+		limit = { has_idea = nvf_guides NOT = { has_country_flag = nvf_guides_live } }
+		remove_ideas = nvf_guides
+	}
+	clr_country_flag = nvf_guides_live
+}
+nvf_sync_nv_boats_live_nv_boats = {
+	if = {
+		limit = { has_country_flag = nv_boats_live NOT = { has_idea = nv_boats } }
+		add_ideas = nv_boats
+	}
+	else_if = {
+		limit = { has_idea = nv_boats NOT = { has_country_flag = nv_boats_live } }
+		remove_ideas = nv_boats
+	}
+	clr_country_flag = nv_boats_live
+}
+nvf_sync_nv_guild_live_nv_guild = {
+	if = {
+		limit = { has_country_flag = nv_guild_live NOT = { has_idea = nv_guild } }
+		add_ideas = nv_guild
+	}
+	else_if = {
+		limit = { has_idea = nv_guild NOT = { has_country_flag = nv_guild_live } }
+		remove_ideas = nv_guild
+	}
+	clr_country_flag = nv_guild_live
+}
+nvf_index_BHL = {
+	for_each_scope_loop = {
+		array = BHL.nvf_invaders
+		if = {
+			limit = { NOT = { has_war_with = BHL } }
+			nvf_clear_call_BHL = yes
+		}
+		else_if = {
+			limit = {
+				has_country_flag = nvf_window_BHL
+				OR = { NOT = { nvf_invading_BHL = yes } BHL = { nvf_ready = no } }
+			}
+			clr_country_flag = nvf_window_BHL
+		}
+	}
+	clear_array = nvf_invaders
+	every_enemy_country = {
+		limit = { has_country_flag = nvf_target@BHL }
+		add_to_array = { BHL.nvf_invaders = THIS }
+	}
+}
+nvf_index_SXN = {
+	for_each_scope_loop = {
+		array = SXN.nvf_invaders
+		if = {
+			limit = { NOT = { has_war_with = SXN } }
+			nvf_clear_call_SXN = yes
+		}
+		else_if = {
+			limit = {
+				has_country_flag = nvf_window_SXN
+				OR = { NOT = { nvf_invading_SXN = yes } SXN = { nvf_ready = no } }
+			}
+			clr_country_flag = nvf_window_SXN
+		}
+	}
+	clear_array = nvf_invaders
+	every_enemy_country = {
+		limit = { has_country_flag = nvf_target@SXN }
+		add_to_array = { SXN.nvf_invaders = THIS }
+	}
+}
+nvf_index_HJO = {
+	for_each_scope_loop = {
+		array = HJO.nvf_invaders
+		if = {
+			limit = { NOT = { has_war_with = HJO } }
+			nvf_clear_call_HJO = yes
+		}
+		else_if = {
+			limit = {
+				has_country_flag = nvf_window_HJO
+				OR = { NOT = { nvf_invading_HJO = yes } HJO = { nvf_ready = no } }
+			}
+			clr_country_flag = nvf_window_HJO
+		}
+	}
+	clear_array = nvf_invaders
+	every_enemy_country = {
+		limit = { has_country_flag = nvf_target@HJO }
+		add_to_array = { HJO.nvf_invaders = THIS }
+	}
+}
+nvf_index_ZHY = {
+	for_each_scope_loop = {
+		array = ZHY.nvf_invaders
+		if = {
+			limit = { NOT = { has_war_with = ZHY } }
+			nvf_clear_call_ZHY = yes
+		}
+		else_if = {
+			limit = {
+				has_country_flag = nvf_window_ZHY
+				OR = { NOT = { nvf_invading_ZHY = yes } ZHY = { nvf_ready = no } }
+			}
+			clr_country_flag = nvf_window_ZHY
+		}
+	}
+	clear_array = nvf_invaders
+	every_enemy_country = {
+		limit = { has_country_flag = nvf_target@ZHY }
+		add_to_array = { ZHY.nvf_invaders = THIS }
+	}
+}
+nvf_clear_call_ION = {
+	clr_country_flag = nvf_called@ION
+	clr_country_flag = nvf_window_ION
+	clr_country_flag = nvf_target@ION
+	clr_country_flag = nvf_aid_ION@ION
+	clr_country_flag = nvf_answer_ION@ION
+	clr_country_flag = nvf_aid_ION@BHL
+	clr_country_flag = nvf_answer_ION@BHL
+	clr_country_flag = nvf_aid_ION@SXN
+	clr_country_flag = nvf_answer_ION@SXN
+	clr_country_flag = nvf_aid_ION@HJO
+	clr_country_flag = nvf_answer_ION@HJO
+	clr_country_flag = nvf_aid_ION@ZHY
+	clr_country_flag = nvf_answer_ION@ZHY
+}
+nvf_clear_call_BHL = {
+	clr_country_flag = nvf_called@BHL
+	clr_country_flag = nvf_window_BHL
+	clr_country_flag = nvf_target@BHL
+	clr_country_flag = nvf_aid_BHL@ION
+	clr_country_flag = nvf_answer_BHL@ION
+	clr_country_flag = nvf_aid_BHL@BHL
+	clr_country_flag = nvf_answer_BHL@BHL
+	clr_country_flag = nvf_aid_BHL@SXN
+	clr_country_flag = nvf_answer_BHL@SXN
+	clr_country_flag = nvf_aid_BHL@HJO
+	clr_country_flag = nvf_answer_BHL@HJO
+	clr_country_flag = nvf_aid_BHL@ZHY
+	clr_country_flag = nvf_answer_BHL@ZHY
+}
+nvf_clear_call_SXN = {
+	clr_country_flag = nvf_called@SXN
+	clr_country_flag = nvf_window_SXN
+	clr_country_flag = nvf_target@SXN
+	clr_country_flag = nvf_aid_SXN@ION
+	clr_country_flag = nvf_answer_SXN@ION
+	clr_country_flag = nvf_aid_SXN@BHL
+	clr_country_flag = nvf_answer_SXN@BHL
+	clr_country_flag = nvf_aid_SXN@SXN
+	clr_country_flag = nvf_answer_SXN@SXN
+	clr_country_flag = nvf_aid_SXN@HJO
+	clr_country_flag = nvf_answer_SXN@HJO
+	clr_country_flag = nvf_aid_SXN@ZHY
+	clr_country_flag = nvf_answer_SXN@ZHY
+}
+nvf_clear_call_HJO = {
+	clr_country_flag = nvf_called@HJO
+	clr_country_flag = nvf_window_HJO
+	clr_country_flag = nvf_target@HJO
+	clr_country_flag = nvf_aid_HJO@ION
+	clr_country_flag = nvf_answer_HJO@ION
+	clr_country_flag = nvf_aid_HJO@BHL
+	clr_country_flag = nvf_answer_HJO@BHL
+	clr_country_flag = nvf_aid_HJO@SXN
+	clr_country_flag = nvf_answer_HJO@SXN
+	clr_country_flag = nvf_aid_HJO@HJO
+	clr_country_flag = nvf_answer_HJO@HJO
+	clr_country_flag = nvf_aid_HJO@ZHY
+	clr_country_flag = nvf_answer_HJO@ZHY
+}
+nvf_clear_call_ZHY = {
+	clr_country_flag = nvf_called@ZHY
+	clr_country_flag = nvf_window_ZHY
+	clr_country_flag = nvf_target@ZHY
+	clr_country_flag = nvf_aid_ZHY@ION
+	clr_country_flag = nvf_answer_ZHY@ION
+	clr_country_flag = nvf_aid_ZHY@BHL
+	clr_country_flag = nvf_answer_ZHY@BHL
+	clr_country_flag = nvf_aid_ZHY@SXN
+	clr_country_flag = nvf_answer_ZHY@SXN
+	clr_country_flag = nvf_aid_ZHY@HJO
+	clr_country_flag = nvf_answer_ZHY@HJO
+	clr_country_flag = nvf_aid_ZHY@ZHY
+	clr_country_flag = nvf_answer_ZHY@ZHY
+}

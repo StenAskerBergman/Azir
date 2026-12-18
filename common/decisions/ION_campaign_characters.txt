@@ -217,7 +217,21 @@ ION_campaign_roster = {
 	ION_roster_install_zed = {
 		icon = generic_political_discourse
 		cost = 35
-		visible = { has_country_flag = ION_constitution_mandate has_country_flag = ION_zed_order_platform NOT = { has_country_flag = ION_zed_executive } }
+		visible = {
+			has_country_flag = ION_zed_order_platform
+			NOT = { has_country_flag = ION_zed_executive }
+			OR = {
+				AND = {
+					has_country_flag = ION_navori_province
+					has_completed_focus = ION_zed_order_compact
+					has_character = ION_placidium_council
+				}
+				AND = {
+					NOT = { has_country_flag = ION_navori_province }
+					has_country_flag = ION_constitution_mandate
+				}
+			}
+		}
 		available = { ION_campaign_council_seated = yes has_government = mages has_character = ION_zed ION_zed = { is_unit_leader = yes } ION_orders_groves_shadow_service_terms = yes }
 		complete_effect = {
 			set_country_flag = ION_zed_executive
@@ -232,8 +246,7 @@ ION_campaign_roster = {
 		visible = { has_country_flag = ION_zed_executive }
 		available = { ION_campaign_council_seated = yes has_government = mages }
 		complete_effect = {
-			clr_country_flag = ION_zed_executive
-			ION_roster_install_shaito = yes
+			ION_roster_end_zed_executive = yes
 		}
 		ai_will_do = { factor = 0 }
 	}
