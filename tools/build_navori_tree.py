@@ -39,6 +39,13 @@ def build(tag, title, expected):
                           needs=[re.findall(r"focus = (\w+)", g) for g in groups],
                           excludes=re.findall(r"focus = (\w+)", " ".join(exclusions)), script=block.strip())
 
+    # Regional anchors have separate horizontal offsets for the provincial tags.
+    if tag != "ION":
+        for node in nodes.values():
+            match = re.search(r"offset = \{ x = (-?\d+) y = 0 trigger = \{ tag = " + tag + r" \}", node["script"])
+            if match:
+                node["x"] += int(match[1])
+
     def position(key):
         node = nodes[key]
         x, y = position(node["parent"]) if node["parent"] else (0, 0)
