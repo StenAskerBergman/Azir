@@ -24,7 +24,7 @@ Relevant context includes the [paused-focus guidance](https://trello.com/c/QlIt7
 
 ## Planning and execution
 
-For future task creation and budget decisions, use the [Agent Model Cost Effectiveness Execution Table](<documentation/Agent Model Cost Effectiveness Execution Table.md>). It records the 26 November 2026 Astra approval threshold, regional ownership, expected evidence by role and examples of when a story warrants deeper review.
+For future task creation and budget decisions, use the [Agent Model Cost Effectiveness Execution Table](<documentation/Agent Model Cost Effectiveness Execution Table.md>). It records the 18 December 2026 subscription-only Astra guidance, regional ownership, expected evidence by role and examples of when a story warrants deeper review.
 
 Commit boundaries are defined in [COMMIT_SCOPE.md](COMMIT_SCOPE.md) and `commit-scope.json`. Classify each batch explicitly and run the staged-path checker before committing. Unclassified paths stay out; earlier checkpoint authorization does not carry forward to new changes.
 

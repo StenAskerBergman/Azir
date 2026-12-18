@@ -9,7 +9,7 @@ Updated 4 December 2026. This is the execution map for the open work in [Country
 - Reuse completed source audits and accepted designs. Keep design decisions, implementation, static checks, native play, multiplayer and packaging evidence separate.
 - The author performs all HOI4 interface and gameplay checks. The current agent prepares exact launches and acceptance steps; it does not operate the game.
 - Do not contact or wake another Codex chat, including PTT, without explicit permission in the current chat naming that recipient and purpose. No contact is part of this plan.
-- Proposed worker slots below are task-local roles, not existing chat assignments. No worker is dispatched by saving this map. Use the existing cost table: Standard speed, Light effort by default; Sol Light for source repair, Terra Light for bounded narrative/visual interpretation, Luna Light or a script for exact inventory. Do not start Astra work without the required individual author approval.
+- Proposed worker slots below are task-local roles, not existing chat assignments. No worker is dispatched by saving this map. Use the existing cost table: Standard speed, Light effort by default; Sol Light for source repair, Terra Light for bounded narrative/visual interpretation, Luna Light or a script for exact inventory. Use Astra within authorized Azir work and the subscription allowance.
 
 ## Order of work
 
