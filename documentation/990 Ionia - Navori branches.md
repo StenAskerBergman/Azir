@@ -4,6 +4,10 @@ Design for review · [Regional rules](<990 Ionia - Six campaigns.md>) · [Govern
 
 Irelia returns to a hall filled with people who fought together. A ferryman asks when the army will return his boat. His sister wants the same boat sent back for another load of wounded. Either can appeal to the promise Irelia made at the river. Give the player that argument before asking who should lead the First Lands.
 
+## Approved relief opening · 18 December 2026
+
+After Publish the Assembly's Accounts, Relief for the Displaced follows rice, bedding and ferry payments to the kitchens. One Fare Left Over finds twelve bowls and eleven arrivals. The player can protect the boatman's family or read the list aloud. In The War Never Ended other families identify the Brotherhood summons. The hearing feeds the existing Irelia, Karma and Brotherhood routes. The passenger, his family, the captain and the disputed order are original fiction for the postwar 990 campaign. The crossing has no named destination.
+
 ## How to read the tree
 
 Preserve the seven local focuses and four joint entries. Use the [split opening repair](<990 Five Governments.md>) for the sixteen council nodes, nineteen constitutional focuses, eleven orders and grove focuses, six Spirit Road entries and six coastal entries. These 69 entries include the restored links. Today's split selection does not expose all 69. The 36 rows below extend them. Each ID begins with ION_. A short dependency uses that prefix. An ampersand requires both. Durations are days. Every political continuation requires its governing institution. The executive fork uses the existing National Mandate. Preserve its deadline through every change of chair.
@@ -68,3 +72,7 @@ Shaito and Zed share one office. A valid succession can change which program ope
 Keep [the current three starting definitions](../common/ideas/ION_starting_spirits.txt). Preserve the −5% stability and +5% war support of The Unhealed Wound until ratification. Keep the Placidium at +5% PP gain and +2% stability while 85 is held. Fighting Pits lasts to ring regulation. Add **Winter in the Camps** for −3% recruitable population factor and −3% construction speed until close_camps. Represent the Brotherhood by the veterans' hearings, local magic by the grove outcomes and division by the shared political rules. Avoid charging the same loss through three additional modifiers.
 
 **Checks.** Reach all four constitutional closings with no personal tail completed. Complete the Assembly after refusing the Bahrl register. Retire Irelia with an outstanding offer. Remove Zed between the last two votes. Check the mandate timer and program replacement. Deny every private witness and verify the coastal report remains reachable. Save and restore during the reserve release. Test a full stockpile shortage without creating equipment.
+
+## Approved opening pace, 18 December 2026
+
+River Assembly directly opens Borrowed Boats, Weh Le Routes and Resistance Armory. Reopen the Azure Farms still requires Borrowed Boats. Boats occupies (20, 1), directly above Farms.
