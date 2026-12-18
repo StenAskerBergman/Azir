@@ -52,6 +52,7 @@ def main():
         "rt_economic_policies", "rt_cultural_policies", "research_production", "rt_legislation"]
     for key, row in rows[2:7]:
         assert len(re.findall(r"\b(?:character_)?slot\s*=", row)) == 6, key
+        assert "is_debug" not in row and "politics_tab = no" not in row, key
     assert all("politics_tab = no" in row for _, row in rows[7:])
     assert len(re.findall(r"\bslot\s*=", rows[7][1])) == 30
     gui = read("interface/countrypoliticsview.gui")
@@ -74,6 +75,9 @@ def main():
     from build_rt_legislation import build
     for path, lines in build().items():
         assert read(path) == "\n".join(lines) + "\n", path
+    category = nested_block(script("common/decisions/categories/rt_legislation.txt"), "rt_legislation")
+    assert " ".join(nested_block(category, "visible").split()) == "is_debug = yes is_ai = no"
+    print("PASS: Laws and Ordinances requires debug mode and a human player")
     decisions = dict(blocks(nested_block(script("common/decisions/rt_legislation.txt"), "rt_legislation")))
     assert len([k for k in decisions if k.startswith("rt_read_")]) == 30
     print(f"PASS: five rows, {len(files)} DDS bindings, {len(decisions)} decision entries including navigation")

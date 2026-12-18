@@ -1,4 +1,4 @@
-"""Build the Decisions index from existing law groups. Run with --check in validation."""
+"""Build the human-only debug Decisions index and its category from existing law groups."""
 import argparse
 import re
 from collections import defaultdict
@@ -36,6 +36,16 @@ def sources():
 
 def build():
     groups = sources()
+    category = [
+        "rt_legislation = {",
+        "\ticon = generic_prepare_civil_war",
+        "\tpriority = 85",
+        "\tvisible = {",
+        "\t\tis_debug = yes",
+        "\t\tis_ai = no",
+        "\t}",
+        "}",
+    ]
     decisions = ["rt_legislation = {"]
     loc = ["l_english:", ' rt_legislation:0 "Laws and Ordinances"',
            ' rt_legislation_desc:0 "Choose a subject to review the current law and available reforms. Browsing is free. National settlements change through their own legislation."',
@@ -113,7 +123,8 @@ def build():
             sprites.extend(["\tspriteType = {", f'\t\tname = "GFX_{kind}_rt_badge_{name}"',
                             f'\t\ttexturefile = "gfx/interface/ideas/rt_laws/{stem}.dds"', "\t}"])
     sprites.append("}")
-    return {"common/decisions/rt_legislation.txt": decisions,
+    return {"common/decisions/categories/rt_legislation.txt": category,
+            "common/decisions/rt_legislation.txt": decisions,
             "common/scripted_localisation/rt_legislation.txt": texts,
             "localisation/english/rt_legislation_l_english.yml": loc,
             "interface/rt_law_badges.gfx": sprites}

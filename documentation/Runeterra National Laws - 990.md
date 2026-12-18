@@ -14,7 +14,11 @@ Politics has **five rows of six**. War Council and Research & Production retain 
 | Government & Culture | Administration, Council Authority, Civic Standing, Slavery & Servitude, Magical Practice, Faith |
 | Research & Production | Four manufacturers, an industrial concern, a theorist |
 
-### Decisions → Laws and Ordinances
+### Debug only · Decisions → Laws and Ordinances
+
+The author has reserved direct law changes through this index for human players in debug mode for now. In a normal game the entire category stays hidden. The five Politics rows, existing laws, national decisions, focus rewards and settlement effects keep their usual rules. A law that depends on a hidden reform still requires it.
+
+For comparison, check the same country in a normal game and with `-debug` (launcher option `-GameDebug`). Only the debug human should see [the category](../common/decisions/categories/rt_legislation.txt). The index builder generates its visibility rule alongside the decisions.
 
 Choose a book and a topic. Hover to see the current law. Reading and returning are free. The six books cover 30 additional law groups. Changes use the original law prices and national requirements. A binding settlement is read-only and its own legislation remains authoritative. AI does not navigate the index.
 
@@ -27,7 +31,7 @@ Choose a book and a topic. Hover to see the current law. Reading and returning a
 | Arcane Affairs | Mage status, arcane teaching, wild magic, artifacts, forbidden arts |
 | Religious Practice | Rituals, spiritual leaders, sacred sites, burials, shrines |
 
-**Frostguard check.** Select Keepers of the Three Sisters under Faith. In Religious Practice open Rituals and inspect Vigil of the Deep Seal before and after the Frostguard oath focus. Repealing the Keepers while the Vigil is active must remain blocked. Return to Rituals and restore the previous custom before trying again. Verify the back buttons, displayed cost and a save reload.
+**Frostguard debug check.** Select Keepers of the Three Sisters under Faith. In Religious Practice open Rituals and inspect Vigil of the Deep Seal before and after the Frostguard oath focus. Repealing the Keepers while the Vigil is active must remain blocked. Return to Rituals and restore the previous custom before trying again. Verify the back buttons, displayed cost and a save reload.
 
 **Cross-row checks.** Seasonal Service opens One per Hearth. Career Service and a paid host require a payroll. Public Granaries in supply opens the corresponding economy. Guild Charters opens Workshop Contracts. Open Exchanges enables Scholars’ Exchange. These are enactment checks. Changing the prerequisite later does not automatically undo a purchase.
 
