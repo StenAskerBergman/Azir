@@ -10,12 +10,34 @@ ION_ct_transfer_kennen = {
 }
 
 ION_ct_transfer_home_champions = {
+	if = {
+		limit = { has_character = ION_sett }
+		if = { limit = { ION_sett = { is_hired_as_advisor = yes } } deactivate_advisor = ION_sett }
+		ION_sett = { set_nationality = event_target:ION_ct_receiver }
+	}
 	ION_ct_transfer_wuju_masters = yes
 	ION_ct_transfer_kennen = yes
 }
 
 # Scope: an Ionian polity being destroyed by a non-Ionian power. Champions seek refuge at home, then in Navori, then with any Ionian polity.
 ION_ct_shelter_home_champions = {
+	# Keep the sole adviser reachable if another power absorbs the colony.
+	if = {
+		limit = { has_character = ION_sett }
+		if = { limit = { ION_sett = { is_hired_as_advisor = yes } } deactivate_advisor = ION_sett }
+		if = {
+			limit = { NOT = { tag = ION } ION = { exists = yes } }
+			ION_sett = { set_nationality = ION }
+		}
+		else_if = {
+			limit = { any_other_country = { ION_pj_is_province = yes } }
+			random_other_country = {
+				limit = { ION_pj_is_province = yes }
+				save_event_target_as = ION_sett_refuge
+			}
+			ION_sett = { set_nationality = event_target:ION_sett_refuge }
+		}
+	}
 	if = {
 		limit = { ION_ct_holds_wuju_masters = yes }
 		if = {

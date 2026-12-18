@@ -7,6 +7,29 @@ characters = {
 		}
 	}
 
+	ION_sett = {
+		name = ION_sett_name
+		portraits = {
+			civilian = { large = "gfx/leaders/ION/portrait_ion_sett_large.dds" small = "GFX_portrait_ion_sett_small" }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ION_sett
+			ledger = civilian
+			cost = 100
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = ION_sett_access_tt
+					OR = {
+						AND = { tag = NIO original_tag = NIO controls_state = 68 }
+						AND = { ION_pj_is_province = yes has_country_flag = ION_sett_available }
+					}
+				}
+			}
+			traits = { ION_sett_pit_boss }
+		}
+	}
+
 	ION_irelia = {
 		name = ION_irelia_name
 		gender = female

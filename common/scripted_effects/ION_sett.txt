@@ -1,0 +1,47 @@
+# The colonial contract lapses even if a third party takes the outpost.
+ION_sett_end_colonial_post = {
+	if = {
+		limit = { has_character = ION_sett NOT = { controls_state = 68 } ION_sett = { is_hired_as_advisor = yes } }
+		deactivate_advisor = ION_sett
+	}
+}
+
+# Country scope. A provincial successor inherits the personal agreement.
+ION_sett_review = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = ION_sett_available }
+			ION_pj_is_province = yes
+			OR = {
+				AND = { tag = ION original_tag = ION }
+				AND = { has_country_flag = ION_reg_received_union ION_reg_all_seats = yes }
+			}
+			OR = {
+				controls_state = 68
+				AND = { has_character = ION_sett ION_sett = { has_character_flag = ION_sett_agreed } }
+			}
+		}
+		if = {
+			limit = { NOT = { has_character = ION_sett } }
+			save_event_target_as = ION_sett_recipient
+			every_other_country = {
+				limit = { has_character = ION_sett }
+				if = { limit = { ION_sett = { is_hired_as_advisor = yes } } deactivate_advisor = ION_sett }
+				ION_sett = { set_nationality = event_target:ION_sett_recipient }
+			}
+		}
+		if = {
+			limit = { has_character = ION_sett }
+			ION_sett_offer = yes
+		}
+	}
+}
+
+ION_sett_offer = {
+	set_country_flag = ION_sett_available
+	if = {
+		limit = { ION_sett = { NOT = { has_character_flag = ION_sett_agreed } } }
+		ION_sett = { set_character_flag = ION_sett_agreed }
+		country_event = { id = ion_sett.1 }
+	}
+}

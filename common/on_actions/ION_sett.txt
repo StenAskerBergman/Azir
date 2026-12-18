@@ -1,0 +1,18 @@
+on_actions = {
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = { FROM.FROM = { state = 68 } }
+				NIO = { ION_sett_end_colonial_post = yes }
+				ION_sett_review = yes
+			}
+		}
+	}
+	# Catch scripted transfers and unions completed while the outpost is already held.
+	on_daily_NIO = { effect = { ION_sett_end_colonial_post = yes } }
+	on_daily_ION = { effect = { ION_sett_review = yes } }
+	on_daily_BHL = { effect = { ION_sett_review = yes } }
+	on_daily_SXN = { effect = { ION_sett_review = yes } }
+	on_daily_HJO = { effect = { ION_sett_review = yes } }
+	on_daily_ZHY = { effect = { ION_sett_review = yes } }
+}
