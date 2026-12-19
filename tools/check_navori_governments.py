@@ -47,9 +47,36 @@ def check_membership(trees, routes):
         "ION_legacy_orders_groves_hear_the_groves": [[chain[-1]]],
         "ION_legacy_terms_of_union": [[chain[-1]]],
     }, entries
+    check_legacy_visibility(council, shared, entries)
     for key in charters:
         assert set(council[key]["excludes"]) == charters - {key}
     assert "ION_roster_install_xayah = yes" in council["ION_legacy_ratify_vastayan_covenant"]["script"]
+
+
+def check_legacy_visibility(council, shared, entries):
+    """Model the fresh ION screenshot where Council descendants followed shared parents."""
+    # Follow prerequisites across the tree boundary before checking visibility.
+    exposed = set(entries)
+    while True:
+        children = {key for key, node in council.items()
+                    if any(exposed.intersection(group) for group in node["needs"])}
+        if children <= exposed:
+            break
+        exposed.update(children)
+    assert exposed == council.keys() - shared, ("Unexpected Council descendants", exposed ^ (council.keys() - shared))
+
+    # Check every descendant independently, including branches with OR prerequisites.
+    # The unflagged Council must retain them, and shared hearings must stay visible.
+    guard = "allow_branch = { NOT = { has_country_flag = ION_navori_province } }"
+    unsafe = []
+    for key, node in council.items():
+        script = node["script"]
+        conditions = [" ".join(body.split()) for _, body in
+                      blocks(script[script.index("{")+1:-1], {"allow_branch"})]
+        if conditions != ([guard] if key in exposed else []):
+            unsafe.append(key)
+    assert not unsafe, ("Incorrect Council visibility", len(unsafe), sorted(unsafe)[:6])
+    print(f"PASS: {len(entries)} Council entries, {len(exposed)} guarded focuses, {len(shared)} shared focuses.")
 
 
 def check_connectors(nodes):

@@ -33,7 +33,11 @@ def blocks(source, kinds):
 
 
 def tree_members(source, tree_id):
-    """Resolve local ownership first. Only shared and joint definitions propagate."""
+    """Resolve declared ownership for the preview, not engine visibility.
+
+    check_navori_governments separately checks the legacy branches that HOI4
+    displayed under shared parents even though they belong to the other tree.
+    """
     shared, local, trees, seen = {}, {}, {}, set()
 
     def register(block, dest):
@@ -56,7 +60,7 @@ def tree_members(source, tree_id):
     tree = trees[tree_id]
     imports = set(re.findall(r"(?m)^\s*shared_focus\s*=\s*(\w+)", tree))
     assert imports <= shared.keys(), (tree_id, imports - shared.keys())
-    # Expand shared descendants, never local focuses from another tree.
+    # Expand shared descendants for the selected tree's intended layout.
     children = {}
     for key, block in shared.items():
         for group in re.findall(r"prerequisite\s*=\s*\{([^}]+)", block):
