@@ -13,42 +13,97 @@ for tag in countries:
         names.update(re.findall(r'(?m)^\s*(\w+):\d*\s+"(.*)"', path.read_text(encoding="utf-8-sig")))
 
 
-def build(tag, title, expected):
+def blocks(source, kinds):
+    """Yield named blocks directly inside this scope, ignoring strings and comments."""
+    depth = 0
+    tokens = r'#[^\n]*|"(?:\\.|[^"\\])*"|(\w+)\s*=\s*\{|[{}]'
+    for token in re.finditer(tokens, source):
+        if token[0][0] in '#"':
+            continue
+        if token[0] == "}":
+            depth -= 1
+            assert depth >= 0, "Unmatched }"
+            if depth == 0 and kind in kinds:
+                yield kind, source[start:token.end()]
+        else:
+            if depth == 0:
+                kind, start = token[1], token.start()
+            depth += 1
+    assert depth == 0, "Unclosed focus block"
+
+
+def tree_members(source, tree_id):
+    """Resolve local ownership first. Only shared and joint definitions propagate."""
+    shared, local, trees, seen = {}, {}, {}, set()
+
+    def register(block, dest):
+        key = re.search(r"\bid\s*=\s*(\w+)", block)[1]
+        assert key not in seen, ("Duplicate definition", key)
+        seen.add(key)
+        if dest is not None:
+            dest[key] = block
+
+    for kind, block in blocks(source, {"focus_tree", "shared_focus", "joint_focus"}):
+        if kind != "focus_tree":
+            register(block, shared)
+            continue
+        key = re.search(r"\bid\s*=\s*(\w+)", block)[1]
+        assert key not in trees, key
+        trees[key] = block
+        for _, child in blocks(block[block.index("{")+1:-1], {"focus"}):
+            register(child, local if key == tree_id else None)
+
+    tree = trees[tree_id]
+    imports = set(re.findall(r"(?m)^\s*shared_focus\s*=\s*(\w+)", tree))
+    assert imports <= shared.keys(), (tree_id, imports - shared.keys())
+    # Expand shared descendants, never local focuses from another tree.
+    children = {}
+    for key, block in shared.items():
+        for group in re.findall(r"prerequisite\s*=\s*\{([^}]+)", block):
+            for parent in re.findall(r"focus\s*=\s*(\w+)", group):
+                children.setdefault(parent, set()).add(key)
+    pending = list(imports)
+    while pending:
+        for key in children.get(pending.pop(), ()):
+            if key not in imports:
+                imports.add(key)
+                pending.append(key)
+    return tree, {**local, **{k: v for k, v in shared.items() if k in imports}}
+
+
+def build(tag, title, expected, *, legacy=False):
     shared = (focus_dir / "ION_provincial_990.txt").read_text(encoding="utf-8-sig")
     own = next(focus_dir.glob(tag+"*provinc*.txt")).read_text(encoding="utf-8-sig")
-    opening = re.search(r"initial_show_position\s*=\s*\{\s*focus = (\w+)", own)[1]
+    tree_id = re.search(r"focus_tree\s*=\s*\{\s*id\s*=\s*(\w+)", own)[1]
+    if tag == "ION":
+        tree_id = "ION_council_focus" if legacy else "ION_navori_focus"
+    else:
+        assert not legacy
     source = shared if tag == "ION" else own + "\n" + shared
+    tree, members = tree_members(source, tree_id)
+    opening = re.search(r"initial_show_position\s*=\s*\{\s*focus = (\w+)", tree)[1]
+    assert opening in members, (tree_id, opening)
     nodes = {}
-    pattern = r"(?m)^[ \t]*(?:shared_|joint_)?focus = \{\s*id = (\w+)"
-    for match in re.finditer(pattern, source):
-        key = match[1]
-        if key.startswith("ION_legacy_"):
-            continue
-        if tag != "ION" and key.startswith("ION_") and not key.startswith(("ION_reg_", "ION_pj_", "ION_provinces_joint_")):
-            continue
-        depth = 1
-        for end in range(match.end(), len(source)):
-            depth += (source[end] == "{") - (source[end] == "}")
-            if not depth:
-                break
-        block = source[match.start():end+1]
+    for key, block in members.items():
         fields = dict(re.findall(r"(?m)^\s*(x|y|cost|relative_position_id) = (-?\w+)", block))
         groups = re.findall(r"prerequisite\s*=\s*\{([^}]+)", block)
         exclusions = re.findall(r"mutually_exclusive\s*=\s*\{([^}]+)", block)
         assert key not in nodes
-        offset = re.search(r"offset = \{ x = (-?\d+) y = (-?\d+) trigger = \{ (?:tag = ION|has_country_flag = ION_navori_province) ", block)
-        dx, dy = map(int, offset.groups()) if tag == "ION" and offset else (0, 0)
+        dx = dy = 0
+        for _, offset in blocks(block[block.index("{")+1:-1], {"offset"}):
+            match = re.fullmatch(
+                r"offset = \{ x = (-?\d+) y = (-?\d+) trigger = \{ "
+                r"(tag = \w+|has_country_flag = ION_navori_province) \} \}",
+                " ".join(offset.split()),
+            )
+            assert match, (key, offset)
+            if match[3] == f"tag = {tag}" or (match[3].startswith("has_country_flag") and tree_id == "ION_navori_focus"):
+                dx += int(match[1])
+                dy += int(match[2])
         nodes[key] = dict(name=names[key], desc=names[key+"_desc"], days=int(fields["cost"])*7,
                           parent=fields.get("relative_position_id"), x=int(fields["x"])+dx, y=int(fields["y"])+dy,
                           needs=[re.findall(r"focus = (\w+)", g) for g in groups],
                           excludes=re.findall(r"focus = (\w+)", " ".join(exclusions)), script=block.strip())
-
-    # Regional anchors have separate horizontal offsets for the provincial tags.
-    if tag != "ION":
-        for node in nodes.values():
-            match = re.search(r"offset = \{ x = (-?\d+) y = 0 trigger = \{ tag = " + tag + r" \}", node["script"])
-            if match:
-                node["x"] += int(match[1])
 
     def position(key):
         node = nodes[key]
@@ -56,7 +111,10 @@ def build(tag, title, expected):
         return x + node["x"], y + node["y"]
 
     assert len(nodes) == expected, (tag, len(nodes), expected)
-    assert all(f"shared_focus = {anchor}" in own for anchor in ("ION_reg_first_letters", "ION_provinces_joint_root"))
+    regional = {"ION_provinces_joint_root", "ION_reg_first_letters"}
+    assert (regional & nodes.keys()) == (set() if legacy else regional), tree_id
+    legacy_ids = {k for k in nodes if k.startswith("ION_legacy_")}
+    assert len(legacy_ids) == (32 if legacy else 0), (tree_id, legacy_ids)
     coords = {k: position(k) for k in nodes}
     left = min(x for x, y in coords.values())
     for key, (x, y) in coords.items():
@@ -69,10 +127,10 @@ def build(tag, title, expected):
             assert all(coords[p][1] < y for p in group), (tag,key,group)
 
     # Local country content must never become a descendant of a shared root.
-    links = {"ION_provinces_joint_root", "ION_reg_first_letters"}
+    links = set() if legacy else regional.copy()
     for _ in range(len(nodes)):
         links.update(k for k, v in nodes.items() if any(links.intersection(group) for group in v["needs"]))
-    assert len(links) == 32 and all(k.startswith(("ION_reg_", "ION_pj_", "ION_provinces_")) for k in links), links
+    assert len(links) == (0 if legacy else 32) and all(k.startswith(("ION_reg_", "ION_pj_", "ION_provinces_")) for k in links), links
     assert "ION_navori_public_budget" not in links
     assert all(len(v["name"]) > 0 and v["desc"] for v in nodes.values())
     print(title, len(nodes), "focuses", len(links), "regional")

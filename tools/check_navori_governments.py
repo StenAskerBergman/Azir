@@ -1,10 +1,75 @@
 """Static regression checks for the Navori government split. No game or file writes."""
-from build_navori_tree import build, countries, root
+from build_navori_tree import blocks, build, countries, root
 import re
 
 
 def source(path):
     return (root / path).read_text(encoding="utf-8-sig")
+
+
+def check_membership(trees, routes):
+    """Test both starts before reasoning about their rendered positions."""
+    script = source("common/national_focus/ION_provincial_990.txt")
+    selectors = {}
+    for _, tree in blocks(script, {"focus_tree"}):
+        key = re.search(r"\bid\s*=\s*(\w+)", tree)[1]
+        (_, country), = blocks(tree[tree.index("{")+1:-1], {"country"})
+        selectors[key] = " ".join(country.split())
+    flag = "has_country_flag = ION_navori_province"
+    assert set(selectors) == {"ION_navori_focus", "ION_council_focus"}
+    assert f"tag = ION {flag}" in selectors["ION_navori_focus"]
+    assert f"tag = ION NOT = {{ {flag} }}" in selectors["ION_council_focus"]
+    assert "set_country_flag = ION_navori_province" in source("history/countries/ION - Ionia.txt")
+    startup = source("common/on_actions/ION_coastal_watch.txt")
+    for tree_id in selectors:
+        assert f"load_focus_tree = {{ tree = {tree_id} keep_completed = yes }}" in startup
+
+    navori = trees["ION"]
+    council, _ = build("ION", "Legacy Council", 59, legacy=True)
+    shared = navori.keys() & council.keys()
+    assert len(shared) == 27 and not routes.keys() & council.keys()
+    regional = set.intersection(*(set(tree) for tree in trees.values()))
+    assert len(regional) == 32 and not regional & council.keys()
+    for tag, tree in trees.items():
+        if tag != "ION":
+            assert tree.keys() & navori.keys() == regional, tag
+    chain = ("ION_navori_river_assembly", "ION_convene_provincial_council",
+             "ION_witnesses_of_placidium", "ION_hear_the_provinces")
+    for parent, child in zip(chain, chain[1:]):
+        assert child in shared and navori[child]["needs"] == [[parent]], child
+
+    # Six local Council entries depend directly on shared testimony or convening.
+    charters = {k.replace("ION_", "ION_legacy_", 1) for k in routes}
+    entries = {k: v["needs"] for k, v in council.items() if k not in shared
+               and any(shared.intersection(group) for group in v["needs"])}
+    assert entries == {
+        **{k: [[chain[1]]] for k in charters},
+        "ION_legacy_orders_groves_hear_the_groves": [[chain[-1]]],
+        "ION_legacy_terms_of_union": [[chain[-1]]],
+    }, entries
+    for key in charters:
+        assert set(council[key]["excludes"]) == charters - {key}
+    assert "ION_roster_install_xayah = yes" in council["ION_legacy_ratify_vastayan_covenant"]["script"]
+
+
+def check_connectors(nodes):
+    """Check Navori's preview geometry. Native line routing still needs visual QA."""
+    conflicts = []
+    for key, node in nodes.items():
+        # Each exclusion connects to the next alternative on the same row.
+        right = [nodes[k]["x"] for k in node["excludes"] if nodes[k]["x"] > node["x"]]
+        if right:
+            for other, mid in nodes.items():
+                if mid["y"] == node["y"] and node["x"] < mid["x"] < min(right):
+                    conflicts.append(("exclusion", key, other))
+        # The preview drops vertically from the parent to the gap above its child.
+        for group in node["needs"]:
+            for parent in group:
+                start = nodes[parent]
+                for other, mid in nodes.items():
+                    if start["y"] < mid["y"] < node["y"] and abs(start["x"] - mid["x"]) < 89:
+                        conflicts.append(("prerequisite", parent, key, other))
+    assert not conflicts, conflicts
 
 
 def check():
@@ -48,11 +113,8 @@ def check():
     assert not re.search("promote_character|ION_roster_install_|ION_constitution_", hills["script"])
     assert nodes["ION_a_reconstruction_budget"]["needs"] == [["ION_terms_of_union"]]
     assert nodes["ION_terms_of_union"]["needs"] == [["ION_hear_the_provinces"]]
-    script = source("common/national_focus/ION_provincial_990.txt")
-    council = script.split("id = ION_council_focus")[1].split("# 10")[0]
-    for key in seats | {"ION_ratify_vastayan_covenant"}:
-        assert "id = " + key.replace("ION_", "ION_legacy_", 1) in council
-    assert "ION_roster_install_xayah = yes" in council
+    check_membership(trees, routes)
+    check_connectors(nodes)
     roster = source("common/decisions/ION_campaign_characters.txt")
     appoint = roster.split("ION_roster_install_zed = {")[1].split("ION_roster_recall_zed = {")[0]
     for token in ("cost = 35", "has_completed_focus = ION_zed_order_compact",
