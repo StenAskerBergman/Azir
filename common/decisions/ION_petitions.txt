@@ -1,0 +1,862 @@
+ION_provincial_petitions = {
+	iop_karma_BHL_home = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_karma = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_safety_tt NOT = { has_country_flag = ION_bahrl_refuge_breached } } }
+		complete_effect = {
+			custom_effect_tooltip = iop_civil_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_karma = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_safety_tt NOT = { has_country_flag = ION_bahrl_refuge_breached } } }
+				iop_reserve = yes
+				add_stability = 0.02
+				set_country_flag = iop_local_BHL
+				iop_close_BHL = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_karma_BHL_ask = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_karma = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_partner_BHL_tt nv_partner_BHL = yes } custom_trigger_tooltip = { tooltip = iop_safety_tt NOT = { has_country_flag = ION_bahrl_refuge_breached } } NOT = { has_country_flag = iop_cool_BHL } }
+		complete_effect = {
+			custom_effect_tooltip = iop_dispatch_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_karma = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_partner_BHL_tt nv_partner_BHL = yes } custom_trigger_tooltip = { tooltip = iop_safety_tt NOT = { has_country_flag = ION_bahrl_refuge_breached } } NOT = { has_country_flag = iop_cool_BHL } }
+				iop_reserve = yes
+				set_country_flag = iop_pending
+				set_country_flag = iop_wait_1
+				set_country_flag = { flag = iop_cool_BHL days = 17 }
+				BHL = { country_event = { id = ionpetition.1 } }
+				country_event = { id = ionpetition.41 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	iop_karma_SXN_home = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_karma = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+		}
+		complete_effect = {
+			custom_effect_tooltip = iop_civil_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_karma = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes }
+				iop_reserve = yes
+				if = { limit = { nv_partner_SXN = yes } SXN = { add_stability = 0.02 } } else = { add_stability = 0.01 }
+				set_country_flag = iop_local_SXN
+				iop_close_SXN = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_karma_SXN_ask = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_karma = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_partner_SXN_tt nv_partner_SXN = yes } NOT = { has_country_flag = iop_cool_SXN } }
+		complete_effect = {
+			custom_effect_tooltip = iop_dispatch_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_karma = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_partner_SXN_tt nv_partner_SXN = yes } NOT = { has_country_flag = iop_cool_SXN } }
+				iop_reserve = yes
+				set_country_flag = iop_pending
+				set_country_flag = iop_wait_2
+				set_country_flag = { flag = iop_cool_SXN days = 17 }
+				SXN = { country_event = { id = ionpetition.2 } }
+				country_event = { id = ionpetition.42 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	iop_karma_HJO_home = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_karma = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+		}
+		complete_effect = {
+			custom_effect_tooltip = iop_civil_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_karma = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes }
+				iop_reserve = yes
+				add_stability = 0.02
+				set_country_flag = iop_local_HJO
+				iop_close_HJO = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_karma_HJO_ask = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_karma = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_partner_HJO_tt nv_partner_HJO = yes } NOT = { has_country_flag = iop_cool_HJO } }
+		complete_effect = {
+			custom_effect_tooltip = iop_dispatch_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_karma = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_partner_HJO_tt nv_partner_HJO = yes } NOT = { has_country_flag = iop_cool_HJO } }
+				iop_reserve = yes
+				set_country_flag = iop_pending
+				set_country_flag = iop_wait_3
+				set_country_flag = { flag = iop_cool_HJO days = 17 }
+				HJO = { country_event = { id = ionpetition.3 } }
+				country_event = { id = ionpetition.43 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	iop_karma_ZHY_home = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_karma = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			has_equipment = { support_equipment > 19 } }
+		complete_effect = {
+			custom_effect_tooltip = iop_civil_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_karma = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes has_equipment = { support_equipment > 19 } }
+				iop_reserve = yes
+				add_equipment_to_stockpile = { type = support_equipment amount = -20 } if = { limit = { nv_partner_ZHY = yes } ZHY = { add_equipment_to_stockpile = { type = support_equipment amount = 20 producer = ION } } } add_stability = 0.02
+				set_country_flag = iop_local_ZHY
+				iop_close_ZHY = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_karma_ZHY_ask = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_karma = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_partner_ZHY_tt nv_partner_ZHY = yes } NOT = { has_country_flag = iop_cool_ZHY } }
+		complete_effect = {
+			custom_effect_tooltip = iop_dispatch_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_karma = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_partner_ZHY_tt nv_partner_ZHY = yes } NOT = { has_country_flag = iop_cool_ZHY } }
+				iop_reserve = yes
+				set_country_flag = iop_pending
+				set_country_flag = iop_wait_4
+				set_country_flag = { flag = iop_cool_ZHY days = 17 }
+				ZHY = { country_event = { id = ionpetition.4 } }
+				country_event = { id = ionpetition.44 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	iop_irelia_BHL_home = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_irelia = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			OR = { AND = { NOT = { has_country_flag = iop_second } NOT = { has_political_power < 15 } } NOT = { has_political_power < 50 } } }
+		complete_effect = {
+			custom_effect_tooltip = iop_civil_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_irelia = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces iop_open = yes iop_funded = yes OR = { AND = { NOT = { has_country_flag = iop_second } NOT = { has_political_power < 15 } } NOT = { has_political_power < 50 } } }
+				iop_reserve = yes
+				add_political_power = -15 add_stability = 0.03
+				set_country_flag = iop_local_BHL
+				iop_close_BHL = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_irelia_BHL_ask = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_irelia = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_partner_BHL_tt nv_partner_BHL = yes } custom_trigger_tooltip = { tooltip = iop_safety_tt NOT = { has_country_flag = ION_bahrl_refuge_breached } } custom_trigger_tooltip = { tooltip = iop_pledge_BHL_tt has_country_flag = nv_signed_BHL } NOT = { has_country_flag = iop_cool_BHL } }
+		complete_effect = {
+			custom_effect_tooltip = iop_dispatch_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_irelia = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_partner_BHL_tt nv_partner_BHL = yes } custom_trigger_tooltip = { tooltip = iop_safety_tt NOT = { has_country_flag = ION_bahrl_refuge_breached } } custom_trigger_tooltip = { tooltip = iop_pledge_BHL_tt has_country_flag = nv_signed_BHL } NOT = { has_country_flag = iop_cool_BHL } }
+				iop_reserve = yes
+				set_country_flag = iop_pending
+				set_country_flag = iop_wait_5
+				set_country_flag = { flag = iop_cool_BHL days = 17 }
+				BHL = { country_event = { id = ionpetition.5 } }
+				country_event = { id = ionpetition.45 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	iop_irelia_SXN_home = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_irelia = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+		}
+		complete_effect = {
+			custom_effect_tooltip = iop_civil_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_irelia = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes }
+				iop_reserve = yes
+				army_experience = 10
+				set_country_flag = iop_local_SXN
+				iop_close_SXN = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_irelia_SXN_ask = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_irelia = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_partner_SXN_tt nv_partner_SXN = yes } custom_trigger_tooltip = { tooltip = iop_pledge_SXN_tt has_country_flag = nv_signed_SXN } NOT = { has_country_flag = iop_cool_SXN } }
+		complete_effect = {
+			custom_effect_tooltip = iop_dispatch_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_irelia = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_partner_SXN_tt nv_partner_SXN = yes } custom_trigger_tooltip = { tooltip = iop_pledge_SXN_tt has_country_flag = nv_signed_SXN } NOT = { has_country_flag = iop_cool_SXN } }
+				iop_reserve = yes
+				set_country_flag = iop_pending
+				set_country_flag = iop_wait_6
+				set_country_flag = { flag = iop_cool_SXN days = 17 }
+				SXN = { country_event = { id = ionpetition.6 } }
+				country_event = { id = ionpetition.46 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	iop_irelia_HJO_home = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_irelia = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+		}
+		complete_effect = {
+			custom_effect_tooltip = iop_civil_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_irelia = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes }
+				iop_reserve = yes
+				add_timed_idea = { idea = iop_boats days = 90 }
+				set_country_flag = iop_local_HJO
+				iop_close_HJO = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_irelia_HJO_ask = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_irelia = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_partner_HJO_tt nv_partner_HJO = yes } custom_trigger_tooltip = { tooltip = iop_pledge_HJO_tt has_country_flag = nv_signed_HJO } NOT = { has_country_flag = iop_cool_HJO } }
+		complete_effect = {
+			custom_effect_tooltip = iop_dispatch_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_irelia = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_partner_HJO_tt nv_partner_HJO = yes } custom_trigger_tooltip = { tooltip = iop_pledge_HJO_tt has_country_flag = nv_signed_HJO } NOT = { has_country_flag = iop_cool_HJO } }
+				iop_reserve = yes
+				set_country_flag = iop_pending
+				set_country_flag = iop_wait_7
+				set_country_flag = { flag = iop_cool_HJO days = 17 }
+				HJO = { country_event = { id = ionpetition.7 } }
+				country_event = { id = ionpetition.47 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	iop_irelia_ZHY_home = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_irelia = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+		}
+		complete_effect = {
+			custom_effect_tooltip = iop_civil_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_irelia = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes }
+				iop_reserve = yes
+				add_timed_idea = { idea = iop_arrears days = 90 }
+				set_country_flag = iop_local_ZHY
+				iop_close_ZHY = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_irelia_ZHY_ask = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_irelia = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_partner_ZHY_tt nv_partner_ZHY = yes } custom_trigger_tooltip = { tooltip = iop_pledge_ZHY_tt has_country_flag = nv_signed_ZHY } NOT = { has_country_flag = iop_cool_ZHY } }
+		complete_effect = {
+			custom_effect_tooltip = iop_dispatch_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_irelia = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_partner_ZHY_tt nv_partner_ZHY = yes } custom_trigger_tooltip = { tooltip = iop_pledge_ZHY_tt has_country_flag = nv_signed_ZHY } NOT = { has_country_flag = iop_cool_ZHY } }
+				iop_reserve = yes
+				set_country_flag = iop_pending
+				set_country_flag = iop_wait_8
+				set_country_flag = { flag = iop_cool_ZHY days = 17 }
+				ZHY = { country_event = { id = ionpetition.8 } }
+				country_event = { id = ionpetition.48 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	iop_shaito_BHL_home = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_warrants_tt iop_warrant = yes } }
+		complete_effect = {
+			custom_effect_tooltip = iop_civil_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_warrants_tt iop_warrant = yes } }
+				iop_reserve = yes
+				add_stability = -0.02 add_ideas = iop_rolls
+				set_country_flag = iop_local_BHL
+				iop_close_BHL = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_shaito_BHL_ask = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_partner_BHL_tt nv_partner_BHL = yes } custom_trigger_tooltip = { tooltip = iop_safety_tt NOT = { has_country_flag = ION_bahrl_refuge_breached } } NOT = { has_country_flag = iop_cool_BHL } }
+		complete_effect = {
+			custom_effect_tooltip = iop_dispatch_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_partner_BHL_tt nv_partner_BHL = yes } custom_trigger_tooltip = { tooltip = iop_safety_tt NOT = { has_country_flag = ION_bahrl_refuge_breached } } NOT = { has_country_flag = iop_cool_BHL } }
+				iop_reserve = yes
+				set_country_flag = iop_pending
+				set_country_flag = iop_wait_9
+				set_country_flag = { flag = iop_cool_BHL days = 17 }
+				BHL = { country_event = { id = ionpetition.9 } }
+				country_event = { id = ionpetition.49 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	iop_shaito_SXN_home = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_warrants_tt iop_warrant = yes } }
+		complete_effect = {
+			custom_effect_tooltip = iop_civil_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_warrants_tt iop_warrant = yes } }
+				iop_reserve = yes
+				add_war_support = -0.02 add_ideas = iop_tour
+				set_country_flag = iop_local_SXN
+				iop_close_SXN = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_shaito_SXN_ask = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_partner_SXN_tt nv_partner_SXN = yes } NOT = { has_country_flag = iop_cool_SXN } }
+		complete_effect = {
+			custom_effect_tooltip = iop_dispatch_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_partner_SXN_tt nv_partner_SXN = yes } NOT = { has_country_flag = iop_cool_SXN } }
+				iop_reserve = yes
+				set_country_flag = iop_pending
+				set_country_flag = iop_wait_10
+				set_country_flag = { flag = iop_cool_SXN days = 17 }
+				SXN = { country_event = { id = ionpetition.10 } }
+				country_event = { id = ionpetition.50 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	iop_shaito_HJO_home = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_warrants_tt iop_warrant = yes } }
+		complete_effect = {
+			custom_effect_tooltip = iop_civil_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_warrants_tt iop_warrant = yes } }
+				iop_reserve = yes
+				add_ideas = iop_docks
+				set_country_flag = iop_local_HJO
+				iop_close_HJO = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_shaito_HJO_ask = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_partner_HJO_tt nv_partner_HJO = yes } OR = { AND = { NOT = { has_country_flag = iop_second } NOT = { has_political_power < 15 } } NOT = { has_political_power < 50 } } NOT = { has_country_flag = iop_cool_HJO } }
+		complete_effect = {
+			custom_effect_tooltip = iop_dispatch_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_partner_HJO_tt nv_partner_HJO = yes } OR = { AND = { NOT = { has_country_flag = iop_second } NOT = { has_political_power < 15 } } NOT = { has_political_power < 50 } } NOT = { has_country_flag = iop_cool_HJO } }
+				iop_reserve = yes
+				add_political_power = -15 set_country_flag = iop_deposit
+				set_country_flag = iop_pending
+				set_country_flag = iop_wait_11
+				set_country_flag = { flag = iop_cool_HJO days = 17 }
+				HJO = { country_event = { id = ionpetition.11 } }
+				country_event = { id = ionpetition.51 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	iop_shaito_ZHY_home = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_warrants_tt iop_warrant = yes } }
+		complete_effect = {
+			custom_effect_tooltip = iop_civil_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_warrants_tt iop_warrant = yes } }
+				iop_reserve = yes
+				add_ideas = iop_shops
+				set_country_flag = iop_local_ZHY
+				iop_close_ZHY = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_shaito_ZHY_ask = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_partner_ZHY_tt nv_partner_ZHY = yes } NOT = { has_country_flag = iop_cool_ZHY } }
+		complete_effect = {
+			custom_effect_tooltip = iop_dispatch_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_partner_ZHY_tt nv_partner_ZHY = yes } NOT = { has_country_flag = iop_cool_ZHY } }
+				iop_reserve = yes
+				set_country_flag = iop_pending
+				set_country_flag = iop_wait_12
+				set_country_flag = { flag = iop_cool_ZHY days = 17 }
+				ZHY = { country_event = { id = ionpetition.12 } }
+				country_event = { id = ionpetition.52 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	iop_shadow_BHL_home = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shadow = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+		}
+		complete_effect = {
+			custom_effect_tooltip = iop_civil_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_shadow = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces iop_open = yes iop_funded = yes }
+				iop_reserve = yes
+				add_stability = 0.02
+				set_country_flag = iop_local_BHL
+				iop_close_BHL = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_shadow_BHL_ask = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shadow = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_partner_BHL_tt nv_partner_BHL = yes } custom_trigger_tooltip = { tooltip = iop_safety_tt NOT = { has_country_flag = ION_bahrl_refuge_breached } } custom_trigger_tooltip = { tooltip = iop_zed_tt iop_order = yes } NOT = { has_country_flag = iop_cool_BHL } }
+		complete_effect = {
+			custom_effect_tooltip = iop_dispatch_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_shadow = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_partner_BHL_tt nv_partner_BHL = yes } custom_trigger_tooltip = { tooltip = iop_safety_tt NOT = { has_country_flag = ION_bahrl_refuge_breached } } custom_trigger_tooltip = { tooltip = iop_zed_tt iop_order = yes } NOT = { has_country_flag = iop_cool_BHL } }
+				iop_reserve = yes
+				set_country_flag = iop_pending
+				set_country_flag = iop_wait_13
+				set_country_flag = { flag = iop_cool_BHL days = 17 }
+				BHL = { country_event = { id = ionpetition.13 } }
+				country_event = { id = ionpetition.53 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	iop_shadow_SXN_home = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shadow = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+		}
+		complete_effect = {
+			custom_effect_tooltip = iop_civil_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_shadow = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes }
+				iop_reserve = yes
+				add_stability = 0.02
+				set_country_flag = iop_local_SXN
+				iop_close_SXN = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_shadow_SXN_ask = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shadow = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_partner_SXN_tt nv_partner_SXN = yes } custom_trigger_tooltip = { tooltip = iop_zed_tt iop_order = yes } NOT = { has_country_flag = iop_cool_SXN } }
+		complete_effect = {
+			custom_effect_tooltip = iop_dispatch_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_shadow = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_partner_SXN_tt nv_partner_SXN = yes } custom_trigger_tooltip = { tooltip = iop_zed_tt iop_order = yes } NOT = { has_country_flag = iop_cool_SXN } }
+				iop_reserve = yes
+				set_country_flag = iop_pending
+				set_country_flag = iop_wait_14
+				set_country_flag = { flag = iop_cool_SXN days = 17 }
+				SXN = { country_event = { id = ionpetition.14 } }
+				country_event = { id = ionpetition.54 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	iop_shadow_HJO_home = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shadow = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+		}
+		complete_effect = {
+			custom_effect_tooltip = iop_civil_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_shadow = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes }
+				iop_reserve = yes
+				add_stability = 0.01 add_political_power = 10
+				set_country_flag = iop_local_HJO
+				iop_close_HJO = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_shadow_HJO_ask = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shadow = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_partner_HJO_tt nv_partner_HJO = yes } custom_trigger_tooltip = { tooltip = iop_zed_tt iop_order = yes } NOT = { has_country_flag = iop_cool_HJO } }
+		complete_effect = {
+			custom_effect_tooltip = iop_dispatch_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_shadow = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_partner_HJO_tt nv_partner_HJO = yes } custom_trigger_tooltip = { tooltip = iop_zed_tt iop_order = yes } NOT = { has_country_flag = iop_cool_HJO } }
+				iop_reserve = yes
+				set_country_flag = iop_pending
+				set_country_flag = iop_wait_15
+				set_country_flag = { flag = iop_cool_HJO days = 17 }
+				HJO = { country_event = { id = ionpetition.15 } }
+				country_event = { id = ionpetition.55 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	iop_shadow_ZHY_home = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shadow = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+		}
+		complete_effect = {
+			custom_effect_tooltip = iop_civil_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_shadow = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes }
+				iop_reserve = yes
+				add_political_power = 10 set_country_flag = iop_lead
+				set_country_flag = iop_local_ZHY
+				iop_close_ZHY = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_shadow_ZHY_ask = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shadow = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union }
+		available = { custom_trigger_tooltip = { tooltip = iop_ready_tt iop_open = yes }
+			custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes }
+			custom_trigger_tooltip = { tooltip = iop_partner_ZHY_tt nv_partner_ZHY = yes } custom_trigger_tooltip = { tooltip = iop_zed_tt iop_order = yes } NOT = { has_country_flag = iop_cool_ZHY } }
+		complete_effect = {
+			custom_effect_tooltip = iop_dispatch_tt
+			if = {
+				limit = { tag = ION has_country_flag = ION_navori_province iop_shadow = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union iop_open = yes iop_funded = yes custom_trigger_tooltip = { tooltip = iop_partner_ZHY_tt nv_partner_ZHY = yes } custom_trigger_tooltip = { tooltip = iop_zed_tt iop_order = yes } NOT = { has_country_flag = iop_cool_ZHY } }
+				iop_reserve = yes
+				set_country_flag = iop_pending
+				set_country_flag = iop_wait_16
+				set_country_flag = { flag = iop_cool_ZHY days = 17 }
+				ZHY = { country_event = { id = ionpetition.16 } }
+				country_event = { id = ionpetition.56 days = 14 }
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	iop_return_BHL = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = BHL has_country_flag = iop_signatory has_idea = iop_service }
+		available = { always = yes }
+		complete_effect = {
+
+			if = { limit = { country_exists = ION } ION = { iop_recall_BHL = yes } } else = { remove_ideas = iop_service }
+		}
+		ai_will_do = { factor = 10 modifier = { factor = 0 has_war = no } }
+	}
+
+	iop_return_SXN = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = SXN has_country_flag = iop_signatory has_idea = iop_service }
+		available = { always = yes }
+		complete_effect = {
+			if = { limit = { ION = { has_idea = iop_recall } } add_stability = 0.01 }
+			if = { limit = { country_exists = ION } ION = { iop_recall_SXN = yes } } else = { remove_ideas = iop_service if = { limit = { has_idea = iop_fires } remove_ideas = iop_fires } }
+		}
+		ai_will_do = { factor = 10 modifier = { factor = 0 has_war = no } }
+	}
+
+	iop_return_HJO = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = HJO has_country_flag = iop_signatory has_idea = iop_service }
+		available = { always = yes }
+		complete_effect = {
+
+			if = { limit = { country_exists = ION } ION = { iop_recall_HJO = yes } } else = { remove_ideas = iop_service if = { limit = { has_idea = iop_captains } remove_ideas = iop_captains } if = { limit = { has_idea = iop_search } remove_ideas = iop_search } }
+		}
+		ai_will_do = { factor = 10 modifier = { factor = 0 has_war = no } }
+	}
+
+	iop_wards0 = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { tag = ION has_country_flag = ION_navori_province has_completed_focus = ION_orders_groves_hear_the_groves NOT = { has_country_flag = iop_wards_heard } }
+		available = { iop_seated = yes }
+		complete_effect = {
+			set_country_flag = iop_wards_heard
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	iop_wards1 = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { tag = ION has_country_flag = ION_navori_province has_completed_focus = ION_orders_groves_hear_the_groves NOT = { has_country_flag = iop_wards_heard } }
+		available = { iop_seated = yes }
+		complete_effect = {
+			set_country_flag = iop_wards_heard
+			add_ideas = iop_wards
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	iop_exile0 = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { tag = ION has_country_flag = ION_navori_province has_completed_focus = ION_orders_groves_hear_the_orders NOT = { has_country_flag = iop_exile_heard } }
+		available = { iop_seated = yes }
+		complete_effect = {
+			set_country_flag = iop_exile_heard
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	iop_exile1 = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { tag = ION has_country_flag = ION_navori_province has_completed_focus = ION_orders_groves_hear_the_orders NOT = { has_country_flag = iop_exile_heard } }
+		available = { iop_seated = yes }
+		complete_effect = {
+			set_country_flag = iop_exile_heard
+			add_ideas = iop_exile
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	iop_roads0 = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { tag = ION has_country_flag = ION_navori_province has_completed_focus = ION_terms_of_union NOT = { has_country_flag = iop_roads_heard } }
+		available = { iop_seated = yes }
+		complete_effect = {
+			set_country_flag = iop_roads_heard
+			add_ideas = iop_roads
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	iop_roads1 = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { tag = ION has_country_flag = ION_navori_province has_completed_focus = ION_terms_of_union NOT = { has_country_flag = iop_roads_heard } }
+		available = { iop_seated = yes }
+		complete_effect = {
+			set_country_flag = iop_roads_heard
+			army_experience = 15
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	iop_names0 = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { tag = ION has_country_flag = ION_navori_province has_completed_focus = ION_terms_of_union NOT = { has_country_flag = iop_names_heard } }
+		available = { iop_seated = yes }
+		complete_effect = {
+			set_country_flag = iop_names_heard
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	iop_names1 = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { tag = ION has_country_flag = ION_navori_province has_completed_focus = ION_terms_of_union NOT = { has_country_flag = iop_names_heard } }
+		available = { iop_seated = yes }
+		complete_effect = {
+			set_country_flag = iop_names_heard
+			add_tech_bonus = { name = iop_books bonus = 0.25 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	iop_emergency_BHL = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_BHL } has_completed_focus = ION_hear_the_provinces NOT = { iop_warrant = yes } OR = { NOT = { nv_partner_BHL = yes } has_country_flag = ION_bahrl_refuge_breached } }
+		available = { iop_open = yes custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes } }
+		complete_effect = {
+			iop_reserve = yes add_stability = 0.01 iop_close_BHL = yes
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_emergency_SXN = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_SXN } has_completed_focus = ION_terms_of_union NOT = { iop_warrant = yes } NOT = { nv_partner_SXN = yes } }
+		available = { iop_open = yes custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes } }
+		complete_effect = {
+			iop_reserve = yes add_stability = 0.01 iop_close_SXN = yes
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_emergency_HJO = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_HJO } has_completed_focus = ION_terms_of_union NOT = { iop_warrant = yes } NOT = { nv_partner_HJO = yes } }
+		available = { iop_open = yes custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes } }
+		complete_effect = {
+			iop_reserve = yes add_stability = 0.01 iop_close_HJO = yes
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_emergency_ZHY = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_shaito = yes NOT = { has_country_flag = iop_closed_ZHY } has_completed_focus = ION_terms_of_union NOT = { iop_warrant = yes } NOT = { nv_partner_ZHY = yes } }
+		available = { iop_open = yes custom_trigger_tooltip = { tooltip = iop_funding_tt iop_funded = yes } }
+		complete_effect = {
+			iop_reserve = yes add_stability = 0.01 iop_close_ZHY = yes
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	iop_withdraw_BHL = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = ION has_country_flag = ION_navori_province iop_karma = yes has_country_flag = ION_bahrl_refuge_breached NOT = { ION_bahrl_available = yes } NOT = { has_country_flag = iop_closed_BHL } }
+		available = { iop_open = yes iop_funded = yes }
+		complete_effect = {
+			iop_reserve = yes add_stability = 0.01 iop_close_BHL = yes
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+}

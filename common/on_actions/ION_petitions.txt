@@ -1,0 +1,16 @@
+on_actions = {
+	on_daily_ION = {
+		effect = {
+			if = {
+				limit = { tag = ION has_country_flag = iop_first }
+				if = { limit = { OR = { has_idea = iop_escort } OR = { NOT = { nv_partner_BHL = yes } } } iop_recall_BHL = yes }
+				if = { limit = { OR = { has_idea = iop_fires has_idea = iop_recall has_idea = iop_trail } OR = { NOT = { nv_partner_SXN = yes } AND = { has_idea = iop_trail NOT = { iop_order = yes } } } } iop_recall_SXN = yes }
+				if = { limit = { OR = { has_country_flag = iop_crossing has_idea = iop_captains has_idea = iop_search } OR = { NOT = { nv_partner_HJO = yes } AND = { has_idea = iop_search NOT = { iop_order = yes } } } } iop_recall_HJO = yes }
+				if = { limit = { has_idea = iop_rolls NOT = { iop_warrant = yes } } remove_ideas = iop_rolls }
+				if = { limit = { has_idea = iop_tour NOT = { iop_warrant = yes } } remove_ideas = iop_tour }
+				if = { limit = { has_idea = iop_docks NOT = { iop_warrant = yes } } remove_ideas = iop_docks }
+				if = { limit = { has_idea = iop_shops NOT = { iop_warrant = yes } } remove_ideas = iop_shops }
+			}
+		}
+	}
+}

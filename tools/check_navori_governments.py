@@ -10,10 +10,11 @@ def source(path):
 def check_membership(trees, routes):
     """Test both starts before reasoning about their rendered positions."""
     script = source("common/national_focus/ION_provincial_990.txt")
-    selectors = {}
+    selectors, definitions = {}, {}
     for _, tree in blocks(script, {"focus_tree"}):
         key = re.search(r"\bid\s*=\s*(\w+)", tree)[1]
         (_, country), = blocks(tree[tree.index("{")+1:-1], {"country"})
+        definitions[key] = tree
         selectors[key] = " ".join(country.split())
     flag = "has_country_flag = ION_navori_province"
     assert set(selectors) == {"ION_navori_focus", "ION_council_focus"}
@@ -27,25 +28,43 @@ def check_membership(trees, routes):
     navori = trees["ION"]
     council, _ = build("ION", "Legacy Council", 59, legacy=True)
     shared = navori.keys() & council.keys()
-    assert len(shared) == 27 and not routes.keys() & council.keys()
+    assert len(shared) == 26 and not routes.keys() & council.keys()
     regional = set.intersection(*(set(tree) for tree in trees.values()))
     assert len(regional) == 32 and not regional & council.keys()
     for tag, tree in trees.items():
         if tag != "ION":
             assert tree.keys() & navori.keys() == regional, tag
-    chain = ("ION_navori_river_assembly", "ION_convene_provincial_council",
-             "ION_witnesses_of_placidium", "ION_hear_the_provinces")
-    for parent, child in zip(chain, chain[1:]):
-        assert child in shared and navori[child]["needs"] == [[parent]], child
+    assembly = "ION_navori_river_assembly"
+    hearing = "ION_nv_public_hearing"
+    legacy = "ION_convene_provincial_council"
+    witnesses = "ION_witnesses_of_placidium"
+    bahrl = "ION_hear_the_provinces"
+    assert hearing not in council and legacy not in navori
+    assert navori[hearing]["needs"] == [] and council[legacy]["needs"] == [[assembly]]
+    assert "bypass = { NOT = { " + flag + " } }" in council[assembly]["script"]
+    assert f"shared_focus = {hearing}" in definitions["ION_navori_focus"]
+    assert f"shared_focus = {hearing}" not in definitions["ION_council_focus"]
+    gate = f"available = {{ has_completed_focus = {assembly} ION_campaign_council_seated = yes }}"
+    assert gate in " ".join(navori[hearing]["script"].split())
+    for tree, entry in [(navori, hearing), (council, legacy)]:
+        assert tree[witnesses]["needs"] == [[entry]]
+        assert tree[bahrl]["needs"] == [[witnesses]]
+        assert "set_country_flag = ION_coastal_watch_council_convened" in tree[entry]["script"]
+        assert "icon = GFX_focus_ION_convene_provincial_council" in tree[entry]["script"]
+        assert tree[entry]["days"] == 14
+    assert navori[hearing]["name"] == council[legacy]["name"] == "Hear the People of Ionia"
+    assert navori[hearing]["desc"] == council[legacy]["desc"]
 
-    # Six local Council entries depend directly on shared testimony or convening.
+    # The legacy hearing remains linked to the bypassed Assembly and its four charters.
     charters = {k.replace("ION_", "ION_legacy_", 1) for k in routes}
+    for key in charters:
+        assert council[key]["needs"] == [[legacy]]
     entries = {k: v["needs"] for k, v in council.items() if k not in shared
                and any(shared.intersection(group) for group in v["needs"])}
     assert entries == {
-        **{k: [[chain[1]]] for k in charters},
-        "ION_legacy_orders_groves_hear_the_groves": [[chain[-1]]],
-        "ION_legacy_terms_of_union": [[chain[-1]]],
+        legacy: [[assembly]],
+        "ION_legacy_orders_groves_hear_the_groves": [[bahrl]],
+        "ION_legacy_terms_of_union": [[bahrl]],
     }, entries
     check_legacy_visibility(council, shared, entries)
     for key in charters:
@@ -59,7 +78,7 @@ def check_legacy_visibility(council, shared, entries):
     exposed = set(entries)
     while True:
         children = {key for key, node in council.items()
-                    if any(exposed.intersection(group) for group in node["needs"])}
+                    if key not in shared and any(exposed.intersection(group) for group in node["needs"])}
         if children <= exposed:
             break
         exposed.update(children)
@@ -128,7 +147,10 @@ def check():
             blocked = (routes.keys() - {path}) | (industries - {industry})
             reachable = set()
             for key, node in sorted(nodes.items(), key=lambda item: item[1]["y"]):
-                if key not in blocked and all(reachable.intersection(group) for group in node["needs"]):
+                requirements = node["needs"]
+                if key == "ION_nv_public_hearing":
+                    requirements = [["ION_navori_river_assembly"]]  # Availability gate, no connector.
+                if key not in blocked and all(reachable.intersection(group) for group in requirements):
                     reachable.add(key)
             assert independent <= reachable and industry in reachable
             assert reachable & seats == ({seat} if seat else set())

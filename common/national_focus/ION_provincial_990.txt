@@ -14,6 +14,7 @@ focus_tree = {
     shared_focus = ION_provinces_joint_root
     shared_focus = ION_reg_first_letters
     shared_focus = ION_navori_river_assembly
+    shared_focus = ION_nv_public_hearing
 
     # Placidium strategies and independent hearings
     focus = {
@@ -2060,8 +2061,29 @@ joint_focus = {
 }
 
 # 04  Provincial Council and Bahrl hearing
+# Navori uses the completed focus as its gate without drawing a line across the governments.
+shared_focus = {
+	id = ION_nv_public_hearing
+	allow_branch = { has_country_flag = ION_navori_province }
+	icon = GFX_focus_ION_convene_provincial_council
+	x = 38
+	y = 2
+	cost = 2
+	available = {
+		has_completed_focus = ION_navori_river_assembly
+		ION_campaign_council_seated = yes
+	}
+	cancel_if_invalid = yes
+	completion_reward = {
+		set_country_flag = ION_coastal_watch_council_convened
+	}
+	ai_will_do = { factor = 1 }
+}
+
+# The legacy Council retains its visible link to the bypassed Assembly.
 shared_focus = {
 	id = ION_convene_provincial_council
+	allow_branch = { NOT = { has_country_flag = ION_navori_province } }
 	icon = GFX_focus_ION_convene_provincial_council
 	x = 29
 	y = 1
@@ -2083,7 +2105,7 @@ shared_focus = {
 	y = 2
 	offset = { x = 3 y = 1 trigger = { has_country_flag = ION_navori_province } }
 	cost = 2
-	prerequisite = { focus = ION_convene_provincial_council }
+	prerequisite = { focus = ION_convene_provincial_council focus = ION_nv_public_hearing }
 	available = { ION_campaign_council_seated = yes }
 	cancel_if_invalid = yes
 	completion_reward = {

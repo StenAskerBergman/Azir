@@ -13,6 +13,12 @@ for tag in countries:
         names.update(re.findall(r'(?m)^\s*(\w+):\d*\s+"(.*)"', path.read_text(encoding="utf-8-sig")))
 
 
+def focus_text(key):
+    value = names[key]
+    alias = re.fullmatch(r"\$(\w+)\$", value)
+    return names[alias[1]] if alias else value
+
+
 def blocks(source, kinds):
     """Yield named blocks directly inside this scope, ignoring strings and comments."""
     depth = 0
@@ -72,6 +78,14 @@ def tree_members(source, tree_id):
             if key not in imports:
                 imports.add(key)
                 pending.append(key)
+    # Resolve the two mutually exclusive hearing guards for the selected start.
+    for key in imports & {"ION_nv_public_hearing", "ION_convene_provincial_council"}:
+        flag = "has_country_flag = ION_navori_province"
+        guard, = [body for _, body in blocks(shared[key].split("{", 1)[1][:-1], {"allow_branch"})]
+        enabled = {f"allow_branch = {{ {flag} }}": "ION_navori_focus",
+                   f"allow_branch = {{ NOT = {{ {flag} }} }}": "ION_council_focus"}
+        if enabled[" ".join(guard.split())] != tree_id:
+            imports.remove(key)
     return tree, {**local, **{k: v for k, v in shared.items() if k in imports}}
 
 
@@ -104,10 +118,16 @@ def build(tag, title, expected, *, legacy=False):
             if match[3] == f"tag = {tag}" or (match[3].startswith("has_country_flag") and tree_id == "ION_navori_focus"):
                 dx += int(match[1])
                 dy += int(match[2])
-        nodes[key] = dict(name=names[key], desc=names[key+"_desc"], days=int(fields["cost"])*7,
+        nodes[key] = dict(name=focus_text(key), desc=focus_text(key+"_desc"), days=int(fields["cost"])*7,
                           parent=fields.get("relative_position_id"), x=int(fields["x"])+dx, y=int(fields["y"])+dy,
                           needs=[re.findall(r"focus = (\w+)", g) for g in groups],
                           excludes=re.findall(r"focus = (\w+)", " ".join(exclusions)), script=block.strip())
+
+    if "ION_witnesses_of_placidium" in nodes:
+        witness = nodes["ION_witnesses_of_placidium"]
+        assert witness["needs"] == [["ION_convene_provincial_council", "ION_nv_public_hearing"]]
+        witness["needs"] = [[k for k in witness["needs"][0] if k in nodes]]
+        assert len(witness["needs"][0]) == 1
 
     def position(key):
         node = nodes[key]
@@ -168,7 +188,7 @@ function select(k){
  selected=k;let n=data[k],name=id=>data[id].name;
  for(let id of keys){btn[id].classList.toggle('active',id===k);btn[id].classList.toggle('prior',n.needs.flat().includes(id))}
  $('h2').textContent=n.name+' · '+n.days+' days';$('#desc').textContent=n.desc;$('pre').textContent=n.script;
- $('#conditions').textContent=k==='ION_reg_first_letters'?'Requires the local opening council and control of the provincial seat.':(n.needs.length?'Requires '+n.needs.map(g=>g.map(name).join(' or ')).join(' AND '):'Entry point · see script for conditions')+(n.excludes.length?' · Excludes '+n.excludes.map(name).join(', '):'')
+ $('#conditions').textContent=k==='ION_nv_public_hearing'?'Requires completion of Placidium Assembly and control and ownership of the Placidium. No government choice required.':k==='ION_reg_first_letters'?'Requires the local opening council and control of the provincial seat.':(n.needs.length?'Requires '+n.needs.map(g=>g.map(name).join(' or ')).join(' AND '):'Entry point · see script for conditions')+(n.excludes.length?' · Excludes '+n.excludes.map(name).join(', '):'')
 }
 function view(z,k){zoom=Math.max(.08,Math.min(1.6,z));map.style.transform='scale('+zoom+')';frame.style.width=W*zoom+'px';frame.style.height=H*zoom+'px';main.scrollTo(k?(data[k].x+89)*zoom-main.clientWidth/2:0,k?(data[k].y+40)*zoom-main.clientHeight/2:0)}
 $('#region').onclick=()=>{select('ION_reg_first_letters');view(Math.min(1,main.clientWidth/1950),selected)};

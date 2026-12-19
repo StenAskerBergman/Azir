@@ -1,0 +1,523 @@
+# ION scope. One outstanding case reserves its fee, but never consumes a free hearing until settlement.
+iop_reserve = {
+	if = { limit = { has_country_flag = iop_second } add_political_power = -35 set_country_flag = iop_paid }
+}
+iop_finish = {
+	clr_country_flag = iop_paid
+	clr_country_flag = iop_pending
+	if = { limit = { has_country_flag = iop_first } set_country_flag = iop_second }
+	else = { set_country_flag = iop_first }
+	if = {
+		limit = {
+			has_country_flag = iop_closed_BHL
+			has_country_flag = iop_closed_SXN
+			has_country_flag = iop_closed_HJO
+			has_country_flag = iop_closed_ZHY
+		}
+		if = { limit = { has_country_flag = iop_two_partners } add_ideas = iop_partners }
+		else = { add_ideas = iop_local }
+	}
+}
+iop_void = {
+	if = { limit = { has_country_flag = iop_paid } add_political_power = 35 clr_country_flag = iop_paid }
+	clr_country_flag = iop_pending
+	country_event = { id = ionpetition.90 }
+}
+iop_close_BHL = {
+	set_country_flag = iop_closed_BHL
+	iop_finish = yes
+}
+iop_accept_BHL = {
+	if = { limit = { has_country_flag = iop_one_partner } set_country_flag = iop_two_partners }
+	else = { set_country_flag = iop_one_partner }
+	set_country_flag = iop_signed_BHL
+	add_opinion_modifier = { target = BHL modifier = iop_signed }
+	BHL = {
+		set_country_flag = iop_signatory
+		add_ideas = iop_exchange
+		add_opinion_modifier = { target = ION modifier = iop_signed }
+	}
+	iop_close_BHL = yes
+}
+iop_decline_BHL = {
+	set_country_flag = iop_refused_BHL
+	add_stability = 0.01
+	add_opinion_modifier = { target = BHL modifier = iop_declined }
+	BHL = {
+		set_country_flag = iop_home_rule
+		add_ideas = iop_home
+		add_opinion_modifier = { target = ION modifier = iop_declined }
+	}
+	iop_close_BHL = yes
+}
+
+iop_close_SXN = {
+	set_country_flag = iop_closed_SXN
+	iop_finish = yes
+}
+iop_accept_SXN = {
+	if = { limit = { has_country_flag = iop_one_partner } set_country_flag = iop_two_partners }
+	else = { set_country_flag = iop_one_partner }
+	set_country_flag = iop_signed_SXN
+	add_opinion_modifier = { target = SXN modifier = iop_signed }
+	SXN = {
+		set_country_flag = iop_signatory
+		add_ideas = iop_exchange
+		add_opinion_modifier = { target = ION modifier = iop_signed }
+	}
+	iop_close_SXN = yes
+}
+iop_decline_SXN = {
+	set_country_flag = iop_refused_SXN
+	add_stability = 0.01
+	add_opinion_modifier = { target = SXN modifier = iop_declined }
+	SXN = {
+		set_country_flag = iop_home_rule
+		add_ideas = iop_home
+		add_opinion_modifier = { target = ION modifier = iop_declined }
+	}
+	iop_close_SXN = yes
+}
+
+iop_close_HJO = {
+	set_country_flag = iop_closed_HJO
+	iop_finish = yes
+}
+iop_accept_HJO = {
+	if = { limit = { has_country_flag = iop_one_partner } set_country_flag = iop_two_partners }
+	else = { set_country_flag = iop_one_partner }
+	set_country_flag = iop_signed_HJO
+	add_opinion_modifier = { target = HJO modifier = iop_signed }
+	HJO = {
+		set_country_flag = iop_signatory
+		add_ideas = iop_exchange
+		add_opinion_modifier = { target = ION modifier = iop_signed }
+	}
+	iop_close_HJO = yes
+}
+iop_decline_HJO = {
+	set_country_flag = iop_refused_HJO
+	add_stability = 0.01
+	add_opinion_modifier = { target = HJO modifier = iop_declined }
+	HJO = {
+		set_country_flag = iop_home_rule
+		add_ideas = iop_home
+		add_opinion_modifier = { target = ION modifier = iop_declined }
+	}
+	iop_close_HJO = yes
+}
+
+iop_close_ZHY = {
+	set_country_flag = iop_closed_ZHY
+	iop_finish = yes
+}
+iop_accept_ZHY = {
+	if = { limit = { has_country_flag = iop_one_partner } set_country_flag = iop_two_partners }
+	else = { set_country_flag = iop_one_partner }
+	set_country_flag = iop_signed_ZHY
+	add_opinion_modifier = { target = ZHY modifier = iop_signed }
+	ZHY = {
+		set_country_flag = iop_signatory
+		add_ideas = iop_exchange
+		add_opinion_modifier = { target = ION modifier = iop_signed }
+	}
+	iop_close_ZHY = yes
+}
+iop_decline_ZHY = {
+	set_country_flag = iop_refused_ZHY
+	add_stability = 0.01
+	add_opinion_modifier = { target = ZHY modifier = iop_declined }
+	ZHY = {
+		set_country_flag = iop_home_rule
+		add_ideas = iop_home
+		add_opinion_modifier = { target = ION modifier = iop_declined }
+	}
+	iop_close_ZHY = yes
+}
+
+iop_sign_1 = {
+	if = {
+		limit = { iop_live_1 = yes }
+		clr_country_flag = iop_wait_1
+		add_timed_idea = { idea = iop_escort days = 60 }
+		BHL = { add_timed_idea = { idea = iop_service days = 60 } }
+		iop_accept_BHL = yes
+		country_event = { id = ionpetition.100 }
+	}
+}
+
+iop_sign_2 = {
+	if = {
+		limit = { iop_live_2 = yes }
+		clr_country_flag = iop_wait_2
+		add_timed_idea = { idea = iop_fires days = 60 } SXN = { add_timed_idea = { idea = iop_fires days = 60 } }
+		SXN = { add_timed_idea = { idea = iop_service days = 60 } }
+		iop_accept_SXN = yes
+		country_event = { id = ionpetition.101 }
+	}
+}
+
+iop_sign_3 = {
+	if = {
+		limit = { iop_live_3 = yes }
+		clr_country_flag = iop_wait_3
+		country_event = { id = ionpetition.95 days = 7 }
+		HJO = { add_timed_idea = { idea = iop_service days = 7 } } set_country_flag = iop_crossing
+		iop_accept_HJO = yes
+		country_event = { id = ionpetition.102 }
+	}
+}
+
+iop_sign_4 = {
+	if = {
+		limit = { iop_live_4 = yes }
+		clr_country_flag = iop_wait_4
+		add_tech_bonus = { name = iop_books bonus = 0.25 uses = 1 category = industry } ZHY = { add_tech_bonus = { name = iop_books bonus = 0.25 uses = 1 category = industry } }
+		iop_accept_ZHY = yes
+		country_event = { id = ionpetition.103 }
+	}
+}
+
+iop_sign_5 = {
+	if = {
+		limit = { iop_live_5 = yes }
+		clr_country_flag = iop_wait_5
+		add_war_support = -0.01 set_country_flag = iop_review
+		iop_accept_BHL = yes
+		country_event = { id = ionpetition.100 }
+	}
+}
+
+iop_sign_6 = {
+	if = {
+		limit = { iop_live_6 = yes }
+		clr_country_flag = iop_wait_6
+		add_timed_idea = { idea = iop_recall days = 90 }
+		SXN = { add_timed_idea = { idea = iop_service days = 90 } }
+		iop_accept_SXN = yes
+		country_event = { id = ionpetition.101 }
+	}
+}
+
+iop_sign_7 = {
+	if = {
+		limit = { iop_live_7 = yes }
+		clr_country_flag = iop_wait_7
+		add_timed_idea = { idea = iop_captains days = 60 } HJO = { add_timed_idea = { idea = iop_captains days = 60 } }
+		HJO = { add_timed_idea = { idea = iop_service days = 60 } }
+		iop_accept_HJO = yes
+		country_event = { id = ionpetition.102 }
+	}
+}
+
+iop_sign_8 = {
+	if = {
+		limit = { iop_live_8 = yes }
+		clr_country_flag = iop_wait_8
+		add_tech_bonus = { name = iop_books bonus = 0.25 uses = 1 category = support_tech } ZHY = { add_tech_bonus = { name = iop_books bonus = 0.25 uses = 1 category = support_tech } } set_country_flag = iop_lead
+		iop_accept_ZHY = yes
+		country_event = { id = ionpetition.103 }
+	}
+}
+
+iop_sign_9 = {
+	if = {
+		limit = { iop_live_9 = yes }
+		clr_country_flag = iop_wait_9
+		add_command_power = 10
+		iop_accept_BHL = yes
+		country_event = { id = ionpetition.100 }
+	}
+}
+
+iop_sign_10 = {
+	if = {
+		limit = { iop_live_10 = yes }
+		clr_country_flag = iop_wait_10
+		add_stability = 0.02
+		iop_accept_SXN = yes
+		country_event = { id = ionpetition.101 }
+	}
+}
+
+iop_sign_11 = {
+	if = {
+		limit = { iop_live_11 = yes }
+		clr_country_flag = iop_wait_11
+		HJO = { add_political_power = 15 } add_stability = 0.02 clr_country_flag = iop_deposit
+		iop_accept_HJO = yes
+		country_event = { id = ionpetition.102 }
+	}
+}
+
+iop_sign_12 = {
+	if = {
+		limit = { iop_live_12 = yes }
+		clr_country_flag = iop_wait_12
+		add_tech_bonus = { name = iop_books bonus = 0.25 uses = 1 category = industry } ZHY = { add_tech_bonus = { name = iop_books bonus = 0.25 uses = 1 category = industry } }
+		iop_accept_ZHY = yes
+		country_event = { id = ionpetition.103 }
+	}
+}
+
+iop_sign_13 = {
+	if = {
+		limit = { iop_live_13 = yes }
+		clr_country_flag = iop_wait_13
+		add_command_power = 15
+		if = { limit = { has_country_flag = ION_orders_groves_shadow_covert } add_stability = -0.01 }
+		iop_accept_BHL = yes
+		country_event = { id = ionpetition.100 }
+	}
+}
+
+iop_sign_14 = {
+	if = {
+		limit = { iop_live_14 = yes }
+		clr_country_flag = iop_wait_14
+		add_timed_idea = { idea = iop_trail days = 60 }
+		if = { limit = { has_country_flag = ION_orders_groves_shadow_covert } add_stability = -0.01 }
+		SXN = { add_timed_idea = { idea = iop_service days = 60 } }
+		iop_accept_SXN = yes
+		country_event = { id = ionpetition.101 }
+	}
+}
+
+iop_sign_15 = {
+	if = {
+		limit = { iop_live_15 = yes }
+		clr_country_flag = iop_wait_15
+		add_timed_idea = { idea = iop_search days = 60 } HJO = { add_timed_idea = { idea = iop_search days = 60 } }
+		if = { limit = { has_country_flag = ION_orders_groves_shadow_covert } add_stability = -0.01 }
+		HJO = { add_timed_idea = { idea = iop_service days = 60 } }
+		iop_accept_HJO = yes
+		country_event = { id = ionpetition.102 }
+	}
+}
+
+iop_sign_16 = {
+	if = {
+		limit = { iop_live_16 = yes }
+		clr_country_flag = iop_wait_16
+		army_experience = 10 set_country_flag = iop_lead
+		if = { limit = { has_country_flag = ION_orders_groves_shadow_covert } add_stability = -0.01 }
+		iop_accept_ZHY = yes
+		country_event = { id = ionpetition.103 }
+	}
+}
+
+# Called on rejection or day 14. A late reply cannot touch another case.
+iop_end_1 = {
+	if = {
+		limit = { tag = ION has_country_flag = iop_wait_1 }
+		if = {
+			limit = { iop_live_1 = yes }
+			iop_decline_BHL = yes
+			country_event = { id = ionpetition.110 }
+		}
+		else = { iop_void = yes }
+		clr_country_flag = iop_wait_1
+	}
+}
+iop_end_2 = {
+	if = {
+		limit = { tag = ION has_country_flag = iop_wait_2 }
+		if = {
+			limit = { iop_live_2 = yes }
+			iop_decline_SXN = yes
+			country_event = { id = ionpetition.111 }
+		}
+		else = { iop_void = yes }
+		clr_country_flag = iop_wait_2
+	}
+}
+iop_end_3 = {
+	if = {
+		limit = { tag = ION has_country_flag = iop_wait_3 }
+		if = {
+			limit = { iop_live_3 = yes }
+			iop_decline_HJO = yes
+			country_event = { id = ionpetition.112 }
+		}
+		else = { iop_void = yes }
+		clr_country_flag = iop_wait_3
+	}
+}
+iop_end_4 = {
+	if = {
+		limit = { tag = ION has_country_flag = iop_wait_4 }
+		if = {
+			limit = { iop_live_4 = yes }
+			iop_decline_ZHY = yes
+			country_event = { id = ionpetition.113 }
+		}
+		else = { iop_void = yes }
+		clr_country_flag = iop_wait_4
+	}
+}
+iop_end_5 = {
+	if = {
+		limit = { tag = ION has_country_flag = iop_wait_5 }
+		if = {
+			limit = { iop_live_5 = yes }
+			iop_decline_BHL = yes
+			country_event = { id = ionpetition.110 }
+		}
+		else = { iop_void = yes }
+		clr_country_flag = iop_wait_5
+	}
+}
+iop_end_6 = {
+	if = {
+		limit = { tag = ION has_country_flag = iop_wait_6 }
+		if = {
+			limit = { iop_live_6 = yes }
+			iop_decline_SXN = yes
+			country_event = { id = ionpetition.111 }
+		}
+		else = { iop_void = yes }
+		clr_country_flag = iop_wait_6
+	}
+}
+iop_end_7 = {
+	if = {
+		limit = { tag = ION has_country_flag = iop_wait_7 }
+		if = {
+			limit = { iop_live_7 = yes }
+			iop_decline_HJO = yes
+			country_event = { id = ionpetition.112 }
+		}
+		else = { iop_void = yes }
+		clr_country_flag = iop_wait_7
+	}
+}
+iop_end_8 = {
+	if = {
+		limit = { tag = ION has_country_flag = iop_wait_8 }
+		if = {
+			limit = { iop_live_8 = yes }
+			iop_decline_ZHY = yes
+			country_event = { id = ionpetition.113 }
+		}
+		else = { iop_void = yes }
+		clr_country_flag = iop_wait_8
+	}
+}
+iop_end_9 = {
+	if = {
+		limit = { tag = ION has_country_flag = iop_wait_9 }
+		if = {
+			limit = { iop_live_9 = yes }
+			iop_decline_BHL = yes
+			country_event = { id = ionpetition.110 }
+		}
+		else = { iop_void = yes }
+		clr_country_flag = iop_wait_9
+	}
+}
+iop_end_10 = {
+	if = {
+		limit = { tag = ION has_country_flag = iop_wait_10 }
+		if = {
+			limit = { iop_live_10 = yes }
+			iop_decline_SXN = yes
+			country_event = { id = ionpetition.111 }
+		}
+		else = { iop_void = yes }
+		clr_country_flag = iop_wait_10
+	}
+}
+iop_end_11 = {
+	if = {
+		limit = { tag = ION has_country_flag = iop_wait_11 }
+		if = { limit = { has_country_flag = iop_deposit } add_political_power = 15 clr_country_flag = iop_deposit }
+		if = {
+			limit = { iop_live_11 = yes }
+			iop_decline_HJO = yes
+			country_event = { id = ionpetition.112 }
+		}
+		else = { iop_void = yes }
+		clr_country_flag = iop_wait_11
+	}
+}
+iop_end_12 = {
+	if = {
+		limit = { tag = ION has_country_flag = iop_wait_12 }
+		if = {
+			limit = { iop_live_12 = yes }
+			iop_decline_ZHY = yes
+			country_event = { id = ionpetition.113 }
+		}
+		else = { iop_void = yes }
+		clr_country_flag = iop_wait_12
+	}
+}
+iop_end_13 = {
+	if = {
+		limit = { tag = ION has_country_flag = iop_wait_13 }
+		if = {
+			limit = { iop_live_13 = yes }
+			iop_decline_BHL = yes
+			country_event = { id = ionpetition.110 }
+		}
+		else = { iop_void = yes }
+		clr_country_flag = iop_wait_13
+	}
+}
+iop_end_14 = {
+	if = {
+		limit = { tag = ION has_country_flag = iop_wait_14 }
+		if = {
+			limit = { iop_live_14 = yes }
+			iop_decline_SXN = yes
+			country_event = { id = ionpetition.111 }
+		}
+		else = { iop_void = yes }
+		clr_country_flag = iop_wait_14
+	}
+}
+iop_end_15 = {
+	if = {
+		limit = { tag = ION has_country_flag = iop_wait_15 }
+		if = {
+			limit = { iop_live_15 = yes }
+			iop_decline_HJO = yes
+			country_event = { id = ionpetition.112 }
+		}
+		else = { iop_void = yes }
+		clr_country_flag = iop_wait_15
+	}
+}
+iop_end_16 = {
+	if = {
+		limit = { tag = ION has_country_flag = iop_wait_16 }
+		if = {
+			limit = { iop_live_16 = yes }
+			iop_decline_ZHY = yes
+			country_event = { id = ionpetition.113 }
+		}
+		else = { iop_void = yes }
+		clr_country_flag = iop_wait_16
+	}
+}
+iop_recall_BHL = {
+	if = { limit = { has_idea = iop_escort } remove_ideas = iop_escort }
+	BHL = { remove_ideas = iop_service }
+	country_event = { id = ionpetition.91 }
+}
+
+iop_recall_SXN = {
+	if = { limit = { has_idea = iop_fires } remove_ideas = iop_fires }
+	if = { limit = { has_idea = iop_recall } remove_ideas = iop_recall }
+	if = { limit = { has_idea = iop_trail } remove_ideas = iop_trail }
+	SXN = { remove_ideas = iop_service if = { limit = { has_idea = iop_fires } remove_ideas = iop_fires } }
+	country_event = { id = ionpetition.91 }
+}
+
+iop_recall_HJO = {
+	clr_country_flag = iop_crossing
+	if = { limit = { has_idea = iop_captains } remove_ideas = iop_captains }
+	if = { limit = { has_idea = iop_search } remove_ideas = iop_search }
+	HJO = { remove_ideas = iop_service if = { limit = { has_idea = iop_captains } remove_ideas = iop_captains } if = { limit = { has_idea = iop_search } remove_ideas = iop_search } }
+	country_event = { id = ionpetition.91 }
+}

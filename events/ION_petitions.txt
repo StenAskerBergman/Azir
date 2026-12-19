@@ -1,0 +1,732 @@
+add_namespace = ionpetition
+
+country_event = {
+	id = ionpetition.90
+	title = ionpetition.90.t
+	desc = ionpetition.90.d
+	is_triggered_only = yes
+	option = { name = iop_record }
+}
+
+country_event = {
+	id = ionpetition.91
+	title = ionpetition.91.t
+	desc = ionpetition.91.d
+	is_triggered_only = yes
+	option = { name = iop_record }
+}
+
+country_event = {
+	id = ionpetition.100
+	title = ionpetition.100.t
+	desc = ionpetition.100.d
+	is_triggered_only = yes
+	option = { name = iop_record }
+}
+
+country_event = {
+	id = ionpetition.110
+	title = ionpetition.110.t
+	desc = ionpetition.110.d
+	is_triggered_only = yes
+	option = { name = iop_record }
+}
+
+country_event = {
+	id = ionpetition.101
+	title = ionpetition.101.t
+	desc = ionpetition.101.d
+	is_triggered_only = yes
+	option = { name = iop_record }
+}
+
+country_event = {
+	id = ionpetition.111
+	title = ionpetition.111.t
+	desc = ionpetition.111.d
+	is_triggered_only = yes
+	option = { name = iop_record }
+}
+
+country_event = {
+	id = ionpetition.102
+	title = ionpetition.102.t
+	desc = ionpetition.102.d
+	is_triggered_only = yes
+	option = { name = iop_record }
+}
+
+country_event = {
+	id = ionpetition.112
+	title = ionpetition.112.t
+	desc = ionpetition.112.d
+	is_triggered_only = yes
+	option = { name = iop_record }
+}
+
+country_event = {
+	id = ionpetition.103
+	title = ionpetition.103.t
+	desc = ionpetition.103.d
+	is_triggered_only = yes
+	option = { name = iop_record }
+}
+
+country_event = {
+	id = ionpetition.113
+	title = ionpetition.113.t
+	desc = ionpetition.113.d
+	is_triggered_only = yes
+	option = { name = iop_record }
+}
+
+country_event = {
+	id = ionpetition.92
+	title = ionpetition.92.t
+	desc = ionpetition.92.d
+	is_triggered_only = yes
+	option = { name = iop_record }
+}
+
+country_event = {
+	id = ionpetition.41
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iop_end_1 = yes }
+}
+
+country_event = {
+	id = ionpetition.1
+	title = ionpetition.1.t
+	desc = ionpetition.1.d
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = iop_no_1
+		trigger = { tag = BHL ION = { exists = yes iop_live_1 = yes } }
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = iop_refuse_tt
+		if = { limit = { tag = BHL ION = { exists = yes iop_live_1 = yes } } ION = { iop_end_1 = yes } }
+	}
+	option = {
+		name = iop_yes_1
+		trigger = { tag = BHL ION = { exists = yes iop_live_1 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = BHL ION = { exists = yes iop_live_1 = yes } }
+			ION = { iop_sign_1 = yes }
+		}
+	}
+	option = {
+		name = iop_stale
+		trigger = { NOT = { AND = { tag = BHL ION = { exists = yes iop_live_1 = yes } } } }
+		ai_chance = { factor = 1 }
+		if = { limit = { tag = BHL ION = { exists = yes has_country_flag = iop_wait_1 NOT = { iop_live_1 = yes } } } ION = { iop_end_1 = yes } }
+	}
+}
+
+country_event = {
+	id = ionpetition.42
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iop_end_2 = yes }
+}
+
+country_event = {
+	id = ionpetition.2
+	title = ionpetition.2.t
+	desc = ionpetition.2.d
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = iop_no_2
+		trigger = { tag = SXN ION = { exists = yes iop_live_2 = yes } }
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = iop_refuse_tt
+		if = { limit = { tag = SXN ION = { exists = yes iop_live_2 = yes } } ION = { iop_end_2 = yes } }
+	}
+	option = {
+		name = iop_yes_2
+		trigger = { tag = SXN ION = { exists = yes iop_live_2 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = SXN ION = { exists = yes iop_live_2 = yes } }
+			ION = { iop_sign_2 = yes }
+		}
+	}
+	option = {
+		name = iop_stale
+		trigger = { NOT = { AND = { tag = SXN ION = { exists = yes iop_live_2 = yes } } } }
+		ai_chance = { factor = 1 }
+		if = { limit = { tag = SXN ION = { exists = yes has_country_flag = iop_wait_2 NOT = { iop_live_2 = yes } } } ION = { iop_end_2 = yes } }
+	}
+}
+
+country_event = {
+	id = ionpetition.43
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iop_end_3 = yes }
+}
+
+country_event = {
+	id = ionpetition.3
+	title = ionpetition.3.t
+	desc = ionpetition.3.d
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = iop_no_3
+		trigger = { tag = HJO ION = { exists = yes iop_live_3 = yes } }
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = iop_refuse_tt
+		if = { limit = { tag = HJO ION = { exists = yes iop_live_3 = yes } } ION = { iop_end_3 = yes } }
+	}
+	option = {
+		name = iop_galrin
+		trigger = { tag = HJO ION = { exists = yes iop_live_3 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = HJO ION = { exists = yes iop_live_3 = yes } }
+			set_country_flag = iop_galrin_landing
+			ION = { iop_sign_3 = yes }
+		}
+	}
+	option = {
+		name = iop_sudaro
+		trigger = { tag = HJO ION = { exists = yes iop_live_3 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = HJO ION = { exists = yes iop_live_3 = yes } }
+			set_country_flag = iop_sudaro_landing
+			ION = { iop_sign_3 = yes }
+		}
+	}
+	option = {
+		name = iop_stale
+		trigger = { NOT = { AND = { tag = HJO ION = { exists = yes iop_live_3 = yes } } } }
+		ai_chance = { factor = 1 }
+		if = { limit = { tag = HJO ION = { exists = yes has_country_flag = iop_wait_3 NOT = { iop_live_3 = yes } } } ION = { iop_end_3 = yes } }
+	}
+}
+
+country_event = {
+	id = ionpetition.44
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iop_end_4 = yes }
+}
+
+country_event = {
+	id = ionpetition.4
+	title = ionpetition.4.t
+	desc = ionpetition.4.d
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = iop_no_4
+		trigger = { tag = ZHY ION = { exists = yes iop_live_4 = yes } }
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = iop_refuse_tt
+		if = { limit = { tag = ZHY ION = { exists = yes iop_live_4 = yes } } ION = { iop_end_4 = yes } }
+	}
+	option = {
+		name = iop_yes_4
+		trigger = { tag = ZHY ION = { exists = yes iop_live_4 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = ZHY ION = { exists = yes iop_live_4 = yes } }
+			ION = { iop_sign_4 = yes }
+		}
+	}
+	option = {
+		name = iop_stale
+		trigger = { NOT = { AND = { tag = ZHY ION = { exists = yes iop_live_4 = yes } } } }
+		ai_chance = { factor = 1 }
+		if = { limit = { tag = ZHY ION = { exists = yes has_country_flag = iop_wait_4 NOT = { iop_live_4 = yes } } } ION = { iop_end_4 = yes } }
+	}
+}
+
+country_event = {
+	id = ionpetition.45
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iop_end_5 = yes }
+}
+
+country_event = {
+	id = ionpetition.5
+	title = ionpetition.5.t
+	desc = ionpetition.5.d
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = iop_no_5
+		trigger = { tag = BHL ION = { exists = yes iop_live_5 = yes } }
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = iop_refuse_tt
+		if = { limit = { tag = BHL ION = { exists = yes iop_live_5 = yes } } ION = { iop_end_5 = yes } }
+	}
+	option = {
+		name = iop_yes_5
+		trigger = { tag = BHL ION = { exists = yes iop_live_5 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = BHL ION = { exists = yes iop_live_5 = yes } }
+			ION = { iop_sign_5 = yes }
+		}
+	}
+	option = {
+		name = iop_stale
+		trigger = { NOT = { AND = { tag = BHL ION = { exists = yes iop_live_5 = yes } } } }
+		ai_chance = { factor = 1 }
+		if = { limit = { tag = BHL ION = { exists = yes has_country_flag = iop_wait_5 NOT = { iop_live_5 = yes } } } ION = { iop_end_5 = yes } }
+	}
+}
+
+country_event = {
+	id = ionpetition.46
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iop_end_6 = yes }
+}
+
+country_event = {
+	id = ionpetition.6
+	title = ionpetition.6.t
+	desc = ionpetition.6.d
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = iop_no_6
+		trigger = { tag = SXN ION = { exists = yes iop_live_6 = yes } }
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = iop_refuse_tt
+		if = { limit = { tag = SXN ION = { exists = yes iop_live_6 = yes } } ION = { iop_end_6 = yes } }
+	}
+	option = {
+		name = iop_yes_6
+		trigger = { tag = SXN ION = { exists = yes iop_live_6 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = SXN ION = { exists = yes iop_live_6 = yes } }
+			ION = { iop_sign_6 = yes }
+		}
+	}
+	option = {
+		name = iop_stale
+		trigger = { NOT = { AND = { tag = SXN ION = { exists = yes iop_live_6 = yes } } } }
+		ai_chance = { factor = 1 }
+		if = { limit = { tag = SXN ION = { exists = yes has_country_flag = iop_wait_6 NOT = { iop_live_6 = yes } } } ION = { iop_end_6 = yes } }
+	}
+}
+
+country_event = {
+	id = ionpetition.47
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iop_end_7 = yes }
+}
+
+country_event = {
+	id = ionpetition.7
+	title = ionpetition.7.t
+	desc = ionpetition.7.d
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = iop_no_7
+		trigger = { tag = HJO ION = { exists = yes iop_live_7 = yes } }
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = iop_refuse_tt
+		if = { limit = { tag = HJO ION = { exists = yes iop_live_7 = yes } } ION = { iop_end_7 = yes } }
+	}
+	option = {
+		name = iop_yes_7
+		trigger = { tag = HJO ION = { exists = yes iop_live_7 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = HJO ION = { exists = yes iop_live_7 = yes } }
+			ION = { iop_sign_7 = yes }
+		}
+	}
+	option = {
+		name = iop_stale
+		trigger = { NOT = { AND = { tag = HJO ION = { exists = yes iop_live_7 = yes } } } }
+		ai_chance = { factor = 1 }
+		if = { limit = { tag = HJO ION = { exists = yes has_country_flag = iop_wait_7 NOT = { iop_live_7 = yes } } } ION = { iop_end_7 = yes } }
+	}
+}
+
+country_event = {
+	id = ionpetition.48
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iop_end_8 = yes }
+}
+
+country_event = {
+	id = ionpetition.8
+	title = ionpetition.8.t
+	desc = ionpetition.8.d
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = iop_no_8
+		trigger = { tag = ZHY ION = { exists = yes iop_live_8 = yes } }
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = iop_refuse_tt
+		if = { limit = { tag = ZHY ION = { exists = yes iop_live_8 = yes } } ION = { iop_end_8 = yes } }
+	}
+	option = {
+		name = iop_yes_8
+		trigger = { tag = ZHY ION = { exists = yes iop_live_8 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = ZHY ION = { exists = yes iop_live_8 = yes } }
+			ION = { iop_sign_8 = yes }
+		}
+	}
+	option = {
+		name = iop_stale
+		trigger = { NOT = { AND = { tag = ZHY ION = { exists = yes iop_live_8 = yes } } } }
+		ai_chance = { factor = 1 }
+		if = { limit = { tag = ZHY ION = { exists = yes has_country_flag = iop_wait_8 NOT = { iop_live_8 = yes } } } ION = { iop_end_8 = yes } }
+	}
+}
+
+country_event = {
+	id = ionpetition.49
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iop_end_9 = yes }
+}
+
+country_event = {
+	id = ionpetition.9
+	title = ionpetition.9.t
+	desc = ionpetition.9.d
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = iop_no_9
+		trigger = { tag = BHL ION = { exists = yes iop_live_9 = yes } }
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = iop_refuse_tt
+		if = { limit = { tag = BHL ION = { exists = yes iop_live_9 = yes } } ION = { iop_end_9 = yes } }
+	}
+	option = {
+		name = iop_yes_9
+		trigger = { tag = BHL ION = { exists = yes iop_live_9 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = BHL ION = { exists = yes iop_live_9 = yes } }
+			ION = { iop_sign_9 = yes }
+		}
+	}
+	option = {
+		name = iop_stale
+		trigger = { NOT = { AND = { tag = BHL ION = { exists = yes iop_live_9 = yes } } } }
+		ai_chance = { factor = 1 }
+		if = { limit = { tag = BHL ION = { exists = yes has_country_flag = iop_wait_9 NOT = { iop_live_9 = yes } } } ION = { iop_end_9 = yes } }
+	}
+}
+
+country_event = {
+	id = ionpetition.50
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iop_end_10 = yes }
+}
+
+country_event = {
+	id = ionpetition.10
+	title = ionpetition.10.t
+	desc = ionpetition.10.d
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = iop_no_10
+		trigger = { tag = SXN ION = { exists = yes iop_live_10 = yes } }
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = iop_refuse_tt
+		if = { limit = { tag = SXN ION = { exists = yes iop_live_10 = yes } } ION = { iop_end_10 = yes } }
+	}
+	option = {
+		name = iop_yes_10
+		trigger = { tag = SXN ION = { exists = yes iop_live_10 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = SXN ION = { exists = yes iop_live_10 = yes } }
+			ION = { iop_sign_10 = yes }
+		}
+	}
+	option = {
+		name = iop_stale
+		trigger = { NOT = { AND = { tag = SXN ION = { exists = yes iop_live_10 = yes } } } }
+		ai_chance = { factor = 1 }
+		if = { limit = { tag = SXN ION = { exists = yes has_country_flag = iop_wait_10 NOT = { iop_live_10 = yes } } } ION = { iop_end_10 = yes } }
+	}
+}
+
+country_event = {
+	id = ionpetition.51
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iop_end_11 = yes }
+}
+
+country_event = {
+	id = ionpetition.11
+	title = ionpetition.11.t
+	desc = ionpetition.11.d
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = iop_no_11
+		trigger = { tag = HJO ION = { exists = yes iop_live_11 = yes } }
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = iop_refuse_tt
+		if = { limit = { tag = HJO ION = { exists = yes iop_live_11 = yes } } ION = { iop_end_11 = yes } }
+	}
+	option = {
+		name = iop_yes_11
+		trigger = { tag = HJO ION = { exists = yes iop_live_11 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = HJO ION = { exists = yes iop_live_11 = yes } }
+			ION = { iop_sign_11 = yes }
+		}
+	}
+	option = {
+		name = iop_stale
+		trigger = { NOT = { AND = { tag = HJO ION = { exists = yes iop_live_11 = yes } } } }
+		ai_chance = { factor = 1 }
+		if = { limit = { tag = HJO ION = { exists = yes has_country_flag = iop_wait_11 NOT = { iop_live_11 = yes } } } ION = { iop_end_11 = yes } }
+	}
+}
+
+country_event = {
+	id = ionpetition.52
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iop_end_12 = yes }
+}
+
+country_event = {
+	id = ionpetition.12
+	title = ionpetition.12.t
+	desc = ionpetition.12.d
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = iop_no_12
+		trigger = { tag = ZHY ION = { exists = yes iop_live_12 = yes } }
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = iop_refuse_tt
+		if = { limit = { tag = ZHY ION = { exists = yes iop_live_12 = yes } } ION = { iop_end_12 = yes } }
+	}
+	option = {
+		name = iop_yes_12
+		trigger = { tag = ZHY ION = { exists = yes iop_live_12 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = ZHY ION = { exists = yes iop_live_12 = yes } }
+			ION = { iop_sign_12 = yes }
+		}
+	}
+	option = {
+		name = iop_stale
+		trigger = { NOT = { AND = { tag = ZHY ION = { exists = yes iop_live_12 = yes } } } }
+		ai_chance = { factor = 1 }
+		if = { limit = { tag = ZHY ION = { exists = yes has_country_flag = iop_wait_12 NOT = { iop_live_12 = yes } } } ION = { iop_end_12 = yes } }
+	}
+}
+
+country_event = {
+	id = ionpetition.53
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iop_end_13 = yes }
+}
+
+country_event = {
+	id = ionpetition.13
+	title = ionpetition.13.t
+	desc = ionpetition.13.d
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = iop_no_13
+		trigger = { tag = BHL ION = { exists = yes iop_live_13 = yes } }
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = iop_refuse_tt
+		if = { limit = { tag = BHL ION = { exists = yes iop_live_13 = yes } } ION = { iop_end_13 = yes } }
+	}
+	option = {
+		name = iop_yes_13
+		trigger = { tag = BHL ION = { exists = yes iop_live_13 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = BHL ION = { exists = yes iop_live_13 = yes } }
+			ION = { iop_sign_13 = yes }
+		}
+	}
+	option = {
+		name = iop_stale
+		trigger = { NOT = { AND = { tag = BHL ION = { exists = yes iop_live_13 = yes } } } }
+		ai_chance = { factor = 1 }
+		if = { limit = { tag = BHL ION = { exists = yes has_country_flag = iop_wait_13 NOT = { iop_live_13 = yes } } } ION = { iop_end_13 = yes } }
+	}
+}
+
+country_event = {
+	id = ionpetition.54
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iop_end_14 = yes }
+}
+
+country_event = {
+	id = ionpetition.14
+	title = ionpetition.14.t
+	desc = ionpetition.14.d
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = iop_no_14
+		trigger = { tag = SXN ION = { exists = yes iop_live_14 = yes } }
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = iop_refuse_tt
+		if = { limit = { tag = SXN ION = { exists = yes iop_live_14 = yes } } ION = { iop_end_14 = yes } }
+	}
+	option = {
+		name = iop_yes_14
+		trigger = { tag = SXN ION = { exists = yes iop_live_14 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = SXN ION = { exists = yes iop_live_14 = yes } }
+			ION = { iop_sign_14 = yes }
+		}
+	}
+	option = {
+		name = iop_stale
+		trigger = { NOT = { AND = { tag = SXN ION = { exists = yes iop_live_14 = yes } } } }
+		ai_chance = { factor = 1 }
+		if = { limit = { tag = SXN ION = { exists = yes has_country_flag = iop_wait_14 NOT = { iop_live_14 = yes } } } ION = { iop_end_14 = yes } }
+	}
+}
+
+country_event = {
+	id = ionpetition.55
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iop_end_15 = yes }
+}
+
+country_event = {
+	id = ionpetition.15
+	title = ionpetition.15.t
+	desc = ionpetition.15.d
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = iop_no_15
+		trigger = { tag = HJO ION = { exists = yes iop_live_15 = yes } }
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = iop_refuse_tt
+		if = { limit = { tag = HJO ION = { exists = yes iop_live_15 = yes } } ION = { iop_end_15 = yes } }
+	}
+	option = {
+		name = iop_yes_15
+		trigger = { tag = HJO ION = { exists = yes iop_live_15 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = HJO ION = { exists = yes iop_live_15 = yes } }
+			ION = { iop_sign_15 = yes }
+		}
+	}
+	option = {
+		name = iop_stale
+		trigger = { NOT = { AND = { tag = HJO ION = { exists = yes iop_live_15 = yes } } } }
+		ai_chance = { factor = 1 }
+		if = { limit = { tag = HJO ION = { exists = yes has_country_flag = iop_wait_15 NOT = { iop_live_15 = yes } } } ION = { iop_end_15 = yes } }
+	}
+}
+
+country_event = {
+	id = ionpetition.56
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iop_end_16 = yes }
+}
+
+country_event = {
+	id = ionpetition.16
+	title = ionpetition.16.t
+	desc = ionpetition.16.d
+	is_triggered_only = yes
+	timeout_days = 14
+	option = {
+		name = iop_no_16
+		trigger = { tag = ZHY ION = { exists = yes iop_live_16 = yes } }
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = iop_refuse_tt
+		if = { limit = { tag = ZHY ION = { exists = yes iop_live_16 = yes } } ION = { iop_end_16 = yes } }
+	}
+	option = {
+		name = iop_yes_16
+		trigger = { tag = ZHY ION = { exists = yes iop_live_16 = yes } }
+		ai_chance = { factor = 7 modifier = { factor = 0.3 has_war = yes } }
+		custom_effect_tooltip = iop_answer_tt
+		if = {
+			limit = { tag = ZHY ION = { exists = yes iop_live_16 = yes } }
+			ION = { iop_sign_16 = yes }
+		}
+	}
+	option = {
+		name = iop_stale
+		trigger = { NOT = { AND = { tag = ZHY ION = { exists = yes iop_live_16 = yes } } } }
+		ai_chance = { factor = 1 }
+		if = { limit = { tag = ZHY ION = { exists = yes has_country_flag = iop_wait_16 NOT = { iop_live_16 = yes } } } ION = { iop_end_16 = yes } }
+	}
+}
+
+country_event = {
+	id = ionpetition.95
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { tag = ION has_country_flag = iop_crossing }
+			clr_country_flag = iop_crossing
+			if = {
+				limit = { nv_partner_HJO = yes iop_seated = yes }
+				add_stability = 0.01
+				country_event = { id = ionpetition.92 }
+				HJO = {
+					if = { limit = { has_country_flag = iop_galrin_landing } add_political_power = 10 }
+					else_if = { limit = { has_country_flag = iop_sudaro_landing } add_command_power = 5 }
+					add_stability = 0.01 country_event = { id = ionpetition.92 }
+				}
+			}
+			else = { country_event = { id = ionpetition.91 } }
+		}
+	}
+}
