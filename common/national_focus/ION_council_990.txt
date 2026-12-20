@@ -1,0 +1,689 @@
+focus_tree = {
+	id = ION_council_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 50
+			tag = ION
+			NOT = { has_country_flag = ION_navori_province }
+		}
+	}
+	reset_on_civilwar = no
+	initial_show_position = { focus = ION_convene_provincial_council }
+	continuous_focus_position = { x = 0 y = 950 }
+
+	shared_focus = ION_navori_river_assembly
+
+	focus = {
+		id = ION_legacy_karma_provincial_charter
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_legacy_karma_provincial_charter
+		prerequisite = { focus = ION_convene_provincial_council }
+		relative_position_id = ION_convene_provincial_council
+		x = -3
+		y = 1
+		cost = 3
+		mutually_exclusive = {
+			focus = ION_legacy_irelia_emergency_charter
+			focus = ION_legacy_navori_unified_command
+			focus = ION_legacy_zed_order_compact
+		}
+		completion_reward = {
+			set_country_flag = ION_karma_levy_platform
+			add_political_power = 20
+			if = {
+				limit = { ION_bahrl_available = yes }
+				66 = {
+					if = { limit = { check_variable = { var = ION_bahrl_provincial_loyalty value = 90 compare = less_than } } add_to_variable = { var = ION_bahrl_provincial_loyalty value = 10 } }
+				}
+			}
+			if = {
+				limit = { ION_shon_xan_available = yes }
+				79 = {
+					if = { limit = { check_variable = { var = ION_shon_xan_provincial_loyalty value = 90 compare = less_than } } add_to_variable = { var = ION_shon_xan_provincial_loyalty value = 10 } }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1.5
+			modifier = { factor = 2 has_war = no }
+		}
+	}
+
+	focus = {
+		id = ION_legacy_irelia_emergency_charter
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_legacy_irelia_emergency_charter
+		prerequisite = { focus = ION_convene_provincial_council }
+		relative_position_id = ION_convene_provincial_council
+		x = -1
+		y = 1
+		cost = 3
+		mutually_exclusive = {
+			focus = ION_legacy_karma_provincial_charter
+			focus = ION_legacy_navori_unified_command
+			focus = ION_legacy_zed_order_compact
+		}
+		completion_reward = {
+			set_country_flag = ION_irelia_levy_platform
+			add_political_power = 25
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 4 has_defensive_war = yes }
+		}
+	}
+
+	focus = {
+		id = ION_legacy_navori_unified_command
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_legacy_navori_unified_command
+		prerequisite = { focus = ION_convene_provincial_council }
+		relative_position_id = ION_convene_provincial_council
+		x = 1
+		y = 1
+		cost = 4
+		mutually_exclusive = {
+			focus = ION_legacy_karma_provincial_charter
+			focus = ION_legacy_irelia_emergency_charter
+			focus = ION_legacy_zed_order_compact
+		}
+		completion_reward = {
+			set_country_flag = ION_navori_levy_platform
+			add_political_power = 40
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 2 check_variable = { var = ION_government_authority value = 60 compare = greater_than_or_equals } }
+		}
+	}
+
+	focus = {
+		id = ION_legacy_zed_order_compact
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_legacy_zed_order_compact
+		prerequisite = { focus = ION_convene_provincial_council }
+		relative_position_id = ION_convene_provincial_council
+		x = 3
+		y = 1
+		cost = 4
+		mutually_exclusive = {
+			focus = ION_legacy_karma_provincial_charter
+			focus = ION_legacy_irelia_emergency_charter
+			focus = ION_legacy_navori_unified_command
+		}
+		completion_reward = {
+			set_country_flag = ION_zed_order_platform
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_secure_local_muster_rolls
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_legacy_secure_local_muster_rolls
+		prerequisite = { focus = ION_legacy_karma_provincial_charter }
+		relative_position_id = ION_legacy_karma_provincial_charter
+		x = 0
+		y = 1
+		cost = 3
+		available = { OR = { ION_bahrl_available = yes ION_shon_xan_available = yes } }
+		cancel_if_invalid = yes
+		completion_reward = {
+			if = {
+				limit = { ION_bahrl_available = yes }
+				66 = { set_state_flag = { flag = ION_bahrl_concessions days = 180 } }
+			}
+			if = {
+				limit = { ION_shon_xan_available = yes }
+				79 = { set_state_flag = { flag = ION_shon_xan_concessions days = 180 } }
+			}
+			if = {
+				limit = { ION_bahrl_available = yes }
+				66 = {
+					add_to_variable = { var = ION_bahrl_provincial_loyalty value = 10 }
+					add_to_variable = { var = ION_bahrl_provincial_autonomy value = 5 }
+					clamp_variable = { var = ION_bahrl_provincial_loyalty min = 0 max = 100 }
+					clamp_variable = { var = ION_bahrl_provincial_autonomy min = 0 max = 100 }
+				}
+			}
+			if = {
+				limit = { ION_shon_xan_available = yes }
+				79 = {
+					add_to_variable = { var = ION_shon_xan_provincial_loyalty value = 10 }
+					add_to_variable = { var = ION_shon_xan_provincial_autonomy value = 5 }
+					clamp_variable = { var = ION_shon_xan_provincial_loyalty min = 0 max = 100 }
+					clamp_variable = { var = ION_shon_xan_provincial_autonomy min = 0 max = 100 }
+				}
+			}
+		}
+		ai_will_do = { factor = 0.25 }
+	}
+
+	focus = {
+		id = ION_legacy_prepare_defensive_callups
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_legacy_prepare_defensive_callups
+		prerequisite = { focus = ION_legacy_irelia_emergency_charter }
+		relative_position_id = ION_legacy_irelia_emergency_charter
+		x = 0
+		y = 1
+		cost = 4
+		available = { OR = { ION_bahrl_available = yes ION_shon_xan_available = yes } }
+		cancel_if_invalid = yes
+		completion_reward = {
+			if = {
+				limit = { ION_bahrl_available = yes }
+				66 = { set_state_flag = { flag = ION_bahrl_concessions days = 180 } }
+			}
+			if = {
+				limit = { ION_shon_xan_available = yes }
+				79 = { set_state_flag = { flag = ION_shon_xan_concessions days = 180 } }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_authority_of_the_brotherhood
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_legacy_authority_of_the_brotherhood
+		prerequisite = { focus = ION_legacy_navori_unified_command }
+		relative_position_id = ION_legacy_navori_unified_command
+		x = 0
+		y = 1
+		cost = 4
+		available = { OR = { ION_bahrl_available = yes ION_shon_xan_available = yes } }
+		cancel_if_invalid = yes
+		completion_reward = {
+			if = {
+				limit = { ION_bahrl_available = yes }
+				66 = { set_state_flag = { flag = ION_bahrl_concessions days = 180 } }
+			}
+			if = {
+				limit = { ION_shon_xan_available = yes }
+				79 = { set_state_flag = { flag = ION_shon_xan_concessions days = 180 } }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_order_volunteer_terms
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_legacy_order_volunteer_terms
+		prerequisite = { focus = ION_legacy_zed_order_compact }
+		relative_position_id = ION_legacy_zed_order_compact
+		x = 0
+		y = 1
+		cost = 4
+		completion_reward = { set_country_flag = ION_zed_volunteer_negotiations_open }
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_orders_groves_hear_the_groves
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_legacy_orders_groves_hear_the_groves
+		x = 53
+		y = 4
+		cost = 4
+		prerequisite = { focus = ION_hear_the_provinces }
+		available = {
+			ION_campaign_council_seated = yes
+		}
+		completion_reward = {
+			set_country_flag = ION_orders_groves_groves_open
+			country_event = { id = ionia_orders_groves.10 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_orders_groves_first_quinlon
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_legacy_orders_groves_first_quinlon
+		x = 51
+		y = 5
+		cost = 4
+		prerequisite = { focus = ION_legacy_orders_groves_hear_the_groves }
+		available = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_hills_site = yes
+		}
+		completion_reward = {
+			set_country_flag = ION_orders_groves_hills_pending
+			country_event = { id = ionia_orders_groves.11 days = 14 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_orders_groves_second_quinlon
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_legacy_orders_groves_second_quinlon
+		x = 53
+		y = 6
+		cost = 4
+		prerequisite = { focus = ION_legacy_orders_groves_first_quinlon }
+		available = {
+			ION_campaign_council_seated = yes
+			ION_orders_groves_hills_site = yes
+			ION_orders_groves_retreat_site = yes
+			custom_trigger_tooltip = {
+				tooltip = ION_orders_groves_hills_precedent_tt
+				has_country_flag = ION_orders_groves_hills_agreed
+			}
+		}
+		completion_reward = {
+			set_country_flag = ION_orders_groves_retreat_pending
+			country_event = { id = ionia_orders_groves.13 days = 21 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_orders_groves_wuju
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_legacy_orders_groves_wuju
+		x = 55
+		y = 5
+		cost = 4
+		prerequisite = { focus = ION_legacy_orders_groves_hear_the_groves }
+		available = {
+			ION_campaign_council_seated = yes
+		}
+		completion_reward = {
+			country_event = { id = ionia_orders_groves.17 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_orders_groves_faelor
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_legacy_orders_groves_faelor
+		x = 57
+		y = 5
+		cost = 4
+		prerequisite = { focus = ION_legacy_orders_groves_hear_the_groves }
+		available = {
+			ION_campaign_council_seated = yes
+		}
+		completion_reward = {
+			country_event = { id = ionia_orders_groves.18 days = 12 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	# Original Council settlement, independent of the Navori routes.
+	focus = {
+		id = ION_legacy_terms_of_union
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_terms_of_union
+		x = 38
+		y = 4
+		cost = 5
+		prerequisite = { focus = ION_hear_the_provinces }
+		available = {
+			ION_campaign_council_seated = yes
+		}
+		completion_reward = {
+			country_event = { id = ionia_constitution.1 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_ratify_provincial_compact
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_ratify_provincial_compact
+		x = 35
+		y = 5
+		cost = 5
+		prerequisite = { focus = ION_legacy_terms_of_union }
+		mutually_exclusive = { focus = ION_legacy_ratify_joint_assembly focus = ION_legacy_ratify_national_mandate focus = ION_legacy_ratify_vastayan_covenant }
+		available = {
+			ION_campaign_council_seated = yes
+		}
+		completion_reward = {
+			set_country_flag = ION_constitution_ratified
+			set_country_flag = ION_constitution_compact
+			ION_roster_install_karma = yes
+			add_ideas = ION_constitution_compact
+			country_event = { id = ionia_constitution.2 }
+		}
+		ai_will_do = { factor = 3 modifier = { factor = 2 has_country_flag = ION_karma_levy_platform } modifier = { factor = 0.25 has_war = yes } }
+	}
+
+	focus = {
+		id = ION_legacy_put_the_compact_to_work
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_put_the_compact_to_work
+		x = 35
+		y = 6
+		cost = 5
+		prerequisite = { focus = ION_legacy_ratify_provincial_compact }
+		completion_reward = {
+			add_political_power = 30
+			if = {
+				limit = { ION_bahrl_civilian_consent = yes }
+				add_stability = 0.04
+			}
+			if = {
+				limit = { has_country_flag = ION_compact_intervention }
+				army_experience = 12
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_compact_moots
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_compact_moots
+		x = 35
+		y = 7
+		cost = 7
+		prerequisite = { focus = ION_legacy_put_the_compact_to_work }
+		completion_reward = {
+			set_country_flag = ION_compact_enduring
+			if = {
+				limit = { 79 = { is_owned_by = ION is_controlled_by = ION } }
+				79 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			add_tech_bonus = { name = ION_compact_moots bonus = 0.5 uses = 1 category = industry }
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_ratify_joint_assembly
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_ratify_joint_assembly
+		x = 37
+		y = 5
+		cost = 5
+		prerequisite = { focus = ION_legacy_terms_of_union }
+		mutually_exclusive = { focus = ION_legacy_ratify_provincial_compact focus = ION_legacy_ratify_national_mandate focus = ION_legacy_ratify_vastayan_covenant }
+		available = {
+			ION_campaign_council_seated = yes
+		}
+		completion_reward = {
+			set_country_flag = ION_constitution_ratified
+			set_country_flag = ION_constitution_assembly
+			ION_roster_install_irelia = yes
+			add_ideas = ION_constitution_assembly
+			country_event = { id = ionia_constitution.3 }
+		}
+		ai_will_do = { factor = 3 modifier = { factor = 2 has_country_flag = ION_irelia_levy_platform } }
+	}
+
+	focus = {
+		id = ION_legacy_publish_the_ministers_acts
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_publish_the_ministers_acts
+		x = 37
+		y = 6
+		cost = 5
+		prerequisite = { focus = ION_legacy_ratify_joint_assembly }
+		completion_reward = {
+			add_political_power = 25
+			if = {
+				limit = { has_country_flag = ION_assembly_inquiry }
+				add_stability = 0.045
+			}
+			if = {
+				limit = { has_country_flag = ION_assembly_reconstruction }
+				add_tech_bonus = { name = ION_publish_the_ministers_acts bonus = 0.5 uses = 1 category = industry }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_a_second_confidence_vote
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_a_second_confidence_vote
+		x = 37
+		y = 7
+		cost = 7
+		prerequisite = { focus = ION_legacy_publish_the_ministers_acts }
+		completion_reward = {
+			country_event = { id = ionia_constitution.7 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_ratify_national_mandate
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_ratify_national_mandate
+		x = 39
+		y = 5
+		cost = 5
+		prerequisite = { focus = ION_legacy_terms_of_union }
+		mutually_exclusive = { focus = ION_legacy_ratify_provincial_compact focus = ION_legacy_ratify_joint_assembly focus = ION_legacy_ratify_vastayan_covenant }
+		available = {
+			ION_campaign_council_seated = yes
+		}
+		completion_reward = {
+			set_country_flag = ION_constitution_ratified
+			set_country_flag = ION_constitution_mandate
+			ION_roster_install_shaito = yes
+			add_ideas = ION_constitution_mandate
+			country_event = { id = ionia_constitution.4 }
+		}
+		ai_will_do = { factor = 2 modifier = { factor = 4 has_defensive_war = yes } modifier = { factor = 2 has_country_flag = ION_navori_levy_platform } }
+	}
+
+	focus = {
+		id = ION_legacy_a_regular_supply_command
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_a_regular_supply_command
+		x = 39
+		y = 6
+		cost = 5
+		prerequisite = { focus = ION_legacy_ratify_national_mandate }
+		completion_reward = {
+			army_experience = 30
+			if = {
+				limit = { has_country_flag = ION_mandate_reprisals }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 650 producer = ION }
+			}
+			if = {
+				limit = { has_country_flag = ION_mandate_sunset }
+				add_stability = 0.025
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_the_return_of_the_rolls
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_the_return_of_the_rolls
+		x = 39
+		y = 7
+		cost = 7
+		prerequisite = { focus = ION_legacy_a_regular_supply_command }
+		completion_reward = {
+			country_event = { id = ionia_constitution.8 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_ratify_vastayan_covenant
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_ratify_vastayan_covenant
+		x = 41
+		y = 5
+		cost = 5
+		cancel_if_invalid = yes
+		prerequisite = { focus = ION_legacy_terms_of_union }
+		mutually_exclusive = { focus = ION_legacy_ratify_provincial_compact focus = ION_legacy_ratify_joint_assembly focus = ION_legacy_ratify_national_mandate }
+		available = {
+			ION_campaign_council_seated = yes
+			77 = { is_owned_by = ION is_controlled_by = ION }
+			custom_trigger_tooltip = {
+				tooltip = ION_roster_xayah_consent_tt
+				has_country_flag = ION_orders_groves_hills_agreed
+			}
+		}
+		completion_reward = {
+			set_country_flag = ION_constitution_ratified
+			set_country_flag = ION_constitution_vastayan
+			ION_roster_install_xayah = yes
+			add_ideas = ION_constitution_vastayan
+			country_event = { id = ionia_constitution.5 }
+		}
+		ai_will_do = { factor = 2 modifier = { factor = 3 has_country_flag = ION_assembly_first_groves } }
+	}
+
+	focus = {
+		id = ION_legacy_an_assembly_at_the_grove
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_an_assembly_at_the_grove
+		x = 41
+		y = 6
+		cost = 5
+		prerequisite = { focus = ION_legacy_ratify_vastayan_covenant }
+		completion_reward = {
+			add_stability = 0.025
+			if = {
+				limit = { has_country_flag = ION_vastayan_treaty_roads }
+				if = {
+					limit = { 77 = { is_owned_by = ION is_controlled_by = ION } }
+					77 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+				}
+			}
+			if = {
+				limit = { has_country_flag = ION_vastayan_sanctuary_guards }
+				army_experience = 20
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_a_covenant_among_peers
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_a_covenant_among_peers
+		x = 41
+		y = 7
+		cost = 7
+		prerequisite = { focus = ION_legacy_an_assembly_at_the_grove }
+		completion_reward = {
+			set_country_flag = ION_vastayan_enduring
+			add_political_power = 45
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_a_reconstruction_budget
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_a_reconstruction_budget
+		x = 38
+		y = 8
+		cost = 5
+		prerequisite = { focus = ION_legacy_compact_moots focus = ION_legacy_a_second_confidence_vote focus = ION_legacy_the_return_of_the_rolls focus = ION_legacy_a_covenant_among_peers }
+		completion_reward = {
+			add_political_power = 30
+			if = {
+				limit = { 85 = { is_owned_by = ION is_controlled_by = ION } }
+				85 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_finance_the_guilds
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_finance_the_guilds
+		x = 36
+		y = 9
+		cost = 6
+		prerequisite = { focus = ION_legacy_a_reconstruction_budget }
+		mutually_exclusive = { focus = ION_legacy_commission_national_yards }
+		completion_reward = {
+			add_ideas = ION_cooperative_workshops
+			if = {
+				limit = { 83 = { is_owned_by = ION is_controlled_by = ION } }
+				83 = { add_extra_state_shared_building_slots = 1 }
+				83 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			}
+		}
+		ai_will_do = { factor = 4 modifier = { factor = 0.3 has_defensive_war = yes } }
+	}
+
+	focus = {
+		id = ION_legacy_commission_national_yards
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_commission_national_yards
+		x = 40
+		y = 9
+		cost = 6
+		prerequisite = { focus = ION_legacy_a_reconstruction_budget }
+		mutually_exclusive = { focus = ION_legacy_finance_the_guilds }
+		completion_reward = {
+			add_ideas = ION_directed_yards
+			if = {
+				limit = { 85 = { is_owned_by = ION is_controlled_by = ION } }
+				85 = { add_extra_state_shared_building_slots = 1 }
+				85 = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			}
+			add_stability = -0.015
+		}
+		ai_will_do = { factor = 2 modifier = { factor = 4 has_defensive_war = yes } }
+	}
+
+	focus = {
+		id = ION_legacy_exchange_school_instructors
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_exchange_school_instructors
+		x = 38
+		y = 10
+		cost = 5
+		prerequisite = { focus = ION_legacy_finance_the_guilds focus = ION_legacy_commission_national_yards }
+		completion_reward = {
+			army_experience = 30
+			add_tech_bonus = { name = ION_exchange_school_instructors bonus = 0.5 uses = 1 category = infantry_weapons }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_the_common_services
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_the_common_services
+		x = 38
+		y = 11
+		cost = 5
+		prerequisite = { focus = ION_legacy_exchange_school_instructors }
+		completion_reward = {
+			country_event = { id = ionia_constitution.9 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ION_legacy_after_the_emergency
+		allow_branch = { NOT = { has_country_flag = ION_navori_province } }
+		icon = GFX_focus_ION_after_the_emergency
+		x = 38
+		y = 12
+		cost = 7
+		prerequisite = { focus = ION_legacy_the_common_services }
+		completion_reward = {
+			set_country_flag = ION_ordinary_year_reached
+			country_event = { id = ionia_constitution.10 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

@@ -90,8 +90,8 @@ def tree_members(source, tree_id):
 
 
 def build(tag, title, expected, *, legacy=False):
-    shared = (focus_dir / "ION_provincial_990.txt").read_text(encoding="utf-8-sig")
-    own = next(focus_dir.glob(tag+"*provinc*.txt")).read_text(encoding="utf-8-sig")
+    shared = "\n".join((focus_dir / name).read_text(encoding="utf-8-sig") for name in ("ION_navori_990.txt", "ION_shared_990.txt", "ION_council_990.txt"))
+    own = shared if tag == "ION" else next(focus_dir.glob(tag+"*provinc*.txt")).read_text(encoding="utf-8-sig")
     tree_id = re.search(r"focus_tree\s*=\s*\{\s*id\s*=\s*(\w+)", own)[1]
     if tag == "ION":
         tree_id = "ION_council_focus" if legacy else "ION_navori_focus"

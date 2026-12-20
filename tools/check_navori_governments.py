@@ -9,7 +9,7 @@ def source(path):
 
 def check_membership(trees, routes):
     """Test both starts before reasoning about their rendered positions."""
-    script = source("common/national_focus/ION_provincial_990.txt")
+    script = "\n".join(source("common/national_focus/" + name) for name in ("ION_navori_990.txt", "ION_shared_990.txt", "ION_council_990.txt"))
     selectors, definitions = {}, {}
     for _, tree in blocks(script, {"focus_tree"}):
         key = re.search(r"\bid\s*=\s*(\w+)", tree)[1]
