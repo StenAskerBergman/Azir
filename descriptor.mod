@@ -5,9 +5,20 @@ tags={
 	"Alternative History"
 }
 replace_path="gfx/loadingscreens"
+replace_path="history/countries"
+replace_path="history/states"
+replace_path="map/strategicregions"
+replace_path="map/supplyareas"
+replace_path="common/ai_strategy"
+replace_path="common/ai_strategy_plans"
+replace_path="common/national_focus"
+replace_path="common/factions/templates"
+replace_path="common/factions/rules"
+replace_path="common/factions/goals"
+replace_path="common/factions/manifests"
+replace_path="events"
 dependencies={
 	"Runeterra"
-	"Runeterra - Quarior patch"
 }
 name="Runeterra - Azir"
 picture="thumbnail.png"
