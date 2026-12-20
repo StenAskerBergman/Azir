@@ -1,0 +1,257 @@
+on_actions = {
+	on_weekly_MRE = {
+		effect = {
+			if = {
+				limit = {
+					MRE = {
+						has_war = yes
+						surrender_progress > 0.5
+						NOT = { has_idea = foreign_benefactors }
+					}
+				}
+				country_event = {
+					id = magerebellion.1
+					days = 0
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					MRE = {
+						has_country_flag = found_demons
+					}
+				}
+				random_list = {
+					65 = {
+						if = {
+							limit = {
+								has_country_flag = noDemons
+							}
+							country_event = {
+								id = magerebellion.11
+								days = 1
+							}
+						}
+					}
+					13 = {
+						modifier = {
+							has_country_flag = noDemons
+							factor = 0
+						}
+						country_event = {
+							id = magerebellion.6
+							days = 1
+						}
+					}
+					10 = {
+						modifier = {
+							has_country_flag = noDemons
+							factor = 0
+						}
+						country_event = {
+							id = magerebellion.7
+							days = 1
+						}
+					}
+					8 = {
+						modifier = {
+							has_country_flag = noDemons
+							factor = 0
+						}
+						country_event = {
+							id = magerebellion.8
+							days = 1
+						}
+					}
+					4 = {
+						modifier = {
+							has_country_flag = noDemons
+							factor = 0
+						}
+						country_event = {
+							id = magerebellion.9
+							days = 1
+						}
+					}
+				}
+			}
+		}
+	}
+	on_peace = {
+		effect = {
+			if = {
+				limit = {
+					tag = MRE
+				}
+				remove_ideas = onTheClock
+			}
+		}
+	}
+	
+	#used when puppeting in a peace conference
+	#ROOT = nation being puppeted, FROM = overlord
+	
+	on_puppet = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = DEM
+					FROM = {
+						original_tag = MRE
+					}
+				}
+				every_core_state = {
+					limit = {
+						is_claimed_by = FROM
+					}
+					remove_claim_by = FROM
+				}
+			}
+		}
+	}
+	
+	on_daily_MRE = {
+		effect = {
+			if = {
+				limit = {
+					always = no
+					MRE = {
+						is_ai = yes
+						surrender_progress > 0.59
+						NOT = { has_country_flag = aiHelp }
+					}
+				}
+				MRE = {
+					add_war_support = 0.70
+					set_country_flag = aiHelp
+					load_oob = "MRE_Reinforce"
+					add_equipment_to_stockpile = {
+						type = train_equipment_1
+						amount = 20
+					}	
+					add_equipment_to_stockpile = {
+						type = support_equipment_1
+						amount = 200
+					}
+					add_equipment_to_stockpile = {
+						type = artillery_equipment_1
+						amount = 500
+					}
+					add_equipment_to_stockpile = {
+						type = infantry_equipment_1
+						amount = 10000
+					}
+					add_manpower = 100000
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = {
+						flag = noEvents
+						days > 100
+					}
+				}
+				clr_country_flag = noEvents
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = preWarFlag
+					has_war_with = DEM
+				}
+				clr_country_flag = preWarFlag
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = noFighting
+					has_war_with = DEM
+				}
+				clr_country_flag = noFighting
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_variable = magerebellion_request_help_freljord
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_war_with = var:magerebellion_request_help_freljord
+						}
+						any_controlled_state = {
+							NOT = {
+								is_in_array = {
+									array = ROOT.magerebellion_request_help_freljord_states
+									value = THIS
+								}
+							}
+							OR = {
+								state = 216
+								state = 218
+							}
+						}
+					}
+					every_controlled_state = {
+						limit = {
+							NOT = {
+								is_in_array = {
+									array = ROOT.magerebellion_request_help_freljord_states
+									value = THIS
+								}
+							}
+							OR = {
+								state = 216
+								state = 218
+							}
+						}
+						add_to_array = {
+							array = ROOT.magerebellion_request_help_freljord_states
+							value = THIS
+						}
+						if = {
+							limit = {
+								is_fully_controlled_by = ROOT
+							}
+							transfer_state_to = var:magerebellion_request_help_freljord
+						}
+						else = {
+							set_state_owner_to = var:magerebellion_request_help_freljord
+						}
+					}
+				}
+			}
+		}
+	}
+	on_monthly_MRE = {
+		effect = {
+			random = {
+				chance = 8	
+				if = {
+					limit = {
+						MRE = {
+							NOT = { has_country_flag = demons }
+							NOT = { has_country_flag = demonsGone }
+							NOT = { has_country_flag = noDemons } 
+						}
+					}
+					MRE = {
+						set_country_flag = demons
+						
+						country_event = {
+							id = magerebellion.2
+							days = 45
+						}
+					}
+					
+				}
+			}
+		}
+	}
+}
