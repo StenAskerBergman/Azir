@@ -1,0 +1,311 @@
+operations = {
+	blow_osha_va_zaun_canal = {
+		
+		icon = GFX_decision_generic_ignite_civil_war
+		allowed = {
+			has_dlc = "Waking the Tiger"
+		}
+		available = {
+			52 = {
+				is_fully_controlled_by = CONTROLLER
+				CONTROLLER = {
+					OR = {
+						tag = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			51 = {
+				is_fully_controlled_by = CONTROLLER
+				CONTROLLER = {
+					OR = {
+						tag = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			50 = {
+				is_fully_controlled_by = CONTROLLER
+				CONTROLLER = {
+					OR = {
+						tag = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+			OR = {
+				NOT = {
+					52 = {
+						OWNER = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+					51 = {
+						OWNER = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+					50 = {
+						OWNER = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+				}
+				any_enemy_country = {
+					OR = {
+						controls_state = 52
+						controls_state = 51
+						controls_state = 50
+						controls_state = 54
+						controls_state = 53
+						controls_state = 49
+						controls_state = 55
+					}
+				}
+			}
+		}
+		
+		visible = {
+			has_war = yes
+			NOT = { has_global_flag = OSHA_VA_ZAUN_CANAL_BLOCKED }
+			any_controlled_state = {
+				OR = {
+					region = 14
+					region = 15
+				}
+			}
+		}
+		
+		fire_only_once = no
+		
+		days_remove = 30
+		
+		cost = 75
+		
+		modifier = {
+			civilian_factory_use = 5
+		}
+		
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = {
+							52 = {
+								OWNER = {
+									OR = {
+										tag = ROOT
+										is_subject_of = ROOT
+									}
+								}
+							}
+							51 = {
+								OWNER = {
+									OR = {
+										tag = ROOT
+										is_subject_of = ROOT
+									}
+								}
+							}
+							50 = {
+								OWNER = {
+									OR = {
+										tag = ROOT
+										is_subject_of = ROOT
+									}
+								}
+							}
+						}
+					}
+					random_country = {
+						limit = {
+							set_temp_variable = {
+								this_country = THIS
+							}
+							52 = {
+								OWNER = {
+									OR = {
+										tag = var:this_country
+										is_subject_of = var:this_country
+									}
+								}
+							}
+							51 = {
+								OWNER = {
+									OR = {
+										tag = var:this_country
+										is_subject_of = var:this_country
+									}
+								}
+							}
+							50 = {
+								OWNER = {
+									OR = {
+										tag = var:this_country
+										is_subject_of = var:this_country
+									}
+								}
+							}
+						}
+						country_event = { id = runeterra-operations-events.1 days = 1 }
+					}
+				}
+			}
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					OR = {
+						52 = {
+							is_fully_controlled_by = CONTROLLER
+							CONTROLLER = {
+								OR = {
+									tag = ROOT
+									is_subject_of = ROOT
+								}
+							}
+						}
+						51 = {
+							is_fully_controlled_by = CONTROLLER
+							CONTROLLER = {
+								OR = {
+									tag = ROOT
+									is_subject_of = ROOT
+								}
+							}
+						}
+						50 = {
+							is_fully_controlled_by = CONTROLLER
+							CONTROLLER = {
+								OR = {
+									tag = ROOT
+									is_subject_of = ROOT
+								}
+							}
+						}
+					}
+				}
+				set_country_flag = blew_up_osha_va_zaun
+				set_global_flag = OSHA_VA_ZAUN_CANAL_BLOCKED
+				news_event = { id = runeterra-adjacency_rules-events_news.1 hours = 6}
+			}
+			effect_tooltip = {
+				if = {
+					limit = {
+						OR = {
+							AND = {
+								52 = {
+									OWNER = {
+										OR = {
+											tag = PLT
+											is_subject_of = PLT
+										}
+									}
+								}
+								51 = {
+									OWNER = {
+										OR = {
+											tag = PLT
+											is_subject_of = PLT
+										}
+									}
+								}
+								50 = {
+									OWNER = {
+										OR = {
+											tag = PLT
+											is_subject_of = PLT
+										}
+									}
+								}
+							}
+							AND = {
+								52 = {
+									OWNER = {
+										OR = {
+											tag = ZAU
+											is_subject_of = ZAU
+										}
+									}
+								}
+								51 = {
+									OWNER = {
+										OR = {
+											tag = ZAU
+											is_subject_of = ZAU
+										}
+									}
+								}
+								50 = {
+									OWNER = {
+										OR = {
+											tag = ZAU
+											is_subject_of = ZAU
+										}
+									}
+								}
+							}
+						}
+					}
+					add_war_support = -0.05
+					add_stability = -0.05
+				}
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 51 # Somewhat important if the baddies are coming
+				50 = {
+					OWNER = {
+						OR = {
+							tag = ROOT
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+				OR = {
+					52 = {
+						NOT = { controller = { tag = ROOT } }
+						controller = { has_war_with = ROOT }
+					}
+					51 = {
+						NOT = { controller = { tag = ROOT } }
+						controller = { has_war_with = ROOT }
+					}
+					50 = {
+						NOT = { controller = { tag = ROOT } }
+						controller = { has_war_with = ROOT }
+					}
+					54 = {
+						NOT = { controller = { tag = ROOT } }
+						controller = { has_war_with = ROOT }
+					}
+					53 = {
+						NOT = { controller = { tag = ROOT } }
+						controller = { has_war_with = ROOT }
+					}
+					49 = {
+						NOT = { controller = { tag = ROOT } }
+						controller = { has_war_with = ROOT }
+					}
+					55 = {
+						NOT = { controller = { tag = ROOT } }
+						controller = { has_war_with = ROOT }
+					}
+				}
+				has_war = yes
+			}
+		}
+	}
+}
