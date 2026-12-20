@@ -1,0 +1,76 @@
+ideas = {
+	country = {
+		can_be_colonize = {
+			picture = generic_morale_bonus
+			
+			allowed = {
+				always = yes
+			}
+			
+			removal_cost = -1
+			
+			allowed_civil_war = {
+				always = no
+			}
+			
+			modifier = {
+				stability_factor = -0.75
+				political_power_factor = -0.75
+				war_support_factor = -0.75
+				conscription_factor = -0.75
+				resistance_growth = -0.75
+				resistance_growth_on_our_occupied_states = -0.75
+				consumer_goods_factor = 0.75
+				disabled_ideas = 0
+				disable_strategic_redeployment = 0
+				max_command_power = -50
+				command_power_gain_mult = -0.2
+				planning_speed = -0.2
+				max_planning = -0.2
+				army_defence_factor = -0.05
+				army_attack_factor = -0.1
+				military_leader_cost_factor = 1.0
+				industrial_capacity_factory = -0.75
+				industrial_capacity_dockyard = -0.75
+				production_speed_arms_factory_factor = -0.75
+				mobilization_speed = -0.75
+				diplomatic_pressure_mission_factor = -0.75
+				lend_lease_tension = 100
+				enemy_justify_war_goal_time = 100
+			}
+			
+			rule = {
+				can_join_factions = no
+				can_boost_own_ideology = no
+				can_guarantee_other_ideologies = no
+				can_create_factions = no
+				can_not_declare_war = yes
+				can_access_market = no
+				units_deployed_to_overlord = yes
+				can_create_collaboration_government = no
+				can_puppet = no
+				can_be_spymaster = no
+				can_force_government = no
+				can_send_volunteers = no
+			}
+			
+			on_add = {
+				set_country_flag = nation_can_be_colonize
+				# country_lock_all_division_template = yes
+			}
+
+			on_remove = {
+				clr_country_flag = nation_can_be_colonize
+				# country_lock_all_division_template = no
+			}
+
+			cancel_if_invalid = yes
+
+			cancel = {
+				NOT = {
+					has_country_flag = nation_can_be_colonize
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,7370 @@
+ideology_actions = {
+	# Promoting Ideologies, inspired from Millennium Dawn
+	# These decisions are used to boost your desired ideology.
+	# They run for 4 months
+	
+	promote_ideology_fascism = {
+		icon = eng_propaganda_campaigns
+		days_remove = 120
+		days_re_enable = 0
+		fire_only_once = no
+		cancel_if_not_visible = no
+		fixed_random_seed = no
+		
+		available = {
+			if  = {
+				limit  = {
+					has_dlc = "Man the Guns"
+				}
+				not  = {
+					has_autonomy_state  = autonomy_supervised_state
+				}
+			}
+			NOT = {
+				has_country_flag = promote_ideology
+			}
+			NOT = {
+				has_decision = ban_fascist_party
+			}
+		}
+		
+		visible = {
+			
+		}
+		
+		modifier = {
+			fascism_drift = 0.1
+			political_power_cost = 0.1
+		}
+		
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = promote_ideology
+				set_country_flag = promote_ideology_fascism
+				add_to_variable = {
+					var = occurrence_promote_ideology_fascism
+					value = 1
+				}
+				log = "[GetDateText]: [Root.GetName]: Decision promote_ideology_fascism ([?occurrence_promote_ideology_fascism])"
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_government = fascism
+					}
+				}
+				unlock_decision_category_tooltip = fascism_on_the_rise
+			}
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					fascism > 0.70
+					NOT = {
+						has_government = fascism
+					}
+				}
+				set_politics = {
+					ruling_party = fascism
+				}
+				add_timed_idea = {
+					idea = political_turmoil
+					days = 365
+				}
+			}
+			else_if = {
+				limit = {
+					has_government = fascism
+				}
+				add_political_power = 12
+			}
+
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_fascism
+			}
+		}
+		
+		cancel_effect = {
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_fascism
+			}
+		}
+		
+		ai_will_do = {
+			base = 0.01
+			
+			modifier = {
+				is_historical_focus_on = yes
+				
+				factor = 0
+			}
+
+			modifier = {
+				has_government_like_fascism = yes
+				factor = 2
+			}
+
+			modifier = {
+				has_government = fascism
+				factor = 2
+			}
+			
+			modifier = {
+				set_temp_variable = {
+					t_occurrence_promote_ideology = var:occurrence_promote_ideology_fascism
+				}
+				if = {
+					limit = {
+						check_variable = {
+							t_occurrence_promote_ideology < 0.1
+						}
+						set_temp_variable = {
+							t_occurrence_promote_ideology = 0.1
+						}
+					}
+				}
+				factor = t_occurrence_promote_ideology
+			}
+		}
+	}
+	promote_ideology_absolutists = {
+		icon = eng_propaganda_campaigns
+		days_remove = 120
+		days_re_enable = 0
+		fire_only_once = no
+		cancel_if_not_visible = no
+		fixed_random_seed = no
+		
+		available = {
+			if  = {
+				limit  = {
+					has_dlc = "Man the Guns"
+				}
+				not  = {
+					has_autonomy_state  = autonomy_supervised_state
+				}
+			}
+			NOT = {
+				has_country_flag = promote_ideology
+			}
+			NOT = {
+				has_decision = ban_absolutists_party
+			}
+		}
+		
+		visible = {
+			
+		}
+		
+		modifier = {
+			absolutists_drift = 0.1
+			political_power_cost = 0.1
+		}
+		
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = promote_ideology
+				set_country_flag = promote_ideology_absolutists
+				add_to_variable = {
+					var = occurrence_promote_ideology_absolutists
+					value = 1
+				}
+				log = "[GetDateText]: [Root.GetName]: Decision promote_ideology_absolutists  ([?promote_ideology_absolutists])"
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_government = absolutists
+					}
+				}
+				unlock_decision_category_tooltip = absolutists_on_the_rise
+			}
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					absolutists > 0.70
+					NOT = {
+						has_government = absolutists
+					}
+				}
+				set_politics = {
+					ruling_party = absolutists
+				}
+				add_timed_idea = {
+					idea = political_turmoil
+					days = 365
+				}
+			}
+			else_if = {
+				limit = {
+					has_government = absolutists
+				}
+				add_political_power = 12
+			}
+
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_absolutists
+			}
+		}
+		
+		
+		cancel_effect = {
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_absolutists
+			}
+		}
+		
+		ai_will_do = {
+			base = 0.01
+			
+			modifier = {
+				is_historical_focus_on = yes
+				
+				factor = 0
+			}
+
+			modifier = {
+				has_government_like_fascism = yes
+				factor = 2
+			}
+
+			modifier = {
+				has_government = absolutists
+				factor = 2
+			}
+			
+			modifier = {
+				set_temp_variable = {
+					t_occurrence_promote_ideology = var:occurrence_promote_ideology_absolutists
+				}
+				if = {
+					limit = {
+						check_variable = {
+							t_occurrence_promote_ideology < 0.1
+						}
+						set_temp_variable = {
+							t_occurrence_promote_ideology = 0.1
+						}
+					}
+				}
+				factor = t_occurrence_promote_ideology
+			}
+		}
+	}
+	promote_ideology_desolation = {
+		icon = eng_propaganda_campaigns
+		days_remove = 120
+		days_re_enable = 0
+		fire_only_once = no
+		cancel_if_not_visible = no
+		fixed_random_seed = no
+		
+		available = {
+			if  = {
+				limit  = {
+					has_dlc = "Man the Guns"
+				}
+				not  = {
+					has_autonomy_state  = autonomy_supervised_state
+				}
+			}
+			NOT = {
+				has_country_flag = promote_ideology
+			}
+			NOT = {
+				has_decision = ban_desolation_party
+			}
+		}
+		
+		visible = {
+		}
+		
+		modifier = {
+			desolation_drift = 0.1
+			political_power_cost = 0.1
+		}
+		
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = promote_ideology
+				set_country_flag = promote_ideology_desolation
+				add_to_variable = {
+					var = occurrence_promote_ideology_desolation
+					value = 1
+				}
+				log = "[GetDateText]: [Root.GetName]: Decision promote_ideology_desolation ([?occurrence_promote_ideology_desolation])"
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_government = desolation
+					}
+				}
+				unlock_decision_category_tooltip = desolation_on_the_rise
+			}
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					desolation > 0.70
+					NOT = {
+						has_government = desolation
+					}
+				}
+				set_politics = {
+					ruling_party = desolation
+				}
+				add_timed_idea = {
+					idea = political_turmoil
+					days = 365
+				}
+			}
+			else_if = {
+				limit = {
+					has_government = desolation
+				}
+				add_political_power = 12
+			}
+
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_desolation
+			}
+		}
+
+		cancel_effect = {
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_desolation
+			}
+		}
+		
+		ai_will_do = {
+			base = 0.01
+			
+			modifier = {
+				is_historical_focus_on = yes
+				
+				factor = 0
+			}
+
+			modifier = {
+				has_government_like_fascism = yes
+				factor = 2
+			}
+
+			modifier = {
+				has_government = desolation
+				factor = 2
+			}
+			
+			modifier = {
+				set_temp_variable = {
+					t_occurrence_promote_ideology = var:occurrence_promote_ideology_desolation
+				}
+				if = {
+					limit = {
+						check_variable = {
+							t_occurrence_promote_ideology < 0.1
+						}
+						set_temp_variable = {
+							t_occurrence_promote_ideology = 0.1
+						}
+					}
+				}
+				factor = t_occurrence_promote_ideology
+			}
+		}
+	}
+	
+	promote_ideology_democratic = {
+		icon = eng_propaganda_campaigns
+		days_remove = 120
+		days_re_enable = 0
+		fire_only_once = no
+		cancel_if_not_visible = no
+		fixed_random_seed = no
+		
+		available = {
+			if  = {
+				limit  = {
+					has_dlc = "Man the Guns"
+				}
+				not  = {
+					has_autonomy_state  = autonomy_supervised_state
+				}
+			}
+			NOT = {
+				has_country_flag = promote_ideology
+			}
+			NOT = {
+				has_decision = ban_democratic_party
+			}
+		}
+		
+		visible = {
+		}
+		
+		modifier = {
+			democratic_drift = 0.1
+			political_power_cost = 0.1
+		}
+		
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = promote_ideology
+				set_country_flag = promote_ideology_democratic
+				add_to_variable = {
+					var = occurrence_promote_ideology_democratic
+					value = 1
+				}
+				log = "[GetDateText]: [Root.GetName]: Decision promote_ideology_democratic ([?occurrence_promote_ideology_democratic])"
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_government = democratic
+					}
+				}
+				unlock_decision_category_tooltip = democratic_on_the_rise
+			}
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					democratic > 0.70
+					NOT = {
+						has_government = democratic
+					}
+				}
+				set_politics = {
+					ruling_party = democratic
+				}
+				add_timed_idea = {
+					idea = political_turmoil
+					days = 365
+				}
+			}
+			else_if = {
+				limit = {
+					has_government = democratic
+				}
+				add_political_power = 12
+			}
+
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_democratic
+			}
+		}
+
+		cancel_effect = {
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_democratic
+			}
+		}
+		
+		ai_will_do = {
+			base = 0.01
+			
+			modifier = {
+				is_historical_focus_on = yes
+				
+				factor = 0
+			}
+
+			modifier = {
+				has_government_like_democratic = yes
+				factor = 2
+			}
+
+			modifier = {
+				has_government = democratic
+				factor = 2
+			}
+			
+			modifier = {
+				set_temp_variable = {
+					t_occurrence_promote_ideology = var:occurrence_promote_ideology_democratic
+				}
+				if = {
+					limit = {
+						check_variable = {
+							t_occurrence_promote_ideology < 0.1
+						}
+						set_temp_variable = {
+							t_occurrence_promote_ideology = 0.1
+						}
+					}
+				}
+				factor = t_occurrence_promote_ideology
+			}
+		}
+	}
+	promote_ideology_royalist = {
+		icon = eng_propaganda_campaigns
+		days_remove = 120
+		days_re_enable = 0
+		fire_only_once = no
+		cancel_if_not_visible = no
+		fixed_random_seed = no
+		
+		available = {
+			if  = {
+				limit  = {
+					has_dlc = "Man the Guns"
+				}
+				not  = {
+					has_autonomy_state  = autonomy_supervised_state
+				}
+			}
+			NOT = {
+				has_country_flag = promote_ideology
+			}
+			NOT = {
+				has_decision = ban_royalist_party
+			}
+		}
+		
+		visible = {
+		}
+		
+		modifier = {
+			royalist_drift = 0.1
+			political_power_cost = 0.1
+		}
+		
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = promote_ideology
+				set_country_flag = promote_ideology_royalist
+				add_to_variable = {
+					var = occurrence_promote_ideology_royalist
+					value = 1
+				}
+				log = "[GetDateText]: [Root.GetName]: Decision promote_ideology_royalist ([?occurrence_promote_ideology_royalist])"
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_government = royalist
+					}
+				}
+				unlock_decision_category_tooltip = royalist_on_the_rise
+			}
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					royalist > 0.70
+					NOT = {
+						has_government = royalist
+					}
+				}
+				set_politics = {
+					ruling_party = royalist
+				}
+				add_timed_idea = {
+					idea = political_turmoil
+					days = 365
+				}
+			}
+			else_if = {
+				limit = {
+					has_government = royalist
+				}
+				add_political_power = 12
+			}
+
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_royalist
+			}
+		}
+
+		cancel_effect = {
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_royalist
+			}
+		}
+		
+		ai_will_do = {
+			base = 0.01
+			
+			modifier = {
+				is_historical_focus_on = yes
+				
+				factor = 0
+			}
+
+			modifier = {
+				has_government_like_democratic = yes
+				factor = 2
+			}
+
+			modifier = {
+				has_government = royalist
+				factor = 2
+			}
+			
+			modifier = {
+				set_temp_variable = {
+					t_occurrence_promote_ideology = var:occurrence_promote_ideology_royalist
+				}
+				if = {
+					limit = {
+						check_variable = {
+							t_occurrence_promote_ideology < 0.1
+						}
+						set_temp_variable = {
+							t_occurrence_promote_ideology = 0.1
+						}
+					}
+				}
+				factor = t_occurrence_promote_ideology
+			}
+		}
+	}
+	promote_ideology_chiefdom = {
+		icon = eng_propaganda_campaigns
+		days_remove = 120
+		days_re_enable = 0
+		fire_only_once = no
+		cancel_if_not_visible = no
+		fixed_random_seed = no
+		
+		available = {
+			if  = {
+				limit  = {
+					has_dlc = "Man the Guns"
+				}
+				not  = {
+					has_autonomy_state  = autonomy_supervised_state
+				}
+			}
+			NOT = {
+				has_country_flag = promote_ideology
+			}
+			NOT = {
+				has_decision = ban_chiefdom_party
+			}
+		}
+		
+		visible = {
+		}
+		
+		modifier = {
+			chiefdom_drift = 0.1
+			political_power_cost = 0.1
+		}
+		
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = promote_ideology
+				set_country_flag = promote_ideology_chiefdom
+				add_to_variable = {
+					var = occurrence_promote_ideology_chiefdom
+					value = 1
+				}
+				log = "[GetDateText]: [Root.GetName]: Decision promote_ideology_chiefdom ([?occurrence_promote_ideology_chiefdom])"
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_government = chiefdom
+					}
+				}
+				unlock_decision_category_tooltip = chiefdom_on_the_rise
+			}
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					chiefdom > 0.70
+					NOT = {
+						has_government = chiefdom
+					}
+				}
+				set_politics = {
+					ruling_party = chiefdom
+				}
+				add_timed_idea = {
+					idea = political_turmoil
+					days = 365
+				}
+			}
+			else_if = {
+				limit = {
+					has_government = chiefdom
+				}
+				add_political_power = 12
+			}
+
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_chiefdom
+			}
+		}
+
+		cancel_effect = {
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_chiefdom
+			}
+		}
+		
+		ai_will_do = {
+			base = 0.01
+			
+			modifier = {
+				is_historical_focus_on = yes
+				
+				factor = 0
+			}
+
+			modifier = {
+				has_government_like_democratic = yes
+				factor = 2
+			}
+
+			modifier = {
+				has_government = chiefdom
+				factor = 2
+			}
+			
+			modifier = {
+				set_temp_variable = {
+					t_occurrence_promote_ideology = var:occurrence_promote_ideology_chiefdom
+				}
+				if = {
+					limit = {
+						check_variable = {
+							t_occurrence_promote_ideology < 0.1
+						}
+						set_temp_variable = {
+							t_occurrence_promote_ideology = 0.1
+						}
+					}
+				}
+				factor = t_occurrence_promote_ideology
+			}
+		}
+	}
+	
+	promote_ideology_communism = {
+		icon = eng_propaganda_campaigns
+		days_remove = 120
+		days_re_enable = 0
+		fire_only_once = no
+		cancel_if_not_visible = no
+		fixed_random_seed = no
+		
+		available = {
+			if  = {
+				limit  = {
+					has_dlc = "Man the Guns"
+				}
+				not  = {
+					has_autonomy_state  = autonomy_supervised_state
+				}
+			}
+			NOT = {
+				has_country_flag = promote_ideology
+			}
+			NOT = {
+				has_decision = ban_communist_party
+			}
+		}
+		
+		visible = {
+		}
+		
+		modifier = {
+			communism_drift = 0.1
+			political_power_cost = 0.1
+		}
+		
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = promote_ideology
+				set_country_flag = promote_ideology_communism
+				add_to_variable = {
+					var = occurrence_promote_ideology_communism
+					value = 1
+				}
+				log = "[GetDateText]: [Root.GetName]: Decision promote_ideology_communism ([?occurrence_promote_ideology_communism])"
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_government = communism
+					}
+				}
+				unlock_decision_category_tooltip = communism_on_the_rise
+			}
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					communism > 0.70
+					NOT = {
+						has_government = communism
+					}
+				}
+				set_politics = {
+					ruling_party = communism
+				}
+				add_timed_idea = {
+					idea = political_turmoil
+					days = 365
+				}
+			}
+			else_if = {
+				limit = {
+					has_government = communism
+				}
+				add_political_power = 12
+			}
+
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_communism
+			}
+		}
+
+		cancel_effect = {
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_communism
+			}
+		}
+		
+		ai_will_do = {
+			base = 0.01
+			
+			modifier = {
+				is_historical_focus_on = yes
+				
+				factor = 0
+			}
+
+			modifier = {
+				has_government_like_communism = yes
+				factor = 2
+			}
+
+			modifier = {
+				has_government = communism
+				factor = 2
+			}
+			
+			modifier = {
+				set_temp_variable = {
+					t_occurrence_promote_ideology = var:occurrence_promote_ideology_communism
+				}
+				if = {
+					limit = {
+						check_variable = {
+							t_occurrence_promote_ideology < 0.1
+						}
+						set_temp_variable = {
+							t_occurrence_promote_ideology = 0.1
+						}
+					}
+				}
+				factor = t_occurrence_promote_ideology
+			}
+		}
+	}
+	promote_ideology_oligarchy = {
+		icon = eng_propaganda_campaigns
+		days_remove = 120
+		days_re_enable = 0
+		fire_only_once = no
+		cancel_if_not_visible = no
+		fixed_random_seed = no
+		
+		available = {
+			if  = {
+				limit  = {
+					has_dlc = "Man the Guns"
+				}
+				not  = {
+					has_autonomy_state  = autonomy_supervised_state
+				}
+			}
+			NOT = {
+				has_country_flag = promote_ideology
+			}
+			NOT = {
+				has_decision = ban_oligarchy_party
+			}
+		}
+		
+		visible = {
+		}
+		
+		modifier = {
+			oligarchy_drift = 0.1
+			political_power_cost = 0.1
+		}
+		
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = promote_ideology
+				set_country_flag = promote_ideology_oligarchy
+				add_to_variable = {
+					var = occurrence_promote_ideology_oligarchy
+					value = 1
+				}
+				log = "[GetDateText]: [Root.GetName]: Decision promote_ideology_oligarchy ([?occurrence_promote_ideology_oligarchy])"
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_government = oligarchy
+					}
+				}
+				unlock_decision_category_tooltip = oligarchy_on_the_rise
+			}
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					oligarchy > 0.70
+					NOT = {
+						has_government = oligarchy
+					}
+				}
+				set_politics = {
+					ruling_party = oligarchy
+				}
+				add_timed_idea = {
+					idea = political_turmoil
+					days = 365
+				}
+			}
+			else_if = {
+				limit = {
+					has_government = oligarchy
+				}
+				add_political_power = 12
+			}
+
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_oligarchy
+			}
+		}
+
+		cancel_effect = {
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_oligarchy
+			}
+		}
+		
+		ai_will_do = {
+			base = 0.01
+			
+			modifier = {
+				is_historical_focus_on = yes
+				
+				factor = 0
+			}
+
+			modifier = {
+				has_government_like_communism = yes
+				factor = 2
+			}
+
+			modifier = {
+				has_government = oligarchy
+				factor = 2
+			}
+			
+			modifier = {
+				set_temp_variable = {
+					t_occurrence_promote_ideology = var:occurrence_promote_ideology_oligarchy
+				}
+				if = {
+					limit = {
+						check_variable = {
+							t_occurrence_promote_ideology < 0.1
+						}
+						set_temp_variable = {
+							t_occurrence_promote_ideology = 0.1
+						}
+					}
+				}
+				factor = t_occurrence_promote_ideology
+			}
+		}
+	}
+	promote_ideology_theocracy = {
+		icon = eng_propaganda_campaigns
+		days_remove = 120
+		days_re_enable = 0
+		fire_only_once = no
+		cancel_if_not_visible = no
+		fixed_random_seed = no
+		
+		available = {
+			if  = {
+				limit  = {
+					has_dlc = "Man the Guns"
+				}
+				not  = {
+					has_autonomy_state  = autonomy_supervised_state
+				}
+			}
+			NOT = {
+				has_country_flag = promote_ideology
+			}
+			NOT = {
+				has_decision = ban_theocracy_party
+			}
+		}
+		
+		visible = {
+		}
+		
+		modifier = {
+			theocracy_drift = 0.1
+			political_power_cost = 0.1
+		}
+		
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = promote_ideology
+				set_country_flag = promote_ideology_theocracy
+				add_to_variable = {
+					var = occurrence_promote_ideology_theocracy
+					value = 1
+				}
+				log = "[GetDateText]: [Root.GetName]: Decision promote_ideology_theocracy ([?occurrence_promote_ideology_theocracy])"
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_government = theocracy
+					}
+				}
+				unlock_decision_category_tooltip = theocracy_on_the_rise
+			}
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					theocracy > 0.70
+					NOT = {
+						has_government = theocracy
+					}
+				}
+				set_politics = {
+					ruling_party = theocracy
+				}
+				add_timed_idea = {
+					idea = political_turmoil
+					days = 365
+				}
+			}
+			else_if = {
+				limit = {
+					has_government = theocracy
+				}
+				add_political_power = 12
+			}
+
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_theocracy
+			}
+		}
+
+		cancel_effect = {
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_theocracy
+			}
+		}
+		
+		ai_will_do = {
+			base = 0.01
+			
+			modifier = {
+				is_historical_focus_on = yes
+				
+				factor = 0
+			}
+
+			modifier = {
+				has_government_like_communism = yes
+				factor = 2
+			}
+
+			modifier = {
+				has_government = theocracy
+				factor = 2
+			}
+			
+			modifier = {
+				set_temp_variable = {
+					t_occurrence_promote_ideology = var:occurrence_promote_ideology_theocracy
+				}
+				if = {
+					limit = {
+						check_variable = {
+							t_occurrence_promote_ideology < 0.1
+						}
+						set_temp_variable = {
+							t_occurrence_promote_ideology = 0.1
+						}
+					}
+				}
+				factor = t_occurrence_promote_ideology
+			}
+		}
+	}
+	promote_ideology_mages = {
+		icon = eng_propaganda_campaigns
+		days_remove = 120
+		days_re_enable = 0
+		fire_only_once = no
+		cancel_if_not_visible = no
+		fixed_random_seed = no
+		
+		available = {
+			if  = {
+				limit  = {
+					has_dlc = "Man the Guns"
+				}
+				not  = {
+					has_autonomy_state  = autonomy_supervised_state
+				}
+			}
+			NOT = {
+				has_country_flag = promote_ideology
+			}
+			NOT = {
+				has_decision = ban_mages_party
+			}
+		}
+		
+		visible = {
+		}
+		
+		modifier = {
+			mages_drift = 0.1
+			political_power_cost = 0.1
+		}
+		
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = promote_ideology
+				set_country_flag = promote_ideology_mages
+				add_to_variable = {
+					var = occurrence_promote_ideology_mages
+					value = 1
+				}
+				log = "[GetDateText]: [Root.GetName]: Decision promote_ideology_mages ([?occurrence_promote_ideology_mages])"
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_government = mages
+					}
+				}
+				unlock_decision_category_tooltip = mages_on_the_rise
+			}
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					mages > 0.70
+					NOT = {
+						has_government = mages
+					}
+				}
+				set_politics = {
+					ruling_party = mages
+				}
+				add_timed_idea = {
+					idea = political_turmoil
+					days = 365
+				}
+			}
+			else_if = {
+				limit = {
+					has_government = mages
+				}
+				add_political_power = 12
+			}
+
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_mages
+			}
+		}
+
+		cancel_effect = {
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_mages
+			}
+		}
+		
+		ai_will_do = {
+			base = 0.01
+			
+			modifier = {
+				is_historical_focus_on = yes
+				
+				factor = 0
+			}
+
+			modifier = {
+				has_government_like_communism = yes
+				factor = 2
+			}
+
+			modifier = {
+				has_government = mages
+				factor = 2
+			}
+			
+			modifier = {
+				set_temp_variable = {
+					t_occurrence_promote_ideology = var:occurrence_promote_ideology_mages
+				}
+				if = {
+					limit = {
+						check_variable = {
+							t_occurrence_promote_ideology < 0.1
+						}
+						set_temp_variable = {
+							t_occurrence_promote_ideology = 0.1
+						}
+					}
+				}
+				factor = t_occurrence_promote_ideology
+			}
+		}
+	}
+	
+	promote_ideology_neutrality = {
+		icon = eng_propaganda_campaigns
+		days_remove = 120
+		days_re_enable = 0
+		fire_only_once = no
+		cancel_if_not_visible = no
+		fixed_random_seed = no
+		
+		available = {
+			if  = {
+				limit  = {
+					has_dlc = "Man the Guns"
+				}
+				not  = {
+					has_autonomy_state  = autonomy_supervised_state
+				}
+			}
+			NOT = {
+				has_country_flag = promote_ideology
+			}
+			NOT = {
+				has_decision = ban_neutrality_party
+			}
+		}
+		
+		visible = {
+		}
+		
+		modifier = {
+			neutrality_drift = 0.1
+			political_power_cost = 0.1
+		}
+		
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = promote_ideology
+				set_country_flag = promote_ideology_neutrality
+				add_to_variable = {
+					var = occurrence_promote_ideology_neutrality
+					value = 1
+				}
+				log = "[GetDateText]: [Root.GetName]: Decision promote_ideology_neutrality ([?occurrence_promote_ideology_neutrality])"
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_government = neutrality
+					}
+				}
+				unlock_decision_category_tooltip = neutrality_on_the_rise
+			}
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					neutrality > 0.70
+					NOT = {
+						has_government = neutrality
+					}
+				}
+				set_politics = {
+					ruling_party = neutrality
+				}
+				add_timed_idea = {
+					idea = political_turmoil
+					days = 365
+				}
+			}
+			else_if = {
+				limit = {
+					has_government = neutrality
+				}
+				add_political_power = 12
+			}
+
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_neutrality
+			}
+		}
+
+		cancel_effect = {
+			hidden_effect = {
+				clr_country_flag = promote_ideology
+				clr_country_flag = promote_ideology_neutrality
+			}
+		}
+		
+		ai_will_do = {
+			base = 0.01
+			
+			modifier = {
+				is_historical_focus_on = yes
+				
+				factor = 0
+			}
+
+			modifier = {
+				has_government_like_neutrality = yes
+				factor = 2
+			}
+
+			modifier = {
+				has_government = neutrality
+				factor = 2
+			}
+			
+			modifier = {
+				set_temp_variable = {
+					t_occurrence_promote_ideology = var:occurrence_promote_ideology_neutrality
+				}
+				if = {
+					limit = {
+						check_variable = {
+							t_occurrence_promote_ideology < 0.1
+						}
+						set_temp_variable = {
+							t_occurrence_promote_ideology = 0.1
+						}
+					}
+				}
+				factor = t_occurrence_promote_ideology
+			}
+		}
+	}
+}
+
+fascism_on_the_rise = {
+	prepare_for_fascist_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			fascism > 0.1
+			num_of_controlled_states > 1
+		}
+		
+		visible = {
+			NOT = { has_country_flag = preparation_for_fascist_civil_war }
+			OR = {
+				has_idea_with_trait = fascist_demagogue
+				has_idea_with_trait = syncretic_revanchist
+				has_country_flag = promote_ideology_fascism
+			}
+			NOT = { has_government = fascism }
+			check_has_focus_tree_to_switch_to_fascism = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_country_flag = preparation_for_fascist_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	expand_civil_fascism_support = {
+		
+		icon = generic_civil_support
+		
+		visible = {
+			OR = {
+				has_country_flag = preparation_for_fascist_civil_war
+				has_country_flag = open_up_political_discourse_fascism
+			}
+			OR = {
+				has_idea_with_trait = fascist_demagogue
+				has_idea_with_trait = syncretic_revanchist
+				has_country_flag = promote_ideology_fascism
+			}
+			NOT = { has_government = fascism }
+			check_has_focus_tree_to_switch_to_fascism = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 25
+		
+		days_remove = 30
+		
+		modifier = {
+			fascism_drift = 0.02
+			stability_weekly = -0.03
+			political_power_gain = -0.2
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	army_support_for_fascist_civil_war = {
+		
+		icon = generic_army_support
+		
+		visible = {
+			has_country_flag = preparation_for_fascist_civil_war
+			OR = {
+				has_idea_with_trait = fascist_demagogue
+				has_idea_with_trait = syncretic_revanchist
+				has_country_flag = promote_ideology_fascism
+			}
+			NOT = { has_government = fascism }
+			check_has_focus_tree_to_switch_to_fascism = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		days_remove = 30
+		
+		modifier = {
+			command_power_gain = -0.2
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = less_than }
+				}
+				set_variable = { var = army_support_var value = 0.1 } 
+			}
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = army_support_var value = 0.1 } 
+			}
+			set_country_flag = military_support_for_fascist_civil_war
+			custom_effect_tooltip = army_support_TT
+		}
+		
+		complete_effect = {
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_general_loyalty_for_fascist_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_fascist_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_fascist_civil_war
+			OR = {
+				has_idea_with_trait = fascist_demagogue
+				has_idea_with_trait = syncretic_revanchist
+				has_country_flag = promote_ideology_fascism
+			}
+			NOT = { has_government = fascism }
+			any_army_leader = {
+				is_field_marshal = no
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_fascism = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.1 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_marshal_loyalty_for_fascist_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_fascist_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_fascist_civil_war
+			OR = {
+				has_idea_with_trait = fascist_demagogue
+				has_idea_with_trait = syncretic_revanchist
+				has_country_flag = promote_ideology_fascism
+			}
+			NOT = { has_government = fascism }
+			any_army_leader = {
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_fascism = yes
+			any_army_leader = {
+				is_field_marshal = yes
+				NOT = { has_unit_leader_flag = hidden_sympathies_marshal }
+			}
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.2 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	siphon_equipment_stockpiles_for_fascist_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			has_country_flag = military_support_for_fascist_civil_war
+			has_equipment = { infantry_equipment > 1000 }
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_fascist_civil_war
+			has_country_flag = military_support_for_fascist_civil_war
+			OR = {
+				has_idea_with_trait = fascist_demagogue
+				has_idea_with_trait = syncretic_revanchist
+				has_country_flag = promote_ideology_fascism
+			}
+			NOT = { has_government = fascism }
+			check_has_focus_tree_to_switch_to_fascism = yes
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1000
+			}
+			set_country_flag = siphoned_equipment_stockpiles_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	formulate_surprise_attack_plan_for_fascist_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_fascist_civil_war
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_fascist_civil_war
+			OR = {
+				has_idea_with_trait = fascist_demagogue
+				has_idea_with_trait = syncretic_revanchist
+				has_country_flag = promote_ideology_fascism
+			}
+			NOT = { has_government = fascism }
+			check_has_focus_tree_to_switch_to_fascism = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			custom_effect_tooltip = formulate_surprise_attack_plan_for_civil_war_tt
+			set_country_flag = formulated_surprise_attack_plan_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_fascist_civil_war_single_state = {
+		icon = generic_ignite_civil_war
+		name = ignite_the_fascist_civil_war
+		
+		available = {
+			has_stability < 0.5
+			fascism > 0.50
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_fascist_civil_war
+			OR = {
+				has_idea_with_trait = fascist_demagogue
+				has_idea_with_trait = syncretic_revanchist
+				has_country_flag = promote_ideology_fascism
+			}
+			NOT = { has_government = fascism }
+			check_has_focus_tree_to_switch_to_fascism = yes
+			check_variable = { num_owned_states = 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			clr_country_flag = preparation_for_fascism_civil_war
+			clr_country_flag = military_support_for_fascism_civil_war
+			clr_country_flag = civil_support_for_fascism_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_fascist_civil_war = {
+		
+		icon = generic_ignite_civil_war
+		
+		available = {
+			has_stability < 0.5
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_fascist_civil_war
+			OR = {
+				has_idea_with_trait = fascist_demagogue
+				has_idea_with_trait = syncretic_revanchist
+				has_country_flag = promote_ideology_fascism
+			}
+			NOT = { has_government = fascism }
+			check_has_focus_tree_to_switch_to_fascism = yes
+			check_variable = { num_owned_states > 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_temp_variable = { ideology_v = FROM.GetRulingIdeology }
+			set_temp_variable = { civil_war_size_var = party_popularity@var:ideology_v }
+			subtract_from_variable = {
+				var = civil_war_size_var
+				value = army_support_var
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = civil_war_size_var
+						value = 0.3
+						compare = less_than
+					}
+				}
+				set_variable = {
+					var = civil_war_size_var
+					value = 0.3
+				}
+			}
+			start_civil_war = {
+				ruling_party = fascism
+				ideology = ROOT
+				size = civil_war_size_var
+				keep_unit_leaders_trigger = {
+					has_trait = hidden_sympathies
+				}
+			}
+			clr_country_flag = preparation_for_fascism_civil_war
+			clr_country_flag = military_support_for_fascism_civil_war
+			clr_country_flag = civil_support_for_fascism_civil_war
+			set_country_flag = ideology_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	rebuild_the_nation_fascism = {
+		
+		icon = generic_construction
+		
+		visible = {
+			has_government = fascism
+			has_country_flag = won_ideology_civil_war
+		}
+		
+		fire_only_once = yes
+		
+		cost = 25
+		
+		days_remove = 365
+		
+		modifier = {
+			political_power_gain = -1
+			industry_repair_factor = 0.20
+			production_speed_industrial_complex_factor = 0.1
+			production_speed_infrastructure_factor = 0.1
+			industrial_capacity_factory = 0.1
+			industrial_capacity_dockyard = 0.1
+		}
+		
+		ai_will_do = {
+			factor = 200
+		}
+	}
+	
+	open_up_political_discourse_fascism = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			fascism < 0.9
+			absolutists < 0.9
+			desolation < 0.9
+			
+			democratic < 0.9
+			royalist < 0.9
+			chiefdom < 0.9
+			
+			communism < 0.9
+			oligarchy < 0.9
+			theocracy < 0.9
+			mages < 0.9
+			
+			neutrality < 0.9
+		}
+		
+		visible = {
+			OR = {
+				has_idea_with_trait = fascist_demagogue
+				has_idea_with_trait = syncretic_revanchist
+				has_country_flag = promote_ideology_fascism
+			}
+			NOT = { has_country_flag = open_up_political_discourse_fascism }
+			NOT = { has_government = fascism }
+			check_has_focus_tree_to_switch_to_fascism = yes
+		}
+		
+		remove_trigger = {
+			has_government = fascism
+		}
+		
+		fire_only_once = yes
+		
+		cost = 75
+		
+		complete_effect = {
+			set_country_flag = open_up_political_discourse_fascism
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	discredit_government_fascism = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			fascism < 0.8
+			absolutists < 0.8
+			desolation < 0.8
+			
+			democratic < 0.8
+			royalist < 0.8
+			chiefdom < 0.8
+			
+			communism < 0.8
+			oligarchy < 0.8
+			theocracy < 0.8
+			mages < 0.8
+			
+			neutrality < 0.8
+			
+			OR = {
+				has_idea_with_trait = fascist_demagogue
+				has_idea_with_trait = syncretic_revanchist
+				has_country_flag = promote_ideology_fascism
+			}
+		}
+		
+		visible = {
+			has_country_flag = open_up_political_discourse_fascism
+			NOT = { has_government = fascism }
+			check_has_focus_tree_to_switch_to_fascism = yes
+		}
+		
+		remove_trigger = {
+			has_government = fascism
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_stability = -0.010
+			add_popularity = {
+				ideology = ROOT
+				popularity = -0.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	hold_the_fascist_national_referendum = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			fascism > 0.5
+		}
+		
+		visible = {
+			NOT = { has_government = fascism }
+			OR = {
+				fascism > 0.6
+				has_country_flag = open_up_political_discourse_fascism
+			}
+			check_has_focus_tree_to_switch_to_fascism = yes
+		}
+		
+		remove_trigger = {
+			has_government = fascism
+		}
+		
+		fire_only_once = yes
+		
+		cost = 100
+		
+		complete_effect = {
+			country_event = { id = political.18 }
+		}
+		
+		ai_will_do = {
+			factor = 210
+			modifier = {
+				fascism > 0.6
+				factor = 10
+			}
+			modifier = {
+				factor = 0
+				original_tag = DEN
+				has_dlc = "Arms Against Tyranny"
+				is_subject = yes
+			}
+		}
+	}
+}
+absolutists_on_the_rise = {
+	prepare_for_absolutists_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			absolutists > 0.1
+			num_of_controlled_states > 1
+		}
+		
+		visible = {
+			NOT = { has_country_flag = preparation_for_absolutists_civil_war }
+			OR = {
+				has_country_flag = promote_ideology_absolutists
+			}
+			NOT = { has_government = absolutists }
+			check_has_focus_tree_to_switch_to_absolutists = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_country_flag = preparation_for_absolutists_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	expand_civil_absolutists_support = {
+		
+		icon = generic_civil_support
+		
+		visible = {
+			OR = {
+				has_country_flag = preparation_for_absolutists_civil_war
+				has_country_flag = open_up_political_discourse_absolutists
+			}
+			OR = {
+				has_country_flag = promote_ideology_absolutists
+			}
+			NOT = { has_government = absolutists }
+			check_has_focus_tree_to_switch_to_absolutists = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 25
+		
+		days_remove = 30
+		
+		modifier = {
+			absolutists_drift = 0.02
+			stability_weekly = -0.03
+			political_power_gain = -0.2
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	army_support_for_absolutists_civil_war = {
+		
+		icon = generic_army_support
+		
+		visible = {
+			has_country_flag = preparation_for_absolutists_civil_war
+			OR = {
+				has_country_flag = promote_ideology_absolutists
+			}
+			NOT = { has_government = absolutists }
+			check_has_focus_tree_to_switch_to_absolutists = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		days_remove = 30
+		
+		modifier = {
+			command_power_gain = -0.2
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = less_than }
+				}
+				set_variable = { var = army_support_var value = 0.1 } 
+			}
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = army_support_var value = 0.1 } 
+			}
+			set_country_flag = military_support_for_absolutists_civil_war
+			custom_effect_tooltip = army_support_TT
+		}
+		
+		complete_effect = {
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_general_loyalty_for_absolutists_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_absolutists_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_absolutists_civil_war
+			OR = {
+				has_country_flag = promote_ideology_absolutists
+			}
+			NOT = { has_government = absolutists }
+			any_army_leader = {
+				is_field_marshal = no
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_absolutists = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.1 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_marshal_loyalty_for_absolutists_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_absolutists_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_absolutists_civil_war
+			OR = {
+				has_country_flag = promote_ideology_absolutists
+			}
+			NOT = { has_government = absolutists }
+			any_army_leader = {
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_absolutists = yes
+			any_army_leader = {
+				is_field_marshal = yes
+				NOT = { has_unit_leader_flag = hidden_sympathies_marshal }
+			}
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.2 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	siphon_equipment_stockpiles_for_absolutists_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			has_country_flag = military_support_for_absolutists_civil_war
+			has_equipment = { infantry_equipment > 1000 }
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_absolutists_civil_war
+			has_country_flag = military_support_for_absolutists_civil_war
+			OR = {
+				has_country_flag = promote_ideology_absolutists
+			}
+			NOT = { has_government = absolutists }
+			check_has_focus_tree_to_switch_to_absolutists = yes
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1000
+			}
+			set_country_flag = siphoned_equipment_stockpiles_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	formulate_surprise_attack_plan_for_absolutists_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_absolutists_civil_war
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_absolutists_civil_war
+			OR = {
+				has_country_flag = promote_ideology_absolutists
+			}
+			NOT = { has_government = absolutists }
+			check_has_focus_tree_to_switch_to_absolutists = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			custom_effect_tooltip = formulate_surprise_attack_plan_for_civil_war_tt
+			set_country_flag = formulated_surprise_attack_plan_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_absolutists_civil_war_single_state = {
+		icon = generic_ignite_civil_war
+		name = ignite_the_absolutists_civil_war
+		
+		available = {
+			has_stability < 0.5
+			absolutists > 0.50
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_absolutists_civil_war
+			OR = {
+				has_country_flag = promote_ideology_absolutists
+			}
+			NOT = { has_government = absolutists }
+			check_has_focus_tree_to_switch_to_absolutists = yes
+			check_variable = { num_owned_states = 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_politics = { ruling_party = absolutists elections_allowed = no }
+			clr_country_flag = preparation_for_absolutists_civil_war
+			clr_country_flag = military_support_for_absolutists_civil_war
+			clr_country_flag = civil_support_for_absolutists_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_absolutists_civil_war = {
+		
+		icon = generic_ignite_civil_war
+		
+		available = {
+			has_stability < 0.5
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_absolutists_civil_war
+			OR = {
+				has_country_flag = promote_ideology_absolutists
+			}
+			NOT = { has_government = absolutists }
+			check_has_focus_tree_to_switch_to_absolutists = yes
+			check_variable = { num_owned_states > 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_temp_variable = { ideology_v = FROM.GetRulingIdeology }
+			set_temp_variable = { civil_war_size_var = party_popularity@var:ideology_v }
+			subtract_from_variable = {
+				var = civil_war_size_var
+				value = army_support_var
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = civil_war_size_var
+						value = 0.3
+						compare = less_than
+					}
+				}
+				set_variable = {
+					var = civil_war_size_var
+					value = 0.3
+				}
+			}
+			start_civil_war = {
+				ruling_party = absolutists
+				ideology = ROOT
+				size = civil_war_size_var
+				keep_unit_leaders_trigger = {
+					has_trait = hidden_sympathies
+				}
+			}
+			clr_country_flag = preparation_for_absolutists_civil_war
+			clr_country_flag = military_support_for_absolutists_civil_war
+			clr_country_flag = civil_support_for_absolutists_civil_war
+			set_country_flag = ideology_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	rebuild_the_nation_absolutists = {
+		
+		icon = generic_construction
+		
+		visible = {
+			has_government = absolutists
+			has_country_flag = won_ideology_civil_war
+		}
+		
+		fire_only_once = yes
+		
+		cost = 25
+		
+		days_remove = 365
+		
+		modifier = {
+			political_power_gain = -1
+			industry_repair_factor = 0.20
+			production_speed_industrial_complex_factor = 0.1
+			production_speed_infrastructure_factor = 0.1
+			industrial_capacity_factory = 0.1
+			industrial_capacity_dockyard = 0.1
+		}
+		
+		ai_will_do = {
+			factor = 200
+		}
+	}
+	
+	open_up_political_discourse_absolutists = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			absolutists < 0.9
+			absolutists < 0.9
+			desolation < 0.9
+			
+			democratic < 0.9
+			royalist < 0.9
+			chiefdom < 0.9
+			
+			communism < 0.9
+			oligarchy < 0.9
+			theocracy < 0.9
+			mages < 0.9
+			
+			neutrality < 0.9
+		}
+		
+		visible = {
+			OR = {
+				has_country_flag = promote_ideology_absolutists
+			}
+			NOT = { has_country_flag = open_up_political_discourse_absolutists }
+			NOT = { has_government = absolutists }
+			check_has_focus_tree_to_switch_to_absolutists = yes
+		}
+		
+		remove_trigger = {
+			has_government = absolutists
+		}
+		
+		fire_only_once = yes
+		
+		cost = 75
+		
+		complete_effect = {
+			set_country_flag = open_up_political_discourse_absolutists
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	discredit_government_absolutists = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			absolutists < 0.8
+			absolutists < 0.8
+			desolation < 0.8
+			
+			democratic < 0.8
+			royalist < 0.8
+			chiefdom < 0.8
+			
+			communism < 0.8
+			oligarchy < 0.8
+			theocracy < 0.8
+			mages < 0.8
+			
+			neutrality < 0.8
+			
+			OR = {
+				has_country_flag = promote_ideology_absolutists
+			}
+		}
+		
+		visible = {
+			has_country_flag = open_up_political_discourse_absolutists
+			NOT = { has_government = absolutists }
+			check_has_focus_tree_to_switch_to_absolutists = yes
+		}
+		
+		remove_trigger = {
+			has_government = absolutists
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_stability = -0.010
+			add_popularity = {
+				ideology = ROOT
+				popularity = -0.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	hold_the_absolutists_national_referendum = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			absolutists > 0.5
+		}
+		
+		visible = {
+			NOT = { has_government = absolutists }
+			OR = {
+				absolutists > 0.6
+				has_country_flag = open_up_political_discourse_absolutists
+			}
+			check_has_focus_tree_to_switch_to_absolutists = yes
+		}
+		
+		remove_trigger = {
+			has_government = absolutists
+		}
+		
+		fire_only_once = yes
+		
+		cost = 100
+		
+		complete_effect = {
+			set_politics = { ruling_party = absolutists elections_allowed = no }
+			# country_event = { id = political.18 }
+		}
+		
+		ai_will_do = {
+			factor = 210
+			modifier = {
+				absolutists > 0.6
+				factor = 10
+			}
+			modifier = {
+				factor = 0
+				original_tag = DEN
+				has_dlc = "Arms Against Tyranny"
+				is_subject = yes
+			}
+		}
+	}
+}
+desolation_on_the_rise = {
+	prepare_for_desolation_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			desolation > 0.1
+			num_of_controlled_states > 1
+		}
+		
+		visible = {
+			NOT = { has_country_flag = preparation_for_desolation_civil_war }
+			OR = {
+				has_country_flag = promote_ideology_desolation
+			}
+			NOT = { has_government = desolation }
+			check_has_focus_tree_to_switch_to_desolation = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_country_flag = preparation_for_desolation_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	expand_civil_desolation_support = {
+		
+		icon = generic_civil_support
+		
+		visible = {
+			OR = {
+				has_country_flag = preparation_for_desolation_civil_war
+				has_country_flag = open_up_political_discourse_desolation
+			}
+			OR = {
+				has_country_flag = promote_ideology_desolation
+			}
+			NOT = { has_government = desolation }
+			check_has_focus_tree_to_switch_to_desolation = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 25
+		
+		days_remove = 30
+		
+		modifier = {
+			desolation_drift = 0.02
+			stability_weekly = -0.03
+			political_power_gain = -0.2
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	army_support_for_desolation_civil_war = {
+		
+		icon = generic_army_support
+		
+		visible = {
+			has_country_flag = preparation_for_desolation_civil_war
+			OR = {
+				has_country_flag = promote_ideology_desolation
+			}
+			NOT = { has_government = desolation }
+			check_has_focus_tree_to_switch_to_desolation = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		days_remove = 30
+		
+		modifier = {
+			command_power_gain = -0.2
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = less_than }
+				}
+				set_variable = { var = army_support_var value = 0.1 } 
+			}
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = army_support_var value = 0.1 } 
+			}
+			set_country_flag = military_support_for_desolation_civil_war
+			custom_effect_tooltip = army_support_TT
+		}
+		
+		complete_effect = {
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_general_loyalty_for_desolation_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_desolation_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_desolation_civil_war
+			OR = {
+				has_country_flag = promote_ideology_desolation
+			}
+			NOT = { has_government = desolation }
+			any_army_leader = {
+				is_field_marshal = no
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_desolation = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.1 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_marshal_loyalty_for_desolation_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_desolation_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_desolation_civil_war
+			OR = {
+				has_country_flag = promote_ideology_desolation
+			}
+			NOT = { has_government = desolation }
+			any_army_leader = {
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_desolation = yes
+			any_army_leader = {
+				is_field_marshal = yes
+				NOT = { has_unit_leader_flag = hidden_sympathies_marshal }
+			}
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.2 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	siphon_equipment_stockpiles_for_desolation_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			has_country_flag = military_support_for_desolation_civil_war
+			has_equipment = { infantry_equipment > 1000 }
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_desolation_civil_war
+			has_country_flag = military_support_for_desolation_civil_war
+			OR = {
+				has_country_flag = promote_ideology_desolation
+			}
+			NOT = { has_government = desolation }
+			check_has_focus_tree_to_switch_to_desolation = yes
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1000
+			}
+			set_country_flag = siphoned_equipment_stockpiles_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	formulate_surprise_attack_plan_for_desolation_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_desolation_civil_war
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_desolation_civil_war
+			OR = {
+				has_country_flag = promote_ideology_desolation
+			}
+			NOT = { has_government = desolation }
+			check_has_focus_tree_to_switch_to_desolation = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			custom_effect_tooltip = formulate_surprise_attack_plan_for_civil_war_tt
+			set_country_flag = formulated_surprise_attack_plan_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_desolation_civil_war_single_state = {
+		icon = generic_ignite_civil_war
+		name = ignite_the_desolation_civil_war
+		
+		available = {
+			has_stability < 0.5
+			desolation > 0.50
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_desolation_civil_war
+			OR = {
+				has_country_flag = promote_ideology_desolation
+			}
+			NOT = { has_government = desolation }
+			check_has_focus_tree_to_switch_to_desolation = yes
+			check_variable = { num_owned_states = 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_politics = { ruling_party = desolation elections_allowed = no }
+			clr_country_flag = preparation_for_desolation_civil_war
+			clr_country_flag = military_support_for_desolation_civil_war
+			clr_country_flag = civil_support_for_desolation_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_desolation_civil_war = {
+		
+		icon = generic_ignite_civil_war
+		
+		available = {
+			has_stability < 0.5
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_desolation_civil_war
+			OR = {
+				has_country_flag = promote_ideology_desolation
+			}
+			NOT = { has_government = desolation }
+			check_has_focus_tree_to_switch_to_desolation = yes
+			check_variable = { num_owned_states > 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_temp_variable = { ideology_v = FROM.GetRulingIdeology }
+			set_temp_variable = { civil_war_size_var = party_popularity@var:ideology_v }
+			subtract_from_variable = {
+				var = civil_war_size_var
+				value = army_support_var
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = civil_war_size_var
+						value = 0.3
+						compare = less_than
+					}
+				}
+				set_variable = {
+					var = civil_war_size_var
+					value = 0.3
+				}
+			}
+			start_civil_war = {
+				ruling_party = desolation
+				ideology = ROOT
+				size = civil_war_size_var
+				keep_unit_leaders_trigger = {
+					has_trait = hidden_sympathies
+				}
+			}
+			clr_country_flag = preparation_for_desolation_civil_war
+			clr_country_flag = military_support_for_desolation_civil_war
+			clr_country_flag = civil_support_for_desolation_civil_war
+			set_country_flag = ideology_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	rebuild_the_nation_desolation = {
+		
+		icon = generic_construction
+		
+		visible = {
+			has_government = desolation
+			has_country_flag = won_ideology_civil_war
+		}
+		
+		fire_only_once = yes
+		
+		cost = 25
+		
+		days_remove = 365
+		
+		modifier = {
+			political_power_gain = -1
+			industry_repair_factor = 0.20
+			production_speed_industrial_complex_factor = 0.1
+			production_speed_infrastructure_factor = 0.1
+			industrial_capacity_factory = 0.1
+			industrial_capacity_dockyard = 0.1
+		}
+		
+		ai_will_do = {
+			factor = 200
+		}
+	}
+	
+	open_up_political_discourse_desolation = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			desolation < 0.9
+			desolation < 0.9
+			desolation < 0.9
+			
+			democratic < 0.9
+			royalist < 0.9
+			chiefdom < 0.9
+			
+			communism < 0.9
+			oligarchy < 0.9
+			theocracy < 0.9
+			mages < 0.9
+			
+			neutrality < 0.9
+		}
+		
+		visible = {
+			OR = {
+				has_country_flag = promote_ideology_desolation
+			}
+			NOT = { has_country_flag = open_up_political_discourse_desolation }
+			NOT = { has_government = desolation }
+			check_has_focus_tree_to_switch_to_desolation = yes
+		}
+		
+		remove_trigger = {
+			has_government = desolation
+		}
+		
+		fire_only_once = yes
+		
+		cost = 75
+		
+		complete_effect = {
+			set_country_flag = open_up_political_discourse_desolation
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	discredit_government_desolation = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			desolation < 0.8
+			desolation < 0.8
+			desolation < 0.8
+			
+			democratic < 0.8
+			royalist < 0.8
+			chiefdom < 0.8
+			
+			communism < 0.8
+			oligarchy < 0.8
+			theocracy < 0.8
+			mages < 0.8
+			
+			neutrality < 0.8
+			
+			OR = {
+				has_country_flag = promote_ideology_desolation
+			}
+		}
+		
+		visible = {
+			has_country_flag = open_up_political_discourse_desolation
+			NOT = { has_government = desolation }
+			check_has_focus_tree_to_switch_to_desolation = yes
+		}
+		
+		remove_trigger = {
+			has_government = desolation
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_stability = -0.010
+			add_popularity = {
+				ideology = ROOT
+				popularity = -0.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	hold_the_desolation_national_referendum = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			desolation > 0.5
+		}
+		
+		visible = {
+			NOT = { has_government = desolation }
+			OR = {
+				desolation > 0.6
+				has_country_flag = open_up_political_discourse_desolation
+			}
+			check_has_focus_tree_to_switch_to_desolation = yes
+		}
+		
+		remove_trigger = {
+			has_government = desolation
+		}
+		
+		fire_only_once = yes
+		
+		cost = 100
+		
+		complete_effect = {
+			set_politics = { ruling_party = desolation elections_allowed = no }
+			# country_event = { id = political.18 }
+		}
+		
+		ai_will_do = {
+			factor = 210
+			modifier = {
+				desolation > 0.6
+				factor = 10
+			}
+			modifier = {
+				factor = 0
+				original_tag = DEN
+				has_dlc = "Arms Against Tyranny"
+				is_subject = yes
+			}
+		}
+	}
+}
+
+democratic_on_the_rise = {
+	prepare_for_democratic_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			democratic > 0.1
+			num_of_controlled_states > 1
+		}
+		
+		visible = {
+			NOT = { has_country_flag = preparation_for_democratic_civil_war }
+			OR = {
+				has_idea_with_trait = democratic_reformer
+				has_idea_with_trait = social_reformer
+				has_country_flag = promote_ideology_democratic
+			}
+			NOT = { has_government = democratic }
+			check_has_focus_tree_to_switch_to_democratic = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_country_flag = preparation_for_democratic_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	expand_civil_democratic_support = {
+		
+		icon = generic_civil_support
+		
+		visible = {
+			OR = {
+				has_country_flag = preparation_for_democratic_civil_war
+				has_country_flag = open_up_political_discourse_democratic
+			}
+			OR = {
+				has_idea_with_trait = democratic_reformer
+				has_idea_with_trait = social_reformer
+				has_country_flag = promote_ideology_democratic
+			}
+			NOT = { has_government = democratic }
+			check_has_focus_tree_to_switch_to_democratic = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 25
+		
+		days_remove = 30
+		
+		modifier = {
+			democratic_drift = 0.05
+			stability_weekly = -0.003
+			political_power_gain = -0.2
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	army_support_for_democratic_civil_war = {
+		
+		icon = generic_army_support
+		
+		visible = {
+			has_country_flag = preparation_for_democratic_civil_war
+			OR = {
+				has_idea_with_trait = democratic_reformer
+				has_idea_with_trait = social_reformer
+				has_country_flag = promote_ideology_democratic
+			}
+			NOT = { has_government = democratic }
+			check_has_focus_tree_to_switch_to_democratic = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		days_remove = 30
+		
+		modifier = {
+			command_power_gain = -0.2
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = less_than }
+				}
+				set_variable = { var = army_support_var value = 0.1 } 
+			}
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = army_support_var value = 0.1 } 
+			}
+			set_country_flag = military_support_for_democratic_civil_war
+		}
+		
+		complete_effect = {
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_general_loyalty_for_democratic_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_democratic_civil_war
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_democratic_civil_war
+			OR = {
+				has_idea_with_trait = democratic_reformer
+				has_idea_with_trait = social_reformer
+				has_country_flag = promote_ideology_democratic
+			}
+			NOT = { has_government = democratic }
+			any_army_leader = {
+				is_field_marshal = no
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_democratic = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.1 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_marshal_loyalty_for_democratic_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_democratic_civil_war
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_democratic_civil_war
+			OR = {
+				has_idea_with_trait = democratic_reformer
+				has_idea_with_trait = social_reformer
+				has_country_flag = promote_ideology_democratic
+			}
+			NOT = { has_government = democratic }
+			any_army_leader = {
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_democratic = yes
+			any_army_leader = {
+				is_field_marshal = yes
+				NOT = { has_unit_leader_flag = hidden_sympathies_marshal }
+			}
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.2 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	siphon_equipment_stockpiles_for_democratic_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			has_country_flag = military_support_for_democratic_civil_war
+			has_equipment = { infantry_equipment > 1000 }
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_democratic_civil_war
+			has_country_flag = military_support_for_democratic_civil_war
+			OR = {
+				has_idea_with_trait = democratic_reformer
+				has_idea_with_trait = social_reformer
+				has_country_flag = promote_ideology_democratic
+			}
+			NOT = { has_government = democratic }
+			check_has_focus_tree_to_switch_to_democratic = yes
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1000
+			}
+			set_country_flag = siphoned_equipment_stockpiles_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	formulate_surprise_attack_plan_for_democratic_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_democratic_civil_war
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_democratic_civil_war
+			OR = {
+				has_idea_with_trait = democratic_reformer
+				has_idea_with_trait = social_reformer
+				has_country_flag = promote_ideology_democratic
+			}
+			NOT = { has_government = democratic }
+			check_has_focus_tree_to_switch_to_democratic = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			custom_effect_tooltip = formulate_surprise_attack_plan_for_civil_war_tt
+			set_country_flag = formulated_surprise_attack_plan_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_democratic_civil_war_single_state = {
+		icon = generic_ignite_civil_war
+		name = ignite_the_democratic_civil_war
+		
+		available = {
+			has_stability < 0.5
+			democratic > 0.50
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_democratic_civil_war
+			OR = {
+				has_idea_with_trait = democratic_reformer
+				has_idea_with_trait = social_reformer
+				has_country_flag = promote_ideology_democratic
+			}
+			NOT = { has_government = democratic }
+			check_has_focus_tree_to_switch_to_democratic = yes
+			check_variable = { num_owned_states = 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			clr_country_flag = preparation_for_democratic_civil_war
+			clr_country_flag = military_support_for_democratic_civil_war
+			clr_country_flag = civil_support_for_democratic_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_democratic_civil_war = {
+		
+		icon = generic_ignite_civil_war
+		
+		available = {
+			has_stability < 0.5
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_democratic_civil_war
+			OR = {
+				has_idea_with_trait = democratic_reformer
+				has_idea_with_trait = social_reformer
+				has_country_flag = promote_ideology_democratic
+			}
+			NOT = { has_government = democratic }
+			check_has_focus_tree_to_switch_to_democratic = yes
+			check_variable = { num_owned_states > 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_temp_variable = { ideology_v = FROM.GetRulingIdeology }
+			set_temp_variable = { civil_war_size_var = party_popularity@var:ideology_v }
+			subtract_from_variable = {
+				var = civil_war_size_var
+				value = army_support_var
+			}
+			subtract_from_variable = {
+				var = civil_war_size_var
+				value = army_support_var
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = civil_war_size_var
+						value = 0.3
+						compare = less_than
+					}
+				}
+				set_variable = {
+					var = civil_war_size_var
+					value = 0.3
+				}
+			}
+			start_civil_war = {
+				ruling_party = democratic
+				ideology = ROOT
+				size = civil_war_size_var
+				keep_unit_leaders_trigger = {
+					has_trait = hidden_sympathies
+				}
+			}
+			clr_country_flag = preparation_for_democratic_civil_war
+			clr_country_flag = military_support_for_democratic_civil_war
+			clr_country_flag = civil_support_for_democratic_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	rebuild_the_nation_democratic = {
+		
+		icon = generic_construction
+		
+		visible = {
+			has_government = democratic
+			has_country_flag = won_ideology_civil_war
+		}
+		
+		fire_only_once = yes
+		
+		cost = 25
+		
+		days_remove = 365
+		
+		modifier = {
+			political_power_gain = -1
+			industry_repair_factor = 0.20
+			production_speed_industrial_complex_factor = 0.1
+			production_speed_infrastructure_factor = 0.1
+			industrial_capacity_factory = 0.1
+			industrial_capacity_dockyard = 0.1
+		}
+		
+		ai_will_do = {
+			factor = 200
+		}
+	}
+	
+	open_up_political_discourse_democratic = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			fascism < 0.9
+			absolutists < 0.9
+			desolation < 0.9
+			
+			democratic < 0.9
+			royalist < 0.9
+			chiefdom < 0.9
+			
+			communism < 0.9
+			oligarchy < 0.9
+			theocracy < 0.9
+			mages < 0.9
+			
+			neutrality < 0.9
+		}
+		
+		visible = {
+			OR = {
+				has_idea_with_trait = democratic_reformer
+				has_idea_with_trait = social_reformer
+				has_country_flag = promote_ideology_democratic
+			}
+			NOT = { has_government = democratic }
+			check_has_focus_tree_to_switch_to_democratic = yes
+		}
+		
+		remove_trigger = {
+			has_government = democratic
+		}
+		
+		fire_only_once = yes
+		
+		cost = 75
+		
+		complete_effect = {
+			set_country_flag = open_up_political_discourse_democratic
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	discredit_government_democratic = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			fascism < 0.8
+			absolutists < 0.8
+			desolation < 0.8
+			
+			democratic < 0.8
+			royalist < 0.8
+			chiefdom < 0.8
+			
+			communism < 0.8
+			oligarchy < 0.8
+			theocracy < 0.8
+			mages < 0.8
+			
+			neutrality < 0.8
+			
+			OR = {
+				has_idea_with_trait = democratic_reformer
+				has_idea_with_trait = social_reformer
+				has_country_flag = promote_ideology_democratic
+			}
+		}
+		
+		visible = {
+			has_country_flag = open_up_political_discourse_democratic
+			NOT = { has_government = democratic }
+			check_has_focus_tree_to_switch_to_democratic = yes
+		}
+		
+		remove_trigger = {
+			has_government = democratic
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_stability = -0.010
+			add_popularity = {
+				ideology = ROOT
+				popularity = -0.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	hold_the_democratic_national_referendum = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			democratic > 0.5
+		}
+		
+		visible = {
+			NOT = { has_government = democratic }
+			OR = {
+				democratic > 0.6
+				has_country_flag = open_up_political_discourse_democratic
+			}
+			check_has_focus_tree_to_switch_to_democratic = yes
+			if = {
+				limit = {
+					NOR_AAT = yes 
+				}
+				original_tag = NOR 
+				has_country_flag = NOR_included_in_generic_political
+			}
+		}
+		
+		remove_trigger = {
+			has_government = democratic
+		}
+		
+		fire_only_once = yes
+		
+		cost = 100
+		
+		complete_effect = {
+			country_event = { id = political.20 }
+		}
+		
+		ai_will_do = {
+			factor = 210
+			modifier = {
+				democratic > 0.6
+				factor = 10
+			}
+			modifier = {
+				factor = 0
+				original_tag = DEN
+				has_dlc = "Arms Against Tyranny"
+				is_subject = yes
+			}
+		}
+	}
+}
+royalist_on_the_rise = {
+	prepare_for_royalist_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			royalist > 0.1
+			num_of_controlled_states > 1
+		}
+		
+		visible = {
+			NOT = { has_country_flag = preparation_for_royalist_civil_war }
+			OR = {
+				has_country_flag = promote_ideology_royalist
+			}
+			NOT = { has_government = royalist }
+			check_has_focus_tree_to_switch_to_royalist = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_country_flag = preparation_for_royalist_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	expand_civil_royalist_support = {
+		
+		icon = generic_civil_support
+		
+		visible = {
+			OR = {
+				has_country_flag = preparation_for_royalist_civil_war
+				has_country_flag = open_up_political_discourse_royalist
+			}
+			OR = {
+				has_country_flag = promote_ideology_royalist
+			}
+			NOT = { has_government = royalist }
+			check_has_focus_tree_to_switch_to_royalist = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 25
+		
+		days_remove = 30
+		
+		modifier = {
+			royalist_drift = 0.02
+			stability_weekly = -0.03
+			political_power_gain = -0.2
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	army_support_for_royalist_civil_war = {
+		
+		icon = generic_army_support
+		
+		visible = {
+			has_country_flag = preparation_for_royalist_civil_war
+			OR = {
+				has_country_flag = promote_ideology_royalist
+			}
+			NOT = { has_government = royalist }
+			check_has_focus_tree_to_switch_to_royalist = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		days_remove = 30
+		
+		modifier = {
+			command_power_gain = -0.2
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = less_than }
+				}
+				set_variable = { var = army_support_var value = 0.1 } 
+			}
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = army_support_var value = 0.1 } 
+			}
+			set_country_flag = military_support_for_royalist_civil_war
+			custom_effect_tooltip = army_support_TT
+		}
+		
+		complete_effect = {
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_general_loyalty_for_royalist_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_royalist_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_royalist_civil_war
+			OR = {
+				has_country_flag = promote_ideology_royalist
+			}
+			NOT = { has_government = royalist }
+			any_army_leader = {
+				is_field_marshal = no
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_royalist = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.1 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_marshal_loyalty_for_royalist_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_royalist_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_royalist_civil_war
+			OR = {
+				has_country_flag = promote_ideology_royalist
+			}
+			NOT = { has_government = royalist }
+			any_army_leader = {
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_royalist = yes
+			any_army_leader = {
+				is_field_marshal = yes
+				NOT = { has_unit_leader_flag = hidden_sympathies_marshal }
+			}
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.2 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	siphon_equipment_stockpiles_for_royalist_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			has_country_flag = military_support_for_royalist_civil_war
+			has_equipment = { infantry_equipment > 1000 }
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_royalist_civil_war
+			has_country_flag = military_support_for_royalist_civil_war
+			OR = {
+				has_country_flag = promote_ideology_royalist
+			}
+			NOT = { has_government = royalist }
+			check_has_focus_tree_to_switch_to_royalist = yes
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1000
+			}
+			set_country_flag = siphoned_equipment_stockpiles_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	formulate_surprise_attack_plan_for_royalist_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_royalist_civil_war
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_royalist_civil_war
+			OR = {
+				has_country_flag = promote_ideology_royalist
+			}
+			NOT = { has_government = royalist }
+			check_has_focus_tree_to_switch_to_royalist = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			custom_effect_tooltip = formulate_surprise_attack_plan_for_civil_war_tt
+			set_country_flag = formulated_surprise_attack_plan_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_royalist_civil_war_single_state = {
+		icon = generic_ignite_civil_war
+		name = ignite_the_royalist_civil_war
+		
+		available = {
+			has_stability < 0.5
+			royalist > 0.50
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_royalist_civil_war
+			OR = {
+				has_country_flag = promote_ideology_royalist
+			}
+			NOT = { has_government = royalist }
+			check_has_focus_tree_to_switch_to_royalist = yes
+			check_variable = { num_owned_states = 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_politics = { ruling_party = royalist elections_allowed = no }
+			clr_country_flag = preparation_for_royalist_civil_war
+			clr_country_flag = military_support_for_royalist_civil_war
+			clr_country_flag = civil_support_for_royalist_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_royalist_civil_war = {
+		
+		icon = generic_ignite_civil_war
+		
+		available = {
+			has_stability < 0.5
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_royalist_civil_war
+			OR = {
+				has_country_flag = promote_ideology_royalist
+			}
+			NOT = { has_government = royalist }
+			check_has_focus_tree_to_switch_to_royalist = yes
+			check_variable = { num_owned_states > 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_temp_variable = { ideology_v = FROM.GetRulingIdeology }
+			set_temp_variable = { civil_war_size_var = party_popularity@var:ideology_v }
+			subtract_from_variable = {
+				var = civil_war_size_var
+				value = army_support_var
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = civil_war_size_var
+						value = 0.3
+						compare = less_than
+					}
+				}
+				set_variable = {
+					var = civil_war_size_var
+					value = 0.3
+				}
+			}
+			start_civil_war = {
+				ruling_party = royalist
+				ideology = ROOT
+				size = civil_war_size_var
+				keep_unit_leaders_trigger = {
+					has_trait = hidden_sympathies
+				}
+			}
+			clr_country_flag = preparation_for_royalist_civil_war
+			clr_country_flag = military_support_for_royalist_civil_war
+			clr_country_flag = civil_support_for_royalist_civil_war
+			set_country_flag = ideology_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	rebuild_the_nation_royalist = {
+		
+		icon = generic_construction
+		
+		visible = {
+			has_government = royalist
+			has_country_flag = won_ideology_civil_war
+		}
+		
+		fire_only_once = yes
+		
+		cost = 25
+		
+		days_remove = 365
+		
+		modifier = {
+			political_power_gain = -1
+			industry_repair_factor = 0.20
+			production_speed_industrial_complex_factor = 0.1
+			production_speed_infrastructure_factor = 0.1
+			industrial_capacity_factory = 0.1
+			industrial_capacity_dockyard = 0.1
+		}
+		
+		ai_will_do = {
+			factor = 200
+		}
+	}
+	
+	open_up_political_discourse_royalist = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			royalist < 0.9
+			royalist < 0.9
+			royalist < 0.9
+			
+			democratic < 0.9
+			royalist < 0.9
+			chiefdom < 0.9
+			
+			communism < 0.9
+			oligarchy < 0.9
+			theocracy < 0.9
+			mages < 0.9
+			
+			neutrality < 0.9
+		}
+		
+		visible = {
+			OR = {
+				has_country_flag = promote_ideology_royalist
+			}
+			NOT = { has_country_flag = open_up_political_discourse_royalist }
+			NOT = { has_government = royalist }
+			check_has_focus_tree_to_switch_to_royalist = yes
+		}
+		
+		remove_trigger = {
+			has_government = royalist
+		}
+		
+		fire_only_once = yes
+		
+		cost = 75
+		
+		complete_effect = {
+			set_country_flag = open_up_political_discourse_royalist
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	discredit_government_royalist = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			royalist < 0.8
+			royalist < 0.8
+			royalist < 0.8
+			
+			democratic < 0.8
+			royalist < 0.8
+			chiefdom < 0.8
+			
+			communism < 0.8
+			oligarchy < 0.8
+			theocracy < 0.8
+			mages < 0.8
+			
+			neutrality < 0.8
+			
+			OR = {
+				has_country_flag = promote_ideology_royalist
+			}
+		}
+		
+		visible = {
+			has_country_flag = open_up_political_discourse_royalist
+			NOT = { has_government = royalist }
+			check_has_focus_tree_to_switch_to_royalist = yes
+		}
+		
+		remove_trigger = {
+			has_government = royalist
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_stability = -0.010
+			add_popularity = {
+				ideology = ROOT
+				popularity = -0.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	hold_the_royalist_national_referendum = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			royalist > 0.5
+		}
+		
+		visible = {
+			NOT = { has_government = royalist }
+			OR = {
+				royalist > 0.6
+				has_country_flag = open_up_political_discourse_royalist
+			}
+			check_has_focus_tree_to_switch_to_royalist = yes
+		}
+		
+		remove_trigger = {
+			has_government = royalist
+		}
+		
+		fire_only_once = yes
+		
+		cost = 100
+		
+		complete_effect = {
+			set_politics = { ruling_party = royalist elections_allowed = no }
+			# country_event = { id = political.20 }
+		}
+		
+		ai_will_do = {
+			factor = 210
+			modifier = {
+				royalist > 0.6
+				factor = 10
+			}
+			modifier = {
+				factor = 0
+				original_tag = DEN
+				has_dlc = "Arms Against Tyranny"
+				is_subject = yes
+			}
+		}
+	}
+}
+chiefdom_on_the_rise = {
+	prepare_for_chiefdom_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			chiefdom > 0.1
+			num_of_controlled_states > 1
+		}
+		
+		visible = {
+			NOT = { has_country_flag = preparation_for_chiefdom_civil_war }
+			OR = {
+				has_country_flag = promote_ideology_chiefdom
+			}
+			NOT = { has_government = chiefdom }
+			check_has_focus_tree_to_switch_to_chiefdom = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_country_flag = preparation_for_chiefdom_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	expand_civil_chiefdom_support = {
+		
+		icon = generic_civil_support
+		
+		visible = {
+			OR = {
+				has_country_flag = preparation_for_chiefdom_civil_war
+				has_country_flag = open_up_political_discourse_chiefdom
+			}
+			OR = {
+				has_country_flag = promote_ideology_chiefdom
+			}
+			NOT = { has_government = chiefdom }
+			check_has_focus_tree_to_switch_to_chiefdom = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 25
+		
+		days_remove = 30
+		
+		modifier = {
+			chiefdom_drift = 0.02
+			stability_weekly = -0.03
+			political_power_gain = -0.2
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	army_support_for_chiefdom_civil_war = {
+		
+		icon = generic_army_support
+		
+		visible = {
+			has_country_flag = preparation_for_chiefdom_civil_war
+			OR = {
+				has_country_flag = promote_ideology_chiefdom
+			}
+			NOT = { has_government = chiefdom }
+			check_has_focus_tree_to_switch_to_chiefdom = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		days_remove = 30
+		
+		modifier = {
+			command_power_gain = -0.2
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = less_than }
+				}
+				set_variable = { var = army_support_var value = 0.1 } 
+			}
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = army_support_var value = 0.1 } 
+			}
+			set_country_flag = military_support_for_chiefdom_civil_war
+			custom_effect_tooltip = army_support_TT
+		}
+		
+		complete_effect = {
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_general_loyalty_for_chiefdom_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_chiefdom_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_chiefdom_civil_war
+			OR = {
+				has_country_flag = promote_ideology_chiefdom
+			}
+			NOT = { has_government = chiefdom }
+			any_army_leader = {
+				is_field_marshal = no
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_chiefdom = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.1 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_marshal_loyalty_for_chiefdom_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_chiefdom_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_chiefdom_civil_war
+			OR = {
+				has_country_flag = promote_ideology_chiefdom
+			}
+			NOT = { has_government = chiefdom }
+			any_army_leader = {
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_chiefdom = yes
+			any_army_leader = {
+				is_field_marshal = yes
+				NOT = { has_unit_leader_flag = hidden_sympathies_marshal }
+			}
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.2 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	siphon_equipment_stockpiles_for_chiefdom_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			has_country_flag = military_support_for_chiefdom_civil_war
+			has_equipment = { infantry_equipment > 1000 }
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_chiefdom_civil_war
+			has_country_flag = military_support_for_chiefdom_civil_war
+			OR = {
+				has_country_flag = promote_ideology_chiefdom
+			}
+			NOT = { has_government = chiefdom }
+			check_has_focus_tree_to_switch_to_chiefdom = yes
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1000
+			}
+			set_country_flag = siphoned_equipment_stockpiles_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	formulate_surprise_attack_plan_for_chiefdom_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_chiefdom_civil_war
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_chiefdom_civil_war
+			OR = {
+				has_country_flag = promote_ideology_chiefdom
+			}
+			NOT = { has_government = chiefdom }
+			check_has_focus_tree_to_switch_to_chiefdom = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			custom_effect_tooltip = formulate_surprise_attack_plan_for_civil_war_tt
+			set_country_flag = formulated_surprise_attack_plan_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_chiefdom_civil_war_single_state = {
+		icon = generic_ignite_civil_war
+		name = ignite_the_chiefdom_civil_war
+		
+		available = {
+			has_stability < 0.5
+			chiefdom > 0.50
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_chiefdom_civil_war
+			OR = {
+				has_country_flag = promote_ideology_chiefdom
+			}
+			NOT = { has_government = chiefdom }
+			check_has_focus_tree_to_switch_to_chiefdom = yes
+			check_variable = { num_owned_states = 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_politics = { ruling_party = chiefdom elections_allowed = no }
+			clr_country_flag = preparation_for_chiefdom_civil_war
+			clr_country_flag = military_support_for_chiefdom_civil_war
+			clr_country_flag = civil_support_for_chiefdom_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_chiefdom_civil_war = {
+		
+		icon = generic_ignite_civil_war
+		
+		available = {
+			has_stability < 0.5
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_chiefdom_civil_war
+			OR = {
+				has_country_flag = promote_ideology_chiefdom
+			}
+			NOT = { has_government = chiefdom }
+			check_has_focus_tree_to_switch_to_chiefdom = yes
+			check_variable = { num_owned_states > 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_temp_variable = { ideology_v = FROM.GetRulingIdeology }
+			set_temp_variable = { civil_war_size_var = party_popularity@var:ideology_v }
+			subtract_from_variable = {
+				var = civil_war_size_var
+				value = army_support_var
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = civil_war_size_var
+						value = 0.3
+						compare = less_than
+					}
+				}
+				set_variable = {
+					var = civil_war_size_var
+					value = 0.3
+				}
+			}
+			start_civil_war = {
+				ruling_party = chiefdom
+				ideology = ROOT
+				size = civil_war_size_var
+				keep_unit_leaders_trigger = {
+					has_trait = hidden_sympathies
+				}
+			}
+			clr_country_flag = preparation_for_chiefdom_civil_war
+			clr_country_flag = military_support_for_chiefdom_civil_war
+			clr_country_flag = civil_support_for_chiefdom_civil_war
+			set_country_flag = ideology_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	rebuild_the_nation_chiefdom = {
+		
+		icon = generic_construction
+		
+		visible = {
+			has_government = chiefdom
+			has_country_flag = won_ideology_civil_war
+		}
+		
+		fire_only_once = yes
+		
+		cost = 25
+		
+		days_remove = 365
+		
+		modifier = {
+			political_power_gain = -1
+			industry_repair_factor = 0.20
+			production_speed_industrial_complex_factor = 0.1
+			production_speed_infrastructure_factor = 0.1
+			industrial_capacity_factory = 0.1
+			industrial_capacity_dockyard = 0.1
+		}
+		
+		ai_will_do = {
+			factor = 200
+		}
+	}
+	
+	open_up_political_discourse_chiefdom = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			chiefdom < 0.9
+			chiefdom < 0.9
+			chiefdom < 0.9
+			
+			democratic < 0.9
+			chiefdom < 0.9
+			chiefdom < 0.9
+			
+			communism < 0.9
+			oligarchy < 0.9
+			theocracy < 0.9
+			mages < 0.9
+			
+			neutrality < 0.9
+		}
+		
+		visible = {
+			OR = {
+				has_country_flag = promote_ideology_chiefdom
+			}
+			NOT = { has_country_flag = open_up_political_discourse_chiefdom }
+			NOT = { has_government = chiefdom }
+			check_has_focus_tree_to_switch_to_chiefdom = yes
+		}
+		
+		remove_trigger = {
+			has_government = chiefdom
+		}
+		
+		fire_only_once = yes
+		
+		cost = 75
+		
+		complete_effect = {
+			set_country_flag = open_up_political_discourse_chiefdom
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	discredit_government_chiefdom = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			chiefdom < 0.8
+			chiefdom < 0.8
+			chiefdom < 0.8
+			
+			democratic < 0.8
+			chiefdom < 0.8
+			chiefdom < 0.8
+			
+			communism < 0.8
+			oligarchy < 0.8
+			theocracy < 0.8
+			mages < 0.8
+			
+			neutrality < 0.8
+			
+			OR = {
+				has_country_flag = promote_ideology_chiefdom
+			}
+		}
+		
+		visible = {
+			has_country_flag = open_up_political_discourse_chiefdom
+			NOT = { has_government = chiefdom }
+			check_has_focus_tree_to_switch_to_chiefdom = yes
+		}
+		
+		remove_trigger = {
+			has_government = chiefdom
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_stability = -0.010
+			add_popularity = {
+				ideology = ROOT
+				popularity = -0.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	hold_the_chiefdom_national_referendum = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			chiefdom > 0.5
+		}
+		
+		visible = {
+			NOT = { has_government = chiefdom }
+			OR = {
+				chiefdom > 0.6
+				has_country_flag = open_up_political_discourse_chiefdom
+			}
+			check_has_focus_tree_to_switch_to_chiefdom = yes
+		}
+		
+		remove_trigger = {
+			has_government = chiefdom
+		}
+		
+		fire_only_once = yes
+		
+		cost = 100
+		
+		complete_effect = {
+			set_politics = { ruling_party = chiefdom elections_allowed = no }
+			# country_event = { id = political.20 }
+		}
+		
+		ai_will_do = {
+			factor = 210
+			modifier = {
+				chiefdom > 0.6
+				factor = 10
+			}
+			modifier = {
+				factor = 0
+				original_tag = DEN
+				has_dlc = "Arms Against Tyranny"
+				is_subject = yes
+			}
+		}
+	}
+}
+
+communism_on_the_rise = {
+	prepare_for_communist_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			communism > 0.1
+			num_of_controlled_states > 1
+		}
+		
+		visible = {
+			NOT = { has_country_flag = preparation_for_communist_civil_war }
+			OR = {
+				has_idea_with_trait = communist_revolutionary
+				has_idea_with_trait = ambitious_union_boss
+				has_country_flag = promote_ideology_communism
+			}
+			NOT = { has_government = communism }
+			check_has_focus_tree_to_switch_to_communism = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_country_flag = preparation_for_communist_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	expand_civil_communist_support = {
+		
+		icon = generic_civil_support
+		
+		visible = {
+			OR = {
+				has_country_flag = preparation_for_communist_civil_war
+				has_country_flag = open_up_political_discourse_communist
+			}
+			OR = {
+				has_idea_with_trait = communist_revolutionary
+				has_idea_with_trait = ambitious_union_boss
+				has_country_flag = promote_ideology_communism
+			}
+			NOT = { has_government = communism }
+			check_has_focus_tree_to_switch_to_communism = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 25
+		
+		days_remove = 30
+		
+		modifier = {
+			communism_drift = 0.02
+			stability_weekly = -0.03
+			political_power_gain = -0.2
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	army_support_for_communist_civil_war = {
+		
+		icon = generic_army_support
+		
+		visible = {
+			has_country_flag = preparation_for_communist_civil_war
+			OR = {
+				has_idea_with_trait = communist_revolutionary
+				has_idea_with_trait = ambitious_union_boss
+				has_country_flag = promote_ideology_communism
+			}
+			NOT = { has_government = communism }
+			check_has_focus_tree_to_switch_to_communism = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		days_remove = 30
+		
+		modifier = {
+			command_power_gain = -0.2
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = less_than }
+				}
+				set_variable = { var = army_support_var value = 0.1 } 
+			}
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = army_support_var value = 0.1 } 
+			}
+			set_country_flag = military_support_for_communist_civil_war
+		}
+		
+		complete_effect = {
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_general_loyalty_for_communist_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_communist_civil_war
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_communist_civil_war
+			OR = {
+				has_idea_with_trait = communist_revolutionary
+				has_idea_with_trait = ambitious_union_boss
+				has_country_flag = promote_ideology_communism
+			}
+			NOT = { has_government = communism }
+			any_army_leader = {
+				is_field_marshal = no
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_communism = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.1 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_marshal_loyalty_for_communist_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_communist_civil_war
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_communist_civil_war
+			OR = {
+				has_idea_with_trait = communist_revolutionary
+				has_idea_with_trait = ambitious_union_boss
+				has_country_flag = promote_ideology_communism
+			}
+			NOT = { has_government = communism }
+			any_army_leader = {
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_communism = yes
+			any_army_leader = {
+				is_field_marshal = yes
+				NOT = { has_unit_leader_flag = hidden_sympathies_marshal }
+			}
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.2 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	siphon_equipment_stockpiles_for_communist_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			has_country_flag = military_support_for_communist_civil_war
+			has_equipment = { infantry_equipment > 1000 }
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_communist_civil_war
+			has_country_flag = military_support_for_communist_civil_war
+			OR = {
+				has_idea_with_trait = communist_revolutionary
+				has_idea_with_trait = ambitious_union_boss
+				has_country_flag = promote_ideology_communism
+			}
+			NOT = { has_government = communism }
+			check_has_focus_tree_to_switch_to_communism = yes
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1000
+			}
+			set_country_flag = siphoned_equipment_stockpiles_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	formulate_surprise_attack_plan_for_communist_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_communist_civil_war
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_communist_civil_war
+			OR = {
+				has_idea_with_trait = communist_revolutionary
+				has_idea_with_trait = ambitious_union_boss
+				has_country_flag = promote_ideology_communism
+			}
+			NOT = { has_government = communism }
+			check_has_focus_tree_to_switch_to_communism = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			custom_effect_tooltip = formulate_surprise_attack_plan_for_civil_war_tt
+			set_country_flag = formulated_surprise_attack_plan_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_communist_civil_war_single_state = {
+		icon = generic_ignite_civil_war
+		name = ignite_the_communist_civil_war
+		
+		available = {
+			has_stability < 0.5
+			communism > 0.50
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_communist_civil_war
+			OR = {
+				has_idea_with_trait = communist_revolutionary
+				has_idea_with_trait = ambitious_union_boss
+				has_country_flag = promote_ideology_communism
+			}
+			NOT = { has_government = communism }
+			check_has_focus_tree_to_switch_to_communism = yes
+			check_variable = { num_owned_states = 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			clr_country_flag = preparation_for_communist_civil_war
+			clr_country_flag = military_support_for_communist_civil_war
+			clr_country_flag = civil_support_for_communist_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_communist_civil_war = {
+		
+		icon = generic_ignite_civil_war
+		
+		available = {
+			has_stability < 0.5
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_communist_civil_war
+			OR = {
+				has_idea_with_trait = communist_revolutionary
+				has_idea_with_trait = ambitious_union_boss
+				has_country_flag = promote_ideology_communism
+			}
+			NOT = { has_government = communism }
+			check_has_focus_tree_to_switch_to_communism = yes
+			check_variable = { num_owned_states > 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_temp_variable = { ideology_v = FROM.GetRulingIdeology }
+			set_temp_variable = { civil_war_size_var = party_popularity@var:ideology_v }
+			subtract_from_variable = {
+				var = civil_war_size_var
+				value = army_support_var
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = civil_war_size_var
+						value = 0.3
+						compare = less_than
+					}
+				}
+				set_variable = {
+					var = civil_war_size_var
+					value = 0.3
+				}
+			}
+			start_civil_war = {
+				ruling_party = communism
+				ideology = ROOT
+				size = civil_war_size_var
+				keep_unit_leaders_trigger = {
+					has_trait = hidden_sympathies
+				}				
+			}
+			clr_country_flag = preparation_for_communist_civil_war
+			clr_country_flag = military_support_for_communist_civil_war
+			clr_country_flag = civil_support_for_communist_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	rebuild_the_nation_communism = {
+		
+		icon = generic_construction
+		
+		visible = {
+			has_government = communism
+			has_country_flag = won_ideology_civil_war
+		}
+		
+		fire_only_once = yes
+		
+		cost = 25
+		
+		days_remove = 365
+		
+		modifier = {
+			political_power_gain = -1
+			industry_repair_factor = 0.20
+			production_speed_industrial_complex_factor = 0.1
+			production_speed_infrastructure_factor = 0.1
+			industrial_capacity_factory = 0.1
+			industrial_capacity_dockyard = 0.1
+		}
+		
+		ai_will_do = {
+			factor = 200
+		}
+	}
+	
+	open_up_political_discourse_communist = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			fascism < 0.9
+			absolutists < 0.9
+			desolation < 0.9
+			
+			democratic < 0.9
+			royalist < 0.9
+			chiefdom < 0.9
+			
+			communism < 0.9
+			oligarchy < 0.9
+			theocracy < 0.9
+			mages < 0.9
+			
+			neutrality < 0.9
+		}
+		
+		visible = {
+			OR = {
+				has_idea_with_trait = communist_revolutionary
+				has_idea_with_trait = ambitious_union_boss
+				has_country_flag = promote_ideology_communism
+			}
+			NOT = { has_government = communism }
+			check_has_focus_tree_to_switch_to_communism = yes
+		}
+		
+		remove_trigger = {
+			has_government = communism
+		}
+		
+		fire_only_once = yes
+		
+		cost = 75
+		
+		complete_effect = {
+			set_country_flag = open_up_political_discourse_communist
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	discredit_government_communism = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			fascism < 0.8
+			absolutists < 0.8
+			desolation < 0.8
+			
+			democratic < 0.8
+			royalist < 0.8
+			chiefdom < 0.8
+			
+			communism < 0.8
+			oligarchy < 0.8
+			theocracy < 0.8
+			mages < 0.8
+			
+			neutrality < 0.8
+			
+			OR = {
+				has_idea_with_trait = communist_revolutionary
+				has_idea_with_trait = ambitious_union_boss
+				has_country_flag = promote_ideology_communism
+			}
+		}
+		
+		visible = {
+			has_country_flag = open_up_political_discourse_communist
+			NOT = { has_government = communism }
+			check_has_focus_tree_to_switch_to_communism = yes
+		}
+		
+		remove_trigger = {
+			has_government = communism
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_stability = -0.010
+			add_popularity = {
+				ideology = ROOT
+				popularity = -0.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	hold_the_communist_national_referendum = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			communism > 0.5
+		}
+		
+		visible = {
+			NOT = { has_government = communism }
+			OR = {
+				communism > 0.6
+				has_country_flag = open_up_political_discourse_communist
+			}
+			check_has_focus_tree_to_switch_to_communism = yes
+		}
+		
+		remove_trigger = {
+			has_government = communism
+		}
+		
+		fire_only_once = yes
+		
+		cost = 100
+		
+		complete_effect = {
+			country_event = { id = political.19 }
+		}
+		
+		ai_will_do = {
+			factor = 210
+			modifier = {
+				communism > 0.6
+				factor = 10
+			}
+			modifier = {
+				factor = 0
+				original_tag = DEN
+				has_dlc = "Arms Against Tyranny"
+				is_subject = yes
+			}
+		}
+	}
+}
+oligarchy_on_the_rise = {
+	prepare_for_oligarchy_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			oligarchy > 0.1
+			num_of_controlled_states > 1
+		}
+		
+		visible = {
+			NOT = { has_country_flag = preparation_for_oligarchy_civil_war }
+			OR = {
+				has_country_flag = promote_ideology_oligarchy
+			}
+			NOT = { has_government = oligarchy }
+			check_has_focus_tree_to_switch_to_oligarchy = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_country_flag = preparation_for_oligarchy_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	expand_civil_oligarchy_support = {
+		
+		icon = generic_civil_support
+		
+		visible = {
+			OR = {
+				has_country_flag = preparation_for_oligarchy_civil_war
+				has_country_flag = open_up_political_discourse_oligarchy
+			}
+			OR = {
+				has_country_flag = promote_ideology_oligarchy
+			}
+			NOT = { has_government = oligarchy }
+			check_has_focus_tree_to_switch_to_oligarchy = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 25
+		
+		days_remove = 30
+		
+		modifier = {
+			oligarchy_drift = 0.02
+			stability_weekly = -0.03
+			political_power_gain = -0.2
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	army_support_for_oligarchy_civil_war = {
+		
+		icon = generic_army_support
+		
+		visible = {
+			has_country_flag = preparation_for_oligarchy_civil_war
+			OR = {
+				has_country_flag = promote_ideology_oligarchy
+			}
+			NOT = { has_government = oligarchy }
+			check_has_focus_tree_to_switch_to_oligarchy = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		days_remove = 30
+		
+		modifier = {
+			command_power_gain = -0.2
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = less_than }
+				}
+				set_variable = { var = army_support_var value = 0.1 } 
+			}
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = army_support_var value = 0.1 } 
+			}
+			set_country_flag = military_support_for_oligarchy_civil_war
+			custom_effect_tooltip = army_support_TT
+		}
+		
+		complete_effect = {
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_general_loyalty_for_oligarchy_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_oligarchy_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_oligarchy_civil_war
+			OR = {
+				has_country_flag = promote_ideology_oligarchy
+			}
+			NOT = { has_government = oligarchy }
+			any_army_leader = {
+				is_field_marshal = no
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_oligarchy = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.1 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_marshal_loyalty_for_oligarchy_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_oligarchy_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_oligarchy_civil_war
+			OR = {
+				has_country_flag = promote_ideology_oligarchy
+			}
+			NOT = { has_government = oligarchy }
+			any_army_leader = {
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_oligarchy = yes
+			any_army_leader = {
+				is_field_marshal = yes
+				NOT = { has_unit_leader_flag = hidden_sympathies_marshal }
+			}
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.2 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	siphon_equipment_stockpiles_for_oligarchy_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			has_country_flag = military_support_for_oligarchy_civil_war
+			has_equipment = { infantry_equipment > 1000 }
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_oligarchy_civil_war
+			has_country_flag = military_support_for_oligarchy_civil_war
+			OR = {
+				has_country_flag = promote_ideology_oligarchy
+			}
+			NOT = { has_government = oligarchy }
+			check_has_focus_tree_to_switch_to_oligarchy = yes
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1000
+			}
+			set_country_flag = siphoned_equipment_stockpiles_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	formulate_surprise_attack_plan_for_oligarchy_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_oligarchy_civil_war
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_oligarchy_civil_war
+			OR = {
+				has_country_flag = promote_ideology_oligarchy
+			}
+			NOT = { has_government = oligarchy }
+			check_has_focus_tree_to_switch_to_oligarchy = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			custom_effect_tooltip = formulate_surprise_attack_plan_for_civil_war_tt
+			set_country_flag = formulated_surprise_attack_plan_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_oligarchy_civil_war_single_state = {
+		icon = generic_ignite_civil_war
+		name = ignite_the_oligarchy_civil_war
+		
+		available = {
+			has_stability < 0.5
+			oligarchy > 0.50
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_oligarchy_civil_war
+			OR = {
+				has_country_flag = promote_ideology_oligarchy
+			}
+			NOT = { has_government = oligarchy }
+			check_has_focus_tree_to_switch_to_oligarchy = yes
+			check_variable = { num_owned_states = 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_politics = { ruling_party = oligarchy elections_allowed = no }
+			clr_country_flag = preparation_for_oligarchy_civil_war
+			clr_country_flag = military_support_for_oligarchy_civil_war
+			clr_country_flag = civil_support_for_oligarchy_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_oligarchy_civil_war = {
+		
+		icon = generic_ignite_civil_war
+		
+		available = {
+			has_stability < 0.5
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_oligarchy_civil_war
+			OR = {
+				has_country_flag = promote_ideology_oligarchy
+			}
+			NOT = { has_government = oligarchy }
+			check_has_focus_tree_to_switch_to_oligarchy = yes
+			check_variable = { num_owned_states > 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_temp_variable = { ideology_v = FROM.GetRulingIdeology }
+			set_temp_variable = { civil_war_size_var = party_popularity@var:ideology_v }
+			subtract_from_variable = {
+				var = civil_war_size_var
+				value = army_support_var
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = civil_war_size_var
+						value = 0.3
+						compare = less_than
+					}
+				}
+				set_variable = {
+					var = civil_war_size_var
+					value = 0.3
+				}
+			}
+			start_civil_war = {
+				ruling_party = oligarchy
+				ideology = ROOT
+				size = civil_war_size_var
+				keep_unit_leaders_trigger = {
+					has_trait = hidden_sympathies
+				}
+			}
+			clr_country_flag = preparation_for_oligarchy_civil_war
+			clr_country_flag = military_support_for_oligarchy_civil_war
+			clr_country_flag = civil_support_for_oligarchy_civil_war
+			set_country_flag = ideology_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	rebuild_the_nation_oligarchy = {
+		
+		icon = generic_construction
+		
+		visible = {
+			has_government = oligarchy
+			has_country_flag = won_ideology_civil_war
+		}
+		
+		fire_only_once = yes
+		
+		cost = 25
+		
+		days_remove = 365
+		
+		modifier = {
+			political_power_gain = -1
+			industry_repair_factor = 0.20
+			production_speed_industrial_complex_factor = 0.1
+			production_speed_infrastructure_factor = 0.1
+			industrial_capacity_factory = 0.1
+			industrial_capacity_dockyard = 0.1
+		}
+		
+		ai_will_do = {
+			factor = 200
+		}
+	}
+	
+	open_up_political_discourse_oligarchy = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			oligarchy < 0.9
+			oligarchy < 0.9
+			oligarchy < 0.9
+			
+			democratic < 0.9
+			oligarchy < 0.9
+			oligarchy < 0.9
+			
+			communism < 0.9
+			oligarchy < 0.9
+			theocracy < 0.9
+			mages < 0.9
+			
+			neutrality < 0.9
+		}
+		
+		visible = {
+			OR = {
+				has_country_flag = promote_ideology_oligarchy
+			}
+			NOT = { has_country_flag = open_up_political_discourse_oligarchy }
+			NOT = { has_government = oligarchy }
+			check_has_focus_tree_to_switch_to_oligarchy = yes
+		}
+		
+		remove_trigger = {
+			has_government = oligarchy
+		}
+		
+		fire_only_once = yes
+		
+		cost = 75
+		
+		complete_effect = {
+			set_country_flag = open_up_political_discourse_oligarchy
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	discredit_government_oligarchy = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			oligarchy < 0.8
+			oligarchy < 0.8
+			oligarchy < 0.8
+			
+			democratic < 0.8
+			oligarchy < 0.8
+			oligarchy < 0.8
+			
+			communism < 0.8
+			oligarchy < 0.8
+			theocracy < 0.8
+			mages < 0.8
+			
+			neutrality < 0.8
+			
+			OR = {
+				has_country_flag = promote_ideology_oligarchy
+			}
+		}
+		
+		visible = {
+			has_country_flag = open_up_political_discourse_oligarchy
+			NOT = { has_government = oligarchy }
+			check_has_focus_tree_to_switch_to_oligarchy = yes
+		}
+		
+		remove_trigger = {
+			has_government = oligarchy
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_stability = -0.010
+			add_popularity = {
+				ideology = ROOT
+				popularity = -0.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	hold_the_oligarchy_national_referendum = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			oligarchy > 0.5
+		}
+		
+		visible = {
+			NOT = { has_government = oligarchy }
+			OR = {
+				oligarchy > 0.6
+				has_country_flag = open_up_political_discourse_oligarchy
+			}
+			check_has_focus_tree_to_switch_to_oligarchy = yes
+		}
+		
+		remove_trigger = {
+			has_government = oligarchy
+		}
+		
+		fire_only_once = yes
+		
+		cost = 100
+		
+		complete_effect = {
+			set_politics = { ruling_party = oligarchy elections_allowed = no }
+			# country_event = { id = political.19 }
+		}
+		
+		ai_will_do = {
+			factor = 210
+			modifier = {
+				oligarchy > 0.6
+				factor = 10
+			}
+			modifier = {
+				factor = 0
+				original_tag = DEN
+				has_dlc = "Arms Against Tyranny"
+				is_subject = yes
+			}
+		}
+	}
+}
+theocracy_on_the_rise = {
+	prepare_for_theocracy_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			theocracy > 0.1
+			num_of_controlled_states > 1
+		}
+		
+		visible = {
+			NOT = { has_country_flag = preparation_for_theocracy_civil_war }
+			OR = {
+				has_country_flag = promote_ideology_theocracy
+			}
+			NOT = { has_government = theocracy }
+			check_has_focus_tree_to_switch_to_theocracy = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_country_flag = preparation_for_theocracy_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	expand_civil_theocracy_support = {
+		
+		icon = generic_civil_support
+		
+		visible = {
+			OR = {
+				has_country_flag = preparation_for_theocracy_civil_war
+				has_country_flag = open_up_political_discourse_theocracy
+			}
+			OR = {
+				has_country_flag = promote_ideology_theocracy
+			}
+			NOT = { has_government = theocracy }
+			check_has_focus_tree_to_switch_to_theocracy = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 25
+		
+		days_remove = 30
+		
+		modifier = {
+			theocracy_drift = 0.02
+			stability_weekly = -0.03
+			political_power_gain = -0.2
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	army_support_for_theocracy_civil_war = {
+		
+		icon = generic_army_support
+		
+		visible = {
+			has_country_flag = preparation_for_theocracy_civil_war
+			OR = {
+				has_country_flag = promote_ideology_theocracy
+			}
+			NOT = { has_government = theocracy }
+			check_has_focus_tree_to_switch_to_theocracy = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		days_remove = 30
+		
+		modifier = {
+			command_power_gain = -0.2
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = less_than }
+				}
+				set_variable = { var = army_support_var value = 0.1 } 
+			}
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = army_support_var value = 0.1 } 
+			}
+			set_country_flag = military_support_for_theocracy_civil_war
+			custom_effect_tooltip = army_support_TT
+		}
+		
+		complete_effect = {
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_general_loyalty_for_theocracy_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_theocracy_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_theocracy_civil_war
+			OR = {
+				has_country_flag = promote_ideology_theocracy
+			}
+			NOT = { has_government = theocracy }
+			any_army_leader = {
+				is_field_marshal = no
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_theocracy = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.1 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_marshal_loyalty_for_theocracy_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_theocracy_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_theocracy_civil_war
+			OR = {
+				has_country_flag = promote_ideology_theocracy
+			}
+			NOT = { has_government = theocracy }
+			any_army_leader = {
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_theocracy = yes
+			any_army_leader = {
+				is_field_marshal = yes
+				NOT = { has_unit_leader_flag = hidden_sympathies_marshal }
+			}
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.2 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	siphon_equipment_stockpiles_for_theocracy_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			has_country_flag = military_support_for_theocracy_civil_war
+			has_equipment = { infantry_equipment > 1000 }
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_theocracy_civil_war
+			has_country_flag = military_support_for_theocracy_civil_war
+			OR = {
+				has_country_flag = promote_ideology_theocracy
+			}
+			NOT = { has_government = theocracy }
+			check_has_focus_tree_to_switch_to_theocracy = yes
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1000
+			}
+			set_country_flag = siphoned_equipment_stockpiles_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	formulate_surprise_attack_plan_for_theocracy_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_theocracy_civil_war
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_theocracy_civil_war
+			OR = {
+				has_country_flag = promote_ideology_theocracy
+			}
+			NOT = { has_government = theocracy }
+			check_has_focus_tree_to_switch_to_theocracy = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			custom_effect_tooltip = formulate_surprise_attack_plan_for_civil_war_tt
+			set_country_flag = formulated_surprise_attack_plan_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_theocracy_civil_war_single_state = {
+		icon = generic_ignite_civil_war
+		name = ignite_the_theocracy_civil_war
+		
+		available = {
+			has_stability < 0.5
+			theocracy > 0.50
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_theocracy_civil_war
+			OR = {
+				has_country_flag = promote_ideology_theocracy
+			}
+			NOT = { has_government = theocracy }
+			check_has_focus_tree_to_switch_to_theocracy = yes
+			check_variable = { num_owned_states = 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_politics = { ruling_party = theocracy elections_allowed = no }
+			clr_country_flag = preparation_for_theocracy_civil_war
+			clr_country_flag = military_support_for_theocracy_civil_war
+			clr_country_flag = civil_support_for_theocracy_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_theocracy_civil_war = {
+		
+		icon = generic_ignite_civil_war
+		
+		available = {
+			has_stability < 0.5
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_theocracy_civil_war
+			OR = {
+				has_country_flag = promote_ideology_theocracy
+			}
+			NOT = { has_government = theocracy }
+			check_has_focus_tree_to_switch_to_theocracy = yes
+			check_variable = { num_owned_states > 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_temp_variable = { ideology_v = FROM.GetRulingIdeology }
+			set_temp_variable = { civil_war_size_var = party_popularity@var:ideology_v }
+			subtract_from_variable = {
+				var = civil_war_size_var
+				value = army_support_var
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = civil_war_size_var
+						value = 0.3
+						compare = less_than
+					}
+				}
+				set_variable = {
+					var = civil_war_size_var
+					value = 0.3
+				}
+			}
+			start_civil_war = {
+				ruling_party = theocracy
+				ideology = ROOT
+				size = civil_war_size_var
+				keep_unit_leaders_trigger = {
+					has_trait = hidden_sympathies
+				}
+			}
+			clr_country_flag = preparation_for_theocracy_civil_war
+			clr_country_flag = military_support_for_theocracy_civil_war
+			clr_country_flag = civil_support_for_theocracy_civil_war
+			set_country_flag = ideology_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	rebuild_the_nation_theocracy = {
+		
+		icon = generic_construction
+		
+		visible = {
+			has_government = theocracy
+			has_country_flag = won_ideology_civil_war
+		}
+		
+		fire_only_once = yes
+		
+		cost = 25
+		
+		days_remove = 365
+		
+		modifier = {
+			political_power_gain = -1
+			industry_repair_factor = 0.20
+			production_speed_industrial_complex_factor = 0.1
+			production_speed_infrastructure_factor = 0.1
+			industrial_capacity_factory = 0.1
+			industrial_capacity_dockyard = 0.1
+		}
+		
+		ai_will_do = {
+			factor = 200
+		}
+	}
+	
+	open_up_political_discourse_theocracy = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			theocracy < 0.9
+			theocracy < 0.9
+			theocracy < 0.9
+			
+			democratic < 0.9
+			theocracy < 0.9
+			theocracy < 0.9
+			
+			communism < 0.9
+			theocracy < 0.9
+			theocracy < 0.9
+			mages < 0.9
+			
+			neutrality < 0.9
+		}
+		
+		visible = {
+			OR = {
+				has_country_flag = promote_ideology_theocracy
+			}
+			NOT = { has_country_flag = open_up_political_discourse_theocracy }
+			NOT = { has_government = theocracy }
+			check_has_focus_tree_to_switch_to_theocracy = yes
+		}
+		
+		remove_trigger = {
+			has_government = theocracy
+		}
+		
+		fire_only_once = yes
+		
+		cost = 75
+		
+		complete_effect = {
+			set_country_flag = open_up_political_discourse_theocracy
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	discredit_government_theocracy = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			theocracy < 0.8
+			theocracy < 0.8
+			theocracy < 0.8
+			
+			democratic < 0.8
+			theocracy < 0.8
+			theocracy < 0.8
+			
+			communism < 0.8
+			theocracy < 0.8
+			theocracy < 0.8
+			mages < 0.8
+			
+			neutrality < 0.8
+			
+			OR = {
+				has_country_flag = promote_ideology_theocracy
+			}
+		}
+		
+		visible = {
+			has_country_flag = open_up_political_discourse_theocracy
+			NOT = { has_government = theocracy }
+			check_has_focus_tree_to_switch_to_theocracy = yes
+		}
+		
+		remove_trigger = {
+			has_government = theocracy
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_stability = -0.010
+			add_popularity = {
+				ideology = ROOT
+				popularity = -0.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	hold_the_theocracy_national_referendum = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			theocracy > 0.5
+		}
+		
+		visible = {
+			NOT = { has_government = theocracy }
+			OR = {
+				theocracy > 0.6
+				has_country_flag = open_up_political_discourse_theocracy
+			}
+			check_has_focus_tree_to_switch_to_theocracy = yes
+		}
+		
+		remove_trigger = {
+			has_government = theocracy
+		}
+		
+		fire_only_once = yes
+		
+		cost = 100
+		
+		complete_effect = {
+			set_politics = { ruling_party = theocracy elections_allowed = no }
+			# country_event = { id = political.19 }
+		}
+		
+		ai_will_do = {
+			factor = 210
+			modifier = {
+				theocracy > 0.6
+				factor = 10
+			}
+			modifier = {
+				factor = 0
+				original_tag = DEN
+				has_dlc = "Arms Against Tyranny"
+				is_subject = yes
+			}
+		}
+	}
+}
+mages_on_the_rise = {
+	prepare_for_mages_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			mages > 0.1
+			num_of_controlled_states > 1
+		}
+		
+		visible = {
+			NOT = { has_country_flag = preparation_for_mages_civil_war }
+			OR = {
+				has_country_flag = promote_ideology_mages
+			}
+			NOT = { has_government = mages }
+			check_has_focus_tree_to_switch_to_mages = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_country_flag = preparation_for_mages_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	expand_civil_mages_support = {
+		
+		icon = generic_civil_support
+		
+		visible = {
+			OR = {
+				has_country_flag = preparation_for_mages_civil_war
+				has_country_flag = open_up_political_discourse_mages
+			}
+			OR = {
+				has_country_flag = promote_ideology_mages
+			}
+			NOT = { has_government = mages }
+			check_has_focus_tree_to_switch_to_mages = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 25
+		
+		days_remove = 30
+		
+		modifier = {
+			mages_drift = 0.02
+			stability_weekly = -0.03
+			political_power_gain = -0.2
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	army_support_for_mages_civil_war = {
+		
+		icon = generic_army_support
+		
+		visible = {
+			has_country_flag = preparation_for_mages_civil_war
+			OR = {
+				has_country_flag = promote_ideology_mages
+			}
+			NOT = { has_government = mages }
+			check_has_focus_tree_to_switch_to_mages = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		days_remove = 30
+		
+		modifier = {
+			command_power_gain = -0.2
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = less_than }
+				}
+				set_variable = { var = army_support_var value = 0.1 } 
+			}
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = army_support_var value = 0.1 } 
+			}
+			set_country_flag = military_support_for_mages_civil_war
+			custom_effect_tooltip = army_support_TT
+		}
+		
+		complete_effect = {
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_general_loyalty_for_mages_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_mages_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_mages_civil_war
+			OR = {
+				has_country_flag = promote_ideology_mages
+			}
+			NOT = { has_government = mages }
+			any_army_leader = {
+				is_field_marshal = no
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_mages = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.1 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_marshal_loyalty_for_mages_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_mages_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_mages_civil_war
+			OR = {
+				has_country_flag = promote_ideology_mages
+			}
+			NOT = { has_government = mages }
+			any_army_leader = {
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_mages = yes
+			any_army_leader = {
+				is_field_marshal = yes
+				NOT = { has_unit_leader_flag = hidden_sympathies_marshal }
+			}
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.2 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	siphon_equipment_stockpiles_for_mages_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			has_country_flag = military_support_for_mages_civil_war
+			has_equipment = { infantry_equipment > 1000 }
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_mages_civil_war
+			has_country_flag = military_support_for_mages_civil_war
+			OR = {
+				has_country_flag = promote_ideology_mages
+			}
+			NOT = { has_government = mages }
+			check_has_focus_tree_to_switch_to_mages = yes
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1000
+			}
+			set_country_flag = siphoned_equipment_stockpiles_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	formulate_surprise_attack_plan_for_mages_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_mages_civil_war
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_mages_civil_war
+			OR = {
+				has_country_flag = promote_ideology_mages
+			}
+			NOT = { has_government = mages }
+			check_has_focus_tree_to_switch_to_mages = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			custom_effect_tooltip = formulate_surprise_attack_plan_for_civil_war_tt
+			set_country_flag = formulated_surprise_attack_plan_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_mages_civil_war_single_state = {
+		icon = generic_ignite_civil_war
+		name = ignite_the_mages_civil_war
+		
+		available = {
+			has_stability < 0.5
+			mages > 0.50
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_mages_civil_war
+			OR = {
+				has_country_flag = promote_ideology_mages
+			}
+			NOT = { has_government = mages }
+			check_has_focus_tree_to_switch_to_mages = yes
+			check_variable = { num_owned_states = 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_politics = { ruling_party = mages elections_allowed = no }
+			clr_country_flag = preparation_for_mages_civil_war
+			clr_country_flag = military_support_for_mages_civil_war
+			clr_country_flag = civil_support_for_mages_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_mages_civil_war = {
+		
+		icon = generic_ignite_civil_war
+		
+		available = {
+			has_stability < 0.5
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_mages_civil_war
+			OR = {
+				has_country_flag = promote_ideology_mages
+			}
+			NOT = { has_government = mages }
+			check_has_focus_tree_to_switch_to_mages = yes
+			check_variable = { num_owned_states > 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_temp_variable = { ideology_v = FROM.GetRulingIdeology }
+			set_temp_variable = { civil_war_size_var = party_popularity@var:ideology_v }
+			subtract_from_variable = {
+				var = civil_war_size_var
+				value = army_support_var
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = civil_war_size_var
+						value = 0.3
+						compare = less_than
+					}
+				}
+				set_variable = {
+					var = civil_war_size_var
+					value = 0.3
+				}
+			}
+			start_civil_war = {
+				ruling_party = mages
+				ideology = ROOT
+				size = civil_war_size_var
+				keep_unit_leaders_trigger = {
+					has_trait = hidden_sympathies
+				}
+			}
+			clr_country_flag = preparation_for_mages_civil_war
+			clr_country_flag = military_support_for_mages_civil_war
+			clr_country_flag = civil_support_for_mages_civil_war
+			set_country_flag = ideology_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	rebuild_the_nation_mages = {
+		
+		icon = generic_construction
+		
+		visible = {
+			has_government = mages
+			has_country_flag = won_ideology_civil_war
+		}
+		
+		fire_only_once = yes
+		
+		cost = 25
+		
+		days_remove = 365
+		
+		modifier = {
+			political_power_gain = -1
+			industry_repair_factor = 0.20
+			production_speed_industrial_complex_factor = 0.1
+			production_speed_infrastructure_factor = 0.1
+			industrial_capacity_factory = 0.1
+			industrial_capacity_dockyard = 0.1
+		}
+		
+		ai_will_do = {
+			factor = 200
+		}
+	}
+	
+	open_up_political_discourse_mages = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			mages < 0.9
+			mages < 0.9
+			mages < 0.9
+			
+			democratic < 0.9
+			mages < 0.9
+			mages < 0.9
+			
+			communism < 0.9
+			mages < 0.9
+			mages < 0.9
+			mages < 0.9
+			
+			neutrality < 0.9
+		}
+		
+		visible = {
+			OR = {
+				has_country_flag = promote_ideology_mages
+			}
+			NOT = { has_country_flag = open_up_political_discourse_mages }
+			NOT = { has_government = mages }
+			check_has_focus_tree_to_switch_to_mages = yes
+		}
+		
+		remove_trigger = {
+			has_government = mages
+		}
+		
+		fire_only_once = yes
+		
+		cost = 75
+		
+		complete_effect = {
+			set_country_flag = open_up_political_discourse_mages
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	discredit_government_mages = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			mages < 0.8
+			mages < 0.8
+			mages < 0.8
+			
+			democratic < 0.8
+			mages < 0.8
+			mages < 0.8
+			
+			communism < 0.8
+			mages < 0.8
+			mages < 0.8
+			mages < 0.8
+			
+			neutrality < 0.8
+			
+			OR = {
+				has_country_flag = promote_ideology_mages
+			}
+		}
+		
+		visible = {
+			has_country_flag = open_up_political_discourse_mages
+			NOT = { has_government = mages }
+			check_has_focus_tree_to_switch_to_mages = yes
+		}
+		
+		remove_trigger = {
+			has_government = mages
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_stability = -0.010
+			add_popularity = {
+				ideology = ROOT
+				popularity = -0.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	hold_the_mages_national_referendum = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			mages > 0.5
+		}
+		
+		visible = {
+			NOT = { has_government = mages }
+			OR = {
+				mages > 0.6
+				has_country_flag = open_up_political_discourse_mages
+			}
+			check_has_focus_tree_to_switch_to_mages = yes
+		}
+		
+		remove_trigger = {
+			has_government = mages
+		}
+		
+		fire_only_once = yes
+		
+		cost = 100
+		
+		complete_effect = {
+			set_politics = { ruling_party = mages elections_allowed = no }
+			# country_event = { id = political.19 }
+		}
+		
+		ai_will_do = {
+			factor = 210
+			modifier = {
+				mages > 0.6
+				factor = 10
+			}
+			modifier = {
+				factor = 0
+				original_tag = DEN
+				has_dlc = "Arms Against Tyranny"
+				is_subject = yes
+			}
+		}
+	}
+}
+
+neutrality_on_the_rise = {
+	prepare_for_neutrality_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			neutrality > 0.1
+			num_of_controlled_states > 1
+		}
+		
+		visible = {
+			NOT = { has_country_flag = preparation_for_neutrality_civil_war }
+			OR = {
+				has_country_flag = promote_ideology_neutrality
+			}
+			NOT = { has_government = neutrality }
+			check_has_focus_tree_to_switch_to_neutrality = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_country_flag = preparation_for_neutrality_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	expand_civil_neutrality_support = {
+		
+		icon = generic_civil_support
+		
+		visible = {
+			OR = {
+				has_country_flag = preparation_for_neutrality_civil_war
+				has_country_flag = open_up_political_discourse_neutrality
+			}
+			OR = {
+				has_country_flag = promote_ideology_neutrality
+			}
+			NOT = { has_government = neutrality }
+			check_has_focus_tree_to_switch_to_neutrality = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 25
+		
+		days_remove = 30
+		
+		modifier = {
+			neutrality_drift = 0.02
+			stability_weekly = -0.03
+			political_power_gain = -0.2
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	army_support_for_neutrality_civil_war = {
+		
+		icon = generic_army_support
+		
+		visible = {
+			has_country_flag = preparation_for_neutrality_civil_war
+			OR = {
+				has_country_flag = promote_ideology_neutrality
+			}
+			NOT = { has_government = neutrality }
+			check_has_focus_tree_to_switch_to_neutrality = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger = {
+				has_civil_war = yes
+			}
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		days_remove = 30
+		
+		modifier = {
+			command_power_gain = -0.2
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = less_than }
+				}
+				set_variable = { var = army_support_var value = 0.1 } 
+			}
+			if = {
+				limit = {
+					check_variable = { var = army_support_var value = 0.1 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = army_support_var value = 0.1 } 
+			}
+			set_country_flag = military_support_for_neutrality_civil_war
+			custom_effect_tooltip = army_support_TT
+		}
+		
+		complete_effect = {
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_general_loyalty_for_neutrality_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_neutrality_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_neutrality_civil_war
+			OR = {
+				has_country_flag = promote_ideology_neutrality
+			}
+			NOT = { has_government = neutrality }
+			any_army_leader = {
+				is_field_marshal = no
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_neutrality = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.1 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ensure_marshal_loyalty_for_neutrality_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_neutrality_civil_war
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_neutrality_civil_war
+			OR = {
+				has_country_flag = promote_ideology_neutrality
+			}
+			NOT = { has_government = neutrality }
+			any_army_leader = {
+				NOT = { has_trait = hidden_sympathies }
+			}
+			check_has_focus_tree_to_switch_to_neutrality = yes
+			any_army_leader = {
+				is_field_marshal = yes
+				NOT = { has_unit_leader_flag = hidden_sympathies_marshal }
+			}
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			country_event = { id = decisions.2 }
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	siphon_equipment_stockpiles_for_neutrality_civil_war = {
+		
+		icon = generic_prepare_civil_war
+		
+		available = {
+			has_country_flag = military_support_for_neutrality_civil_war
+			has_equipment = { infantry_equipment > 1000 }
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_neutrality_civil_war
+			has_country_flag = military_support_for_neutrality_civil_war
+			OR = {
+				has_country_flag = promote_ideology_neutrality
+			}
+			NOT = { has_government = neutrality }
+			check_has_focus_tree_to_switch_to_neutrality = yes
+		}
+		
+		fire_only_once = no
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1000
+			}
+			set_country_flag = siphoned_equipment_stockpiles_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	formulate_surprise_attack_plan_for_neutrality_civil_war = {
+		
+		icon = generic_army_support
+		
+		available = {
+			has_country_flag = military_support_for_neutrality_civil_war
+			command_power > 2
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_neutrality_civil_war
+			OR = {
+				has_country_flag = promote_ideology_neutrality
+			}
+			NOT = { has_government = neutrality }
+			check_has_focus_tree_to_switch_to_neutrality = yes
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_command_power = -2
+			custom_effect_tooltip = formulate_surprise_attack_plan_for_civil_war_tt
+			set_country_flag = formulated_surprise_attack_plan_for_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_neutrality_civil_war_single_state = {
+		icon = generic_ignite_civil_war
+		name = ignite_the_neutrality_civil_war
+		
+		available = {
+			has_stability < 0.5
+			neutrality > 0.50
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_neutrality_civil_war
+			OR = {
+				has_country_flag = promote_ideology_neutrality
+			}
+			NOT = { has_government = neutrality }
+			check_has_focus_tree_to_switch_to_neutrality = yes
+			check_variable = { num_owned_states = 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			clr_country_flag = preparation_for_neutrality_civil_war
+			clr_country_flag = military_support_for_neutrality_civil_war
+			clr_country_flag = civil_support_for_neutrality_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	ignite_the_neutrality_civil_war = {
+		
+		icon = generic_ignite_civil_war
+		
+		available = {
+			has_stability < 0.5
+		}
+		
+		visible = {
+			has_country_flag = preparation_for_neutrality_civil_war
+			OR = {
+				has_country_flag = promote_ideology_neutrality
+			}
+			NOT = { has_government = neutrality }
+			check_has_focus_tree_to_switch_to_neutrality = yes
+			check_variable = { num_owned_states > 1 }
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			set_temp_variable = { ideology_v = FROM.GetRulingIdeology }
+			set_temp_variable = { civil_war_size_var = party_popularity@var:ideology_v }
+			subtract_from_variable = {
+				var = civil_war_size_var
+				value = army_support_var
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = civil_war_size_var
+						value = 0.3
+						compare = less_than
+					}
+				}
+				set_variable = {
+					var = civil_war_size_var
+					value = 0.3
+				}
+			}
+			start_civil_war = {
+				ruling_party = neutrality
+				ideology = ROOT
+				size = civil_war_size_var
+				keep_unit_leaders_trigger = {
+					has_trait = hidden_sympathies
+				}
+			}
+			clr_country_flag = preparation_for_neutrality_civil_war
+			clr_country_flag = military_support_for_neutrality_civil_war
+			clr_country_flag = civil_support_for_neutrality_civil_war
+			set_country_flag = ideology_civil_war
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	rebuild_the_nation_neutrality = {
+		
+		icon = generic_construction
+		
+		visible = {
+			has_government = neutrality
+			has_country_flag = won_ideology_civil_war
+		}
+		
+		fire_only_once = yes
+		
+		cost = 25
+		
+		days_remove = 365
+		
+		modifier = {
+			political_power_gain = -1
+			industry_repair_factor = 0.20
+			production_speed_industrial_complex_factor = 0.1
+			production_speed_infrastructure_factor = 0.1
+			industrial_capacity_factory = 0.1
+			industrial_capacity_dockyard = 0.1
+		}
+		
+		ai_will_do = {
+			factor = 200
+		}
+	}
+	
+	open_up_political_discourse_neutrality = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			neutrality < 0.9
+			neutrality < 0.9
+			neutrality < 0.9
+			
+			democratic < 0.9
+			neutrality < 0.9
+			neutrality < 0.9
+			
+			communism < 0.9
+			neutrality < 0.9
+			neutrality < 0.9
+			neutrality < 0.9
+			
+			neutrality < 0.9
+		}
+		
+		visible = {
+			OR = {
+				has_country_flag = promote_ideology_neutrality
+			}
+			NOT = { has_country_flag = open_up_political_discourse_neutrality }
+			NOT = { has_government = neutrality }
+			check_has_focus_tree_to_switch_to_neutrality = yes
+		}
+		
+		remove_trigger = {
+			has_government = neutrality
+		}
+		
+		fire_only_once = yes
+		
+		cost = 75
+		
+		complete_effect = {
+			set_country_flag = open_up_political_discourse_neutrality
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	discredit_government_neutrality = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			neutrality < 0.8
+			neutrality < 0.8
+			neutrality < 0.8
+			
+			democratic < 0.8
+			neutrality < 0.8
+			neutrality < 0.8
+			
+			communism < 0.8
+			neutrality < 0.8
+			neutrality < 0.8
+			neutrality < 0.8
+			
+			neutrality < 0.8
+			
+			OR = {
+				has_country_flag = promote_ideology_neutrality
+			}
+		}
+		
+		visible = {
+			has_country_flag = open_up_political_discourse_neutrality
+			NOT = { has_government = neutrality }
+			check_has_focus_tree_to_switch_to_neutrality = yes
+		}
+		
+		remove_trigger = {
+			has_government = neutrality
+		}
+		
+		fire_only_once = yes
+		
+		cost = 50
+		
+		complete_effect = {
+			add_stability = -0.010
+			add_popularity = {
+				ideology = ROOT
+				popularity = -0.1
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	hold_the_neutrality_national_referendum = {
+		
+		icon = generic_political_discourse
+		
+		available = {
+			neutrality > 0.5
+		}
+		
+		visible = {
+			NOT = { has_government = neutrality }
+			OR = {
+				neutrality > 0.6
+				has_country_flag = open_up_political_discourse_neutrality
+			}
+			check_has_focus_tree_to_switch_to_neutrality = yes
+		}
+		
+		remove_trigger = {
+			has_government = neutrality
+		}
+		
+		fire_only_once = yes
+		
+		cost = 100
+		
+		complete_effect = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			# country_event = { id = political.19 }
+		}
+		
+		ai_will_do = {
+			factor = 210
+			modifier = {
+				neutrality > 0.6
+				factor = 10
+			}
+			modifier = {
+				factor = 0
+				original_tag = DEN
+				has_dlc = "Arms Against Tyranny"
+				is_subject = yes
+			}
+		}
+	}
+}

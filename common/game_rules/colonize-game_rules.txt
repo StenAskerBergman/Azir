@@ -1,0 +1,95 @@
+#
+# List of options showing in the Game Rules screen
+#
+# format is:
+# rule_token = {
+	#	name = "TEXT_KEY_FOR_NAME"
+	#	required_dlc = "Name of the Required DLC"
+	#	desc = "TEXT_KEY_FOR_LONG_DESC"
+	#	group = "TEXT_KEY_FOR_GROUP"					# Used for filtering. A single rule can be in multiple groups 
+	#	icon = gfx_option_token							# Optional icon
+	#	option = {										# Unless other specified, the first option is the default option
+	#		name = option_token
+	#		text = "TEXT_KEY_FOR_OPTION_NAME"
+	#		allow_achievements = no						# Achievements cannot be earned if one or more game rules are set to an option that has this property set to no.
+	#													# If not specified, this is set to yes for default options and no for all other options.
+	#	}
+	#	default = {										# Specify an option with the "default" token to override the behavior of treating the first option as the default.
+	#		name = option_token
+	#		text = "TEXT_KEY_FOR_OPTION_NAME"
+	#		...
+	#	}
+	# }
+	
+	# COLONIZE STATUS 
+	
+	core_states_status = {
+		name = "CORE_STATES_STATUS"
+		group = "RULE_GROUP_COLONIZE_STATUS"
+		default = {
+			name = DEFAULT
+			text = "RULE_OPTION_DEFAULT"
+			desc = "RULE_OPTION_CORE_STATES_DEFAULT_DESC"
+		}
+		option = {
+			name = REMOVE
+			text = "RULE_OPTION_REMOVE"
+			desc = "RULE_OPTION_CORE_STATES_REMOVE_DESC"
+		}
+	}
+	claim_states_status = {
+		name = "CLAIM_STATES_STATUS"
+		group = "RULE_GROUP_COLONIZE_STATUS"
+		default = {
+			name = DEFAULT
+			text = "RULE_OPTION_DEFAULT"
+			desc = "RULE_OPTION_CLAIM_STATES_DEFAULT_DESC"
+		}
+		option = {
+			name = ADD
+			text = "RULE_OPTION_ADD"
+			desc = "RULE_OPTION_CLAIM_STATES_ADD_DESC"
+		}
+		option = {
+			name = REMOVE
+			text = "RULE_OPTION_REMOVE"
+			desc = "RULE_OPTION_CLAIM_STATES_REMOVE_DESC"
+		}
+	}
+	
+	core_states_colonize_status = {
+		name = "CORE_STATES_COLONIZE_STATUS"
+		group = "RULE_GROUP_COLONIZE_STATUS"
+		default = {
+			name = DEFAULT
+			text = "RULE_OPTION_DEFAULT"
+			desc = "RULE_OPTION_DEFAULT_COLONIZATION_DESC"
+		}
+		option = {
+			name = COLONISABLE
+			text = "RULE_OPTION_COLONISABLE"
+			desc = "RULE_OPTION_CORE_STATES_COLONIZE_STATUS_COLONISABLE_DESC"
+		}
+	}
+	world_colonize_status = {
+		name = "WORLD_COLONIZATION_STATUS"
+		group = "RULE_GROUP_COLONIZE_STATUS"
+		default = {
+			name = DEFAULT
+			text = "RULE_OPTION_DEFAULT"
+			desc = "RULE_OPTION_DEFAULT_COLONIZATION_DESC"
+			allow_achievements = yes
+		}
+		option = {
+			name = LORE
+			text = "RULE_OPTION_LORE"
+			desc = "RULE_OPTION_WORLD_COLONIZATION_STATUS_LORE_DESC"
+			allow_achievements = yes
+		}
+		option = {
+			name = COLONISABLE
+			text = "RULE_OPTION_COLONISABLE"
+			desc = "RULE_OPTION_WORLD_COLONIZATION_STATUS_COLONISABLE_DESC"
+			allow_achievements = no
+		}
+	}

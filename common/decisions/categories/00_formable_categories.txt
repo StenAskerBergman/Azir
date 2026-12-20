@@ -1,0 +1,52 @@
+formable_category = {
+
+	icon = generic_formable_nations
+	
+	allowed = {
+		
+	}
+
+	on_map_area = {
+		target_array = global.states
+		
+		target_trigger = {
+			
+			FROM = {
+				is_fully_controlled_by = ROOT
+				NOT = {
+					is_core_of = ROOT
+				}
+			}
+			
+			OR = {
+				AND = {
+					FROM = {
+						is_coastal = yes
+					}
+					ROOT = {
+						any_controlled_state = {
+							is_coastal = yes
+							is_fully_controlled_by = ROOT
+							is_core_of = ROOT
+						}
+					}
+				}
+				FROM = {
+					any_neighbor_state = {
+						is_fully_controlled_by = ROOT
+						is_core_of = ROOT
+					}
+				}
+			}
+		}
+
+		target_root_trigger = {
+			OR = {
+				has_government = desolation
+			}
+		}
+		
+		name = RG_core_states
+		zoom = 150
+	}
+}

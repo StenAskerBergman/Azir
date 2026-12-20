@@ -1,0 +1,365 @@
+on_actions = {
+	#Not run on a specific country.
+	on_startup = {
+		effect = {
+			every_possible_country = {
+				limit = {
+					has_focus_tree = generic_focus
+					has_country_flag = nation_can_be_colonize
+				}
+				load_focus_tree = {
+					tree = colonize_focus
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = claim_states_status
+						option = ADD
+					}
+				}
+				every_state = {
+					limit = {
+						set_temp_variable = {
+							this_state = THIS
+						}
+						any_country = {
+							owns_state = var:this_state
+						}
+					}
+					add_claim_by = OWNER
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = world_colonize_status
+						option = COLONISABLE
+					}
+				}
+				every_country = {
+					limit = {
+						is_subject = yes
+					}
+					set_temp_variable = {
+						this_country = THIS
+					}
+					OVERLORD = {
+						end_puppet = var:this_country
+					}
+					var:this_country = {
+						abandon_colony_tag = yes
+					}
+				}
+				ITA = { ITA_peace_out_eth_on_startup_effect = yes }
+				every_state = {
+					limit = {
+						set_temp_variable = {
+							this_state = THIS
+						}
+						any_country = {
+							owns_state = var:this_state
+						}
+					}
+					set_temp_variable = {
+						this_state = THIS
+					}
+					set_temp_variable = {
+						this_continent = THIS.continent
+					}
+					OWNER = {
+						capital_scope = {
+							set_temp_variable = {
+								this_capital = THIS
+							}
+						}
+					}
+					if = {
+						limit = {
+							OR = {
+								NOT = {
+									is_core_of = OWNER
+								}
+								AND = {
+									has_game_rule = {
+										rule = core_states_colonize_status
+										option = COLONISABLE
+									}
+									is_core_of = OWNER
+									NOT = {
+										state = var:this_capital
+									}
+								}
+							}
+						}
+						set_demilitarized_zone = no
+						OWNER = {
+							delete_unit = {
+								state = var:this_state
+								disband = yes
+							}
+						}
+						if = {
+							limit = {
+								has_game_rule = {
+									rule = core_states_colonize_status
+									option = COLONISABLE
+								}
+								is_core_of = OWNER
+								NOT = {
+									state = var:this_capital
+								}
+							}
+							transfer_state_to = XYZ
+						}
+						else_if = {
+							limit = {
+								any_country = {
+									exists = yes
+									capital_scope = {
+										is_on_continent = var:this_continent
+									}
+									set_temp_variable = {
+										this_country = THIS
+									}
+									var:this_state = {
+										is_core_of = var:this_country
+									}
+								}
+							}
+							random_country = {
+								limit = {
+									exists = yes
+									capital_scope = {
+										is_on_continent = var:this_continent
+									}
+									set_temp_variable = {
+										this_country = THIS
+									}
+									var:this_state = {
+										is_core_of = var:this_country
+									}
+								}
+								transfer_state = var:this_state
+							}
+						}
+						else = {
+							transfer_state_to = XYZ
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = world_colonize_status
+						option = LORE
+					}
+				}
+				
+				every_country = {
+					limit = {
+						OR = {
+							original_tag = CQI
+							original_tag = VAR
+							original_tag = TGC
+							original_tag = RAI
+							original_tag = WRL
+						}
+					}
+					set_country_flag = nation_can_be_colonize
+				}
+				every_country = {
+					limit = {
+						OR = {
+							original_tag = BLZ
+							original_tag = TRS
+							original_tag = UZR
+						}
+					}
+					NOX = {
+						annex_country = {
+							target = PREV
+							transfer_troops = yes
+						}
+					}
+					
+					every_core_state = {
+						limit = {
+							is_owned_by = NOX
+						}
+						set_compliance = 70
+					}
+				}
+				every_state = {
+					limit = {
+						OR = {
+							AND = {
+								is_owned_by = NOX
+								NOT = {
+									state = NOX.capital
+								}
+								OR = {
+									state = 162
+									state = 168
+								}
+							}
+							AND = {
+								is_owned_by = DEM
+								NOT = {
+									state = DEM.capital
+								}
+								state = 211
+							}
+							AND = {
+								is_owned_by = IXT
+								NOT = {
+									state = IXT.capital
+									state = 47
+									state = 25
+									state = 46
+									state = 35
+									state = 45
+									state = 42
+									state = 43
+									state = 41
+									state = 44
+								}
+							}
+							AND = {
+								is_owned_by = URS
+								NOT = {
+									state = URS.capital
+								}
+								OR = {
+									state = 236
+								}
+							}
+							AND = {
+								is_owned_by = BLH
+								NOT = {
+									state = BLH.capital
+								}
+							}
+							AND = {
+								is_owned_by = TOK
+								NOT = {
+									state = TOK.capital
+									state = 295
+									state = 299
+									state = 298
+								}
+							}
+							AND = {
+								is_owned_by = STO
+								NOT = {
+									state = STO.capital
+								}
+							}
+							AND = {
+								is_owned_by = KLS
+								NOT = {
+									state = KLS.capital
+								}
+							}
+							AND = {
+								is_owned_by = PLY
+								NOT = {
+									state = PLY.capital
+								}
+							}
+							AND = {
+								is_owned_by = KUM
+								NOT = {
+									state = KUM.capital
+								}
+							}
+							AND = {
+								is_owned_by = HLD
+								NOT = {
+									state = HLD.capital
+									state = 160
+								}
+							}
+							AND = {
+								is_owned_by = DEL
+								NOT = {
+									state = DEL.capital
+									state = 178
+									state = 179
+								}
+							}
+							AND = {
+								is_owned_by = WAR
+								NOT = {
+									state = WAR.capital
+								}
+							}
+						}
+					}
+					set_temp_variable = {
+						this_state = THIS
+					}
+					set_demilitarized_zone = no
+					OWNER = {
+						delete_unit = {
+							state = var:this_state
+							disband = yes
+						}
+					}
+					transfer_state_to = XYZ
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = core_states_status
+						option = REMOVE
+					}
+				}
+				every_country = {
+					set_temp_variable = {
+						this_country = THIS
+					}
+					every_core_state = {
+						limit = {
+							OWNER = {
+								has_country_flag = nation_can_be_colonize
+							}
+						}
+						remove_core_of = var:this_country
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = claim_states_status
+						option = REMOVE
+					}
+				}
+				every_country = {
+					set_temp_variable = {
+						this_country = THIS
+					}
+					every_state = {
+						limit = {
+							OWNER = {
+								has_country_flag = nation_can_be_colonize
+							}
+						}
+						remove_claim_by = var:this_country
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,179 @@
+add_namespace = colonize-events
+
+news_event = {
+	id = colonize-events.1
+	
+	hidden = yes
+	
+	fire_only_once = yes
+	
+	mean_time_to_happen = {
+		days = 0
+	}
+	
+	immediate = {
+		# Set states
+		# every_state = {
+		# 	set_temp_variable = {
+		# 		this_state = THIS
+		# 	}
+		# 	if = {
+		# 		limit = {
+		# 			all_country = {
+		# 				NOT = {
+		# 					owns_state = var:this_state
+		# 				}
+		# 			}
+		# 		}
+				
+		# 		transfer_state_to = XYZ
+		# 	}
+		# }
+	
+		# Set nations
+	}
+}
+
+news_event = {
+	id = colonize-events.2
+	title = colonize-events.2.title
+	desc = colonize-events.2.desc
+
+	picture = GFX_news_event_generic_read_write
+	
+	hidden = no
+
+	major = yes
+
+	fire_only_once = no
+	
+	mean_time_to_happen = {
+		days = 0
+	}
+
+	trigger = {
+		has_country_flag = nation_can_be_colonize
+
+		NOT = {
+			has_idea = can_be_colonize
+		}
+	}
+
+	immediate = {
+		
+	}
+
+	option = {
+		trigger = {
+			tag = FROM
+		}
+		name = colonize-events.2.a
+		FROM = {
+			add_ideas = can_be_colonize
+		}
+	}
+
+	option = {
+		trigger = {
+			NOT = {
+				tag = FROM
+			}
+			NOT = {
+				has_country_flag = nation_can_be_colonize
+			}
+		}
+		name = colonize-events.2.b
+	}
+
+	option = {
+		trigger = {
+			NOT = {
+				tag = FROM
+			}
+			has_country_flag = nation_can_be_colonize
+		}
+		name = colonize-events.2.c
+	}
+}
+
+country_event = {
+	id = colonize-events.3
+	
+	hidden = yes
+	
+	fire_only_once = no
+	
+	mean_time_to_happen = {
+		days = 200
+	}
+
+	trigger = {
+		has_idea = can_be_colonize
+
+		any_owned_state = {
+			impassable = yes
+
+			any_neighbor_state = {
+				impassable = no
+
+				OWNER = {
+					NOT = {
+						has_idea = can_be_colonize
+					}
+				}
+			}
+		}
+	}
+	
+	immediate = {
+		every_owned_state = {
+			limit = {
+				impassable = yes
+
+				any_neighbor_state = {
+					impassable = no
+
+					OWNER = {
+						NOT = {
+							has_idea = can_be_colonize
+						}
+					}
+				}
+			}
+			set_temp_variable = {
+				this_state = THIS
+			}
+
+			random_neighbor_state = {
+				limit = {
+					impassable = no
+
+					OWNER = {
+						NOT = {
+							has_idea = can_be_colonize
+						}
+					}
+				}
+
+				OWNER = {
+					transfer_state = var:this_state
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = colonize-events.4
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = no
+
+	immediate = {
+		load_focus_tree = {
+			tree = generic_focus
+			keep_completed = yes
+		}
+		mark_focus_tree_layout_dirty = yes
+	}
+}

@@ -1,0 +1,104 @@
+﻿###########################
+# News Events
+###########################
+
+add_namespace = rnews
+
+#Kayle
+news_event = {
+	id = rnews.3
+	title = rnews.3.t
+	desc = rnews.3.d
+	picture = GFX_news_event_003
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	mean_time_to_happen = {
+		days = 1
+		modifier = {
+			factor = 1.0
+		}
+	}
+	
+	option = {
+		name = rnews.3.a
+	}
+}
+
+#Demacia at war
+news_event = {
+	id = rnews.2
+	title = rnews.2.t
+	desc = rnews.2.d
+	picture = GFX_news_event_002
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	mean_time_to_happen = {
+		days = 1
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = DEM_MRE_news_event_civil_war_trigger
+		}
+	}
+	
+	option = {
+		name = rnews.2.a
+		hidden_effect = {
+			if = {
+				limit = {
+					tag = FROM
+				}
+				MRE = {
+					news_event = {
+						id = runeterra_super_events.2
+						days = 7
+					}
+				}
+			}
+		}
+	}
+}
+
+
+
+# Test News Event
+news_event = {
+	id = rnews.1
+	title = rnews.1.t
+	desc = rnews.1.d
+	picture = GFX_news_event_001
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		original_tag = DEM
+		always = no
+	}
+	
+	mean_time_to_happen = {
+		days = 10
+		modifier = {
+			factor = 1.0
+		}
+	}
+	
+	option = {
+		name = rnews.1.a
+	}
+}
+
+
+
+

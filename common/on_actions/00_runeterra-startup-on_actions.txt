@@ -1,0 +1,174 @@
+on_actions = { 
+	on_startup = {
+		effect = {
+			set_variable = {
+				global.month = 1
+			}
+		}
+		# Get ruling party (sub_ideology)
+		effect = {
+			every_possible_country = {
+				set_up_ROOT_ruling_ideology = yes
+			}
+		}
+		effect = {
+			# Icathia
+			every_state = {
+				limit = {
+					OR = {
+						region = 11
+					}
+				}
+				add_core_of = ICA
+			}
+			VOI = {
+				VOI_Zilean = {
+					set_nationality = ICA
+				}
+			}
+			ICA = {
+				promote_character = VOI_Zilean
+			}
+			
+			# Blessed Isles
+			every_state = {
+				limit = {
+					OR = {
+						region = 1
+					}
+				}
+				add_core_of = BLI
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					SHU = {
+						has_focus_tree = generic_focus
+					}
+				}
+				SHU = {
+					add_research_slot = 3
+				}
+			}
+			if = {
+				limit = {
+					VOI = {
+						has_focus_tree = generic_focus
+					}
+				}
+				VOI = {
+					add_research_slot = 3
+				}
+			}
+		}
+		# Initialize the occurence
+		effect = {
+			every_possible_country = {
+				set_variable = {
+					occurrence_promote_ideology_fascism = 0
+				}
+				set_variable = {
+					occurrence_promote_ideology_absolutists = 0
+				}
+				set_variable = {
+					occurrence_promote_ideology_desolation = 0
+				}
+				
+				set_variable = {
+					occurrence_promote_ideology_democratic = 0
+				}
+				set_variable = {
+					occurrence_promote_ideology_royalist = 0
+				}
+				set_variable = {
+					occurrence_promote_ideology_chiefdom = 0
+				}
+				
+				set_variable = {
+					occurrence_promote_ideology_communism = 0
+				}
+				set_variable = {
+					occurrence_promote_ideology_oligarchy = 0
+				}
+				set_variable = {
+					occurrence_promote_ideology_theocracy = 0
+				}
+				set_variable = {
+					occurrence_promote_ideology_mages = 0
+				}
+				
+				set_variable = {
+					occurrence_promote_ideology_neutrality = 0
+				}
+				
+				# Put a offset to help the AI to choice a path for no historical
+				if = {
+					limit = {
+						is_historical_focus_on = no
+					}
+					random_list = {
+						1 = {
+							add_to_variable = {
+								occurrence_promote_ideology_fascism = 1
+							}
+						}
+						1 = {
+							add_to_variable = {
+								occurrence_promote_ideology_absolutists = 1
+							}
+						}
+						1 = {
+							add_to_variable = {
+								occurrence_promote_ideology_desolation = 1
+							}
+						}
+						
+						1 = {
+							add_to_variable = {
+								occurrence_promote_ideology_democratic = 1
+							}
+						}
+						1 = {
+							add_to_variable = {
+								occurrence_promote_ideology_royalist = 1
+							}
+						}
+						1 = {
+							add_to_variable = {
+								occurrence_promote_ideology_chiefdom = 1
+							}
+						}
+						
+						1 = {
+							add_to_variable = {
+								occurrence_promote_ideology_communism = 1
+							}
+						}
+						1 = {
+							add_to_variable = {
+								occurrence_promote_ideology_oligarchy = 1
+							}
+						}
+						1 = {
+							add_to_variable = {
+								occurrence_promote_ideology_theocracy = 1
+							}
+						}
+						1 = {
+							add_to_variable = {
+								occurrence_promote_ideology_mages = 1
+							}
+						}
+						
+						1 = {
+							add_to_variable = {
+								occurrence_promote_ideology_neutrality = 1
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

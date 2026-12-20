@@ -1,0 +1,122 @@
+get_distance_from = {
+	hidden_effect = {
+		set_temp_variable = {
+			FROM_continent = FROM.continent
+		}
+		set_temp_variable = {
+			FROM_region = FROM.region
+		}
+		ROOT = {
+			capital_scope = {
+				set_temp_variable = {
+					distance = THIS.distance_to@FROM
+				}
+				set_temp_variable = {
+					continent = THIS.continent
+				}
+				set_temp_variable = {
+					THIS_region = THIS.region
+				}
+			}
+		}
+		
+		if = {
+			limit = { 
+				ROOT = {
+					any_controlled_state = {
+						any_neighbor_state = {
+							state = FROM
+						}
+						set_temp_variable = {
+							this_state = THIS
+						}
+					}
+				}
+			}
+			var:this_state = {
+				set_temp_variable = {
+					distance = distance_to@FROM
+				}
+			}
+		}
+		else_if = {
+			limit = { 
+				ROOT = {
+					any_controlled_state = {
+						region = var:FROM_region
+						NOT = {
+							region = var:THIS_region
+						}
+						set_temp_variable = {
+							this_state = THIS
+						}
+					}
+				}
+			}
+			var:this_state = {
+				set_temp_variable = {
+					distance = distance_to@FROM
+				}
+			}
+		}
+		else_if = {
+			limit = { 
+				ROOT = {
+					any_controlled_state = {
+						is_on_continent = var:FROM_continent
+						NOT = {
+							is_on_continent = var:continent
+						}
+						set_temp_variable = {
+							this_state = THIS
+						}
+					}
+				}
+			}
+			var:this_state = {
+				set_temp_variable = {
+					distance = distance_to@FROM
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				ROOT = {
+					any_of = {
+						array = global.controlled_states
+						value = this_state
+						var:this_state = {
+							set_temp_variable = {
+								this_distance = distance_to@FROM
+							}
+						}
+						check_variable = {
+							var = this_distance
+							value < distance
+						}
+						if = {
+							limit = {
+								check_variable = {
+									var = this_distance
+									value < distance
+								}
+							}
+							set_temp_variable = {
+								distance = this_distance
+							}
+							set_temp_variable = {
+								this_right_state = THIS
+							}
+						}
+					}
+				}
+			}
+			var:this_right_state = {
+				set_temp_variable = {
+					distance = distance_to@FROM
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,199 @@
+has_government_like_communism = {
+	OR = {
+		has_government = communism
+		has_government = oligarchy
+		has_government = theocracy
+		has_government = mages
+	}
+}
+
+has_government_like_fascism = {
+	OR = {
+		has_government = fascism
+		has_government = absolutists
+		has_government = desolation
+	}
+}
+
+has_government_like_democratic = {
+	OR = {
+		has_government = democratic
+		has_government = royalist
+		has_government = chiefdom
+	}
+}
+
+has_government_like_neutrality = {
+	OR = {
+		has_government = neutrality
+	}
+}
+
+is_enemy_ideology = {
+	OR = {
+		AND = {
+			has_government_like_communism = yes
+			ROOT = {
+				OR = {
+					has_government_like_fascism = yes
+					has_government_like_democratic = yes
+				}
+			}
+		}
+		AND = {
+			has_government_like_democratic = yes
+			ROOT = {
+				OR = {
+					has_government_like_communism = yes
+					has_government_like_fascism = yes
+				}
+			}
+		}
+		AND = {
+			has_government_like_fascism = yes
+			ROOT = {
+				OR = {
+					has_government_like_democratic = yes
+					has_government_like_communism = yes
+				}
+			}
+		}
+	}
+}
+
+has_same_ideology = {
+	custom_trigger_tooltip = {
+		tooltip = has_same_ideology_tt
+		has_government = ROOT
+	}
+}
+
+has_same_sub_ideology = {
+	set_temp_variable = {
+		THIS_sub_ideology = var:THIS.ruling_party
+	}
+	set_temp_variable = {
+		ROOT_sub_ideology = var:ROOT.ruling_party
+	}
+	custom_trigger_tooltip = {
+		tooltip = has_same_sub_ideology_tt
+		check_variable = {
+			var = THIS_sub_ideology
+			value = var:ROOT_sub_ideology
+			compare = equals
+		}
+		# has_country_leader_ideology = var:ROOT_sub_ideology
+	}
+}
+
+fascism_trigger = {
+	OR = {
+		has_government = fascism
+		has_country_flag = promote_ideology_fascism
+	}
+}
+absolutists_trigger = {
+	OR = {
+		has_government = absolutists
+		has_country_flag = promote_ideology_absolutists
+	}
+}
+desolation_trigger = {
+	OR = {
+		has_government = desolation
+		has_country_flag = promote_ideology_desolation
+	}
+}
+
+communism_trigger = {
+	OR = {
+		has_government = communism
+		has_country_flag = promote_ideology_communism
+	}
+}
+oligarchy_trigger = {
+	OR = {
+		has_government = oligarchy
+		has_country_flag = promote_ideology_oligarchy
+	}
+}
+theocracy_trigger = {
+	OR = {
+		has_government = theocracy
+		has_country_flag = promote_ideology_theocracy
+	}
+}
+mages_trigger = {
+	OR = {
+		has_government = mages
+		has_country_flag = promote_ideology_mages
+	}
+}
+
+democratic_trigger = {
+	OR = {
+		has_government = democratic
+		has_country_flag = promote_ideology_democratic
+	}
+}
+royalist_trigger = {
+	OR = {
+		has_government = royalist
+		has_country_flag = promote_ideology_royalist
+	}
+}
+chiefdom_trigger = {
+	OR = {
+		has_government = chiefdom
+		has_country_flag = promote_ideology_chiefdom
+	}
+}
+
+neutrality_trigger = {
+	OR = {
+		has_government = neutrality
+		has_country_flag = promote_ideology_neutrality
+	}
+}
+
+collectivist_ethos_trigger = {
+	OR = {
+		nationalism_trigger = yes
+		internationalism_trigger = yes
+	}
+}
+
+nationalism_trigger = {
+	OR = {
+		OR = {
+			fascism_trigger = yes
+			absolutists_trigger = yes
+			desolation_trigger = yes
+		}
+		has_government = neutrality
+	}
+}
+
+internationalism_trigger = {
+	OR = {
+		OR = {
+			communism_trigger = yes
+			oligarchy_trigger = yes
+			theocracy_trigger = yes
+			mages_trigger = yes
+		}
+		has_government = neutrality
+	}
+}
+
+liberty_ethos_trigger = {
+	OR = {
+		OR = {
+			democratic_trigger = yes
+			royalist_trigger = yes
+			chiefdom_trigger = yes
+			neutrality_trigger = yes
+		}
+		has_government = neutrality
+	}
+}

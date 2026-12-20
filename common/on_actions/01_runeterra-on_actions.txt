@@ -1,0 +1,534 @@
+on_actions = {
+	
+	# ROOT is capitulated country, FROM is winner
+	on_capitulation_immediate = {
+		# Remove core of origin of desolation
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						OR = {
+							AND = {
+								NOT = {
+									has_cosmetic_tag = ICA
+								}
+								original_tag = VOI
+							}
+							AND = {
+								original_tag = SHI
+								NOT = {
+									has_cosmetic_tag = BLI
+								}
+							}
+						}
+					}
+				}
+				ROOT = {
+					every_core_state = {
+						add_claim_by = ROOT
+						remove_core_of = ROOT
+					}
+				}
+			}
+		}
+	}
+	
+	#used when puppeting in a peace conference
+	#ROOT = nation being puppeted, FROM = overlord
+	on_puppet = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = VOI
+					VOI = {
+						has_cosmetic_tag = ICA
+					}
+				}
+				set_cosmetic_tag = ICA
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					original_tag = SHI
+					SHI = {
+						has_cosmetic_tag = BLI
+					}
+				}
+				set_cosmetic_tag = BLI
+			}
+		}
+	}
+	
+	#used when puppeting through the occupied territories menu during peace time (or when releasing from non-core but owned territory, f.e. Britain releasing Egypt)
+	#ROOT = nation being released, FROM = overlord
+	on_release_as_puppet = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = VOI
+					VOI = {
+						has_cosmetic_tag = ICA
+					}
+				}
+				set_cosmetic_tag = ICA
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					original_tag = SHI
+					SHI = {
+						has_cosmetic_tag = BLI
+					}
+				}
+				set_cosmetic_tag = BLI
+			}
+		}
+	}
+	
+	# Applies on ROOT
+	on_monthly = {
+		# Update month variable
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_global_flag = {
+							flag = variable_month_update
+							value > 0
+						}
+					}
+				}
+				set_global_flag = {
+					flag = variable_month_update
+					value = 1
+					days = 7
+				}
+				add_to_variable = {
+					global.month = 1
+				}
+				if = {
+					limit = {
+						check_variable = {
+							var = global.month
+							value = 12
+							compare = greater_than
+						}
+					}
+					set_variable = {
+						var = global.month
+						value = 1
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = {
+							var = global.month
+							value = 1
+							compare = less_than
+						}
+					}
+					set_variable = {
+						var = global.month
+						value = 12
+					}
+				}
+				log = "Runeterra - Month [?global.month] of the year [?global.year]."
+			}
+		}	
+	}
+	
+	
+	# Applies on ROOT
+	on_weekly = {
+		# If a character with mage_of_light is hire to advisor or is country leader, remove mageseeker_influence
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						any_character = {
+							OR = {
+								is_country_leader = yes
+								is_hired_as_advisor = yes
+							}
+							has_trait = mage_of_light
+						}
+					}
+				}
+				ROOT = {
+					add_to_variable = { mageseeker_influence = -1 }
+				}
+			}
+		}
+		# If a character with mage_of_light hire to advisor or is country leader, the country is protected for demons,
+		# otherwise, remove the defense if haven't the idea noDemons
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = noDemons
+					}
+					any_character = {
+						OR = {
+							is_country_leader = yes
+							is_hired_as_advisor = yes
+						}
+						has_trait = mage_of_light
+					}
+				}
+				set_country_flag = noDemons
+			}
+			else_if = {
+				limit = {
+					has_country_flag = noDemons
+					all_character = {
+						OR = {
+							is_country_leader = no
+							AND = {
+								is_country_leader = yes
+								NOT = {
+									has_trait = mage_of_light
+								}
+							}
+						}
+					}
+					all_character = {
+						OR = {
+							is_hired_as_advisor = no
+							AND = {
+								is_hired_as_advisor = yes
+								NOT = {
+									has_trait = mage_of_light
+								}
+							}
+						}
+					}
+					NOT = {
+						has_idea = noDemons
+					}
+				}
+				clr_country_flag = noDemons
+			}
+		}
+		
+		# Remove rebelStates if it is a core of ROOT
+		effect = {
+			if = {
+				limit = {
+					any_controlled_state = {
+						is_core_of = ROOT
+						is_in_array = {
+							array = global.rebelStates
+							value = THIS
+						}
+					}
+				}
+				every_controlled_state = {
+					limit = {
+						is_core_of = ROOT
+						is_in_array = {
+							array = global.rebelStates
+							value = THIS
+						}
+					}
+					remove_from_array = {
+						array = global.rebelStates
+						value = THIS
+					}
+				}
+			}
+		}
+	}
+	
+	# Applies on ROOT
+	on_daily = {
+		# Clamp mageseeker_influence between 0 and 100
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						OR = {
+							check_variable = { mageseeker_influence < 0 }
+							check_variable = { mageseeker_influence > 100 }
+						}
+					}
+				}
+				ROOT = {
+					clamp_variable = {
+						var = mageseeker_influence
+						min = 0
+						max = 100
+					}
+				}
+			}
+		}
+		
+		# Update ICE_SEA_ICE_TIPPED_WAVES_STRAIT
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						controls_province = 5818
+					}
+				}
+				265 = {
+					if = {
+						limit = {
+							check_variable = {
+								var = global.month
+								value = 1
+								compare = equals
+							}
+						}
+						set_variable_to_random = {
+							var = temperature
+							min = -40.0
+							max = -20.0
+							integer = no
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = {
+								var = global.month
+								value = 2
+								compare = equals
+							}
+						}
+						set_variable_to_random = {
+							var = temperature
+							min = -40.0
+							max = -20.0
+							integer = no
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = {
+								var = global.month
+								value = 3
+								compare = equals
+							}
+						}
+						set_variable_to_random = {
+							var = temperature
+							min = -35.0
+							max = 15.0
+							integer = no
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = {
+								var = global.month
+								value = 4
+								compare = equals
+							}
+						}
+						set_variable_to_random = {
+							var = temperature
+							min = -20.0
+							max = -5.0
+							integer = no
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = {
+								var = global.month
+								value = 5
+								compare = equals
+							}
+						}
+						set_variable_to_random = {
+							var = temperature
+							min = -10.0
+							max = 0.0
+							integer = no
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = {
+								var = global.month
+								value = 6
+								compare = equals
+							}
+						}
+						set_variable_to_random = {
+							var = temperature
+							min = -5.0
+							max = 5.0
+							integer = no
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = {
+								var = global.month
+								value = 7
+								compare = equals
+							}
+						}
+						set_variable_to_random = {
+							var = temperature
+							min = -2.0
+							max = 5.0
+							integer = no
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = {
+								var = global.month
+								value = 8
+								compare = equals
+							}
+						}
+						set_variable_to_random = {
+							var = temperature
+							min = -5.0
+							max = 5.0
+							integer = no
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = {
+								var = global.month
+								value = 9
+								compare = equals
+							}
+						}
+						set_variable_to_random = {
+							var = temperature
+							min = -10.0
+							max = 0.0
+							integer = no
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = {
+								var = global.month
+								value = 10
+								compare = equals
+							}
+						}
+						set_variable_to_random = {
+							var = temperature
+							min = -20.0
+							max = -5.0
+							integer = no
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = {
+								var = global.month
+								value = 11
+								compare = equals
+							}
+						}
+						set_variable_to_random = {
+							var = temperature
+							min = -30.0
+							max = -10.0
+							integer = no
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = {
+								var = global.month
+								value = 12
+								compare = equals
+							}
+						}
+						set_variable_to_random = {
+							var = temperature
+							min = -40.0
+							max = -20.0
+							integer = no
+						}
+					}
+					else = {
+						set_variable_to_random = {
+							var = temperature
+							min = -40.0
+							max = 10.0
+							integer = no
+						}
+					}
+					set_temp_variable = {
+						temperature_265 = temperature
+					}
+				}
+				random_list = {
+					2 = {
+						modifier = {
+							set_temp_variable = {
+								chance_to_block = var:temperature_265
+							}
+							multiply_temp_variable = {
+								chance_to_block = -1
+							}
+							add = var:chance_to_block
+						}
+						set_global_flag = ICE_SEA_ICE_TIPPED_WAVES_STRAIT_BLOCKED
+					}
+					1 = {
+						modifier = {
+							set_temp_variable = {
+								chance_to_block = var:temperature_265
+							}
+							add = var:chance_to_block
+						}
+						clr_global_flag = ICE_SEA_ICE_TIPPED_WAVES_STRAIT_BLOCKED
+					}
+				}
+			}
+		}
+		
+		# Get ruling party (sub_ideology)
+		effect = {
+			set_up_ROOT_ruling_ideology = yes
+		}
+	}
+	
+	# End of peace conference
+	# ROOT : Winner, FROM : Loser
+	on_peaceconference_ended = {
+		# End of NOX/ION war
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_global_flag = NOX_ION_war_end
+					}
+					ROOT = {
+						tag = ION
+						all_core_state = {
+							is_owned_by = PREV
+						}
+					}
+					FROM = {
+						tag = NOX
+					}
+				}
+				set_global_flag = NOX_ION_war_end
+				every_country = {
+					limit = {
+						OR = {
+							tag = ROOT
+							is_subject_of = ROOT
+							is_in_faction_with = ROOT
+						}
+					}
+					scoped_play_song = "Krale-Ionia-Island_of_Enlightenment"
+				}
+			}
+		}
+	}
+}

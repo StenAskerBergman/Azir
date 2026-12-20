@@ -1,0 +1,98 @@
+# set_temp_variable = { change_to_MRE = 0 }
+DEM_MRE_civil_war_setup = {
+	hidden_effect = {
+		DEM = {
+			country_event = {
+				id = demacia.24
+				days = 10
+			}
+		}
+	}
+	
+	
+	for_each_scope_loop = {
+		array = global.rebelStates
+		tooltip = "States Joining The Mage Rebellion: "
+		transfer_state_to = MRE
+	}
+	
+	if = {
+		limit = {
+			check_variable = {
+				var = change_to_MRE
+				value = 1
+			}
+		}
+		MRE = {
+			change_tag_from = DEM
+		}
+	}
+	
+	DEM = {
+		hidden_effect = {
+			country_event = {
+				id = demacia.23
+				days = 2
+			}
+		}
+		
+		complete_national_focus = DEM_fordemacia
+		
+		set_rule = {
+			#desc = TAG_my_rule_description
+			can_not_declare_war = yes
+		}	
+		create_wargoal = {
+			type = civil_war
+			target = MRE
+		}
+		every_core_state = {
+			add_claim_by = MRE
+		}
+		
+		set_temp_variable = {
+			pp_mages = party_popularity@mages
+		}
+		
+		divide_temp_variable = {
+			pp_mages = 2
+		}
+		
+		transfer_units_fraction = {
+			target = MRE
+			size = var:pp_mages
+			navy_ratio = 0
+			air_ratio = 0
+			keep_unit_leaders_trigger = {
+				always = yes
+			}
+		}
+		
+		multiply_temp_variable = {
+			pp_mages = -1
+		}
+		
+		add_popularity = {
+			ideology = mages
+			popularity = var:pp_mages
+		}
+	}
+	
+	MRE = {
+		hidden_effect = {
+			country_event = {
+				id = demacia.23
+				days = 2
+			}
+		}
+		set_rule = {
+			#desc = TAG_my_rule_description
+			can_not_declare_war = yes
+		}	
+		every_core_state = {
+			add_claim_by = DEM
+		}
+		complete_national_focus = MRE_forallmages
+	}
+	news_event = { id = rnews.2 days = 5}
+}

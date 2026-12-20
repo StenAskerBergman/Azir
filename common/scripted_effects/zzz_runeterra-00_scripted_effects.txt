@@ -1,0 +1,719 @@
+#Should remove any and all fascist foreign influence, to be updated
+remove_fascist_spirits_effect = {
+	if = {
+		limit = { has_idea = fascist_influence }
+		remove_ideas = fascist_influence
+	}
+	if = {
+		limit = { has_idea = fascist_influence_weak }
+		remove_ideas = fascist_influence_weak
+	}
+	if = {
+		limit = { has_idea = american_influence_drift_fascism }
+		remove_ideas = american_influence_drift_fascism
+	}
+	if = {
+		limit = { has_idea = GER_align_hungary }
+		remove_ideas = GER_align_hungary
+	}
+	if = {
+		limit = { has_idea = GER_align_romania }
+		remove_ideas = GER_align_romania
+	}
+}
+
+#Should remove any and all absolutists foreign influence
+remove_absolutists_spirits_effect = {
+	if = {
+		limit = { has_idea = absolutists_influence }
+		remove_ideas = absolutists_influence
+	}
+	if = {
+		limit = { has_idea = absolutists_influence_weak }
+		remove_ideas = absolutists_influence_weak
+	}
+}
+
+#Should remove any and all desolation foreign influence
+remove_desolation_spirits_effect = {
+	if = {
+		limit = { has_idea = desolation_influence }
+		remove_ideas = desolation_influence
+	}
+	if = {
+		limit = { has_idea = desolation_influence_weak }
+		remove_ideas = desolation_influence_weak
+	}
+}
+
+#Should remove any and all democratic foreign influence
+remove_democratic_spirits_effect = {
+	if = {
+		limit = { has_idea = democratic_influence }
+		remove_ideas = democratic_influence
+	}
+	if = {
+		limit = { has_idea = democratic_influence_weak }
+		remove_ideas = democratic_influence_weak
+	}
+}
+
+#Should remove any and all royalist foreign influence
+remove_royalist_spirits_effect = {
+	if = {
+		limit = { has_idea = royalist_influence }
+		remove_ideas = royalist_influence
+	}
+	if = {
+		limit = { has_idea = royalist_influence_weak }
+		remove_ideas = royalist_influence_weak
+	}
+}
+
+#Should remove any and all chiefdom foreign influence
+remove_chiefdom_spirits_effect = {
+	if = {
+		limit = { has_idea = chiefdom_influence }
+		remove_ideas = chiefdom_influence
+	}
+	if = {
+		limit = { has_idea = chiefdom_influence_weak }
+		remove_ideas = chiefdom_influence_weak
+	}
+}
+
+#Should remove any and all communist foreign influence
+remove_communist_spirits_effect = {
+	if = {
+		limit = { has_idea = communist_pressure }
+		remove_ideas = communist_pressure
+	}
+	if = {
+		limit = { has_idea = american_influence_drift_communism }
+		remove_ideas = american_influence_drift_communism
+	}
+	if = {
+		limit = { has_idea = comintern_influence }
+		remove_ideas = comintern_influence
+	}
+	if = {
+		limit = { has_idea = pan_slavic_propaganda }
+		remove_ideas = pan_slavic_propaganda
+	}
+	if = {
+		limit = { has_idea = agitated_peasants }
+		remove_ideas = agitated_peasants
+	}
+	if = {
+		limit = { has_idea = armed_communist_militants }
+		remove_ideas = armed_communist_militants
+	}
+	if = {
+		limit = { has_idea = BALTIC_communist_propaganda }
+		remove_ideas = BALTIC_communist_propaganda
+	}
+	if = {
+		limit = { has_idea = BALTIC_communist_militancy }
+		remove_ideas = BALTIC_communist_militancy
+	}
+	
+	if = {
+		limit = { has_idea = SWE_foreign_communist_influence }
+		remove_ideas = SWE_foreign_communist_influence
+	}
+	
+	if = {
+		limit = { has_idea = communist_influence }
+		remove_ideas = communist_influence
+	}
+	if = {
+		limit = { has_idea = communist_influence_weak }
+		remove_ideas = communist_influence_weak
+	}
+}
+
+#Should remove any and all oligarchy foreign influence
+remove_oligarchy_spirits_effect = {
+	if = {
+		limit = { has_idea = oligarchy_influence }
+		remove_ideas = oligarchy_influence
+	}
+	if = {
+		limit = { has_idea = oligarchy_influence_weak }
+		remove_ideas = oligarchy_influence_weak
+	}
+}
+
+#Should remove any and all theocracy foreign influence
+remove_theocracy_spirits_effect = {
+	if = {
+		limit = { has_idea = theocracy_influence }
+		remove_ideas = theocracy_influence
+	}
+	if = {
+		limit = { has_idea = theocracy_influence_weak }
+		remove_ideas = theocracy_influence_weak
+	}
+}
+
+#Should remove any and all mages foreign influence
+remove_mages_spirits_effect = {
+	if = {
+		limit = { has_idea = mages_influence }
+		remove_ideas = mages_influence
+	}
+	if = {
+		limit = { has_idea = mages_influence_weak }
+		remove_ideas = mages_influence_weak
+	}
+}
+
+#Should remove any and all neutrality foreign influence
+remove_neutrality_spirits_effect = {
+	if = {
+		limit = { has_idea = neutrality_influence }
+		remove_ideas = neutrality_influence
+	}
+	if = {
+		limit = { has_idea = neutrality_influence_weak }
+		remove_ideas = neutrality_influence_weak
+	}
+}
+
+set_up_ROOT_ruling_ideology = {
+	THIS = {
+		# random_character = {
+		# 	limit = {
+		# 		is_country_leader = yes
+		# 	}
+		# 	set_temp_variable = {
+		# 		ROOT_sub_ideology = ideology
+		# 	}
+		# }
+		# fascism
+		if = {
+			limit = {
+				has_government = fascism
+			}
+			if = {
+				limit = {
+					has_country_leader_ideology = nazism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:nazism
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = gen_nazism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:gen_nazism
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = fascism_ideology
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:gen_nazism
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = falangism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:falangism
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = rexism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:rexism
+				}
+			}
+		}
+		# absolutists
+		else_if = {
+			limit = {
+				has_government = absolutists
+			}
+			if = {
+				limit = {
+					has_country_leader_ideology = mordekaisersRealm
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:mordekaisersRealm
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = shurimanEmperor
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:shurimanEmperor
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = icathianVassel
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:icathianVassel
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = rakkor
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:rakkor
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = absolutists_ideology
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:absolutists_ideology
+				}
+			}
+		}
+		# desolation
+		else_if = {
+			limit = {
+				has_government = desolation
+			}
+			if = {
+				limit = {
+					has_country_leader_ideology = oblivion
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:oblivion
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = undeadWastes
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:undeadWastes
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = brackern
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:brackern
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = raiders
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:raiders
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = ruination
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:ruination
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = celestials
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:celestials
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = cosmic_dragon
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:cosmic_dragon
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = desolation_ideology
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:desolation_ideology
+				}
+			}
+		}
+		# communism
+		else_if = {
+			limit = {
+				has_government = communism
+			}
+			if = {
+				limit = {
+					has_country_leader_ideology = marxism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:marxism
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = leninism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:leninism
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = stalinism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:stalinism
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = anti_revisionism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:anti_revisionism
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = anarchist_communism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:anarchist_communism
+				}
+			}
+		}
+		# oligarchy
+		else_if = {
+			limit = {
+				has_government = oligarchy
+			}
+			if = {
+				limit = {
+					has_country_leader_ideology = noxianTrifarix
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:noxianTrifarix
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = gangSyndicate
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:gangSyndicate
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = piltovanCouncil
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:piltovanCouncil
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = chemBarons
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:chemBarons
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = ascendedCouncil
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:ascendedCouncil
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = lunari
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:lunari
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = oligarchy_ideology
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:oligarchy_ideology
+				}
+			}
+		}
+		# theocracy
+		else_if = {
+			limit = {
+				has_government = theocracy
+			}
+			if = {
+				limit = {
+					has_country_leader_ideology = solari
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:solari
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = cultOfVoli
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:cultOfVoli
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = frostguardCult
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:frostguardCult
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = theocracy_ideology
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:theocracy_ideology
+				}
+			}
+		}
+		# mages
+		else_if = {
+			limit = {
+				has_government = mages
+			}
+			if = {
+				limit = {
+					has_country_leader_ideology = illuminators
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:illuminators
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = unshackled
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:unshackled
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = axiomata
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:axiomata
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = kohari
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:kohari
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = spiritualGuidance
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:spiritualGuidance
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = arcanum
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:arcanum
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = mages_ideology
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:mages_ideology
+				}
+			}
+		}
+		# democratic
+		else_if = {
+			limit = {
+				has_government = democratic
+			}
+			if = {
+				limit = {
+					has_country_leader_ideology = conservatism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:conservatism
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = liberalism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:liberalism
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = socialism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:socialism
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = populism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:populism
+				}
+			}
+		}
+		# royalist
+		else_if = {
+			limit = {
+				has_government = royalist
+			}
+			if = {
+				limit = {
+					has_country_leader_ideology = sympathizers
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:sympathizers
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = elders
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:elders
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = royalty
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:royalty
+				}
+			}
+		}
+		# chiefdom
+		else_if = {
+			limit = {
+				has_government = chiefdom
+			}
+			if = {
+				limit = {
+					has_country_leader_ideology = avarosa
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:avarosa
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = wintersclaw
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:wintersclaw
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = hunters
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:hunters
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = tribes
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:tribes
+				}
+			}
+		}
+		# neutrality
+		else_if = {
+			limit = {
+				has_government = neutrality
+			}
+			if = {
+				limit = {
+					has_country_leader_ideology = despotism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:despotism
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = oligarchism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:oligarchism
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = anarchism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:anarchism
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = moderatism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:moderatism
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader_ideology = centrism
+				}
+				set_temp_variable = {
+					ROOT_sub_ideology = token:centrism
+				}
+			}
+		}
+		set_variable = {
+			ruling_party = var:ROOT_sub_ideology
+		}
+	}
+}
