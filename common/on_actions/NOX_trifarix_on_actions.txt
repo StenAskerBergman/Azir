@@ -59,11 +59,12 @@ on_actions = {
 		effect = {
 			FROM = {
 				if = {
-					limit = { tag = NOX NOX_trifarix_mechanic_active = yes NOT = { has_country_flag = NOX_trifarix_diplomacy_cooldown } }
+					limit = { tag = NOX NOX_trifarix_mechanic_active = yes NOT = { has_country_flag = NOX_trifarix_diplomacy_cooldown } NOT = { ROOT = { tag = NIO has_country_flag = NIO_990_subject_transaction } } }
 					set_country_flag = { flag = NOX_trifarix_diplomacy_cooldown days = 90 }
 					NOX_trifarix_gain_vision_5 = yes
 				}
 			}
+			if = { limit = { tag = NIO has_country_flag = NIO_990_subject_transaction FROM = { tag = NOX } } clr_country_flag = NIO_990_subject_transaction }
 		}
 	}
 
