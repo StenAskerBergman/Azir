@@ -1,0 +1,22 @@
+# Noxus limited warrants · engine evidence and blocked implementation
+
+19 December 2026 · Static source inspection. This is not a native gameplay result. The selected [campaign design](<990 Noxus - The Empty Throne.md>) requires an actual grievance, failed conference, appropriate government authorization, a free reserve, one named NOX core or claim held by the target, a single 30-day limited warrant, and cancellation of an unexercised warrant when its conditions cease. Ionia's existing crossing is a separate shared chain. It forbids a blanket annexation fallback.
+
+## What is established
+
+- The local [Piltover decisions](../common/decisions/TC_piltover.txt) contain examples of `create_wargoal = { type = take_state_focus target = BLG generator = { 11 } }` for a named state. This is a source example, not a successful native test of Noxus's eligible states or peace settlement.
+- The installed game's `common/wargoals/00_invasion.txt` defines `take_state_focus`, but its `take_states_limit = 5`. It does not show that naming one generator state prevents other peace-conference demands or establishes the proposed single-state outcome. A custom type with `take_states_limit = 1` is an untested alternative, not proof of such enforcement.
+- The installed `documentation/effects_documentation.md` describes `remove_wargoal` using a goal type and target country, without a state or issuance identifier. Removing an existing shared `take_state_focus` goal could therefore affect another independently issued goal of that type against the same country. Uniquely identifying one warrant is not established by this documentation.
+- The project has state-targeted decision examples such as [Renekton's decisions](../common/decisions/azir_renekton_madness.txt), but neither that source nor the war-goal example establishes the complete state-to-target scope, revalidation, expiry and cancellation contract for this feature.
+- The newly introduced DEM/WIN/BLG/SHU conference scripts record accepted restraint, refusal and timeout. They do **not** establish any of the four target-specific grievances, an actual governing authorization, a free reserve or the eligible target-owned state. A text scan of local state files found no uncommented NOX core/claim initially owned by these four targets; this is not proof of effective layered ownership or future claims.
+- The existing [Ionian crossing](../common/decisions/ION_frontier_settlement.txt) is independently owned and currently contains its own authorization and goal. Do not silently replace it or assume its outcome satisfies the separate one-warrant rule.
+
+## Discriminating proof before implementation
+
+1. Establish an effective layered-state example where the target actually owns a NOX core or preexisting claim; confirm state, target and claimant scopes at selection and again immediately before issue. Do not manufacture a claim to satisfy the gate.
+2. Record a specific grievance and failed conference; require the applicable real government signature and explicitly reserved available force. Confirm competing offers, a changed target, expired restraint and an existing other-route warrant cannot bypass the one-outstanding-warrant rule.
+3. On a coordinated fresh test, issue one candidate state-targeted 30-day goal. Check target, named state, expiry, declaration and the peace conference with another eligible state present. Determine whether the type actually limits all relevant territorial demands to the named state; test existing wars and other belligerents separately.
+4. With two distinguishable goals against the same target, test whether cancellation can remove only this warrant after alliance, settlement, target loss or capital occupation, without touching unrelated goals or a declared war. A custom unique type is only a candidate until it has this proof and the goal's presentation and localization are checked.
+5. Test refusal, timeout, participant disappearance, state transfer, simultaneous multiplayer decisions and save/reload; do not infer native outcomes from structural checks.
+
+Until these gaps are resolved, the current interim offers a one-time domestic commercial closure after failed DEM/WIN/BLG/SHU talks. It grants no foreign concession or war goal. The five newly introduced blanket claim decisions are absent. This is an incomplete implementation of the selected limited-warrant route, not a claim that the route is finished. Native playtests are paused by the author until return.
