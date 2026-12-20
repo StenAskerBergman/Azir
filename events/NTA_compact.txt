@@ -1,0 +1,83 @@
+add_namespace = nta_compact
+
+country_event = {
+ id = nta_compact.1
+ title = nta_compact.1.t
+ desc = nta_compact.1.d
+ is_triggered_only = yes
+ timeout_days = 31
+ option = {
+  name = nta_compact.1.b
+  ai_chance = { base = 1 }
+  if = {
+   limit = { NTA = { exists = yes has_country_flag = NTA_compact_pending } }
+   NTA = {
+    clr_country_flag = NTA_compact_pending
+    if = {
+     limit = { NTA_compact_eligible = yes }
+     set_country_flag = NTA_compact_refused
+    }
+    else = { set_country_flag = NTA_compact_invalidated }
+    country_event = { id = nta_compact.3 }
+   }
+  }
+ }
+ option = {
+  name = nta_compact.1.a
+  ai_chance = { base = 1 }
+  trigger = { NTA_compact_eligible = yes NTA = { has_country_flag = NTA_compact_pending } }
+  if = {
+   limit = { NTA = { exists = yes has_country_flag = NTA_compact_pending } }
+   NTA = {
+    clr_country_flag = NTA_compact_pending
+    if = {
+     limit = { NTA_compact_eligible = yes }
+     if = {
+      limit = { RSW = { NOT = { has_military_access_to = NTA } } }
+      give_military_access = RSW
+     }
+     RSW = {
+      if = {
+       limit = { NTA = { NOT = { has_military_access_to = RSW } } }
+       give_military_access = NTA
+      }
+     }
+     set_country_flag = NTA_compact_accepted
+    }
+    else = { set_country_flag = NTA_compact_invalidated }
+    country_event = { id = nta_compact.3 }
+   }
+  }
+ }
+}
+
+country_event = {
+ id = nta_compact.2
+ is_triggered_only = yes
+ hidden = yes
+ immediate = {
+  if = {
+   limit = { has_country_flag = NTA_compact_pending }
+   clr_country_flag = NTA_compact_pending
+   if = {
+    limit = { NTA_compact_eligible = yes }
+    set_country_flag = NTA_compact_expired
+   }
+   else = { set_country_flag = NTA_compact_invalidated }
+   country_event = { id = nta_compact.3 }
+  }
+ }
+}
+
+country_event = {
+ id = nta_compact.3
+ title = nta_compact.3.t
+ desc = { text = nta_road.3.compact_unavailable trigger = { has_country_flag = NTA_compact_unavailable } }
+ desc = { text = nta_road.3.compact_refused trigger = { has_country_flag = NTA_compact_refused } }
+ desc = { text = nta_road.3.compact_expired trigger = { has_country_flag = NTA_compact_expired } }
+ desc = { text = nta_road.3.compact_invalidated trigger = { has_country_flag = NTA_compact_invalidated } }
+ desc = { text = nta_road.3.compact_current trigger = { NTA_compact_current = yes } }
+ desc = { text = nta_road.3.compact_lost trigger = { has_country_flag = NTA_compact_accepted NTA_compact_current = no } }
+ is_triggered_only = yes
+ option = { name = nta_compact.3.a }
+}

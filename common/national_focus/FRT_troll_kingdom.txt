@@ -1,0 +1,408 @@
+focus_tree = {
+ id = frt_focus
+ country = { factor = 0 modifier = { add = 20 tag = FRT original_tag = FRT } }
+ default = no
+ shared_focus = FRELJORD_destiny_of_freljord
+ reset_on_civilwar = no
+ continuous_focus_position = { x = 0 y = 1200 }
+ shared_focus = industrial_effort
+ shared_focus = army_effort
+ shared_focus = aviation_effort
+ shared_focus = naval_effort
+ shared_focus = political_effort
+ focus = {
+  id = FRT_old_kings
+  icon = GFX_goal_FRT_old_kings
+  x = 100
+  y = 0
+  cost = 0.714286
+  ai_will_do = { factor = 1 }
+  completion_reward = { add_political_power = 5 }
+ }
+ focus = {
+  id = FRT_exiled_troll
+  icon = GFX_goal_FRT_exiled_troll
+  x = 100
+  y = 1
+  cost = 0.714286
+  prerequisite = { focus = FRT_old_kings }
+  ai_will_do = { factor = 1 }
+  completion_reward = { army_experience = 5 }
+ }
+ focus = {
+  id = FRT_ice_witch
+  icon = GFX_goal_FRT_ice_witch
+  x = 100
+  y = 2
+  cost = 0.714286
+  prerequisite = { focus = FRT_exiled_troll }
+  ai_will_do = { factor = 1 }
+  completion_reward = { add_political_power = 5 }
+ }
+ focus = {
+  id = FRT_boneshiver
+  icon = GFX_goal_FRT_boneshiver
+  x = 100
+  y = 3
+  cost = 0.714286
+  prerequisite = { focus = FRT_ice_witch }
+  ai_will_do = { factor = 1 }
+  completion_reward = { add_war_support = 0.02 }
+ }
+ focus = {
+  id = FRT_king_among_trolls
+  icon = GFX_goal_FRT_king_among_trolls
+  x = 100
+  y = 4
+  cost = 5
+  prerequisite = { focus = FRT_boneshiver }
+  ai_will_do = { factor = 1 }
+  completion_reward = { add_political_power = 25 country_event = { id = frt_story.15 } }
+ }
+ focus = {
+  id = FRT_challenge_chiefs
+  icon = GFX_goal_FRT_challenge_chiefs
+  x = 100
+  y = 5
+  cost = 5
+  prerequisite = { focus = FRT_king_among_trolls }
+  ai_will_do = { factor = 1 }
+  completion_reward = { country_event = { id = frt_story.1 } }
+ }
+ focus = {
+  id = FRT_rumors_yettu
+  icon = GFX_goal_FRT_rumors_yettu
+  x = 100
+  y = 6
+  cost = 5
+  prerequisite = { focus = FRT_challenge_chiefs }
+  ai_will_do = { factor = 1 }
+  completion_reward = { custom_effect_tooltip = FRT_rumors_yettu_unlock_tt }
+ }
+ focus = {
+  id = FRT_north_path
+  icon = GFX_goal_FRT_north_path
+  x = 100
+  y = 7
+  cost = 5
+  prerequisite = { focus = FRT_rumors_yettu }
+  ai_will_do = { factor = 1 }
+  completion_reward = { country_event = { id = frt_story.2 } }
+ }
+ focus = {
+  id = FRT_feast
+  icon = GFX_goal_FRT_feast
+  x = 100
+  y = 8
+  cost = 5
+  prerequisite = { focus = FRT_north_path }
+  ai_will_do = { factor = 1 }
+  completion_reward = { country_event = { id = frt_story.3 } }
+ }
+ focus = {
+  id = FRT_settle_north
+  icon = GFX_goal_FRT_settle_north
+  x = 100
+  y = 9
+  cost = 5
+  prerequisite = { focus = FRT_feast }
+  ai_will_do = { factor = 1 }
+  available = { OR = { has_country_flag = FRT_north_trick has_country_flag = FRT_north_force has_country_flag = FRT_north_pact has_country_flag = FRT_north_rivalry } }
+  completion_reward = { if = { limit = { has_country_flag = FRT_north_trick } add_manpower = 200 } else_if = { limit = { has_country_flag = FRT_north_force } add_manpower = 300 } else_if = { limit = { has_country_flag = FRT_north_pact } add_manpower = 400 } else_if = { limit = { has_country_flag = FRT_north_rivalry } add_manpower = 100 } }
+ }
+ focus = {
+  id = FRT_witch_king
+  icon = GFX_goal_FRT_witch_king
+  x = 94
+  y = 11
+  cost = 5
+  prerequisite = { focus = FRT_settle_north }
+  mutually_exclusive = { focus = FRT_bow_no_one focus = FRT_worth_ruling }
+  ai_will_do = { factor = 1 modifier = { factor = 10 is_historical_focus_on = yes } }
+  completion_reward = { set_country_flag = FRT_policy_selected }
+ }
+ focus = {
+  id = FRT_terms_with_witch
+  icon = GFX_goal_FRT_terms_with_witch
+  x = 94
+  y = 12
+  cost = 5
+  prerequisite = { focus = FRT_witch_king }
+  ai_will_do = { factor = 1 }
+  completion_reward = { custom_effect_tooltip = FRT_terms_with_witch_unlock_tt }
+ }
+ focus = {
+  id = FRT_pay_the_price
+  icon = GFX_goal_FRT_pay_the_price
+  x = 94
+  y = 13
+  cost = 5
+  prerequisite = { focus = FRT_terms_with_witch }
+  ai_will_do = { factor = 1 }
+  completion_reward = { country_event = { id = frt_story.18 } }
+ }
+ focus = {
+  id = FRT_allied_kingdom
+  icon = GFX_goal_FRT_allied_kingdom
+  x = 94
+  y = 14
+  cost = 5
+  prerequisite = { focus = FRT_pay_the_price }
+  ai_will_do = { factor = 1 }
+  completion_reward = { FRT_endpoint_consequences = yes }
+ }
+ focus = {
+  id = FRT_bow_no_one
+  icon = GFX_goal_FRT_bow_no_one
+  x = 100
+  y = 11
+  cost = 5
+  prerequisite = { focus = FRT_settle_north }
+  mutually_exclusive = { focus = FRT_witch_king focus = FRT_worth_ruling }
+  ai_will_do = { factor = 1 }
+  completion_reward = { set_country_flag = FRT_policy_selected }
+ }
+ focus = {
+  id = FRT_fend_for_ourselves
+  icon = GFX_goal_FRT_fend_for_ourselves
+  x = 100
+  y = 12
+  cost = 5
+  prerequisite = { focus = FRT_bow_no_one }
+  ai_will_do = { factor = 1 }
+  completion_reward = { country_event = { id = frt_story.8 } }
+ }
+ focus = {
+  id = FRT_test_the_oath
+  icon = GFX_goal_FRT_test_the_oath
+  x = 100
+  y = 13
+  cost = 5
+  prerequisite = { focus = FRT_fend_for_ourselves }
+  ai_will_do = { factor = 1 }
+  completion_reward = { custom_effect_tooltip = FRT_test_the_oath_unlock_tt }
+ }
+ focus = {
+  id = FRT_sovereign_kingdom
+  icon = GFX_goal_FRT_sovereign_kingdom
+  x = 100
+  y = 14
+  cost = 5
+  prerequisite = { focus = FRT_test_the_oath }
+  ai_will_do = { factor = 1 }
+  completion_reward = { FRT_endpoint_consequences = yes }
+ }
+ focus = {
+  id = FRT_worth_ruling
+  icon = GFX_goal_FRT_worth_ruling
+  x = 106
+  y = 11
+  cost = 5
+  prerequisite = { focus = FRT_settle_north }
+  mutually_exclusive = { focus = FRT_witch_king focus = FRT_bow_no_one }
+  ai_will_do = { factor = 1 }
+  completion_reward = { set_country_flag = FRT_policy_selected }
+ }
+ focus = {
+  id = FRT_chieftains_bargain
+  icon = GFX_goal_FRT_chieftains_bargain
+  x = 106
+  y = 12
+  cost = 5
+  prerequisite = { focus = FRT_worth_ruling }
+  ai_will_do = { factor = 1 }
+  completion_reward = { country_event = { id = frt_story.9 } }
+ }
+ focus = {
+  id = FRT_common_hunt
+  icon = GFX_goal_FRT_common_hunt
+  x = 106
+  y = 13
+  cost = 5
+  prerequisite = { focus = FRT_chieftains_bargain }
+  ai_will_do = { factor = 1 }
+  available = { OR = { has_country_flag = FRT_bargain_kept has_country_flag = FRT_chiefs_bargain_pending } }
+  completion_reward = { if = { limit = { has_country_flag = FRT_bargain_kept } add_manpower = 200 } }
+ }
+ focus = {
+  id = FRT_kingdom_that_lasts
+  icon = GFX_goal_FRT_kingdom_that_lasts
+  x = 106
+  y = 14
+  cost = 5
+  prerequisite = { focus = FRT_common_hunt }
+  ai_will_do = { factor = 1 }
+  completion_reward = { add_political_power = 25 FRT_endpoint_consequences = yes }
+ }
+ focus = {
+  id = FRT_old_tales
+  icon = GFX_goal_FRT_old_tales
+  x = 88
+  y = 5
+  cost = 5
+  prerequisite = { focus = FRT_king_among_trolls }
+  ai_will_do = { factor = 1 }
+  completion_reward = { country_event = { id = frt_story.16 } }
+ }
+ focus = {
+  id = FRT_legend_club
+  icon = GFX_goal_FRT_legend_club
+  x = 88
+  y = 6
+  cost = 5
+  prerequisite = { focus = FRT_old_tales }
+  ai_will_do = { factor = 1 }
+  completion_reward = { country_event = { id = frt_story.7 } }
+ }
+ focus = {
+  id = FRT_hunt
+  icon = GFX_goal_FRT_hunt
+  x = 90
+  y = 7
+  cost = 5
+  prerequisite = { focus = FRT_challenge_chiefs }
+  ai_will_do = { factor = 1 }
+  completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 100 producer = ROOT } }
+ }
+ focus = {
+  id = FRT_preserve_food
+  icon = GFX_goal_FRT_preserve_food
+  x = 90
+  y = 8
+  cost = 5
+  prerequisite = { focus = FRT_hunt }
+  ai_will_do = { factor = 1 }
+  completion_reward = { country_event = { id = frt_story.14 } }
+ }
+ focus = {
+  id = FRT_winter_reserves
+  icon = GFX_goal_FRT_winter_reserves
+  x = 90
+  y = 9
+  cost = 5
+  prerequisite = { focus = FRT_preserve_food }
+  ai_will_do = { factor = 1 }
+  completion_reward = { if = { limit = { has_country_flag = FRT_stores_prepared } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 100 producer = ROOT } } else = { army_experience = 5 } }
+ }
+ focus = {
+  id = FRT_loot
+  icon = GFX_goal_FRT_loot
+  x = 86
+  y = 8
+  cost = 5
+  prerequisite = { focus = FRT_hunt }
+  ai_will_do = { factor = 1 }
+  completion_reward = { country_event = { id = frt_story.6 } }
+ }
+ focus = {
+  id = FRT_fortresses
+  icon = GFX_goal_FRT_fortresses
+  x = 86
+  y = 9
+  cost = 5
+  prerequisite = { focus = FRT_loot }
+  ai_will_do = { factor = 1 }
+  completion_reward = { if = { limit = { controls_province = 5457 261 = { is_owned_by = ROOT is_controlled_by = ROOT } } 261 = { add_building_construction = { type = bunker level = 1 province = 5457 instant_build = yes } } } else = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 50 producer = ROOT } } }
+ }
+ focus = {
+  id = FRT_warbands
+  icon = GFX_goal_FRT_warbands
+  x = 110
+  y = 7
+  cost = 5
+  prerequisite = { focus = FRT_challenge_chiefs }
+  ai_will_do = { factor = 1 }
+  completion_reward = { army_experience = 10 }
+ }
+ focus = {
+  id = FRT_train_warband
+  icon = GFX_goal_FRT_train_warband
+  x = 110
+  y = 8
+  cost = 5
+  prerequisite = { focus = FRT_warbands }
+  ai_will_do = { factor = 1 }
+  completion_reward = { country_event = { id = frt_story.11 } }
+ }
+ focus = {
+  id = FRT_break_gates
+  icon = GFX_goal_FRT_break_gates
+  x = 110
+  y = 9
+  cost = 5
+  prerequisite = { focus = FRT_train_warband }
+  ai_will_do = { factor = 1 }
+  completion_reward = { add_tech_bonus = { name = FRT_break_gates_bonus bonus = 1 uses = 1 category = land_doctrine } }
+ }
+ focus = {
+  id = FRT_human_question
+  icon = GFX_goal_FRT_human_question
+  x = 113
+  y = 11
+  cost = 5
+  prerequisite = { focus = FRT_settle_north }
+  ai_will_do = { factor = 1 }
+  completion_reward = { country_event = { id = frt_story.10 } }
+ }
+ focus = {
+  id = FRT_borders_and_bargains
+  icon = GFX_goal_FRT_borders_and_bargains
+  x = 113
+  y = 12
+  cost = 5
+  prerequisite = { focus = FRT_human_question }
+  ai_will_do = { factor = 1 }
+  completion_reward = { add_political_power = 25 }
+ }
+ focus = {
+  id = FRT_eastern_intruders
+  icon = GFX_goal_FRT_eastern_intruders
+  x = 117
+  y = 11
+  cost = 5
+  prerequisite = { focus = FRT_settle_north }
+  ai_will_do = { factor = 1 }
+  completion_reward = { army_experience = 5 }
+ }
+ focus = {
+  id = FRT_watch_passes
+  icon = GFX_goal_FRT_watch_passes
+  x = 117
+  y = 12
+  cost = 5
+  prerequisite = { focus = FRT_eastern_intruders }
+  ai_will_do = { factor = 1 }
+  completion_reward = { country_event = { id = frt_story.12 } }
+ }
+ focus = {
+  id = FRT_territorial_ambition
+  icon = GFX_goal_FRT_territorial_ambition
+  x = 121
+  y = 11
+  cost = 5
+  prerequisite = { focus = FRT_settle_north }
+  ai_will_do = { factor = 1 }
+  completion_reward = { country_event = { id = frt_story.17 } }
+ }
+ focus = {
+  id = FRT_hold_what_we_take
+  icon = GFX_goal_FRT_hold_what_we_take
+  x = 121
+  y = 12
+  cost = 5
+  prerequisite = { focus = FRT_territorial_ambition }
+  ai_will_do = { factor = 1 }
+  available = { has_country_flag = FRT_expansion_ambition }
+  completion_reward = { custom_effect_tooltip = FRT_hold_what_we_take_unlock_tt }
+ }
+ focus = {
+  id = FRT_kings_legacy
+  icon = GFX_goal_FRT_kings_legacy
+  x = 100
+  y = 16
+  cost = 5
+  prerequisite = { focus = FRT_allied_kingdom focus = FRT_sovereign_kingdom focus = FRT_kingdom_that_lasts }
+  ai_will_do = { factor = 1 }
+  completion_reward = { set_country_flag = FRT_legacy_available }
+ }
+}

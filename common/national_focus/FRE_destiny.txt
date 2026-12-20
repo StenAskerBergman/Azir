@@ -1,0 +1,38 @@
+# Shared by the six dedicated campaigns. The Union decision retains its territorial checks.
+shared_focus = {
+    id = FRELJORD_destiny_of_freljord
+    icon = GFX_goal_generic_major_alliance
+    x = 0
+    y = 0
+    offset = { x = 9 y = 14 trigger = { has_focus_tree = AVA_freljord_focus } }
+    offset = { x = 25 y = 12 trigger = { has_focus_tree = WIN_freljord_focus } }
+    offset = { x = 14 y = 21 trigger = { has_focus_tree = FRO_freljord_focus } }
+    offset = { x = 18 y = 13 trigger = { has_focus_tree = URS_freljord_focus } }
+    offset = { x = 100 y = 17 trigger = { has_focus_tree = frt_focus } }
+    offset = { x = 80 y = 10 trigger = { has_focus_tree = NTA_focus } }
+    cost = 10
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 1 }
+    available = {
+        FRE_destiny_path_complete = yes
+        is_subject = no
+        OR = { is_faction_leader = yes is_in_faction = no }
+        has_army_manpower = { size > 100000 }
+        has_civil_war = no
+    }
+    bypass = {
+        FRE_destiny_path_complete = yes
+        any_other_country = {
+            is_faction_leader = yes
+            is_subject = no
+            is_freljord_country = yes
+            is_in_faction_with = ROOT
+            has_completed_focus = FRELJORD_destiny_of_freljord
+        }
+    }
+    completion_reward = {
+        add_stability = 0.05
+        add_political_power = 50
+        custom_effect_tooltip = FRE_destiny_union_tt
+    }
+}

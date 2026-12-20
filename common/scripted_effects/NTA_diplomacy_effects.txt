@@ -1,0 +1,21 @@
+# Called in NTA scope immediately before a regional annexation.
+NTA_prepare_for_regional_annexation = {
+ if = {
+  limit = { tag = NTA }
+  clr_country_flag = NTA_passage_request_open
+  clr_country_flag = NTA_shelter_request_open
+  clr_country_flag = NTA_passage_pending
+  if = {
+   limit = { has_country_flag = NTA_compact_pending }
+   clr_country_flag = NTA_compact_pending
+   set_country_flag = NTA_compact_invalidated
+  }
+  clr_country_flag = NTA_shelter_waiting
+  clr_country_flag = NTA_shelter_offered
+  if = {
+   limit = { has_country_flag = NTA_escort_pending }
+   clr_country_flag = NTA_escort_pending
+   remove_mission = NTA_escort_deadline
+  }
+ }
+}

@@ -1,0 +1,750 @@
+add_namespace = frt_story
+
+country_event = {
+	id = frt_story.1
+	title = frt_story.1.t
+	desc = frt_story.1.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+	}
+
+	option = {
+		name = frt_story.1.talk
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = frt_story.1.bargain
+		trigger = {
+			has_equipment = { infantry_equipment > 24 }
+		}
+		ai_chance = { factor = 3 }
+		if = {
+			limit = { has_equipment = { infantry_equipment > 24 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -25 }
+			custom_effect_tooltip = frt_story.chief_bargain_tt
+			hidden_effect = { set_country_flag = FRT_chiefs_bargained }
+		}
+	}
+
+	option = {
+		name = frt_story.1.force
+		trigger = {
+			has_manpower > 99
+		}
+		ai_chance = { factor = 2 }
+		if = {
+			limit = { has_manpower > 99 }
+			add_manpower = -100
+			custom_effect_tooltip = frt_story.chief_force_tt
+			hidden_effect = { set_country_flag = FRT_chiefs_forced }
+		}
+	}
+}
+
+country_event = {
+	id = frt_story.2
+	title = frt_story.2.t
+	desc = frt_story.2.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+	}
+
+	option = {
+		name = frt_story.2.fear
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = frt_story.2.promise
+		trigger = {
+			has_equipment = { infantry_equipment > 24 }
+		}
+		ai_chance = { factor = 3 }
+		if = {
+			limit = { has_equipment = { infantry_equipment > 24 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -25 }
+			custom_effect_tooltip = frt_story.promise_tt
+			hidden_effect = { set_country_flag = FRT_sligu_promised }
+		}
+	}
+}
+
+country_event = {
+	id = frt_story.3
+	title = frt_story.3.t
+	desc = frt_story.3.d
+	is_triggered_only = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+		NOT = { OR = { has_country_flag = FRT_north_trick has_country_flag = FRT_north_force has_country_flag = FRT_north_pact has_country_flag = FRT_north_rivalry } }
+	}
+
+	option = {
+		name = frt_story.3.trick
+		ai_chance = { factor = 6 }
+		custom_effect_tooltip = frt_story.north_trick_tt
+		if = {
+			limit = { NOT = { OR = { has_country_flag = FRT_north_trick has_country_flag = FRT_north_force has_country_flag = FRT_north_pact has_country_flag = FRT_north_rivalry } } }
+			hidden_effect = { set_country_flag = FRT_north_trick set_country_flag = FRT_sligu_alive }
+		}
+	}
+
+	option = {
+		name = frt_story.3.force_prepared
+		trigger = {
+			has_country_flag = FRT_chiefs_forced
+			has_manpower > 49
+		}
+		ai_chance = { factor = 2 modifier = { factor = 0 is_historical_focus_on = yes } }
+		custom_effect_tooltip = frt_story.north_force_tt
+		if = {
+			limit = { NOT = { OR = { has_country_flag = FRT_north_trick has_country_flag = FRT_north_force has_country_flag = FRT_north_pact has_country_flag = FRT_north_rivalry } } }
+			if = {
+				limit = { has_country_flag = FRT_chiefs_forced has_manpower > 49 }
+				add_manpower = -50
+				hidden_effect = { set_country_flag = FRT_north_force }
+			}
+			else = { hidden_effect = { country_event = { id = frt_story.3 hours = 1 } } }
+		}
+	}
+
+	option = {
+		name = frt_story.3.force
+		trigger = {
+			NOT = { has_country_flag = FRT_chiefs_forced }
+			has_manpower > 99
+		}
+		ai_chance = { factor = 2 modifier = { factor = 0 is_historical_focus_on = yes } }
+		custom_effect_tooltip = frt_story.north_force_tt
+		if = {
+			limit = { NOT = { OR = { has_country_flag = FRT_north_trick has_country_flag = FRT_north_force has_country_flag = FRT_north_pact has_country_flag = FRT_north_rivalry } } }
+			if = {
+				limit = { NOT = { has_country_flag = FRT_chiefs_forced } has_manpower > 99 }
+				add_manpower = -100
+				hidden_effect = { set_country_flag = FRT_north_force }
+			}
+			else = { hidden_effect = { country_event = { id = frt_story.3 hours = 1 } } }
+		}
+	}
+
+	option = {
+		name = frt_story.3.pact_reduced
+		trigger = {
+			OR = { has_country_flag = FRT_chiefs_bargained has_country_flag = FRT_sligu_promised }
+			has_equipment = { infantry_equipment > 24 }
+		}
+		ai_chance = { factor = 2 modifier = { factor = 0 is_historical_focus_on = yes } }
+		custom_effect_tooltip = frt_story.north_pact_tt
+		if = {
+			limit = { NOT = { OR = { has_country_flag = FRT_north_trick has_country_flag = FRT_north_force has_country_flag = FRT_north_pact has_country_flag = FRT_north_rivalry } } }
+			if = {
+				limit = { OR = { has_country_flag = FRT_chiefs_bargained has_country_flag = FRT_sligu_promised } has_equipment = { infantry_equipment > 24 } }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = -25 }
+				hidden_effect = { set_country_flag = FRT_north_pact set_country_flag = FRT_yettu_pact activate_mission = FRT_northern_share_deadline }
+			}
+			else = { hidden_effect = { country_event = { id = frt_story.3 hours = 1 } } }
+		}
+	}
+
+	option = {
+		name = frt_story.3.pact
+		trigger = {
+			NOT = { OR = { has_country_flag = FRT_chiefs_bargained has_country_flag = FRT_sligu_promised } }
+			has_equipment = { infantry_equipment > 49 }
+		}
+		ai_chance = { factor = 2 modifier = { factor = 0 is_historical_focus_on = yes } }
+		custom_effect_tooltip = frt_story.north_pact_tt
+		if = {
+			limit = { NOT = { OR = { has_country_flag = FRT_north_trick has_country_flag = FRT_north_force has_country_flag = FRT_north_pact has_country_flag = FRT_north_rivalry } } }
+			if = {
+				limit = { NOT = { OR = { has_country_flag = FRT_chiefs_bargained has_country_flag = FRT_sligu_promised } } has_equipment = { infantry_equipment > 49 } }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = -50 }
+				hidden_effect = { set_country_flag = FRT_north_pact set_country_flag = FRT_yettu_pact activate_mission = FRT_northern_share_deadline }
+			}
+			else = { hidden_effect = { country_event = { id = frt_story.3 hours = 1 } } }
+		}
+	}
+
+	option = {
+		name = frt_story.3.retreat
+		ai_chance = { factor = 1 modifier = { factor = 0 is_historical_focus_on = yes } }
+		custom_effect_tooltip = frt_story.north_rivalry_tt
+		if = {
+			limit = { NOT = { OR = { has_country_flag = FRT_north_trick has_country_flag = FRT_north_force has_country_flag = FRT_north_pact has_country_flag = FRT_north_rivalry } } }
+			hidden_effect = { set_country_flag = FRT_north_rivalry }
+		}
+	}
+}
+
+country_event = {
+	id = frt_story.4
+	title = frt_story.4.t
+	desc = frt_story.4.d
+	is_triggered_only = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+		has_country_flag = FRT_north_force
+		has_country_flag = FRT_yettu_bound
+		NOT = { has_country_flag = FRT_yettu_rival }
+		NOT = { has_country_flag = FRT_yettu_demand_resolved }
+	}
+
+	option = {
+		name = frt_story.4.refuse
+		ai_chance = { factor = 1 }
+		custom_effect_tooltip = frt_story.yettu_refuse_tt
+		if = {
+			limit = { has_country_flag = FRT_north_force has_country_flag = FRT_yettu_bound NOT = { has_country_flag = FRT_yettu_rival } NOT = { has_country_flag = FRT_yettu_demand_resolved } }
+			hidden_effect = { set_country_flag = FRT_yettu_demand_resolved clr_country_flag = FRT_yettu_bound set_country_flag = FRT_yettu_rival }
+		}
+	}
+
+	option = {
+		name = frt_story.4.pay
+		trigger = {
+			has_equipment = { infantry_equipment > 49 }
+		}
+		ai_chance = { factor = 6 }
+		if = {
+			limit = { has_country_flag = FRT_north_force has_country_flag = FRT_yettu_bound NOT = { has_country_flag = FRT_yettu_rival } NOT = { has_country_flag = FRT_yettu_demand_resolved } }
+			if = {
+				limit = { has_equipment = { infantry_equipment > 49 } }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = -50 }
+				hidden_effect = { set_country_flag = FRT_yettu_demand_resolved }
+			}
+			else = { hidden_effect = { country_event = { id = frt_story.4 hours = 1 } } }
+		}
+	}
+}
+
+country_event = {
+	id = frt_story.5
+	title = frt_story.5.t
+	desc = frt_story.5.d
+	is_triggered_only = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+		has_country_flag = FRT_sligu_promised
+		NOT = { OR = { has_country_flag = FRT_sligu_paid has_country_flag = FRT_sligu_departed } }
+		NOT = { has_country_flag = FRT_sligu_demand_resolved }
+	}
+
+	option = {
+		name = frt_story.5.refuse
+		ai_chance = { factor = 1 modifier = { factor = 0 is_historical_focus_on = yes has_equipment = { infantry_equipment > 24 } } }
+		custom_effect_tooltip = frt_story.sligu_refuse_tt
+		if = {
+			limit = { has_country_flag = FRT_sligu_promised NOT = { OR = { has_country_flag = FRT_sligu_paid has_country_flag = FRT_sligu_departed } } NOT = { has_country_flag = FRT_sligu_demand_resolved } }
+			hidden_effect = { set_country_flag = FRT_sligu_demand_resolved set_country_flag = FRT_sligu_departed }
+		}
+	}
+
+	option = {
+		name = frt_story.5.pay
+		trigger = {
+			has_equipment = { infantry_equipment > 24 }
+		}
+		ai_chance = { factor = 3 }
+		if = {
+			limit = { has_country_flag = FRT_sligu_promised NOT = { OR = { has_country_flag = FRT_sligu_paid has_country_flag = FRT_sligu_departed } } NOT = { has_country_flag = FRT_sligu_demand_resolved } }
+			if = {
+				limit = { has_equipment = { infantry_equipment > 24 } }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = -25 }
+				hidden_effect = { set_country_flag = FRT_sligu_paid set_country_flag = FRT_sligu_demand_resolved }
+			}
+			else = { hidden_effect = { country_event = { id = frt_story.5 hours = 1 } } }
+		}
+	}
+}
+
+country_event = {
+	id = frt_story.6
+	title = frt_story.6.t
+	desc = frt_story.6.d
+	is_triggered_only = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+	}
+
+	option = {
+		name = frt_story.6.save
+		ai_chance = { factor = 1 }
+		army_experience = 5
+	}
+
+	option = {
+		name = frt_story.6.repair
+		trigger = {
+			NOT = { has_political_power < 25 }
+		}
+		ai_chance = { factor = 3 }
+		if = {
+			limit = { NOT = { has_political_power < 25 } }
+			add_political_power = -25
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 100 producer = ROOT }
+		}
+		else = { army_experience = 5 }
+	}
+}
+
+country_event = {
+	id = frt_story.7
+	title = frt_story.7.t
+	desc = frt_story.7.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+	}
+
+	option = {
+		name = frt_story.7.club
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = frt_story.7.feast
+		trigger = {
+			has_equipment = { infantry_equipment > 24 }
+		}
+		ai_chance = { factor = 3 }
+		if = {
+			limit = { has_equipment = { infantry_equipment > 24 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -25 }
+			if = {
+				limit = { has_country_flag = FRT_sligu_promised NOT = { OR = { has_country_flag = FRT_sligu_paid has_country_flag = FRT_sligu_departed } } NOT = { has_country_flag = FRT_sligu_demand_resolved } }
+				custom_effect_tooltip = frt_story.club_sligu_tt
+				hidden_effect = { set_country_flag = FRT_sligu_paid }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = frt_story.8
+	title = frt_story.8.t
+	desc = frt_story.8.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+	}
+
+	option = {
+		name = frt_story.8.save
+		ai_chance = { factor = 1 }
+		army_experience = 5
+	}
+
+	option = {
+		name = frt_story.8.stock
+		trigger = {
+			NOT = { has_political_power < 50 }
+		}
+		ai_chance = { factor = 3 }
+		if = {
+			limit = { NOT = { has_political_power < 50 } }
+			add_political_power = -50
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 100 producer = ROOT }
+		}
+		else = { army_experience = 5 }
+	}
+}
+
+country_event = {
+	id = frt_story.9
+	title = frt_story.9.t
+	desc = frt_story.9.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+		NOT = { has_country_flag = FRT_bargain_kept }
+	}
+
+	option = {
+		name = frt_story.9.wait
+		ai_chance = { factor = 1 }
+		hidden_effect = { set_country_flag = FRT_chiefs_bargain_pending }
+	}
+
+	option = {
+		name = frt_story.9.pact
+		trigger = {
+			has_country_flag = FRT_north_pact
+			has_equipment = { infantry_equipment > 24 }
+		}
+		ai_chance = { factor = 3 }
+		if = {
+			limit = { has_equipment = { infantry_equipment > 24 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -25 }
+			custom_effect_tooltip = frt_story.bargain_kept_tt
+			hidden_effect = { set_country_flag = FRT_bargain_kept clr_country_flag = FRT_chiefs_bargain_pending }
+		}
+		else = { hidden_effect = { set_country_flag = FRT_chiefs_bargain_pending } }
+	}
+
+	option = {
+		name = frt_story.9.pay
+		trigger = {
+			NOT = { has_country_flag = FRT_north_pact }
+			has_equipment = { infantry_equipment > 49 }
+		}
+		ai_chance = { factor = 3 }
+		if = {
+			limit = { has_equipment = { infantry_equipment > 49 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -50 }
+			custom_effect_tooltip = frt_story.bargain_kept_tt
+			hidden_effect = { set_country_flag = FRT_bargain_kept clr_country_flag = FRT_chiefs_bargain_pending }
+		}
+		else = { hidden_effect = { set_country_flag = FRT_chiefs_bargain_pending } }
+	}
+}
+
+country_event = {
+	id = frt_story.10
+	title = frt_story.10.t
+	desc = frt_story.10.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+	}
+
+	option = {
+		name = frt_story.10.defend
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = frt_story.border_defense_tt
+		hidden_effect = { set_country_flag = FRT_border_defense }
+	}
+
+	option = {
+		name = frt_story.10.terms
+		ai_chance = { factor = 1 }
+		custom_effect_tooltip = frt_story.border_terms_tt
+		hidden_effect = { set_country_flag = FRT_border_negotiation }
+	}
+}
+
+country_event = {
+	id = frt_story.11
+	title = frt_story.11.t
+	desc = frt_story.11.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+	}
+
+	option = {
+		name = frt_story.11.small
+		ai_chance = { factor = 1 }
+		army_experience = 5
+	}
+
+	option = {
+		name = frt_story.11.full
+		trigger = {
+			has_equipment = { infantry_equipment > 49 }
+		}
+		ai_chance = { factor = 3 }
+		if = {
+			limit = { has_equipment = { infantry_equipment > 49 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -50 }
+			army_experience = 10
+		}
+		else = { army_experience = 5 }
+	}
+}
+
+country_event = {
+	id = frt_story.12
+	title = frt_story.12.t
+	desc = frt_story.12.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+	}
+
+	option = {
+		name = frt_story.12.patrol
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = frt_story.12.watch
+		trigger = {
+			has_equipment = { infantry_equipment > 24 }
+		}
+		ai_chance = { factor = 3 }
+		if = {
+			limit = { has_equipment = { infantry_equipment > 24 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -25 }
+			army_experience = 5
+		}
+	}
+}
+
+country_event = {
+	id = frt_story.13
+	title = frt_story.13.t
+	desc = {
+		text = frt_story.13.d_allied
+		trigger = { has_completed_focus = FRT_allied_kingdom country_exists = FRO is_in_faction_with = FRO }
+	}
+	desc = {
+		text = frt_story.13.d_separated
+		trigger = { has_completed_focus = FRT_allied_kingdom NOT = { AND = { country_exists = FRO is_in_faction_with = FRO } } }
+	}
+	desc = {
+		text = frt_story.13.d_sovereign_allied
+		trigger = { has_completed_focus = FRT_sovereign_kingdom is_subject = no is_in_faction = yes }
+	}
+	desc = {
+		text = frt_story.13.d_sovereign_alone
+		trigger = { has_completed_focus = FRT_sovereign_kingdom is_subject = no is_in_faction = no }
+	}
+	desc = {
+		text = frt_story.13.d_sovereign_subject
+		trigger = { has_completed_focus = FRT_sovereign_kingdom is_subject = yes }
+	}
+	desc = {
+		text = frt_story.13.d_prosperity
+		trigger = { has_completed_focus = FRT_kingdom_that_lasts has_country_flag = FRT_stores_prepared has_country_flag = FRT_bargain_kept }
+	}
+	desc = {
+		text = frt_story.13.d_unfinished
+		trigger = { has_completed_focus = FRT_kingdom_that_lasts NOT = { AND = { has_country_flag = FRT_stores_prepared has_country_flag = FRT_bargain_kept } } }
+	}
+	desc = {
+		text = frt_story.13.d
+		trigger = {
+			NOT = { OR = {
+				has_completed_focus = FRT_allied_kingdom
+				has_completed_focus = FRT_sovereign_kingdom
+				has_completed_focus = FRT_kingdom_that_lasts
+			} }
+		}
+	}
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+		any_controlled_state = { always = yes }
+	}
+
+	option = {
+		name = frt_story.13.continue
+        if = {
+            limit = { has_country_flag = FRT_caves_integrated 260 = { is_owned_by = FRT is_controlled_by = FRT } }
+            custom_effect_tooltip = FRT_caves_legacy_held
+        }
+        if = {
+            limit = { has_country_flag = FRT_caves_integrated NOT = { 260 = { is_owned_by = FRT is_controlled_by = FRT } } }
+            custom_effect_tooltip = FRT_caves_legacy_lost
+        }
+		ai_chance = { factor = 1 }
+		if = {
+			limit = { has_country_flag = FRT_north_trick has_country_flag = FRT_trust_rebuilt }
+			custom_effect_tooltip = frt_story.legacy_trick_rebuilt_tt
+		}
+		if = {
+			limit = { has_country_flag = FRT_north_trick NOT = { has_country_flag = FRT_trust_rebuilt } }
+			custom_effect_tooltip = frt_story.legacy_trick_tt
+		}
+		if = {
+			limit = { has_country_flag = FRT_north_force has_country_flag = FRT_yettu_bound NOT = { has_country_flag = FRT_yettu_rival } }
+			custom_effect_tooltip = frt_story.legacy_force_bound_tt
+		}
+		if = {
+			limit = { has_country_flag = FRT_north_force has_country_flag = FRT_yettu_rival }
+			custom_effect_tooltip = frt_story.legacy_force_rival_tt
+		}
+		if = {
+			limit = { has_country_flag = FRT_north_force NOT = { OR = { has_country_flag = FRT_yettu_bound has_country_flag = FRT_yettu_rival } } }
+			custom_effect_tooltip = frt_story.legacy_force_tt
+		}
+		if = {
+			limit = { has_country_flag = FRT_north_pact has_country_flag = FRT_northern_share_paid NOT = { has_country_flag = FRT_pact_strained } }
+			custom_effect_tooltip = frt_story.legacy_pact_kept_tt
+		}
+		if = {
+			limit = { has_country_flag = FRT_north_pact has_country_flag = FRT_pact_strained }
+			custom_effect_tooltip = frt_story.legacy_pact_strained_tt
+		}
+		if = {
+			limit = { has_country_flag = FRT_north_pact NOT = { OR = { has_country_flag = FRT_northern_share_paid has_country_flag = FRT_pact_strained } } }
+			custom_effect_tooltip = frt_story.legacy_pact_tt
+		}
+		if = {
+			limit = { has_country_flag = FRT_north_rivalry has_country_flag = FRT_rivalry_resolved }
+			custom_effect_tooltip = frt_story.legacy_rivalry_resolved_tt
+		}
+		if = {
+			limit = { has_country_flag = FRT_north_rivalry NOT = { has_country_flag = FRT_rivalry_resolved } }
+			custom_effect_tooltip = frt_story.legacy_rivalry_tt
+		}
+		if = {
+			limit = { has_country_flag = FRT_sligu_paid }
+			custom_effect_tooltip = frt_story.legacy_sligu_paid_tt
+		}
+		if = {
+			limit = { has_country_flag = FRT_sligu_departed }
+			custom_effect_tooltip = frt_story.legacy_sligu_departed_tt
+		}
+		if = {
+			limit = { has_country_flag = FRT_sligu_promised NOT = { OR = { has_country_flag = FRT_sligu_paid has_country_flag = FRT_sligu_departed } } }
+			custom_effect_tooltip = frt_story.legacy_sligu_waits_tt
+		}
+		if = {
+			limit = { has_country_flag = FRT_stores_prepared }
+			custom_effect_tooltip = frt_story.legacy_stores_tt
+		}
+		if = {
+			limit = { any_owned_state = { is_controlled_by = ROOT NOT = { is_core_of = ROOT } } }
+			custom_effect_tooltip = frt_story.legacy_conquest_tt
+		}
+	}
+}
+
+country_event = {
+	id = frt_story.14
+	title = frt_story.14.t
+	desc = frt_story.14.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+		NOT = { has_country_flag = FRT_stores_prepared }
+	}
+
+	option = {
+		name = frt_story.14.wait
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = frt_story.14.prepare
+		trigger = { NOT = { has_political_power < 25 } }
+		ai_chance = { factor = 3 }
+		if = {
+			limit = { NOT = { has_political_power < 25 } }
+			add_political_power = -25
+			custom_effect_tooltip = frt_story.stores_prepared_tt
+			hidden_effect = { set_country_flag = FRT_stores_prepared }
+		}
+	}
+}
+
+country_event = {
+	id = frt_story.15
+	title = frt_story.15.t
+	desc = frt_story.15.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+	}
+
+	option = {
+		name = frt_story.15.continue
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = frt_story.16
+	title = frt_story.16.t
+	desc = frt_story.16.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+	}
+
+	option = {
+		name = frt_story.16.cunning
+		ai_chance = { factor = 1 }
+		add_political_power = 25
+	}
+
+	option = {
+		name = frt_story.16.strength
+		ai_chance = { factor = 1 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = frt_story.17
+	title = frt_story.17.t
+	desc = frt_story.17.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+	}
+
+	option = {
+		name = frt_story.17.decline
+		ai_chance = { factor = 1 }
+		hidden_effect = { set_country_flag = FRT_expansion_declined }
+	}
+
+	option = {
+		name = frt_story.17.expand
+		ai_chance = { factor = 1 }
+		hidden_effect = { set_country_flag = FRT_expansion_ambition }
+	}
+}
+
+country_event = {
+	id = frt_story.18
+	title = frt_story.18.t
+	desc = frt_story.18.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = FRT
+		original_tag = FRT
+	}
+
+	option = {
+		name = frt_story.18.defer
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = frt_story.18.stock
+		trigger = { NOT = { has_political_power < 50 } }
+		ai_chance = { factor = 3 }
+		if = {
+			limit = { NOT = { has_political_power < 50 } }
+			add_political_power = -50
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 100 producer = ROOT }
+		}
+	}
+}

@@ -1,0 +1,138 @@
+add_namespace = nta_shelter
+country_event = {
+ id = nta_shelter.1
+ title = nta_shelter.1.t
+ desc = nta_shelter.1.d
+ is_triggered_only = yes
+ option = {
+  name = nta_shelter.1.a
+  if = {
+   limit = { has_country_flag = NTA_shelter_request_open }
+   clr_country_flag = NTA_shelter_request_open
+   if = {
+    limit = { exists = yes is_subject = no has_capitulated = no AVA = { exists = yes is_subject = no has_capitulated = no NOT = { has_war_with = NTA } } }
+    set_country_flag = NTA_shelter_waiting
+    country_event = { id = nta_shelter.90 days = 30 }
+    AVA = { country_event = { id = nta_shelter.2 } }
+   }
+   else = { set_country_flag = NTA_shelter_unavailable }
+  }
+ }
+}
+country_event = {
+ id = nta_shelter.2
+ title = nta_shelter.2.t
+ desc = nta_shelter.2.d
+ is_triggered_only = yes
+ option = {
+  name = nta_shelter.2.a
+  trigger = { NTA = { has_country_flag = NTA_shelter_waiting exists = yes is_subject = no has_capitulated = no AVA = { exists = yes is_subject = no has_capitulated = no NOT = { has_war_with = NTA } } } }
+  NTA = {
+   clr_country_flag = NTA_shelter_waiting
+   set_country_flag = NTA_shelter_offered
+   country_event = { id = nta_shelter.91 days = 180 }
+  }
+ }
+ option = {
+  name = nta_shelter.2.b
+  if = {
+   limit = { NTA = { exists = yes has_country_flag = NTA_shelter_waiting } }
+   NTA = {
+    clr_country_flag = NTA_shelter_waiting
+    if = {
+     limit = { is_subject = no has_capitulated = no AVA = { exists = yes is_subject = no has_capitulated = no NOT = { has_war_with = NTA } } }
+     set_country_flag = NTA_shelter_refused
+    }
+    else = { set_country_flag = NTA_shelter_invalidated }
+   }
+  }
+ }
+}
+country_event = {
+ id = nta_shelter.3
+ title = nta_shelter.3.t
+ desc = nta_shelter.3.d
+ is_triggered_only = yes
+ option = {
+  name = nta_shelter.3.a
+  trigger = { has_country_flag = NTA_shelter_offered NOT = { has_country_flag = NTA_shelter_resolved } exists = yes is_subject = no has_capitulated = no AVA = { exists = yes is_subject = no has_capitulated = no NOT = { has_war_with = NTA } } }
+  clr_country_flag = NTA_shelter_offered
+  if = {
+   limit = { AVA = { has_guaranteed = NTA } }
+   set_country_flag = NTA_shelter_already_guaranteed
+  }
+  else = {
+   AVA = { give_guarantee = NTA }
+   if = {
+    limit = { AVA = { has_guaranteed = NTA } }
+    set_country_flag = NTA_shelter_settled
+   }
+   else = {
+    set_country_flag = NTA_shelter_failed
+    add_stability = 0.02
+   }
+  }
+  set_country_flag = NTA_shelter_resolved
+ }
+ option = {
+  name = nta_shelter.3.b
+  if = {
+   limit = { NOT = { has_country_flag = NTA_shelter_resolved } }
+   if = {
+    limit = { has_country_flag = NTA_shelter_offered }
+    if = {
+     limit = { is_subject = no has_capitulated = no AVA = { exists = yes is_subject = no has_capitulated = no NOT = { has_war_with = NTA } } }
+     set_country_flag = NTA_shelter_terms_declined
+    }
+    else = { set_country_flag = NTA_shelter_invalidated }
+   }
+   clr_country_flag = NTA_shelter_offered
+   set_country_flag = NTA_shelter_resolved
+   add_stability = 0.02
+  }
+ }
+}
+
+# Deadline runs only while this phase is still open.
+country_event = {
+ id = nta_shelter.90
+ hidden = yes
+ is_triggered_only = yes
+ immediate = {
+  if = {
+   limit = { has_country_flag = NTA_shelter_waiting }
+   clr_country_flag = NTA_shelter_waiting
+   if = {
+    limit = {
+     is_subject = no
+     has_capitulated = no
+     AVA = { exists = yes is_subject = no has_capitulated = no NOT = { has_war_with = NTA } }
+    }
+    set_country_flag = NTA_shelter_waiting_expired
+   }
+   else = { set_country_flag = NTA_shelter_invalidated }
+  }
+ }
+}
+
+# Deadline runs only while this phase is still open.
+country_event = {
+ id = nta_shelter.91
+ hidden = yes
+ is_triggered_only = yes
+ immediate = {
+  if = {
+   limit = { has_country_flag = NTA_shelter_offered }
+   clr_country_flag = NTA_shelter_offered
+   if = {
+    limit = {
+     is_subject = no
+     has_capitulated = no
+     AVA = { exists = yes is_subject = no has_capitulated = no NOT = { has_war_with = NTA } }
+    }
+    set_country_flag = NTA_shelter_offered_expired
+   }
+   else = { set_country_flag = NTA_shelter_invalidated }
+  }
+ }
+}

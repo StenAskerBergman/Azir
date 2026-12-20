@@ -1,0 +1,309 @@
+focus_tree = {
+ id = NTA_focus
+ country = { factor = 0 modifier = { add = 10 tag = NTA } }
+ default = no
+ shared_focus = FRELJORD_destiny_of_freljord
+ reset_on_civilwar = no
+ initial_show_position = { focus = NTA_songs }
+ shared_focus = industrial_effort
+ shared_focus = army_effort
+ shared_focus = aviation_effort
+ shared_focus = naval_effort
+ shared_focus = political_effort
+ focus = {
+  id = NTA_songs
+  icon = GFX_goal_generic_construction
+  x = 80
+  y = 0
+  cost = 5
+  ai_will_do = { factor = 1 }
+  completion_reward = { add_stability = 0.02 }
+ }
+ focus = {
+  id = NTA_thread
+  icon = GFX_goal_generic_construction
+  x = 80
+  y = 1
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_songs }
+  completion_reward = { add_political_power = 20 }
+ }
+ focus = {
+  id = NTA_snow
+  icon = GFX_goal_generic_construction
+  x = 80
+  y = 2
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_thread }
+  completion_reward = { army_experience = 5 }
+ }
+ focus = {
+  id = NTA_burden
+  icon = GFX_goal_generic_construction
+  x = 80
+  y = 3
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_snow }
+  completion_reward = { country_event = { id = nta_road.1 } }
+ }
+ focus = {
+  id = NTA_gather
+  icon = GFX_goal_generic_construction
+  x = 80
+  y = 4
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_burden }
+  completion_reward = { country_event = { id = nta_road.2 } }
+ }
+ focus = {
+  id = NTA_guard
+  icon = GFX_goal_generic_construction
+  x = 80
+  y = 5
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_gather }
+  completion_reward = { army_experience = 5 }
+ }
+ focus = {
+  id = NTA_choose
+  icon = GFX_goal_generic_construction
+  x = 80
+  y = 6
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_guard }
+  completion_reward = { add_political_power = 20 }
+ }
+ focus = {
+  id = NTA_independence
+  icon = GFX_goal_generic_construction
+  x = 76
+  y = 7
+  cost = 10
+  ai_will_do = {
+   factor = 1
+   modifier = { factor = 4 is_historical_focus_on = yes }
+  }
+  prerequisite = { focus = NTA_choose }
+  mutually_exclusive = { focus = NTA_shelter focus = NTA_invite }
+  completion_reward = { add_stability = 0.02 }
+ }
+ focus = {
+  id = NTA_passage
+  icon = GFX_goal_generic_construction
+  x = 76
+  y = 8
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_independence }
+  completion_reward = { set_country_flag = NTA_passage_request_open country_event = { id = nta_passage.1 } }
+ }
+ focus = {
+  id = NTA_road_ours
+  icon = GFX_goal_generic_construction
+  x = 76
+  y = 9
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_passage }
+  available = { NOR = { has_country_flag = NTA_passage_request_open has_country_flag = NTA_passage_pending } }
+  completion_reward = {
+   set_country_flag = NTA_route_independent
+   if = {
+    limit = { NOT = { has_non_aggression_pact_with = WIN } }
+    add_political_power = 15
+   }
+  }
+ }
+ focus = {
+  id = NTA_shelter
+  icon = GFX_goal_generic_construction
+  x = 80
+  y = 7
+  cost = 10
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_choose }
+  mutually_exclusive = { focus = NTA_independence focus = NTA_invite }
+  completion_reward = { set_country_flag = NTA_shelter_request_open country_event = { id = nta_shelter.1 } }
+ }
+ focus = {
+  id = NTA_terms
+  icon = GFX_goal_generic_construction
+  x = 80
+  y = 8
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_shelter }
+  available = { NOR = { has_country_flag = NTA_shelter_request_open has_country_flag = NTA_shelter_waiting } }
+  completion_reward = { country_event = { id = nta_shelter.3 } }
+ }
+ focus = {
+  id = NTA_voice
+  icon = GFX_goal_generic_construction
+  x = 80
+  y = 9
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_terms }
+  available = { has_country_flag = NTA_shelter_resolved }
+  completion_reward = { set_country_flag = NTA_route_shelter }
+ }
+ focus = {
+  id = NTA_invite
+  icon = GFX_goal_generic_construction
+  x = 84
+  y = 7
+  cost = 10
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_choose }
+  mutually_exclusive = { focus = NTA_independence focus = NTA_shelter }
+  completion_reward = {
+   if = {
+    limit = { NTA_compact_eligible = yes }
+    set_country_flag = NTA_compact_pending
+    country_event = { id = nta_compact.2 days = 30 }
+    RSW = { country_event = { id = nta_compact.1 } }
+   }
+   else = {
+    set_country_flag = NTA_compact_unavailable
+    country_event = { id = nta_compact.3 }
+   }
+  }
+ }
+ focus = {
+  id = NTA_compact
+  icon = GFX_goal_generic_construction
+  x = 84
+  y = 8
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_invite }
+  available = { NOT = { has_country_flag = NTA_compact_pending } }
+  completion_reward = { add_political_power = 15 }
+ }
+ focus = {
+  id = NTA_alone
+  icon = GFX_goal_generic_construction
+  x = 84
+  y = 9
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_compact }
+  completion_reward = { set_country_flag = NTA_route_compact }
+ }
+ focus = {
+  id = NTA_knots
+  icon = GFX_goal_generic_construction
+  x = 72
+  y = 2
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_thread }
+  completion_reward = { add_stability = 0.01 }
+ }
+ focus = {
+  id = NTA_verse
+  icon = GFX_goal_generic_construction
+  x = 72
+  y = 3
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_knots }
+  completion_reward = { add_political_power = 15 }
+ }
+ focus = {
+  id = NTA_stories
+  icon = GFX_goal_generic_construction
+  x = 72
+  y = 4
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_verse }
+  completion_reward = { set_country_flag = NTA_stories_kept }
+ }
+ focus = {
+  id = NTA_frost
+  icon = GFX_goal_generic_construction
+  x = 75
+  y = 3
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_snow }
+  completion_reward = { add_ideas = NTA_seasonal_routes }
+ }
+ focus = {
+  id = NTA_fire
+  icon = GFX_goal_generic_construction
+  x = 75
+  y = 4
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_frost }
+  completion_reward = { add_stability = 0.01 }
+ }
+ focus = {
+  id = NTA_carts
+  icon = GFX_goal_generic_construction
+  x = 75
+  y = 5
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_fire }
+  completion_reward = { add_ideas = NTA_traveling_carts }
+ }
+ focus = {
+  id = NTA_food
+  icon = GFX_goal_generic_construction
+  x = 85
+  y = 3
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_snow }
+  completion_reward = { add_stability = 0.01 }
+ }
+ focus = {
+  id = NTA_trade
+  icon = GFX_goal_generic_construction
+  x = 85
+  y = 4
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_food }
+  completion_reward = { add_political_power = 15 }
+ }
+ focus = {
+  id = NTA_eyes
+  icon = GFX_goal_generic_construction
+  x = 89
+  y = 4
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_burden }
+  completion_reward = { add_ideas = NTA_road_scouts }
+ }
+ focus = {
+  id = NTA_escort
+  icon = GFX_goal_generic_construction
+  x = 89
+  y = 5
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_eyes }
+  completion_reward = { add_ideas = NTA_road_escort }
+ }
+ focus = {
+  id = NTA_scattered
+  icon = GFX_goal_generic_construction
+  x = 89
+  y = 6
+  cost = 5
+  ai_will_do = { factor = 1 }
+  prerequisite = { focus = NTA_escort }
+  completion_reward = { set_country_flag = NTA_shelter_scattered add_stability = 0.01 }
+ }
+}

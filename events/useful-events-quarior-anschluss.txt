@@ -212,11 +212,15 @@ news_event = {
 			from_v = FROM.FROM
 		}
 		FROM = {
+			if = {
+				limit = { tag = NTA ROOT = { has_country_flag = FRELJORD_UNIFIED } }
+				NTA_prepare_for_regional_annexation = yes
+			}
 			every_character = {
 				set_nationality = var:from_v
 			}
 			transfer_navy = {
-				target = FROM
+				target = ROOT
 			}
 			send_equipment_fraction = {
 				value = 1

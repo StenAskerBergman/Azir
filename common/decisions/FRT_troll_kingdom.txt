@@ -1,0 +1,171 @@
+FRT_troll_kingdom_category = {
+    FRT_northern_share_deadline = {
+        icon = generic_prepare_civil_war
+        days_mission_timeout = 90
+        is_good = no
+        fire_only_once = yes
+        activation = { always = no }
+        available = { always = no }
+        cancel_trigger = { OR = { NOT = { tag = FRT } has_country_flag = FRT_northern_share_paid } }
+        timeout_effect = { set_country_flag = FRT_pact_strained }
+    }
+    FRT_honor_northern_share = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        fire_only_once = yes
+        visible = { has_country_flag = FRT_north_pact NOT = { has_country_flag = FRT_northern_share_paid } NOT = { has_country_flag = FRT_pact_strained } }
+        available = { has_equipment = { infantry_equipment > 49 } }
+        complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = -50 } set_country_flag = FRT_northern_share_paid remove_mission = FRT_northern_share_deadline }
+        ai_will_do = { factor = 1 }
+    }
+    FRT_mend_pact = {
+        icon = generic_prepare_civil_war
+        cost = 75
+        fire_only_once = yes
+        visible = { has_country_flag = FRT_pact_strained }
+        complete_effect = { clr_country_flag = FRT_pact_strained set_country_flag = FRT_northern_share_paid }
+        ai_will_do = { factor = 1 }
+    }
+    FRT_bind_yettu = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        fire_only_once = yes
+        visible = { has_country_flag = FRT_north_force NOT = { has_country_flag = FRT_yettu_rival } NOT = { has_country_flag = FRT_yettu_bound } }
+        available = { has_equipment = { infantry_equipment > 49 } }
+        complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = -50 } set_country_flag = FRT_yettu_bound }
+        ai_will_do = { factor = 1 }
+    }
+    FRT_settle_yettu_rival = {
+        icon = generic_prepare_civil_war
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRT_yettu_rival }
+        complete_effect = { clr_country_flag = FRT_yettu_rival set_country_flag = FRT_yettu_bound }
+        ai_will_do = { factor = 1 }
+    }
+    FRT_muster_northern_warriors = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        fire_only_once = yes
+        visible = { has_completed_focus = FRT_warbands OR = { has_country_flag = FRT_yettu_bound has_country_flag = FRT_rivalry_resolved AND = { has_country_flag = FRT_north_pact has_country_flag = FRT_northern_share_paid NOT = { has_country_flag = FRT_pact_strained } } } }
+        available = { has_manpower > 199 has_equipment = { infantry_equipment > 99 } }
+        complete_effect = { add_manpower = -200 add_equipment_to_stockpile = { type = infantry_equipment amount = -100 } army_experience = 10 }
+        ai_will_do = { factor = 1 }
+    }
+    FRT_win_back_chiefs_pp = {
+        icon = generic_prepare_civil_war
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRT_north_trick NOT = { has_country_flag = FRT_trust_rebuilt } }
+        complete_effect = { set_country_flag = FRT_trust_rebuilt }
+        ai_will_do = { factor = 1 }
+    }
+    FRT_win_back_chiefs_equipment = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        fire_only_once = yes
+        visible = { has_country_flag = FRT_north_trick NOT = { has_country_flag = FRT_trust_rebuilt } }
+        available = { has_equipment = { infantry_equipment > 49 } }
+        complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = -50 } set_country_flag = FRT_trust_rebuilt }
+        ai_will_do = { factor = 1 }
+    }
+    FRT_share_stores = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        fire_only_once = yes
+        visible = { has_completed_focus = FRT_hunt has_country_flag = FRT_sligu_promised NOT = { has_country_flag = FRT_sligu_paid } NOT = { has_country_flag = FRT_sligu_departed } }
+        available = { has_equipment = { infantry_equipment > 24 } }
+        complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = -25 } set_country_flag = FRT_sligu_paid }
+        ai_will_do = { factor = 1 }
+    }
+    FRT_prepare_stores = {
+        icon = generic_prepare_civil_war
+        cost = 25
+        fire_only_once = yes
+        visible = { has_completed_focus = FRT_preserve_food NOT = { has_country_flag = FRT_stores_prepared } }
+        complete_effect = { set_country_flag = FRT_stores_prepared }
+        ai_will_do = { factor = 1 }
+    }
+    FRT_complete_chiefs_bargain_discount = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        fire_only_once = yes
+        visible = { has_country_flag = FRT_chiefs_bargain_pending has_country_flag = FRT_north_pact }
+        available = { has_equipment = { infantry_equipment > 24 } }
+        complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = -25 } clr_country_flag = FRT_chiefs_bargain_pending set_country_flag = FRT_bargain_kept }
+        ai_will_do = { factor = 1 }
+    }
+    FRT_complete_chiefs_bargain = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        fire_only_once = yes
+        visible = { has_country_flag = FRT_chiefs_bargain_pending NOT = { has_country_flag = FRT_north_pact } }
+        available = { has_equipment = { infantry_equipment > 49 } }
+        complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = -50 } clr_country_flag = FRT_chiefs_bargain_pending set_country_flag = FRT_bargain_kept }
+        ai_will_do = { factor = 1 }
+    }
+    FRT_rivalry_bargain = {
+        icon = generic_prepare_civil_war
+        cost = 75
+        fire_only_once = yes
+        visible = { has_country_flag = FRT_north_rivalry has_country_flag = FRT_policy_selected NOT = { has_country_flag = FRT_rivalry_resolved } }
+        complete_effect = { set_country_flag = FRT_rivalry_resolved }
+        ai_will_do = { factor = 1 }
+    }
+    FRT_rivalry_fight = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        fire_only_once = yes
+        visible = { has_country_flag = FRT_north_rivalry has_country_flag = FRT_policy_selected NOT = { has_country_flag = FRT_rivalry_resolved } }
+        available = { has_manpower > 99 }
+        complete_effect = { add_manpower = -100 set_country_flag = FRT_rivalry_resolved }
+        ai_will_do = { factor = 1 }
+    }
+    FRT_hold_border = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        fire_only_once = yes
+        visible = { has_country_flag = FRT_border_defense }
+        available = { has_equipment = { infantry_equipment > 24 } }
+        complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = -25 } army_experience = 5 }
+        ai_will_do = { factor = 1 }
+    }
+    FRT_secure_occupied_approach = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        state_target = yes
+        target_array = owned_states
+        on_map_mode = map_and_decisions_view
+        target_trigger = { FROM = { FRT_approach_target_eligible = yes } }
+        visible = { has_completed_focus = FRT_hold_what_we_take }
+        available = { NOT = { has_country_flag = FRT_approach_pending } has_equipment = { infantry_equipment > 49 } has_capitulated = no FROM = { FRT_approach_target_eligible = yes } }
+        days_remove = 30
+        fire_only_once = no
+        complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = -50 } set_country_flag = FRT_approach_pending }
+        cancel_trigger = { OR = { has_capitulated = yes FROM = { NOT = { FRT_approach_target_eligible = yes } } } }
+        cancel_effect = {
+            if = { limit = { has_country_flag = FRT_approach_pending } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 50 producer = ROOT } clr_country_flag = FRT_approach_pending }
+        }
+        remove_effect = {
+            if = {
+                limit = { has_country_flag = FRT_approach_pending }
+                if = {
+                    limit = { has_capitulated = no FROM = { FRT_approach_target_eligible = yes } }
+                    FROM = { add_dynamic_modifier = { modifier = FRT_secured_approach days = 180 } }
+                }
+                else = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 50 producer = ROOT } }
+                clr_country_flag = FRT_approach_pending
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    FRT_kings_legacy_decision = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        fire_only_once = yes
+        visible = { has_country_flag = FRT_legacy_available }
+        available = { any_controlled_state = { always = yes } }
+        complete_effect = { country_event = { id = frt_story.13 } }
+        ai_will_do = { factor = 0 }
+    }
+}

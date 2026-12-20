@@ -1,0 +1,79 @@
+add_namespace = nta_passage
+country_event = {
+ id = nta_passage.1
+ title = nta_passage.1.t
+ desc = nta_passage.1.d
+ is_triggered_only = yes
+ option = {
+  name = nta_passage.1.a
+  if = {
+   limit = { has_country_flag = NTA_passage_request_open }
+   clr_country_flag = NTA_passage_request_open
+   if = {
+    limit = { exists = yes is_subject = no has_capitulated = no WIN = { exists = yes is_subject = no has_capitulated = no NOT = { has_war_with = NTA } } }
+    set_country_flag = NTA_passage_pending
+    country_event = { id = nta_passage.90 days = 30 }
+    WIN = { country_event = { id = nta_passage.2 } }
+   }
+   else = { set_country_flag = NTA_passage_unavailable }
+  }
+ }
+}
+country_event = {
+ id = nta_passage.2
+ title = nta_passage.2.t
+ desc = nta_passage.2.d
+ is_triggered_only = yes
+ option = {
+  name = nta_passage.2.a
+  trigger = { NTA = { has_country_flag = NTA_passage_pending exists = yes is_subject = no has_capitulated = no WIN = { exists = yes is_subject = no has_capitulated = no NOT = { has_war_with = NTA } } } }
+  if = {
+   limit = { NOT = { has_non_aggression_pact_with = NTA } }
+   diplomatic_relation = { country = NTA relation = non_aggression_pact }
+  }
+  NTA = {
+   clr_country_flag = NTA_passage_pending
+   if = {
+    limit = { has_non_aggression_pact_with = WIN }
+    set_country_flag = NTA_passage_accepted
+   }
+   else = { set_country_flag = NTA_passage_unavailable }
+  }
+ }
+ option = {
+  name = nta_passage.2.b
+  if = {
+   limit = { NTA = { exists = yes has_country_flag = NTA_passage_pending } }
+   NTA = {
+    clr_country_flag = NTA_passage_pending
+    if = {
+     limit = { is_subject = no has_capitulated = no WIN = { exists = yes is_subject = no has_capitulated = no NOT = { has_war_with = NTA } } }
+     set_country_flag = NTA_passage_refused
+    }
+    else = { set_country_flag = NTA_passage_invalidated }
+   }
+  }
+ }
+}
+
+# Deadline runs only while this phase is still open.
+country_event = {
+ id = nta_passage.90
+ hidden = yes
+ is_triggered_only = yes
+ immediate = {
+  if = {
+   limit = { has_country_flag = NTA_passage_pending }
+   clr_country_flag = NTA_passage_pending
+   if = {
+    limit = {
+     is_subject = no
+     has_capitulated = no
+     WIN = { exists = yes is_subject = no has_capitulated = no NOT = { has_war_with = NTA } }
+    }
+    set_country_flag = NTA_passage_pending_expired
+   }
+   else = { set_country_flag = NTA_passage_invalidated }
+  }
+ }
+}

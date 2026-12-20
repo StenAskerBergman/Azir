@@ -1,0 +1,41 @@
+NTA_caravan_decisions = {
+ NTA_escort_deadline = {
+  icon = GFX_decision_generic_political_rally
+  days_mission_timeout = 90
+  fire_only_once = yes
+  activation = { always = no }
+  available = { always = no }
+  cancel_trigger = { OR = { has_war = yes has_capitulated = yes NOT = { 248 = { is_owned_and_controlled_by = ROOT } } NOT = { has_country_flag = NTA_escort_pending } } }
+  cancel_effect = { if = { limit = { has_country_flag = NTA_escort_pending } clr_country_flag = NTA_escort_pending set_country_flag = NTA_escort_invalidated } }
+  timeout_effect = {
+   if = { limit = { has_country_flag = NTA_escort_pending } clr_country_flag = NTA_escort_pending
+    if = { limit = { has_war = no has_capitulated = no 248 = { is_owned_and_controlled_by = ROOT } } set_country_flag = NTA_escort_broken add_stability = -0.02 }
+    else = { set_country_flag = NTA_escort_invalidated }
+   }
+  }
+ }
+ NTA_fulfill_escort = {
+  icon = GFX_decision_generic_political_rally
+  visible = { has_country_flag = NTA_escort_pending }
+  available = { has_active_mission = NTA_escort_deadline has_war = no has_capitulated = no 248 = { is_owned_and_controlled_by = ROOT } has_equipment = { support_equipment > 19 } }
+  cost = 10
+  fire_only_once = yes
+  complete_effect = {
+   add_equipment_to_stockpile = { type = support_equipment amount = -20 }
+   clr_country_flag = NTA_escort_pending
+   set_country_flag = NTA_escort_kept
+   remove_mission = NTA_escort_deadline
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 1 }
+ }
+ NTA_recall_our_road = {
+  icon = GFX_decision_generic_political_rally
+  visible = { OR = { has_country_flag = NTA_route_independent has_country_flag = NTA_route_shelter has_country_flag = NTA_route_compact } NOT = { has_country_flag = NTA_epilogue_seen } }
+  available = { has_war = no has_capitulated = no NOT = { has_country_flag = NTA_escort_pending } }
+  cost = 0
+  fire_only_once = yes
+  complete_effect = { country_event = { id = nta_road.3 } }
+  ai_will_do = { factor = 1 }
+ }
+}

@@ -1,0 +1,34 @@
+FRT_caves_ready = {
+    tag = FRT
+    original_tag = FRT
+    is_subject = no
+    has_capitulated = no
+    has_completed_focus = FRT_settle_north
+    261 = { is_owned_by = FRT is_controlled_by = FRT }
+    OR = {
+        AND = { has_country_flag = FRT_north_trick has_country_flag = FRT_trust_rebuilt }
+        AND = {
+            has_country_flag = FRT_north_force
+            has_country_flag = FRT_yettu_bound
+            has_country_flag = FRT_yettu_demand_resolved
+            NOT = { has_country_flag = FRT_yettu_rival }
+        }
+        AND = {
+            has_country_flag = FRT_north_pact
+            has_country_flag = FRT_northern_share_paid
+            NOT = { has_country_flag = FRT_pact_strained }
+        }
+        AND = { has_country_flag = FRT_north_rivalry has_country_flag = FRT_rivalry_resolved }
+    }
+}
+FRT_caves_offer_valid = {
+    FRT_caves_ready = yes
+    country_exists = FRO
+    NOT = { has_war_with = FRO }
+    FRO = { original_tag = FRO is_subject = no has_capitulated = no }
+    260 = { is_owned_by = FRO is_controlled_by = FRO }
+}
+FRT_caves_settlement_valid = {
+    FRT_caves_ready = yes
+    260 = { is_owned_by = FRT is_controlled_by = FRT }
+}

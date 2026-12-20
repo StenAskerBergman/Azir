@@ -1,0 +1,86 @@
+FRT_caves_refund = {
+    if = {
+        limit = { has_country_flag = FRT_caves_settling }
+        clr_country_flag = FRT_caves_settling
+        add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 50 producer = ROOT }
+    }
+}
+FRT_caves_transfer = {
+    transfer_state = 260
+}
+
+FRT_caves_accept_first = {
+    if = {
+        limit = {
+            FRT_caves_offer_valid = yes
+
+            has_country_flag = FRT_caves_first_offer
+        }
+        clr_country_flag = FRT_caves_first_offer
+        FRT_caves_transfer = yes
+    }
+}
+
+FRT_caves_counter_first = {
+    if = {
+        limit = {
+            FRT_caves_offer_valid = yes
+
+            has_country_flag = FRT_caves_first_offer
+        }
+        clr_country_flag = FRT_caves_first_offer
+        set_country_flag = { flag = FRT_caves_first_counter days = 30 }
+        country_event = { id = frt_caves.2 }
+    }
+}
+
+FRT_caves_refuse_first = {
+    if = {
+        limit = {
+            FRT_caves_offer_valid = yes
+
+            has_country_flag = FRT_caves_first_offer
+        }
+        clr_country_flag = FRT_caves_first_offer
+        set_country_flag = FRT_caves_refused
+        set_country_flag = { flag = FRT_caves_retry_wait days = 180 }
+    }
+}
+
+FRT_caves_accept_retry = {
+    if = {
+        limit = {
+            FRT_caves_offer_valid = yes
+
+            has_country_flag = FRT_caves_retry_offer
+        }
+        clr_country_flag = FRT_caves_retry_offer
+        FRT_caves_transfer = yes
+    }
+}
+
+FRT_caves_counter_retry = {
+    if = {
+        limit = {
+            FRT_caves_offer_valid = yes
+
+            has_country_flag = FRT_caves_retry_offer
+        }
+        clr_country_flag = FRT_caves_retry_offer
+        set_country_flag = { flag = FRT_caves_retry_counter days = 30 }
+        country_event = { id = frt_caves.12 }
+    }
+}
+
+FRT_caves_refuse_retry = {
+    if = {
+        limit = {
+            FRT_caves_offer_valid = yes
+
+            has_country_flag = FRT_caves_retry_offer
+        }
+        clr_country_flag = FRT_caves_retry_offer
+        set_country_flag = FRT_caves_refused
+        set_country_flag = { flag = FRT_caves_retry_wait days = 180 }
+    }
+}

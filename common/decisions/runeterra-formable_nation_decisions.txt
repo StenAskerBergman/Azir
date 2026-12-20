@@ -124,126 +124,270 @@ formable_category = {
 		}
 	}
 	
-	unite_freljord = {
+	unite_ava_win = {
 		icon = generic_form_nation
-		
+
 		allowed = {
 			OR = {
-				is_freljord_country = yes
+				original_tag = AVA
+				original_tag = WIN
 			}
 		}
-		
+
 		visible = {
 			NOT = {
-				has_country_flag = FRELJORD_UNIFIED
+				has_country_flag = AVA_WIN_UNITED
 			}
 		}
-		
+
 		highlight_states = {
 			highlight_states_trigger = {
 				OR = {
 					is_core_of = AVA
 					is_core_of = WIN
-					is_core_of = FRO
-					is_core_of = URS
 				}
 			}
 		}
-		
+
 		available = {
 			AVA = {
 				all_core_state = {
-					CONTROLLER = {
-						OR = {
-							tag = ROOT
-							is_subject_of = ROOT
-						}
-					}
+					is_controlled_by = ROOT
 				}
 			}
-			
+
 			WIN = {
 				all_core_state = {
-					CONTROLLER = {
-						OR = {
-							tag = ROOT
-							is_subject_of = ROOT
-						}
-					}
-				}
-			}
-			
-			FRO = {
-				all_core_state = {
-					CONTROLLER = {
-						OR = {
-							tag = ROOT
-							is_subject_of = ROOT
-						}
-					}
-				}
-			}
-			
-			URS = {
-				all_core_state = {
-					CONTROLLER = {
-						OR = {
-							tag = ROOT
-							is_subject_of = ROOT
-						}
-					}
+					is_controlled_by = ROOT
 				}
 			}
 		}
-		
-		
+
+
 		complete_effect = {
-			set_cosmetic_tag = FRELJORD
-			
-			set_country_flag = FRELJORD_UNIFIED
-			
+			set_cosmetic_tag = AVA_WIN_UNITED
+
+			set_country_flag = AVA_WIN_UNITED
+
 			AVA = {
 				every_core_state = {
 					add_core_of = ROOT
 				}
 			}
-			
+
 			WIN = {
 				every_core_state = {
 					add_core_of = ROOT
 				}
 			}
-			
-			FRO = {
-				every_core_state = {
-					add_core_of = ROOT
-				}
-			}
-			
-			URS = {
-				every_core_state = {
-					add_core_of = ROOT
-				}
-			}
-			
+
 			every_other_country = {
 				limit = {
 					OR = {
 						original_tag = AVA
 						original_tag = WIN
-						original_tag = FRO
-						original_tag = URS
 					}
 				}
 				country_event = useful-events-quarior-anschluss.1
 			}
 		}
-		
+
 		ai_will_do = {
 			factor = 100
 		}
 	}
-	
+
+	unite_freljord = {
+		icon = generic_form_nation
+
+		allowed = {
+			OR = {
+				is_freljord_country = yes
+			}
+		}
+
+		visible = {
+			if = {
+				limit = {
+					OR = {
+						original_tag = AVA
+						original_tag = WIN
+					}
+				}
+				has_country_flag = AVA_WIN_UNITED
+			}
+			NOT = {
+				has_country_flag = FRELJORD_UNIFIED
+			}
+		}
+
+		highlight_states = {
+			highlight_states_trigger = { is_freljord_core = yes }
+		}
+
+		available = {
+			if = {
+				limit = {
+					OR = {
+						has_focus_tree = AVA_freljord_focus
+						has_focus_tree = WIN_freljord_focus
+						has_focus_tree = FRO_freljord_focus
+						has_focus_tree = URS_freljord_focus
+						has_focus_tree = frt_focus
+						has_focus_tree = NTA_focus
+					}
+				}
+				has_completed_focus = FRELJORD_destiny_of_freljord
+			}
+			AVA = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			WIN = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			FRO = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			URS = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			EBT = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			ICV = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			STP = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			NBC = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			MGT = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			SWF = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			RSW = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			ICC = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			YET = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			DAV = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			FRT = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			STT = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			LFR = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			VLR = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			FOC = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			BKT = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+
+			NTA = {
+				all_core_state = {
+					is_controlled_by = ROOT
+				}
+			}
+		}
+
+
+		complete_effect = {
+			set_cosmetic_tag = FRELJORD
+
+			set_country_flag = FRELJORD_UNIFIED
+
+			every_state = {
+				limit = { is_freljord_core = yes }
+				add_core_of = ROOT
+			}
+
+			every_other_country = {
+				limit = { is_freljord_country = yes }
+				country_event = useful-events-quarior-anschluss.1
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
 	proclaim_new_demacia = {
 		icon = generic_form_nation
 		

@@ -1,0 +1,81 @@
+add_namespace = nta_road
+country_event = {
+ id = nta_road.1
+ title = nta_road.1.t
+ desc = nta_road.1.d
+ picture = GFX_report_event_generic_read_write
+ is_triggered_only = yes
+ option = {
+  name = nta_road.1.a
+  ai_chance = {
+   base = 60
+   modifier = {
+    factor = 0
+    NOT = {
+     AND = {
+      has_political_power > 9
+      has_equipment = { support_equipment > 19 }
+     }
+    }
+   }
+  }
+  trigger = { has_war = no has_capitulated = no 248 = { is_owned_and_controlled_by = ROOT } }
+  set_country_flag = NTA_escort_pending
+  activate_mission = NTA_escort_deadline
+ }
+ option = { name = nta_road.1.b ai_chance = { base = 20 } trigger = { has_political_power > 4 } add_political_power = -5 set_country_flag = NTA_escort_supplies }
+ option = { name = nta_road.1.c ai_chance = { base = 20 } set_country_flag = NTA_escort_declined }
+}
+country_event = {
+ id = nta_road.2
+ title = nta_road.2.t
+ desc = nta_road.2.d
+ desc = { text = nta_road.2.pending trigger = { has_country_flag = NTA_escort_pending } }
+ desc = { text = nta_road.2.kept trigger = { has_country_flag = NTA_escort_kept } }
+ desc = { text = nta_road.2.broken trigger = { has_country_flag = NTA_escort_broken } }
+ desc = { text = nta_road.2.invalid trigger = { has_country_flag = NTA_escort_invalidated } }
+ desc = { text = nta_road.2.no_promise trigger = { OR = { has_country_flag = NTA_escort_supplies has_country_flag = NTA_escort_declined } } }
+ picture = GFX_report_event_generic_read_write
+ is_triggered_only = yes
+ option = { name = nta_road.2.a add_stability = 0.01 set_country_flag = NTA_policy_welcome }
+ option = { name = nta_road.2.b add_political_power = 10 set_country_flag = NTA_policy_stores }
+ option = { name = nta_road.2.c army_experience = 3 set_country_flag = NTA_policy_escort }
+}
+country_event = {
+ id = nta_road.3
+ title = nta_road.3.t
+ desc = nta_road.3.intro
+ desc = { text = nta_road.3.independent trigger = { has_country_flag = NTA_route_independent is_subject = no } }
+ desc = { text = nta_road.3.subject trigger = { has_country_flag = NTA_route_independent is_subject = yes } }
+ desc = { text = nta_road.3.passage_unavailable trigger = { has_country_flag = NTA_route_independent NOT = { has_non_aggression_pact_with = WIN } NOR = { has_country_flag = NTA_passage_refused has_country_flag = NTA_passage_pending_expired has_country_flag = NTA_passage_invalidated } } }
+ desc = { text = nta_road.3.passage_refused trigger = { has_country_flag = NTA_route_independent has_country_flag = NTA_passage_refused } }
+ desc = { text = nta_road.3.passage_expired trigger = { has_country_flag = NTA_route_independent has_country_flag = NTA_passage_pending_expired } }
+ desc = { text = nta_road.3.passage_invalidated trigger = { has_country_flag = NTA_route_independent has_country_flag = NTA_passage_invalidated } }
+ desc = { text = nta_road.3.passage_current trigger = { has_country_flag = NTA_route_independent has_non_aggression_pact_with = WIN } }
+ desc = { text = nta_road.3.shelter_current trigger = { has_country_flag = NTA_route_shelter AVA = { exists = yes has_guaranteed = NTA } is_subject = no NOT = { has_country_flag = NTA_shelter_already_guaranteed } } }
+ desc = { text = nta_road.3.shelter_existing trigger = { has_country_flag = NTA_route_shelter AVA = { exists = yes has_guaranteed = NTA } is_subject = no has_country_flag = NTA_shelter_already_guaranteed } }
+ desc = { text = nta_road.3.shelter_fallback trigger = { has_country_flag = NTA_route_shelter NOT = { AND = { AVA = { exists = yes has_guaranteed = NTA } is_subject = no } } NOR = { has_country_flag = NTA_shelter_refused has_country_flag = NTA_shelter_waiting_expired has_country_flag = NTA_shelter_offered_expired has_country_flag = NTA_shelter_terms_declined has_country_flag = NTA_shelter_invalidated } } }
+ desc = { text = nta_road.3.shelter_refused trigger = { has_country_flag = NTA_route_shelter has_country_flag = NTA_shelter_refused } }
+ desc = { text = nta_road.3.shelter_response_expired trigger = { has_country_flag = NTA_route_shelter has_country_flag = NTA_shelter_waiting_expired } }
+ desc = { text = nta_road.3.shelter_offer_expired trigger = { has_country_flag = NTA_route_shelter has_country_flag = NTA_shelter_offered_expired } }
+ desc = { text = nta_road.3.shelter_terms_declined trigger = { has_country_flag = NTA_route_shelter has_country_flag = NTA_shelter_terms_declined } }
+ desc = { text = nta_road.3.shelter_invalidated trigger = { has_country_flag = NTA_route_shelter has_country_flag = NTA_shelter_invalidated } }
+ desc = { text = nta_road.3.compact_unavailable trigger = { has_country_flag = NTA_route_compact has_country_flag = NTA_compact_unavailable } }
+ desc = { text = nta_road.3.compact_refused trigger = { has_country_flag = NTA_route_compact has_country_flag = NTA_compact_refused } }
+ desc = { text = nta_road.3.compact_expired trigger = { has_country_flag = NTA_route_compact has_country_flag = NTA_compact_expired } }
+ desc = { text = nta_road.3.compact_invalidated trigger = { has_country_flag = NTA_route_compact has_country_flag = NTA_compact_invalidated } }
+ desc = { text = nta_road.3.compact_current trigger = { has_country_flag = NTA_route_compact NTA_compact_current = yes } }
+ desc = { text = nta_road.3.compact_lost trigger = { has_country_flag = NTA_route_compact has_country_flag = NTA_compact_accepted NTA_compact_current = no } }
+ desc = { text = nta_road.3.kept trigger = { has_country_flag = NTA_escort_kept } }
+ desc = { text = nta_road.3.broken trigger = { has_country_flag = NTA_escort_broken } }
+ desc = { text = nta_road.3.invalid trigger = { has_country_flag = NTA_escort_invalidated } }
+ desc = { text = nta_road.3.none trigger = { OR = { has_country_flag = NTA_escort_declined has_country_flag = NTA_escort_supplies } } }
+ desc = { text = nta_road.3.stories trigger = { has_country_flag = NTA_stories_kept } }
+ desc = { text = nta_road.3.land trigger = { 248 = { is_owned_and_controlled_by = ROOT } 249 = { is_owned_and_controlled_by = ROOT } } }
+ desc = { text = nta_road.3.loss trigger = { NOT = { AND = { 248 = { is_owned_and_controlled_by = ROOT } 249 = { is_owned_and_controlled_by = ROOT } } } } }
+ picture = GFX_report_event_generic_read_write
+ is_triggered_only = yes
+ fire_only_once = yes
+ immediate = { set_country_flag = NTA_epilogue_seen }
+ option = { name = nta_road.3.a }
+}

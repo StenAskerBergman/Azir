@@ -1,0 +1,158 @@
+add_namespace = frt_caves
+country_event = {
+    id = frt_caves.2
+    title = frt_caves.2.t
+    desc = frt_caves.2.d
+    is_triggered_only = yes
+    option = {
+        name = frt_caves.2.accept
+        trigger = {
+            FRT_caves_offer_valid = yes
+            has_country_flag = FRT_caves_first_counter
+            NOT = { has_political_power < 50 }
+        }
+        if = {
+            limit = {
+                FRT_caves_offer_valid = yes
+                has_country_flag = FRT_caves_first_counter
+                NOT = { has_political_power < 50 }
+            }
+            clr_country_flag = FRT_caves_first_counter
+            add_political_power = -50
+            FRT_caves_transfer = yes
+        }
+    }
+    option = {
+        name = frt_caves.2.decline
+        clr_country_flag = FRT_caves_first_counter
+    }
+}
+country_event = {
+    id = frt_caves.12
+    title = frt_caves.2.t
+    desc = frt_caves.2.d
+    is_triggered_only = yes
+    option = {
+        name = frt_caves.2.accept
+        trigger = {
+            FRT_caves_offer_valid = yes
+            has_country_flag = FRT_caves_retry_counter
+            NOT = { has_political_power < 50 }
+        }
+        if = {
+            limit = {
+                FRT_caves_offer_valid = yes
+                has_country_flag = FRT_caves_retry_counter
+                NOT = { has_political_power < 50 }
+            }
+            clr_country_flag = FRT_caves_retry_counter
+            add_political_power = -50
+            FRT_caves_transfer = yes
+        }
+    }
+    option = {
+        name = frt_caves.2.decline
+        clr_country_flag = FRT_caves_retry_counter
+    }
+}
+country_event = {
+    id = frt_caves.3
+    title = frt_caves.3.t
+    desc = frt_caves.3.d
+    is_triggered_only = yes
+    option = { name = frt_caves.3.ok }
+}
+
+# Namespace frt_caves is registered by the FRT-owned events/frt_caves.txt.
+
+country_event = {
+    id = frt_caves.1
+    title = frt_caves.1.t
+    desc = frt_caves.1.d
+    is_triggered_only = yes
+    trigger = { tag = FRO FRT = { FRT_caves_offer_valid = yes has_country_flag = FRT_caves_first_offer } }
+    option = {
+        name = frt_caves.1.accept
+        trigger = { FRT = { FRT_caves_offer_valid = yes has_country_flag = FRT_caves_first_offer } }
+        ai_chance = { base = 0 }
+        FRT = {
+            if = {
+                limit = { FRT_caves_offer_valid = yes has_country_flag = FRT_caves_first_offer }
+                FRT_caves_accept_first = yes
+            }
+        }
+    }
+    option = {
+        name = frt_caves.1.counter
+        trigger = { FRT = { FRT_caves_offer_valid = yes has_country_flag = FRT_caves_first_offer } }
+        ai_chance = { base = 0 modifier = { add = 100 is_in_faction_with = FRT capital_scope = { is_controlled_by = FRO } } }
+        FRT = {
+            if = {
+                limit = { FRT_caves_offer_valid = yes has_country_flag = FRT_caves_first_offer }
+                FRT_caves_counter_first = yes
+            }
+        }
+    }
+    option = {
+        name = frt_caves.1.refuse
+        trigger = { FRT = { FRT_caves_offer_valid = yes has_country_flag = FRT_caves_first_offer } }
+        ai_chance = { base = 100 modifier = { factor = 0 is_in_faction_with = FRT capital_scope = { is_controlled_by = FRO } } }
+        FRT = {
+            if = {
+                limit = { FRT_caves_offer_valid = yes has_country_flag = FRT_caves_first_offer }
+                FRT_caves_refuse_first = yes
+            }
+        }
+    }
+    option = {
+        name = frt_caves.offer_stale
+        trigger = { NOT = { FRT = { FRT_caves_offer_valid = yes has_country_flag = FRT_caves_first_offer } } }
+        ai_chance = { base = 100 }
+    }
+}
+
+country_event = {
+    id = frt_caves.11
+    title = frt_caves.11.t
+    desc = frt_caves.11.d
+    is_triggered_only = yes
+    trigger = { tag = FRO FRT = { FRT_caves_offer_valid = yes has_country_flag = FRT_caves_retry_offer } }
+    option = {
+        name = frt_caves.11.accept
+        trigger = { FRT = { FRT_caves_offer_valid = yes has_country_flag = FRT_caves_retry_offer } }
+        ai_chance = { base = 0 }
+        FRT = {
+            if = {
+                limit = { FRT_caves_offer_valid = yes has_country_flag = FRT_caves_retry_offer }
+                FRT_caves_accept_retry = yes
+            }
+        }
+    }
+    option = {
+        name = frt_caves.11.counter
+        trigger = { FRT = { FRT_caves_offer_valid = yes has_country_flag = FRT_caves_retry_offer } }
+        ai_chance = { base = 0 modifier = { add = 100 is_in_faction_with = FRT capital_scope = { is_controlled_by = FRO } } }
+        FRT = {
+            if = {
+                limit = { FRT_caves_offer_valid = yes has_country_flag = FRT_caves_retry_offer }
+                FRT_caves_counter_retry = yes
+            }
+        }
+    }
+    option = {
+        name = frt_caves.11.refuse
+        trigger = { FRT = { FRT_caves_offer_valid = yes has_country_flag = FRT_caves_retry_offer } }
+        ai_chance = { base = 100 modifier = { factor = 0 is_in_faction_with = FRT capital_scope = { is_controlled_by = FRO } } }
+        FRT = {
+            if = {
+                limit = { FRT_caves_offer_valid = yes has_country_flag = FRT_caves_retry_offer }
+                FRT_caves_refuse_retry = yes
+            }
+        }
+    }
+    option = {
+        name = frt_caves.offer_stale
+        trigger = { NOT = { FRT = { FRT_caves_offer_valid = yes has_country_flag = FRT_caves_retry_offer } } }
+        ai_chance = { base = 100 }
+    }
+}

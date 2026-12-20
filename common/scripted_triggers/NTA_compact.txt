@@ -1,0 +1,16 @@
+NTA_compact_eligible = {
+ NTA = { exists = yes is_subject = no has_capitulated = no }
+ RSW = {
+  exists = yes
+  is_subject = no
+  has_capitulated = no
+  is_neighbor_of = NTA
+  NOT = { has_war_with = NTA }
+ }
+}
+
+NTA_compact_current = {
+ NTA_compact_eligible = yes
+ NTA = { has_country_flag = NTA_compact_accepted has_military_access_to = RSW }
+ RSW = { has_military_access_to = NTA }
+}
