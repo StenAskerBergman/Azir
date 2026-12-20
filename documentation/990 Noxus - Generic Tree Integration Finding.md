@@ -1,0 +1,9 @@
+# Local country focus integration finding
+
+19 December 2026 · Static source inspection; native selection and layout untested.
+
+Local [generic.txt](../common/national_focus/generic.txt) defines `generic_focus` as `default = yes` and connects five shared roots: industry, army, aviation, naval and political. The local [shared-focus file](../common/national_focus/generic-shared_focus.txt) has 93 ID definitions. Neither the local focus-directory scan nor the installed Workshop Runeterra scan found a dedicated BLZ, DEL or WAR tree selector. This is not proof of the tree actually selected after every dependency is loaded.
+
+A short dedicated tree would displace normal generic progression for its country. Copying all generic nodes into three country trees risks exceeding the baseline's conservative across-campaign count once existing generic nodes are included. Adding country-specific roots to the one global generic tree changes the source shared by all generic countries; conditional visibility, layout, shared-focus inclusion and the native selection behavior need proof before treating that as safe. The local generic files are untracked integrated runtime copies in a shared checkout, so unrelated work must be preserved.
+
+The current local decisions provide limited BLZ, DEL and WAR content without replacing their assigned tree. They do not constitute the complete proposed focus campaigns. Before integration, reconcile the user's focus cap with how inherited generic nodes are counted; inspect the effective load order and selection for each country; then test a single hidden branch for unrelated generic countries, actual branch visibility and placement, save/reload and multiplayer. Preserve existing generic and authored focus artwork. No map ownership changes follow from this finding.
