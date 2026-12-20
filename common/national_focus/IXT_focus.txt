@@ -542,4 +542,25 @@ focus_tree = {
         completion_reward = { set_country_flag = IXT_shared_watch_authorized }
         ai_will_do = { factor = 16 }
     }
+    # Ixtal uses its aviation progression for the inherited naval-air research bonus.
+    focus = {
+        id = IXT_naval_air_effort
+        icon = GFX_goal_generic_air_naval_bomber
+        prerequisite = { focus = aviation_effort_2 }
+        x = 1
+        y = 1
+        relative_position_id = aviation_effort_2
+        cost = 10
+        search_filters = { FOCUS_FILTER_RESEARCH }
+        available_if_capitulated = yes
+        completion_reward = {
+            add_tech_bonus = {
+                name = nav_bomber_bonus
+                bonus = 1.0
+                ahead_reduction = 2
+                uses = 1
+                category = naval_bomber
+            }
+        }
+    }
 }
