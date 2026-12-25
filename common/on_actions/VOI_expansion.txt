@@ -1,0 +1,31 @@
+on_actions = {
+    on_weekly = {
+        effect = {
+            if = {
+                limit = { VOI_ai_host = yes }
+                if = {
+                    limit = { has_war = yes }
+                    VOI_ai_prioritise_front = yes
+                }
+                else_if = {
+                    limit = {
+                        VOI_ai_can_expand = yes
+                        NOT = { has_country_flag = VOI_ai_preparing }
+                        NOT = { has_country_flag = VOI_ai_recovering }
+                    }
+                    VOI_ai_plan_invasion = yes
+                }
+            }
+        }
+    }
+    # Even a short intervening war invalidates preparations.
+    on_war = {
+        effect = {
+            if = {
+                limit = { has_country_flag = VOI_ai_preparing }
+                clr_country_flag = VOI_ai_preparing
+                set_country_flag = { flag = VOI_ai_recovering days = 45 }
+            }
+        }
+    }
+}

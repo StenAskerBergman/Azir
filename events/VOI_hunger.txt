@@ -1,0 +1,155 @@
+add_namespace = voi_hunger
+
+country_event = {
+    id = voi_hunger.1
+    title = voi_hunger.1.t
+    desc = voi_hunger.1.d
+    is_triggered_only = yes
+    trigger = { VOI_hunger_active = yes VOI_hunger_nation = yes }
+    option = { name = voi_hunger.1.a }
+}
+
+country_event = {
+    id = voi_hunger.2
+    title = voi_hunger.2.t
+    desc = voi_hunger.2.d
+    is_triggered_only = yes
+    trigger = { VOI_hunger_active = yes VOI_hunger_nation = yes }
+    option = { name = voi_hunger.2.a add_command_power = 10 }
+}
+
+country_event = {
+    id = voi_hunger.3
+    title = voi_hunger.3.t
+    desc = voi_hunger.3.d
+    is_triggered_only = yes
+    trigger = { VOI_hunger_active = yes VOI_hunger_nation = yes }
+    option = { name = voi_hunger.3.a custom_effect_tooltip = VOI_hunger_offer_tt }
+}
+
+country_event = {
+    id = voi_hunger.4
+    title = voi_hunger.4.t
+    desc = voi_hunger.4.d
+    is_triggered_only = yes
+    trigger = { VOI_hunger_active = yes VOI_hunger_nation = yes }
+    option = {
+        name = voi_hunger.4.a
+        ai_chance = { factor = 75 }
+        add_political_power = -15
+        add_command_power = 20
+        set_country_flag = VOI_hunger_delegation
+    }
+    option = {
+        name = voi_hunger.4.b
+        ai_chance = { factor = 25 }
+    }
+}
+
+country_event = {
+    id = voi_hunger.5
+    title = voi_hunger.5.t
+    desc = voi_hunger.5.d
+    is_triggered_only = yes
+    trigger = { VOI_hunger_can_defend = yes }
+    option = {
+        name = voi_hunger.5.a
+        trigger = { VOI_hunger_can_defend = yes }
+        ai_chance = {
+            factor = 60
+            modifier = { factor = 3 has_country_flag = VOI_hunger_delegation }
+            modifier = { factor = 0.25 has_war = yes }
+        }
+        custom_effect_tooltip = VOI_hunger_join_tt
+        hidden_effect = {
+            if = {
+                limit = { VOI_hunger_can_defend = yes }
+                add_to_war = {
+                    targeted_alliance = event_target:VOI_hunger_defender
+                    enemy = event_target:VOI_hunger_host
+                    hostility_reason = asked_to_join
+                    single_target_only = yes
+                }
+            }
+        }
+    }
+    option = {
+        name = voi_hunger.5.b
+        ai_chance = { factor = 40 }
+    }
+}
+
+country_event = {
+    id = voi_hunger.6
+    title = voi_hunger.6.t
+    desc = voi_hunger.6.d
+    is_triggered_only = yes
+    trigger = { has_global_flag = VOI_hunger_ended VOI_hunger_nation = yes }
+    option = { name = voi_hunger.6.a }
+}
+
+country_event = {
+    id = voi_hunger.7
+    title = voi_hunger.7.t
+    desc = voi_hunger.7.d
+    is_triggered_only = yes
+    trigger = { VOI_hunger_bilateral = yes has_country_flag = VOI_hunger_offer@FROM }
+    option = {
+        name = voi_hunger.7.a
+        trigger = { VOI_hunger_bilateral = yes has_country_flag = VOI_hunger_offer@FROM }
+        ai_chance = {
+            factor = 70
+            modifier = { factor = 2 has_country_flag = VOI_hunger_delegation }
+        }
+        custom_effect_tooltip = VOI_hunger_accept_tt
+        hidden_effect = {
+            if = {
+                limit = { VOI_hunger_bilateral = yes has_country_flag = VOI_hunger_offer@FROM }
+                white_peace = FROM
+                if = {
+                    limit = { NOT = { has_war_with = FROM } }
+                    set_truce = { target = FROM days = 180 }
+                    FROM = { country_event = { id = voi_hunger.8 } }
+                }
+                else = { FROM = { country_event = { id = voi_hunger.10 } } }
+            }
+        }
+    }
+    option = {
+        name = voi_hunger.7.b
+        ai_chance = { factor = 30 }
+        hidden_effect = {
+            if = {
+                limit = { VOI_hunger_active = yes FROM = { exists = yes } has_war_with = FROM }
+                FROM = { country_event = { id = voi_hunger.10 } }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = voi_hunger.8
+    title = voi_hunger.8.t
+    desc = voi_hunger.8.d
+    is_triggered_only = yes
+    trigger = { exists = yes }
+    option = { name = voi_hunger.8.a }
+}
+
+country_event = {
+    id = voi_hunger.9
+    title = voi_hunger.9.t
+    desc = voi_hunger.9.d
+    is_triggered_only = yes
+    trigger = { has_country_flag = VOI_rupture_exhausted }
+    option = { name = voi_hunger.9.a }
+}
+
+country_event = {
+    id = voi_hunger.10
+    title = voi_hunger.10.t
+    desc = voi_hunger.10.d
+    is_triggered_only = yes
+    trigger = { exists = yes }
+    option = { name = voi_hunger.10.a }
+}

@@ -1,0 +1,53 @@
+BLZ_port_accounts_category = {
+ BLZ_propose_charter = {
+  icon = generic_political_discourse cost = 25 fire_only_once = no
+  visible = { has_completed_focus = BLZ_barrels_wells has_completed_focus = BLZ_hearing_in_the_bells has_country_flag = BLZ_representation_settled NOT = { has_country_flag = BLZ_charter_agreed } NOT = { has_country_flag = BLZ_charter_local } }
+  available = { BLZ_charter_participants_valid = yes NOT = { has_country_flag = BLZ_charter_agreed } NOT = { has_country_flag = BLZ_charter_local } NOT = { has_country_flag = BLZ_charter_pending } NOT = { has_country_flag = BLZ_charter_counter_pending } NOT = { has_country_flag = BLZ_charter_cooldown } }
+  complete_effect = { if = { limit = { BLZ_charter_participants_valid = yes NOT = { has_country_flag = BLZ_charter_agreed } NOT = { has_country_flag = BLZ_charter_local } NOT = { has_country_flag = BLZ_charter_pending } NOT = { has_country_flag = BLZ_charter_counter_pending } NOT = { has_country_flag = BLZ_charter_cooldown } } clr_country_flag = BLZ_charter_refused clr_country_flag = BLZ_charter_expired clr_country_flag = BLZ_charter_authority_interrupted clr_country_flag = BLZ_charter_was_independent clr_country_flag = BLZ_charter_was_subject if = { limit = { is_subject = yes } set_country_flag = BLZ_charter_was_subject overlord = { save_global_event_target_as = BLZ_charter_overlord } } else = { set_country_flag = BLZ_charter_was_independent } set_country_flag = BLZ_charter_authority_recorded set_country_flag = BLZ_charter_pending set_country_flag = { flag = BLZ_charter_window days = 30 } set_country_flag = { flag = BLZ_charter_cooldown days = 90 } NOX = { country_event = { id = blz_charter.1 days = 1 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 1 }
+ }
+ BLZ_fund_local_charter = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_completed_focus = BLZ_barrels_wells has_completed_focus = BLZ_hearing_in_the_bells has_country_flag = BLZ_representation_settled NOT = { has_country_flag = BLZ_charter_agreed } NOT = { has_country_flag = BLZ_charter_local } }
+  available = { has_capitulated = no 99 = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = BLZ_charter_pending } NOT = { has_country_flag = BLZ_charter_counter_pending } OR = { has_country_flag = BLZ_charter_refused has_country_flag = BLZ_charter_expired NOT = { BLZ_charter_participants_valid = yes } } }
+  complete_effect = { if = { limit = { has_capitulated = no 99 = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = BLZ_charter_pending } NOT = { has_country_flag = BLZ_charter_counter_pending } NOT = { has_country_flag = BLZ_charter_agreed } NOT = { has_country_flag = BLZ_charter_local } OR = { has_country_flag = BLZ_charter_refused has_country_flag = BLZ_charter_expired NOT = { BLZ_charter_participants_valid = yes } } } set_country_flag = BLZ_charter_local if = { limit = { has_idea = BLZ_two_sides_of_port } remove_ideas = BLZ_two_sides_of_port } add_political_power = 15 } }
+  ai_will_do = { factor = 1 }
+ }
+ BLZ_accept_charter_counter = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = BLZ_charter_counter_pending }
+  available = { BLZ_charter_participants_valid = yes BLZ_charter_recorded_authority_valid = yes has_country_flag = BLZ_charter_window has_country_flag = BLZ_administration_accounts_published }
+  complete_effect = { if = { limit = { BLZ_charter_participants_valid = yes BLZ_charter_recorded_authority_valid = yes has_country_flag = BLZ_charter_counter_pending has_country_flag = BLZ_charter_window has_country_flag = BLZ_administration_accounts_published } clr_country_flag = BLZ_charter_counter_pending clr_country_flag = BLZ_charter_window set_country_flag = BLZ_charter_counter_accepted set_country_flag = BLZ_charter_agreed if = { limit = { has_idea = BLZ_two_sides_of_port } remove_ideas = BLZ_two_sides_of_port } } }
+  ai_will_do = { factor = 1 }
+ }
+ BLZ_refuse_charter_counter = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = BLZ_charter_counter_pending }
+  available = { BLZ_charter_participants_valid = yes BLZ_charter_recorded_authority_valid = yes has_country_flag = BLZ_charter_window }
+  complete_effect = { if = { limit = { BLZ_charter_participants_valid = yes BLZ_charter_recorded_authority_valid = yes has_country_flag = BLZ_charter_counter_pending has_country_flag = BLZ_charter_window } clr_country_flag = BLZ_charter_counter_pending clr_country_flag = BLZ_charter_window set_country_flag = BLZ_charter_refused } }
+  ai_will_do = { factor = 1 }
+ }
+}
+NOX_trifarix_category = {
+ NOX_accept_blz_charter = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { BLZ = { has_country_flag = BLZ_charter_pending } }
+  available = { BLZ_charter_participants_valid = yes BLZ_charter_recorded_authority_valid = yes BLZ = { has_country_flag = BLZ_charter_pending has_country_flag = BLZ_charter_window } }
+  complete_effect = { if = { limit = { BLZ_charter_participants_valid = yes BLZ_charter_recorded_authority_valid = yes BLZ = { has_country_flag = BLZ_charter_pending has_country_flag = BLZ_charter_window } } BLZ = { clr_country_flag = BLZ_charter_pending clr_country_flag = BLZ_charter_window set_country_flag = BLZ_charter_agreed if = { limit = { has_idea = BLZ_two_sides_of_port } remove_ideas = BLZ_two_sides_of_port } } } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_refuse_blz_charter = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { BLZ = { has_country_flag = BLZ_charter_pending } }
+  available = { BLZ_charter_participants_valid = yes BLZ_charter_recorded_authority_valid = yes BLZ = { has_country_flag = BLZ_charter_pending has_country_flag = BLZ_charter_window } }
+  complete_effect = { if = { limit = { BLZ_charter_participants_valid = yes BLZ_charter_recorded_authority_valid = yes BLZ = { has_country_flag = BLZ_charter_pending has_country_flag = BLZ_charter_window } } BLZ = { clr_country_flag = BLZ_charter_pending clr_country_flag = BLZ_charter_window set_country_flag = BLZ_charter_refused } } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_counter_blz_charter = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { BLZ = { has_country_flag = BLZ_charter_pending } }
+  available = { BLZ_charter_participants_valid = yes BLZ_charter_recorded_authority_valid = yes BLZ = { has_country_flag = BLZ_charter_pending has_country_flag = BLZ_charter_window } }
+  complete_effect = { if = { limit = { BLZ_charter_participants_valid = yes BLZ_charter_recorded_authority_valid = yes BLZ = { has_country_flag = BLZ_charter_pending has_country_flag = BLZ_charter_window } } BLZ = { clr_country_flag = BLZ_charter_pending set_country_flag = BLZ_charter_counter_pending set_country_flag = { flag = BLZ_charter_window days = 30 } country_event = { id = blz_charter.2 days = 1 } } } }
+  ai_will_do = { factor = 1 }
+ }
+}

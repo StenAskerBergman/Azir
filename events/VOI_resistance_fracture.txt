@@ -1,0 +1,121 @@
+add_namespace = icathia
+
+country_event = {
+    id = icathia.10
+    title = icathia.10.t
+    desc = icathia.10.d
+    picture = GFX_report_event_azir_icathia_remnants
+    is_triggered_only = yes
+    trigger = { VOI_can_fracture = yes }
+    immediate = { VOI_form_rival_government = yes }
+    option = { name = icathia.10.a }
+}
+
+country_event = {
+    id = icathia.11
+    title = icathia.11.t
+    desc = icathia.11.d
+    picture = GFX_report_event_azir_icathia_remnants
+    is_triggered_only = yes
+    option = { name = icathia.11.a }
+}
+
+country_event = {
+    id = icathia.12
+    hidden = yes
+    is_triggered_only = yes
+    trigger = {
+        has_country_flag = VOI_primary_civil_war_side
+        has_country_flag = resisted_the_void
+        NOT = { has_country_flag = VOI_settlement_begun }
+        NOT = { any_enemy_country = { has_country_flag = embraced_the_void } }
+    }
+    immediate = {
+        set_country_flag = VOI_settlement_begun
+        if = {
+            limit = { VOI_rival_survives = yes }
+            country_event = { id = icathia.13 }
+        }
+        else_if = {
+            limit = { NOT = { has_country_flag = VOI_resistance_fractured } }
+            country_event = { id = icathia.7 }
+        }
+    }
+}
+
+country_event = {
+    id = icathia.13
+    title = icathia.13.t
+    desc = icathia.13.d
+    picture = GFX_report_event_azir_icathia_remnants
+    is_triggered_only = yes
+    immediate = { country_event = { id = icathia.14 days = 180 } }
+    option = { name = icathia.13.a }
+}
+
+# Settle with the government that actually fought the Void. No second splinter.
+country_event = {
+    id = icathia.14
+    hidden = yes
+    is_triggered_only = yes
+    trigger = {
+        has_country_flag = VOI_settlement_begun
+        VOI_rival_survives = yes
+        NOT = { has_country_flag = VOI_settlement_decided }
+    }
+    immediate = {
+        if = {
+            limit = { OR = { has_civil_war = yes any_enemy_country = { has_country_flag = embraced_the_void } } }
+            country_event = { id = icathia.14 days = 14 }
+        }
+        else = {
+            random_other_country = {
+                limit = { has_country_flag = VOI_rival_government has_capitulated = no }
+                save_event_target_as = VOI_settlement_rival
+            }
+            if = {
+                limit = {
+                    has_event_target = VOI_settlement_rival
+                    NOT = { has_war_with = event_target:VOI_settlement_rival }
+                }
+                set_country_flag = VOI_settlement_decided
+                if = {
+                    limit = {
+                        OR = {
+                            NOT = { has_stability < 0.55 }
+                            has_completed_focus = VOI_revive_the_grand_wizard_council
+                        }
+                    }
+                    annex_country = { target = event_target:VOI_settlement_rival transfer_troops = yes }
+                    country_event = { id = icathia.15 }
+                }
+                else = {
+                    event_target:VOI_settlement_rival = {
+                        set_rule = { can_join_factions = yes can_create_factions = yes }
+                        declare_war_on = { target = ROOT type = civil_war }
+                        add_civil_war_target = ROOT
+                    }
+                    country_event = { id = icathia.16 }
+                }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = icathia.15
+    title = icathia.15.t
+    desc = icathia.15.d
+    picture = GFX_report_event_azir_icathia_remnants
+    is_triggered_only = yes
+    option = { name = icathia.15.a }
+}
+
+country_event = {
+    id = icathia.16
+    title = icathia.16.t
+    desc = icathia.16.d
+    picture = GFX_report_event_azir_icathia_remnants
+    is_triggered_only = yes
+    option = { name = icathia.16.a }
+}

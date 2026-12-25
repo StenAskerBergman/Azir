@@ -1,0 +1,17 @@
+# Called when either the patrol or the rescue starts, and when temporary protection ends.
+TAR_check_shelter_patrol = {
+    if = {
+        limit = {
+            tag = TAR
+            has_country_flag = TAR_lunari_families_sheltered
+            NOR = {
+                TAR_lunari_public_worship = yes
+                has_country_flag = TAR_shelter_patrol_seen
+                has_country_flag = TAR_lunari_families_home
+                has_country_flag = TAR_pledge_release_kept
+            }
+        }
+        set_country_flag = TAR_shelter_patrol_seen
+        country_event = { id = tar_unified.90 }
+    }
+}

@@ -1,4 +1,4 @@
-﻿# Shurima opening and regional decisions
+# Shurima opening and regional decisions
 
 Updated 23 November 2026. The opening and labor laws below are implemented in the local checkout. The hunt, succession and investigation notes record the design still to settle.
 
@@ -98,3 +98,28 @@ Before the repair, I compared the **Shurima** decision against **Demacia** in th
 - In **Decisions → The Question of Slavery**, take the child bill, then test the Rights Act on one branch and the Slaver Rights Act on another. Expect a single timed bill in progress, the licensing spirit to clear when Rights passes, and the original spirit to disappear only when emancipation completes. Reload once during a debate to verify its timer and gating.
 - The referenced Project Folders chat points to an Auto Chess session. I found **Coding Hoi4 - Shurima** discussions through chat history, including **Shuriman Update Polls**, which records your original distinction between Azir’s consolidation, Xerath and Renekton’s conflict, Nazumah’s independence and Shakkal raiders. Targon discussion and the recent syntax repair are parked for a separate pass.
 
+
+
+## Marai dockyard response decision — 18 December 2026
+
+The author approved the exact gameplay on 18 December. Seizure offers negotiation for 35 political power or -10% national dockyard output for 90 days. Partnership offers investment of 35 political power for +10% national dockyard output for 180 days or 15 extra naval experience for free. Both original focus rewards and the five-day delay are preserved. Paid options require at least 35 PP, and free options remain available. Only these consequences are implemented.
+
+### Seize the Marai Coast
+
+`SHU_marai_dockyards` accepts either Recognize Solari Rule (`SHU_restore_solari`) or Demand Nazumah's Annexation (`SHU_annex_nazumah`). It permits completion while capitulated. Its current description reads “Bring the Marai lands directly under imperial control and turn their annexation toward our naval ambitions. Where we own and control a coastal site, establish new dockyard capacity and draw on the experience gained for Shurima's maritime service.”
+
+It sets `has_marai_dockyards`, annexes `MAR` if that country is present, adds one building slot and two instant dockyards to a random owned and controlled coastal state, grants 20 navy experience, and calls `SHU_marai_dockyards.1` after five days.
+
+### Marai Shipbuilding Company
+
+`SHU_marai_dockyards_company` requires Invite Nazumah to Our Alliance (`SHU_nazumah_alliance`) and Restore the Moonstone Accord (`SHU_moonstone`), with `SHU_has_moonstone` set. Its description reads “With the Moonstone secured and an alliance with Nazumah established, we can develop the Marai shipbuilding partnership. Where we hold a coastal state, new dockyards will strengthen our naval industry.”
+
+It sets `has_marai_dockyards`, adds the same random coastal slot and two dockyards, grants 20 navy experience, and queues its own `SHU_marai_dockyards.2` after five days. It has no annexation effect. The shared flag has no current consumer in common, events or history, so it cannot identify which route was taken without inspecting completed focuses.
+
+### Country and diplomacy constraints
+
+MAR history sets capital 120 and supplies no leader, OOB or opening ownership. Its cores are 119, 120 and 122 (NAZ-owned), 126 and 127 (SHK-owned), and 158 (TAR-owned). Dockyard construction does not select or mark any of those six states. The approved consequences affect national output, so no worksite selection or new state tracking is required.
+
+The existing Moonstone chain begins with Nami's explanation in `shurima_moonstone.1`, setting `SHU_aiding_moonstone_quest` and adding 2% stability. Restore the Moonstone Accord requires Nami, that quest flag, and the absence of `SHU_has_moonstone`, then grants 25 political power and 10 navy experience and calls `shurima_moonstone.2`. The petition can reach Diana only while TAR exists, is at peace with SHU, and has `TAR_diana`. An independent search is already available as an alternative. The search decision costs 50 political power and takes 30 days. The authored description explicitly leaves cooperation contingent. Preserve this existing diplomacy and Nami/Diana availability pending the agreed response mechanics.
+
+The approved choices are implemented in events/SHU_marai_dockyard_events.txt with timed ideas in common/ideas/SHU_marai_dockyard_ideas.txt. AI weights are 70 for each affordable paid option and 30 for each free alternative. A distinct playable Marai start remains a separate unresolved scope decision. Native delivery, all four outcomes, affordability boundaries, duration expiry and reload checks remain open.

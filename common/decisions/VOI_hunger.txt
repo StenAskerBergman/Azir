@@ -1,0 +1,31 @@
+VOI_hunger_conference = {
+    VOI_offer_ceasefire = {
+        icon = generic_decision
+        targets = { SHU XER SHK NAZ CRY KAL NAS }
+        target_root_trigger = { VOI_hunger_nation = yes has_global_flag = VOI_hunger_ceasefires }
+        target_trigger = { FROM = { VOI_hunger_nation = yes has_war_with = ROOT } }
+        cost = 0
+        fire_only_once = no
+        available = {
+            VOI_hunger_bilateral = yes
+            NOT = { has_country_flag = VOI_hunger_offer@FROM }
+        }
+        complete_effect = {
+            custom_effect_tooltip = VOI_hunger_offer_tt
+            hidden_effect = {
+                if = {
+                    limit = {
+                        VOI_hunger_bilateral = yes
+                        NOT = { has_country_flag = VOI_hunger_offer@FROM }
+                    }
+                    set_country_flag = { flag = VOI_hunger_offer@FROM days = 60 value = 1 }
+                    FROM = {
+                        set_country_flag = { flag = VOI_hunger_offer@ROOT days = 60 value = 1 }
+                        country_event = { id = voi_hunger.7 }
+                    }
+                }
+            }
+        }
+        ai_will_do = { factor = 4 }
+    }
+}

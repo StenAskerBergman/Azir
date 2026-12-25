@@ -1,0 +1,42 @@
+add_namespace = nox_baseline_contracts
+country_event = {
+	id = nox_baseline_contracts.1
+	title = nox_baseline_contracts.1.t
+	desc = nox_baseline_contracts.1.d
+	is_triggered_only = yes
+	option = {
+		name = nox_baseline_contracts.1.a
+		trigger = { has_capitulated = no capital_scope = { is_controlled_by = WAR } NOX = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = NOX } has_country_flag = NOX_baseline_survey_pending NOT = { has_war_with = WAR } } }
+		ai_chance = { factor = 60 }
+		set_country_flag = NOX_baseline_survey_managed set_country_flag = { flag = NOX_baseline_survey_active days = 180 }
+		add_timed_idea = { idea = NOX_baseline_survey_contract days = 180 }
+		NOX = { clr_country_flag = NOX_baseline_survey_pending set_country_flag = NOX_baseline_survey_closed set_country_flag = NOX_baseline_survey_managed set_country_flag = { flag = NOX_baseline_survey_active days = 180 } add_timed_idea = { idea = NOX_baseline_survey_contract days = 180 } country_event = { id = nox_baseline_contracts.3 days = 1 } }
+	}
+	option = {
+		name = nox_baseline_contracts.1.b
+		ai_chance = { factor = 40 }
+		if = { limit = { NOX = { exists = yes has_country_flag = NOX_baseline_survey_pending } } NOX = { clr_country_flag = NOX_baseline_survey_pending NOX_warmason_refund_survey_escrow = yes country_event = { id = nox_baseline_contracts.4 days = 1 } } }
+	}
+}
+country_event = {
+	id = nox_baseline_contracts.2
+	title = nox_baseline_contracts.2.t
+	desc = nox_baseline_contracts.2.d
+	is_triggered_only = yes
+	option = {
+		name = nox_baseline_contracts.2.a
+		trigger = { has_capitulated = no capital_scope = { is_controlled_by = ZAU } NOX = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = NOX } has_country_flag = NOX_baseline_exchange_pending NOT = { has_war_with = ZAU } } }
+		ai_chance = { factor = 60 }
+		add_tech_bonus = { name = NOX_baseline_exchange_zaun bonus = 0.5 uses = 1 category = industry }
+		NOX = { clr_country_flag = NOX_baseline_exchange_pending set_country_flag = NOX_baseline_exchange_closed add_tech_bonus = { name = NOX_baseline_exchange_noxus bonus = 0.5 uses = 1 category = industry } country_event = { id = nox_baseline_contracts.5 days = 1 } }
+	}
+	option = {
+		name = nox_baseline_contracts.2.b
+		ai_chance = { factor = 40 }
+		if = { limit = { NOX = { exists = yes has_country_flag = NOX_baseline_exchange_pending } } NOX = { clr_country_flag = NOX_baseline_exchange_pending country_event = { id = nox_baseline_contracts.6 days = 1 } } }
+	}
+}
+country_event = { id = nox_baseline_contracts.3 title = nox_baseline_contracts.3.t desc = nox_baseline_contracts.3.d is_triggered_only = yes option = { name = nox_baseline_contracts.ok } }
+country_event = { id = nox_baseline_contracts.4 title = nox_baseline_contracts.4.t desc = nox_baseline_contracts.4.d is_triggered_only = yes option = { name = nox_baseline_contracts.ok } }
+country_event = { id = nox_baseline_contracts.5 title = nox_baseline_contracts.5.t desc = nox_baseline_contracts.5.d is_triggered_only = yes option = { name = nox_baseline_contracts.ok } }
+country_event = { id = nox_baseline_contracts.6 title = nox_baseline_contracts.6.t desc = nox_baseline_contracts.6.d is_triggered_only = yes option = { name = nox_baseline_contracts.ok } }

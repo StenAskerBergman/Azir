@@ -1,0 +1,157 @@
+NOX_trifarix_category = {
+ NOX_reconsider_public_record = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_hear_the_dissent NOT = { has_completed_focus = NOX_publish_the_dissents } NOT = { has_country_flag = NOX_public_record_passed } NOT = { has_country_flag = NOX_public_hearing_open } NOT = { has_country_flag = NOX_public_hearing_active } NOT = { has_country_flag = NOX_public_hearing_ready } NOT = { has_country_flag = NOX_public_hearing_reserved } }
+  available = { NOX_public_hearing_context = yes NOT = { has_country_flag = NOX_public_hearing_cooldown } }
+  cost = 0 fire_only_once = no
+  complete_effect = { NOX_vote_public_record = yes }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_reconsider_emergency_commission = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_hear_the_dissent NOT = { has_country_flag = NOX_baseline_commission_was_approved } NOT = { has_idea = NOX_baseline_emergency_council } NOT = { has_country_flag = NOX_emergency_hearing_open } NOT = { has_country_flag = NOX_emergency_hearing_active } NOT = { has_country_flag = NOX_emergency_hearing_ready } NOT = { has_country_flag = NOX_emergency_approval_reserved } }
+  available = { NOT = { has_country_flag = NOX_emergency_hearing_cooldown } NOX_emergency_context_valid = yes }
+  cost = 0
+  fire_only_once = no
+  complete_effect = { NOX_vote_emergency_commission = yes }
+  ai_will_do = { factor = 1 }
+ }
+
+ NOX_baseline_invite_delegates = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_baseline_convention_open }
+  available = { NOX_public_docket_clear = yes NOT = { has_idea = NOX_baseline_sealed_cabinet } NOT = { has_country_flag = NOX_baseline_delegates_pending } NOT = { has_completed_focus = NOX_publish_the_dissents } NOT = { has_completed_focus = NOX_baseline_provincial_charter } NOT = { has_idea = NOX_baseline_emergency_council } NOX_trifarix_mechanic_active = yes OR = { AND = { exists = DEL DEL = { is_subject_of = NOX } NOT = { has_war_with = DEL } } AND = { exists = WAR WAR = { is_subject_of = NOX } NOT = { has_war_with = WAR } } } }
+  cost = 25
+  fire_only_once = yes
+  days_re_enable = 90
+  complete_effect = {
+   set_country_flag = NOX_baseline_delegates_pending
+   clr_country_flag = NOX_baseline_del_delegate
+   clr_country_flag = NOX_baseline_del_replied
+   clr_country_flag = NOX_baseline_war_replied
+   clr_country_flag = NOX_baseline_war_delegate
+   clr_country_flag = NOX_baseline_charter_votes_passed
+   if = { limit = { exists = DEL DEL = { is_subject_of = NOX } NOT = { has_war_with = DEL } } DEL = { country_event = { id = nox_baseline.30 days = 1 } } }
+   if = { limit = { exists = WAR WAR = { is_subject_of = NOX } NOT = { has_war_with = WAR } } WAR = { country_event = { id = nox_baseline.31 days = 1 } } }
+   country_event = { id = nox_baseline.32 days = 30 }
+  }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_vote_charter = {
+  icon = generic_political_discourse allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_baseline_convention_open NOT = { has_country_flag = NOX_baseline_charter_votes_passed } }
+  available = { NOX_charter_payroll_ready = yes NOX_public_docket_clear = yes NOX_charter_context = yes NOX_charter_docket_clear = yes NOT = { has_country_flag = NOX_charter_cooldown } }
+  cost = 0 fire_only_once = no
+  complete_effect = { set_country_flag = NOX_charter_open set_country_flag = NOX_charter_revised }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_domestic_convention = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_baseline_convention_open }
+  available = { NOT = { has_country_flag = NOX_baseline_delegates_pending } NOT = { OR = { AND = { has_country_flag = NOX_baseline_del_delegate exists = DEL DEL = { is_subject_of = NOX } NOT = { has_war_with = DEL } } AND = { has_country_flag = NOX_baseline_war_delegate exists = WAR WAR = { is_subject_of = NOX } NOT = { has_war_with = WAR } } } } }
+  fire_only_once = yes
+  complete_effect = { add_political_power = 15 }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_guild_accounts_hearing = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_the_faceless_seat }
+  available = { NOX_trifarix_mechanic_active = yes }
+  cost = 25
+  fire_only_once = yes
+  complete_effect = { country_event = { id = nox_baseline.40 } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_rose_intermediaries_hearing = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_the_black_rose_question }
+  available = { NOX_trifarix_mechanic_active = yes }
+  cost = 25
+  fire_only_once = yes
+  complete_effect = { country_event = { id = nox_baseline.41 } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_crimson_credit_hearing = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_the_crimson_circle }
+  available = { NOX_trifarix_mechanic_active = yes }
+  cost = 25
+  fire_only_once = yes
+  complete_effect = { country_event = { id = nox_baseline.42 } }
+  ai_will_do = { factor = 1 }
+ }
+
+ NOX_reconsider_guile_cabinet = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_baseline_cabinet_countersignatures NOT = { has_country_flag = NOX_baseline_cabinet_vote_passed } }
+  available = { NOX_charter_docket_clear = yes NOX_public_docket_clear = yes has_country_leader = { character = swainn ruling_only = yes } has_character = darius NOX_trifarix_mechanic_active = yes NOT = { has_idea = NOX_baseline_emergency_council } NOT = { has_completed_focus = NOX_publish_the_dissents } NOT = { has_completed_focus = NOX_baseline_provincial_charter } }
+  cost = 25
+  fire_only_once = no
+  days_re_enable = 90
+  complete_effect = { NOX_vote_guile_cabinet = yes }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_review_cabinet_orders = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_idea = NOX_baseline_sealed_cabinet }
+  available = { has_country_leader = { character = swainn ruling_only = yes } has_idea = NOX_baseline_sealed_cabinet NOX_trifarix_mechanic_active = yes }
+  cost = 25
+  fire_only_once = no
+  days_re_enable = 180
+  complete_effect = { country_event = { id = nox_baseline.60 } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_rose_retry_backers = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_baseline_rose_approach NOT = { has_country_flag = NOX_baseline_rose_backers_ready } }
+  available = { has_character = leblanc has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes }
+  cost = 25
+  fire_only_once = no
+  days_re_enable = 90
+  complete_effect = { NOX_baseline_rose_seek_support = yes }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_crimson_retry_backers = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_baseline_crimson_approach NOT = { has_country_flag = NOX_baseline_crimson_backers_ready } }
+  available = { has_character = vladimir has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes }
+  cost = 25
+  fire_only_once = no
+  days_re_enable = 90
+  complete_effect = { NOX_baseline_crimson_seek_support = yes }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_rose_reoffer_terms = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_baseline_rose_terms }
+  available = { has_character = leblanc has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes has_country_flag = NOX_baseline_rose_backers_ready NOT = { has_idea = NOX_baseline_rose_arrangement } NOT = { has_idea = NOX_baseline_crimson_arrangement } }
+  cost = 25
+  fire_only_once = no
+  days_re_enable = 180
+  complete_effect = { country_event = { id = nox_baseline.90 } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_crimson_reoffer_terms = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_baseline_crimson_terms }
+  available = { has_character = vladimir has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes has_country_flag = NOX_baseline_crimson_backers_ready NOT = { has_idea = NOX_baseline_rose_arrangement } NOT = { has_idea = NOX_baseline_crimson_arrangement } }
+  cost = 25
+  fire_only_once = no
+  days_re_enable = 180
+  complete_effect = { country_event = { id = nox_baseline.91 } }
+  ai_will_do = { factor = 1 }
+ }
+}

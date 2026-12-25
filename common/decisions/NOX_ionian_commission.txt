@@ -1,0 +1,16 @@
+NOX_frontier_settlement = {
+ NOX_ionian_dispatch_joint = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = NOX_ionian_commission_active NOT = { has_country_flag = NOX_ionian_commission_dispatched } }
+  available = { NOX_ionian_joint_live = yes NOT = { has_country_flag = NOX_ionian_commission_preparing } NOT = { has_country_flag = NOX_basilich_audit_pending } NOT = { has_wargoal_against = ION } NIO = { has_completed_focus = NIO_assemble_expeditionary_command } }
+  complete_effect = { if = { limit = { NOX_ionian_joint_live = yes NOT = { has_country_flag = NOX_ionian_commission_preparing } NOT = { has_country_flag = NOX_basilich_audit_pending } NOT = { has_wargoal_against = ION } NIO = { has_completed_focus = NIO_assemble_expeditionary_command } } set_country_flag = NOX_ionian_commission_dispatched set_country_flag = NOX_ionian_joint_dispatch_recorded set_country_flag = { flag = NOX_ionian_dispatch_window days = 30 } create_wargoal = { type = NOX_ionian_expedition_wargoal target = ION } ION = { country_event = { id = nox_ionian_vote.2 } } } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_ionian_cancel_joint = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = NOX_ionian_commission_active }
+  available = { NOT = { has_war_with = ION } }
+  complete_effect = { if = { limit = { has_country_flag = NOX_ionian_commission_active NOT = { has_war_with = ION } } NOX_ionian_joint_close = yes } }
+  ai_will_do = { factor = 0 }
+ }
+}

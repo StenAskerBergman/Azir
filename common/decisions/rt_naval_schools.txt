@@ -1,0 +1,144 @@
+rt_naval_schools = {
+    rt_naval_school_local = {
+        icon = generic_naval
+        cost = 25
+        days_remove = 35
+        days_re_enable = 14
+        fire_only_once = no
+        visible = { NOT = { has_tech = naval_tech_level_tribal } }
+        available = {
+            amount_research_slots > 0
+            capital_scope = { is_owned_and_controlled_by = ROOT }
+            rt_naval_school_coast = yes
+            NOT = { has_decision = rt_naval_school_local }
+            NOT = { has_decision = rt_naval_school_network }
+            NOT = { has_decision = rt_naval_school_college }
+            NOT = { has_decision = rt_naval_school_college_small }
+        }
+        cancel_trigger = {
+            OR = {
+                has_tech = naval_tech_level_tribal
+                NOT = { capital_scope = { is_owned_and_controlled_by = ROOT } }
+                NOT = { rt_naval_school_coast = yes }
+            }
+        }
+        cancel_effect = { add_political_power = 25 }
+        remove_effect = {
+            if = {
+                limit = { NOT = { has_tech = naval_tech_level_tribal } rt_naval_school_coast = yes capital_scope = { is_owned_and_controlled_by = ROOT } }
+                set_technology = { naval_tech_level_tribal = 1 popup = no }
+            }
+            else = { add_political_power = 25 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    rt_naval_school_network = {
+        icon = generic_naval
+        cost = 50
+        days_remove = 70
+        days_re_enable = 14
+        fire_only_once = no
+        visible = { NOT = { has_tech = naval_tech_level_settler } }
+        available = {
+            amount_research_slots > 0
+            capital_scope = { is_owned_and_controlled_by = ROOT }
+            rt_naval_school_yard = yes
+            has_tech = naval_tech_level_tribal
+            rt_naval_school_one_project = yes
+            NOT = { has_decision = rt_naval_school_local }
+            NOT = { has_decision = rt_naval_school_network }
+            NOT = { has_decision = rt_naval_school_college }
+            NOT = { has_decision = rt_naval_school_college_small }
+        }
+        cancel_trigger = {
+            OR = {
+                has_tech = naval_tech_level_settler
+                NOT = { capital_scope = { is_owned_and_controlled_by = ROOT } }
+                NOT = { rt_naval_school_yard = yes }
+            }
+        }
+        cancel_effect = { add_political_power = 50 }
+        remove_effect = {
+            if = {
+                limit = { NOT = { has_tech = naval_tech_level_settler } rt_naval_school_yard = yes capital_scope = { is_owned_and_controlled_by = ROOT } }
+                set_technology = { naval_tech_level_settler = 1 popup = no }
+            }
+            else = { add_political_power = 50 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    rt_naval_school_college = {
+        icon = generic_naval
+        cost = 75
+        days_remove = 105
+        days_re_enable = 14
+        fire_only_once = no
+        visible = { NOT = { has_tech = naval_tech_level_scientific } }
+        available = {
+            amount_research_slots > 0
+            capital_scope = { is_owned_and_controlled_by = ROOT }
+            rt_naval_school_yard = yes
+            has_tech = naval_tech_level_settler
+            rt_naval_school_three_projects = yes
+            rt_naval_school_network_project = yes
+            amount_research_slots > 1
+            NOT = { has_decision = rt_naval_school_local }
+            NOT = { has_decision = rt_naval_school_network }
+            NOT = { has_decision = rt_naval_school_college }
+            NOT = { has_decision = rt_naval_school_college_small }
+        }
+        cancel_trigger = {
+            OR = {
+                has_tech = naval_tech_level_scientific
+                NOT = { capital_scope = { is_owned_and_controlled_by = ROOT } }
+                NOT = { rt_naval_school_yard = yes }
+            }
+        }
+        cancel_effect = { add_political_power = 75 }
+        remove_effect = {
+            if = {
+                limit = { NOT = { has_tech = naval_tech_level_scientific } rt_naval_school_yard = yes capital_scope = { is_owned_and_controlled_by = ROOT } }
+                set_technology = { naval_tech_level_scientific = 1 popup = no }
+            }
+            else = { add_political_power = 75 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    rt_naval_school_college_small = {
+        icon = generic_naval
+        cost = 100
+        days_remove = 140
+        days_re_enable = 14
+        fire_only_once = no
+        visible = { NOT = { has_tech = naval_tech_level_scientific } }
+        available = {
+            amount_research_slots > 0
+            capital_scope = { is_owned_and_controlled_by = ROOT }
+            rt_naval_school_yard = yes
+            has_tech = naval_tech_level_settler
+            rt_naval_school_three_projects = yes
+            rt_naval_school_network_project = yes
+            amount_research_slots = 1
+            NOT = { has_decision = rt_naval_school_local }
+            NOT = { has_decision = rt_naval_school_network }
+            NOT = { has_decision = rt_naval_school_college }
+            NOT = { has_decision = rt_naval_school_college_small }
+        }
+        cancel_trigger = {
+            OR = {
+                has_tech = naval_tech_level_scientific
+                NOT = { capital_scope = { is_owned_and_controlled_by = ROOT } }
+                NOT = { rt_naval_school_yard = yes }
+            }
+        }
+        cancel_effect = { add_political_power = 100 }
+        remove_effect = {
+            if = {
+                limit = { NOT = { has_tech = naval_tech_level_scientific } rt_naval_school_yard = yes capital_scope = { is_owned_and_controlled_by = ROOT } }
+                set_technology = { naval_tech_level_scientific = 1 popup = no }
+            }
+            else = { add_political_power = 100 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+}

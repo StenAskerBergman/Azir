@@ -1,0 +1,1022 @@
+TC_piltover_council = {
+    TC_piltover_budget = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P010_done }
+        available = { always = yes }
+        cost = 30
+        days_re_enable = 365
+        complete_effect = { add_timed_idea = { idea = TC_piltover_spirit_budget days = 180 } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_ferros = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P012_done NOT = { has_country_flag = TC_P_ferros } }
+        available = { always = yes }
+        cost = 25
+        days_re_enable = 60
+        complete_effect = { set_country_flag = TC_P_ferros }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_end_ferros = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P_ferros }
+        available = { always = yes }
+        cost = 20
+        days_re_enable = 60
+        complete_effect = { clr_country_flag = TC_P_ferros }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_requisition = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { OR = { has_country_flag = TC_P013_done has_country_flag = TC_P072_done } has_country_flag = TC_C_exclusive }
+        available = { OR = { has_country_flag = TC_P_ferros has_country_flag = TC_P_local_order } num_of_military_factories > 0 has_capitulated = no }
+        cost = 25
+        days_re_enable = 120
+        complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 120 producer = PLT } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_renew_14 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P014_done NOT = { has_country_flag = TC_P_signed_14 } NOT = { has_country_flag = TC_P_offer_14 } }
+        available = { country_exists = ZAU NOT = { has_war_with = ZAU }  }
+        cost = 15
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = ZAU NOT = { has_war_with = ZAU }   NOT = { has_country_flag = TC_P_offer_14 } NOT = { has_country_flag = TC_P_signed_14 } } set_country_flag = { flag = TC_P_offer_14 days = 30 } ZAU = { country_event = { id = TC_piltover.414 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_ratify_23 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P022_done NOT = { has_country_flag = TC_P023_done } NOT = { has_country_flag = TC_P_vote_23 } }
+        available = { always = yes }
+        cost = 30
+        days_re_enable = 60
+        days_remove = 14 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P022_done NOT = { has_country_flag = TC_P023_done } NOT = { has_country_flag = TC_P_vote_23 }  } } } remove_effect = { if = { limit = { has_country_flag = TC_P022_done NOT = { has_country_flag = TC_P023_done } NOT = { has_country_flag = TC_P_vote_23 }  } set_country_flag = TC_P_vote_23 } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_ratify_26 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P024_done NOT = { has_country_flag = TC_P026_done } NOT = { has_country_flag = TC_P_vote_26 } }
+        available = { always = yes }
+        cost = 30
+        days_re_enable = 60
+        days_remove = 14 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P024_done NOT = { has_country_flag = TC_P026_done } NOT = { has_country_flag = TC_P_vote_26 }  } } } remove_effect = { if = { limit = { has_country_flag = TC_P024_done NOT = { has_country_flag = TC_P026_done } NOT = { has_country_flag = TC_P_vote_26 }  } set_country_flag = TC_P_vote_26 } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_study = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P030_done NOT = { has_country_flag = TC_C_exclusive } has_country_flag = TC_P023_active }
+        available = { always = yes }
+        cost = 35
+        days_re_enable = 180
+        complete_effect = { add_tech_bonus = { name = TC_P030 uses = 1 bonus = 0.30 category = industry } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_ratify_35 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P034_done NOT = { has_country_flag = TC_P035_done } NOT = { has_country_flag = TC_P_vote_35 } }
+        available = { always = yes }
+        cost = 30
+        days_re_enable = 60
+        days_remove = 14 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P034_done NOT = { has_country_flag = TC_P035_done } NOT = { has_country_flag = TC_P_vote_35 }  } } } remove_effect = { if = { limit = { has_country_flag = TC_P034_done NOT = { has_country_flag = TC_P035_done } NOT = { has_country_flag = TC_P_vote_35 }  } set_country_flag = TC_P_vote_35 } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_renew_40 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P040_done NOT = { has_country_flag = TC_P_signed_40 } NOT = { has_country_flag = TC_P_offer_40 } }
+        available = { country_exists = ZAU NOT = { has_war_with = ZAU }  }
+        cost = 15
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = ZAU NOT = { has_war_with = ZAU }   NOT = { has_country_flag = TC_P_offer_40 } NOT = { has_country_flag = TC_P_signed_40 } } set_country_flag = { flag = TC_P_offer_40 days = 30 } ZAU = { country_event = { id = TC_piltover.440 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_fraud = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P042_done OR = { has_idea = TC_lien ZAU = { has_country_flag = TC_Z_holding_freight } } }
+        available = { has_country_flag = TC_J_public }
+        cost = 35
+        days_re_enable = 60
+        complete_effect = { TC_end_lien = yes }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_stay = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P_stay ZAU = { has_country_flag = TC_Z_holding_freight } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { clr_country_flag = TC_P_stay TC_end_lien = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_ratify_45 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P044_done NOT = { has_country_flag = TC_P045_done } NOT = { has_country_flag = TC_P_vote_45 } }
+        available = { always = yes }
+        cost = 30
+        days_re_enable = 60
+        days_remove = 14 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P044_done NOT = { has_country_flag = TC_P045_done } NOT = { has_country_flag = TC_P_vote_45 }  } } } remove_effect = { if = { limit = { has_country_flag = TC_P044_done NOT = { has_country_flag = TC_P045_done } NOT = { has_country_flag = TC_P_vote_45 }  } set_country_flag = TC_P_vote_45 } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_renew_48 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P048_done NOT = { has_country_flag = TC_P_signed_48 } NOT = { has_country_flag = TC_P_offer_48 } }
+        available = { country_exists = HLD NOT = { has_war_with = HLD }  }
+        cost = 15
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = HLD NOT = { has_war_with = HLD }   NOT = { has_country_flag = TC_P_offer_48 } NOT = { has_country_flag = TC_P_signed_48 } } set_country_flag = { flag = TC_P_offer_48 days = 30 } HLD = { country_event = { id = TC_piltover.448 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_renew_49 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P049_done NOT = { has_country_flag = TC_P_signed_49 } NOT = { has_country_flag = TC_P_offer_49 } }
+        available = { country_exists = HLD NOT = { has_war_with = HLD }  }
+        cost = 15
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = HLD NOT = { has_war_with = HLD }   NOT = { has_country_flag = TC_P_offer_49 } NOT = { has_country_flag = TC_P_signed_49 } } set_country_flag = { flag = TC_P_offer_49 days = 30 } HLD = { country_event = { id = TC_piltover.449 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_renew_50 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P050_done NOT = { has_country_flag = TC_P_signed_50 } NOT = { has_country_flag = TC_P_offer_50 } }
+        available = { country_exists = ZAU NOT = { has_war_with = ZAU }  }
+        cost = 15
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = ZAU NOT = { has_war_with = ZAU }   NOT = { has_country_flag = TC_P_offer_50 } NOT = { has_country_flag = TC_P_signed_50 } } set_country_flag = { flag = TC_P_offer_50 days = 30 } ZAU = { country_event = { id = TC_piltover.450 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_withdraw_50 = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { PLT = { has_country_flag = TC_P_signed_50 } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { PLT = { clr_country_flag = TC_P_signed_50 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_renew_53 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P053_done NOT = { has_country_flag = TC_P_signed_53 } NOT = { has_country_flag = TC_P_offer_53 } }
+        available = { country_exists = ZAU NOT = { has_war_with = ZAU } ZAU = { TC_Z_sovereign = yes } }
+        cost = 15
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = ZAU NOT = { has_war_with = ZAU } ZAU = { TC_Z_sovereign = yes }  NOT = { has_country_flag = TC_P_offer_53 } NOT = { has_country_flag = TC_P_signed_53 } } set_country_flag = { flag = TC_P_offer_53 days = 30 } ZAU = { country_event = { id = TC_piltover.453 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_withdraw_53 = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { PLT = { has_country_flag = TC_P_signed_53 } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { PLT = { clr_country_flag = TC_P_signed_53 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_mediate = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P054_done has_country_flag = TC_P045_active NOT = { has_country_flag = TC_C_exclusive } }
+        available = { TC_P_trading_partner = yes NOT = { has_country_flag = TC_P_signed_254 } country_exists = HLD NOT = { has_war_with = HLD } }
+        cost = 15
+        days_re_enable = 180
+        complete_effect = { if = { limit = { country_exists = HLD NOT = { has_war_with = HLD }  TC_P_trading_partner = yes has_country_flag = TC_P045_active NOT = { has_country_flag = TC_C_exclusive } NOT = { has_country_flag = TC_P_offer_254 } NOT = { has_country_flag = TC_P_signed_254 } } set_country_flag = { flag = TC_P_offer_254 days = 30 } HLD = { country_event = { id = TC_piltover.654 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_insurance = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P054_done has_country_flag = TC_P045_active NOT = { has_country_flag = TC_C_exclusive } NOT = { has_country_flag = TC_P_insured } }
+        available = { NOT = { has_country_flag = TC_aggrieved } TC_P_trading_partner = yes }
+        cost = 15
+        days_re_enable = 60
+        complete_effect = { set_country_flag = TC_P_insured }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_ratify_58 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P057_done NOT = { has_country_flag = TC_P058_done } NOT = { has_country_flag = TC_P_vote_58 } }
+        available = { always = yes }
+        cost = 30
+        days_re_enable = 60
+        days_remove = 14 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P057_done NOT = { has_country_flag = TC_P058_done } NOT = { has_country_flag = TC_P_vote_58 }  } } } remove_effect = { if = { limit = { has_country_flag = TC_P057_done NOT = { has_country_flag = TC_P058_done } NOT = { has_country_flag = TC_P_vote_58 }  } set_country_flag = TC_P_vote_58 } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_correction = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P059_done NOT = { has_country_flag = TC_P_deadline } NOT = { has_country_flag = TC_P_corrected } NOT = { has_country_flag = TC_P063_done } }
+        available = { always = yes }
+        cost = 30
+        days_re_enable = 60
+        complete_effect = { set_country_flag = TC_P_corrected }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_seat_metals = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_metals } }
+        available = { 53 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no }
+        cost = 30
+        days_re_enable = 60
+        days_remove = 15 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_metals } 53 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no } } } remove_effect = { if = { limit = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_metals } 53 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no } set_country_flag = TC_P_seat_metals } }
+        ai_will_do = { factor = 1 modifier = { factor = 0 TC_P_quorum = yes } }
+    }
+    TC_piltover_seat_patents = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_patents } }
+        available = { 51 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no }
+        cost = 30
+        days_re_enable = 60
+        days_remove = 15 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_patents } 51 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no } } } remove_effect = { if = { limit = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_patents } 51 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no } set_country_flag = TC_P_seat_patents } }
+        ai_will_do = { factor = 1 modifier = { factor = 0 TC_P_quorum = yes } }
+    }
+    TC_piltover_seat_shipping = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_shipping } }
+        available = { 52 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no }
+        cost = 30
+        days_re_enable = 60
+        days_remove = 15 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_shipping } 52 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no } } } remove_effect = { if = { limit = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_shipping } 52 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no } set_country_flag = TC_P_seat_shipping } }
+        ai_will_do = { factor = 1 modifier = { factor = 0 TC_P_quorum = yes } }
+    }
+    TC_piltover_seat_minority = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_minority } }
+        available = { 54 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no }
+        cost = 30
+        days_re_enable = 60
+        days_remove = 15 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_minority } 54 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no } } } remove_effect = { if = { limit = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_minority } 54 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no } set_country_flag = TC_P_seat_minority set_country_flag = TC_P_minority } }
+        ai_will_do = { factor = 1 modifier = { factor = 0 TC_P_quorum = yes } }
+    }
+    TC_piltover_seat_credit = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_credit } }
+        available = { 51 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no }
+        cost = 30
+        days_re_enable = 60
+        days_remove = 15 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_credit } 51 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no } } } remove_effect = { if = { limit = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_credit } 51 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no } set_country_flag = TC_P_seat_credit } }
+        ai_will_do = { factor = 1 modifier = { factor = 0 TC_P_quorum = yes } }
+    }
+    TC_piltover_seat_arms = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_arms } }
+        available = { 53 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no }
+        cost = 30
+        days_re_enable = 60
+        days_remove = 15 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_arms } 53 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no } } } remove_effect = { if = { limit = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_arms } 53 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no } set_country_flag = TC_P_seat_arms } }
+        ai_will_do = { factor = 1 modifier = { factor = 0 TC_P_quorum = yes } }
+    }
+    TC_piltover_seat_carriers = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_carriers } }
+        available = { 52 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no }
+        cost = 30
+        days_re_enable = 60
+        days_remove = 15 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_carriers } 52 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no } } } remove_effect = { if = { limit = { has_country_flag = TC_P073_done NOT = { has_country_flag = TC_P_seat_carriers } 52 = { is_owned_and_controlled_by = PLT } num_of_military_factories > 0 has_capitulated = no } set_country_flag = TC_P_seat_carriers } }
+        ai_will_do = { factor = 1 modifier = { factor = 0 TC_P_quorum = yes } }
+    }
+    TC_piltover_chair = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P074_active has_country_flag = TC_P084_done }
+        available = { TC_P_quorum = yes }
+        cost = 25
+        days_re_enable = 365
+        complete_effect = { country_event = { id = TC_piltover.84 } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_works_70 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P070_done has_country_flag = TC_P058_active }
+        available = { TC_P_constitution_current = yes num_of_military_factories > 0 has_capitulated = no }
+        cost = 40
+        days_re_enable = 150
+        days_remove = 60 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P070_done has_country_flag = TC_P058_active TC_P_constitution_current = yes num_of_military_factories > 0 has_capitulated = no } } } remove_effect = { if = { limit = { has_country_flag = TC_P070_done has_country_flag = TC_P058_active TC_P_constitution_current = yes num_of_military_factories > 0 has_capitulated = no } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 150 producer = PLT } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_works_86 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P086_done has_country_flag = TC_P074_active }
+        available = { TC_P_constitution_current = yes num_of_military_factories > 0 has_capitulated = no }
+        cost = 40
+        days_re_enable = 150
+        days_remove = 60 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P086_done has_country_flag = TC_P074_active TC_P_constitution_current = yes num_of_military_factories > 0 has_capitulated = no } } } remove_effect = { if = { limit = { has_country_flag = TC_P086_done has_country_flag = TC_P074_active TC_P_constitution_current = yes num_of_military_factories > 0 has_capitulated = no } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 150 producer = PLT } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_second_works = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P086_done has_country_flag = TC_P074_active }
+        available = { TC_P_constitution_current = yes }
+        cost = 35
+        days_re_enable = 150
+        days_remove = 60 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P086_done has_country_flag = TC_P074_active TC_P_constitution_current = yes } } } remove_effect = { if = { limit = { has_country_flag = TC_P086_done has_country_flag = TC_P074_active TC_P_constitution_current = yes } if = { limit = { has_country_flag = TC_P_shipping_chair } add_equipment_to_stockpile = { type = convoy amount = 6 producer = PLT } } else = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 80 producer = PLT } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_retest = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P_failed_trial }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        days_remove = 21 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P_failed_trial  } } } remove_effect = { if = { limit = { has_country_flag = TC_P_failed_trial  } clr_country_flag = TC_P_failed_trial set_country_flag = TC_P_demonstration } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_hexcore = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { OR = { has_country_flag = TC_P094_done has_country_flag = TC_P095_done } NOT = { has_country_flag = TC_P_core } }
+        available = { NOT = { has_country_flag = TC_P_new_team } has_tech = rt_hextech_industrial }
+        cost = 40
+        days_re_enable = 60
+        days_remove = 45 cancel_trigger = { NOT = { AND = { OR = { has_country_flag = TC_P094_done has_country_flag = TC_P095_done } NOT = { has_country_flag = TC_P_core } NOT = { has_country_flag = TC_P_new_team } has_tech = rt_hextech_industrial } } } remove_effect = { if = { limit = { OR = { has_country_flag = TC_P094_done has_country_flag = TC_P095_done } NOT = { has_country_flag = TC_P_core } NOT = { has_country_flag = TC_P_new_team } has_tech = rt_hextech_industrial } set_country_flag = TC_P_core } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_defenders = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P096_done has_character = PLT_caitlyn }
+        available = { has_tech = tech_engineers }
+        cost = 25
+        days_re_enable = 150
+        days_remove = 30 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P096_done has_character = PLT_caitlyn has_tech = tech_engineers } } } remove_effect = { if = { limit = { has_country_flag = TC_P096_done has_character = PLT_caitlyn has_tech = tech_engineers } add_equipment_to_stockpile = { type = owb_support_equipment_1 amount = 24 producer = PLT } army_experience = 8 set_country_flag = TC_press_equipped } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_drake = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P097_done has_country_flag = TC_P096_done NOT = { has_country_flag = TC_P_drake } }
+        available = { has_tech = rt_hextech_precision num_of_military_factories > 0 has_capitulated = no }
+        cost = 20
+        days_re_enable = 60
+        days_remove = 30 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P097_done has_country_flag = TC_P096_done NOT = { has_country_flag = TC_P_drake } has_tech = rt_hextech_precision num_of_military_factories > 0 has_capitulated = no } } } remove_effect = { if = { limit = { has_country_flag = TC_P097_done has_country_flag = TC_P096_done NOT = { has_country_flag = TC_P_drake } has_tech = rt_hextech_precision num_of_military_factories > 0 has_capitulated = no } set_country_flag = TC_P_drake } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_portal = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P096_done NOT = { has_country_flag = TC_P_portal } }
+        available = { num_of_military_factories > 0 has_capitulated = no has_tech = rt_hextech_industrial }
+        cost = 80
+        days_re_enable = 60
+        days_remove = 120 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P096_done NOT = { has_country_flag = TC_P_portal } num_of_military_factories > 0 has_capitulated = no has_tech = rt_hextech_industrial } } } remove_effect = { if = { limit = { has_country_flag = TC_P096_done NOT = { has_country_flag = TC_P_portal } num_of_military_factories > 0 has_capitulated = no has_tech = rt_hextech_industrial } set_country_flag = TC_P_portal } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_shipments = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P_shipments is_in_faction_with = ZAU }
+        available = { num_of_military_factories > 0 has_capitulated = no }
+        cost = 20
+        days_re_enable = 120
+        complete_effect = { ZAU = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 80 producer = PLT } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_renew_101 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P101_done NOT = { has_country_flag = TC_P_signed_101 } NOT = { has_country_flag = TC_P_offer_101 } }
+        available = { country_exists = ZAU NOT = { has_war_with = ZAU }  }
+        cost = 15
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = ZAU NOT = { has_war_with = ZAU }   NOT = { has_country_flag = TC_P_offer_101 } NOT = { has_country_flag = TC_P_signed_101 } } set_country_flag = { flag = TC_P_offer_101 days = 30 } ZAU = { country_event = { id = TC_piltover.501 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_withdraw_101 = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { PLT = { has_country_flag = TC_P_signed_101 } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { PLT = { clr_country_flag = TC_P_signed_101 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_batch = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P098_done has_country_flag = TC_P099_done NOT = { has_country_flag = TC_P_batch } }
+        available = { num_of_military_factories > 0 has_capitulated = no 53 = { is_owned_and_controlled_by = PLT } has_tech = PIL_bramble_crawler_design }
+        cost = 35
+        days_re_enable = 60
+        days_remove = 60 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P098_done has_country_flag = TC_P099_done NOT = { has_country_flag = TC_P_batch } num_of_military_factories > 0 has_capitulated = no 53 = { is_owned_and_controlled_by = PLT } has_tech = PIL_bramble_crawler_design } } } remove_effect = { if = { limit = { has_country_flag = TC_P098_done has_country_flag = TC_P099_done NOT = { has_country_flag = TC_P_batch } num_of_military_factories > 0 has_capitulated = no 53 = { is_owned_and_controlled_by = PLT } has_tech = PIL_bramble_crawler_design } add_equipment_to_stockpile = { type = azir_plt_bramble_crawler_1 amount = 12 producer = PLT } set_country_flag = TC_P_batch } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_repair = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P_damaged }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        days_remove = 14 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P_damaged  } } } remove_effect = { if = { limit = { has_country_flag = TC_P_damaged  } set_country_flag = TC_P_slow clr_country_flag = TC_P_damaged } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_upgrade = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P_slow }
+        available = { has_tech = rt_hextech_industrial }
+        cost = 25
+        days_re_enable = 60
+        days_remove = 30 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P_slow has_tech = rt_hextech_industrial } } } remove_effect = { if = { limit = { has_country_flag = TC_P_slow has_tech = rt_hextech_industrial } clr_country_flag = TC_P_slow set_country_flag = TC_P_fast } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_retrofit = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P108_done }
+        available = { 52 = { is_owned_and_controlled_by = PLT } }
+        cost = 30
+        days_re_enable = 180
+        days_remove = 30 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P108_done 52 = { is_owned_and_controlled_by = PLT } } } } remove_effect = { if = { limit = { has_country_flag = TC_P108_done 52 = { is_owned_and_controlled_by = PLT } } add_timed_idea = { idea = TC_piltover_spirit_retrofit days = 120 } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_bonds = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P114_done NOT = { has_country_flag = TC_P_advance } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 365
+        complete_effect = { add_political_power = 45 set_country_flag = TC_P_advance }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_repay = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P_advance }
+        available = { always = yes }
+        cost = 50
+        days_re_enable = 60
+        complete_effect = { clr_country_flag = TC_P_advance }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_withdraw_301 = {
+        icon = generic_construction
+        allowed = { tag = BLG }
+        visible = { PLT = { has_country_flag = TC_P_signed_301 } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { PLT = { clr_country_flag = TC_P_signed_301 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_lease_BLG = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P176_done TC_P_corporate = yes NOT = { has_country_flag = TC_P_signed_301 } NOT = { has_country_flag = TC_P_offer_301 } }
+        available = { TC_P_constitution_current = yes has_equipment = { infantry_equipment > 89 } 11 = { is_owned_and_controlled_by = BLG } BLG = { has_capitulated = no } NOT = { has_war_with = BLG } }
+        cost = 30
+        days_re_enable = 90
+        complete_effect = { clr_country_flag = TC_P_denied_BLG if = { limit = { country_exists = BLG NOT = { has_war_with = BLG } 11 = { is_owned_and_controlled_by = BLG } BLG = { has_capitulated = no } TC_P_constitution_current = yes has_equipment = { infantry_equipment > 89 } NOT = { has_country_flag = TC_P_offer_301 } NOT = { has_country_flag = TC_P_signed_301 } } set_country_flag = { flag = TC_P_offer_301 days = 30 } BLG = { country_event = { id = TC_piltover.701 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_services_BLG = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P176_done TC_P_corporate = yes 11 = { is_owned_and_controlled_by = PLT } NOT = { has_country_flag = TC_P_services_11 } }
+        available = { TC_P_constitution_current = yes }
+        cost = 40
+        days_re_enable = 60
+        days_remove = 45 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P176_done TC_P_corporate = yes 11 = { is_owned_and_controlled_by = PLT } NOT = { has_country_flag = TC_P_services_11 } TC_P_constitution_current = yes } } } remove_effect = { if = { limit = { has_country_flag = TC_P176_done TC_P_corporate = yes 11 = { is_owned_and_controlled_by = PLT } NOT = { has_country_flag = TC_P_services_11 } TC_P_constitution_current = yes } set_country_flag = TC_P_services_11 } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_withdraw_302 = {
+        icon = generic_construction
+        allowed = { tag = HAR }
+        visible = { PLT = { has_country_flag = TC_P_signed_302 } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { PLT = { clr_country_flag = TC_P_signed_302 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_lease_HAR = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P176_done TC_P_corporate = yes NOT = { has_country_flag = TC_P_signed_302 } NOT = { has_country_flag = TC_P_offer_302 } }
+        available = { TC_P_constitution_current = yes has_equipment = { infantry_equipment > 89 } 38 = { is_owned_and_controlled_by = HAR } HAR = { has_capitulated = no } NOT = { has_war_with = HAR } }
+        cost = 30
+        days_re_enable = 90
+        complete_effect = { clr_country_flag = TC_P_denied_HAR if = { limit = { country_exists = HAR NOT = { has_war_with = HAR } 38 = { is_owned_and_controlled_by = HAR } HAR = { has_capitulated = no } TC_P_constitution_current = yes has_equipment = { infantry_equipment > 89 } NOT = { has_country_flag = TC_P_offer_302 } NOT = { has_country_flag = TC_P_signed_302 } } set_country_flag = { flag = TC_P_offer_302 days = 30 } HAR = { country_event = { id = TC_piltover.702 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_services_HAR = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P176_done TC_P_corporate = yes 38 = { is_owned_and_controlled_by = PLT } NOT = { has_country_flag = TC_P_services_38 } }
+        available = { TC_P_constitution_current = yes }
+        cost = 40
+        days_re_enable = 60
+        days_remove = 45 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P176_done TC_P_corporate = yes 38 = { is_owned_and_controlled_by = PLT } NOT = { has_country_flag = TC_P_services_38 } TC_P_constitution_current = yes } } } remove_effect = { if = { limit = { has_country_flag = TC_P176_done TC_P_corporate = yes 38 = { is_owned_and_controlled_by = PLT } NOT = { has_country_flag = TC_P_services_38 } TC_P_constitution_current = yes } set_country_flag = TC_P_services_38 } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_withdraw_303 = {
+        icon = generic_construction
+        allowed = { tag = MUD }
+        visible = { PLT = { has_country_flag = TC_P_signed_303 } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { PLT = { clr_country_flag = TC_P_signed_303 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_lease_MUD = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P176_done TC_P_corporate = yes NOT = { has_country_flag = TC_P_signed_303 } NOT = { has_country_flag = TC_P_offer_303 } }
+        available = { TC_P_constitution_current = yes has_equipment = { infantry_equipment > 89 } 23 = { is_owned_and_controlled_by = MUD } MUD = { has_capitulated = no } NOT = { has_war_with = MUD } }
+        cost = 30
+        days_re_enable = 90
+        complete_effect = { clr_country_flag = TC_P_denied_MUD if = { limit = { country_exists = MUD NOT = { has_war_with = MUD } 23 = { is_owned_and_controlled_by = MUD } MUD = { has_capitulated = no } TC_P_constitution_current = yes has_equipment = { infantry_equipment > 89 } NOT = { has_country_flag = TC_P_offer_303 } NOT = { has_country_flag = TC_P_signed_303 } } set_country_flag = { flag = TC_P_offer_303 days = 30 } MUD = { country_event = { id = TC_piltover.703 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_services_MUD = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P176_done TC_P_corporate = yes 23 = { is_owned_and_controlled_by = PLT } NOT = { has_country_flag = TC_P_services_23 } }
+        available = { TC_P_constitution_current = yes }
+        cost = 40
+        days_re_enable = 60
+        days_remove = 45 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P176_done TC_P_corporate = yes 23 = { is_owned_and_controlled_by = PLT } NOT = { has_country_flag = TC_P_services_23 } TC_P_constitution_current = yes } } } remove_effect = { if = { limit = { has_country_flag = TC_P176_done TC_P_corporate = yes 23 = { is_owned_and_controlled_by = PLT } NOT = { has_country_flag = TC_P_services_23 } TC_P_constitution_current = yes } set_country_flag = TC_P_services_23 } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_line_120 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P119_done has_country_flag = TC_P109_done NOT = { has_country_flag = TC_P_line_120 } }
+        available = { TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_11 = yes TC_P_port_38 = yes }  has_equipment = { infantry_equipment > 34 } TC_P_order_capacity = yes }
+        cost = 25
+        days_re_enable = 60
+        days_remove = 30 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P119_done has_country_flag = TC_P109_done NOT = { has_country_flag = TC_P_line_120 } TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_11 = yes TC_P_port_38 = yes }  has_equipment = { infantry_equipment > 34 } } } } remove_effect = { if = { limit = { has_country_flag = TC_P119_done has_country_flag = TC_P109_done NOT = { has_country_flag = TC_P_line_120 } TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_11 = yes TC_P_port_38 = yes }  has_equipment = { infantry_equipment > 34 } } set_country_flag = TC_P_line_120 add_equipment_to_stockpile = { type = infantry_equipment amount = -35 } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_line_121 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P119_done has_country_flag = TC_P092_done NOT = { has_country_flag = TC_P_line_121 } }
+        available = { TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_38 = yes TC_P_port_23 = yes } has_country_flag = TC_K_exclusive has_equipment = { infantry_equipment > 24 } TC_P_order_capacity = yes }
+        cost = 25
+        days_re_enable = 60
+        days_remove = 30 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P119_done has_country_flag = TC_P092_done NOT = { has_country_flag = TC_P_line_121 } TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_38 = yes TC_P_port_23 = yes } has_country_flag = TC_K_exclusive has_equipment = { infantry_equipment > 24 } } } } remove_effect = { if = { limit = { has_country_flag = TC_P119_done has_country_flag = TC_P092_done NOT = { has_country_flag = TC_P_line_121 } TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_38 = yes TC_P_port_23 = yes } has_country_flag = TC_K_exclusive has_equipment = { infantry_equipment > 24 } } set_country_flag = TC_P_line_121 add_equipment_to_stockpile = { type = infantry_equipment amount = -25 } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_line_122 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P119_done has_country_flag = TC_P118_done NOT = { has_country_flag = TC_P_line_122 } }
+        available = { TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_11 = yes TC_P_port_23 = yes } has_country_flag = TC_C_exclusive has_equipment = { convoy > 2 } TC_P_order_capacity = yes }
+        cost = 25
+        days_re_enable = 60
+        days_remove = 30 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P119_done has_country_flag = TC_P118_done NOT = { has_country_flag = TC_P_line_122 } TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_11 = yes TC_P_port_23 = yes } has_country_flag = TC_C_exclusive has_equipment = { convoy > 2 } } } } remove_effect = { if = { limit = { has_country_flag = TC_P119_done has_country_flag = TC_P118_done NOT = { has_country_flag = TC_P_line_122 } TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_11 = yes TC_P_port_23 = yes } has_country_flag = TC_C_exclusive has_equipment = { convoy > 2 } } set_country_flag = TC_P_line_122 add_equipment_to_stockpile = { type = convoy amount = -3 } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_line_123 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P119_done has_country_flag = TC_P114_done NOT = { has_country_flag = TC_P_line_123 } }
+        available = { TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_11 = yes TC_P_port_38 = yes }  has_equipment = { convoy > 1 } TC_P_order_capacity = yes }
+        cost = 25
+        days_re_enable = 60
+        days_remove = 30 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P119_done has_country_flag = TC_P114_done NOT = { has_country_flag = TC_P_line_123 } TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_11 = yes TC_P_port_38 = yes }  has_equipment = { convoy > 1 } } } } remove_effect = { if = { limit = { has_country_flag = TC_P119_done has_country_flag = TC_P114_done NOT = { has_country_flag = TC_P_line_123 } TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_11 = yes TC_P_port_38 = yes }  has_equipment = { convoy > 1 } } set_country_flag = TC_P_line_123 add_equipment_to_stockpile = { type = convoy amount = -2 } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_line_124 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P119_done has_country_flag = TC_P098_done NOT = { has_country_flag = TC_P_line_124 } }
+        available = { TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_38 = yes TC_P_port_23 = yes } has_tech = PIL_bramble_crawler_design has_equipment = { azir_plt_bramble_crawler > 3 } TC_P_order_capacity = yes }
+        cost = 25
+        days_re_enable = 60
+        days_remove = 30 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P119_done has_country_flag = TC_P098_done NOT = { has_country_flag = TC_P_line_124 } TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_38 = yes TC_P_port_23 = yes } has_tech = PIL_bramble_crawler_design has_equipment = { azir_plt_bramble_crawler > 3 } } } } remove_effect = { if = { limit = { has_country_flag = TC_P119_done has_country_flag = TC_P098_done NOT = { has_country_flag = TC_P_line_124 } TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_38 = yes TC_P_port_23 = yes } has_tech = PIL_bramble_crawler_design has_equipment = { azir_plt_bramble_crawler > 3 } } set_country_flag = TC_P_line_124 add_equipment_to_stockpile = { type = azir_plt_bramble_crawler amount = -4 } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_line_125 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P119_done has_country_flag = TC_P103_done NOT = { has_country_flag = TC_P_line_125 } }
+        available = { TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_11 = yes TC_P_port_23 = yes } TC_P_precision = yes has_equipment = { fireteam_equipment > 7 } TC_P_order_capacity = yes }
+        cost = 25
+        days_re_enable = 60
+        days_remove = 30 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P119_done has_country_flag = TC_P103_done NOT = { has_country_flag = TC_P_line_125 } TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_11 = yes TC_P_port_23 = yes } TC_P_precision = yes has_equipment = { fireteam_equipment > 7 } } } } remove_effect = { if = { limit = { has_country_flag = TC_P119_done has_country_flag = TC_P103_done NOT = { has_country_flag = TC_P_line_125 } TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_11 = yes TC_P_port_23 = yes } TC_P_precision = yes has_equipment = { fireteam_equipment > 7 } } set_country_flag = TC_P_line_125 add_equipment_to_stockpile = { type = fireteam_equipment amount = -8 } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_line_126 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P119_done has_country_flag = TC_P176_done NOT = { has_country_flag = TC_P_line_126 } }
+        available = { TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_11 = yes TC_P_port_38 = yes }  has_equipment = { infantry_equipment > 69 } TC_P_order_capacity = yes }
+        cost = 25
+        days_re_enable = 60
+        days_remove = 30 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P119_done has_country_flag = TC_P176_done NOT = { has_country_flag = TC_P_line_126 } TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_11 = yes TC_P_port_38 = yes }  has_equipment = { infantry_equipment > 69 } } } } remove_effect = { if = { limit = { has_country_flag = TC_P119_done has_country_flag = TC_P176_done NOT = { has_country_flag = TC_P_line_126 } TC_P_constitution_current = yes has_country_flag = TC_P176_done has_country_flag = TC_P_franchise num_of_military_factories > 0 has_capitulated = no OR = { TC_P_port_11 = yes TC_P_port_38 = yes }  has_equipment = { infantry_equipment > 69 } } set_country_flag = TC_P_line_126 add_equipment_to_stockpile = { type = infantry_equipment amount = -70 } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_bank_credit = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P123_done TC_P_sector_123 = yes }
+        available = { always = yes }
+        cost = 25
+        days_re_enable = 150
+        complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 100 producer = PLT } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_exercise = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P147_done NOT = { has_country_flag = TC_P_exercise } }
+        available = { num_of_military_factories > 0 has_capitulated = no 53 = { is_owned_and_controlled_by = PLT } }
+        cost = 25
+        days_re_enable = 60
+        days_remove = 35 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P147_done NOT = { has_country_flag = TC_P_exercise } num_of_military_factories > 0 has_capitulated = no 53 = { is_owned_and_controlled_by = PLT } } } } remove_effect = { if = { limit = { has_country_flag = TC_P147_done NOT = { has_country_flag = TC_P_exercise } num_of_military_factories > 0 has_capitulated = no 53 = { is_owned_and_controlled_by = PLT } } set_country_flag = TC_P_exercise army_experience = 10 } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_franchise = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P157_done NOT = { has_country_flag = TC_P_signed_158 } NOT = { has_country_flag = TC_P_offer_158 } }
+        available = { country_exists = ZAU NOT = { has_war_with = ZAU } ZAU = { TC_Z_no_table = yes NOT = { has_country_flag = TC_Z_recognition } NOT = { has_country_flag = TC_Z_pending } NOT = { has_country_flag = TC_Z_preliminary } } }
+        cost = 15
+        days_re_enable = 60
+        complete_effect = { if = { limit = { country_exists = ZAU NOT = { has_war_with = ZAU } ZAU = { TC_Z_no_table = yes NOT = { has_country_flag = TC_Z_recognition } NOT = { has_country_flag = TC_Z_pending } NOT = { has_country_flag = TC_Z_preliminary } }  NOT = { has_country_flag = TC_P_offer_158 } NOT = { has_country_flag = TC_P_signed_158 } } set_country_flag = { flag = TC_P_offer_158 days = 30 } ZAU = { country_event = { id = TC_piltover.558 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_ratify_158 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P157_done NOT = { has_country_flag = TC_P158_done } NOT = { has_country_flag = TC_P_vote_158 } }
+        available = { always = yes }
+        cost = 30
+        days_re_enable = 60
+        days_remove = 14 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P157_done NOT = { has_country_flag = TC_P158_done } NOT = { has_country_flag = TC_P_vote_158 }  } } } remove_effect = { if = { limit = { has_country_flag = TC_P157_done NOT = { has_country_flag = TC_P158_done } NOT = { has_country_flag = TC_P_vote_158 }  } set_country_flag = TC_P_vote_158 } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_compact_1 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P157_done has_country_flag = TC_P118_done NOT = { has_country_flag = TC_P_signed_201 } NOT = { has_country_flag = TC_P_offer_201 } }
+        available = { country_exists = ZAU NOT = { has_war_with = ZAU } is_subject = no TC_free_command = yes ZAU = { OR = { is_subject = no is_subject_of = PLT } TC_free_command = yes } has_equipment = { infantry_equipment > 99 } }
+        cost = 25
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = ZAU NOT = { has_war_with = ZAU } has_country_flag = TC_P157_done has_country_flag = TC_P118_done is_subject = no TC_free_command = yes ZAU = { OR = { is_subject = no is_subject_of = PLT } TC_free_command = yes } has_equipment = { infantry_equipment > 99 }  NOT = { has_country_flag = TC_P_offer_201 } NOT = { has_country_flag = TC_P_signed_201 } } set_country_flag = { flag = TC_P_offer_201 days = 30 } ZAU = { country_event = { id = TC_piltover.601 } } } if = { limit = { TC_matrix_H = yes } add_political_power = 10 } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_withdraw_201 = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { PLT = { has_country_flag = TC_P_signed_201 } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { PLT = { if = { limit = { has_country_flag = TC_P_protectorate_created ZAU = { is_subject_of = PLT } } end_puppet = ZAU clr_country_flag = TC_P_signed_161 clr_country_flag = TC_P_offer_161 clr_country_flag = TC_P_warplan } clr_country_flag = TC_P_offer_201 clr_country_flag = TC_P_signed_201 clr_country_flag = TC_P_offer_202 clr_country_flag = TC_P_signed_202 clr_country_flag = TC_P_offer_203 clr_country_flag = TC_P_signed_203 clr_country_flag = TC_P_offer_204 clr_country_flag = TC_P_signed_204 clr_country_flag = TC_P_protectorate_created } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_compact_2 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P160_done has_country_flag = TC_P_signed_201 NOT = { has_country_flag = TC_P_signed_202 } NOT = { has_country_flag = TC_P_offer_202 } }
+        available = { country_exists = ZAU NOT = { has_war_with = ZAU } is_subject = no TC_free_command = yes ZAU = { OR = { is_subject = no is_subject_of = PLT } TC_free_command = yes } has_equipment = { infantry_equipment > 99 } }
+        cost = 25
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = ZAU NOT = { has_war_with = ZAU } has_country_flag = TC_P160_done has_country_flag = TC_P_signed_201 is_subject = no TC_free_command = yes ZAU = { OR = { is_subject = no is_subject_of = PLT } TC_free_command = yes } has_equipment = { infantry_equipment > 99 }  NOT = { has_country_flag = TC_P_offer_202 } NOT = { has_country_flag = TC_P_signed_202 } } set_country_flag = { flag = TC_P_offer_202 days = 30 } ZAU = { country_event = { id = TC_piltover.602 } } } if = { limit = { TC_matrix_H = yes } add_political_power = 10 } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_withdraw_202 = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { PLT = { has_country_flag = TC_P_signed_202 } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { PLT = { if = { limit = { has_country_flag = TC_P_protectorate_created ZAU = { is_subject_of = PLT } } end_puppet = ZAU clr_country_flag = TC_P_signed_161 clr_country_flag = TC_P_offer_161 clr_country_flag = TC_P_warplan } clr_country_flag = TC_P_offer_202 clr_country_flag = TC_P_signed_202 clr_country_flag = TC_P_offer_203 clr_country_flag = TC_P_signed_203 clr_country_flag = TC_P_offer_204 clr_country_flag = TC_P_signed_204 clr_country_flag = TC_P_protectorate_created } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_compact_3 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P160_done has_country_flag = TC_P_signed_202 NOT = { has_country_flag = TC_P_signed_203 } NOT = { has_country_flag = TC_P_offer_203 } }
+        available = { country_exists = ZAU NOT = { has_war_with = ZAU } is_subject = no TC_free_command = yes ZAU = { OR = { is_subject = no is_subject_of = PLT } TC_free_command = yes } has_equipment = { infantry_equipment > 99 } }
+        cost = 25
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = ZAU NOT = { has_war_with = ZAU } has_country_flag = TC_P160_done has_country_flag = TC_P_signed_202 is_subject = no TC_free_command = yes ZAU = { OR = { is_subject = no is_subject_of = PLT } TC_free_command = yes } has_equipment = { infantry_equipment > 99 }  NOT = { has_country_flag = TC_P_offer_203 } NOT = { has_country_flag = TC_P_signed_203 } } set_country_flag = { flag = TC_P_offer_203 days = 30 } ZAU = { country_event = { id = TC_piltover.603 } } } if = { limit = { TC_matrix_H = yes } add_political_power = 10 } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_withdraw_203 = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { PLT = { has_country_flag = TC_P_signed_203 } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { PLT = { if = { limit = { has_country_flag = TC_P_protectorate_created ZAU = { is_subject_of = PLT } } end_puppet = ZAU clr_country_flag = TC_P_signed_161 clr_country_flag = TC_P_offer_161 clr_country_flag = TC_P_warplan } clr_country_flag = TC_P_offer_203 clr_country_flag = TC_P_signed_203 clr_country_flag = TC_P_offer_204 clr_country_flag = TC_P_signed_204 clr_country_flag = TC_P_protectorate_created } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_compact_4 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P160_done has_country_flag = TC_P_signed_203 NOT = { has_country_flag = TC_P_signed_204 } NOT = { has_country_flag = TC_P_offer_204 } }
+        available = { country_exists = ZAU NOT = { has_war_with = ZAU } is_subject = no TC_free_command = yes ZAU = { OR = { is_subject = no is_subject_of = PLT } TC_free_command = yes } has_equipment = { infantry_equipment > 99 } has_war = no has_civil_war = no ZAU = { has_war = no has_civil_war = no is_faction_leader = no OR = { is_in_faction = no is_in_faction_with = PLT } } }
+        cost = 25
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = ZAU NOT = { has_war_with = ZAU } has_country_flag = TC_P160_done has_country_flag = TC_P_signed_203 is_subject = no TC_free_command = yes ZAU = { OR = { is_subject = no is_subject_of = PLT } TC_free_command = yes } has_equipment = { infantry_equipment > 99 } has_war = no has_civil_war = no ZAU = { has_war = no has_civil_war = no is_faction_leader = no OR = { is_in_faction = no is_in_faction_with = PLT } }  NOT = { has_country_flag = TC_P_offer_204 } NOT = { has_country_flag = TC_P_signed_204 } } set_country_flag = { flag = TC_P_offer_204 days = 30 } ZAU = { country_event = { id = TC_piltover.604 } } } if = { limit = { TC_matrix_H = yes } add_political_power = 10 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_withdraw_204 = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { PLT = { has_country_flag = TC_P_signed_204 } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { PLT = { if = { limit = { has_country_flag = TC_P_protectorate_created ZAU = { is_subject_of = PLT } } end_puppet = ZAU clr_country_flag = TC_P_signed_161 clr_country_flag = TC_P_offer_161 clr_country_flag = TC_P_warplan } clr_country_flag = TC_P_offer_204 clr_country_flag = TC_P_signed_204 clr_country_flag = TC_P_protectorate_created } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_ultimatum = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P161_done NOT = { has_country_flag = TC_P_signed_161 } NOT = { has_country_flag = TC_P_offer_161 } ZAU = { is_subject_of = PLT } }
+        available = { country_exists = ZAU NOT = { has_war_with = ZAU } TC_free_command = yes NOT = { OR = { has_non_aggression_pact_with = ZAU has_truce_with = ZAU } } }
+        cost = 45
+        days_re_enable = 120
+        complete_effect = { if = { limit = { country_exists = ZAU NOT = { has_war_with = ZAU } ZAU = { is_subject_of = PLT } country_exists = ZAU NOT = { has_war_with = ZAU } TC_free_command = yes NOT = { OR = { has_non_aggression_pact_with = ZAU has_truce_with = ZAU } }  NOT = { has_country_flag = TC_P_offer_161 } NOT = { has_country_flag = TC_P_signed_161 } } set_country_flag = { flag = TC_P_offer_161 days = 30 } ZAU = { country_event = { id = TC_piltover.561 } } } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_warplan = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P161_done ZAU = { TC_Z_sovereign = yes } }
+        available = { country_exists = ZAU NOT = { has_war_with = ZAU } TC_free_command = yes NOT = { OR = { has_non_aggression_pact_with = ZAU has_truce_with = ZAU } } NOT = { OR = { is_in_faction_with = ZAU has_wargoal_against = ZAU } } }
+        cost = 45
+        days_re_enable = 120
+        complete_effect = { clr_country_flag = TC_P_signed_161 ZAU = { set_country_flag = TC_Z_oppression } if = { limit = { NOT = { has_country_flag = TC_aggrieved } } add_stability = -0.05 } create_wargoal = { type = puppet_wargoal_focus target = ZAU } set_country_flag = TC_P_warplan }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_restore_1 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P_restoration NOT = { has_country_flag = TC_P_service_1 } }
+        available = { OR = { AND = { ZAU = { is_subject_of = PLT } OR = { has_country_flag = TC_P_warplan has_country_flag = TC_P_signed_161 has_country_flag = TC_P_signed_204 } } AND = { controls_state = 48 controls_state = 49 controls_state = 50 controls_state = 55 } } }
+        cost = 20
+        days_re_enable = 60
+        days_remove = 30 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P_restoration NOT = { has_country_flag = TC_P_service_1 } OR = { AND = { ZAU = { is_subject_of = PLT } OR = { has_country_flag = TC_P_warplan has_country_flag = TC_P_signed_161 has_country_flag = TC_P_signed_204 } } AND = { controls_state = 48 controls_state = 49 controls_state = 50 controls_state = 55 } } } } } remove_effect = { if = { limit = { has_country_flag = TC_P_restoration NOT = { has_country_flag = TC_P_service_1 } OR = { AND = { ZAU = { is_subject_of = PLT } OR = { has_country_flag = TC_P_warplan has_country_flag = TC_P_signed_161 has_country_flag = TC_P_signed_204 } } AND = { controls_state = 48 controls_state = 49 controls_state = 50 controls_state = 55 } } } set_country_flag = TC_P_service_1 add_stability = 0.02 if = { limit = { country_exists = ZAU } ZAU = { add_stability = 0.02 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_restore_2 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P_restoration NOT = { has_country_flag = TC_P_service_2 } }
+        available = { OR = { AND = { ZAU = { is_subject_of = PLT } OR = { has_country_flag = TC_P_warplan has_country_flag = TC_P_signed_161 has_country_flag = TC_P_signed_204 } } AND = { controls_state = 48 controls_state = 49 controls_state = 50 controls_state = 55 } } }
+        cost = 20
+        days_re_enable = 60
+        days_remove = 30 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P_restoration NOT = { has_country_flag = TC_P_service_2 } OR = { AND = { ZAU = { is_subject_of = PLT } OR = { has_country_flag = TC_P_warplan has_country_flag = TC_P_signed_161 has_country_flag = TC_P_signed_204 } } AND = { controls_state = 48 controls_state = 49 controls_state = 50 controls_state = 55 } } } } } remove_effect = { if = { limit = { has_country_flag = TC_P_restoration NOT = { has_country_flag = TC_P_service_2 } OR = { AND = { ZAU = { is_subject_of = PLT } OR = { has_country_flag = TC_P_warplan has_country_flag = TC_P_signed_161 has_country_flag = TC_P_signed_204 } } AND = { controls_state = 48 controls_state = 49 controls_state = 50 controls_state = 55 } } } set_country_flag = TC_P_service_2 add_stability = 0.02 if = { limit = { country_exists = ZAU } ZAU = { add_stability = 0.02 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_restore_3 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P_restoration NOT = { has_country_flag = TC_P_service_3 } }
+        available = { OR = { AND = { ZAU = { is_subject_of = PLT } OR = { has_country_flag = TC_P_warplan has_country_flag = TC_P_signed_161 has_country_flag = TC_P_signed_204 } } AND = { controls_state = 48 controls_state = 49 controls_state = 50 controls_state = 55 } } }
+        cost = 20
+        days_re_enable = 60
+        days_remove = 30 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P_restoration NOT = { has_country_flag = TC_P_service_3 } OR = { AND = { ZAU = { is_subject_of = PLT } OR = { has_country_flag = TC_P_warplan has_country_flag = TC_P_signed_161 has_country_flag = TC_P_signed_204 } } AND = { controls_state = 48 controls_state = 49 controls_state = 50 controls_state = 55 } } } } } remove_effect = { if = { limit = { has_country_flag = TC_P_restoration NOT = { has_country_flag = TC_P_service_3 } OR = { AND = { ZAU = { is_subject_of = PLT } OR = { has_country_flag = TC_P_warplan has_country_flag = TC_P_signed_161 has_country_flag = TC_P_signed_204 } } AND = { controls_state = 48 controls_state = 49 controls_state = 50 controls_state = 55 } } } set_country_flag = TC_P_service_3 add_stability = 0.02 if = { limit = { country_exists = ZAU } ZAU = { add_stability = 0.02 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_restore_4 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P_restoration NOT = { has_country_flag = TC_P_service_4 } }
+        available = { OR = { AND = { ZAU = { is_subject_of = PLT } OR = { has_country_flag = TC_P_warplan has_country_flag = TC_P_signed_161 has_country_flag = TC_P_signed_204 } } AND = { controls_state = 48 controls_state = 49 controls_state = 50 controls_state = 55 } } }
+        cost = 20
+        days_re_enable = 60
+        days_remove = 30 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P_restoration NOT = { has_country_flag = TC_P_service_4 } OR = { AND = { ZAU = { is_subject_of = PLT } OR = { has_country_flag = TC_P_warplan has_country_flag = TC_P_signed_161 has_country_flag = TC_P_signed_204 } } AND = { controls_state = 48 controls_state = 49 controls_state = 50 controls_state = 55 } } } } } remove_effect = { if = { limit = { has_country_flag = TC_P_restoration NOT = { has_country_flag = TC_P_service_4 } OR = { AND = { ZAU = { is_subject_of = PLT } OR = { has_country_flag = TC_P_warplan has_country_flag = TC_P_signed_161 has_country_flag = TC_P_signed_204 } } AND = { controls_state = 48 controls_state = 49 controls_state = 50 controls_state = 55 } } } set_country_flag = TC_P_service_4 add_stability = 0.02 if = { limit = { country_exists = ZAU } ZAU = { add_stability = 0.02 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_replacement = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P163_done NOT = { has_country_flag = TC_P_substitute } }
+        available = { always = yes }
+        cost = 35
+        days_re_enable = 60
+        days_remove = 30 cancel_trigger = { NOT = { AND = { has_country_flag = TC_P163_done NOT = { has_country_flag = TC_P_substitute }  } } } remove_effect = { if = { limit = { has_country_flag = TC_P163_done NOT = { has_country_flag = TC_P_substitute }  } set_country_flag = TC_P_substitute } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_renew_167 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P167_done NOT = { has_country_flag = TC_P_signed_167 } NOT = { has_country_flag = TC_P_offer_167 } }
+        available = { country_exists = BLG NOT = { has_war_with = BLG }  }
+        cost = 15
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = BLG NOT = { has_war_with = BLG }   NOT = { has_country_flag = TC_P_offer_167 } NOT = { has_country_flag = TC_P_signed_167 } } set_country_flag = { flag = TC_P_offer_167 days = 30 } BLG = { country_event = { id = TC_piltover.567 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_withdraw_167 = {
+        icon = generic_construction
+        allowed = { tag = BLG }
+        visible = { PLT = { has_country_flag = TC_P_signed_167 } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { PLT = { clr_country_flag = TC_P_signed_167 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_renew_168 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P168_done NOT = { has_country_flag = TC_P_signed_168 } NOT = { has_country_flag = TC_P_offer_168 } }
+        available = { country_exists = HAR NOT = { has_war_with = HAR }  }
+        cost = 15
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = HAR NOT = { has_war_with = HAR }   NOT = { has_country_flag = TC_P_offer_168 } NOT = { has_country_flag = TC_P_signed_168 } } set_country_flag = { flag = TC_P_offer_168 days = 30 } HAR = { country_event = { id = TC_piltover.568 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_withdraw_168 = {
+        icon = generic_construction
+        allowed = { tag = HAR }
+        visible = { PLT = { has_country_flag = TC_P_signed_168 } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { PLT = { clr_country_flag = TC_P_signed_168 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_renew_169 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P169_done NOT = { has_country_flag = TC_P_signed_169 } NOT = { has_country_flag = TC_P_offer_169 } }
+        available = { country_exists = MUD NOT = { has_war_with = MUD }  }
+        cost = 15
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = MUD NOT = { has_war_with = MUD }   NOT = { has_country_flag = TC_P_offer_169 } NOT = { has_country_flag = TC_P_signed_169 } } set_country_flag = { flag = TC_P_offer_169 days = 30 } MUD = { country_event = { id = TC_piltover.569 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_withdraw_169 = {
+        icon = generic_construction
+        allowed = { tag = MUD }
+        visible = { PLT = { has_country_flag = TC_P_signed_169 } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { PLT = { clr_country_flag = TC_P_signed_169 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_renew_171 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P171_done NOT = { has_country_flag = TC_P_signed_171 } NOT = { has_country_flag = TC_P_offer_171 } }
+        available = { country_exists = ZAU NOT = { has_war_with = ZAU } country_exists = ZAU NOT = { has_war_with = ZAU } is_subject = no ZAU = { TC_Z_sovereign = yes } }
+        cost = 15
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = ZAU NOT = { has_war_with = ZAU } country_exists = ZAU NOT = { has_war_with = ZAU } is_subject = no ZAU = { TC_Z_sovereign = yes }  NOT = { has_country_flag = TC_P_offer_171 } NOT = { has_country_flag = TC_P_signed_171 } } set_country_flag = { flag = TC_P_offer_171 days = 30 } ZAU = { country_event = { id = TC_piltover.571 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_defense = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P171_done NOT = { has_country_flag = TC_P_offer_271 } NOT = { has_country_flag = TC_P_signed_271 } }
+        available = { country_exists = ZAU NOT = { has_war_with = ZAU } is_subject = no ZAU = { TC_Z_sovereign = yes } has_non_aggression_pact_with = ZAU }
+        cost = 30
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = ZAU NOT = { has_war_with = ZAU } country_exists = ZAU NOT = { has_war_with = ZAU } is_subject = no ZAU = { TC_Z_sovereign = yes } has_non_aggression_pact_with = ZAU  NOT = { has_country_flag = TC_P_offer_271 } NOT = { has_country_flag = TC_P_signed_271 } } set_country_flag = { flag = TC_P_offer_271 days = 30 } ZAU = { country_event = { id = TC_piltover.671 } } } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_withdraw_172 = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { PLT = { has_country_flag = TC_P_signed_172 } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { PLT = { clr_country_flag = TC_P_signed_172 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_schedule = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P171_done NOT = { has_country_flag = TC_P_signed_172 } NOT = { has_country_flag = TC_P_offer_172 } }
+        available = { country_exists = ZAU NOT = { has_war_with = ZAU } is_subject = no ZAU = { TC_Z_sovereign = yes } }
+        cost = 15
+        days_re_enable = 60
+        complete_effect = { if = { limit = { country_exists = ZAU NOT = { has_war_with = ZAU } country_exists = ZAU NOT = { has_war_with = ZAU } is_subject = no ZAU = { TC_Z_sovereign = yes }  NOT = { has_country_flag = TC_P_offer_172 } NOT = { has_country_flag = TC_P_signed_172 } } set_country_flag = { flag = TC_P_offer_172 days = 30 } ZAU = { country_event = { id = TC_piltover.572 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_compensation = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P173_done has_country_flag = TC_breached }
+        available = { country_exists = ZAU NOT = { has_war_with = ZAU } }
+        cost = 25
+        days_re_enable = 120
+        complete_effect = { ZAU = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 55 producer = PLT } } add_stability = 0.02 }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_underwrite = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P174_done has_country_flag = TC_P_signed_172 OR = { has_country_flag = TC_P_signed_167 has_country_flag = TC_P_signed_168 has_country_flag = TC_P_signed_169 PIL_scar_registry_live = yes PIL_ix_survey_live = yes } }
+        available = { always = yes }
+        cost = 35
+        days_re_enable = 120
+        complete_effect = { add_equipment_to_stockpile = { type = convoy amount = 6 producer = PLT } add_political_power = 10 }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_renew_178 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P178_done NOT = { has_country_flag = TC_P_signed_178 } NOT = { has_country_flag = TC_P_offer_178 } }
+        available = { country_exists = HLD NOT = { has_war_with = HLD }  }
+        cost = 15
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = HLD NOT = { has_war_with = HLD }   NOT = { has_country_flag = TC_P_offer_178 } NOT = { has_country_flag = TC_P_signed_178 } } set_country_flag = { flag = TC_P_offer_178 days = 30 } HLD = { country_event = { id = TC_piltover.578 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_withdraw_178 = {
+        icon = generic_construction
+        allowed = { tag = HLD }
+        visible = { PLT = { has_country_flag = TC_P_signed_178 } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { PLT = { clr_country_flag = TC_P_signed_178 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_renew_179 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P179_done NOT = { has_country_flag = TC_P_signed_179 } NOT = { has_country_flag = TC_P_offer_179 } }
+        available = { country_exists = NOX NOT = { has_war_with = NOX }  }
+        cost = 15
+        days_re_enable = 90
+        complete_effect = { if = { limit = { country_exists = NOX NOT = { has_war_with = NOX }   NOT = { has_country_flag = TC_P_offer_179 } NOT = { has_country_flag = TC_P_signed_179 } } set_country_flag = { flag = TC_P_offer_179 days = 30 } NOX = { country_event = { id = TC_piltover.579 } } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_piltover_withdraw_179 = {
+        icon = generic_construction
+        allowed = { tag = NOX }
+        visible = { PLT = { has_country_flag = TC_P_signed_179 } }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 60
+        complete_effect = { PLT = { clr_country_flag = TC_P_signed_179 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_contest_BLG = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P180_done TC_P_corporate = yes NOT = { has_country_flag = TC_P_claim_BLG } NOT = { has_country_flag = TC_P_offer_301 } has_country_flag = TC_P_denied_BLG NOT = { has_country_flag = TC_P_signed_301 } }
+        available = { TC_P_constitution_current = yes 11 = { is_owned_and_controlled_by = BLG } NOT = { OR = { has_war_with = BLG is_in_faction_with = BLG has_truce_with = BLG has_non_aggression_pact_with = BLG } } }
+        cost = 50
+        days_re_enable = 60
+        complete_effect = { set_country_flag = TC_P_claim_BLG add_stability = -0.035 create_wargoal = { type = take_state_focus target = BLG generator = { 11 } } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_contest_HAR = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P180_done TC_P_corporate = yes NOT = { has_country_flag = TC_P_claim_HAR } NOT = { has_country_flag = TC_P_offer_302 } has_country_flag = TC_P_denied_HAR NOT = { has_country_flag = TC_P_signed_302 } }
+        available = { TC_P_constitution_current = yes 38 = { is_owned_and_controlled_by = HAR } NOT = { OR = { has_war_with = HAR is_in_faction_with = HAR has_truce_with = HAR has_non_aggression_pact_with = HAR } } }
+        cost = 50
+        days_re_enable = 60
+        complete_effect = { set_country_flag = TC_P_claim_HAR add_stability = -0.035 create_wargoal = { type = take_state_focus target = HAR generator = { 38 } } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_piltover_contest_MUD = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P180_done TC_P_corporate = yes NOT = { has_country_flag = TC_P_claim_MUD } NOT = { has_country_flag = TC_P_offer_303 } has_country_flag = TC_P_denied_MUD NOT = { has_country_flag = TC_P_signed_303 } }
+        available = { TC_P_constitution_current = yes 23 = { is_owned_and_controlled_by = MUD } NOT = { OR = { has_war_with = MUD is_in_faction_with = MUD has_truce_with = MUD has_non_aggression_pact_with = MUD } } }
+        cost = 50
+        days_re_enable = 60
+        complete_effect = { set_country_flag = TC_P_claim_MUD add_stability = -0.035 create_wargoal = { type = take_state_focus target = MUD generator = { 23 } } }
+        ai_will_do = { factor = 0 }
+    }
+}

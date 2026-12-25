@@ -1,0 +1,162 @@
+# The general is a story actor, not a recruitable character or a deployable formation.
+NOX_granth_close_averted = {
+ if = {
+  limit = { NOX_granth_council_authority = yes NOT = { has_country_flag = NOX_granth_plot_closed } }
+  set_country_flag = NOX_granth_plot_closed
+  set_country_flag = NOX_granth_plot_averted
+  clr_country_flag = NOX_granth_serving
+  clr_country_flag = NOX_granth_notice_open
+  clr_country_flag = NOX_granth_confrontation_open
+  clr_country_flag = NOX_granth_waiting_recovery
+  if = { limit = { 171 = { is_owned_and_controlled_by = ROOT } } add_stability = 0.03 }
+  NOX_rokrund_try_workshop_bonus = yes
+  country_event = { id = nox_granth.7 }
+ }
+}
+NOX_granth_begin_reversals = {
+ if = {
+  limit = { NOX_granth_council_authority = yes NOT = { has_country_flag = NOX_granth_plot_closed } }
+  clr_country_flag = NOX_granth_notice_open
+  if = {
+   limit = { NOT = { 171 = { is_owned_and_controlled_by = ROOT } } }
+   set_country_flag = NOX_granth_waiting_recovery
+  }
+  else_if = {
+   limit = { has_country_flag = NOX_granth_unavailable }
+   NOX_granth_close_averted = yes
+  }
+  else = {
+   set_country_flag = { flag = NOX_granth_reversals days = 60 }
+   set_country_flag = NOX_granth_reversals_occurred
+   add_timed_idea = { idea = NOX_granth_disorganized_warhosts days = 60 }
+   country_event = { id = nox_granth.3 }
+  }
+ }
+}
+NOX_granth_close_disputed = {
+ if = {
+  limit = { NOX_granth_council_authority = yes NOT = { has_country_flag = NOX_granth_plot_closed } }
+  set_country_flag = NOX_granth_plot_closed
+  set_country_flag = NOX_granth_verdict_disputed
+  clr_country_flag = NOX_granth_serving
+  clr_country_flag = NOX_granth_confrontation_open
+  clr_country_flag = NOX_granth_waiting_recovery
+  NOX_rokrund_try_workshop_bonus = yes
+ }
+}
+NOX_granth_monthly = {
+ NOX_granth_migrate = yes
+ if = {
+  limit = {
+   NOX_granth_council_authority = yes
+   has_country_flag = NOX_granth_migration_reviewed
+   date > 990.12.31
+   has_country_flag = NOX_rokrund_site_receipt
+   OR = { has_country_flag = NOX_rokrund_orders_checked has_country_flag = NOX_rokrund_orders_trusted }
+   NOT = { has_country_flag = NOX_granth_plot_closed }
+   NOT = { has_country_flag = NOX_granth_notice_open }
+   NOT = { has_country_flag = NOX_granth_confrontation_open }
+  }
+  if = {
+   limit = { 171 = { is_owned_and_controlled_by = ROOT } }
+   if = {
+    limit = { has_country_flag = NOX_granth_waiting_recovery has_country_flag = NOX_granth_reversals_occurred }
+    clr_country_flag = NOX_granth_waiting_recovery
+    country_event = { id = nox_granth.3 }
+   }
+   else_if = { limit = { has_country_flag = NOX_baseline_estates_service_reviewed NOT = { has_country_flag = NOX_granth_serving } } set_country_flag = NOX_granth_preposting_review NOX_granth_close_averted = yes }
+   else_if = { limit = { has_country_flag = NOX_granth_unavailable } NOX_granth_close_averted = yes }
+   else = {
+    clr_country_flag = NOX_granth_waiting_recovery
+    set_country_flag = NOX_granth_posting_timing_initialized
+    set_country_flag = NOX_granth_serving
+    country_event = { id = nox_granth.1 }
+   }
+  }
+  else = { set_country_flag = NOX_granth_waiting_recovery }
+ }
+}
+
+# A lost council or province pauses the current window without deciding the case. Each renewed
+# window receives a fresh flag date; previously queued timeout events cannot use it early.
+NOX_granth_daily = {
+ NOX_granth_migrate = yes
+ if = {
+  limit = {
+   OR = { NOT = { NOX_granth_council_authority = yes } NOT = { 171 = { is_owned_and_controlled_by = ROOT } } }
+   OR = { has_country_flag = NOX_granth_notice_open has_country_flag = NOX_granth_confrontation_open }
+   NOT = { has_country_flag = NOX_granth_plot_closed }
+  }
+  clr_country_flag = NOX_granth_notice_open
+  clr_country_flag = NOX_granth_confrontation_open
+  set_country_flag = NOX_granth_waiting_recovery
+ }
+ else_if = {
+  limit = {
+   NOX_granth_council_authority = yes
+   has_country_flag = NOX_granth_migration_reviewed
+   NOT = { has_country_flag = NOX_granth_plot_closed }
+   has_country_flag = { flag = NOX_granth_notice_open days > 20 }
+  }
+  NOX_granth_begin_reversals = yes
+ }
+ else_if = {
+  limit = {
+   NOX_granth_council_authority = yes
+   has_country_flag = NOX_granth_migration_reviewed
+   NOT = { has_country_flag = NOX_granth_plot_closed }
+   has_country_flag = { flag = NOX_granth_confrontation_open days > 20 }
+  }
+  if = {
+   limit = { 171 = { is_owned_and_controlled_by = ROOT } }
+   NOX_granth_close_disputed = yes
+   country_event = { id = nox_granth.5 }
+  }
+  else = { clr_country_flag = NOX_granth_confrontation_open set_country_flag = NOX_granth_waiting_recovery }
+ }
+}
+
+# A focus completion alone cannot distinguish the old paid focus from the new
+# inquiry with an unanswered popup. Ask the player in that one ambiguous case.
+NOX_granth_migrate = {
+ # An old active posting has no evidence of when the service review happened.
+ # Preserve the live case and its paid suspension instead of inferring prevention.
+ if = { limit = { has_country_flag = NOX_granth_serving NOT = { has_country_flag = NOX_granth_posting_timing_initialized } } set_country_flag = NOX_granth_posting_timing_initialized set_country_flag = NOX_granth_posting_timing_legacy }
+ if = {
+  limit = { NOT = { has_country_flag = NOX_granth_migration_reviewed } NOT = { has_country_flag = NOX_granth_migration_pending } }
+  if = {
+   limit = {
+    OR = { NOT = { has_country_flag = NOX_granth_version_initialized } has_country_flag = NOX_granth_legacy_receipt }
+    has_completed_focus = NOX_break_the_black_powder_plot
+    OR = { has_country_flag = NOX_rokrund_redesign_started has_country_flag = NOX_rokrund_orders_checked has_country_flag = NOX_rokrund_orders_trusted has_country_flag = NOX_rokrund_orders_check_pending }
+   }
+   # These receipts prove the redesigned inquiry has actually begun.
+   clr_country_flag = NOX_granth_legacy_receipt
+   clr_country_flag = NOX_granth_plot_closed
+   set_country_flag = NOX_granth_version_initialized
+   set_country_flag = NOX_granth_migration_reviewed
+  }
+  else_if = {
+   limit = {
+    OR = { NOT = { has_country_flag = NOX_granth_version_initialized } has_country_flag = NOX_granth_legacy_receipt }
+    has_completed_focus = NOX_break_the_black_powder_plot
+    NOT = { has_country_flag = NOX_rokrund_workshop_bonus_paid }
+   }
+   clr_country_flag = NOX_granth_legacy_receipt
+   clr_country_flag = NOX_granth_plot_closed
+   set_country_flag = NOX_granth_migration_pending
+   country_event = { id = nox_granth.8 }
+  }
+  else = {
+   # A known workshop receipt remains consumed. An active nonlegacy Granth
+   # chain retains its state, and a save without the focus starts normally.
+   if = {
+    limit = { has_completed_focus = NOX_break_the_black_powder_plot NOT = { has_country_flag = NOX_granth_version_initialized } has_country_flag = NOX_rokrund_workshop_bonus_paid }
+    set_country_flag = NOX_granth_plot_closed
+    set_country_flag = NOX_granth_legacy_receipt
+   }
+   set_country_flag = NOX_granth_version_initialized
+   set_country_flag = NOX_granth_migration_reviewed
+  }
+ }
+}

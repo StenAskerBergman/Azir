@@ -1,0 +1,925 @@
+{
+  "files": [
+    {
+      "path": "common/scripted_triggers/ION_united_front.txt",
+      "before_sha256": "f305ecbcc26787fdc1ed7b07d7fd3288ee4ad7aacb908d89b8358c8dd2d5b434",
+      "after_sha256": "4331ab3ebc47fb0750e8b128340b0e3f7e79e54f424303c63031e57ae5b475d5",
+      "before_text": "# Only the Irelia route can open the network. The five seats remain sovereign.\nnvf_open = {\n\tION = {\n\t\thas_country_flag = ION_navori_province\n\t\thas_completed_focus = ION_nv_united_defense\n\t\tION_reg_seated = yes\n\t}\n}\nnvf_ready = {\n\tION_reg_seated = yes\n\tNOT = { has_war_with = ION }\n\tnvf_open = yes\n}\n# Invader scope. Never export an Ionian civil conflict or an offensive campaign.\nnvf_invading = {\n\texists = yes\n\thas_capitulated = no\n\thas_civil_war = no\n\tNOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }\n\thas_country_flag = nvf_target@$HOME$\n\thas_offensive_war_with = $HOME$\n}\nnvf_attacked = {\n\thas_defensive_war = yes\n\tany_enemy_country = { nvf_invading = { HOME = PREV } }\n}\n# Decision ROOT is the defender, FROM the specific attacking government.\nnvf_request_valid = {\n\tnvf_ready = yes\n\thas_defensive_war = yes\n\tFROM = {\n\t\tnvf_invading = { HOME = ROOT }\n\t\tNOR = {\n\t\t\thas_country_flag = nvf_called@ROOT\n\t\t\thas_country_flag = nvf_recent@ROOT\n\t\t}\n\t}\n\tany_other_country = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }\n\t}\n}\n# Direct event recipient. Every effect checks again when the human clicks.\nnvf_answer_valid = {\n\tnvf_ready = yes\n\tNOT = { tag = $HOME$ }\n\t$HOME$ = { nvf_ready = yes has_defensive_war = yes NOT = { has_war_with = ROOT } }\n\tevent_target:nvf_enemy = {\n\t\tnvf_invading = { HOME = $HOME$ }\n\t\thas_country_flag = nvf_called@$HOME$\n\t\thas_country_flag = nvf_window_$HOME$\n\t\tNOR = {\n\t\t\thas_country_flag = nvf_answer_$HOME$@ROOT\n\t\t\tis_in_faction_with = ROOT\n\t\t\thas_war_together_with = ROOT\n\t\t}\n\t}\n}\n# Signed supplies are already moving. Shon-Xan can separately volunteer guides.\nnvf_can_aid = {\n\tnvf_answer_valid = { HOME = $HOME$ }\n\tNOT = { has_country_flag = nvf_recalled }\n\tOR = {\n\t\t$HOME$ = { NOT = { tag = ION } }\n\t\tNOR = {\n\t\t\tAND = { tag = BHL ION = { has_country_flag = nv_signed_BHL } }\n\t\t\tAND = { tag = HJO ION = { has_country_flag = nv_signed_HJO } }\n\t\t\tAND = { tag = ZHY ION = { has_country_flag = nv_signed_ZHY } }\n\t\t}\n\t}\n}\nnvf_can_fight = {\n\tnvf_answer_valid = { HOME = $HOME$ }\n\tevent_target:nvf_enemy = {\n\t\tNOR = {\n\t\t\thas_war_with = ROOT\n\t\t\thas_truce_with = ROOT\n\t\t\thas_non_aggression_pact_with = ROOT\n\t\t\thas_guaranteed = ROOT\n\t\t\tis_guaranteed_by = ROOT\n\t\t\tis_subject_of = ROOT\n\t\t}\n\t}\n\tOR = { is_in_faction = no $HOME$ = { is_in_faction = no } is_in_faction_with = $HOME$ }\n\tNOT = { any_enemy_country = { is_in_faction_with = $HOME$ } }\n\t$HOME$ = { NOT = { any_enemy_country = { is_in_faction_with = ROOT } } }\n}\nnvf_backer = {\n\t$SOURCE$ = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = $HOME$ }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = $HOME$ }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_$HOME$@$SOURCE$\n\t\t\tAND = { $HOME$ = { tag = ION has_country_flag = nv_signed_$SOURCE$ } $SOURCE$ = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = $SOURCE$ has_war_together_with = $SOURCE$ }\n\t}\n}\n"
+    },
+    {
+      "path": "common/scripted_effects/ION_united_front.txt",
+      "before_sha256": "0ea2179902f7549fb76498292e612346a8a2f918c0851e9f9b5f77fb5da9c622",
+      "after_sha256": "2a8f7e58b53ce79d45815ac4e783b5ad0351ca788e76c973adb92d7866c5fc78",
+      "before_text": "# Attackers own one invitation per defender. A short lock outlasts the event,\n# so a delayed answer cannot authorize participation in a second invasion.\nnvf_clear_call = {\n\tclr_country_flag = nvf_called@$HOME$\n\tclr_country_flag = nvf_window_$HOME$\n\tclr_country_flag = nvf_target@$HOME$\n\tclr_country_flag = nvf_aid_$HOME$@ION\n\tclr_country_flag = nvf_answer_$HOME$@ION\n\tclr_country_flag = nvf_aid_$HOME$@BHL\n\tclr_country_flag = nvf_answer_$HOME$@BHL\n\tclr_country_flag = nvf_aid_$HOME$@SXN\n\tclr_country_flag = nvf_answer_$HOME$@SXN\n\tclr_country_flag = nvf_aid_$HOME$@HJO\n\tclr_country_flag = nvf_answer_$HOME$@HJO\n\tclr_country_flag = nvf_aid_$HOME$@ZHY\n\tclr_country_flag = nvf_answer_$HOME$@ZHY\n}\nnvf_answer = {\n\tevent_target:nvf_enemy = { set_country_flag = nvf_answer_$HOME$@ROOT }\n}\nnvf_explain_aid = {\n\tif = { limit = { tag = ION } custom_effect_tooltip = nvfront.aid_ION }\n\tif = { limit = { tag = BHL } custom_effect_tooltip = nvfront.aid_BHL }\n\tif = { limit = { tag = SXN } custom_effect_tooltip = nvfront.aid_SXN }\n\tif = { limit = { tag = HJO } custom_effect_tooltip = nvfront.aid_HJO }\n\tif = { limit = { tag = ZHY } custom_effect_tooltip = nvfront.aid_ZHY }\n}\nnvf_send_aid = {\n\tnvf_answer = { HOME = $HOME$ }\n\tevent_target:nvf_enemy = { set_country_flag = nvf_aid_$HOME$@ROOT }\n}\nnvf_fight = {\n\tnvf_answer = { HOME = $HOME$ }\n\tadd_to_war = {\n\t\ttargeted_alliance = $HOME$\n\t\tenemy = event_target:nvf_enemy\n\t\thostility_reason = asked_to_join\n\t\tsingle_target_only = yes\n\t}\n\tif = {\n\t\tlimit = { has_war_with = event_target:nvf_enemy }\n\t\tif = { limit = { has_war_support < 0.40 } add_stability = -0.03 }\n\t}\n}\nnvf_call = {\n\tsave_event_target_as = nvf_defender\n\tFROM = {\n\t\tsave_event_target_as = nvf_enemy\n\t\tset_country_flag = nvf_called@ROOT\n\t\tset_country_flag = { flag = nvf_recent@ROOT days = 18 }\n\t\tset_country_flag = { flag = nvf_window_$HOME$ days = 14 }\n\t}\n\tevery_other_country = {\n\t\tlimit = {\n\t\t\tION_reg_seated = yes\n\t\t\tNOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }\n\t\t}\n\t\tcountry_event = { id = nvfront.$NUMBER$ }\n\t}\n}\n# Track the actual pair until peace. Losing eligibility suspends benefits\n# and closes pending replies, but never refreshes an invitation.\nnvf_index = {\n\tfor_each_scope_loop = {\n\t\tarray = $HOME$.nvf_invaders\n\t\tif = {\n\t\t\tlimit = { NOT = { has_war_with = $HOME$ } }\n\t\t\tnvf_clear_call = { HOME = $HOME$ }\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = {\n\t\t\t\thas_country_flag = nvf_window_$HOME$\n\t\t\t\tOR = { NOT = { nvf_invading = { HOME = $HOME$ } } $HOME$ = { nvf_ready = no } }\n\t\t\t}\n\t\t\tclr_country_flag = nvf_window_$HOME$\n\t\t}\n\t}\n\tclear_array = nvf_invaders\n\tevery_enemy_country = {\n\t\tlimit = { has_country_flag = nvf_target@$HOME$ }\n\t\tadd_to_array = { $HOME$.nvf_invaders = THIS }\n\t}\n}\nnvf_sync = {\n\tif = {\n\t\tlimit = { has_country_flag = $FLAG$ NOT = { has_idea = $IDEA$ } }\n\t\tadd_ideas = $IDEA$\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = $IDEA$ NOT = { has_country_flag = $FLAG$ } }\n\t\tremove_ideas = $IDEA$\n\t}\n\tclr_country_flag = $FLAG$\n}\n\nnvf_review = {\n\tnvf_index = { HOME = $HOME$ }\n\tif = {\n\t\tlimit = { nvf_ready = yes nvf_attacked = yes }\n\t\tset_country_flag = nvf_alarm_live\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drilled }\n\t\t\tset_country_flag = nvf_drill_live\n\t\t\tset_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } nvf_backer = { SOURCE = ION HOME = $HOME$ } } set_country_flag = nvf_columns_live }\n\t\tif = { limit = { NOT = { tag = BHL } nvf_backer = { SOURCE = BHL HOME = $HOME$ } } set_country_flag = nv_depots_live }\n\t\tif = { limit = { NOT = { tag = SXN } nvf_backer = { SOURCE = SXN HOME = $HOME$ } } set_country_flag = nvf_guides_live }\n\t\tif = { limit = { NOT = { tag = HJO } HJO = { NOT = { has_country_flag = nvf_recalled } } nvf_backer = { SOURCE = HJO HOME = $HOME$ } } set_country_flag = nv_boats_live }\n\t\tif = { limit = { NOT = { tag = ZHY } nvf_backer = { SOURCE = ZHY HOME = $HOME$ } } set_country_flag = nv_guild_live }\n\t}\n\telse = {\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drill_used }\n\t\t\tclr_country_flag = nvf_drilled\n\t\t\tclr_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } has_idea = nv_reserve } remove_ideas = nv_reserve }\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\ttag = SXN nvf_ready = yes\n\t\t\tOR = {\n\t\t\t\tION = { nvf_attacked = yes OR = { has_country_flag = nv_signed_SXN nvf_backer = { SOURCE = SXN HOME = ION } } }\n\t\t\t\tAND = { nvf_attacked = yes ION = { has_country_flag = nv_signed_SXN } }\n\t\t\t}\n\t\t}\n\t\tset_country_flag = nv_guards_live\n\t}\n\tnvf_sync = { FLAG = nv_guards_live IDEA = nv_guards }\n\tnvf_sync = { FLAG = nvf_alarm_live IDEA = nv_alarm }\n\tnvf_sync = { FLAG = nvf_drill_live IDEA = nvf_drill }\n\tnvf_sync = { FLAG = nvf_columns_live IDEA = nvf_columns }\n\tnvf_sync = { FLAG = nv_depots_live IDEA = nv_depots }\n\tnvf_sync = { FLAG = nvf_guides_live IDEA = nvf_guides }\n\tnvf_sync = { FLAG = nv_boats_live IDEA = nv_boats }\n\tnvf_sync = { FLAG = nv_guild_live IDEA = nv_guild }\n}\n"
+    },
+    {
+      "path": "common/scripted_triggers/WIN_winterspike.txt",
+      "before_sha256": "2def88a06e9afde1b2d68c01cdab2b8915ecd6e05339abb45c767ca43f7cbef3",
+      "after_sha256": "f5555d0931a4858088231abd3c8bd1ce7be78847f067252c053bc9ba8368e38c",
+      "before_text": "# Country triggers. Keep the participants explicit for the Notai reply.\nWIN_winterspike_enemy = {\n    WIN = {\n        exists = yes\n        has_capitulated = no\n        NOR = {\n            is_in_faction_with = NOX\n            is_subject_of = NOX\n            has_non_aggression_pact_with = NOX\n            has_truce_with = NOX\n        }\n    }\n    NOX = { exists = yes has_capitulated = no NOT = { is_subject_of = WIN } }\n}\n\n# The target is a Noxian column, never the Delverhold garrison.\n# Lesser Ironspike supplies the imperial road through the Delverhold.\nWIN_winterspike_traffic = {\n    OR = {\n        NOX = { controls_state = $ROAD$ }\n        AND = {\n            NOX = { controls_state = 181 }\n            DEL = {\n                exists = yes\n                controls_state = $ROAD$\n                NOR = {\n                    has_war_with = NOX\n                    is_subject_of = WIN\n                    is_in_faction_with = WIN\n                    AND = { is_subject = yes NOT = { is_subject_of = NOX } }\n                }\n            }\n        }\n    }\n}\n\n# 248 touches 178 and 180. From 249 only 180 is reachable.\nWIN_winterspike_crossing = {\n    OR = {\n        AND = { controls_state = 248 WIN_winterspike_traffic = { ROAD = 178 } }\n        AND = {\n            OR = { controls_state = 248 controls_state = 249 }\n            WIN_winterspike_traffic = { ROAD = 180 }\n        }\n    }\n}\n\nWIN_winterspike_pass = {\n    OR = {\n        WIN = { controls_state = 276 }\n        FOC = {\n            exists = yes\n            controls_state = 276\n            NOT = { has_war_with = WIN }\n            OR = {\n                is_subject_of = WIN\n                is_in_faction_with = WIN\n                WIN = { has_military_access_to = FOC }\n            }\n        }\n    }\n}\n\nWIN_winterspike_notai_route = {\n    WIN_winterspike_enemy = yes\n    WIN_winterspike_pass = yes\n    NTA = {\n        exists = yes\n        has_capitulated = no\n        WIN_winterspike_crossing = yes\n        NOR = {\n            has_war_with = WIN\n            is_in_faction_with = NOX\n            is_subject_of = NOX\n        }\n    }\n}\n\nWIN_winterspike_can_ask = {\n    WIN_winterspike_notai_route = yes\n    NTA = { is_subject = no }\n}\n\nWIN_winterspike_open_route = {\n    WIN_winterspike_enemy = yes\n    OR = {\n        WIN = { WIN_winterspike_crossing = yes }\n        AND = {\n            WIN = { controls_state = 262 }\n            OR = {\n                WIN_winterspike_traffic = { ROAD = 179 }\n                WIN_winterspike_traffic = { ROAD = 180 }\n            }\n        }\n        AND = {\n            WIN = { OR = { controls_state = 178 controls_state = 179 } }\n            NOX = { controls_state = 181 }\n        }\n        AND = {\n            WIN_winterspike_notai_route = yes\n            OR = {\n                WIN = { has_military_access_to = NTA }\n                NTA = { is_in_faction_with = WIN }\n                NTA = { is_subject_of = WIN }\n            }\n        }\n    }\n}\n"
+    },
+    {
+      "path": "common/decisions/ION_united_front.txt",
+      "before_sha256": "b7353a4140355c532eeca48186751ecafbebd5cb8a13400d3ed258f6df901daa",
+      "after_sha256": "dc8db95327935e27dbcff4bbfecec8d2b20df3ab02048ed546876da776869e03",
+      "before_text": "nvf_front = {\n\tnvf_prepare = {\n\t\ticon = generic_political_discourse\n\t\tcost = 25\n\t\tvisible = { has_war = no NOT = { has_country_flag = nvf_drilled } }\n\t\tavailable = { ION_reg_seated = yes }\n\t\tcomplete_effect = { set_country_flag = nvf_drilled }\n\t\tfire_only_once = no\n\t\tai_will_do = { factor = 2 modifier = { factor = 3 ION_bell_threat = yes } }\n\t}\n\tnvf_home = {\n\t\ticon = generic_political_discourse\n\t\tcost = 15\n\t\tvisible = { NOT = { tag = ION } nvf_open = yes }\n\t\tavailable = { nvf_ready = yes nvf_attacked = yes NOT = { has_idea = nv_reserve } }\n\t\tcomplete_effect = { add_timed_idea = { idea = nv_reserve days = 90 } }\n\t\tdays_re_enable = 90\n\t\tai_will_do = { factor = 4 }\n\t}\n\tnvf_call_for_help = {\n\t\ticon = generic_political_discourse\n\t\ttarget_array = enemies\n\t\ttarget_root_trigger = { nvf_ready = yes has_defensive_war = yes }\n\t\ttarget_trigger = { FROM = { nvf_invading = { HOME = ROOT } } }\n\t\tvisible = { FROM = { NOT = { has_country_flag = nvf_called@ROOT } } }\n\t\tavailable = { nvf_request_valid = yes }\n\t\tcost = 0\n\t\tfire_only_once = no\n\t\tcomplete_effect = {\n\t\t\tif = { limit = { NOT = { tag = ZHY } } custom_effect_tooltip = nvf_relief_cost_tt }\n\t\t\tif = {\n\t\t\t\tlimit = { nvf_request_valid = yes }\n\t\t\t\tif = { limit = { tag = ION } nvf_call = { HOME = ION NUMBER = 1 } }\n\t\t\t\tif = { limit = { tag = BHL } nvf_call = { HOME = BHL NUMBER = 2 } }\n\t\t\t\tif = { limit = { tag = SXN } nvf_call = { HOME = SXN NUMBER = 3 } }\n\t\t\t\tif = { limit = { tag = HJO } nvf_call = { HOME = HJO NUMBER = 4 } }\n\t\t\t\tif = { limit = { tag = ZHY } nvf_call = { HOME = ZHY NUMBER = 5 } }\n\t\t\t}\n\t\t}\n\t\tai_will_do = { factor = 10 }\n\t}\n}\n"
+    },
+    {
+      "path": "events/ION_united_front.txt",
+      "before_sha256": "4ab3fea93f3d8856ae027cc7ab3671313fb7693a60f7c6e26b642235e6092a77",
+      "after_sha256": "13d1e7c6d08c063d70ab9f8eb55890ca66f29bad0d6466a97cb1c8572fea9aa9",
+      "before_text": "add_namespace = nvfront\n\n# ION is under attack. Decline is first so even an unattended event cannot enlist the country.\ncountry_event = {\n\tid = nvfront.1\n\ttitle = nvfront.title\n\tdesc = nvfront.desc\n\tis_triggered_only = yes\n\ttimeout_days = 15\n\toption = {\n\t\tname = nvfront.decline\n\t\tai_chance = { factor = 3 modifier = { factor = 2 has_war_support < 0.40 } }\n\t\tif = { limit = { nvf_answer_valid = { HOME = ION } } nvf_answer = { HOME = ION } }\n\t}\n\toption = {\n\t\tname = nvfront.aid\n\t\ttrigger = {\n\t\t\tnvf_can_aid = { HOME = ION }\n\t\t}\n\t\tai_chance = {\n\t\t\tfactor = 5\n\t\t\tmodifier = { factor = 2 has_country_flag = ION_reg_observers_with@ION }\n\t\t}\n\t\tnvf_explain_aid = yes\n\t\tif = {\n\t\t\tlimit = { nvf_can_aid = { HOME = ION } }\n\t\t\tnvf_send_aid = { HOME = ION }\n\t\t}\n\t}\n\toption = {\n\t\tname = nvfront.fight\n\t\ttrigger = { nvf_can_fight = { HOME = ION } }\n\t\tai_chance = {\n\t\t\tfactor = 2\n\t\t\tmodifier = { factor = 0 has_war_support < 0.40 }\n\t\t\tmodifier = { factor = 2 has_war_support > 0.55 }\n\t\t\tmodifier = { factor = 2 is_in_faction_with = ION }\n\t\t\tmodifier = { factor = 2 has_country_flag = nvf_drilled }\n\t\t}\n\t\tcustom_effect_tooltip = nvfront.fight_tt\n\t\tif = {\n\t\t\tlimit = { nvf_can_fight = { HOME = ION } }\n\t\t\tnvf_fight = { HOME = ION }\n\t\t}\n\t}\n}\n\n# BHL is under attack. Decline is first so even an unattended event cannot enlist the country.\ncountry_event = {\n\tid = nvfront.2\n\ttitle = nvfront.title\n\tdesc = nvfront.desc\n\tis_triggered_only = yes\n\ttimeout_days = 15\n\toption = {\n\t\tname = nvfront.decline\n\t\tai_chance = { factor = 3 modifier = { factor = 2 has_war_support < 0.40 } }\n\t\tif = { limit = { nvf_answer_valid = { HOME = BHL } } nvf_answer = { HOME = BHL } }\n\t}\n\toption = {\n\t\tname = nvfront.aid\n\t\ttrigger = {\n\t\t\tnvf_can_aid = { HOME = BHL }\n\t\t}\n\t\tai_chance = {\n\t\t\tfactor = 5\n\t\t\tmodifier = { factor = 2 has_country_flag = ION_reg_observers_with@BHL }\n\t\t}\n\t\tnvf_explain_aid = yes\n\t\tif = {\n\t\t\tlimit = { nvf_can_aid = { HOME = BHL } }\n\t\t\tnvf_send_aid = { HOME = BHL }\n\t\t}\n\t}\n\toption = {\n\t\tname = nvfront.fight\n\t\ttrigger = { nvf_can_fight = { HOME = BHL } }\n\t\tai_chance = {\n\t\t\tfactor = 2\n\t\t\tmodifier = { factor = 0 has_war_support < 0.40 }\n\t\t\tmodifier = { factor = 2 has_war_support > 0.55 }\n\t\t\tmodifier = { factor = 2 is_in_faction_with = BHL }\n\t\t\tmodifier = { factor = 2 has_country_flag = nvf_drilled }\n\t\t}\n\t\tcustom_effect_tooltip = nvfront.fight_tt\n\t\tif = {\n\t\t\tlimit = { nvf_can_fight = { HOME = BHL } }\n\t\t\tnvf_fight = { HOME = BHL }\n\t\t}\n\t}\n}\n\n# SXN is under attack. Decline is first so even an unattended event cannot enlist the country.\ncountry_event = {\n\tid = nvfront.3\n\ttitle = nvfront.title\n\tdesc = nvfront.desc\n\tis_triggered_only = yes\n\ttimeout_days = 15\n\toption = {\n\t\tname = nvfront.decline\n\t\tai_chance = { factor = 3 modifier = { factor = 2 has_war_support < 0.40 } }\n\t\tif = { limit = { nvf_answer_valid = { HOME = SXN } } nvf_answer = { HOME = SXN } }\n\t}\n\toption = {\n\t\tname = nvfront.aid\n\t\ttrigger = {\n\t\t\tnvf_can_aid = { HOME = SXN }\n\t\t}\n\t\tai_chance = {\n\t\t\tfactor = 5\n\t\t\tmodifier = { factor = 2 has_country_flag = ION_reg_observers_with@SXN }\n\t\t}\n\t\tnvf_explain_aid = yes\n\t\tif = {\n\t\t\tlimit = { nvf_can_aid = { HOME = SXN } }\n\t\t\tnvf_send_aid = { HOME = SXN }\n\t\t}\n\t}\n\toption = {\n\t\tname = nvfront.fight\n\t\ttrigger = { nvf_can_fight = { HOME = SXN } }\n\t\tai_chance = {\n\t\t\tfactor = 2\n\t\t\tmodifier = { factor = 0 has_war_support < 0.40 }\n\t\t\tmodifier = { factor = 2 has_war_support > 0.55 }\n\t\t\tmodifier = { factor = 2 is_in_faction_with = SXN }\n\t\t\tmodifier = { factor = 2 has_country_flag = nvf_drilled }\n\t\t}\n\t\tcustom_effect_tooltip = nvfront.fight_tt\n\t\tif = {\n\t\t\tlimit = { nvf_can_fight = { HOME = SXN } }\n\t\t\tnvf_fight = { HOME = SXN }\n\t\t}\n\t}\n}\n\n# HJO is under attack. Decline is first so even an unattended event cannot enlist the country.\ncountry_event = {\n\tid = nvfront.4\n\ttitle = nvfront.title\n\tdesc = nvfront.desc\n\tis_triggered_only = yes\n\ttimeout_days = 15\n\toption = {\n\t\tname = nvfront.decline\n\t\tai_chance = { factor = 3 modifier = { factor = 2 has_war_support < 0.40 } }\n\t\tif = { limit = { nvf_answer_valid = { HOME = HJO } } nvf_answer = { HOME = HJO } }\n\t}\n\toption = {\n\t\tname = nvfront.aid\n\t\ttrigger = {\n\t\t\tnvf_can_aid = { HOME = HJO }\n\t\t}\n\t\tai_chance = {\n\t\t\tfactor = 5\n\t\t\tmodifier = { factor = 2 has_country_flag = ION_reg_observers_with@HJO }\n\t\t}\n\t\tnvf_explain_aid = yes\n\t\tif = {\n\t\t\tlimit = { nvf_can_aid = { HOME = HJO } }\n\t\t\tnvf_send_aid = { HOME = HJO }\n\t\t}\n\t}\n\toption = {\n\t\tname = nvfront.fight\n\t\ttrigger = { nvf_can_fight = { HOME = HJO } }\n\t\tai_chance = {\n\t\t\tfactor = 2\n\t\t\tmodifier = { factor = 0 has_war_support < 0.40 }\n\t\t\tmodifier = { factor = 2 has_war_support > 0.55 }\n\t\t\tmodifier = { factor = 2 is_in_faction_with = HJO }\n\t\t\tmodifier = { factor = 2 has_country_flag = nvf_drilled }\n\t\t}\n\t\tcustom_effect_tooltip = nvfront.fight_tt\n\t\tif = {\n\t\t\tlimit = { nvf_can_fight = { HOME = HJO } }\n\t\t\tnvf_fight = { HOME = HJO }\n\t\t}\n\t}\n}\n\n# ZHY is under attack. Decline is first so even an unattended event cannot enlist the country.\ncountry_event = {\n\tid = nvfront.5\n\ttitle = nvfront.title\n\tdesc = nvfront.desc\n\tis_triggered_only = yes\n\ttimeout_days = 15\n\toption = {\n\t\tname = nvfront.decline\n\t\tai_chance = { factor = 3 modifier = { factor = 2 has_war_support < 0.40 } }\n\t\tif = { limit = { nvf_answer_valid = { HOME = ZHY } } nvf_answer = { HOME = ZHY } }\n\t}\n\toption = {\n\t\tname = nvfront.aid\n\t\ttrigger = {\n\t\t\tnvf_can_aid = { HOME = ZHY }\n\t\t}\n\t\tai_chance = {\n\t\t\tfactor = 5\n\t\t\tmodifier = { factor = 2 has_country_flag = ION_reg_observers_with@ZHY }\n\t\t}\n\t\tnvf_explain_aid = yes\n\t\tif = {\n\t\t\tlimit = { nvf_can_aid = { HOME = ZHY } }\n\t\t\tnvf_send_aid = { HOME = ZHY }\n\t\t}\n\t}\n\toption = {\n\t\tname = nvfront.fight\n\t\ttrigger = { nvf_can_fight = { HOME = ZHY } }\n\t\tai_chance = {\n\t\t\tfactor = 2\n\t\t\tmodifier = { factor = 0 has_war_support < 0.40 }\n\t\t\tmodifier = { factor = 2 has_war_support > 0.55 }\n\t\t\tmodifier = { factor = 2 is_in_faction_with = ZHY }\n\t\t\tmodifier = { factor = 2 has_country_flag = nvf_drilled }\n\t\t}\n\t\tcustom_effect_tooltip = nvfront.fight_tt\n\t\tif = {\n\t\t\tlimit = { nvf_can_fight = { HOME = ZHY } }\n\t\t\tnvf_fight = { HOME = ZHY }\n\t\t}\n\t}\n}\n"
+    },
+    {
+      "path": "common/on_actions/ION_united_front.txt",
+      "before_sha256": "fbc085eb8601c821d2d1c12d134fa08af71cf1cbb7e974cf79285a3cf33f67a4",
+      "after_sha256": "150135e2afdd3fdc24d2bf3534db97c6ff186f97523aa51f70e2a9e54c50363b",
+      "before_text": "on_actions = {\n\t# ROOT declares. FROM is the actual target, unlike on_war_relation_added.\n\t# Record this even before United Defense so a war already in progress counts.\n\ton_declare_war = {\n\t\teffect = {\n\t\t\tif = {\n\t\t\t\tlimit = {\n\t\t\t\t\tFROM = { ION_pj_is_province = yes }\n\t\t\t\t\tNOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }\n\t\t\t\t}\n\t\t\t\tset_country_flag = nvf_target@FROM\n\t\t\t\tadd_to_array = { FROM.nvf_invaders = ROOT }\n\t\t\t\tFROM = { set_country_flag = nvf_tracking }\n\t\t\t}\n\t\t}\n\t}\n\ton_daily_ION = {\n\t\teffect = {\n\t\t\tif = { limit = { has_idea = nv_reserve nvf_attacked = no NOT = { has_country_flag = ION_national_emergency } } remove_ideas = nv_reserve }\n\t\t\tif = {\n\t\t\t\tlimit = { OR = { nvf_open = yes has_country_flag = nvf_tracking } }\n\t\t\t\tnvf_review = { HOME = ION }\n\t\t\t\tif = { limit = { OR = { nvf_open = yes has_war = yes } } set_country_flag = nvf_tracking }\n\t\t\t\telse = { clr_country_flag = nvf_tracking }\n\t\t\t}\n\t\t}\n\t}\n\ton_daily_BHL = {\n\t\teffect = {\n\t\t\tif = {\n\t\t\t\tlimit = { OR = { nvf_open = yes has_country_flag = nvf_tracking } }\n\t\t\t\tnvf_review = { HOME = BHL }\n\t\t\t\tif = { limit = { OR = { nvf_open = yes has_war = yes } } set_country_flag = nvf_tracking }\n\t\t\t\telse = { clr_country_flag = nvf_tracking }\n\t\t\t}\n\t\t}\n\t}\n\ton_daily_SXN = {\n\t\teffect = {\n\t\t\tif = {\n\t\t\t\tlimit = { OR = { nvf_open = yes has_country_flag = nvf_tracking } }\n\t\t\t\tnvf_review = { HOME = SXN }\n\t\t\t\tif = { limit = { OR = { nvf_open = yes has_war = yes } } set_country_flag = nvf_tracking }\n\t\t\t\telse = { clr_country_flag = nvf_tracking }\n\t\t\t}\n\t\t}\n\t}\n\ton_daily_HJO = {\n\t\teffect = {\n\t\t\tif = {\n\t\t\t\tlimit = { OR = { nvf_open = yes has_country_flag = nvf_tracking } }\n\t\t\t\tnvf_review = { HOME = HJO }\n\t\t\t\tif = { limit = { OR = { nvf_open = yes has_war = yes } } set_country_flag = nvf_tracking }\n\t\t\t\telse = { clr_country_flag = nvf_tracking }\n\t\t\t}\n\t\t}\n\t}\n\ton_daily_ZHY = {\n\t\teffect = {\n\t\t\tif = {\n\t\t\t\tlimit = { OR = { nvf_open = yes has_country_flag = nvf_tracking } }\n\t\t\t\tnvf_review = { HOME = ZHY }\n\t\t\t\tif = { limit = { OR = { nvf_open = yes has_war = yes } } set_country_flag = nvf_tracking }\n\t\t\t\telse = { clr_country_flag = nvf_tracking }\n\t\t\t}\n\t\t}\n\t}\n}\n"
+    }
+  ],
+  "variants": [
+    {
+      "original": "nvf_invading",
+      "name": "nvf_invading_PREV",
+      "args": {
+        "HOME": "PREV"
+      },
+      "raw_expanded_body": "\n\texists = yes\n\thas_capitulated = no\n\thas_civil_war = no\n\tNOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }\n\thas_country_flag = nvf_target@PREV\n\thas_offensive_war_with = PREV\n",
+      "body": "\n\texists = yes\n\thas_capitulated = no\n\thas_civil_war = no\n\tNOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }\n\thas_country_flag = nvf_target@PREV\n\thas_offensive_war_with = PREV\n"
+    },
+    {
+      "original": "nvf_invading",
+      "name": "nvf_invading_ROOT",
+      "args": {
+        "HOME": "ROOT"
+      },
+      "raw_expanded_body": "\n\texists = yes\n\thas_capitulated = no\n\thas_civil_war = no\n\tNOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }\n\thas_country_flag = nvf_target@ROOT\n\thas_offensive_war_with = ROOT\n",
+      "body": "\n\texists = yes\n\thas_capitulated = no\n\thas_civil_war = no\n\tNOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }\n\thas_country_flag = nvf_target@ROOT\n\thas_offensive_war_with = ROOT\n"
+    },
+    {
+      "original": "WIN_winterspike_traffic",
+      "name": "WIN_winterspike_traffic_178",
+      "args": {
+        "ROAD": "178"
+      },
+      "raw_expanded_body": "\n    OR = {\n        NOX = { controls_state = 178 }\n        AND = {\n            NOX = { controls_state = 181 }\n            DEL = {\n                exists = yes\n                controls_state = 178\n                NOR = {\n                    has_war_with = NOX\n                    is_subject_of = WIN\n                    is_in_faction_with = WIN\n                    AND = { is_subject = yes NOT = { is_subject_of = NOX } }\n                }\n            }\n        }\n    }\n",
+      "body": "\n    OR = {\n        NOX = { controls_state = 178 }\n        AND = {\n            NOX = { controls_state = 181 }\n            DEL = {\n                exists = yes\n                controls_state = 178\n                NOR = {\n                    has_war_with = NOX\n                    is_subject_of = WIN\n                    is_in_faction_with = WIN\n                    AND = { is_subject = yes NOT = { is_subject_of = NOX } }\n                }\n            }\n        }\n    }\n"
+    },
+    {
+      "original": "WIN_winterspike_traffic",
+      "name": "WIN_winterspike_traffic_180",
+      "args": {
+        "ROAD": "180"
+      },
+      "raw_expanded_body": "\n    OR = {\n        NOX = { controls_state = 180 }\n        AND = {\n            NOX = { controls_state = 181 }\n            DEL = {\n                exists = yes\n                controls_state = 180\n                NOR = {\n                    has_war_with = NOX\n                    is_subject_of = WIN\n                    is_in_faction_with = WIN\n                    AND = { is_subject = yes NOT = { is_subject_of = NOX } }\n                }\n            }\n        }\n    }\n",
+      "body": "\n    OR = {\n        NOX = { controls_state = 180 }\n        AND = {\n            NOX = { controls_state = 181 }\n            DEL = {\n                exists = yes\n                controls_state = 180\n                NOR = {\n                    has_war_with = NOX\n                    is_subject_of = WIN\n                    is_in_faction_with = WIN\n                    AND = { is_subject = yes NOT = { is_subject_of = NOX } }\n                }\n            }\n        }\n    }\n"
+    },
+    {
+      "original": "WIN_winterspike_traffic",
+      "name": "WIN_winterspike_traffic_179",
+      "args": {
+        "ROAD": "179"
+      },
+      "raw_expanded_body": "\n    OR = {\n        NOX = { controls_state = 179 }\n        AND = {\n            NOX = { controls_state = 181 }\n            DEL = {\n                exists = yes\n                controls_state = 179\n                NOR = {\n                    has_war_with = NOX\n                    is_subject_of = WIN\n                    is_in_faction_with = WIN\n                    AND = { is_subject = yes NOT = { is_subject_of = NOX } }\n                }\n            }\n        }\n    }\n",
+      "body": "\n    OR = {\n        NOX = { controls_state = 179 }\n        AND = {\n            NOX = { controls_state = 181 }\n            DEL = {\n                exists = yes\n                controls_state = 179\n                NOR = {\n                    has_war_with = NOX\n                    is_subject_of = WIN\n                    is_in_faction_with = WIN\n                    AND = { is_subject = yes NOT = { is_subject_of = NOX } }\n                }\n            }\n        }\n    }\n"
+    },
+    {
+      "original": "nvf_call",
+      "name": "nvf_call_ION_1",
+      "args": {
+        "HOME": "ION",
+        "NUMBER": "1"
+      },
+      "raw_expanded_body": "\n\tsave_event_target_as = nvf_defender\n\tFROM = {\n\t\tsave_event_target_as = nvf_enemy\n\t\tset_country_flag = nvf_called@ROOT\n\t\tset_country_flag = { flag = nvf_recent@ROOT days = 18 }\n\t\tset_country_flag = { flag = nvf_window_ION days = 14 }\n\t}\n\tevery_other_country = {\n\t\tlimit = {\n\t\t\tION_reg_seated = yes\n\t\t\tNOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }\n\t\t}\n\t\tcountry_event = { id = nvfront.1 }\n\t}\n",
+      "body": "\n\tsave_event_target_as = nvf_defender\n\tFROM = {\n\t\tsave_event_target_as = nvf_enemy\n\t\tset_country_flag = nvf_called@ROOT\n\t\tset_country_flag = { flag = nvf_recent@ROOT days = 18 }\n\t\tset_country_flag = { flag = nvf_window_ION days = 14 }\n\t}\n\tevery_other_country = {\n\t\tlimit = {\n\t\t\tION_reg_seated = yes\n\t\t\tNOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }\n\t\t}\n\t\tcountry_event = { id = nvfront.1 }\n\t}\n"
+    },
+    {
+      "original": "nvf_call",
+      "name": "nvf_call_BHL_2",
+      "args": {
+        "HOME": "BHL",
+        "NUMBER": "2"
+      },
+      "raw_expanded_body": "\n\tsave_event_target_as = nvf_defender\n\tFROM = {\n\t\tsave_event_target_as = nvf_enemy\n\t\tset_country_flag = nvf_called@ROOT\n\t\tset_country_flag = { flag = nvf_recent@ROOT days = 18 }\n\t\tset_country_flag = { flag = nvf_window_BHL days = 14 }\n\t}\n\tevery_other_country = {\n\t\tlimit = {\n\t\t\tION_reg_seated = yes\n\t\t\tNOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }\n\t\t}\n\t\tcountry_event = { id = nvfront.2 }\n\t}\n",
+      "body": "\n\tsave_event_target_as = nvf_defender\n\tFROM = {\n\t\tsave_event_target_as = nvf_enemy\n\t\tset_country_flag = nvf_called@ROOT\n\t\tset_country_flag = { flag = nvf_recent@ROOT days = 18 }\n\t\tset_country_flag = { flag = nvf_window_BHL days = 14 }\n\t}\n\tevery_other_country = {\n\t\tlimit = {\n\t\t\tION_reg_seated = yes\n\t\t\tNOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }\n\t\t}\n\t\tcountry_event = { id = nvfront.2 }\n\t}\n"
+    },
+    {
+      "original": "nvf_call",
+      "name": "nvf_call_SXN_3",
+      "args": {
+        "HOME": "SXN",
+        "NUMBER": "3"
+      },
+      "raw_expanded_body": "\n\tsave_event_target_as = nvf_defender\n\tFROM = {\n\t\tsave_event_target_as = nvf_enemy\n\t\tset_country_flag = nvf_called@ROOT\n\t\tset_country_flag = { flag = nvf_recent@ROOT days = 18 }\n\t\tset_country_flag = { flag = nvf_window_SXN days = 14 }\n\t}\n\tevery_other_country = {\n\t\tlimit = {\n\t\t\tION_reg_seated = yes\n\t\t\tNOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }\n\t\t}\n\t\tcountry_event = { id = nvfront.3 }\n\t}\n",
+      "body": "\n\tsave_event_target_as = nvf_defender\n\tFROM = {\n\t\tsave_event_target_as = nvf_enemy\n\t\tset_country_flag = nvf_called@ROOT\n\t\tset_country_flag = { flag = nvf_recent@ROOT days = 18 }\n\t\tset_country_flag = { flag = nvf_window_SXN days = 14 }\n\t}\n\tevery_other_country = {\n\t\tlimit = {\n\t\t\tION_reg_seated = yes\n\t\t\tNOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }\n\t\t}\n\t\tcountry_event = { id = nvfront.3 }\n\t}\n"
+    },
+    {
+      "original": "nvf_call",
+      "name": "nvf_call_HJO_4",
+      "args": {
+        "HOME": "HJO",
+        "NUMBER": "4"
+      },
+      "raw_expanded_body": "\n\tsave_event_target_as = nvf_defender\n\tFROM = {\n\t\tsave_event_target_as = nvf_enemy\n\t\tset_country_flag = nvf_called@ROOT\n\t\tset_country_flag = { flag = nvf_recent@ROOT days = 18 }\n\t\tset_country_flag = { flag = nvf_window_HJO days = 14 }\n\t}\n\tevery_other_country = {\n\t\tlimit = {\n\t\t\tION_reg_seated = yes\n\t\t\tNOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }\n\t\t}\n\t\tcountry_event = { id = nvfront.4 }\n\t}\n",
+      "body": "\n\tsave_event_target_as = nvf_defender\n\tFROM = {\n\t\tsave_event_target_as = nvf_enemy\n\t\tset_country_flag = nvf_called@ROOT\n\t\tset_country_flag = { flag = nvf_recent@ROOT days = 18 }\n\t\tset_country_flag = { flag = nvf_window_HJO days = 14 }\n\t}\n\tevery_other_country = {\n\t\tlimit = {\n\t\t\tION_reg_seated = yes\n\t\t\tNOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }\n\t\t}\n\t\tcountry_event = { id = nvfront.4 }\n\t}\n"
+    },
+    {
+      "original": "nvf_call",
+      "name": "nvf_call_ZHY_5",
+      "args": {
+        "HOME": "ZHY",
+        "NUMBER": "5"
+      },
+      "raw_expanded_body": "\n\tsave_event_target_as = nvf_defender\n\tFROM = {\n\t\tsave_event_target_as = nvf_enemy\n\t\tset_country_flag = nvf_called@ROOT\n\t\tset_country_flag = { flag = nvf_recent@ROOT days = 18 }\n\t\tset_country_flag = { flag = nvf_window_ZHY days = 14 }\n\t}\n\tevery_other_country = {\n\t\tlimit = {\n\t\t\tION_reg_seated = yes\n\t\t\tNOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }\n\t\t}\n\t\tcountry_event = { id = nvfront.5 }\n\t}\n",
+      "body": "\n\tsave_event_target_as = nvf_defender\n\tFROM = {\n\t\tsave_event_target_as = nvf_enemy\n\t\tset_country_flag = nvf_called@ROOT\n\t\tset_country_flag = { flag = nvf_recent@ROOT days = 18 }\n\t\tset_country_flag = { flag = nvf_window_ZHY days = 14 }\n\t}\n\tevery_other_country = {\n\t\tlimit = {\n\t\t\tION_reg_seated = yes\n\t\t\tNOR = { has_war_with = ROOT has_war_with = ION is_in_faction_with = FROM has_war_together_with = FROM }\n\t\t}\n\t\tcountry_event = { id = nvfront.5 }\n\t}\n"
+    },
+    {
+      "original": "nvf_answer_valid",
+      "name": "nvf_answer_valid_ION",
+      "args": {
+        "HOME": "ION"
+      },
+      "raw_expanded_body": "\n\tnvf_ready = yes\n\tNOT = { tag = ION }\n\tION = { nvf_ready = yes has_defensive_war = yes NOT = { has_war_with = ROOT } }\n\tevent_target:nvf_enemy = {\n\t\tnvf_invading = { HOME = ION }\n\t\thas_country_flag = nvf_called@ION\n\t\thas_country_flag = nvf_window_ION\n\t\tNOR = {\n\t\t\thas_country_flag = nvf_answer_ION@ROOT\n\t\t\tis_in_faction_with = ROOT\n\t\t\thas_war_together_with = ROOT\n\t\t}\n\t}\n",
+      "body": "\n\tnvf_ready = yes\n\tNOT = { tag = ION }\n\tION = { nvf_ready = yes has_defensive_war = yes NOT = { has_war_with = ROOT } }\n\tevent_target:nvf_enemy = {\n\t\tnvf_invading_ION = yes\n\t\thas_country_flag = nvf_called@ION\n\t\thas_country_flag = nvf_window_ION\n\t\tNOR = {\n\t\t\thas_country_flag = nvf_answer_ION@ROOT\n\t\t\tis_in_faction_with = ROOT\n\t\t\thas_war_together_with = ROOT\n\t\t}\n\t}\n"
+    },
+    {
+      "original": "nvf_answer",
+      "name": "nvf_answer_ION",
+      "args": {
+        "HOME": "ION"
+      },
+      "raw_expanded_body": "\n\tevent_target:nvf_enemy = { set_country_flag = nvf_answer_ION@ROOT }\n",
+      "body": "\n\tevent_target:nvf_enemy = { set_country_flag = nvf_answer_ION@ROOT }\n"
+    },
+    {
+      "original": "nvf_can_aid",
+      "name": "nvf_can_aid_ION",
+      "args": {
+        "HOME": "ION"
+      },
+      "raw_expanded_body": "\n\tnvf_answer_valid = { HOME = ION }\n\tNOT = { has_country_flag = nvf_recalled }\n\tOR = {\n\t\tION = { NOT = { tag = ION } }\n\t\tNOR = {\n\t\t\tAND = { tag = BHL ION = { has_country_flag = nv_signed_BHL } }\n\t\t\tAND = { tag = HJO ION = { has_country_flag = nv_signed_HJO } }\n\t\t\tAND = { tag = ZHY ION = { has_country_flag = nv_signed_ZHY } }\n\t\t}\n\t}\n",
+      "body": "\n\tnvf_answer_valid_ION = yes\n\tNOT = { has_country_flag = nvf_recalled }\n\tOR = {\n\t\tION = { NOT = { tag = ION } }\n\t\tNOR = {\n\t\t\tAND = { tag = BHL ION = { has_country_flag = nv_signed_BHL } }\n\t\t\tAND = { tag = HJO ION = { has_country_flag = nv_signed_HJO } }\n\t\t\tAND = { tag = ZHY ION = { has_country_flag = nv_signed_ZHY } }\n\t\t}\n\t}\n"
+    },
+    {
+      "original": "nvf_send_aid",
+      "name": "nvf_send_aid_ION",
+      "args": {
+        "HOME": "ION"
+      },
+      "raw_expanded_body": "\n\tnvf_answer = { HOME = ION }\n\tevent_target:nvf_enemy = { set_country_flag = nvf_aid_ION@ROOT }\n",
+      "body": "\n\tnvf_answer_ION = yes\n\tevent_target:nvf_enemy = { set_country_flag = nvf_aid_ION@ROOT }\n"
+    },
+    {
+      "original": "nvf_can_fight",
+      "name": "nvf_can_fight_ION",
+      "args": {
+        "HOME": "ION"
+      },
+      "raw_expanded_body": "\n\tnvf_answer_valid = { HOME = ION }\n\tevent_target:nvf_enemy = {\n\t\tNOR = {\n\t\t\thas_war_with = ROOT\n\t\t\thas_truce_with = ROOT\n\t\t\thas_non_aggression_pact_with = ROOT\n\t\t\thas_guaranteed = ROOT\n\t\t\tis_guaranteed_by = ROOT\n\t\t\tis_subject_of = ROOT\n\t\t}\n\t}\n\tOR = { is_in_faction = no ION = { is_in_faction = no } is_in_faction_with = ION }\n\tNOT = { any_enemy_country = { is_in_faction_with = ION } }\n\tION = { NOT = { any_enemy_country = { is_in_faction_with = ROOT } } }\n",
+      "body": "\n\tnvf_answer_valid_ION = yes\n\tevent_target:nvf_enemy = {\n\t\tNOR = {\n\t\t\thas_war_with = ROOT\n\t\t\thas_truce_with = ROOT\n\t\t\thas_non_aggression_pact_with = ROOT\n\t\t\thas_guaranteed = ROOT\n\t\t\tis_guaranteed_by = ROOT\n\t\t\tis_subject_of = ROOT\n\t\t}\n\t}\n\tOR = { is_in_faction = no ION = { is_in_faction = no } is_in_faction_with = ION }\n\tNOT = { any_enemy_country = { is_in_faction_with = ION } }\n\tION = { NOT = { any_enemy_country = { is_in_faction_with = ROOT } } }\n"
+    },
+    {
+      "original": "nvf_fight",
+      "name": "nvf_fight_ION",
+      "args": {
+        "HOME": "ION"
+      },
+      "raw_expanded_body": "\n\tnvf_answer = { HOME = ION }\n\tadd_to_war = {\n\t\ttargeted_alliance = ION\n\t\tenemy = event_target:nvf_enemy\n\t\thostility_reason = asked_to_join\n\t\tsingle_target_only = yes\n\t}\n\tif = {\n\t\tlimit = { has_war_with = event_target:nvf_enemy }\n\t\tif = { limit = { has_war_support < 0.40 } add_stability = -0.03 }\n\t}\n",
+      "body": "\n\tnvf_answer_ION = yes\n\tadd_to_war = {\n\t\ttargeted_alliance = ION\n\t\tenemy = event_target:nvf_enemy\n\t\thostility_reason = asked_to_join\n\t\tsingle_target_only = yes\n\t}\n\tif = {\n\t\tlimit = { has_war_with = event_target:nvf_enemy }\n\t\tif = { limit = { has_war_support < 0.40 } add_stability = -0.03 }\n\t}\n"
+    },
+    {
+      "original": "nvf_answer_valid",
+      "name": "nvf_answer_valid_BHL",
+      "args": {
+        "HOME": "BHL"
+      },
+      "raw_expanded_body": "\n\tnvf_ready = yes\n\tNOT = { tag = BHL }\n\tBHL = { nvf_ready = yes has_defensive_war = yes NOT = { has_war_with = ROOT } }\n\tevent_target:nvf_enemy = {\n\t\tnvf_invading = { HOME = BHL }\n\t\thas_country_flag = nvf_called@BHL\n\t\thas_country_flag = nvf_window_BHL\n\t\tNOR = {\n\t\t\thas_country_flag = nvf_answer_BHL@ROOT\n\t\t\tis_in_faction_with = ROOT\n\t\t\thas_war_together_with = ROOT\n\t\t}\n\t}\n",
+      "body": "\n\tnvf_ready = yes\n\tNOT = { tag = BHL }\n\tBHL = { nvf_ready = yes has_defensive_war = yes NOT = { has_war_with = ROOT } }\n\tevent_target:nvf_enemy = {\n\t\tnvf_invading_BHL = yes\n\t\thas_country_flag = nvf_called@BHL\n\t\thas_country_flag = nvf_window_BHL\n\t\tNOR = {\n\t\t\thas_country_flag = nvf_answer_BHL@ROOT\n\t\t\tis_in_faction_with = ROOT\n\t\t\thas_war_together_with = ROOT\n\t\t}\n\t}\n"
+    },
+    {
+      "original": "nvf_answer",
+      "name": "nvf_answer_BHL",
+      "args": {
+        "HOME": "BHL"
+      },
+      "raw_expanded_body": "\n\tevent_target:nvf_enemy = { set_country_flag = nvf_answer_BHL@ROOT }\n",
+      "body": "\n\tevent_target:nvf_enemy = { set_country_flag = nvf_answer_BHL@ROOT }\n"
+    },
+    {
+      "original": "nvf_can_aid",
+      "name": "nvf_can_aid_BHL",
+      "args": {
+        "HOME": "BHL"
+      },
+      "raw_expanded_body": "\n\tnvf_answer_valid = { HOME = BHL }\n\tNOT = { has_country_flag = nvf_recalled }\n\tOR = {\n\t\tBHL = { NOT = { tag = ION } }\n\t\tNOR = {\n\t\t\tAND = { tag = BHL ION = { has_country_flag = nv_signed_BHL } }\n\t\t\tAND = { tag = HJO ION = { has_country_flag = nv_signed_HJO } }\n\t\t\tAND = { tag = ZHY ION = { has_country_flag = nv_signed_ZHY } }\n\t\t}\n\t}\n",
+      "body": "\n\tnvf_answer_valid_BHL = yes\n\tNOT = { has_country_flag = nvf_recalled }\n\tOR = {\n\t\tBHL = { NOT = { tag = ION } }\n\t\tNOR = {\n\t\t\tAND = { tag = BHL ION = { has_country_flag = nv_signed_BHL } }\n\t\t\tAND = { tag = HJO ION = { has_country_flag = nv_signed_HJO } }\n\t\t\tAND = { tag = ZHY ION = { has_country_flag = nv_signed_ZHY } }\n\t\t}\n\t}\n"
+    },
+    {
+      "original": "nvf_send_aid",
+      "name": "nvf_send_aid_BHL",
+      "args": {
+        "HOME": "BHL"
+      },
+      "raw_expanded_body": "\n\tnvf_answer = { HOME = BHL }\n\tevent_target:nvf_enemy = { set_country_flag = nvf_aid_BHL@ROOT }\n",
+      "body": "\n\tnvf_answer_BHL = yes\n\tevent_target:nvf_enemy = { set_country_flag = nvf_aid_BHL@ROOT }\n"
+    },
+    {
+      "original": "nvf_can_fight",
+      "name": "nvf_can_fight_BHL",
+      "args": {
+        "HOME": "BHL"
+      },
+      "raw_expanded_body": "\n\tnvf_answer_valid = { HOME = BHL }\n\tevent_target:nvf_enemy = {\n\t\tNOR = {\n\t\t\thas_war_with = ROOT\n\t\t\thas_truce_with = ROOT\n\t\t\thas_non_aggression_pact_with = ROOT\n\t\t\thas_guaranteed = ROOT\n\t\t\tis_guaranteed_by = ROOT\n\t\t\tis_subject_of = ROOT\n\t\t}\n\t}\n\tOR = { is_in_faction = no BHL = { is_in_faction = no } is_in_faction_with = BHL }\n\tNOT = { any_enemy_country = { is_in_faction_with = BHL } }\n\tBHL = { NOT = { any_enemy_country = { is_in_faction_with = ROOT } } }\n",
+      "body": "\n\tnvf_answer_valid_BHL = yes\n\tevent_target:nvf_enemy = {\n\t\tNOR = {\n\t\t\thas_war_with = ROOT\n\t\t\thas_truce_with = ROOT\n\t\t\thas_non_aggression_pact_with = ROOT\n\t\t\thas_guaranteed = ROOT\n\t\t\tis_guaranteed_by = ROOT\n\t\t\tis_subject_of = ROOT\n\t\t}\n\t}\n\tOR = { is_in_faction = no BHL = { is_in_faction = no } is_in_faction_with = BHL }\n\tNOT = { any_enemy_country = { is_in_faction_with = BHL } }\n\tBHL = { NOT = { any_enemy_country = { is_in_faction_with = ROOT } } }\n"
+    },
+    {
+      "original": "nvf_fight",
+      "name": "nvf_fight_BHL",
+      "args": {
+        "HOME": "BHL"
+      },
+      "raw_expanded_body": "\n\tnvf_answer = { HOME = BHL }\n\tadd_to_war = {\n\t\ttargeted_alliance = BHL\n\t\tenemy = event_target:nvf_enemy\n\t\thostility_reason = asked_to_join\n\t\tsingle_target_only = yes\n\t}\n\tif = {\n\t\tlimit = { has_war_with = event_target:nvf_enemy }\n\t\tif = { limit = { has_war_support < 0.40 } add_stability = -0.03 }\n\t}\n",
+      "body": "\n\tnvf_answer_BHL = yes\n\tadd_to_war = {\n\t\ttargeted_alliance = BHL\n\t\tenemy = event_target:nvf_enemy\n\t\thostility_reason = asked_to_join\n\t\tsingle_target_only = yes\n\t}\n\tif = {\n\t\tlimit = { has_war_with = event_target:nvf_enemy }\n\t\tif = { limit = { has_war_support < 0.40 } add_stability = -0.03 }\n\t}\n"
+    },
+    {
+      "original": "nvf_answer_valid",
+      "name": "nvf_answer_valid_SXN",
+      "args": {
+        "HOME": "SXN"
+      },
+      "raw_expanded_body": "\n\tnvf_ready = yes\n\tNOT = { tag = SXN }\n\tSXN = { nvf_ready = yes has_defensive_war = yes NOT = { has_war_with = ROOT } }\n\tevent_target:nvf_enemy = {\n\t\tnvf_invading = { HOME = SXN }\n\t\thas_country_flag = nvf_called@SXN\n\t\thas_country_flag = nvf_window_SXN\n\t\tNOR = {\n\t\t\thas_country_flag = nvf_answer_SXN@ROOT\n\t\t\tis_in_faction_with = ROOT\n\t\t\thas_war_together_with = ROOT\n\t\t}\n\t}\n",
+      "body": "\n\tnvf_ready = yes\n\tNOT = { tag = SXN }\n\tSXN = { nvf_ready = yes has_defensive_war = yes NOT = { has_war_with = ROOT } }\n\tevent_target:nvf_enemy = {\n\t\tnvf_invading_SXN = yes\n\t\thas_country_flag = nvf_called@SXN\n\t\thas_country_flag = nvf_window_SXN\n\t\tNOR = {\n\t\t\thas_country_flag = nvf_answer_SXN@ROOT\n\t\t\tis_in_faction_with = ROOT\n\t\t\thas_war_together_with = ROOT\n\t\t}\n\t}\n"
+    },
+    {
+      "original": "nvf_answer",
+      "name": "nvf_answer_SXN",
+      "args": {
+        "HOME": "SXN"
+      },
+      "raw_expanded_body": "\n\tevent_target:nvf_enemy = { set_country_flag = nvf_answer_SXN@ROOT }\n",
+      "body": "\n\tevent_target:nvf_enemy = { set_country_flag = nvf_answer_SXN@ROOT }\n"
+    },
+    {
+      "original": "nvf_can_aid",
+      "name": "nvf_can_aid_SXN",
+      "args": {
+        "HOME": "SXN"
+      },
+      "raw_expanded_body": "\n\tnvf_answer_valid = { HOME = SXN }\n\tNOT = { has_country_flag = nvf_recalled }\n\tOR = {\n\t\tSXN = { NOT = { tag = ION } }\n\t\tNOR = {\n\t\t\tAND = { tag = BHL ION = { has_country_flag = nv_signed_BHL } }\n\t\t\tAND = { tag = HJO ION = { has_country_flag = nv_signed_HJO } }\n\t\t\tAND = { tag = ZHY ION = { has_country_flag = nv_signed_ZHY } }\n\t\t}\n\t}\n",
+      "body": "\n\tnvf_answer_valid_SXN = yes\n\tNOT = { has_country_flag = nvf_recalled }\n\tOR = {\n\t\tSXN = { NOT = { tag = ION } }\n\t\tNOR = {\n\t\t\tAND = { tag = BHL ION = { has_country_flag = nv_signed_BHL } }\n\t\t\tAND = { tag = HJO ION = { has_country_flag = nv_signed_HJO } }\n\t\t\tAND = { tag = ZHY ION = { has_country_flag = nv_signed_ZHY } }\n\t\t}\n\t}\n"
+    },
+    {
+      "original": "nvf_send_aid",
+      "name": "nvf_send_aid_SXN",
+      "args": {
+        "HOME": "SXN"
+      },
+      "raw_expanded_body": "\n\tnvf_answer = { HOME = SXN }\n\tevent_target:nvf_enemy = { set_country_flag = nvf_aid_SXN@ROOT }\n",
+      "body": "\n\tnvf_answer_SXN = yes\n\tevent_target:nvf_enemy = { set_country_flag = nvf_aid_SXN@ROOT }\n"
+    },
+    {
+      "original": "nvf_can_fight",
+      "name": "nvf_can_fight_SXN",
+      "args": {
+        "HOME": "SXN"
+      },
+      "raw_expanded_body": "\n\tnvf_answer_valid = { HOME = SXN }\n\tevent_target:nvf_enemy = {\n\t\tNOR = {\n\t\t\thas_war_with = ROOT\n\t\t\thas_truce_with = ROOT\n\t\t\thas_non_aggression_pact_with = ROOT\n\t\t\thas_guaranteed = ROOT\n\t\t\tis_guaranteed_by = ROOT\n\t\t\tis_subject_of = ROOT\n\t\t}\n\t}\n\tOR = { is_in_faction = no SXN = { is_in_faction = no } is_in_faction_with = SXN }\n\tNOT = { any_enemy_country = { is_in_faction_with = SXN } }\n\tSXN = { NOT = { any_enemy_country = { is_in_faction_with = ROOT } } }\n",
+      "body": "\n\tnvf_answer_valid_SXN = yes\n\tevent_target:nvf_enemy = {\n\t\tNOR = {\n\t\t\thas_war_with = ROOT\n\t\t\thas_truce_with = ROOT\n\t\t\thas_non_aggression_pact_with = ROOT\n\t\t\thas_guaranteed = ROOT\n\t\t\tis_guaranteed_by = ROOT\n\t\t\tis_subject_of = ROOT\n\t\t}\n\t}\n\tOR = { is_in_faction = no SXN = { is_in_faction = no } is_in_faction_with = SXN }\n\tNOT = { any_enemy_country = { is_in_faction_with = SXN } }\n\tSXN = { NOT = { any_enemy_country = { is_in_faction_with = ROOT } } }\n"
+    },
+    {
+      "original": "nvf_fight",
+      "name": "nvf_fight_SXN",
+      "args": {
+        "HOME": "SXN"
+      },
+      "raw_expanded_body": "\n\tnvf_answer = { HOME = SXN }\n\tadd_to_war = {\n\t\ttargeted_alliance = SXN\n\t\tenemy = event_target:nvf_enemy\n\t\thostility_reason = asked_to_join\n\t\tsingle_target_only = yes\n\t}\n\tif = {\n\t\tlimit = { has_war_with = event_target:nvf_enemy }\n\t\tif = { limit = { has_war_support < 0.40 } add_stability = -0.03 }\n\t}\n",
+      "body": "\n\tnvf_answer_SXN = yes\n\tadd_to_war = {\n\t\ttargeted_alliance = SXN\n\t\tenemy = event_target:nvf_enemy\n\t\thostility_reason = asked_to_join\n\t\tsingle_target_only = yes\n\t}\n\tif = {\n\t\tlimit = { has_war_with = event_target:nvf_enemy }\n\t\tif = { limit = { has_war_support < 0.40 } add_stability = -0.03 }\n\t}\n"
+    },
+    {
+      "original": "nvf_answer_valid",
+      "name": "nvf_answer_valid_HJO",
+      "args": {
+        "HOME": "HJO"
+      },
+      "raw_expanded_body": "\n\tnvf_ready = yes\n\tNOT = { tag = HJO }\n\tHJO = { nvf_ready = yes has_defensive_war = yes NOT = { has_war_with = ROOT } }\n\tevent_target:nvf_enemy = {\n\t\tnvf_invading = { HOME = HJO }\n\t\thas_country_flag = nvf_called@HJO\n\t\thas_country_flag = nvf_window_HJO\n\t\tNOR = {\n\t\t\thas_country_flag = nvf_answer_HJO@ROOT\n\t\t\tis_in_faction_with = ROOT\n\t\t\thas_war_together_with = ROOT\n\t\t}\n\t}\n",
+      "body": "\n\tnvf_ready = yes\n\tNOT = { tag = HJO }\n\tHJO = { nvf_ready = yes has_defensive_war = yes NOT = { has_war_with = ROOT } }\n\tevent_target:nvf_enemy = {\n\t\tnvf_invading_HJO = yes\n\t\thas_country_flag = nvf_called@HJO\n\t\thas_country_flag = nvf_window_HJO\n\t\tNOR = {\n\t\t\thas_country_flag = nvf_answer_HJO@ROOT\n\t\t\tis_in_faction_with = ROOT\n\t\t\thas_war_together_with = ROOT\n\t\t}\n\t}\n"
+    },
+    {
+      "original": "nvf_answer",
+      "name": "nvf_answer_HJO",
+      "args": {
+        "HOME": "HJO"
+      },
+      "raw_expanded_body": "\n\tevent_target:nvf_enemy = { set_country_flag = nvf_answer_HJO@ROOT }\n",
+      "body": "\n\tevent_target:nvf_enemy = { set_country_flag = nvf_answer_HJO@ROOT }\n"
+    },
+    {
+      "original": "nvf_can_aid",
+      "name": "nvf_can_aid_HJO",
+      "args": {
+        "HOME": "HJO"
+      },
+      "raw_expanded_body": "\n\tnvf_answer_valid = { HOME = HJO }\n\tNOT = { has_country_flag = nvf_recalled }\n\tOR = {\n\t\tHJO = { NOT = { tag = ION } }\n\t\tNOR = {\n\t\t\tAND = { tag = BHL ION = { has_country_flag = nv_signed_BHL } }\n\t\t\tAND = { tag = HJO ION = { has_country_flag = nv_signed_HJO } }\n\t\t\tAND = { tag = ZHY ION = { has_country_flag = nv_signed_ZHY } }\n\t\t}\n\t}\n",
+      "body": "\n\tnvf_answer_valid_HJO = yes\n\tNOT = { has_country_flag = nvf_recalled }\n\tOR = {\n\t\tHJO = { NOT = { tag = ION } }\n\t\tNOR = {\n\t\t\tAND = { tag = BHL ION = { has_country_flag = nv_signed_BHL } }\n\t\t\tAND = { tag = HJO ION = { has_country_flag = nv_signed_HJO } }\n\t\t\tAND = { tag = ZHY ION = { has_country_flag = nv_signed_ZHY } }\n\t\t}\n\t}\n"
+    },
+    {
+      "original": "nvf_send_aid",
+      "name": "nvf_send_aid_HJO",
+      "args": {
+        "HOME": "HJO"
+      },
+      "raw_expanded_body": "\n\tnvf_answer = { HOME = HJO }\n\tevent_target:nvf_enemy = { set_country_flag = nvf_aid_HJO@ROOT }\n",
+      "body": "\n\tnvf_answer_HJO = yes\n\tevent_target:nvf_enemy = { set_country_flag = nvf_aid_HJO@ROOT }\n"
+    },
+    {
+      "original": "nvf_can_fight",
+      "name": "nvf_can_fight_HJO",
+      "args": {
+        "HOME": "HJO"
+      },
+      "raw_expanded_body": "\n\tnvf_answer_valid = { HOME = HJO }\n\tevent_target:nvf_enemy = {\n\t\tNOR = {\n\t\t\thas_war_with = ROOT\n\t\t\thas_truce_with = ROOT\n\t\t\thas_non_aggression_pact_with = ROOT\n\t\t\thas_guaranteed = ROOT\n\t\t\tis_guaranteed_by = ROOT\n\t\t\tis_subject_of = ROOT\n\t\t}\n\t}\n\tOR = { is_in_faction = no HJO = { is_in_faction = no } is_in_faction_with = HJO }\n\tNOT = { any_enemy_country = { is_in_faction_with = HJO } }\n\tHJO = { NOT = { any_enemy_country = { is_in_faction_with = ROOT } } }\n",
+      "body": "\n\tnvf_answer_valid_HJO = yes\n\tevent_target:nvf_enemy = {\n\t\tNOR = {\n\t\t\thas_war_with = ROOT\n\t\t\thas_truce_with = ROOT\n\t\t\thas_non_aggression_pact_with = ROOT\n\t\t\thas_guaranteed = ROOT\n\t\t\tis_guaranteed_by = ROOT\n\t\t\tis_subject_of = ROOT\n\t\t}\n\t}\n\tOR = { is_in_faction = no HJO = { is_in_faction = no } is_in_faction_with = HJO }\n\tNOT = { any_enemy_country = { is_in_faction_with = HJO } }\n\tHJO = { NOT = { any_enemy_country = { is_in_faction_with = ROOT } } }\n"
+    },
+    {
+      "original": "nvf_fight",
+      "name": "nvf_fight_HJO",
+      "args": {
+        "HOME": "HJO"
+      },
+      "raw_expanded_body": "\n\tnvf_answer = { HOME = HJO }\n\tadd_to_war = {\n\t\ttargeted_alliance = HJO\n\t\tenemy = event_target:nvf_enemy\n\t\thostility_reason = asked_to_join\n\t\tsingle_target_only = yes\n\t}\n\tif = {\n\t\tlimit = { has_war_with = event_target:nvf_enemy }\n\t\tif = { limit = { has_war_support < 0.40 } add_stability = -0.03 }\n\t}\n",
+      "body": "\n\tnvf_answer_HJO = yes\n\tadd_to_war = {\n\t\ttargeted_alliance = HJO\n\t\tenemy = event_target:nvf_enemy\n\t\thostility_reason = asked_to_join\n\t\tsingle_target_only = yes\n\t}\n\tif = {\n\t\tlimit = { has_war_with = event_target:nvf_enemy }\n\t\tif = { limit = { has_war_support < 0.40 } add_stability = -0.03 }\n\t}\n"
+    },
+    {
+      "original": "nvf_answer_valid",
+      "name": "nvf_answer_valid_ZHY",
+      "args": {
+        "HOME": "ZHY"
+      },
+      "raw_expanded_body": "\n\tnvf_ready = yes\n\tNOT = { tag = ZHY }\n\tZHY = { nvf_ready = yes has_defensive_war = yes NOT = { has_war_with = ROOT } }\n\tevent_target:nvf_enemy = {\n\t\tnvf_invading = { HOME = ZHY }\n\t\thas_country_flag = nvf_called@ZHY\n\t\thas_country_flag = nvf_window_ZHY\n\t\tNOR = {\n\t\t\thas_country_flag = nvf_answer_ZHY@ROOT\n\t\t\tis_in_faction_with = ROOT\n\t\t\thas_war_together_with = ROOT\n\t\t}\n\t}\n",
+      "body": "\n\tnvf_ready = yes\n\tNOT = { tag = ZHY }\n\tZHY = { nvf_ready = yes has_defensive_war = yes NOT = { has_war_with = ROOT } }\n\tevent_target:nvf_enemy = {\n\t\tnvf_invading_ZHY = yes\n\t\thas_country_flag = nvf_called@ZHY\n\t\thas_country_flag = nvf_window_ZHY\n\t\tNOR = {\n\t\t\thas_country_flag = nvf_answer_ZHY@ROOT\n\t\t\tis_in_faction_with = ROOT\n\t\t\thas_war_together_with = ROOT\n\t\t}\n\t}\n"
+    },
+    {
+      "original": "nvf_answer",
+      "name": "nvf_answer_ZHY",
+      "args": {
+        "HOME": "ZHY"
+      },
+      "raw_expanded_body": "\n\tevent_target:nvf_enemy = { set_country_flag = nvf_answer_ZHY@ROOT }\n",
+      "body": "\n\tevent_target:nvf_enemy = { set_country_flag = nvf_answer_ZHY@ROOT }\n"
+    },
+    {
+      "original": "nvf_can_aid",
+      "name": "nvf_can_aid_ZHY",
+      "args": {
+        "HOME": "ZHY"
+      },
+      "raw_expanded_body": "\n\tnvf_answer_valid = { HOME = ZHY }\n\tNOT = { has_country_flag = nvf_recalled }\n\tOR = {\n\t\tZHY = { NOT = { tag = ION } }\n\t\tNOR = {\n\t\t\tAND = { tag = BHL ION = { has_country_flag = nv_signed_BHL } }\n\t\t\tAND = { tag = HJO ION = { has_country_flag = nv_signed_HJO } }\n\t\t\tAND = { tag = ZHY ION = { has_country_flag = nv_signed_ZHY } }\n\t\t}\n\t}\n",
+      "body": "\n\tnvf_answer_valid_ZHY = yes\n\tNOT = { has_country_flag = nvf_recalled }\n\tOR = {\n\t\tZHY = { NOT = { tag = ION } }\n\t\tNOR = {\n\t\t\tAND = { tag = BHL ION = { has_country_flag = nv_signed_BHL } }\n\t\t\tAND = { tag = HJO ION = { has_country_flag = nv_signed_HJO } }\n\t\t\tAND = { tag = ZHY ION = { has_country_flag = nv_signed_ZHY } }\n\t\t}\n\t}\n"
+    },
+    {
+      "original": "nvf_send_aid",
+      "name": "nvf_send_aid_ZHY",
+      "args": {
+        "HOME": "ZHY"
+      },
+      "raw_expanded_body": "\n\tnvf_answer = { HOME = ZHY }\n\tevent_target:nvf_enemy = { set_country_flag = nvf_aid_ZHY@ROOT }\n",
+      "body": "\n\tnvf_answer_ZHY = yes\n\tevent_target:nvf_enemy = { set_country_flag = nvf_aid_ZHY@ROOT }\n"
+    },
+    {
+      "original": "nvf_can_fight",
+      "name": "nvf_can_fight_ZHY",
+      "args": {
+        "HOME": "ZHY"
+      },
+      "raw_expanded_body": "\n\tnvf_answer_valid = { HOME = ZHY }\n\tevent_target:nvf_enemy = {\n\t\tNOR = {\n\t\t\thas_war_with = ROOT\n\t\t\thas_truce_with = ROOT\n\t\t\thas_non_aggression_pact_with = ROOT\n\t\t\thas_guaranteed = ROOT\n\t\t\tis_guaranteed_by = ROOT\n\t\t\tis_subject_of = ROOT\n\t\t}\n\t}\n\tOR = { is_in_faction = no ZHY = { is_in_faction = no } is_in_faction_with = ZHY }\n\tNOT = { any_enemy_country = { is_in_faction_with = ZHY } }\n\tZHY = { NOT = { any_enemy_country = { is_in_faction_with = ROOT } } }\n",
+      "body": "\n\tnvf_answer_valid_ZHY = yes\n\tevent_target:nvf_enemy = {\n\t\tNOR = {\n\t\t\thas_war_with = ROOT\n\t\t\thas_truce_with = ROOT\n\t\t\thas_non_aggression_pact_with = ROOT\n\t\t\thas_guaranteed = ROOT\n\t\t\tis_guaranteed_by = ROOT\n\t\t\tis_subject_of = ROOT\n\t\t}\n\t}\n\tOR = { is_in_faction = no ZHY = { is_in_faction = no } is_in_faction_with = ZHY }\n\tNOT = { any_enemy_country = { is_in_faction_with = ZHY } }\n\tZHY = { NOT = { any_enemy_country = { is_in_faction_with = ROOT } } }\n"
+    },
+    {
+      "original": "nvf_fight",
+      "name": "nvf_fight_ZHY",
+      "args": {
+        "HOME": "ZHY"
+      },
+      "raw_expanded_body": "\n\tnvf_answer = { HOME = ZHY }\n\tadd_to_war = {\n\t\ttargeted_alliance = ZHY\n\t\tenemy = event_target:nvf_enemy\n\t\thostility_reason = asked_to_join\n\t\tsingle_target_only = yes\n\t}\n\tif = {\n\t\tlimit = { has_war_with = event_target:nvf_enemy }\n\t\tif = { limit = { has_war_support < 0.40 } add_stability = -0.03 }\n\t}\n",
+      "body": "\n\tnvf_answer_ZHY = yes\n\tadd_to_war = {\n\t\ttargeted_alliance = ZHY\n\t\tenemy = event_target:nvf_enemy\n\t\thostility_reason = asked_to_join\n\t\tsingle_target_only = yes\n\t}\n\tif = {\n\t\tlimit = { has_war_with = event_target:nvf_enemy }\n\t\tif = { limit = { has_war_support < 0.40 } add_stability = -0.03 }\n\t}\n"
+    },
+    {
+      "original": "nvf_review",
+      "name": "nvf_review_ION",
+      "args": {
+        "HOME": "ION"
+      },
+      "raw_expanded_body": "\n\tnvf_index = { HOME = ION }\n\tif = {\n\t\tlimit = { nvf_ready = yes nvf_attacked = yes }\n\t\tset_country_flag = nvf_alarm_live\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drilled }\n\t\t\tset_country_flag = nvf_drill_live\n\t\t\tset_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } nvf_backer = { SOURCE = ION HOME = ION } } set_country_flag = nvf_columns_live }\n\t\tif = { limit = { NOT = { tag = BHL } nvf_backer = { SOURCE = BHL HOME = ION } } set_country_flag = nv_depots_live }\n\t\tif = { limit = { NOT = { tag = SXN } nvf_backer = { SOURCE = SXN HOME = ION } } set_country_flag = nvf_guides_live }\n\t\tif = { limit = { NOT = { tag = HJO } HJO = { NOT = { has_country_flag = nvf_recalled } } nvf_backer = { SOURCE = HJO HOME = ION } } set_country_flag = nv_boats_live }\n\t\tif = { limit = { NOT = { tag = ZHY } nvf_backer = { SOURCE = ZHY HOME = ION } } set_country_flag = nv_guild_live }\n\t}\n\telse = {\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drill_used }\n\t\t\tclr_country_flag = nvf_drilled\n\t\t\tclr_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } has_idea = nv_reserve } remove_ideas = nv_reserve }\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\ttag = SXN nvf_ready = yes\n\t\t\tOR = {\n\t\t\t\tION = { nvf_attacked = yes OR = { has_country_flag = nv_signed_SXN nvf_backer = { SOURCE = SXN HOME = ION } } }\n\t\t\t\tAND = { nvf_attacked = yes ION = { has_country_flag = nv_signed_SXN } }\n\t\t\t}\n\t\t}\n\t\tset_country_flag = nv_guards_live\n\t}\n\tnvf_sync = { FLAG = nv_guards_live IDEA = nv_guards }\n\tnvf_sync = { FLAG = nvf_alarm_live IDEA = nv_alarm }\n\tnvf_sync = { FLAG = nvf_drill_live IDEA = nvf_drill }\n\tnvf_sync = { FLAG = nvf_columns_live IDEA = nvf_columns }\n\tnvf_sync = { FLAG = nv_depots_live IDEA = nv_depots }\n\tnvf_sync = { FLAG = nvf_guides_live IDEA = nvf_guides }\n\tnvf_sync = { FLAG = nv_boats_live IDEA = nv_boats }\n\tnvf_sync = { FLAG = nv_guild_live IDEA = nv_guild }\n",
+      "body": "\n\tnvf_index_ION = yes\n\tif = {\n\t\tlimit = { nvf_ready = yes nvf_attacked = yes }\n\t\tset_country_flag = nvf_alarm_live\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drilled }\n\t\t\tset_country_flag = nvf_drill_live\n\t\t\tset_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } nvf_backer_ION_ION = yes } set_country_flag = nvf_columns_live }\n\t\tif = { limit = { NOT = { tag = BHL } nvf_backer_ION_BHL = yes } set_country_flag = nv_depots_live }\n\t\tif = { limit = { NOT = { tag = SXN } nvf_backer_ION_SXN = yes } set_country_flag = nvf_guides_live }\n\t\tif = { limit = { NOT = { tag = HJO } HJO = { NOT = { has_country_flag = nvf_recalled } } nvf_backer_ION_HJO = yes } set_country_flag = nv_boats_live }\n\t\tif = { limit = { NOT = { tag = ZHY } nvf_backer_ION_ZHY = yes } set_country_flag = nv_guild_live }\n\t}\n\telse = {\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drill_used }\n\t\t\tclr_country_flag = nvf_drilled\n\t\t\tclr_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } has_idea = nv_reserve } remove_ideas = nv_reserve }\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\ttag = SXN nvf_ready = yes\n\t\t\tOR = {\n\t\t\t\tION = { nvf_attacked = yes OR = { has_country_flag = nv_signed_SXN nvf_backer_ION_SXN = yes } }\n\t\t\t\tAND = { nvf_attacked = yes ION = { has_country_flag = nv_signed_SXN } }\n\t\t\t}\n\t\t}\n\t\tset_country_flag = nv_guards_live\n\t}\n\tnvf_sync_nv_guards_live_nv_guards = yes\n\tnvf_sync_nvf_alarm_live_nv_alarm = yes\n\tnvf_sync_nvf_drill_live_nvf_drill = yes\n\tnvf_sync_nvf_columns_live_nvf_columns = yes\n\tnvf_sync_nv_depots_live_nv_depots = yes\n\tnvf_sync_nvf_guides_live_nvf_guides = yes\n\tnvf_sync_nv_boats_live_nv_boats = yes\n\tnvf_sync_nv_guild_live_nv_guild = yes\n"
+    },
+    {
+      "original": "nvf_review",
+      "name": "nvf_review_BHL",
+      "args": {
+        "HOME": "BHL"
+      },
+      "raw_expanded_body": "\n\tnvf_index = { HOME = BHL }\n\tif = {\n\t\tlimit = { nvf_ready = yes nvf_attacked = yes }\n\t\tset_country_flag = nvf_alarm_live\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drilled }\n\t\t\tset_country_flag = nvf_drill_live\n\t\t\tset_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } nvf_backer = { SOURCE = ION HOME = BHL } } set_country_flag = nvf_columns_live }\n\t\tif = { limit = { NOT = { tag = BHL } nvf_backer = { SOURCE = BHL HOME = BHL } } set_country_flag = nv_depots_live }\n\t\tif = { limit = { NOT = { tag = SXN } nvf_backer = { SOURCE = SXN HOME = BHL } } set_country_flag = nvf_guides_live }\n\t\tif = { limit = { NOT = { tag = HJO } HJO = { NOT = { has_country_flag = nvf_recalled } } nvf_backer = { SOURCE = HJO HOME = BHL } } set_country_flag = nv_boats_live }\n\t\tif = { limit = { NOT = { tag = ZHY } nvf_backer = { SOURCE = ZHY HOME = BHL } } set_country_flag = nv_guild_live }\n\t}\n\telse = {\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drill_used }\n\t\t\tclr_country_flag = nvf_drilled\n\t\t\tclr_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } has_idea = nv_reserve } remove_ideas = nv_reserve }\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\ttag = SXN nvf_ready = yes\n\t\t\tOR = {\n\t\t\t\tION = { nvf_attacked = yes OR = { has_country_flag = nv_signed_SXN nvf_backer = { SOURCE = SXN HOME = ION } } }\n\t\t\t\tAND = { nvf_attacked = yes ION = { has_country_flag = nv_signed_SXN } }\n\t\t\t}\n\t\t}\n\t\tset_country_flag = nv_guards_live\n\t}\n\tnvf_sync = { FLAG = nv_guards_live IDEA = nv_guards }\n\tnvf_sync = { FLAG = nvf_alarm_live IDEA = nv_alarm }\n\tnvf_sync = { FLAG = nvf_drill_live IDEA = nvf_drill }\n\tnvf_sync = { FLAG = nvf_columns_live IDEA = nvf_columns }\n\tnvf_sync = { FLAG = nv_depots_live IDEA = nv_depots }\n\tnvf_sync = { FLAG = nvf_guides_live IDEA = nvf_guides }\n\tnvf_sync = { FLAG = nv_boats_live IDEA = nv_boats }\n\tnvf_sync = { FLAG = nv_guild_live IDEA = nv_guild }\n",
+      "body": "\n\tnvf_index_BHL = yes\n\tif = {\n\t\tlimit = { nvf_ready = yes nvf_attacked = yes }\n\t\tset_country_flag = nvf_alarm_live\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drilled }\n\t\t\tset_country_flag = nvf_drill_live\n\t\t\tset_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } nvf_backer_BHL_ION = yes } set_country_flag = nvf_columns_live }\n\t\tif = { limit = { NOT = { tag = BHL } nvf_backer_BHL_BHL = yes } set_country_flag = nv_depots_live }\n\t\tif = { limit = { NOT = { tag = SXN } nvf_backer_BHL_SXN = yes } set_country_flag = nvf_guides_live }\n\t\tif = { limit = { NOT = { tag = HJO } HJO = { NOT = { has_country_flag = nvf_recalled } } nvf_backer_BHL_HJO = yes } set_country_flag = nv_boats_live }\n\t\tif = { limit = { NOT = { tag = ZHY } nvf_backer_BHL_ZHY = yes } set_country_flag = nv_guild_live }\n\t}\n\telse = {\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drill_used }\n\t\t\tclr_country_flag = nvf_drilled\n\t\t\tclr_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } has_idea = nv_reserve } remove_ideas = nv_reserve }\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\ttag = SXN nvf_ready = yes\n\t\t\tOR = {\n\t\t\t\tION = { nvf_attacked = yes OR = { has_country_flag = nv_signed_SXN nvf_backer_ION_SXN = yes } }\n\t\t\t\tAND = { nvf_attacked = yes ION = { has_country_flag = nv_signed_SXN } }\n\t\t\t}\n\t\t}\n\t\tset_country_flag = nv_guards_live\n\t}\n\tnvf_sync_nv_guards_live_nv_guards = yes\n\tnvf_sync_nvf_alarm_live_nv_alarm = yes\n\tnvf_sync_nvf_drill_live_nvf_drill = yes\n\tnvf_sync_nvf_columns_live_nvf_columns = yes\n\tnvf_sync_nv_depots_live_nv_depots = yes\n\tnvf_sync_nvf_guides_live_nvf_guides = yes\n\tnvf_sync_nv_boats_live_nv_boats = yes\n\tnvf_sync_nv_guild_live_nv_guild = yes\n"
+    },
+    {
+      "original": "nvf_review",
+      "name": "nvf_review_SXN",
+      "args": {
+        "HOME": "SXN"
+      },
+      "raw_expanded_body": "\n\tnvf_index = { HOME = SXN }\n\tif = {\n\t\tlimit = { nvf_ready = yes nvf_attacked = yes }\n\t\tset_country_flag = nvf_alarm_live\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drilled }\n\t\t\tset_country_flag = nvf_drill_live\n\t\t\tset_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } nvf_backer = { SOURCE = ION HOME = SXN } } set_country_flag = nvf_columns_live }\n\t\tif = { limit = { NOT = { tag = BHL } nvf_backer = { SOURCE = BHL HOME = SXN } } set_country_flag = nv_depots_live }\n\t\tif = { limit = { NOT = { tag = SXN } nvf_backer = { SOURCE = SXN HOME = SXN } } set_country_flag = nvf_guides_live }\n\t\tif = { limit = { NOT = { tag = HJO } HJO = { NOT = { has_country_flag = nvf_recalled } } nvf_backer = { SOURCE = HJO HOME = SXN } } set_country_flag = nv_boats_live }\n\t\tif = { limit = { NOT = { tag = ZHY } nvf_backer = { SOURCE = ZHY HOME = SXN } } set_country_flag = nv_guild_live }\n\t}\n\telse = {\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drill_used }\n\t\t\tclr_country_flag = nvf_drilled\n\t\t\tclr_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } has_idea = nv_reserve } remove_ideas = nv_reserve }\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\ttag = SXN nvf_ready = yes\n\t\t\tOR = {\n\t\t\t\tION = { nvf_attacked = yes OR = { has_country_flag = nv_signed_SXN nvf_backer = { SOURCE = SXN HOME = ION } } }\n\t\t\t\tAND = { nvf_attacked = yes ION = { has_country_flag = nv_signed_SXN } }\n\t\t\t}\n\t\t}\n\t\tset_country_flag = nv_guards_live\n\t}\n\tnvf_sync = { FLAG = nv_guards_live IDEA = nv_guards }\n\tnvf_sync = { FLAG = nvf_alarm_live IDEA = nv_alarm }\n\tnvf_sync = { FLAG = nvf_drill_live IDEA = nvf_drill }\n\tnvf_sync = { FLAG = nvf_columns_live IDEA = nvf_columns }\n\tnvf_sync = { FLAG = nv_depots_live IDEA = nv_depots }\n\tnvf_sync = { FLAG = nvf_guides_live IDEA = nvf_guides }\n\tnvf_sync = { FLAG = nv_boats_live IDEA = nv_boats }\n\tnvf_sync = { FLAG = nv_guild_live IDEA = nv_guild }\n",
+      "body": "\n\tnvf_index_SXN = yes\n\tif = {\n\t\tlimit = { nvf_ready = yes nvf_attacked = yes }\n\t\tset_country_flag = nvf_alarm_live\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drilled }\n\t\t\tset_country_flag = nvf_drill_live\n\t\t\tset_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } nvf_backer_SXN_ION = yes } set_country_flag = nvf_columns_live }\n\t\tif = { limit = { NOT = { tag = BHL } nvf_backer_SXN_BHL = yes } set_country_flag = nv_depots_live }\n\t\tif = { limit = { NOT = { tag = SXN } nvf_backer_SXN_SXN = yes } set_country_flag = nvf_guides_live }\n\t\tif = { limit = { NOT = { tag = HJO } HJO = { NOT = { has_country_flag = nvf_recalled } } nvf_backer_SXN_HJO = yes } set_country_flag = nv_boats_live }\n\t\tif = { limit = { NOT = { tag = ZHY } nvf_backer_SXN_ZHY = yes } set_country_flag = nv_guild_live }\n\t}\n\telse = {\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drill_used }\n\t\t\tclr_country_flag = nvf_drilled\n\t\t\tclr_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } has_idea = nv_reserve } remove_ideas = nv_reserve }\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\ttag = SXN nvf_ready = yes\n\t\t\tOR = {\n\t\t\t\tION = { nvf_attacked = yes OR = { has_country_flag = nv_signed_SXN nvf_backer_ION_SXN = yes } }\n\t\t\t\tAND = { nvf_attacked = yes ION = { has_country_flag = nv_signed_SXN } }\n\t\t\t}\n\t\t}\n\t\tset_country_flag = nv_guards_live\n\t}\n\tnvf_sync_nv_guards_live_nv_guards = yes\n\tnvf_sync_nvf_alarm_live_nv_alarm = yes\n\tnvf_sync_nvf_drill_live_nvf_drill = yes\n\tnvf_sync_nvf_columns_live_nvf_columns = yes\n\tnvf_sync_nv_depots_live_nv_depots = yes\n\tnvf_sync_nvf_guides_live_nvf_guides = yes\n\tnvf_sync_nv_boats_live_nv_boats = yes\n\tnvf_sync_nv_guild_live_nv_guild = yes\n"
+    },
+    {
+      "original": "nvf_review",
+      "name": "nvf_review_HJO",
+      "args": {
+        "HOME": "HJO"
+      },
+      "raw_expanded_body": "\n\tnvf_index = { HOME = HJO }\n\tif = {\n\t\tlimit = { nvf_ready = yes nvf_attacked = yes }\n\t\tset_country_flag = nvf_alarm_live\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drilled }\n\t\t\tset_country_flag = nvf_drill_live\n\t\t\tset_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } nvf_backer = { SOURCE = ION HOME = HJO } } set_country_flag = nvf_columns_live }\n\t\tif = { limit = { NOT = { tag = BHL } nvf_backer = { SOURCE = BHL HOME = HJO } } set_country_flag = nv_depots_live }\n\t\tif = { limit = { NOT = { tag = SXN } nvf_backer = { SOURCE = SXN HOME = HJO } } set_country_flag = nvf_guides_live }\n\t\tif = { limit = { NOT = { tag = HJO } HJO = { NOT = { has_country_flag = nvf_recalled } } nvf_backer = { SOURCE = HJO HOME = HJO } } set_country_flag = nv_boats_live }\n\t\tif = { limit = { NOT = { tag = ZHY } nvf_backer = { SOURCE = ZHY HOME = HJO } } set_country_flag = nv_guild_live }\n\t}\n\telse = {\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drill_used }\n\t\t\tclr_country_flag = nvf_drilled\n\t\t\tclr_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } has_idea = nv_reserve } remove_ideas = nv_reserve }\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\ttag = SXN nvf_ready = yes\n\t\t\tOR = {\n\t\t\t\tION = { nvf_attacked = yes OR = { has_country_flag = nv_signed_SXN nvf_backer = { SOURCE = SXN HOME = ION } } }\n\t\t\t\tAND = { nvf_attacked = yes ION = { has_country_flag = nv_signed_SXN } }\n\t\t\t}\n\t\t}\n\t\tset_country_flag = nv_guards_live\n\t}\n\tnvf_sync = { FLAG = nv_guards_live IDEA = nv_guards }\n\tnvf_sync = { FLAG = nvf_alarm_live IDEA = nv_alarm }\n\tnvf_sync = { FLAG = nvf_drill_live IDEA = nvf_drill }\n\tnvf_sync = { FLAG = nvf_columns_live IDEA = nvf_columns }\n\tnvf_sync = { FLAG = nv_depots_live IDEA = nv_depots }\n\tnvf_sync = { FLAG = nvf_guides_live IDEA = nvf_guides }\n\tnvf_sync = { FLAG = nv_boats_live IDEA = nv_boats }\n\tnvf_sync = { FLAG = nv_guild_live IDEA = nv_guild }\n",
+      "body": "\n\tnvf_index_HJO = yes\n\tif = {\n\t\tlimit = { nvf_ready = yes nvf_attacked = yes }\n\t\tset_country_flag = nvf_alarm_live\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drilled }\n\t\t\tset_country_flag = nvf_drill_live\n\t\t\tset_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } nvf_backer_HJO_ION = yes } set_country_flag = nvf_columns_live }\n\t\tif = { limit = { NOT = { tag = BHL } nvf_backer_HJO_BHL = yes } set_country_flag = nv_depots_live }\n\t\tif = { limit = { NOT = { tag = SXN } nvf_backer_HJO_SXN = yes } set_country_flag = nvf_guides_live }\n\t\tif = { limit = { NOT = { tag = HJO } HJO = { NOT = { has_country_flag = nvf_recalled } } nvf_backer_HJO_HJO = yes } set_country_flag = nv_boats_live }\n\t\tif = { limit = { NOT = { tag = ZHY } nvf_backer_HJO_ZHY = yes } set_country_flag = nv_guild_live }\n\t}\n\telse = {\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drill_used }\n\t\t\tclr_country_flag = nvf_drilled\n\t\t\tclr_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } has_idea = nv_reserve } remove_ideas = nv_reserve }\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\ttag = SXN nvf_ready = yes\n\t\t\tOR = {\n\t\t\t\tION = { nvf_attacked = yes OR = { has_country_flag = nv_signed_SXN nvf_backer_ION_SXN = yes } }\n\t\t\t\tAND = { nvf_attacked = yes ION = { has_country_flag = nv_signed_SXN } }\n\t\t\t}\n\t\t}\n\t\tset_country_flag = nv_guards_live\n\t}\n\tnvf_sync_nv_guards_live_nv_guards = yes\n\tnvf_sync_nvf_alarm_live_nv_alarm = yes\n\tnvf_sync_nvf_drill_live_nvf_drill = yes\n\tnvf_sync_nvf_columns_live_nvf_columns = yes\n\tnvf_sync_nv_depots_live_nv_depots = yes\n\tnvf_sync_nvf_guides_live_nvf_guides = yes\n\tnvf_sync_nv_boats_live_nv_boats = yes\n\tnvf_sync_nv_guild_live_nv_guild = yes\n"
+    },
+    {
+      "original": "nvf_review",
+      "name": "nvf_review_ZHY",
+      "args": {
+        "HOME": "ZHY"
+      },
+      "raw_expanded_body": "\n\tnvf_index = { HOME = ZHY }\n\tif = {\n\t\tlimit = { nvf_ready = yes nvf_attacked = yes }\n\t\tset_country_flag = nvf_alarm_live\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drilled }\n\t\t\tset_country_flag = nvf_drill_live\n\t\t\tset_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } nvf_backer = { SOURCE = ION HOME = ZHY } } set_country_flag = nvf_columns_live }\n\t\tif = { limit = { NOT = { tag = BHL } nvf_backer = { SOURCE = BHL HOME = ZHY } } set_country_flag = nv_depots_live }\n\t\tif = { limit = { NOT = { tag = SXN } nvf_backer = { SOURCE = SXN HOME = ZHY } } set_country_flag = nvf_guides_live }\n\t\tif = { limit = { NOT = { tag = HJO } HJO = { NOT = { has_country_flag = nvf_recalled } } nvf_backer = { SOURCE = HJO HOME = ZHY } } set_country_flag = nv_boats_live }\n\t\tif = { limit = { NOT = { tag = ZHY } nvf_backer = { SOURCE = ZHY HOME = ZHY } } set_country_flag = nv_guild_live }\n\t}\n\telse = {\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drill_used }\n\t\t\tclr_country_flag = nvf_drilled\n\t\t\tclr_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } has_idea = nv_reserve } remove_ideas = nv_reserve }\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\ttag = SXN nvf_ready = yes\n\t\t\tOR = {\n\t\t\t\tION = { nvf_attacked = yes OR = { has_country_flag = nv_signed_SXN nvf_backer = { SOURCE = SXN HOME = ION } } }\n\t\t\t\tAND = { nvf_attacked = yes ION = { has_country_flag = nv_signed_SXN } }\n\t\t\t}\n\t\t}\n\t\tset_country_flag = nv_guards_live\n\t}\n\tnvf_sync = { FLAG = nv_guards_live IDEA = nv_guards }\n\tnvf_sync = { FLAG = nvf_alarm_live IDEA = nv_alarm }\n\tnvf_sync = { FLAG = nvf_drill_live IDEA = nvf_drill }\n\tnvf_sync = { FLAG = nvf_columns_live IDEA = nvf_columns }\n\tnvf_sync = { FLAG = nv_depots_live IDEA = nv_depots }\n\tnvf_sync = { FLAG = nvf_guides_live IDEA = nvf_guides }\n\tnvf_sync = { FLAG = nv_boats_live IDEA = nv_boats }\n\tnvf_sync = { FLAG = nv_guild_live IDEA = nv_guild }\n",
+      "body": "\n\tnvf_index_ZHY = yes\n\tif = {\n\t\tlimit = { nvf_ready = yes nvf_attacked = yes }\n\t\tset_country_flag = nvf_alarm_live\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drilled }\n\t\t\tset_country_flag = nvf_drill_live\n\t\t\tset_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } nvf_backer_ZHY_ION = yes } set_country_flag = nvf_columns_live }\n\t\tif = { limit = { NOT = { tag = BHL } nvf_backer_ZHY_BHL = yes } set_country_flag = nv_depots_live }\n\t\tif = { limit = { NOT = { tag = SXN } nvf_backer_ZHY_SXN = yes } set_country_flag = nvf_guides_live }\n\t\tif = { limit = { NOT = { tag = HJO } HJO = { NOT = { has_country_flag = nvf_recalled } } nvf_backer_ZHY_HJO = yes } set_country_flag = nv_boats_live }\n\t\tif = { limit = { NOT = { tag = ZHY } nvf_backer_ZHY_ZHY = yes } set_country_flag = nv_guild_live }\n\t}\n\telse = {\n\t\tif = {\n\t\t\tlimit = { has_country_flag = nvf_drill_used }\n\t\t\tclr_country_flag = nvf_drilled\n\t\t\tclr_country_flag = nvf_drill_used\n\t\t}\n\t\tif = { limit = { NOT = { tag = ION } has_idea = nv_reserve } remove_ideas = nv_reserve }\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\ttag = SXN nvf_ready = yes\n\t\t\tOR = {\n\t\t\t\tION = { nvf_attacked = yes OR = { has_country_flag = nv_signed_SXN nvf_backer_ION_SXN = yes } }\n\t\t\t\tAND = { nvf_attacked = yes ION = { has_country_flag = nv_signed_SXN } }\n\t\t\t}\n\t\t}\n\t\tset_country_flag = nv_guards_live\n\t}\n\tnvf_sync_nv_guards_live_nv_guards = yes\n\tnvf_sync_nvf_alarm_live_nv_alarm = yes\n\tnvf_sync_nvf_drill_live_nvf_drill = yes\n\tnvf_sync_nvf_columns_live_nvf_columns = yes\n\tnvf_sync_nv_depots_live_nv_depots = yes\n\tnvf_sync_nvf_guides_live_nvf_guides = yes\n\tnvf_sync_nv_boats_live_nv_boats = yes\n\tnvf_sync_nv_guild_live_nv_guild = yes\n"
+    },
+    {
+      "original": "nvf_invading",
+      "name": "nvf_invading_ION",
+      "args": {
+        "HOME": "ION"
+      },
+      "raw_expanded_body": "\n\texists = yes\n\thas_capitulated = no\n\thas_civil_war = no\n\tNOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }\n\thas_country_flag = nvf_target@ION\n\thas_offensive_war_with = ION\n",
+      "body": "\n\texists = yes\n\thas_capitulated = no\n\thas_civil_war = no\n\tNOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }\n\thas_country_flag = nvf_target@ION\n\thas_offensive_war_with = ION\n"
+    },
+    {
+      "original": "nvf_invading",
+      "name": "nvf_invading_BHL",
+      "args": {
+        "HOME": "BHL"
+      },
+      "raw_expanded_body": "\n\texists = yes\n\thas_capitulated = no\n\thas_civil_war = no\n\tNOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }\n\thas_country_flag = nvf_target@BHL\n\thas_offensive_war_with = BHL\n",
+      "body": "\n\texists = yes\n\thas_capitulated = no\n\thas_civil_war = no\n\tNOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }\n\thas_country_flag = nvf_target@BHL\n\thas_offensive_war_with = BHL\n"
+    },
+    {
+      "original": "nvf_invading",
+      "name": "nvf_invading_SXN",
+      "args": {
+        "HOME": "SXN"
+      },
+      "raw_expanded_body": "\n\texists = yes\n\thas_capitulated = no\n\thas_civil_war = no\n\tNOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }\n\thas_country_flag = nvf_target@SXN\n\thas_offensive_war_with = SXN\n",
+      "body": "\n\texists = yes\n\thas_capitulated = no\n\thas_civil_war = no\n\tNOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }\n\thas_country_flag = nvf_target@SXN\n\thas_offensive_war_with = SXN\n"
+    },
+    {
+      "original": "nvf_invading",
+      "name": "nvf_invading_HJO",
+      "args": {
+        "HOME": "HJO"
+      },
+      "raw_expanded_body": "\n\texists = yes\n\thas_capitulated = no\n\thas_civil_war = no\n\tNOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }\n\thas_country_flag = nvf_target@HJO\n\thas_offensive_war_with = HJO\n",
+      "body": "\n\texists = yes\n\thas_capitulated = no\n\thas_civil_war = no\n\tNOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }\n\thas_country_flag = nvf_target@HJO\n\thas_offensive_war_with = HJO\n"
+    },
+    {
+      "original": "nvf_invading",
+      "name": "nvf_invading_ZHY",
+      "args": {
+        "HOME": "ZHY"
+      },
+      "raw_expanded_body": "\n\texists = yes\n\thas_capitulated = no\n\thas_civil_war = no\n\tNOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }\n\thas_country_flag = nvf_target@ZHY\n\thas_offensive_war_with = ZHY\n",
+      "body": "\n\texists = yes\n\thas_capitulated = no\n\thas_civil_war = no\n\tNOR = { original_tag = ION original_tag = BHL original_tag = SXN original_tag = HJO original_tag = ZHY }\n\thas_country_flag = nvf_target@ZHY\n\thas_offensive_war_with = ZHY\n"
+    },
+    {
+      "original": "nvf_index",
+      "name": "nvf_index_ION",
+      "args": {
+        "HOME": "ION"
+      },
+      "raw_expanded_body": "\n\tfor_each_scope_loop = {\n\t\tarray = ION.nvf_invaders\n\t\tif = {\n\t\t\tlimit = { NOT = { has_war_with = ION } }\n\t\t\tnvf_clear_call = { HOME = ION }\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = {\n\t\t\t\thas_country_flag = nvf_window_ION\n\t\t\t\tOR = { NOT = { nvf_invading = { HOME = ION } } ION = { nvf_ready = no } }\n\t\t\t}\n\t\t\tclr_country_flag = nvf_window_ION\n\t\t}\n\t}\n\tclear_array = nvf_invaders\n\tevery_enemy_country = {\n\t\tlimit = { has_country_flag = nvf_target@ION }\n\t\tadd_to_array = { ION.nvf_invaders = THIS }\n\t}\n",
+      "body": "\n\tfor_each_scope_loop = {\n\t\tarray = ION.nvf_invaders\n\t\tif = {\n\t\t\tlimit = { NOT = { has_war_with = ION } }\n\t\t\tnvf_clear_call_ION = yes\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = {\n\t\t\t\thas_country_flag = nvf_window_ION\n\t\t\t\tOR = { NOT = { nvf_invading_ION = yes } ION = { nvf_ready = no } }\n\t\t\t}\n\t\t\tclr_country_flag = nvf_window_ION\n\t\t}\n\t}\n\tclear_array = nvf_invaders\n\tevery_enemy_country = {\n\t\tlimit = { has_country_flag = nvf_target@ION }\n\t\tadd_to_array = { ION.nvf_invaders = THIS }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_ION_ION",
+      "args": {
+        "SOURCE": "ION",
+        "HOME": "ION"
+      },
+      "raw_expanded_body": "\n\tION = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ION }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = ION }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ION@ION\n\t\t\tAND = { ION = { tag = ION has_country_flag = nv_signed_ION } ION = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ION has_war_together_with = ION }\n\t}\n",
+      "body": "\n\tION = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ION }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_ION = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ION@ION\n\t\t\tAND = { ION = { tag = ION has_country_flag = nv_signed_ION } ION = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ION has_war_together_with = ION }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_ION_BHL",
+      "args": {
+        "SOURCE": "BHL",
+        "HOME": "ION"
+      },
+      "raw_expanded_body": "\n\tBHL = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ION }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = ION }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ION@BHL\n\t\t\tAND = { ION = { tag = ION has_country_flag = nv_signed_BHL } BHL = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = BHL has_war_together_with = BHL }\n\t}\n",
+      "body": "\n\tBHL = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ION }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_ION = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ION@BHL\n\t\t\tAND = { ION = { tag = ION has_country_flag = nv_signed_BHL } BHL = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = BHL has_war_together_with = BHL }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_ION_SXN",
+      "args": {
+        "SOURCE": "SXN",
+        "HOME": "ION"
+      },
+      "raw_expanded_body": "\n\tSXN = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ION }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = ION }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ION@SXN\n\t\t\tAND = { ION = { tag = ION has_country_flag = nv_signed_SXN } SXN = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = SXN has_war_together_with = SXN }\n\t}\n",
+      "body": "\n\tSXN = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ION }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_ION = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ION@SXN\n\t\t\tAND = { ION = { tag = ION has_country_flag = nv_signed_SXN } SXN = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = SXN has_war_together_with = SXN }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_ION_HJO",
+      "args": {
+        "SOURCE": "HJO",
+        "HOME": "ION"
+      },
+      "raw_expanded_body": "\n\tHJO = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ION }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = ION }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ION@HJO\n\t\t\tAND = { ION = { tag = ION has_country_flag = nv_signed_HJO } HJO = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = HJO has_war_together_with = HJO }\n\t}\n",
+      "body": "\n\tHJO = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ION }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_ION = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ION@HJO\n\t\t\tAND = { ION = { tag = ION has_country_flag = nv_signed_HJO } HJO = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = HJO has_war_together_with = HJO }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_ION_ZHY",
+      "args": {
+        "SOURCE": "ZHY",
+        "HOME": "ION"
+      },
+      "raw_expanded_body": "\n\tZHY = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ION }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = ION }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ION@ZHY\n\t\t\tAND = { ION = { tag = ION has_country_flag = nv_signed_ZHY } ZHY = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ZHY has_war_together_with = ZHY }\n\t}\n",
+      "body": "\n\tZHY = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ION }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_ION = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ION@ZHY\n\t\t\tAND = { ION = { tag = ION has_country_flag = nv_signed_ZHY } ZHY = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ZHY has_war_together_with = ZHY }\n\t}\n"
+    },
+    {
+      "original": "nvf_sync",
+      "name": "nvf_sync_nv_guards_live_nv_guards",
+      "args": {
+        "FLAG": "nv_guards_live",
+        "IDEA": "nv_guards"
+      },
+      "raw_expanded_body": "\n\tif = {\n\t\tlimit = { has_country_flag = nv_guards_live NOT = { has_idea = nv_guards } }\n\t\tadd_ideas = nv_guards\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = nv_guards NOT = { has_country_flag = nv_guards_live } }\n\t\tremove_ideas = nv_guards\n\t}\n\tclr_country_flag = nv_guards_live\n",
+      "body": "\n\tif = {\n\t\tlimit = { has_country_flag = nv_guards_live NOT = { has_idea = nv_guards } }\n\t\tadd_ideas = nv_guards\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = nv_guards NOT = { has_country_flag = nv_guards_live } }\n\t\tremove_ideas = nv_guards\n\t}\n\tclr_country_flag = nv_guards_live\n"
+    },
+    {
+      "original": "nvf_sync",
+      "name": "nvf_sync_nvf_alarm_live_nv_alarm",
+      "args": {
+        "FLAG": "nvf_alarm_live",
+        "IDEA": "nv_alarm"
+      },
+      "raw_expanded_body": "\n\tif = {\n\t\tlimit = { has_country_flag = nvf_alarm_live NOT = { has_idea = nv_alarm } }\n\t\tadd_ideas = nv_alarm\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = nv_alarm NOT = { has_country_flag = nvf_alarm_live } }\n\t\tremove_ideas = nv_alarm\n\t}\n\tclr_country_flag = nvf_alarm_live\n",
+      "body": "\n\tif = {\n\t\tlimit = { has_country_flag = nvf_alarm_live NOT = { has_idea = nv_alarm } }\n\t\tadd_ideas = nv_alarm\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = nv_alarm NOT = { has_country_flag = nvf_alarm_live } }\n\t\tremove_ideas = nv_alarm\n\t}\n\tclr_country_flag = nvf_alarm_live\n"
+    },
+    {
+      "original": "nvf_sync",
+      "name": "nvf_sync_nvf_drill_live_nvf_drill",
+      "args": {
+        "FLAG": "nvf_drill_live",
+        "IDEA": "nvf_drill"
+      },
+      "raw_expanded_body": "\n\tif = {\n\t\tlimit = { has_country_flag = nvf_drill_live NOT = { has_idea = nvf_drill } }\n\t\tadd_ideas = nvf_drill\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = nvf_drill NOT = { has_country_flag = nvf_drill_live } }\n\t\tremove_ideas = nvf_drill\n\t}\n\tclr_country_flag = nvf_drill_live\n",
+      "body": "\n\tif = {\n\t\tlimit = { has_country_flag = nvf_drill_live NOT = { has_idea = nvf_drill } }\n\t\tadd_ideas = nvf_drill\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = nvf_drill NOT = { has_country_flag = nvf_drill_live } }\n\t\tremove_ideas = nvf_drill\n\t}\n\tclr_country_flag = nvf_drill_live\n"
+    },
+    {
+      "original": "nvf_sync",
+      "name": "nvf_sync_nvf_columns_live_nvf_columns",
+      "args": {
+        "FLAG": "nvf_columns_live",
+        "IDEA": "nvf_columns"
+      },
+      "raw_expanded_body": "\n\tif = {\n\t\tlimit = { has_country_flag = nvf_columns_live NOT = { has_idea = nvf_columns } }\n\t\tadd_ideas = nvf_columns\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = nvf_columns NOT = { has_country_flag = nvf_columns_live } }\n\t\tremove_ideas = nvf_columns\n\t}\n\tclr_country_flag = nvf_columns_live\n",
+      "body": "\n\tif = {\n\t\tlimit = { has_country_flag = nvf_columns_live NOT = { has_idea = nvf_columns } }\n\t\tadd_ideas = nvf_columns\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = nvf_columns NOT = { has_country_flag = nvf_columns_live } }\n\t\tremove_ideas = nvf_columns\n\t}\n\tclr_country_flag = nvf_columns_live\n"
+    },
+    {
+      "original": "nvf_sync",
+      "name": "nvf_sync_nv_depots_live_nv_depots",
+      "args": {
+        "FLAG": "nv_depots_live",
+        "IDEA": "nv_depots"
+      },
+      "raw_expanded_body": "\n\tif = {\n\t\tlimit = { has_country_flag = nv_depots_live NOT = { has_idea = nv_depots } }\n\t\tadd_ideas = nv_depots\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = nv_depots NOT = { has_country_flag = nv_depots_live } }\n\t\tremove_ideas = nv_depots\n\t}\n\tclr_country_flag = nv_depots_live\n",
+      "body": "\n\tif = {\n\t\tlimit = { has_country_flag = nv_depots_live NOT = { has_idea = nv_depots } }\n\t\tadd_ideas = nv_depots\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = nv_depots NOT = { has_country_flag = nv_depots_live } }\n\t\tremove_ideas = nv_depots\n\t}\n\tclr_country_flag = nv_depots_live\n"
+    },
+    {
+      "original": "nvf_sync",
+      "name": "nvf_sync_nvf_guides_live_nvf_guides",
+      "args": {
+        "FLAG": "nvf_guides_live",
+        "IDEA": "nvf_guides"
+      },
+      "raw_expanded_body": "\n\tif = {\n\t\tlimit = { has_country_flag = nvf_guides_live NOT = { has_idea = nvf_guides } }\n\t\tadd_ideas = nvf_guides\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = nvf_guides NOT = { has_country_flag = nvf_guides_live } }\n\t\tremove_ideas = nvf_guides\n\t}\n\tclr_country_flag = nvf_guides_live\n",
+      "body": "\n\tif = {\n\t\tlimit = { has_country_flag = nvf_guides_live NOT = { has_idea = nvf_guides } }\n\t\tadd_ideas = nvf_guides\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = nvf_guides NOT = { has_country_flag = nvf_guides_live } }\n\t\tremove_ideas = nvf_guides\n\t}\n\tclr_country_flag = nvf_guides_live\n"
+    },
+    {
+      "original": "nvf_sync",
+      "name": "nvf_sync_nv_boats_live_nv_boats",
+      "args": {
+        "FLAG": "nv_boats_live",
+        "IDEA": "nv_boats"
+      },
+      "raw_expanded_body": "\n\tif = {\n\t\tlimit = { has_country_flag = nv_boats_live NOT = { has_idea = nv_boats } }\n\t\tadd_ideas = nv_boats\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = nv_boats NOT = { has_country_flag = nv_boats_live } }\n\t\tremove_ideas = nv_boats\n\t}\n\tclr_country_flag = nv_boats_live\n",
+      "body": "\n\tif = {\n\t\tlimit = { has_country_flag = nv_boats_live NOT = { has_idea = nv_boats } }\n\t\tadd_ideas = nv_boats\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = nv_boats NOT = { has_country_flag = nv_boats_live } }\n\t\tremove_ideas = nv_boats\n\t}\n\tclr_country_flag = nv_boats_live\n"
+    },
+    {
+      "original": "nvf_sync",
+      "name": "nvf_sync_nv_guild_live_nv_guild",
+      "args": {
+        "FLAG": "nv_guild_live",
+        "IDEA": "nv_guild"
+      },
+      "raw_expanded_body": "\n\tif = {\n\t\tlimit = { has_country_flag = nv_guild_live NOT = { has_idea = nv_guild } }\n\t\tadd_ideas = nv_guild\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = nv_guild NOT = { has_country_flag = nv_guild_live } }\n\t\tremove_ideas = nv_guild\n\t}\n\tclr_country_flag = nv_guild_live\n",
+      "body": "\n\tif = {\n\t\tlimit = { has_country_flag = nv_guild_live NOT = { has_idea = nv_guild } }\n\t\tadd_ideas = nv_guild\n\t}\n\telse_if = {\n\t\tlimit = { has_idea = nv_guild NOT = { has_country_flag = nv_guild_live } }\n\t\tremove_ideas = nv_guild\n\t}\n\tclr_country_flag = nv_guild_live\n"
+    },
+    {
+      "original": "nvf_index",
+      "name": "nvf_index_BHL",
+      "args": {
+        "HOME": "BHL"
+      },
+      "raw_expanded_body": "\n\tfor_each_scope_loop = {\n\t\tarray = BHL.nvf_invaders\n\t\tif = {\n\t\t\tlimit = { NOT = { has_war_with = BHL } }\n\t\t\tnvf_clear_call = { HOME = BHL }\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = {\n\t\t\t\thas_country_flag = nvf_window_BHL\n\t\t\t\tOR = { NOT = { nvf_invading = { HOME = BHL } } BHL = { nvf_ready = no } }\n\t\t\t}\n\t\t\tclr_country_flag = nvf_window_BHL\n\t\t}\n\t}\n\tclear_array = nvf_invaders\n\tevery_enemy_country = {\n\t\tlimit = { has_country_flag = nvf_target@BHL }\n\t\tadd_to_array = { BHL.nvf_invaders = THIS }\n\t}\n",
+      "body": "\n\tfor_each_scope_loop = {\n\t\tarray = BHL.nvf_invaders\n\t\tif = {\n\t\t\tlimit = { NOT = { has_war_with = BHL } }\n\t\t\tnvf_clear_call_BHL = yes\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = {\n\t\t\t\thas_country_flag = nvf_window_BHL\n\t\t\t\tOR = { NOT = { nvf_invading_BHL = yes } BHL = { nvf_ready = no } }\n\t\t\t}\n\t\t\tclr_country_flag = nvf_window_BHL\n\t\t}\n\t}\n\tclear_array = nvf_invaders\n\tevery_enemy_country = {\n\t\tlimit = { has_country_flag = nvf_target@BHL }\n\t\tadd_to_array = { BHL.nvf_invaders = THIS }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_BHL_ION",
+      "args": {
+        "SOURCE": "ION",
+        "HOME": "BHL"
+      },
+      "raw_expanded_body": "\n\tION = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = BHL }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = BHL }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_BHL@ION\n\t\t\tAND = { BHL = { tag = ION has_country_flag = nv_signed_ION } ION = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ION has_war_together_with = ION }\n\t}\n",
+      "body": "\n\tION = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = BHL }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_BHL = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_BHL@ION\n\t\t\tAND = { BHL = { tag = ION has_country_flag = nv_signed_ION } ION = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ION has_war_together_with = ION }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_BHL_BHL",
+      "args": {
+        "SOURCE": "BHL",
+        "HOME": "BHL"
+      },
+      "raw_expanded_body": "\n\tBHL = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = BHL }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = BHL }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_BHL@BHL\n\t\t\tAND = { BHL = { tag = ION has_country_flag = nv_signed_BHL } BHL = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = BHL has_war_together_with = BHL }\n\t}\n",
+      "body": "\n\tBHL = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = BHL }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_BHL = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_BHL@BHL\n\t\t\tAND = { BHL = { tag = ION has_country_flag = nv_signed_BHL } BHL = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = BHL has_war_together_with = BHL }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_BHL_SXN",
+      "args": {
+        "SOURCE": "SXN",
+        "HOME": "BHL"
+      },
+      "raw_expanded_body": "\n\tSXN = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = BHL }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = BHL }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_BHL@SXN\n\t\t\tAND = { BHL = { tag = ION has_country_flag = nv_signed_SXN } SXN = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = SXN has_war_together_with = SXN }\n\t}\n",
+      "body": "\n\tSXN = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = BHL }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_BHL = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_BHL@SXN\n\t\t\tAND = { BHL = { tag = ION has_country_flag = nv_signed_SXN } SXN = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = SXN has_war_together_with = SXN }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_BHL_HJO",
+      "args": {
+        "SOURCE": "HJO",
+        "HOME": "BHL"
+      },
+      "raw_expanded_body": "\n\tHJO = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = BHL }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = BHL }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_BHL@HJO\n\t\t\tAND = { BHL = { tag = ION has_country_flag = nv_signed_HJO } HJO = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = HJO has_war_together_with = HJO }\n\t}\n",
+      "body": "\n\tHJO = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = BHL }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_BHL = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_BHL@HJO\n\t\t\tAND = { BHL = { tag = ION has_country_flag = nv_signed_HJO } HJO = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = HJO has_war_together_with = HJO }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_BHL_ZHY",
+      "args": {
+        "SOURCE": "ZHY",
+        "HOME": "BHL"
+      },
+      "raw_expanded_body": "\n\tZHY = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = BHL }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = BHL }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_BHL@ZHY\n\t\t\tAND = { BHL = { tag = ION has_country_flag = nv_signed_ZHY } ZHY = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ZHY has_war_together_with = ZHY }\n\t}\n",
+      "body": "\n\tZHY = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = BHL }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_BHL = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_BHL@ZHY\n\t\t\tAND = { BHL = { tag = ION has_country_flag = nv_signed_ZHY } ZHY = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ZHY has_war_together_with = ZHY }\n\t}\n"
+    },
+    {
+      "original": "nvf_index",
+      "name": "nvf_index_SXN",
+      "args": {
+        "HOME": "SXN"
+      },
+      "raw_expanded_body": "\n\tfor_each_scope_loop = {\n\t\tarray = SXN.nvf_invaders\n\t\tif = {\n\t\t\tlimit = { NOT = { has_war_with = SXN } }\n\t\t\tnvf_clear_call = { HOME = SXN }\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = {\n\t\t\t\thas_country_flag = nvf_window_SXN\n\t\t\t\tOR = { NOT = { nvf_invading = { HOME = SXN } } SXN = { nvf_ready = no } }\n\t\t\t}\n\t\t\tclr_country_flag = nvf_window_SXN\n\t\t}\n\t}\n\tclear_array = nvf_invaders\n\tevery_enemy_country = {\n\t\tlimit = { has_country_flag = nvf_target@SXN }\n\t\tadd_to_array = { SXN.nvf_invaders = THIS }\n\t}\n",
+      "body": "\n\tfor_each_scope_loop = {\n\t\tarray = SXN.nvf_invaders\n\t\tif = {\n\t\t\tlimit = { NOT = { has_war_with = SXN } }\n\t\t\tnvf_clear_call_SXN = yes\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = {\n\t\t\t\thas_country_flag = nvf_window_SXN\n\t\t\t\tOR = { NOT = { nvf_invading_SXN = yes } SXN = { nvf_ready = no } }\n\t\t\t}\n\t\t\tclr_country_flag = nvf_window_SXN\n\t\t}\n\t}\n\tclear_array = nvf_invaders\n\tevery_enemy_country = {\n\t\tlimit = { has_country_flag = nvf_target@SXN }\n\t\tadd_to_array = { SXN.nvf_invaders = THIS }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_SXN_ION",
+      "args": {
+        "SOURCE": "ION",
+        "HOME": "SXN"
+      },
+      "raw_expanded_body": "\n\tION = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = SXN }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = SXN }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_SXN@ION\n\t\t\tAND = { SXN = { tag = ION has_country_flag = nv_signed_ION } ION = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ION has_war_together_with = ION }\n\t}\n",
+      "body": "\n\tION = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = SXN }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_SXN = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_SXN@ION\n\t\t\tAND = { SXN = { tag = ION has_country_flag = nv_signed_ION } ION = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ION has_war_together_with = ION }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_SXN_BHL",
+      "args": {
+        "SOURCE": "BHL",
+        "HOME": "SXN"
+      },
+      "raw_expanded_body": "\n\tBHL = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = SXN }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = SXN }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_SXN@BHL\n\t\t\tAND = { SXN = { tag = ION has_country_flag = nv_signed_BHL } BHL = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = BHL has_war_together_with = BHL }\n\t}\n",
+      "body": "\n\tBHL = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = SXN }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_SXN = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_SXN@BHL\n\t\t\tAND = { SXN = { tag = ION has_country_flag = nv_signed_BHL } BHL = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = BHL has_war_together_with = BHL }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_SXN_SXN",
+      "args": {
+        "SOURCE": "SXN",
+        "HOME": "SXN"
+      },
+      "raw_expanded_body": "\n\tSXN = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = SXN }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = SXN }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_SXN@SXN\n\t\t\tAND = { SXN = { tag = ION has_country_flag = nv_signed_SXN } SXN = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = SXN has_war_together_with = SXN }\n\t}\n",
+      "body": "\n\tSXN = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = SXN }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_SXN = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_SXN@SXN\n\t\t\tAND = { SXN = { tag = ION has_country_flag = nv_signed_SXN } SXN = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = SXN has_war_together_with = SXN }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_SXN_HJO",
+      "args": {
+        "SOURCE": "HJO",
+        "HOME": "SXN"
+      },
+      "raw_expanded_body": "\n\tHJO = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = SXN }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = SXN }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_SXN@HJO\n\t\t\tAND = { SXN = { tag = ION has_country_flag = nv_signed_HJO } HJO = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = HJO has_war_together_with = HJO }\n\t}\n",
+      "body": "\n\tHJO = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = SXN }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_SXN = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_SXN@HJO\n\t\t\tAND = { SXN = { tag = ION has_country_flag = nv_signed_HJO } HJO = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = HJO has_war_together_with = HJO }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_SXN_ZHY",
+      "args": {
+        "SOURCE": "ZHY",
+        "HOME": "SXN"
+      },
+      "raw_expanded_body": "\n\tZHY = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = SXN }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = SXN }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_SXN@ZHY\n\t\t\tAND = { SXN = { tag = ION has_country_flag = nv_signed_ZHY } ZHY = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ZHY has_war_together_with = ZHY }\n\t}\n",
+      "body": "\n\tZHY = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = SXN }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_SXN = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_SXN@ZHY\n\t\t\tAND = { SXN = { tag = ION has_country_flag = nv_signed_ZHY } ZHY = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ZHY has_war_together_with = ZHY }\n\t}\n"
+    },
+    {
+      "original": "nvf_index",
+      "name": "nvf_index_HJO",
+      "args": {
+        "HOME": "HJO"
+      },
+      "raw_expanded_body": "\n\tfor_each_scope_loop = {\n\t\tarray = HJO.nvf_invaders\n\t\tif = {\n\t\t\tlimit = { NOT = { has_war_with = HJO } }\n\t\t\tnvf_clear_call = { HOME = HJO }\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = {\n\t\t\t\thas_country_flag = nvf_window_HJO\n\t\t\t\tOR = { NOT = { nvf_invading = { HOME = HJO } } HJO = { nvf_ready = no } }\n\t\t\t}\n\t\t\tclr_country_flag = nvf_window_HJO\n\t\t}\n\t}\n\tclear_array = nvf_invaders\n\tevery_enemy_country = {\n\t\tlimit = { has_country_flag = nvf_target@HJO }\n\t\tadd_to_array = { HJO.nvf_invaders = THIS }\n\t}\n",
+      "body": "\n\tfor_each_scope_loop = {\n\t\tarray = HJO.nvf_invaders\n\t\tif = {\n\t\t\tlimit = { NOT = { has_war_with = HJO } }\n\t\t\tnvf_clear_call_HJO = yes\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = {\n\t\t\t\thas_country_flag = nvf_window_HJO\n\t\t\t\tOR = { NOT = { nvf_invading_HJO = yes } HJO = { nvf_ready = no } }\n\t\t\t}\n\t\t\tclr_country_flag = nvf_window_HJO\n\t\t}\n\t}\n\tclear_array = nvf_invaders\n\tevery_enemy_country = {\n\t\tlimit = { has_country_flag = nvf_target@HJO }\n\t\tadd_to_array = { HJO.nvf_invaders = THIS }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_HJO_ION",
+      "args": {
+        "SOURCE": "ION",
+        "HOME": "HJO"
+      },
+      "raw_expanded_body": "\n\tION = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = HJO }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = HJO }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_HJO@ION\n\t\t\tAND = { HJO = { tag = ION has_country_flag = nv_signed_ION } ION = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ION has_war_together_with = ION }\n\t}\n",
+      "body": "\n\tION = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = HJO }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_HJO = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_HJO@ION\n\t\t\tAND = { HJO = { tag = ION has_country_flag = nv_signed_ION } ION = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ION has_war_together_with = ION }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_HJO_BHL",
+      "args": {
+        "SOURCE": "BHL",
+        "HOME": "HJO"
+      },
+      "raw_expanded_body": "\n\tBHL = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = HJO }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = HJO }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_HJO@BHL\n\t\t\tAND = { HJO = { tag = ION has_country_flag = nv_signed_BHL } BHL = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = BHL has_war_together_with = BHL }\n\t}\n",
+      "body": "\n\tBHL = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = HJO }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_HJO = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_HJO@BHL\n\t\t\tAND = { HJO = { tag = ION has_country_flag = nv_signed_BHL } BHL = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = BHL has_war_together_with = BHL }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_HJO_SXN",
+      "args": {
+        "SOURCE": "SXN",
+        "HOME": "HJO"
+      },
+      "raw_expanded_body": "\n\tSXN = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = HJO }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = HJO }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_HJO@SXN\n\t\t\tAND = { HJO = { tag = ION has_country_flag = nv_signed_SXN } SXN = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = SXN has_war_together_with = SXN }\n\t}\n",
+      "body": "\n\tSXN = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = HJO }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_HJO = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_HJO@SXN\n\t\t\tAND = { HJO = { tag = ION has_country_flag = nv_signed_SXN } SXN = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = SXN has_war_together_with = SXN }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_HJO_HJO",
+      "args": {
+        "SOURCE": "HJO",
+        "HOME": "HJO"
+      },
+      "raw_expanded_body": "\n\tHJO = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = HJO }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = HJO }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_HJO@HJO\n\t\t\tAND = { HJO = { tag = ION has_country_flag = nv_signed_HJO } HJO = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = HJO has_war_together_with = HJO }\n\t}\n",
+      "body": "\n\tHJO = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = HJO }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_HJO = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_HJO@HJO\n\t\t\tAND = { HJO = { tag = ION has_country_flag = nv_signed_HJO } HJO = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = HJO has_war_together_with = HJO }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_HJO_ZHY",
+      "args": {
+        "SOURCE": "ZHY",
+        "HOME": "HJO"
+      },
+      "raw_expanded_body": "\n\tZHY = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = HJO }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = HJO }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_HJO@ZHY\n\t\t\tAND = { HJO = { tag = ION has_country_flag = nv_signed_ZHY } ZHY = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ZHY has_war_together_with = ZHY }\n\t}\n",
+      "body": "\n\tZHY = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = HJO }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_HJO = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_HJO@ZHY\n\t\t\tAND = { HJO = { tag = ION has_country_flag = nv_signed_ZHY } ZHY = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ZHY has_war_together_with = ZHY }\n\t}\n"
+    },
+    {
+      "original": "nvf_index",
+      "name": "nvf_index_ZHY",
+      "args": {
+        "HOME": "ZHY"
+      },
+      "raw_expanded_body": "\n\tfor_each_scope_loop = {\n\t\tarray = ZHY.nvf_invaders\n\t\tif = {\n\t\t\tlimit = { NOT = { has_war_with = ZHY } }\n\t\t\tnvf_clear_call = { HOME = ZHY }\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = {\n\t\t\t\thas_country_flag = nvf_window_ZHY\n\t\t\t\tOR = { NOT = { nvf_invading = { HOME = ZHY } } ZHY = { nvf_ready = no } }\n\t\t\t}\n\t\t\tclr_country_flag = nvf_window_ZHY\n\t\t}\n\t}\n\tclear_array = nvf_invaders\n\tevery_enemy_country = {\n\t\tlimit = { has_country_flag = nvf_target@ZHY }\n\t\tadd_to_array = { ZHY.nvf_invaders = THIS }\n\t}\n",
+      "body": "\n\tfor_each_scope_loop = {\n\t\tarray = ZHY.nvf_invaders\n\t\tif = {\n\t\t\tlimit = { NOT = { has_war_with = ZHY } }\n\t\t\tnvf_clear_call_ZHY = yes\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = {\n\t\t\t\thas_country_flag = nvf_window_ZHY\n\t\t\t\tOR = { NOT = { nvf_invading_ZHY = yes } ZHY = { nvf_ready = no } }\n\t\t\t}\n\t\t\tclr_country_flag = nvf_window_ZHY\n\t\t}\n\t}\n\tclear_array = nvf_invaders\n\tevery_enemy_country = {\n\t\tlimit = { has_country_flag = nvf_target@ZHY }\n\t\tadd_to_array = { ZHY.nvf_invaders = THIS }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_ZHY_ION",
+      "args": {
+        "SOURCE": "ION",
+        "HOME": "ZHY"
+      },
+      "raw_expanded_body": "\n\tION = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ZHY }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = ZHY }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ZHY@ION\n\t\t\tAND = { ZHY = { tag = ION has_country_flag = nv_signed_ION } ION = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ION has_war_together_with = ION }\n\t}\n",
+      "body": "\n\tION = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ZHY }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_ZHY = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ZHY@ION\n\t\t\tAND = { ZHY = { tag = ION has_country_flag = nv_signed_ION } ION = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ION has_war_together_with = ION }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_ZHY_BHL",
+      "args": {
+        "SOURCE": "BHL",
+        "HOME": "ZHY"
+      },
+      "raw_expanded_body": "\n\tBHL = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ZHY }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = ZHY }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ZHY@BHL\n\t\t\tAND = { ZHY = { tag = ION has_country_flag = nv_signed_BHL } BHL = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = BHL has_war_together_with = BHL }\n\t}\n",
+      "body": "\n\tBHL = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ZHY }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_ZHY = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ZHY@BHL\n\t\t\tAND = { ZHY = { tag = ION has_country_flag = nv_signed_BHL } BHL = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = BHL has_war_together_with = BHL }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_ZHY_SXN",
+      "args": {
+        "SOURCE": "SXN",
+        "HOME": "ZHY"
+      },
+      "raw_expanded_body": "\n\tSXN = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ZHY }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = ZHY }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ZHY@SXN\n\t\t\tAND = { ZHY = { tag = ION has_country_flag = nv_signed_SXN } SXN = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = SXN has_war_together_with = SXN }\n\t}\n",
+      "body": "\n\tSXN = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ZHY }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_ZHY = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ZHY@SXN\n\t\t\tAND = { ZHY = { tag = ION has_country_flag = nv_signed_SXN } SXN = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = SXN has_war_together_with = SXN }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_ZHY_HJO",
+      "args": {
+        "SOURCE": "HJO",
+        "HOME": "ZHY"
+      },
+      "raw_expanded_body": "\n\tHJO = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ZHY }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = ZHY }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ZHY@HJO\n\t\t\tAND = { ZHY = { tag = ION has_country_flag = nv_signed_HJO } HJO = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = HJO has_war_together_with = HJO }\n\t}\n",
+      "body": "\n\tHJO = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ZHY }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_ZHY = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ZHY@HJO\n\t\t\tAND = { ZHY = { tag = ION has_country_flag = nv_signed_HJO } HJO = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = HJO has_war_together_with = HJO }\n\t}\n"
+    },
+    {
+      "original": "nvf_backer",
+      "name": "nvf_backer_ZHY_ZHY",
+      "args": {
+        "SOURCE": "ZHY",
+        "HOME": "ZHY"
+      },
+      "raw_expanded_body": "\n\tZHY = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ZHY }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading = { HOME = ZHY }\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ZHY@ZHY\n\t\t\tAND = { ZHY = { tag = ION has_country_flag = nv_signed_ZHY } ZHY = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ZHY has_war_together_with = ZHY }\n\t}\n",
+      "body": "\n\tZHY = {\n\t\tION_reg_seated = yes\n\t\tNOR = { has_war_with = ION has_war_with = ZHY }\n\t}\n\tany_enemy_country = {\n\t\tnvf_invading_ZHY = yes\n\t\tOR = {\n\t\t\thas_country_flag = nvf_aid_ZHY@ZHY\n\t\t\tAND = { ZHY = { tag = ION has_country_flag = nv_signed_ZHY } ZHY = { NOT = { tag = SXN } } }\n\t\t}\n\t\tNOR = { is_in_faction_with = ZHY has_war_together_with = ZHY }\n\t}\n"
+    },
+    {
+      "original": "nvf_clear_call",
+      "name": "nvf_clear_call_ION",
+      "args": {
+        "HOME": "ION"
+      },
+      "raw_expanded_body": "\n\tclr_country_flag = nvf_called@ION\n\tclr_country_flag = nvf_window_ION\n\tclr_country_flag = nvf_target@ION\n\tclr_country_flag = nvf_aid_ION@ION\n\tclr_country_flag = nvf_answer_ION@ION\n\tclr_country_flag = nvf_aid_ION@BHL\n\tclr_country_flag = nvf_answer_ION@BHL\n\tclr_country_flag = nvf_aid_ION@SXN\n\tclr_country_flag = nvf_answer_ION@SXN\n\tclr_country_flag = nvf_aid_ION@HJO\n\tclr_country_flag = nvf_answer_ION@HJO\n\tclr_country_flag = nvf_aid_ION@ZHY\n\tclr_country_flag = nvf_answer_ION@ZHY\n",
+      "body": "\n\tclr_country_flag = nvf_called@ION\n\tclr_country_flag = nvf_window_ION\n\tclr_country_flag = nvf_target@ION\n\tclr_country_flag = nvf_aid_ION@ION\n\tclr_country_flag = nvf_answer_ION@ION\n\tclr_country_flag = nvf_aid_ION@BHL\n\tclr_country_flag = nvf_answer_ION@BHL\n\tclr_country_flag = nvf_aid_ION@SXN\n\tclr_country_flag = nvf_answer_ION@SXN\n\tclr_country_flag = nvf_aid_ION@HJO\n\tclr_country_flag = nvf_answer_ION@HJO\n\tclr_country_flag = nvf_aid_ION@ZHY\n\tclr_country_flag = nvf_answer_ION@ZHY\n"
+    },
+    {
+      "original": "nvf_clear_call",
+      "name": "nvf_clear_call_BHL",
+      "args": {
+        "HOME": "BHL"
+      },
+      "raw_expanded_body": "\n\tclr_country_flag = nvf_called@BHL\n\tclr_country_flag = nvf_window_BHL\n\tclr_country_flag = nvf_target@BHL\n\tclr_country_flag = nvf_aid_BHL@ION\n\tclr_country_flag = nvf_answer_BHL@ION\n\tclr_country_flag = nvf_aid_BHL@BHL\n\tclr_country_flag = nvf_answer_BHL@BHL\n\tclr_country_flag = nvf_aid_BHL@SXN\n\tclr_country_flag = nvf_answer_BHL@SXN\n\tclr_country_flag = nvf_aid_BHL@HJO\n\tclr_country_flag = nvf_answer_BHL@HJO\n\tclr_country_flag = nvf_aid_BHL@ZHY\n\tclr_country_flag = nvf_answer_BHL@ZHY\n",
+      "body": "\n\tclr_country_flag = nvf_called@BHL\n\tclr_country_flag = nvf_window_BHL\n\tclr_country_flag = nvf_target@BHL\n\tclr_country_flag = nvf_aid_BHL@ION\n\tclr_country_flag = nvf_answer_BHL@ION\n\tclr_country_flag = nvf_aid_BHL@BHL\n\tclr_country_flag = nvf_answer_BHL@BHL\n\tclr_country_flag = nvf_aid_BHL@SXN\n\tclr_country_flag = nvf_answer_BHL@SXN\n\tclr_country_flag = nvf_aid_BHL@HJO\n\tclr_country_flag = nvf_answer_BHL@HJO\n\tclr_country_flag = nvf_aid_BHL@ZHY\n\tclr_country_flag = nvf_answer_BHL@ZHY\n"
+    },
+    {
+      "original": "nvf_clear_call",
+      "name": "nvf_clear_call_SXN",
+      "args": {
+        "HOME": "SXN"
+      },
+      "raw_expanded_body": "\n\tclr_country_flag = nvf_called@SXN\n\tclr_country_flag = nvf_window_SXN\n\tclr_country_flag = nvf_target@SXN\n\tclr_country_flag = nvf_aid_SXN@ION\n\tclr_country_flag = nvf_answer_SXN@ION\n\tclr_country_flag = nvf_aid_SXN@BHL\n\tclr_country_flag = nvf_answer_SXN@BHL\n\tclr_country_flag = nvf_aid_SXN@SXN\n\tclr_country_flag = nvf_answer_SXN@SXN\n\tclr_country_flag = nvf_aid_SXN@HJO\n\tclr_country_flag = nvf_answer_SXN@HJO\n\tclr_country_flag = nvf_aid_SXN@ZHY\n\tclr_country_flag = nvf_answer_SXN@ZHY\n",
+      "body": "\n\tclr_country_flag = nvf_called@SXN\n\tclr_country_flag = nvf_window_SXN\n\tclr_country_flag = nvf_target@SXN\n\tclr_country_flag = nvf_aid_SXN@ION\n\tclr_country_flag = nvf_answer_SXN@ION\n\tclr_country_flag = nvf_aid_SXN@BHL\n\tclr_country_flag = nvf_answer_SXN@BHL\n\tclr_country_flag = nvf_aid_SXN@SXN\n\tclr_country_flag = nvf_answer_SXN@SXN\n\tclr_country_flag = nvf_aid_SXN@HJO\n\tclr_country_flag = nvf_answer_SXN@HJO\n\tclr_country_flag = nvf_aid_SXN@ZHY\n\tclr_country_flag = nvf_answer_SXN@ZHY\n"
+    },
+    {
+      "original": "nvf_clear_call",
+      "name": "nvf_clear_call_HJO",
+      "args": {
+        "HOME": "HJO"
+      },
+      "raw_expanded_body": "\n\tclr_country_flag = nvf_called@HJO\n\tclr_country_flag = nvf_window_HJO\n\tclr_country_flag = nvf_target@HJO\n\tclr_country_flag = nvf_aid_HJO@ION\n\tclr_country_flag = nvf_answer_HJO@ION\n\tclr_country_flag = nvf_aid_HJO@BHL\n\tclr_country_flag = nvf_answer_HJO@BHL\n\tclr_country_flag = nvf_aid_HJO@SXN\n\tclr_country_flag = nvf_answer_HJO@SXN\n\tclr_country_flag = nvf_aid_HJO@HJO\n\tclr_country_flag = nvf_answer_HJO@HJO\n\tclr_country_flag = nvf_aid_HJO@ZHY\n\tclr_country_flag = nvf_answer_HJO@ZHY\n",
+      "body": "\n\tclr_country_flag = nvf_called@HJO\n\tclr_country_flag = nvf_window_HJO\n\tclr_country_flag = nvf_target@HJO\n\tclr_country_flag = nvf_aid_HJO@ION\n\tclr_country_flag = nvf_answer_HJO@ION\n\tclr_country_flag = nvf_aid_HJO@BHL\n\tclr_country_flag = nvf_answer_HJO@BHL\n\tclr_country_flag = nvf_aid_HJO@SXN\n\tclr_country_flag = nvf_answer_HJO@SXN\n\tclr_country_flag = nvf_aid_HJO@HJO\n\tclr_country_flag = nvf_answer_HJO@HJO\n\tclr_country_flag = nvf_aid_HJO@ZHY\n\tclr_country_flag = nvf_answer_HJO@ZHY\n"
+    },
+    {
+      "original": "nvf_clear_call",
+      "name": "nvf_clear_call_ZHY",
+      "args": {
+        "HOME": "ZHY"
+      },
+      "raw_expanded_body": "\n\tclr_country_flag = nvf_called@ZHY\n\tclr_country_flag = nvf_window_ZHY\n\tclr_country_flag = nvf_target@ZHY\n\tclr_country_flag = nvf_aid_ZHY@ION\n\tclr_country_flag = nvf_answer_ZHY@ION\n\tclr_country_flag = nvf_aid_ZHY@BHL\n\tclr_country_flag = nvf_answer_ZHY@BHL\n\tclr_country_flag = nvf_aid_ZHY@SXN\n\tclr_country_flag = nvf_answer_ZHY@SXN\n\tclr_country_flag = nvf_aid_ZHY@HJO\n\tclr_country_flag = nvf_answer_ZHY@HJO\n\tclr_country_flag = nvf_aid_ZHY@ZHY\n\tclr_country_flag = nvf_answer_ZHY@ZHY\n",
+      "body": "\n\tclr_country_flag = nvf_called@ZHY\n\tclr_country_flag = nvf_window_ZHY\n\tclr_country_flag = nvf_target@ZHY\n\tclr_country_flag = nvf_aid_ZHY@ION\n\tclr_country_flag = nvf_answer_ZHY@ION\n\tclr_country_flag = nvf_aid_ZHY@BHL\n\tclr_country_flag = nvf_answer_ZHY@BHL\n\tclr_country_flag = nvf_aid_ZHY@SXN\n\tclr_country_flag = nvf_answer_ZHY@SXN\n\tclr_country_flag = nvf_aid_ZHY@HJO\n\tclr_country_flag = nvf_answer_ZHY@HJO\n\tclr_country_flag = nvf_aid_ZHY@ZHY\n\tclr_country_flag = nvf_answer_ZHY@ZHY\n"
+    }
+  ],
+  "proof": {
+    "variant_count": 93,
+    "exact_recursive_expansion_equivalence": "PASS all 93 instantiated bodies",
+    "no_remaining_dollar_tokens": "PASS all six files",
+    "balanced_top_level_blocks": "PASS",
+    "existing_winterspike_checker": "PASS",
+    "existing_ionia_checker": "FAIL line 30 expects removed $HOME$ macro; unchanged validator"
+  }
+}

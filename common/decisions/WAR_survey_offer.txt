@@ -1,0 +1,34 @@
+WAR_survey_category = {
+ WAR_offer_survey_to_nox = {
+  icon = generic_construct_infrastructure cost = 25 fire_only_once = no
+  visible = { has_country_flag = WAR_local_offer_open NOT = { has_country_flag = WAR_survey_offer_refused } NOT = { has_country_flag = WAR_survey_local_fallback } NOT = { has_completed_focus = WAR_road_for_both_sides } }
+  available = { WAR_survey_offer_participants_valid = yes NOT = { has_completed_focus = WAR_road_for_both_sides } NOT = { has_country_flag = WAR_survey_offer_pending } NOT = { has_country_flag = WAR_survey_offer_accepted } NOT = { has_idea = NOX_baseline_survey_contract } NOX = { NOT = { has_country_flag = NOX_baseline_survey_pending } NOT = { has_idea = NOX_baseline_survey_contract } } }
+  complete_effect = { if = { limit = { WAR_survey_offer_participants_valid = yes NOT = { has_country_flag = WAR_survey_local_fallback } NOT = { has_completed_focus = WAR_road_for_both_sides } NOT = { has_country_flag = WAR_survey_offer_pending } NOT = { has_country_flag = WAR_survey_offer_accepted } NOT = { has_idea = NOX_baseline_survey_contract } NOX = { NOT = { has_country_flag = NOX_baseline_survey_pending } NOT = { has_idea = NOX_baseline_survey_contract } } } clr_country_flag = WAR_survey_offer_expired set_country_flag = WAR_survey_offer_pending set_country_flag = { flag = WAR_survey_offer_window days = 30 } NOX = { country_event = { id = war_survey_offer.1 days = 1 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 1 }
+ }
+ WAR_survey_local_works = {
+  icon = generic_construct_infrastructure cost = 0 fire_only_once = no
+  visible = { has_country_flag = WAR_local_offer_open NOT = { has_completed_focus = WAR_road_for_both_sides } NOT = { has_country_flag = WAR_survey_local_fallback } NOT = { has_country_flag = WAR_survey_offer_refused } }
+  available = { has_capitulated = no capital_scope = { is_controlled_by = ROOT } NOT = { has_country_flag = WAR_survey_offer_pending } NOT = { has_country_flag = WAR_survey_offer_accepted } NOT = { NOX_warmason_contract_valid = yes } OR = { has_country_flag = WAR_survey_offer_expired NOT = { WAR_survey_offer_participants_valid = yes } } }
+  complete_effect = { if = { limit = { has_country_flag = WAR_local_offer_open has_capitulated = no capital_scope = { is_controlled_by = ROOT } NOT = { has_completed_focus = WAR_road_for_both_sides } NOT = { has_country_flag = WAR_survey_local_fallback } NOT = { has_country_flag = WAR_survey_offer_refused } NOT = { has_country_flag = WAR_survey_offer_pending } NOT = { has_country_flag = WAR_survey_offer_accepted } NOT = { NOX_warmason_contract_valid = yes } OR = { has_country_flag = WAR_survey_offer_expired NOT = { WAR_survey_offer_participants_valid = yes } } } set_country_flag = WAR_survey_local_fallback } }
+  ai_will_do = { factor = 1 }
+ }
+}
+NOX_trifarix_category = {
+ NOX_accept_war_survey = {
+  icon = generic_construct_infrastructure cost = 0 fire_only_once = no
+  visible = { WAR = { has_country_flag = WAR_survey_offer_pending } }
+  available = { WAR_survey_offer_live = yes }
+  complete_effect = { if = { limit = { WAR_survey_offer_live = yes }
+   WAR = { clr_country_flag = WAR_survey_offer_pending clr_country_flag = WAR_survey_offer_window set_country_flag = WAR_survey_offer_accepted }
+  } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_refuse_war_survey = {
+  icon = generic_construct_infrastructure cost = 0 fire_only_once = no
+  visible = { WAR = { has_country_flag = WAR_survey_offer_pending } }
+  available = { WAR_survey_offer_live = yes }
+  complete_effect = { if = { limit = { WAR_survey_offer_live = yes } WAR = { clr_country_flag = WAR_survey_offer_pending clr_country_flag = WAR_survey_offer_window set_country_flag = WAR_survey_offer_refused } } }
+  ai_will_do = { factor = 1 }
+ }
+}

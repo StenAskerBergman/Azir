@@ -1,0 +1,12 @@
+# Called for either party. Existing active receipts are managed; unmarked ideas are untouched.
+NOX_warmason_refund_survey_escrow = {
+ if = { limit = { has_country_flag = NOX_warmason_survey_escrow_20 } clr_country_flag = NOX_warmason_survey_escrow_20 add_political_power = 20 }
+}
+NOX_warmason_contract_review = {
+ if = { limit = { NOX = { exists = yes has_country_flag = NOX_baseline_survey_active } } NOX = { set_country_flag = NOX_baseline_survey_managed } }
+ if = { limit = { WAR = { exists = yes has_country_flag = NOX_baseline_survey_active } } WAR = { set_country_flag = NOX_baseline_survey_managed } }
+ if = { limit = { OR = { NOX = { exists = yes has_country_flag = NOX_baseline_survey_managed } WAR = { exists = yes has_country_flag = NOX_baseline_survey_managed } } NOT = { NOX_warmason_contract_valid = yes } }
+  if = { limit = { NOX = { exists = yes has_country_flag = NOX_baseline_survey_managed } } NOX = { if = { limit = { has_idea = NOX_baseline_survey_contract } remove_ideas = NOX_baseline_survey_contract } clr_country_flag = NOX_baseline_survey_active clr_country_flag = NOX_baseline_survey_managed } }
+  if = { limit = { WAR = { exists = yes has_country_flag = NOX_baseline_survey_managed } } WAR = { if = { limit = { has_idea = NOX_baseline_survey_contract } remove_ideas = NOX_baseline_survey_contract } clr_country_flag = NOX_baseline_survey_active clr_country_flag = NOX_baseline_survey_managed } }
+ }
+}

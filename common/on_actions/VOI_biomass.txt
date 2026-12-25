@@ -1,0 +1,63 @@
+on_actions = {
+    # These pulses already run in country scope, including for the dynamic host.
+    on_weekly = {
+        effect = {
+            if = {
+                limit = {
+                    VOI_feeds_broods = yes
+                    VOI_resistance_still_fighting = yes
+                    controls_state = 91
+                    controls_province = 2883
+                    has_equipment = { VOI_biomass < 2000 }
+                }
+                add_equipment_to_stockpile = {
+                    type = VOI_biomass_1
+                    amount = 100
+                    producer = ROOT
+                }
+            }
+        }
+    }
+
+    on_monthly = {
+        effect = {
+            if = {
+                limit = { VOI_feeds_broods = yes }
+                VOI_consume_conquests = yes
+            }
+        }
+    }
+
+    # Include the defeated government's last states even if they had never
+    # been occupied before the civil war settlement.
+    on_civil_war_end_before_annexation = {
+        effect = {
+            if = {
+                limit = { VOI_feeds_broods = yes }
+                FROM = { every_owned_state = { VOI_record_conquest = yes } }
+            }
+        }
+    }
+
+    on_daily = {
+        effect = {
+            if = {
+                limit = { has_war = yes VOI_feeds_broods = yes }
+                VOI_feed_from_war = yes
+            }
+        }
+    }
+
+    # Settle the last fighting before peace can remove the enemy.
+    on_capitulation = {
+        effect = {
+            FROM = {
+                if = {
+                    limit = { VOI_feeds_broods = yes }
+                    VOI_feed_from_war = yes
+                    ROOT = { every_owned_state = { VOI_record_conquest = yes } }
+                }
+            }
+        }
+    }
+}

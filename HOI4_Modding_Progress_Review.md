@@ -4,6 +4,8 @@
 **Document Date:** Current Progress Review  
 **Purpose:** Comprehensive review of all HOI4 modding work completed to date
 
+**Twin Cities · 19 December 2026.** The [990 implementation and acceptance record](<documentation/Twin Cities 990 focus trees.md>) covers 216 Undercity and Zaun focuses, 218 Piltover focuses, both institutional balances, bilateral settlements and the custom icon set. Focused static validation passed. Native and multiplayer checks remain open.
+
 ---
 
 ## Executive Summary

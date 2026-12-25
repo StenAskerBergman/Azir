@@ -1,7 +1,7 @@
 ZAU_bop_decisions = {
     ZAU_cooperative_charter = {
         icon = generic_construction
-        allowed = { tag = ZAU }
+        allowed = { always = no tag = ZAU }
         visible = { has_global_flag = PIL_ZAU_inspection_answered NOT = { has_country_flag = ZAU_bridge_committed } }
         available = {
             PIL_ZAU_bridge_live = yes
@@ -30,7 +30,7 @@ ZAU_bop_decisions = {
 
     ZAU_exclusive_charter = {
         icon = generic_construction
-        allowed = { tag = ZAU }
+        allowed = { always = no tag = ZAU }
         visible = { has_global_flag = PIL_ZAU_inspection_answered NOT = { has_country_flag = ZAU_bridge_committed } }
         available = {
             PIL_ZAU_bridge_live = yes
@@ -57,7 +57,7 @@ ZAU_bop_decisions = {
 
     ZAU_exploit_concession = {
         icon = generic_construction
-        allowed = { tag = ZAU }
+        allowed = { always = no tag = ZAU }
         visible = { ZAU_bridge_coercive = yes PIL_ZAU_bridge_unresolved = yes }
         available = {
             PIL_ZAU_bridge_live = yes
@@ -84,7 +84,7 @@ ZAU_bop_decisions = {
 
     ZAU_answer_breach = {
         icon = generic_construction
-        allowed = { tag = ZAU }
+        allowed = { always = no tag = ZAU }
         visible = { has_country_flag = ZAU_betrayed NOT = { has_country_flag = ZAU_breach_answered } }
         available = {
             has_country_flag = ZAU_betrayed
@@ -108,7 +108,7 @@ ZAU_bop_decisions = {
 
     ZAU_fallback_freight = {
         icon = generic_construction
-        allowed = { tag = ZAU }
+        allowed = { always = no tag = ZAU }
         visible = { OR = { has_country_flag = ZAU_breach_answered PIL_ZAU_mutual_hardening = yes } NOT = { has_idea = ZAU_fallback_freight_idea } }
         available = {
             OR = { has_country_flag = ZAU_breach_answered PIL_ZAU_mutual_hardening = yes }
@@ -132,7 +132,7 @@ ZAU_bop_decisions = {
 
     ZAU_fortify_crossing = {
         icon = generic_construction
-        allowed = { tag = ZAU }
+        allowed = { always = no tag = ZAU }
         visible = { PIL_ZAU_mutual_hardening = yes NOT = { has_country_flag = ZAU_crossing_fortified } }
         available = {
             PIL_ZAU_bridge_live = yes
@@ -156,7 +156,7 @@ ZAU_bop_decisions = {
         allowed = { tag = ZAU original_tag = ZAU }
         cost = 25
         fire_only_once = yes
-        visible = { has_completed_focus = ZAU_ward_services_charter }
+        visible = { has_completed_focus = TC_Z027 }
         available = {
             ZAU_wards_secure = yes
             power_balance_value = { id = ZAU_bop value < -0.50 }
@@ -194,9 +194,9 @@ ZAU_bop_decisions = {
         allowed = { tag = ZAU original_tag = ZAU }
         cost = 25
         fire_only_once = yes
-        visible = { has_completed_focus = ZAU_contract_directorate }
+        visible = { has_completed_focus = TC_Z066 }
         available = {
-            has_country_leader = { character = ZAU_renata ruling_only = yes }
+            has_country_flag = TC_Z062_active
             power_balance_value = { id = ZAU_bop value > 0.50 }
             ZAU_regional_filters_live = yes
         }

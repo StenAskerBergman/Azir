@@ -1,0 +1,19 @@
+NIO_settlement_administration = {
+ NIO_leave_the_gates_open = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NIO }
+  visible = { OR = { has_completed_focus = NIO_hold_the_existing_posts has_country_flag = NIO_joint_petitions_closed } NOT = { has_country_flag = NIO_open_gates_ending } }
+  available = { NIO_open_gates_valid = yes NOT = { has_country_flag = NIO_open_gates_active } }
+  cost = 0 fire_only_once = no days_remove = 90
+  complete_effect = { if = { limit = { NIO_open_gates_valid = yes NOT = { has_country_flag = NIO_open_gates_ending } } set_country_flag = NIO_open_gates_active clr_country_flag = NIO_open_gates_interrupted } }
+  cancel_trigger = { OR = { NOT = { NIO_open_gates_valid = yes } has_country_flag = NIO_open_gates_interrupted } }
+  cancel_effect = { clr_country_flag = NIO_open_gates_active clr_country_flag = NIO_open_gates_interrupted }
+  remove_effect = {
+   if = { limit = { has_country_flag = NIO_open_gates_active NOT = { has_country_flag = NIO_open_gates_interrupted } NOT = { has_country_flag = NIO_open_gates_ending } NIO_open_gates_valid = yes }
+    set_country_flag = NIO_open_gates_ending add_political_power = 25
+   }
+   clr_country_flag = NIO_open_gates_active clr_country_flag = NIO_open_gates_interrupted
+  }
+  ai_will_do = { factor = 1 }
+ }
+}

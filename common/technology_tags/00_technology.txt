@@ -285,7 +285,9 @@ technology_folders = {
 	fallout_support_folder = {
 		ledger = army
 	}
+	rt_riders_folder = { ledger = army }
 	fallout_vehicle_folder = {
+		available = { always = no }
 		ledger = army
 	}
 	fallout_robotics_folder = {
@@ -298,6 +300,7 @@ technology_folders = {
 		ledger = army
 	}
 	fallout_air_folder = {
+		available = { has_tech = air_tech_level_tribal }
 		ledger = air
 	}
 	fallout_naval_folder = {
@@ -310,12 +313,6 @@ technology_folders = {
 		ledger = civilian
 	}
 	fallout_engineering_folder = {
-		ledger = civilian
-	}
-	fallout_focus_tree_folder = {
-		ledger = civilian
-	}
-	fallout_tech_level_folder = {
 		ledger = civilian
 	}
 	fallout_tech_implant_folder = {
@@ -417,13 +414,16 @@ technology_folders = {
 	}
 	rt_chemical_research_folder = {
 		ledger = army
-	
-		available = { always = no }
+		available = {
+			OR = {
+				has_country_flag = rt_doctrine_show_chemtech
+				has_country_flag = rt_doctrine_show_shimmer
+			}
+		}
 	}
 	rt_hextech_research_folder = {
 		ledger = army
-	
-		available = { always = no }
+		available = { has_country_flag = rt_doctrine_show_hextech }
 	}
 	rt_robotics_research_folder = {
 		ledger = army
@@ -432,13 +432,9 @@ technology_folders = {
 	}
 	rt_beasts_research_folder = {
 		ledger = army
-	
-		available = { always = no }
 	}
 	rt_air_combat_folder = {
 		ledger = air
-	
-		available = { always = no }
 	}
 	rt_ranged_arms_folder = {
 		ledger = army
@@ -454,6 +450,12 @@ technology_folders = {
 		ledger = hidden
 	
 		available = { always = no }
+	}
+	fallout_tech_level_folder = {
+		ledger = civilian
+	}
+	fallout_focus_tree_folder = {
+		ledger = civilian
 	}
 	land_doctrine_folder = {
 		ledger = army

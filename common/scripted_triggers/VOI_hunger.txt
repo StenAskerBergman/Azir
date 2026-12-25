@@ -1,0 +1,73 @@
+# A second Resistance government may outlast the first.
+VOI_resistance_still_fighting = {
+    NOT = { has_country_flag = VOI_rupture_exhausted }
+    NOT = { has_global_flag = VOI_hunger_ended }
+    any_enemy_country = {
+        has_country_flag = resisted_the_void
+        has_capitulated = no
+        OR = {
+            has_country_flag = VOI_primary_civil_war_side
+            has_country_flag = VOI_rival_government
+        }
+    }
+}
+
+VOI_hunger_nation = {
+    is_shurima = yes
+    exists = yes
+    is_subject = no
+    has_capitulated = no
+    has_civil_war = no
+}
+
+VOI_hunger_active = {
+    has_global_flag = VOI_hunger_underway
+    event_target:VOI_hunger_host = { exists = yes VOI_feeds_broods = yes }
+}
+
+VOI_hunger_signatory = {
+    VOI_hunger_nation = yes
+    NOR = {
+        has_country_flag = XER_shurima_offer_pending
+        has_country_flag = XER_nazumah_offer_pending
+    }
+}
+
+# ROOT and FROM swap places between the proposal and the reply.
+# Both checks reject cobelligerents and unrelated wars on either side.
+VOI_hunger_bilateral = {
+    VOI_hunger_active = yes
+    has_global_flag = VOI_hunger_ceasefires
+    VOI_hunger_signatory = yes
+    has_war_with = FROM
+    FROM = { VOI_hunger_signatory = yes }
+    NOT = {
+        any_other_country = {
+            NOT = { tag = FROM }
+            OR = {
+                has_war_with = ROOT
+                has_war_together_with = ROOT
+                has_war_with = FROM
+                has_war_together_with = FROM
+            }
+        }
+    }
+}
+
+VOI_hunger_can_defend = {
+    VOI_hunger_active = yes
+    VOI_hunger_nation = yes
+    event_target:VOI_hunger_defender = {
+        VOI_hunger_nation = yes
+        has_defensive_war_with = event_target:VOI_hunger_host
+    }
+    NOR = {
+        tag = event_target:VOI_hunger_defender
+        has_war_with = event_target:VOI_hunger_defender
+        has_war_with = event_target:VOI_hunger_host
+        has_war_together_with = event_target:VOI_hunger_host
+        is_in_faction_with = event_target:VOI_hunger_host
+        has_truce_with = event_target:VOI_hunger_host
+        has_non_aggression_pact_with = event_target:VOI_hunger_host
+    }
+}

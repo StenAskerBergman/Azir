@@ -7,8 +7,7 @@ param(
     [string]$Save,
     [switch]$GameDebug,
     [switch]$Preview,
-    [string]$GameDirectory = 'E:/SteamLibrary/steamapps/common/Hearts of Iron IV',
-    [string]$CandidateDirectory
+    [string]$GameDirectory = 'E:/SteamLibrary/steamapps/common/Hearts of Iron IV'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -44,29 +43,47 @@ if ($selected) {
     Write-Host 'Open the main menu'
 }
 Write-Host "Arguments: $($launchArguments -join ' ')"
-if ($CandidateDirectory) {
-    $candidate = Get-Item -LiteralPath $CandidateDirectory
-    $bundle = Join-Path $candidate.FullName 'RuneterraSprint'
-    if (-not (Test-Path -LiteralPath (Join-Path $candidate.FullName 'build-receipt.json') -PathType Leaf) -or
-        -not (Test-Path -LiteralPath (Join-Path $bundle 'descriptor.mod') -PathType Leaf)) {
-        throw "Expected a frozen sprint candidate in $CandidateDirectory."
-    }
-
-    $settings = Get-Content -LiteralPath (Join-Path $userDirectory 'dlc_load.json') -Raw | ConvertFrom-Json
-    $enabled = @($settings.enabled_mods | Where-Object { $_ })
-    if ($enabled.Count -ne 1) {
-        throw "Select only $($candidate.Name) in the launcher. Saved playset contains $($enabled.Count) enabled mods: $($enabled -join ', ')."
-    }
-    $descriptor = Join-Path $userDirectory $enabled[0]
+# Playtests use the shared local Azir checkout. Never swap in a standalone package.
+$settings = Get-Content -LiteralPath (Join-Path $userDirectory 'dlc_load.json') -Raw | ConvertFrom-Json
+$enabled = @($settings.enabled_mods | ForEach-Object { $_ -replace '\\', '/' })
+$required = @('mod/ugc_3032467701.mod', 'mod/Azir.mod')
+$allowed = $required + 'mod/RuneterraRadio.mod'
+$missing = @($required | Where-Object { $_ -notin $enabled })
+$extra = @($enabled | Where-Object { $_ -notin $allowed })
+if ($missing.Count -or $extra.Count -or ($enabled | Sort-Object -Unique).Count -ne $enabled.Count) {
+    throw "Select Workshop Runeterra and local Azir, with optional Runeterra Radio only. Quarior is integrated. Current mods: $($enabled -join ', ')."
+}
+$checkout = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+foreach ($mod in $enabled) {
+    $descriptor = Join-Path $userDirectory $mod
     $target = @(Select-String -LiteralPath $descriptor -Pattern '^\s*path\s*=\s*"([^"]+)"\s*$')
     if ($target.Count -ne 1) { throw "Expected one package path in $descriptor." }
-    $selectedPath = $target[0].Matches[0].Groups[1].Value
-    $resolvedTarget = [IO.Path]::GetFullPath($selectedPath, $userDirectory)
-    if ($resolvedTarget.TrimEnd('\', '/') -ne $bundle) {
-        throw "Saved playset selects $resolvedTarget. Select only $bundle to test $($candidate.Name)."
+    $folder = [IO.Path]::GetFullPath($target[0].Matches[0].Groups[1].Value, $userDirectory).TrimEnd('\', '/')
+    if ($mod -eq 'mod/Azir.mod') {
+        if ($folder -ne $checkout) { throw "$descriptor must point to $checkout. Found $folder." }
+        foreach ($file in @($descriptor, (Join-Path $checkout 'descriptor.mod'))) {
+            $content = Get-Content -LiteralPath $file -Raw
+            if ($content -notmatch 'dependencies\s*=\s*\{\s*"Runeterra"\s*\}') {
+                throw "Expected Runeterra as the sole dependency in $file."
+            }
+        }
+        foreach ($part in @('common/defines/zzz_Runeterra-00_defines.lua', 'events/MageRebellion.txt', 'common/ideas/MRE.txt')) {
+            if (-not (Test-Path -LiteralPath (Join-Path $checkout $part) -PathType Leaf)) {
+                throw "Missing integrated Quarior file: $part"
+            }
+        }
+    } elseif ($mod -eq 'mod/RuneterraRadio.mod') {
+        if ($folder -ne (Join-Path $userDirectory 'mod/RuneterraRadio')) { throw "Unexpected Radio path in $descriptor." }
+    } elseif ($mod -match '^mod/ugc_(\d+)\.mod$') {
+        if ($folder -notmatch "[\\/]workshop[\\/]content[\\/]394360[\\/]$($Matches[1])$") {
+            throw "Unexpected Workshop dependency path in $descriptor. Found $folder."
+        }
     }
-    Write-Host "Saved playset selects $($candidate.Name) only ($($enabled[0]))."
+    if (-not (Test-Path -LiteralPath (Join-Path $folder 'descriptor.mod') -PathType Leaf)) {
+        throw "Missing descriptor.mod in $folder."
+    }
 }
+Write-Host "Verified main Azir checkout at $checkout. Enabled mods: $($enabled -join ', ')."
 if ($Preview) { return }
 if (Get-Process hoi4 -ErrorAction SilentlyContinue) {
     throw 'HOI4 is already running. Exit it before launching a different test session.'

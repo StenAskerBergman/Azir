@@ -8,6 +8,8 @@ country_event = {
 
 	option = {
 		name = niopolitics.1.a
+		clr_country_flag = NIO_audit_choice_pending
+		set_country_flag = NIO_audit_garrison_return
 		ai_chance = { factor = 35 modifier = { factor = 3 has_war = yes } }
 		add_war_support = 0.035
 		army_experience = 8
@@ -15,12 +17,16 @@ country_event = {
 
 	option = {
 		name = niopolitics.1.b
+		clr_country_flag = NIO_audit_choice_pending
+		set_country_flag = NIO_audit_household_return
 		ai_chance = { factor = 35 }
 		add_stability = 0.035
 	}
 
 	option = {
 		name = niopolitics.1.c
+		clr_country_flag = NIO_audit_choice_pending
+		set_country_flag = NIO_audit_warehouse_return
 		ai_chance = { factor = 30 }
 		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 250 producer = NIO }
 	}
@@ -55,7 +61,7 @@ country_event = {
 
 	option = {
 		name = niopolitics.3.a
-		trigger = { 69 = { is_owned_and_controlled_by = NIO } }
+		trigger = { NIO_coast_government = yes capital_scope = { is_owned_and_controlled_by = ROOT } 69 = { is_owned_and_controlled_by = NIO } }
 		ai_chance = { factor = 65 }
 		add_stability = 0.04
 		add_war_support = -0.02
@@ -63,7 +69,7 @@ country_event = {
 
 	option = {
 		name = niopolitics.3.b
-		trigger = { 69 = { is_owned_and_controlled_by = NIO } }
+		trigger = { NIO_coast_government = yes capital_scope = { is_owned_and_controlled_by = ROOT } 69 = { is_owned_and_controlled_by = NIO } }
 		ai_chance = { factor = 35 modifier = { factor = 3 has_war = yes } }
 		add_equipment_to_stockpile = { type = convoy_1 amount = 8 producer = NIO }
 		add_stability = -0.02
@@ -71,7 +77,7 @@ country_event = {
 
 	option = {
 		name = niopolitics.3.c
-		trigger = { NOT = { 69 = { is_owned_and_controlled_by = NIO } } }
+		trigger = { OR = { NOT = { NIO_coast_government = yes } NOT = { capital_scope = { is_owned_and_controlled_by = ROOT } } NOT = { 69 = { is_owned_and_controlled_by = NIO } } } }
 		ai_chance = { factor = 100 }
 		add_political_power = 10
 	}

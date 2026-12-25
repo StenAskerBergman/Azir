@@ -13,7 +13,7 @@ def read(path):
 
 def effective(folder):
     files = {}
-    for root in (GAME, WORKSHOP / "3032467701", WORKSHOP / "3297129305", ROOT):
+    for root in (GAME, WORKSHOP / "3032467701", ROOT):
         files.update({p.name: p for p in (root / folder).glob("*.txt")})
     return files.values()
 
@@ -47,8 +47,12 @@ def main():
             if path.is_file() and b"owb_infantry_equipment" in path.read_bytes():
                 assert not re.search(r"\bowb_infantry_equipment\b", read(path)), path
     for tag in ("HAR", "MUD"):
-        history = next((ROOT / "history/countries").glob(f"{tag} - *.txt"))
-        assert field(read(history), "infantry_weapons") == "1", tag
+        candidates = [
+            path for path in (ROOT / "history/countries").glob(f"{tag} - *.txt")
+            if read(path).strip()
+        ]
+        assert len(candidates) == 1, (tag, candidates)
+        assert field(read(candidates[0]), "infantry_weapons") == "1", tag
     for key in models:
         seen = set()
         while key:
@@ -84,8 +88,19 @@ def main():
                         unlocks[model] = tech
     legacy = {f"infantry_equipment_{i}" for i in range(4)}
     assert len(bonuses) == 7, bonuses
-    assert len(unlocks) == 21 and legacy <= unlocks.keys() == models.keys(), unlocks
-    assert unlocks["infantry_equipment_1"] == "infantry_weapons1"
+    retired = {f"melee_equipment_{i}" for i in range(1,5)}
+    assert len(unlocks) == 17 and legacy <= unlocks.keys() == models.keys() - retired, unlocks
+    for key in retired:
+        assert field(models[key], "is_buildable") == "no"
+    original = dict(records([tech_dir / "infantry.txt"], "technologies"))
+    for i, (study, filename) in enumerate(zip(
+        ("infantry_weapons", "infantry_weapons1", "improved_infantry_weapons", "advanced_infantry_weapons"),
+        ("infantry_equipment_0", "infantry1", "infantry2", "infantry3"), strict=True)):
+        model = f"infantry_equipment_{i}"
+        assert model in dict(direct_blocks(original[study]))["enable_equipments"].split()
+        assert unlocks[model] == field(models[model], "picture") == f"melee_weaponry_tech_{i+1}"
+        assert (ROOT / f"gfx/interface/technologies/{filename}.dds").read_bytes() == (
+            ROOT / f"gfx/interface/techtree/rt_infantry_icon_melee_weaponry_tech_{i+1}.dds").read_bytes()
     gfx = read(ROOT / "interface/owb_creature_research.gfx")
     sprites = dict(re.findall(r'name\s*=\s*"GFX_(\w+)_medium"\s*texturefile\s*=\s*"([^"]+)"', gfx))
     for key, tech in unlocks.items():

@@ -15,6 +15,8 @@ Keep transport and convoy production separate. The first landing study gives no 
 
 ## Standard designs
 
+**Supported game version.** Azir targets HOI4 1.20, where the base game includes the ship designer for all players. The live campaign has one ship production route. The fixed-equipment sections below record the earlier design proposal for a separate mod mode, which would require a new decision.
+
 Use Coastal escort I–V, Fleet escort I–V, Capital ship I–V and Grand flagship I in register order. Key the plan by country and exact model ID. Check completed technology after initial grants, on completion and once on migration. Supply a missing standard once. Keep the player's names, obsolete settings, refits and existing queues. A player deleting a plan after receipt does not trigger a daily replacement.
 
 With Man the Guns, set the three slots in the register and clear every other slot on that standard. Set the same baseline on the model defaults so that the first automatic draft is legal. Leave all optional slots available to the designer. Each later model takes the matching engine from its own grant. The light V grant contains two entries and only one matches the engine slot. Inherit from the parent chain, including the medium II communication slot on III–V. Retain all costs for player customization. An Ionian player can improve the first escort with the opening lookout knowledge at the usual designer price.
@@ -22,6 +24,15 @@ With Man the Guns, set the three slots in the register and clear every other slo
 Without Man the Guns, expose the same model ID as a fixed equipment definition in the mutually exclusive non-designer rules. Keep its archetype and unit need. Omit editable slots and upgrades. Bake the standard's complete unmodified stat block into the fixed model, including resource requirements, speed, range, supply, fuel and reliability. Apply additions, averages and multipliers once using the designer standard as the comparison. Replace base IC and manpower with the totals in the register. Never add those totals to the bare hull. Keep national, doctrine and research modifiers outside that calculation. No alternative production entry for the bare model. Preserve old variants on existing lines. Require the same DLC configuration for continuing a campaign until cross-mode conversion has passed a save test.
 
 ## Lookout research
+
+
+**Open decisions · 15 December 2026.** Confirm whether Electronics advancement should use the proposed study-and-facility schools or named country rewards. The five additional Freljord coastal owners have ports and zero opening dockyards. Decide whether BKT, DAV, LFR, RSW and VLR should start with basic Naval research or earn it through shipbuilding. A separate fixed-ship mode becomes a design choice only if wanted on the 1.20 base game. Naval advancement was decided on 20 December below.
+
+**Naval progression decision · 20 December 2026.** The author chose shipbuilding schools and dockyards for higher naval knowledge, with the 15/25/35 dockyard thresholds applying only to heavy ships and flagships. The implementation uses the existing school proposal's prices, durations and study credits. The proposed mapping is applied to Heavy IV, Heavy V and the grand flagship respectively. The school levels are retained after a yard is lost; the three hull research gates check current dockyard capacity. The engine's handling of controlled, idle and damaged yards, decision cancellation, saved games, and multiplayer still need native verification. No focus or event bypass has been introduced.
+
+**Existing saves.** The current award uses a per-hull country receipt. It can suppress repeat awards for plans created by the new script. Older plans have no receipt. The documented `create_equipment_variant` effect creates a new variant, and the stockpile trigger does not establish whether a naval variant exists. Keep automatic backfill pending a verified variant lookup or an approved migration rule that may issue a duplicate standard to a pre-change save.
+
+
 
 With the designer, retain all 44 fitting projects. For countries outside the three packages, the module root and support successor each cost 0.5 after Nautics. These studies are optional for building the standard. Without the designer, close the fitting page and silently grant those two prerequisites on learning Nautics. Count neither hidden grant toward promotion. Move just these five projects in order to a row below landing support on Ships. Each costs 1.25, takes the preceding step and accepts the same naval bonus and 25 naval XP boost at 30%. Preserve the project IDs.
 

@@ -1,0 +1,37 @@
+focus_tree = {
+ id = WAR_survey_tree
+ country = { factor = 0 modifier = { add = 100 original_tag = WAR } }
+ default = no
+ initial_show_position = { focus = WAR_record_the_surveys }
+ shared_focus = industrial_effort
+ shared_focus = army_effort
+ shared_focus = aviation_effort
+ shared_focus = naval_effort
+ shared_focus = political_effort
+ focus = {
+  id = WAR_record_the_surveys icon = GFX_goal_generic_construction x = 55 y = 0 cost = 5
+  completion_reward = { add_political_power = 20 }
+  ai_will_do = { factor = 10 }
+ }
+ focus = {
+  id = WAR_surveyors_terms icon = GFX_goal_generic_construction x = 55 y = 1 cost = 5
+  prerequisite = { focus = WAR_record_the_surveys }
+  completion_reward = { set_country_flag = WAR_local_offer_open unlock_decision_tooltip = WAR_offer_survey_to_nox }
+  ai_will_do = { factor = 10 }
+ }
+ focus = {
+  id = WAR_road_for_both_sides icon = GFX_goal_generic_construction x = 55 y = 2 cost = 5
+  prerequisite = { focus = WAR_surveyors_terms }
+  available = { OR = { NOX_warmason_contract_valid = yes WAR_survey_accepted_valid = yes has_country_flag = WAR_survey_offer_refused has_country_flag = WAR_survey_local_fallback } }
+  cancel_if_invalid = yes
+  completion_reward = {
+   if = { limit = { WAR_survey_accepted_valid = yes }
+    clr_country_flag = WAR_survey_offer_accepted
+    set_country_flag = NOX_baseline_survey_managed set_country_flag = { flag = NOX_baseline_survey_active days = 180 } add_timed_idea = { idea = NOX_baseline_survey_contract days = 180 }
+    NOX = { set_country_flag = NOX_baseline_survey_managed set_country_flag = { flag = NOX_baseline_survey_active days = 180 } add_timed_idea = { idea = NOX_baseline_survey_contract days = 180 } }
+   }
+   else_if = { limit = { OR = { has_country_flag = WAR_survey_offer_refused has_country_flag = WAR_survey_local_fallback } NOT = { NOX_warmason_contract_valid = yes } } add_political_power = 15 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+}

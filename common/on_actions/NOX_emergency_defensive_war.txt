@@ -1,0 +1,18 @@
+on_actions = {
+ on_daily_NOX = { effect = {
+  # Observe the actual defensive war during the managed commission or its restored council.
+  # Do not infer the war from old saves that are already at peace.
+  if = { limit = { has_country_flag = NOX_baseline_commission_was_approved NOT = { has_country_flag = NOX_emergency_defensive_threat_resolved } }
+   if = { limit = { OR = { is_subject = yes NOT = { NOX_emergency_managed_payroll_authority = yes } } }
+    clr_country_flag = NOX_emergency_defensive_war_observed
+   }
+   else_if = { limit = { has_defensive_war = yes }
+    set_country_flag = NOX_emergency_defensive_war_observed
+   }
+   else_if = { limit = { has_country_flag = NOX_emergency_defensive_war_observed has_war = no }
+    clr_country_flag = NOX_emergency_defensive_war_observed
+    set_country_flag = NOX_emergency_defensive_threat_resolved
+   }
+  }
+ } }
+}

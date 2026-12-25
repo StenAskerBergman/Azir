@@ -1,0 +1,32 @@
+# Integration contract: the real pre-dispatch commission owns the active flag,
+# and clears it on cancellation or loss of authorization. Never call from a mere
+# NIO request. The caller chooses one recipient and records NIO's actual consent.
+NOX_basilich_close_commission_transactions = {
+ if = { limit = { has_country_flag = NOX_basilich_audit_pending } clr_country_flag = NOX_basilich_audit_pending add_political_power = 35 }
+ clr_country_flag = NOX_basilich_audit_window clr_country_flag = NOX_basilich_audit_pausing
+ clr_country_flag = NOX_basilich_petition_pending clr_country_flag = NOX_basilich_petition_window
+ clr_country_flag = NOX_basilich_transport_pending clr_country_flag = NOX_basilich_transport_window
+ clr_country_flag = NOX_basilich_consent_window clr_country_flag = NOX_basilich_consent_refused
+ clr_country_flag = NOX_basilich_commission_active clr_country_flag = NOX_basilich_levy_site_interrupted
+ if = { limit = { country_exists = NIO } NIO = { clr_country_flag = NIO_basilich_transport_consented } }
+}
+NOX_basilich_open_home_levy = {
+ if = { limit = { NOX_basilich_levy_context = yes NOT = { has_country_flag = NOX_basilich_waiver_window } NOT = { has_country_flag = NOX_basilich_petition_pending } NOT = { has_country_flag = NOX_basilich_audit_pending } NOT = { has_country_flag = NOX_basilich_transport_pending } }
+  clr_country_flag = NOX_basilich_levy_site_interrupted clr_country_flag = NOX_basilich_recipient_nio set_country_flag = NOX_basilich_recipient_home
+  set_country_flag = NOX_basilich_petition_pending set_country_flag = { flag = NOX_basilich_petition_window days = 70 }
+ }
+}
+NOX_basilich_open_nio_levy = {
+ if = { limit = { NOX_basilich_levy_context = yes NIO = { exists = yes is_subject_of = NOX has_country_flag = NIO_basilich_transport_consented } NOT = { has_country_flag = NOX_basilich_waiver_window } NOT = { has_country_flag = NOX_basilich_petition_pending } NOT = { has_country_flag = NOX_basilich_audit_pending } NOT = { has_country_flag = NOX_basilich_transport_pending } }
+  clr_country_flag = NOX_basilich_levy_site_interrupted clr_country_flag = NOX_basilich_recipient_home set_country_flag = NOX_basilich_recipient_nio
+  set_country_flag = NOX_basilich_petition_pending set_country_flag = { flag = NOX_basilich_petition_window days = 70 }
+ }
+}
+# Reserve once before any delayed delivery; the recipient cannot be changed.
+NOX_basilich_authorize_delivery = {
+ if = { limit = { NOX_basilich_levy_context = yes NOX_basilich_levy_destination_valid = yes }
+  set_country_flag = NOX_basilich_levy_issued
+  if = { limit = { has_country_flag = NOX_basilich_recipient_home } add_manpower = 1200 }
+  else_if = { limit = { has_country_flag = NOX_basilich_recipient_nio } set_country_flag = NOX_basilich_transport_pending set_country_flag = { flag = NOX_basilich_transport_window days = 21 } }
+ }
+}

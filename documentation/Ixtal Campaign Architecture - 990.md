@@ -307,3 +307,13 @@ The workbook is shared and untracked; these entries are prepared, not written in
 | Foreign agency | Author requires independent IXT response | Existing city hooks; others need trace | Each partner's accept/refuse/absent/war cases. |
 | Character register | Draft evidence and gates | No new roles in this architecture | Timeline, authors' decisions, consent, existing callers and art. |
 | Release validation | Required | Not completed | Installed build/DLC, native playthrough, save/reload and multiplayer. |
+
+
+## Naval-bomber reward decision and repair — 18 December 2026
+
+The dependency audit finds `NAV_effort` imported as an aviation descendant. It requires `aviation_effort_2` and `flexible_navy`, while IXT does not import the naval branch containing `flexible_navy`. The reward is one naval-bomber technology bonus of 100%, with two years of ahead reduction. The author chose to connect the bonus to Ixtal's aviation progression and preserve the rest of the tree.
+
+The player-facing choices are to connect this reward to Ixtal's aviation progression, include the missing naval branch, or omit the reward from Ixtal's campaign. The selected aviation connection is approved. The unselected alternatives remain unapproved.
+
+
+Implemented the approved choice with `IXT_naval_air_effort`, requiring `aviation_effort_2`. The original shared node is hidden only for IXT. The replacement preserves the former position, icon, cost, capitulation behavior, reward and English wording. Other countries retain the original shared node and its naval prerequisite. The targeted source checker passes and the repaired whole graph has zero structural route failures. Native progression and rendering remain open. See [the repair receipt](<Focus and Event Dependency Repairs.md>).

@@ -1,0 +1,18 @@
+# As in the vanilla Chinese hold missions, state_trigger tests the enemy
+# state across the line. Leave execution and division orders to the engine.
+VOI_population_front = {
+    enable = {
+        VOI_ai_host = yes
+        has_war = yes
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = front_unit_request
+        state_trigger = {
+            has_state_flag = VOI_ai_feeding_front
+            NOT = { has_state_flag = VOI_population_depleted }
+            state_population > 0
+        }
+        value = 50
+    }
+}

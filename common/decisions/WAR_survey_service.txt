@@ -1,0 +1,23 @@
+WAR_survey_category = {
+ WAR_complete_imperial_survey = {
+  icon = generic_construct_infrastructure
+  cost = 0
+  fire_only_once = no
+  visible = { has_country_flag = NOX_baseline_survey_active NOT = { has_country_flag = WAR_imperial_survey_paid } }
+  available = { NOX_warmason_contract_valid = yes NOT = { has_country_flag = WAR_imperial_survey_active } }
+  days_remove = 35
+  complete_effect = { set_country_flag = WAR_imperial_survey_active }
+  cancel_trigger = { OR = { NOT = { NOX_warmason_contract_valid = yes } has_country_flag = WAR_imperial_survey_paid } }
+  cancel_effect = { clr_country_flag = WAR_imperial_survey_active }
+  remove_effect = {
+   if = { limit = { has_country_flag = WAR_imperial_survey_active NOT = { has_country_flag = WAR_imperial_survey_paid } NOX_warmason_contract_valid = yes }
+    clr_country_flag = WAR_imperial_survey_active
+    set_country_flag = WAR_imperial_survey_paid
+    add_political_power = 15
+    add_tech_bonus = { name = WAR_survey_construction bonus = 0.25 uses = 1 category = construction_category }
+    NOX = { clr_country_flag = NOX_warmason_survey_escrow_20 add_tech_bonus = { name = NOX_warmason_survey_construction bonus = 0.25 uses = 1 category = construction_category } }
+   } else = { clr_country_flag = WAR_imperial_survey_active }
+  }
+  ai_will_do = { factor = 1 }
+ }
+}

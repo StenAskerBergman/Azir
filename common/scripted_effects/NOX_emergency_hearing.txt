@@ -1,0 +1,65 @@
+# Scope: NOX. Review is escrowed until entry focus completion.
+NOX_emergency_close_hearing = {
+ if = { limit = { has_country_flag = NOX_emergency_review_paid } add_political_power = 15 clr_country_flag = NOX_emergency_review_paid }
+ clr_country_flag = NOX_emergency_hearing_open
+ clr_country_flag = NOX_emergency_hearing_active
+ clr_country_flag = NOX_emergency_hearing_ready
+ clr_country_flag = NOX_emergency_approval_reserved
+ clr_country_flag = NOX_emergency_approval_window
+ set_country_flag = { flag = NOX_emergency_hearing_cooldown days = 14 }
+}
+# Both new focus completion and legacy already-completed focus use this receipt.
+NOX_emergency_complete_commission = {
+ if = {
+  limit = { NOX_emergency_reservation_valid = yes }
+  set_country_flag = NOX_baseline_commission_was_approved
+  if = { limit = { has_country_flag = NOX_emergency_review_paid } set_country_flag = NOX_emergency_independent_review_active clr_country_flag = NOX_emergency_review_paid }
+  clr_country_flag = NOX_emergency_approval_reserved
+  clr_country_flag = NOX_emergency_approval_window
+  # Vision signed this hearing while Swain was the lawful chair; retain his existing military identity.
+  if = { limit = { has_country_flag = NOX_emergency_vision_yes } set_country_flag = NOX_emergency_swain_consented }
+  if = { limit = { any_character = { is_character = swainn is_army_chief = yes } } set_country_flag = NOX_emergency_swain_chief_receipt deactivate_advisor = swainn }
+  set_country_flag = NOX_emergency_chair_active
+  set_country_flag = { flag = NOX_emergency_chair_deadline days = 180 }
+  add_timed_idea = { idea = NOX_baseline_emergency_council days = 180 }
+  add_country_leader_role = { character = darius promote_leader = yes country_leader = { ideology = noxianTrifarix traits = { } } }
+  if = { limit = { has_country_leader = { character = darius ruling_only = yes } } country_event = { id = nox_baseline.18 days = 1 } }
+  else = {
+   # Failed appointment: do not report a handover or keep the commission bonuses.
+   remove_ideas = NOX_baseline_emergency_council
+   clr_country_flag = NOX_emergency_chair_active
+   clr_country_flag = NOX_emergency_chair_deadline
+   clr_country_flag = NOX_baseline_commission_was_approved
+   if = { limit = { has_country_flag = NOX_emergency_independent_review_active } add_political_power = 15 clr_country_flag = NOX_emergency_independent_review_active }
+   if = { limit = { has_country_leader = { character = swainn ruling_only = yes } has_country_flag = NOX_emergency_swain_chief_receipt has_character = swainn NOT = { any_character = { is_army_chief = yes } } } activate_advisor = swainn clr_country_flag = NOX_emergency_swain_chief_receipt }
+   set_country_flag = { flag = NOX_emergency_hearing_cooldown days = 14 }
+   country_event = { id = nox_emergency.3 days = 1 }
+  }
+ }
+ else = { if = { limit = { has_country_flag = NOX_emergency_approval_reserved } NOX_emergency_close_hearing = yes } }
+}
+NOX_emergency_record_vote = {
+ clr_country_flag = NOX_emergency_might_yes
+ clr_country_flag = NOX_emergency_vision_yes
+ clr_country_flag = NOX_emergency_guile_yes
+ clr_country_flag = NOX_emergency_might_no
+ clr_country_flag = NOX_emergency_vision_no
+ clr_country_flag = NOX_emergency_guile_no
+ if = { limit = { NOX_emergency_darius_serving = yes } set_country_flag = NOX_emergency_might_yes }
+ else = { set_country_flag = NOX_emergency_might_no }
+ if = { limit = { NOX_baseline_emergency_crisis = yes has_country_leader = { character = swainn ruling_only = yes } } set_country_flag = NOX_emergency_vision_yes }
+ else = { set_country_flag = NOX_emergency_vision_no }
+ if = { limit = { has_country_flag = NOX_emergency_review_paid } set_country_flag = NOX_emergency_guile_yes }
+ else = { set_country_flag = NOX_emergency_guile_no }
+ if = {
+  limit = { has_country_flag = NOX_emergency_hearing_ready NOX_emergency_context_valid = yes has_country_flag = NOX_emergency_might_yes OR = { has_country_flag = NOX_emergency_vision_yes has_country_flag = NOX_emergency_guile_yes } }
+  clr_country_flag = NOX_emergency_hearing_open
+  clr_country_flag = NOX_emergency_hearing_ready
+  set_country_flag = NOX_emergency_approval_reserved
+  set_country_flag = { flag = NOX_emergency_approval_window days = 60 }
+  # A legacy save already completed the entry focus without this vote.
+  if = { limit = { has_completed_focus = NOX_baseline_hands_commission } NOX_emergency_complete_commission = yes }
+  else = { country_event = { id = nox_emergency.1 } }
+ }
+ else = { NOX_emergency_close_hearing = yes country_event = { id = nox_baseline.19 days = 1 } }
+}

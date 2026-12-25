@@ -1,0 +1,30 @@
+add_namespace = nox_baseline_pil
+country_event = {
+ id = nox_baseline_pil.1
+ title = nox_baseline_pil.1.t
+ desc = nox_baseline_pil.1.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nox_baseline_pil.1.a
+  trigger = { has_capitulated = no capital_scope = { is_controlled_by = PLT } NOX = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = NOX } has_country_flag = NOX_baseline_pil_pending NOT = { has_country_flag = NOX_baseline_pil_closed } NOT = { has_war_with = PLT } } }
+  ai_chance = { factor = 50 }
+  add_political_power = 25
+  add_tech_bonus = { name = NOX_baseline_pil_partner bonus = 0.25 uses = 1 category = industry }
+  NOX = {
+   clr_country_flag = NOX_baseline_pil_pending
+   set_country_flag = NOX_baseline_pil_closed
+   set_country_flag = NOX_baseline_pil_exchange_success
+   add_tech_bonus = { name = NOX_baseline_pil_electronics bonus = 0.5 uses = 2 category = electronics }
+   add_tech_bonus = { name = NOX_baseline_pil_industry bonus = 0.5 uses = 1 category = industry }
+   country_event = { id = nox_baseline_pil.2 days = 1 }
+  }
+ }
+ option = {
+  name = nox_baseline_pil.1.b
+  ai_chance = { factor = 50 }
+  if = { limit = { NOX = { exists = yes has_country_flag = NOX_baseline_pil_pending } } NOX = { clr_country_flag = NOX_baseline_pil_pending country_event = { id = nox_baseline_pil.3 days = 1 } } }
+ }
+}
+country_event = { id = nox_baseline_pil.2 title = nox_baseline_pil.2.t desc = nox_baseline_pil.2.d is_triggered_only = yes option = { name = nox_baseline_pil.ok } }
+country_event = { id = nox_baseline_pil.3 title = nox_baseline_pil.3.t desc = nox_baseline_pil.3.d is_triggered_only = yes option = { name = nox_baseline_pil.ok } }

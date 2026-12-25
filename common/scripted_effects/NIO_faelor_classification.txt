@@ -1,0 +1,14 @@
+# ION scope after validation, before transferring Fae'lor or annexing NIO.
+NIO_faelor_classify_settlement = {
+ if = {
+  limit = { 68 = { is_owned_and_controlled_by = ION } 70 = { is_owned_and_controlled_by = ION } NIO = { has_country_flag = NIO_reunification_first_transfer } }
+  if = { limit = { NOT = { has_country_flag = ION_faelor_full_settlement_receipt } NOT = { has_country_flag = ION_coast_peaceful_reunification } NOT = { has_country_flag = ION_coast_mixed_reunification } NOT = { has_country_flag = ION_coast_reunification_history_unresolved } }
+   set_country_flag = ION_faelor_full_settlement_receipt
+   if = { limit = { has_country_flag = ION_coast_observed_military_recovery } set_country_flag = ION_coast_mixed_reunification }
+   else_if = { limit = { has_country_flag = ION_coast_military_record_complete } set_country_flag = ION_coast_peaceful_reunification }
+   else = { set_country_flag = ION_coast_reunification_history_unresolved }
+   add_stability = 0.045
+  }
+ }
+ else = { set_country_flag = ION_coast_partial_faelor_settlement }
+}

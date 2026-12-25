@@ -40,7 +40,7 @@ rt_guard_weapons|Elite Weapons|Issued specialist arms improve the attack of unit
 rt_guard_formation|Elite Formation|Specialist formations practice attacking as a coherent unit.|category_special_forces = { breakthrough = 0.05 }|-2|9|rt_guard_weapons|Fiora:R
 rt_guard_tradition|Elite Culture|Experienced guards preserve the corps' habits for new recruits.|experience_loss_factor = -0.05|-2|11|rt_guard_formation|Riven:P
 rt_mounted_scouts|Mounted Scouts|Riders find routes and screen the army when cavalry is fielded.|category_cavalry = { maximum_speed = 0.05 }|2|1||Hecarim:P
-rt_mounted_maneuvers|Mounted Maneuvers|Mounted formations can flank faster than a marching line.|category_cavalry = { breakthrough = 0.05 }|2|3|rt_mounted_scouts|Hecarim:E
+rt_mounted_maneuvers|Mounted Maneuvers|Mounted formations can flank faster than a marching line.|category_cavalry = { breakthrough = 0.05 }|2|3||Hecarim:E
 rt_mounted_pursuit|Mounted Pursuit|Riders pursue a broken enemy while the main body regroups.|category_cavalry = { soft_attack = 0.05 }|2|5|rt_mounted_maneuvers|Hecarim:R
 """
 
@@ -100,7 +100,7 @@ PAGE_FOLDERS = {
     "rt_chemical_": "rt_chemical_research_folder",
     "rt_shimmer_": "rt_chemical_research_folder",
     "rt_robotic_": "rt_robotics_research_folder",
-    "rt_mounted_": "rt_beasts_research_folder",
+    "rt_mounted_": "rt_riders_folder",
     "rt_void_hybrid": "rt_beasts_research_folder",
 }
 EXTERNAL_PATHS = {
@@ -215,8 +215,19 @@ def build() -> None:
             access = next((trigger for prefix, trigger in ACCESS.items() if ident.startswith(prefix)), None)
             page_folder = next((folder for prefix, folder in PAGE_FOLDERS.items() if ident.startswith(prefix)), None)
             page_y = y - (8 if ident.startswith("rt_void_hybrid") else 4 if ident.startswith(("rt_shimmer_", "rt_robotic_")) else 0)
+            page_x = 0 if page_folder else x
+            if ident.startswith("rt_mounted_"):
+                page_x, page_y = {
+                    "rt_mounted_scouts": (0, 8),
+                    "rt_mounted_maneuvers": (6, 11),
+                    "rt_mounted_pursuit": (6, 17),
+                }[ident]
             if access:
                 lines.append(f"        allow_branch = {{ {access} }}")
+            if ident == "rt_mounted_scouts":
+                lines.append("        dependencies = { rt_creature_riding_beasts = 1 }")
+            if ident == "rt_mounted_maneuvers":
+                lines.append("        dependencies = { rt_mounted_scouts = 1 }")
             if ident in OP_ROOTS:
                 lines.append("        XOR = { " + " ".join(item for item in OP_ROOTS if item != ident) + " }")
             for effect in effects.split("; "):
@@ -230,30 +241,33 @@ def build() -> None:
                 "        xp_research_type = army",
                 "        xp_boost_cost = 25",
                 "        xp_research_bonus = 0.5",
-                f"        folder = {{ name = {page_folder or 'rt_land_doctrine_folder'} position = {{ x = {0 if page_folder else x} y = {page_y} }} }}",
+                f"        folder = {{ name = {page_folder or 'rt_land_doctrine_folder'} position = {{ x = {page_x} y = {page_y} }} }}",
                 f"        categories = {{ rt_cat_{panel}_doctrine }}",
                 "        ai_will_do = { factor = 5 }",
                 "    }",
             ]
             tech.append("\n".join(lines))
             loc += [f' {ident}:0 "{name}"', f' {ident}_desc:0 "{desc}"']
-            champion, slot = icon.split(":")
-            if champion not in metadata:
-                path = CACHE / f"champion-{champion}.json"
-                if not path.exists():
-                    path.write_bytes(fetch(f"{CDN}/data/en_US/champion/{champion}.json"))
-                metadata[champion] = json.loads(path.read_text(encoding="utf-8"))["data"][champion]
-            data = metadata[champion]
-            ability = data["passive"] if slot == "P" else data["spells"]["QWER".index(slot)]
-            filename = ability["image"]["full"]
-            kind = "passive" if slot == "P" else "spell"
-            source = CACHE / filename
-            if not source.exists():
-                source.write_bytes(fetch(f"{CDN}/img/{kind}/{filename}"))
-            image = Image.open(io.BytesIO(source.read_bytes())).convert("RGBA").resize((64, 64), Image.Resampling.LANCZOS)
-            png = CACHE / f"{ident}.png"
             dds = ICON_DIR / f"{ident}.dds"
-            image.save(png)
+            if ident == "rt_mounted_scouts":
+                png = ROOT / "documentation/research-design-reference/riders/mounted_scouts.png"
+            else:
+                champion, slot = icon.split(":")
+                if champion not in metadata:
+                    path = CACHE / f"champion-{champion}.json"
+                    if not path.exists():
+                        path.write_bytes(fetch(f"{CDN}/data/en_US/champion/{champion}.json"))
+                    metadata[champion] = json.loads(path.read_text(encoding="utf-8"))["data"][champion]
+                data = metadata[champion]
+                ability = data["passive"] if slot == "P" else data["spells"]["QWER".index(slot)]
+                filename = ability["image"]["full"]
+                kind = "passive" if slot == "P" else "spell"
+                source = CACHE / filename
+                if not source.exists():
+                    source.write_bytes(fetch(f"{CDN}/img/{kind}/{filename}"))
+                image = Image.open(io.BytesIO(source.read_bytes())).convert("RGBA").resize((64, 64), Image.Resampling.LANCZOS)
+                png = CACHE / f"{ident}.png"
+                image.save(png)
             subprocess.run(["magick", str(png), "-define", "dds:compression=dxt5", str(dds)], check=True, capture_output=True)
             gfx.append(f'    SpriteType = {{ name = "GFX_{ident}_medium" texturefile = "gfx/interface/doctrines/icons/{ident}.dds" }}')
     tech.append("}")

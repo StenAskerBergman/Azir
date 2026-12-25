@@ -157,6 +157,7 @@ focus_tree = {
 			}
 			else = { add_stability = 0.03 }
 			army_experience = 10
+			hidden_effect = { country_event = { id = WIN_local.9 days = 1 } }
 			if = {
 				limit = {
 					has_country_flag = WIN_pledge_stores
@@ -260,20 +261,21 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			if = {
-				limit = {
-					country_exists = NOX
-					NOX = { is_neighbor_of = ROOT }
-					NOT = { is_in_faction_with = NOX }
+			army_experience = 20
+			custom_effect_tooltip = WIN_winterspike_plan_tt
+			hidden_effect = {
+				if = {
+					limit = { WIN_winterspike_open_route = yes }
+					WIN_winterspike_ambush = yes
 				}
-				add_equipment_to_stockpile = { type = infantry_equipment amount = 500 }
-				army_experience = 20
-				NOX = {
-					add_opinion_modifier = { target = ROOT modifier = FRE_winter_raid }
-					country_event = win_freljord.95
+				else_if = {
+					limit = { WIN_winterspike_can_ask = yes }
+					set_country_flag = WIN_winterspike_pending
+					country_event = { id = win_winterspike.2 days = 14 }
+					NTA = { country_event = win_winterspike.1 }
 				}
+				else = { country_event = win_winterspike.5 }
 			}
-			else = { custom_effect_tooltip = WIN_no_noxian_target_tt army_experience = 20 }
 		}
 	}
 
@@ -431,7 +433,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			if = {
-				limit = { has_country_flag = WIN_peace_accepted }
+				limit = { FRE_winter_peace_active = yes }
 				add_political_power = 75
 			}
 			else = { add_stability = 0.05 }
@@ -509,6 +511,12 @@ focus_tree = {
 		y = 10
 		cost = 5
 		prerequisite = { focus = WIN_the_winter_council }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = WIN_policy_required_tt
+				OR = { has_country_flag = WIN_policy_raid has_country_flag = WIN_policy_defend }
+			}
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -532,13 +540,8 @@ focus_tree = {
 				add_stability = 0.03
 			}
 			else = { add_war_support = 0.05 }
-			if = {
-				limit = {
-					has_country_flag = WIN_pledge_restraint
-					NOT = { has_country_flag = WIN_promise_kept }
-				}
-				country_event = { id = win_freljord.200 }
-			}
+			custom_effect_tooltip = WIN_review_word_tt
+			hidden_effect = { country_event = { id = WIN_local.9 days = 1 } }
 		}
 	}
 

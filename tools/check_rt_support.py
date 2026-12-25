@@ -6,6 +6,47 @@ from check_rt_infantry_arms import effective, records, field, ROOT, direct_block
 from validate_rt_research_tabs import effective_sprites, texture_path
 
 
+COMPANY_LINKS = {
+    prefix + str(tier): 'tech_' + unit + (str(tier) if tier > 1 else '')
+    for prefix, unit in [('med_company_tech_', 'field_hospital'),
+                         ('logistics_company_tech_', 'logistics_company')]
+    for tier in range(1, 5)
+}
+
+
+def check_company_links(tech, units):
+    """Only matching studies may lock each other, with one owner for each unlock."""
+    legacy = dict(records([ROOT/'common/technologies/support.txt'], 'technologies'))
+    for new, old in COMPANY_LINKS.items():
+        assert field(tech[new], 'start_year') == field(legacy[old], 'start_year')
+        for key, body, peer in [(new, tech[new], old), (old, legacy[old], new)]:
+            blocks = list(direct_blocks(body))
+            guards = [' '.join(b.split()) for a, b in blocks if a == 'allow']
+            assert guards == ['NOT = { is_researching_technology = ' + peer + ' }'], key
+            effect, = [b for a, b in blocks if a == 'on_research_complete']
+            expected = ('if = { limit = { NOT = { has_tech = ' + peer + ' } '
+                        'NOT = { is_researching_technology = ' + peer + ' } } '
+                        'set_technology = { ' + peer + ' = 1 popup = no } }')
+            assert expected in ' '.join(effect.split()), key
+        assert not {'enable_subunits', 'field_hospital', 'logistics_company',
+                    'category_medical_support', 'category_logistics_support'} & dict(direct_blocks(legacy[old])).keys(), old
+
+    for base, wagon, prefix, tier, kits, transports in [
+        ('medical_chem_company', 'field_hospital', 'med_company_tech_', 4, 30, 20),
+        ('owb_logistics_company', 'logistics_company', 'logistics_company_tech_', 3, 20, 10),
+    ]:
+        for unit in (base, wagon, 'motorized_' + base.removeprefix('owb_')):
+            assert field(units[unit], 'same_support_type') == wagon, unit
+        for unit, rank, supply, carts in [(base, 1, 15, 0), (wagon, tier, kits, transports)]:
+            owners = [k for k, body in tech.items() for a, b in direct_blocks(body)
+                      if a == 'enable_subunits' and unit in b.split()]
+            assert owners == [prefix + str(rank)], (unit, owners)
+            need = dict(direct_blocks(units[unit]))['need']
+            assert int(field(need, 'support_equipment')) == supply, unit
+            assert int(field(need, 'motorized_equipment') or 0) == carts, unit
+    print('Linked support PASS: eight reciprocal pairs, four unique unlocks, two exclusive support groups.')
+
+
 def check_company_access(tech, models, rows):
     """Start with no access tiers, region, air tech, magic or optional DLC."""
     companies = {
@@ -20,13 +61,15 @@ def check_company_access(tech, models, rows):
         'maintenance_company_tech_1': 'owb_maintenance_company',
     }
     units = dict(records(effective('common/units'), 'sub_units'))
+    check_company_links(tech, units)
     root = 'support_weaponry'
     routes = {root: [root]}
     pending = [root]
     while pending:
         key = pending.pop()
         blocks = list(direct_blocks(tech[key]))
-        assert not any(a in ('dependencies','allow','allow_branch','potential') for a,b in blocks), key
+        assert not any(a in ('dependencies','allow_branch','potential') or
+                       (a == 'allow' and key not in COMPANY_LINKS) for a,b in blocks), key
         for a,b in blocks:
             if a == 'path':
                 child = field(b,'leads_to_tech')
@@ -152,6 +195,13 @@ def main():
     assert [field(b,'is_archetype') for k,b in equipment if k == 'support_equipment'] == ['yes']
     assert not any(k == 'owb_support_equipment' for k,b in equipment)
     models = dict(equipment)
+    starter = dict(records([ROOT/'common/technologies/support.txt'], 'technologies'))['tech_support']
+    for study in (starter, tech['support_weaponry']):
+        assert dict(direct_blocks(study))['enable_equipments'].split() == ['owb_support_equipment_1']
+    assert field(models['support_equipment_1'], 'is_buildable') == 'no'
+    assert field(models['support_equipment_1'], 'active') == 'no'
+    assert (ROOT/'gfx/interface/technologies/support_equipment_1.dds').read_bytes() == (
+        ROOT/'gfx/interface/techtree/rt_support_support_weaponry.dds').read_bytes()
     for key in ('support_equipment_1','owb_support_equipment_1'):
         assert field(models[key],'archetype') == 'support_equipment'
         assert field(models[key],'picture') == 'support_weaponry'
@@ -164,9 +214,32 @@ def main():
         if field(need,'support_equipment'):
             users.append(key)
     assert {'engineer','logistics_company','maintenance_company'} <= set(users)
+    signal = dict(records([ROOT/'common/units/signal.txt'], 'sub_units'))['signal_company']
+    needs = dict(direct_blocks(signal))
+    assert needs['need'].split() == ['support_equipment', '=', '20']
+    assert needs['essential'].split() == ['support_equipment']
+    study = dict(records([ROOT/'common/technologies/support.txt'], 'technologies'))['tech_signal_company']
+    assert 'dependencies' not in dict(direct_blocks(study))
+    assert field(models['heavy_motorized_equipment_1'], 'picture') == 'heavy_motorized_equipment_vehicle_tech_1'
     sprites = effective_sprites()
     labels = (ROOT/'localisation/english/owb_creature_research_l_english.yml').read_text(encoding='utf-8-sig')
     loc = dict(re.findall(r'(?m)^\s*(\w+):\d*\s+"(.*?)"', labels))
+    for names, size in [
+        (['med_company_tech_1', 'tech_field_hospital'], (60, 60)),
+        (['tech_engineers'], (64, 64)),
+        (['tech_signal_company'], (64, 64)),
+        (['logistics_company_tech_1', 'tech_logistics_company'], (64, 64)),
+        (['heavy_motorized_equipment_vehicle_tech_1', 'heavy_motorized_equipment_1'], (130, 60)),
+    ]:
+        textures = set()
+        for name in names:
+            sprite, = sprites['GFX_' + name + '_medium']
+            path = texture_path(sprite[1])
+            assert path.is_relative_to(ROOT), name
+            textures.add(path.read_bytes())
+            with Image.open(path) as image:
+                assert image.size == size and image.convert('RGBA').getchannel('A').getextrema() == (0, 255), name
+        assert len(textures) == 1, names
     check_city_patterns(tech, models, sprites, loc)
     artwork = set()
     grants = set()

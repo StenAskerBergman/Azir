@@ -1,0 +1,53 @@
+NOX_trifarix_category = {
+ NOX_granth_suspend = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_granth_notice_open NOT = { has_country_flag = NOX_granth_plot_closed } }
+  available = { NOX_granth_notice_choice_valid = yes NOX_granth_council_authority = yes has_country_flag = NOX_granth_migration_reviewed has_country_flag = NOX_rokrund_orders_checked has_country_flag = NOX_granth_serving NOT = { has_country_flag = NOX_granth_unavailable } 171 = { is_owned_and_controlled_by = ROOT } }
+  cost = 20
+  fire_only_once = no
+  complete_effect = { if = { limit = { NOX_granth_notice_choice_valid = yes has_country_flag = NOX_rokrund_orders_checked has_country_flag = NOX_granth_serving NOT = { has_country_flag = NOX_granth_unavailable } } NOX_granth_close_averted = yes } else = { add_political_power = 20 } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_granth_trust_command = {
+  icon = generic_army_support
+  allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_granth_notice_open NOT = { has_country_flag = NOX_granth_plot_closed } }
+  available = { NOX_granth_notice_choice_valid = yes NOX_granth_council_authority = yes has_country_flag = NOX_granth_migration_reviewed 171 = { is_owned_and_controlled_by = ROOT } }
+  fire_only_once = no
+  complete_effect = { if = { limit = { NOX_granth_notice_choice_valid = yes } NOX_granth_begin_reversals = yes } }
+  ai_will_do = { factor = 0 }
+ }
+ NOX_granth_send_swain = {
+  icon = generic_army_support
+  allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_granth_confrontation_open NOT = { has_country_flag = NOX_granth_plot_closed } }
+  available = { NOX_granth_confrontation_choice_valid = yes NOX_granth_council_authority = yes has_country_flag = NOX_granth_migration_reviewed has_country_flag = NOX_granth_serving NOT = { has_country_flag = NOX_granth_unavailable } has_country_leader = { character = swainn ruling_only = yes } has_character = swainn 171 = { is_owned_and_controlled_by = ROOT } NOT = { command_power < 20 } }
+  fire_only_once = no
+  complete_effect = {
+   if = { limit = { NOX_granth_confrontation_choice_valid = yes has_country_flag = NOX_granth_serving NOT = { has_country_flag = NOX_granth_unavailable } has_country_leader = { character = swainn ruling_only = yes } has_character = swainn NOT = { command_power < 20 } }
+   add_command_power = -20
+   set_country_flag = NOX_granth_plot_closed
+   set_country_flag = NOX_granth_dead
+   set_country_flag = NOX_granth_exposed
+   clr_country_flag = NOX_granth_serving
+   clr_country_flag = NOX_granth_confrontation_open
+   clr_country_flag = NOX_granth_reversals
+   remove_ideas = NOX_granth_disorganized_warhosts
+   add_stability = 0.03
+   NOX_rokrund_try_workshop_bonus = yes
+   country_event = { id = nox_granth.6 }
+   }
+  }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_granth_recall_officers = {
+  icon = generic_army_support
+  allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_granth_confrontation_open NOT = { has_country_flag = NOX_granth_plot_closed } }
+  available = { NOX_granth_confrontation_choice_valid = yes NOX_granth_council_authority = yes has_country_flag = NOX_granth_migration_reviewed 171 = { is_owned_and_controlled_by = ROOT } }
+  fire_only_once = no
+  complete_effect = { if = { limit = { NOX_granth_confrontation_choice_valid = yes } NOX_granth_close_disputed = yes country_event = { id = nox_granth.5 } } }
+  ai_will_do = { factor = 0 }
+ }
+}

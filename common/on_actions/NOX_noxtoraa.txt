@@ -1,0 +1,9 @@
+on_actions = {
+ # A change of controller interrupts the active local hearing, including a
+ # loss and reconquest between two decision timer checks. FROM.FROM is state.
+ on_state_control_changed = {
+  effect = {
+   if = { limit = { FROM.FROM = { has_state_flag = NOX_noxtoraa_hearing_target } } FROM.FROM = { set_state_flag = NOX_noxtoraa_hearing_interrupted } }
+  }
+ }
+}

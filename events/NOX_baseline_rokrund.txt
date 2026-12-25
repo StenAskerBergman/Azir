@@ -1,0 +1,229 @@
+# Rokrund: the provincial petition and the inquiry into missing orders are separate cases.
+add_namespace = nox_rokrund
+country_event = {
+ id = nox_rokrund.1
+ title = nox_rokrund.1.t
+ desc = nox_rokrund.1.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nox_rokrund.1.inspect
+  trigger = { 171 = { is_owned_and_controlled_by = ROOT } NOT = { has_political_power < 30 } NOT = { has_country_flag = NOX_rokrund_site_receipt } NOT = { has_country_flag = NOX_rokrund_inspection_pending } NOT = { has_country_flag = NOX_rokrund_petition_deferred } }
+  add_political_power = -30
+  set_country_flag = NOX_rokrund_inspection_pending
+  country_event = { id = nox_rokrund.2 days = 35 }
+  ai_chance = { factor = 60 }
+ }
+ option = {
+  name = nox_rokrund.1.requisition
+  trigger = { 171 = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = NOX_rokrund_site_receipt } NOT = { has_country_flag = NOX_rokrund_inspection_pending } NOT = { has_country_flag = NOX_rokrund_petition_deferred } }
+  add_stability = -0.03
+  set_country_flag = NOX_rokrund_requisition_recorded
+  NOX_rokrund_award_site = yes
+  ai_chance = { factor = 20 }
+ }
+ option = {
+  name = nox_rokrund.1.defer
+  trigger = { 171 = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = NOX_rokrund_site_receipt } NOT = { has_country_flag = NOX_rokrund_inspection_pending } NOT = { has_country_flag = NOX_rokrund_petition_deferred } }
+  set_country_flag = NOX_rokrund_petition_redesign_started
+  set_country_flag = { flag = NOX_rokrund_petition_deferred days = 35 }
+  country_event = { id = nox_rokrund.1 days = 36 }
+  ai_chance = { factor = 20 }
+ }
+ option = {
+  name = nox_rokrund.1.displaced
+  trigger = { NOT = { 171 = { is_owned_and_controlled_by = ROOT } } NOT = { has_country_flag = NOX_rokrund_site_receipt } NOT = { has_country_flag = NOX_rokrund_inspection_pending } NOT = { has_country_flag = NOX_rokrund_petition_deferred } }
+  set_country_flag = NOX_rokrund_province_displaced
+  NOX_rokrund_award_site = yes
+  ai_chance = { factor = 100 }
+ }
+ option = {
+  name = nox_rokrund.1.already
+  trigger = { OR = { has_country_flag = NOX_rokrund_site_receipt has_country_flag = NOX_rokrund_inspection_pending has_country_flag = NOX_rokrund_petition_deferred } }
+ }
+}
+country_event = {
+ id = nox_rokrund.2
+ title = nox_rokrund.2.t
+ desc = nox_rokrund.2.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ trigger = { has_country_flag = NOX_rokrund_inspection_pending }
+ option = {
+  name = nox_rokrund.2.held
+  trigger = { 171 = { is_owned_and_controlled_by = ROOT } has_country_flag = { flag = NOX_rokrund_inspection_pending days > 34 } NOT = { has_country_flag = NOX_rokrund_site_receipt } }
+  clr_country_flag = NOX_rokrund_inspection_pending
+  set_country_flag = NOX_rokrund_province_heard
+  set_country_flag = NOX_rokrund_local_resolved
+  NOX_rokrund_award_site = yes
+  NOX_rokrund_try_workshop_bonus = yes
+ }
+ option = {
+  name = nox_rokrund.2.lost
+  trigger = { NOT = { 171 = { is_owned_and_controlled_by = ROOT } } has_country_flag = { flag = NOX_rokrund_inspection_pending days > 34 } NOT = { has_country_flag = NOX_rokrund_site_receipt } }
+  clr_country_flag = NOX_rokrund_inspection_pending
+  set_country_flag = NOX_rokrund_province_displaced
+  NOX_rokrund_award_site = yes
+ }
+ option = {
+  name = nox_rokrund.2.already
+  trigger = { OR = { NOT = { has_country_flag = NOX_rokrund_inspection_pending } has_country_flag = NOX_rokrund_site_receipt NOT = { has_country_flag = { flag = NOX_rokrund_inspection_pending days > 34 } } } }
+ }
+}
+country_event = {
+ id = nox_rokrund.3
+ title = nox_rokrund.3.t
+ desc = nox_rokrund.3.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nox_rokrund.3.check
+  trigger = { has_country_flag = NOX_rokrund_redesign_started has_country_flag = NOX_granth_migration_reviewed has_capitulated = no capital_scope = { is_controlled_by = ROOT } 171 = { is_owned_and_controlled_by = ROOT } OR = { AND = { has_country_flag = NOX_witness_clerk_discount NOT = { has_political_power < 10 } } AND = { NOT = { has_country_flag = NOX_witness_clerk_discount } NOT = { has_political_power < 25 } } } NOT = { has_country_flag = NOX_orders_check_cooldown } NOT = { has_country_flag = NOX_rokrund_orders_check_pending } NOT = { has_country_flag = NOX_rokrund_orders_checked } NOT = { has_country_flag = NOX_rokrund_orders_trusted } NOT = { has_country_flag = NOX_granth_legacy_receipt } NOT = { has_country_flag = NOX_granth_migration_pending } }
+  if = { limit = { has_country_flag = NOX_witness_clerk_discount } add_political_power = -10 clr_country_flag = NOX_witness_clerk_discount set_country_flag = NOX_orders_check_discounted } else = { add_political_power = -25 }
+  set_country_flag = NOX_rokrund_orders_check_pending
+  set_country_flag = NOX_orders_check_managed
+  country_event = { id = nox_rokrund.4 days = 35 }
+  ai_chance = { factor = 60 }
+ }
+ option = {
+  name = nox_rokrund.3.trust
+  trigger = { has_country_flag = NOX_rokrund_redesign_started has_country_flag = NOX_granth_migration_reviewed has_capitulated = no capital_scope = { is_controlled_by = ROOT } 171 = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = NOX_rokrund_orders_check_pending } NOT = { has_country_flag = NOX_rokrund_orders_checked } NOT = { has_country_flag = NOX_rokrund_orders_trusted } NOT = { has_country_flag = NOX_granth_legacy_receipt } NOT = { has_country_flag = NOX_granth_migration_pending } }
+  set_country_flag = NOX_rokrund_orders_trusted
+  army_experience = 10
+  ai_chance = { factor = 40 }
+ }
+ option = {
+  name = nox_rokrund.3.defer
+  trigger = { has_country_flag = NOX_rokrund_redesign_started has_country_flag = NOX_granth_migration_reviewed NOT = { has_country_flag = NOX_granth_migration_pending } NOT = { has_country_flag = NOX_granth_legacy_receipt } NOT = { has_country_flag = NOX_rokrund_orders_check_pending } NOT = { has_country_flag = NOX_rokrund_orders_checked } NOT = { has_country_flag = NOX_rokrund_orders_trusted } NOT = { has_country_flag = NOX_orders_exile_deferred } has_capitulated = no capital_scope = { is_controlled_by = ROOT } NOT = { 171 = { is_owned_and_controlled_by = ROOT } } }
+  set_country_flag = NOX_orders_exile_deferred
+  ai_chance = { factor = 100 }
+ }
+ option = {
+  name = nox_rokrund.3.already
+  trigger = { OR = { NOT = { has_country_flag = NOX_granth_migration_reviewed } NOT = { has_country_flag = NOX_rokrund_redesign_started } has_capitulated = yes NOT = { capital_scope = { is_controlled_by = ROOT } } AND = { has_country_flag = NOX_orders_exile_deferred NOT = { 171 = { is_owned_and_controlled_by = ROOT } } } has_country_flag = NOX_rokrund_orders_check_pending has_country_flag = NOX_rokrund_orders_checked has_country_flag = NOX_rokrund_orders_trusted has_country_flag = NOX_granth_legacy_receipt has_country_flag = NOX_granth_migration_pending } }
+ }
+}
+country_event = {
+ id = nox_rokrund.4
+ title = nox_rokrund.4.t
+ desc = nox_rokrund.4.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ trigger = { has_country_flag = NOX_rokrund_orders_check_pending OR = { NOT = { has_country_flag = NOX_orders_check_managed } AND = { has_capitulated = no capital_scope = { is_controlled_by = ROOT } 171 = { is_owned_and_controlled_by = ROOT } } } }
+ immediate = { clr_country_flag = NOX_rokrund_orders_check_pending clr_country_flag = NOX_orders_check_managed clr_country_flag = NOX_orders_check_discounted set_country_flag = NOX_rokrund_orders_checked }
+ option = { name = nox_rokrund.4.a add_stability = 0.03 }
+}
+
+# Later review considers evidence; it does not assert a confession or a particular person's fate.
+country_event = {
+ id = nox_rokrund.5
+ title = nox_rokrund.5.t
+ desc = nox_rokrund.5.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nox_rokrund.5.publish
+  trigger = { has_country_flag = NOX_rokrund_orders_checked }
+  set_country_flag = NOX_rokrund_case_reviewed
+  set_country_flag = NOX_rokrund_discrepancies_published
+  add_stability = 0.02
+  NOX_rokrund_try_workshop_bonus = yes
+  ai_chance = { factor = 60 }
+ }
+ option = {
+  name = nox_rokrund.5.inconclusive
+  set_country_flag = NOX_rokrund_case_reviewed
+  add_political_power = 15
+  NOX_rokrund_try_workshop_bonus = yes
+  ai_chance = { factor = 40 }
+ }
+}
+country_event = {
+ id = nox_rokrund.6
+ title = nox_rokrund.6.t
+ desc = nox_rokrund.6.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ trigger = { has_country_flag = NOX_rokrund_restitution_pending }
+ option = {
+  name = nox_rokrund.6.held
+  trigger = { NOT = { has_country_flag = NOX_rokrund_local_resolved } 171 = { is_owned_and_controlled_by = ROOT } }
+  clr_country_flag = NOX_rokrund_restitution_pending
+  set_country_flag = NOX_rokrund_local_resolved
+  set_country_flag = NOX_rokrund_restitution_completed
+  add_stability = 0.02
+  NOX_rokrund_try_workshop_bonus = yes
+ }
+ option = {
+  name = nox_rokrund.6.lost
+  trigger = { NOT = { has_country_flag = NOX_rokrund_local_resolved } NOT = { 171 = { is_owned_and_controlled_by = ROOT } } }
+  clr_country_flag = NOX_rokrund_restitution_pending
+  set_country_flag = NOX_rokrund_province_displaced
+  add_political_power = 20
+ }
+ option = {
+  name = nox_rokrund.6.already
+  trigger = { has_country_flag = NOX_rokrund_local_resolved }
+  clr_country_flag = NOX_rokrund_restitution_pending
+ }
+
+}
+
+# A recovered province has its own hearing; loss during the hearing leaves the local case open.
+country_event = {
+ id = nox_rokrund.7
+ title = nox_rokrund.7.t
+ desc = nox_rokrund.7.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ trigger = { has_country_flag = NOX_rokrund_recapture_hearing_pending }
+ option = {
+  name = nox_rokrund.7.held
+  trigger = { 171 = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = NOX_rokrund_local_resolved } }
+  clr_country_flag = NOX_rokrund_recapture_hearing_pending
+  set_country_flag = NOX_rokrund_local_resolved
+  set_country_flag = NOX_rokrund_recapture_hearing_complete
+  add_stability = 0.02
+  NOX_rokrund_try_workshop_bonus = yes
+ }
+ option = {
+  name = nox_rokrund.7.lost
+  trigger = { NOT = { 171 = { is_owned_and_controlled_by = ROOT } } NOT = { has_country_flag = NOX_rokrund_local_resolved } }
+  clr_country_flag = NOX_rokrund_recapture_hearing_pending
+  add_political_power = 15
+ }
+ option = {
+  name = nox_rokrund.7.already
+  trigger = { has_country_flag = NOX_rokrund_local_resolved }
+  clr_country_flag = NOX_rokrund_recapture_hearing_pending
+ }
+}
+
+# A legacy completion is not evidence that a hearing or requisition occurred.
+country_event = {
+ id = nox_rokrund.8
+ title = nox_rokrund.8.t
+ desc = nox_rokrund.8.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ trigger = { has_country_flag = NOX_rokrund_recapture_hearing_pending }
+ option = {
+  name = nox_rokrund.8.held
+  trigger = { 171 = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = NOX_rokrund_local_resolved } }
+  clr_country_flag = NOX_rokrund_recapture_hearing_pending
+  set_country_flag = NOX_rokrund_local_resolved
+  set_country_flag = NOX_rokrund_legacy_hearing_complete
+ }
+ option = {
+  name = nox_rokrund.8.lost
+  trigger = { NOT = { 171 = { is_owned_and_controlled_by = ROOT } } NOT = { has_country_flag = NOX_rokrund_local_resolved } }
+  clr_country_flag = NOX_rokrund_recapture_hearing_pending
+  set_country_flag = NOX_rokrund_province_displaced
+  add_political_power = 15
+ }
+ option = {
+  name = nox_rokrund.8.already
+  trigger = { has_country_flag = NOX_rokrund_local_resolved }
+  clr_country_flag = NOX_rokrund_recapture_hearing_pending
+ }
+}

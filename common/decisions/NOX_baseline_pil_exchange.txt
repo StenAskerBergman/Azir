@@ -1,0 +1,29 @@
+NOX_trifarix_category = {
+ NOX_baseline_offer_piltover = {
+  icon = generic_scientific_exchange
+  allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_baseline_pil_open NOT = { has_country_flag = NOX_baseline_pil_closed } }
+  available = { has_capitulated = no capital_scope = { is_controlled_by = NOX } PLT = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = PLT } } NOT = { has_war_with = PLT } NOT = { has_country_flag = NOX_baseline_pil_offered } }
+  cost = 40
+  fire_only_once = yes
+  complete_effect = {
+   set_country_flag = NOX_baseline_pil_offered
+   set_country_flag = { flag = NOX_baseline_pil_pending days = 30 }
+   PLT = { country_event = { id = nox_baseline_pil.1 days = 1 } }
+  }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_pil_domestic_work = {
+  icon = generic_scientific_exchange
+  allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_baseline_pil_open NOT = { has_country_flag = NOX_baseline_pil_closed } }
+  available = { NOT = { has_country_flag = NOX_baseline_pil_pending } }
+  cost = 0
+  fire_only_once = yes
+  complete_effect = {
+   set_country_flag = NOX_baseline_pil_closed
+   add_tech_bonus = { name = NOX_baseline_pil_domestic_work bonus = 0.5 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 1 }
+ }
+}

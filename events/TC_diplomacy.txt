@@ -1,0 +1,95 @@
+add_namespace = tcdip
+
+country_event = {
+    id = tcdip.1
+    title = tcdip.1.t
+    desc = tcdip.1.d
+    is_triggered_only = yes
+    option = {
+        name = tcdip.1.a
+        ai_chance = { factor = 10 modifier = { factor = 0 TC_seek_common = no } }
+        set_country_flag = TC_declared
+        clr_country_flag = TC_common clr_country_flag = TC_primary set_country_flag = TC_common TC_refresh_pair = yes
+    }
+    option = {
+        name = tcdip.1.b
+        ai_chance = { factor = 10 modifier = { factor = 0 OR = { TC_seek_common = yes TC_seek_primacy = yes } } }
+        set_country_flag = TC_declared
+        clr_country_flag = TC_common clr_country_flag = TC_primary TC_refresh_pair = yes
+    }
+    option = {
+        name = tcdip.1.c
+        ai_chance = { factor = 10 modifier = { factor = 0 TC_seek_primacy = no } }
+        set_country_flag = TC_declared
+        clr_country_flag = TC_common clr_country_flag = TC_primary set_country_flag = TC_primary TC_refresh_pair = yes
+    }
+}
+
+country_event = {
+    id = tcdip.2
+    title = tcdip.2.t
+    desc = tcdip.2.d
+    is_triggered_only = yes
+    option = {
+        name = tcdip.2.a
+        ai_chance = { factor = 8 }
+        if = { limit = { TC_convention = yes NOT = { has_country_flag = TC_federal } } clr_country_flag = TC_federal clr_country_flag = TC_central clr_country_flag = TC_scientific clr_country_flag = TC_restored set_country_flag = TC_federal PLT = { clr_country_flag = TC_ratified clr_country_flag = TC_sign_constitution } ZAU = { clr_country_flag = TC_ratified clr_country_flag = TC_sign_constitution } }
+    }
+    option = {
+        name = tcdip.2.b
+        ai_chance = { factor = 1 modifier = { factor = 60 OR = { PLT = { has_country_flag = TC_central } ZAU = { has_country_flag = TC_central } } } }
+        if = { limit = { TC_convention = yes NOT = { has_country_flag = TC_central } } clr_country_flag = TC_federal clr_country_flag = TC_central clr_country_flag = TC_scientific clr_country_flag = TC_restored set_country_flag = TC_central PLT = { clr_country_flag = TC_ratified clr_country_flag = TC_sign_constitution } ZAU = { clr_country_flag = TC_ratified clr_country_flag = TC_sign_constitution } }
+    }
+    option = {
+        name = tcdip.2.c
+        ai_chance = { factor = 1 modifier = { factor = 60 OR = { PLT = { has_country_flag = TC_scientific } ZAU = { has_country_flag = TC_scientific } } } }
+        if = { limit = { TC_convention = yes NOT = { has_country_flag = TC_scientific } } clr_country_flag = TC_federal clr_country_flag = TC_central clr_country_flag = TC_scientific clr_country_flag = TC_restored set_country_flag = TC_scientific PLT = { clr_country_flag = TC_ratified clr_country_flag = TC_sign_constitution } ZAU = { clr_country_flag = TC_ratified clr_country_flag = TC_sign_constitution } }
+    }
+    option = {
+        name = tcdip.2.restore
+        trigger = { ZAU = { has_country_flag = TC_Z_archives } }
+        ai_chance = { factor = 1 modifier = { factor = 60 OR = { PLT = { has_country_flag = TC_restored } ZAU = { has_country_flag = TC_restored } } } }
+        if = { limit = { TC_convention = yes NOT = { has_country_flag = TC_restored } } clr_country_flag = TC_federal clr_country_flag = TC_central clr_country_flag = TC_scientific clr_country_flag = TC_restored set_country_flag = TC_restored PLT = { clr_country_flag = TC_ratified clr_country_flag = TC_sign_constitution } ZAU = { clr_country_flag = TC_ratified clr_country_flag = TC_sign_constitution } }
+    }
+}
+
+country_event = {
+    id = tcdip.3
+    title = tcdip.3.t
+    desc = tcdip.3.d
+    is_triggered_only = yes
+    option = {
+        name = tcdip.3.a
+        ai_chance = { factor = 1 }
+        add_political_power = -40 add_stability = 0.03 set_country_flag = TC_claims_closed
+    }
+    option = {
+        name = tcdip.3.b
+        ai_chance = { factor = 1 }
+        add_political_power = -15 set_country_flag = TC_claims_closed set_country_flag = { flag = TC_inquiry days = 60 }
+    }
+}
+
+country_event = {
+    id = tcdip.4
+    title = tcdip.4.t
+    desc = tcdip.4.d
+    is_triggered_only = yes
+    option = {
+        name = tcdip.4.a
+        ai_chance = { factor = 1 }
+        set_country_flag = TC_recovery_notice
+    }
+}
+
+country_event = {
+    id = tcdip.5
+    title = tcdip.5.t
+    desc = tcdip.5.d
+    is_triggered_only = yes
+    option = {
+        name = tcdip.5.a
+        ai_chance = { factor = 1 }
+        # The route warning is informational. A response must not reopen an old dispute.
+    }
+}

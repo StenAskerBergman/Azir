@@ -18,12 +18,15 @@ focus_tree = {
 		icon = GFX_goal_generic_production
 		x = 5
 		y = 0
-		cost = 10
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_tech_bonus = { name = NOX_ignite_the_war_machine bonus = 0.5 uses = 2 category = industry }
-			190 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
-		}
+ hidden_effect = { 190 = { set_state_flag = NOX_industry_focus_reserved_site } }
+			add_tech_bonus = { name = NOX_ignite_the_war_machine bonus = 0.5 uses = 2 category = production_and_construction_category }
+			if = { limit = { 190 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes include_constructions = yes } } } 190 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } else = { NOX_industry_fallback_arms = yes }
+		
+ NOX_industry_clear_site_reservations = yes
+}
 		ai_will_do = { factor = 10 }
 	}
 
@@ -32,13 +35,10 @@ focus_tree = {
 		icon = GFX_focus_CZE_trinec_ironwork
 		x = 2
 		y = 1
-		cost = 10
+		cost = 5
 		prerequisite = { focus = NOX_ignite_the_war_machine }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			188 = { if = { limit = { is_owned_by = ROOT } add_resource = { type = steel amount = 8 } } }
-			181 = { if = { limit = { is_owned_by = ROOT } add_resource = { type = steel amount = 4 } } }
-		}
+		completion_reward = { if = { limit = { 188 = { is_owned_and_controlled_by = ROOT } } 188 = { add_resource = { type = steel amount = 8 } } } else = { add_political_power = 10 } if = { limit = { 181 = { is_owned_and_controlled_by = ROOT } } 181 = { add_resource = { type = steel amount = 4 } } } else = { add_political_power = 10 } }
 		ai_will_do = { factor = 10 }
 	}
 
@@ -47,12 +47,10 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_mil_factory
 		x = 5
 		y = 1
-		cost = 10
+		cost = 5
 		prerequisite = { focus = NOX_ignite_the_war_machine }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			171 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
-		}
+		completion_reward = { set_country_flag = NOX_rokrund_petition_redesign_started country_event = { id = nox_rokrund.1 } }
 		ai_will_do = { factor = 10 }
 	}
 
@@ -61,13 +59,17 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_infrastructure
 		x = 8
 		y = 1
-		cost = 10
+		cost = 5
 		prerequisite = { focus = NOX_ignite_the_war_machine }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-		}
+ hidden_effect = { 202 = { set_state_flag = NOX_industry_focus_reserved_site } 204 = { set_state_flag = NOX_industry_focus_reserved_site } }
+			set_country_flag = NOX_baseline_survey_open
+			if = { limit = { 202 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 include_constructions = yes } } } 202 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } else = { NOX_industry_fallback_road = yes }
+			if = { limit = { 204 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 include_constructions = yes } } } 204 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } else = { NOX_industry_fallback_road = yes }
+		
+ NOX_industry_clear_site_reservations = yes
+}
 		ai_will_do = { factor = 10 }
 	}
 
@@ -76,13 +78,16 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_military
 		x = 2
 		y = 2
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_the_ironspike_tithes }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-		}
+ hidden_effect = { 190 = { set_state_flag = NOX_industry_focus_reserved_site } 188 = { set_state_flag = NOX_industry_focus_reserved_site } }
+			if = { limit = { 190 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes include_constructions = yes } } } 190 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } else = { NOX_industry_fallback_arms = yes }
+			if = { limit = { 188 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes include_constructions = yes } } } 188 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } else = { NOX_industry_fallback_arms = yes }
+		
+ NOX_industry_clear_site_reservations = yes
+}
 		ai_will_do = { factor = 10 }
 	}
 
@@ -91,14 +96,10 @@ focus_tree = {
 		icon = GFX_goal_generic_army_artillery
 		x = 5
 		y = 2
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_rokrund_saltpetre }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_stability = 0.03
-			add_tech_bonus = { name = NOX_break_the_black_powder_plot bonus = 0.5 uses = 1 category = artillery }
-			add_tech_bonus = { name = NOX_break_the_black_powder_plot_inf bonus = 0.5 uses = 1 category = infantry_weapons }
-		}
+		completion_reward = { set_country_flag = NOX_rokrund_redesign_started country_event = { id = nox_rokrund.3 } }
 		ai_will_do = { factor = 10 }
 	}
 
@@ -107,15 +108,13 @@ focus_tree = {
 		icon = GFX_focus_ROM_the_iron_road
 		x = 8
 		y = 2
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_warmason_surveys }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-			add_ideas = NOX_roads_of_conquest_idea
-		}
+ hidden_effect = { 191 = { set_state_flag = NOX_industry_focus_reserved_site } 197 = { set_state_flag = NOX_industry_focus_reserved_site } 199 = { set_state_flag = NOX_industry_focus_reserved_site } } if = { limit = { 191 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 include_constructions = yes } } } 191 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } else = { NOX_industry_fallback_road = yes } if = { limit = { 197 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 include_constructions = yes } } } 197 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } else = { NOX_industry_fallback_road = yes } if = { limit = { 199 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 include_constructions = yes } } } 199 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } else = { NOX_industry_fallback_road = yes } add_ideas = NOX_roads_of_conquest_idea 
+ NOX_industry_clear_site_reservations = yes
+}
 		ai_will_do = { factor = 10 }
 	}
 
@@ -124,12 +123,10 @@ focus_tree = {
 		icon = GFX_focus_SIA_chemical_imports
 		x = 2
 		y = 3
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_the_bastion_foundries }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_ideas = NOX_zaunite_chemtech
-		}
+		completion_reward = { set_country_flag = NOX_baseline_exchange_open }
 		ai_will_do = { factor = 10 }
 	}
 
@@ -138,12 +135,22 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 5
 		y = 3
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_break_the_black_powder_plot }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			set_country_flag = NOX_baseline_assessments_open
+			if = {
+				limit = { NOX_provincial_register_settled = yes }
+				hidden_effect = { 162 = { set_state_flag = NOX_industry_focus_reserved_site } 167 = { set_state_flag = NOX_industry_focus_reserved_site } }
+				if = { limit = { 162 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes include_constructions = yes } } } 162 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { NOX_industry_fallback_civilian = yes }
+				if = { limit = { 167 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes include_constructions = yes } } } 167 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { NOX_industry_fallback_civilian = yes }
+			}
+			else = {
+				hidden_effect = { 190 = { set_state_flag = NOX_industry_focus_reserved_site } }
+				if = { limit = { 190 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes include_constructions = yes } } } 190 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { NOX_industry_fallback_civilian = yes }
+			}
+			NOX_industry_clear_site_reservations = yes
 		}
 		ai_will_do = { factor = 10 }
 	}
@@ -153,13 +160,13 @@ focus_tree = {
 		icon = GFX_goal_generic_trade
 		x = 8
 		y = 3
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_roads_of_conquest }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			add_ideas = NOX_routes_around_piltover_idea
-			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-		}
+ hidden_effect = { 197 = { set_state_flag = NOX_industry_focus_reserved_site } } if = { limit = { 197 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes include_constructions = yes } } } 197 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { NOX_industry_fallback_civilian = yes } add_ideas = NOX_routes_around_piltover_idea 
+ NOX_industry_clear_site_reservations = yes
+}
 		ai_will_do = { factor = 10 }
 	}
 
@@ -168,14 +175,13 @@ focus_tree = {
 		icon = GFX_goal_generic_production2
 		x = 5
 		y = 4
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_tithes_of_the_provinces }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			190 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
-			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-		}
+ hidden_effect = { 190 = { set_state_flag = NOX_industry_focus_reserved_site } 191 = { set_state_flag = NOX_industry_focus_reserved_site } 198 = { set_state_flag = NOX_industry_focus_reserved_site } } if = { limit = { 190 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes include_constructions = yes } } } 190 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { NOX_industry_fallback_civilian = yes } if = { limit = { 191 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes include_constructions = yes } } } 191 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { NOX_industry_fallback_civilian = yes } if = { limit = { 198 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes include_constructions = yes } } } 198 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } else = { NOX_industry_fallback_arms = yes } 
+ NOX_industry_clear_site_reservations = yes
+}
 		ai_will_do = { factor = 10 }
 	}
 
@@ -204,10 +210,9 @@ focus_tree = {
 		prerequisite = { focus = NOX_routes_around_piltover }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-		}
+ hidden_effect = { 188 = { set_state_flag = NOX_industry_focus_reserved_site } 198 = { set_state_flag = NOX_industry_focus_reserved_site } if = { limit = { has_country_flag = NOX_del_ore_pact NOX_del_terms_participants_valid = yes } 199 = { set_state_flag = NOX_industry_focus_reserved_site } } } if = { limit = { 188 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes include_constructions = yes } } } 188 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } else = { NOX_industry_fallback_arms = yes } if = { limit = { 198 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes include_constructions = yes } } } 198 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } else = { NOX_industry_fallback_arms = yes } if = { limit = { has_country_flag = NOX_del_ore_pact NOX_del_terms_participants_valid = yes } if = { limit = { 199 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes include_constructions = yes } } } 199 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } else = { NOX_industry_fallback_arms = yes } } 
+ NOX_industry_clear_site_reservations = yes
+}
 		ai_will_do = { factor = 10 }
 	}
 
@@ -216,7 +221,7 @@ focus_tree = {
 		icon = GFX_goal_generic_axis_build_infantry
 		x = 15
 		y = 0
-		cost = 10
+		cost = 5
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			army_experience = 10
@@ -230,7 +235,7 @@ focus_tree = {
 		icon = GFX_goal_generic_army_doctrines
 		x = 12
 		y = 1
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_expand_the_warbands }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 		completion_reward = {
@@ -245,12 +250,13 @@ focus_tree = {
 		icon = GFX_goal_generic_construction2
 		x = 15
 		y = 1
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_expand_the_warbands }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_ideas = NOX_warmason_corps
-			add_tech_bonus = { name = NOX_the_warmason_corps bonus = 0.5 uses = 1 category = engineers_tech }
+			add_tech_bonus = { name = NOX_the_warmason_corps bonus = 0.5 uses = 1 category = construction_category }
+			add_equipment_to_stockpile = { type = owb_support_equipment_1 amount = 100 producer = NOX }
 		}
 		ai_will_do = { factor = 10 }
 	}
@@ -260,11 +266,12 @@ focus_tree = {
 		icon = GFX_focus_IRQ_approach_tribes_for_support
 		x = 18
 		y = 1
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_expand_the_warbands }
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		completion_reward = {
 			add_ideas = NOX_warband_chieftains
+			army_experience = 15
 		}
 		ai_will_do = { factor = 10 }
 	}
@@ -274,7 +281,7 @@ focus_tree = {
 		icon = GFX_goal_generic_position_armies
 		x = 12
 		y = 2
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_legion_warhost_warband }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 		completion_reward = {
@@ -290,12 +297,12 @@ focus_tree = {
 		icon = GFX_goal_generic_army_artillery2
 		x = 15
 		y = 2
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_the_warmason_corps }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_tech_bonus = { name = NOX_siege_engines_of_noxus bonus = 0.5 uses = 2 category = artillery }
-			add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = ROOT }
+			add_tech_bonus = { name = NOX_siege_engines_of_noxus bonus = 0.5 uses = 2 category = support_demolitions_tech_category }
+			add_equipment_to_stockpile = { type = demolitions_equipment_1 amount = 200 producer = ROOT }
 		}
 		ai_will_do = { factor = 10 }
 	}
@@ -305,13 +312,10 @@ focus_tree = {
 		icon = GFX_goal_generic_small_arms
 		x = 18
 		y = 2
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_chieftains_of_the_warbands }
 		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_tech_bonus = { name = NOX_arm_the_legions bonus = 0.5 uses = 2 category = infantry_weapons }
-			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ROOT }
-		}
+		completion_reward = { add_tech_bonus = { name = NOX_arm_the_legions bonus = 0.5 uses = 2 category = infantry_weapons_tech_category } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROOT } }
 		ai_will_do = { factor = 10 }
 	}
 
@@ -320,7 +324,7 @@ focus_tree = {
 		icon = GFX_goal_generic_secret_weapon
 		x = 12
 		y = 3
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_the_trifarian_doctrine }
 		prerequisite = { focus = NOX_siege_engines_of_noxus }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -335,14 +339,10 @@ focus_tree = {
 		icon = GFX_goal_generic_special_forces
 		x = 15
 		y = 3
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_siege_engines_of_noxus }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_tech_bonus = { name = NOX_xamari_redblades bonus = 0.5 uses = 2 category = cat_special_forces_generic }
-			army_experience = 10
-			custom_effect_tooltip = NOX_ms_might_5_tt
-		}
+		completion_reward = { add_tech_bonus = { name = NOX_xamari_redblades bonus = 0.5 uses = 2 category = spec_force_equipment_tech_category } army_experience = 10 custom_effect_tooltip = NOX_ms_might_5_tt }
 		ai_will_do = { factor = 10 }
 	}
 
@@ -351,12 +351,16 @@ focus_tree = {
 		icon = GFX_focus_CZE_czechoslovak_legion_export
 		x = 18
 		y = 3
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_arm_the_legions }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MILITARY_CHARACTER }
 		completion_reward = {
 			army_experience = 15
-			if = { limit = { has_character = kled } kled = { add_skill_level = 1 } }
+			if = {
+				limit = { any_army_leader = { is_character = kled skill < 9 } }
+				kled = { add_skill_level = 1 }
+			}
+			else = { army_experience = 5 }
 		}
 		ai_will_do = { factor = 10 }
 	}
@@ -366,13 +370,10 @@ focus_tree = {
 		icon = GFX_goal_generic_build_airforce
 		x = 21
 		y = 1
-		cost = 10
+		cost = 5
 		prerequisite = { focus = NOX_expand_the_warbands }
 		search_filters = { FOCUS_FILTER_AIR_XP }
-		completion_reward = {
-			199 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_building_construction = { type = air_base level = 2 instant_build = yes } } }
-			air_experience = 15
-		}
+		completion_reward = { if = { limit = { 199 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = air_base size > 0 include_constructions = yes } } } 199 = { add_building_construction = { type = air_base level = 1 instant_build = yes } } } else = { air_experience = 10 } }
 		ai_will_do = { factor = 10 }
 	}
 
@@ -381,13 +382,10 @@ focus_tree = {
 		icon = GFX_goal_generic_air_fighter
 		x = 21
 		y = 2
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_drakkengate_aeries }
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_tech_bonus = { name = NOX_draconic_trainers bonus = 0.5 uses = 2 category = light_fighter }
-			air_experience = 15
-		}
+		completion_reward = { add_tech_bonus = { name = NOX_draconic_trainers bonus = 0.5 uses = 2 category = fighter_tech_category } air_experience = 15 }
 		ai_will_do = { factor = 10 }
 	}
 
@@ -396,13 +394,10 @@ focus_tree = {
 		icon = GFX_goal_generic_CAS
 		x = 21
 		y = 3
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_draconic_trainers }
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_tech_bonus = { name = NOX_wings_over_valoran bonus = 0.5 uses = 2 category = cas_bomber }
-			add_doctrine_cost_reduction = { name = NOX_wings_over_valoran cost_reduction = 0.5 uses = 1 category = air_doctrine }
-		}
+		completion_reward = { add_tech_bonus = { name = NOX_wings_over_valoran bonus = 0.5 uses = 2 category = cas_bomber_tech_category } air_experience = 15 }
 		ai_will_do = { factor = 10 }
 	}
 
@@ -447,6 +442,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			add_stability = 0.05
+			set_country_flag = { flag = NOX_first_witness_window days = 14 }
+			custom_effect_tooltip = NOX_first_witness_window_tt
 			custom_effect_tooltip = NOX_ms_vision_10_tt
 		}
 		ai_will_do = { factor = 20 }
@@ -457,7 +454,7 @@ focus_tree = {
 		icon = GFX_goal_generic_army_doctrines
 		x = 26
 		y = 2
-		cost = 10
+		cost = 5
 		prerequisite = { focus = NOX_convene_the_trifarix }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
@@ -472,7 +469,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 31
 		y = 2
-		cost = 10
+		cost = 5
 		prerequisite = { focus = NOX_convene_the_trifarix }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -487,12 +484,23 @@ focus_tree = {
 		icon = GFX_goal_generic_intelligence_exchange
 		x = 36
 		y = 2
-		cost = 10
+		cost = 5
 		prerequisite = { focus = NOX_convene_the_trifarix }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			if = { limit = { has_intelligence_agency = no } create_intelligence_agency = yes custom_effect_tooltip = NOX_ms_agency_tt }
-			else = { NOX_trifarix_gain_guile_10 = yes }
+			if = {
+				limit = { NOT = { has_country_flag = NOX_guile_focus_receipt } }
+				set_country_flag = NOX_guile_focus_receipt
+				if = {
+					limit = { has_dlc = "La Resistance" has_intelligence_agency = no }
+					create_intelligence_agency = yes
+					if = { limit = { has_country_flag = NOX_trifarix_ms_intelligence_agency } NOX_trifarix_gain_guile_10 = yes }
+					else = { custom_effect_tooltip = NOX_ms_agency_tt }
+				}
+				else_if = { limit = { has_dlc = "La Resistance" } NOX_trifarix_gain_guile_10 = yes }
+				else = { NOX_trifarix_gain_guile_10 = yes set_country_flag = NOX_trifarix_ms_intelligence_agency }
+				if = { limit = { NOX_trifarix_mechanic_active = no } set_country_flag = NOX_trifarix_ms_intelligence_agency }
+			}
 		}
 		ai_will_do = { factor = 10 }
 	}
@@ -522,7 +530,6 @@ focus_tree = {
 		prerequisite = { focus = NOX_focus_on_might }
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER }
 		completion_reward = {
-			add_ideas = NOX_reckoner_arenas
 			NOX_trifarix_gain_might_5 = yes
 		}
 		ai_will_do = { factor = 10 }
@@ -578,11 +585,12 @@ focus_tree = {
 		icon = GFX_focus_ITA_cavalry_charge
 		x = 28
 		y = 5
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_drakehound_packs }
 		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
-			if = { limit = { has_character = kled } kled = { add_skill_level = 1 } }
+			if = { limit = { any_army_leader = { is_character = kled skill < 9 } } kled = { add_skill_level = 1 } }
+			else = { army_experience = 5 }
 			army_experience = 10
 			NOX_trifarix_gain_might_5 = yes
 		}
@@ -599,8 +607,7 @@ focus_tree = {
 		prerequisite = { focus = NOX_property_of_kled }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
-			add_timed_idea = { idea = NOX_undead_juggernaut days = 365 }
-			add_stability = -0.03
+			country_event = { id = nox_sion_vault.1 }
 			NOX_trifarix_gain_might_5 = yes
 		}
 		ai_will_do = { factor = 10 }
@@ -645,7 +652,8 @@ focus_tree = {
 		prerequisite = { focus = NOX_focus_on_vision }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = NOX_ravens_watch
+			if = { limit = { has_dlc = "La Resistance" } add_ideas = NOX_ravens_watch }
+			else = { add_tech_bonus = { name = NOX_ravens_watch_signals bonus = 0.25 uses = 1 technology = communication_engineering technology = communication_engineering_1 technology = communication_engineering_2 technology = communication_engineering_3 technology = communication_engineering_4 technology = communication_engineering_5 } }
 			NOX_trifarix_gain_vision_5 = yes
 		}
 		ai_will_do = { factor = 10 }
@@ -676,6 +684,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		completion_reward = {
 			add_ideas = NOX_citizenship_through_service_idea
+			set_country_flag = NOX_citizenship_hearing_pending
 			NOX_trifarix_gain_vision_5 = yes
 		}
 		ai_will_do = { factor = 10 }
@@ -701,11 +710,17 @@ focus_tree = {
 		icon = GFX_goal_generic_fortify_city
 		x = 29
 		y = 5
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_stewards_of_the_provinces }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
-			every_owned_state = { limit = { NOT = { is_core_of = ROOT } is_fully_controlled_by = ROOT } add_compliance = 10 }
+			# Only this new completion opens the hearing; completed old saves keep their original result.
+			set_country_flag = NOX_noxtoraa_hearing_open
+			if = {
+				limit = { OR = { NOT = { any_owned_state = { NOX_noxtoraa_state_eligible = yes } } AND = { has_completed_focus = NOX_the_noxtoraa_over_shurima NOT = { has_country_flag = NOX_noxtoraa_frontier_revised } } } }
+				add_political_power = 20
+				set_country_flag = NOX_noxtoraa_focus_resolved
+			}
 			NOX_trifarix_gain_vision_5 = yes
 		}
 		ai_will_do = { factor = 10 }
@@ -718,6 +733,7 @@ focus_tree = {
 		y = 5
 		cost = 10
 		prerequisite = { focus = NOX_citizenship_through_service }
+		available = { NOT = { has_country_flag = NOX_citizenship_hearing_pending } }
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
 			add_stability = 0.05
@@ -746,7 +762,7 @@ focus_tree = {
 		icon = GFX_goal_generic_dangerous_deal
 		x = 35
 		y = 3
-		cost = 10
+		cost = 5
 		prerequisite = { focus = NOX_focus_on_guile }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -777,12 +793,15 @@ focus_tree = {
 		icon = GFX_focus_JAP_secretly_rebuild_the_party
 		x = 35
 		y = 4
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_the_faceless_seat }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_ideas = corruptingInf
 			add_political_power = 50
+			set_country_flag = NOX_rose_appointment_inquiry_pending
+			unlock_decision_tooltip = NOX_rose_investigate_appointment
+			unlock_decision_tooltip = NOX_rose_send_notice
 		}
 		ai_will_do = { factor = 10 }
 	}
@@ -796,7 +815,8 @@ focus_tree = {
 		prerequisite = { focus = NOX_bind_house_du_couteau }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = NOX_whispers_abroad
+			if = { limit = { has_dlc = "La Resistance" } add_ideas = NOX_whispers_abroad }
+			else = { add_political_power = 35 add_tech_bonus = { name = NOX_whispers_logistics bonus = 0.25 uses = 1 category = support_logistics_tech_category } }
 			custom_effect_tooltip = NOX_ms_guile_5_tt
 		}
 		ai_will_do = { factor = 10 }
@@ -807,9 +827,10 @@ focus_tree = {
 		icon = GFX_focus_JAP_purge_the_kodoha_faction
 		x = 34
 		y = 5
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_the_black_rose_question }
 		mutually_exclusive = { focus = NOX_bargain_with_the_black_rose }
+		available = { NOT = { has_country_flag = NOX_rose_appointment_inquiry_pending } }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			remove_ideas = corruptingInf
@@ -825,9 +846,10 @@ focus_tree = {
 		icon = GFX_goal_generic_secret_weapon
 		x = 36
 		y = 5
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_the_black_rose_question }
 		mutually_exclusive = { focus = NOX_purge_the_black_rose }
+		available = { NOT = { has_country_flag = NOX_rose_appointment_inquiry_pending } }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			swap_ideas = { remove_idea = corruptingInf add_idea = NOX_black_rose_compact }
@@ -842,13 +864,14 @@ focus_tree = {
 		icon = GFX_focus_JAP_okadas_military_purge_speech
 		x = 34
 		y = 6
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_purge_the_black_rose }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			remove_ideas = NOX_the_great_purge
 			add_stability = 0.05
 			NOX_trifarix_gain_vision_5 = yes
+			country_event = { id = nox_rose_public_record.1 }
 		}
 		ai_will_do = { factor = 10 }
 	}
@@ -858,11 +881,11 @@ focus_tree = {
 		icon = GFX_focus_RAJ_give_me_blood_and_i_will_grant_you_freedom
 		x = 36
 		y = 6
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_bargain_with_the_black_rose }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
-			add_ideas = NOX_crimson_circle
+			set_country_flag = NOX_crimson_retainer_open
 			NOX_trifarix_gain_guile_5 = yes
 		}
 		ai_will_do = { factor = 10 }
@@ -873,7 +896,7 @@ focus_tree = {
 		icon = GFX_goal_generic_dangerous_deal
 		x = 38
 		y = 5
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_whispers_in_foreign_courts }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -893,7 +916,8 @@ focus_tree = {
 		prerequisite = { focus = NOX_expose_the_cabal focus = NOX_the_crimson_circle }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = NOX_unseen_hand
+			if = { limit = { has_dlc = "La Resistance" } add_ideas = NOX_unseen_hand }
+			else = { add_tech_bonus = { name = NOX_unseen_hand_signals bonus = 0.25 uses = 1 technology = communication_engineering technology = communication_engineering_1 technology = communication_engineering_2 technology = communication_engineering_3 technology = communication_engineering_4 technology = communication_engineering_5 } }
 			NOX_trifarix_gain_guile_5 = yes
 		}
 		ai_will_do = { factor = 10 }
@@ -904,7 +928,7 @@ focus_tree = {
 		icon = GFX_goal_generic_improve_relations
 		x = 42
 		y = 1
-		cost = 10
+		cost = 5
 		prerequisite = { focus = NOX_a_new_ascension }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -919,11 +943,11 @@ focus_tree = {
 		icon = GFX_focus_JAP_purge_the_kodoha_faction
 		x = 40
 		y = 2
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_the_great_houses }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
-			add_stability = 0.05
+			country_event = { id = nox_estates_baseline.1 }
 			NOX_trifarix_gain_might_5 = yes
 		}
 		ai_will_do = { factor = 10 }
@@ -934,11 +958,12 @@ focus_tree = {
 		icon = GFX_focus_CHI_connections_with_shanghai_elites
 		x = 42
 		y = 2
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_the_great_houses }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			171 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			if = { limit = { NOX_provincial_register_settled = yes 171 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes include_constructions = yes } } } 171 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			else = { add_tech_bonus = { name = NOX_court_house_medarda bonus = 0.5 uses = 1 category = production_and_construction_category } }
 			NOX_trifarix_gain_vision_5 = yes
 		}
 		ai_will_do = { factor = 10 }
@@ -949,12 +974,12 @@ focus_tree = {
 		icon = GFX_focus_IRQ_approach_tribes_for_support
 		x = 44
 		y = 2
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_the_great_houses }
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		completion_reward = {
-			add_manpower = 10000
 			army_experience = 5
+			country_event = { id = nox_arena_baseline.1 }
 		}
 		ai_will_do = { factor = 10 }
 	}
@@ -964,7 +989,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 42
 		y = 3
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_settle_the_darkwill_loyalists }
 		prerequisite = { focus = NOX_court_house_medarda }
 		prerequisite = { focus = NOX_the_minotaur_clans }
@@ -983,16 +1008,19 @@ focus_tree = {
 		x = 31
 		y = 7
 		cost = 10
-		prerequisite = { focus = NOX_the_trifarian_legion }
-		prerequisite = { focus = NOX_stewards_of_the_provinces }
-		prerequisite = { focus = NOX_the_black_rose_question }
+		prerequisite = { focus = NOX_convene_the_trifarix }
+		available = { NOX_unity_mandate_valid = yes }
+		cancel_if_invalid = yes
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
+			if = { limit = { NOX_unity_mandate_valid = yes }
 			if = { limit = { has_idea = newAscension } swap_ideas = { remove_idea = newAscension add_idea = noxianStrength } }
 			else = { add_ideas = noxianStrength }
+			if = { limit = { has_idea = NOX_reviewed_mandate } remove_ideas = NOX_reviewed_mandate }
 			NOX_trifarix_gain_might_5 = yes
 			NOX_trifarix_gain_vision_5 = yes
 			NOX_trifarix_gain_guile_5 = yes
+			}
 		}
 		ai_will_do = { factor = 10 }
 	}
@@ -1021,8 +1049,8 @@ focus_tree = {
 		prerequisite = { focus = NOX_noxus_will_rise }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			if = { limit = { is_in_faction = no } create_faction_from_template = faction_template_NOX_federation }
-			if = { limit = { is_faction_leader = yes } every_country = { limit = { is_subject_of = ROOT is_in_faction = no } ROOT = { add_to_faction = PREV } } }
+			if = { limit = { is_in_faction = no has_rule = can_create_factions } create_faction_from_template = faction_template_NOX_federation } else_if = { limit = { is_in_faction = yes is_faction_leader = no } add_political_power = 25 }
+			set_country_flag = NOX_baseline_federation_open
 			NOX_trifarix_gain_vision_5 = yes
 		}
 		ai_will_do = { factor = 10 }
@@ -1035,10 +1063,9 @@ focus_tree = {
 		y = 9
 		cost = 10
 		prerequisite = { focus = NOX_noxus_will_rise }
-		available = { ION = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { has_war_with = ION } NOT = { is_in_faction_with = ION }  }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			create_wargoal = { type = annex_everything target = ION }
+			set_country_flag = NOX_baseline_frontier_ion_open
 			army_experience = 10
 		}
 		ai_will_do = { factor = 10 }
@@ -1051,10 +1078,9 @@ focus_tree = {
 		y = 9
 		cost = 10
 		prerequisite = { focus = NOX_noxus_will_rise }
-		available = { DEM = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { has_war_with = DEM } NOT = { is_in_faction_with = DEM }  }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			create_wargoal = { type = annex_everything target = DEM }
+			set_country_flag = NOX_baseline_frontier_dem_open
 			army_experience = 10
 		}
 		ai_will_do = { factor = 10 }
@@ -1067,10 +1093,9 @@ focus_tree = {
 		y = 9
 		cost = 10
 		prerequisite = { focus = NOX_noxus_will_rise }
-		available = { WIN = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { has_war_with = WIN } NOT = { is_in_faction_with = WIN }  }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			create_wargoal = { type = annex_everything target = WIN }
+			set_country_flag = NOX_baseline_frontier_win_open
 			army_experience = 10
 		}
 		ai_will_do = { factor = 10 }
@@ -1083,10 +1108,9 @@ focus_tree = {
 		y = 9
 		cost = 10
 		prerequisite = { focus = NOX_noxus_will_rise }
-		available = { BLG = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { has_war_with = BLG } NOT = { is_in_faction_with = BLG }  }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			create_wargoal = { type = annex_everything target = BLG }
+			set_country_flag = NOX_baseline_frontier_blg_open
 			navy_experience = 10
 		}
 		ai_will_do = { factor = 10 }
@@ -1099,10 +1123,9 @@ focus_tree = {
 		y = 9
 		cost = 10
 		prerequisite = { focus = NOX_noxus_will_rise }
-		available = { SHU = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { has_war_with = SHU } NOT = { is_in_faction_with = SHU } OR = { SHU = { has_war = yes } SHU = { has_stability < 0.40 } } }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			create_wargoal = { type = annex_everything target = SHU }
+			set_country_flag = NOX_baseline_frontier_shu_open
 			army_experience = 10
 		}
 		ai_will_do = { factor = 10 }
@@ -1117,24 +1140,23 @@ focus_tree = {
 		prerequisite = { focus = NOX_noxus_will_rise }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_tech_bonus = { name = NOX_the_city_of_progress bonus = 0.5 uses = 2 category = electronics }
-			add_tech_bonus = { name = NOX_the_city_of_progress_ind bonus = 0.5 uses = 1 category = industry }
-			custom_effect_tooltip = NOX_ms_vision_5_tt
+			set_country_flag = NOX_baseline_pil_open
 		}
 		ai_will_do = { factor = 10 }
 	}
 
 	focus = {
 		id = NOX_avenge_the_placidium
+		cancel_if_invalid = yes
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		x = 28
 		y = 10
 		cost = 10
-		prerequisite = { focus = NOX_return_to_ionia }
-		available = { has_war_with = ION }
+		visible = { OR = { has_completed_focus = NOX_return_to_ionia has_country_flag = NOX_ionian_joint_dispatch_recorded } }
+		available = { has_war_with = ION OR = { has_completed_focus = NOX_return_to_ionia has_country_flag = NOX_ionian_joint_dispatch_recorded } }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
-			add_timed_idea = { idea = NOX_avenge_the_placidium_idea days = 180 }
+			if = { limit = { has_war_with = ION } add_timed_idea = { idea = NOX_avenge_the_placidium_idea days = 180 } }
 		}
 		ai_will_do = { factor = 10 }
 	}
@@ -1146,11 +1168,9 @@ focus_tree = {
 		y = 10
 		cost = 10
 		prerequisite = { focus = NOX_the_demacian_reckoning }
-		available = { DEM = { exists = yes } }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			DEM = { add_stability = -0.05 add_war_support = -0.05 }
-			NOX_trifarix_gain_guile_5 = yes
+			country_event = { id = nox_baseline_argent.1 }
 		}
 		ai_will_do = { factor = 10 }
 	}
@@ -1160,11 +1180,11 @@ focus_tree = {
 		icon = GFX_goal_generic_defence
 		x = 34
 		y = 10
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_return_to_the_freljord }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
-			add_ideas = NOX_lessons_of_the_freljord_idea
+			set_country_flag = NOX_winter_road_open
 		}
 		ai_will_do = { factor = 10 }
 	}
@@ -1174,11 +1194,12 @@ focus_tree = {
 		icon = GFX_goal_generic_fortify_city
 		x = 40
 		y = 10
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_the_shuriman_frontier }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
-			every_owned_state = { limit = { NOT = { is_core_of = ROOT } is_fully_controlled_by = ROOT } add_compliance = 10 }
+			set_country_flag = NOX_noxtoraa_frontier_revised
+			NOX_noxtoraa_frontier_resolution = yes
 			army_experience = 10
 		}
 		ai_will_do = { factor = 10 }
@@ -1191,7 +1212,8 @@ focus_tree = {
 		y = 11
 		cost = 10
 		prerequisite = { focus = NOX_avenge_the_placidium focus = NOX_ambush_in_the_argent_mountains focus = NOX_lessons_of_the_freljord focus = NOX_the_serpent_isles focus = NOX_the_noxtoraa_over_shurima }
-		available = { num_of_controlled_states > 55 has_idea = noxianStrength }
+		available = { num_of_controlled_states > 55 has_idea = noxianStrength NOT = { has_country_flag = NOX_council_settlement_receipt } }
+		cancel_if_invalid = yes
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			swap_ideas = { remove_idea = noxianStrength add_idea = NOX_stand_with_noxus }
@@ -1207,12 +1229,9 @@ focus_tree = {
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		x = 47
 		y = 0
-		cost = 10
+		cost = 5
 		search_filters = { FOCUS_FILTER_NAVY_XP }
-		completion_reward = {
-			navy_experience = 15
-			add_doctrine_cost_reduction = { name = NOX_after_dalu_bay cost_reduction = 0.5 uses = 1 category = naval_doctrine }
-		}
+		completion_reward = { navy_experience = 25 }
 		ai_will_do = { factor = 10 }
 	}
 
@@ -1221,11 +1240,18 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 46
 		y = 1
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_after_dalu_bay }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
 		completion_reward = {
-			191 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } } }
+			if = {
+				limit = { 191 = { is_owned_and_controlled_by = ROOT } }
+				if = { limit = { 191 = { free_building_slots = { building = dockyard size > 1 include_locked = yes include_constructions = yes } } } 191 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } } }
+				else_if = { limit = { 191 = { free_building_slots = { building = dockyard size > 0 include_locked = yes include_constructions = yes } } } 191 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } add_political_power = 10 }
+				else = { add_political_power = 20 }
+			}
+			else_if = { limit = { 197 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = dockyard size > 0 include_locked = yes include_constructions = yes } } } 197 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } }
+			else = { add_political_power = 10 }
 		}
 		ai_will_do = { factor = 10 }
 	}
@@ -1235,12 +1261,16 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 48
 		y = 1
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_after_dalu_bay }
+		available = { NOT = { has_country_flag = NOX_basilich_strike } }
+		cancel_if_invalid = yes
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
 		completion_reward = {
-			202 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } }
-			202 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_building_construction = { type = naval_base level = 2 instant_build = yes } } }
+			if = { limit = { 202 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = dockyard size > 0 include_locked = yes include_constructions = yes } } } 202 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { add_political_power = 10 }
+			if = { limit = { controls_province = 5631 202 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = naval_base province = 5631 size > 1 include_constructions = yes } } } 202 = { add_building_construction = { type = naval_base province = 5631 level = 2 instant_build = yes } } }
+			else_if = { limit = { controls_province = 5631 202 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = naval_base province = 5631 size > 0 include_constructions = yes } } } 202 = { add_building_construction = { type = naval_base province = 5631 level = 1 instant_build = yes } } add_political_power = 10 }
+			else = { add_political_power = 20 }
 		}
 		ai_will_do = { factor = 10 }
 	}
@@ -1253,10 +1283,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = NOX_the_immortal_harbor }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
-		completion_reward = {
-			add_tech_bonus = { name = NOX_the_leviathan_program bonus = 0.5 uses = 1 category = bb_tech }
-			add_tech_bonus = { name = NOX_the_leviathan_program_ca bonus = 0.5 uses = 1 category = ca_tech }
-		}
+		completion_reward = { add_tech_bonus = { name = NOX_the_leviathan_program bonus = 0.5 uses = 1 category = bb_tech } }
 		ai_will_do = { factor = 10 }
 	}
 
@@ -1268,10 +1295,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = NOX_basilich_shipwrights }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
-		completion_reward = {
-			add_tech_bonus = { name = NOX_wolves_of_the_conquerors_sea bonus = 0.5 uses = 1 category = dd_tech }
-			add_tech_bonus = { name = NOX_wolves_of_the_conquerors_sea_ss bonus = 0.5 uses = 1 category = ss_tech }
-		}
+		completion_reward = { add_tech_bonus = { name = NOX_wolves_of_the_conquerors_sea bonus = 0.5 uses = 1 category = dd_tech } navy_experience = 10 }
 		ai_will_do = { factor = 10 }
 	}
 
@@ -1280,14 +1304,11 @@ focus_tree = {
 		icon = GFX_focus_GER_navy
 		x = 47
 		y = 3
-		cost = 10
+		cost = 7
 		prerequisite = { focus = NOX_the_leviathan_program }
 		prerequisite = { focus = NOX_wolves_of_the_conquerors_sea }
 		search_filters = { FOCUS_FILTER_NAVY_XP }
-		completion_reward = {
-			add_ideas = NOX_noxian_admiralty
-			add_doctrine_cost_reduction = { name = NOX_the_noxian_admiralty cost_reduction = 0.5 uses = 1 category = naval_doctrine }
-		}
+		completion_reward = { add_ideas = NOX_noxian_admiralty navy_experience = 15 }
 		ai_will_do = { factor = 10 }
 	}
 
@@ -1299,10 +1320,461 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = NOX_the_noxian_admiralty }
 		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_ideas = NOX_ionian_crossing
-		}
+		completion_reward = { add_ideas = NOX_ionian_crossing set_country_flag = NOX_ionian_crossing_study_recorded }
 		ai_will_do = { factor = 10 }
 	}
 
+
+	focus = {
+		id = NOX_hear_the_dissent
+		cancel_if_invalid = yes
+		icon = GFX_goal_generic_political_pressure
+		x = 54
+		y = 0
+		cost = 5
+		prerequisite = { focus = NOX_convene_the_trifarix }
+		available = { has_country_leader = { character = swainn ruling_only = yes } has_character = darius NOX_trifarix_mechanic_active = yes OR = { AND = { has_completed_focus = NOX_focus_on_might has_completed_focus = NOX_focus_on_vision } AND = { has_completed_focus = NOX_focus_on_might has_completed_focus = NOX_focus_on_guile } AND = { has_completed_focus = NOX_focus_on_vision has_completed_focus = NOX_focus_on_guile } } }
+		completion_reward = { country_event = { id = nox_baseline.1 } }
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NOX_publish_the_dissents
+		cancel_if_invalid = yes
+		available = { NOX_charter_docket_clear = yes NOT = { has_idea = NOX_baseline_sealed_cabinet } NOT = { has_completed_focus = NOX_baseline_provincial_charter } NOT = { has_idea = NOX_baseline_emergency_council } has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes OR = { AND = { NOT = { has_country_flag = NOX_public_hearing_revised } has_country_flag = NOX_public_record_passed } NOX_public_hearing_reservation_valid = yes } }
+		icon = GFX_goal_generic_political_pressure
+		x = 54
+		y = 1
+		cost = 5
+		prerequisite = { focus = NOX_hear_the_dissent }
+		completion_reward = { NOX_public_hearing_commit = yes add_stability = 0.02 }
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NOX_inspect_provincial_accounts
+		cancel_if_invalid = yes
+		icon = GFX_goal_generic_political_pressure
+		x = 53
+		y = 2
+		cost = 5
+		prerequisite = { focus = NOX_publish_the_dissents }
+		available = { has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes NOT = { has_idea = NOX_baseline_emergency_council } }
+		completion_reward = {
+			set_country_flag = NOX_public_accounts_pending
+			unlock_decision_tooltip = NOX_public_accounts_rokrund
+			unlock_decision_tooltip = NOX_public_accounts_basilich
+			unlock_decision_tooltip = NOX_public_accounts_estates
+			unlock_decision_tooltip = NOX_public_accounts_clean
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NOX_review_the_warrants
+		cancel_if_invalid = yes
+		icon = GFX_goal_generic_political_pressure
+		x = 55
+		y = 2
+		cost = 5
+		prerequisite = { focus = NOX_publish_the_dissents }
+		available = { has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes NOT = { has_idea = NOX_baseline_emergency_council } }
+		completion_reward = { country_event = { id = nox_baseline.2 } }
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NOX_the_right_to_appeal
+		cancel_if_invalid = yes
+		icon = GFX_goal_generic_political_pressure
+		x = 53
+		y = 3
+		cost = 5
+		prerequisite = { focus = NOX_inspect_provincial_accounts }
+		available = { has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes NOT = { has_idea = NOX_baseline_emergency_council } NOT = { has_country_flag = NOX_public_accounts_pending } }
+		completion_reward = { add_stability = 0.03 }
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NOX_a_council_that_endures
+		cancel_if_invalid = yes
+		icon = GFX_goal_generic_political_pressure
+		x = 54
+		y = 4
+		cost = 10
+		prerequisite = { focus = NOX_the_right_to_appeal }
+		prerequisite = { focus = NOX_review_the_warrants }
+		available = { has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes NOT = { has_idea = NOX_baseline_emergency_council } }
+		completion_reward = { if = { limit = { NOT = { has_completed_focus = NOX_focus_on_unity } } remove_ideas = newAscension add_ideas = NOX_reviewed_mandate } else = { add_political_power = 25 } }
+		ai_will_do = { factor = 1 }
+	}
+
+
+	focus = {
+		id = NOX_the_empires_ledger
+		cancel_if_invalid = yes
+		icon = GFX_goal_generic_political_pressure
+		x = 54
+		y = 5
+		cost = 5
+		prerequisite = { focus = NOX_a_council_that_endures }
+		available = { has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes NOT = { has_idea = NOX_baseline_emergency_council } }
+		completion_reward = { country_event = { id = nox_baseline.3 } }
+		ai_will_do = { factor = 1 }
+	}
+
+
+ focus = {
+  id = NOX_baseline_hands_commission
+		cancel_if_invalid = yes
+  icon = GFX_goal_generic_army_doctrines
+  x = 58
+  y = 0
+  cost = 5
+  prerequisite = { focus = NOX_hear_the_dissent }
+  available = { has_completed_focus = NOX_the_hand_of_noxus NOX_emergency_reservation_valid = yes }
+  completion_reward = { NOX_emergency_complete_commission = yes }
+  ai_will_do = { factor = 1 }
+ }
+ focus = {
+  id = NOX_baseline_legion_accounts
+		cancel_if_invalid = yes
+  icon = GFX_goal_generic_army_doctrines
+  x = 57
+  y = 1
+  cost = 5
+  prerequisite = { focus = NOX_baseline_hands_commission }
+  available = { NOX_emergency_commission_serving = yes }
+  bypass = { has_country_flag = NOX_emergency_civilian_restored }
+  completion_reward = { army_experience = 10 }
+  ai_will_do = { factor = 1 }
+ }
+ focus = {
+  id = NOX_baseline_war_contract_review
+		cancel_if_invalid = yes
+  icon = GFX_goal_generic_production
+  x = 59
+  y = 1
+  cost = 5
+  prerequisite = { focus = NOX_baseline_hands_commission }
+  available = { NOX_emergency_commission_serving = yes }
+  bypass = { has_country_flag = NOX_emergency_civilian_restored }
+  completion_reward = { add_political_power = 25 }
+  ai_will_do = { factor = 1 }
+ }
+ focus = {
+  id = NOX_baseline_soldiers_leave
+		cancel_if_invalid = yes
+  icon = GFX_goal_generic_army_doctrines
+  x = 57
+  y = 2
+  cost = 5
+  prerequisite = { focus = NOX_baseline_legion_accounts }
+  available = { NOX_emergency_commission_serving = yes OR = { NOX_home_reserve_emergency_valid = yes AND = { NOT = { has_country_flag = NOX_baseline_commission_was_approved } NOT = { has_country_flag = NOX_emergency_chair_active } } } }
+  bypass = { has_country_flag = NOX_emergency_civilian_restored }
+  completion_reward = { if = { limit = { NOX_emergency_commission_serving = yes NOX_home_reserve_emergency_valid = yes } NOX_home_reserve_release = yes set_country_flag = NOX_emergency_home_reserve_released add_stability = 0.05 } else_if = { limit = { NOX_emergency_commission_serving = yes NOT = { has_country_flag = NOX_baseline_commission_was_approved } NOT = { has_country_flag = NOX_emergency_chair_active } } add_stability = 0.02 } }
+  ai_will_do = { factor = 1 }
+ }
+ focus = {
+  id = NOX_baseline_return_authority
+  icon = GFX_goal_generic_national_unity
+  x = 58
+  y = 3
+  cost = 5
+  prerequisite = { focus = NOX_baseline_soldiers_leave }
+  prerequisite = { focus = NOX_baseline_war_contract_review }
+  available = { NOX_emergency_commission_serving = yes }
+  bypass = { OR = { has_country_flag = NOX_emergency_civilian_restored NOX_protectorate_governs = yes } }
+  cancel_if_invalid = yes
+  completion_reward = { NOX_emergency_restore_civilian = yes add_stability = 0.02 }
+  ai_will_do = { factor = 1 }
+ }
+
+ focus = {
+  id = NOX_baseline_call_delegates
+  icon = GFX_goal_generic_political_pressure
+  x = 62 y = 0 cost = 5
+  prerequisite = { focus = NOX_hear_the_dissent }
+  available = { NOT = { has_idea = NOX_baseline_sealed_cabinet } NOX_trifarix_mechanic_active = yes has_country_leader = { character = swainn ruling_only = yes } NOT = { has_completed_focus = NOX_publish_the_dissents } NOT = { has_idea = NOX_baseline_emergency_council } }
+  cancel_if_invalid = yes
+  completion_reward = { add_political_power = 25 set_country_flag = NOX_baseline_convention_open }
+  ai_will_do = { factor = 1 }
+ }
+ focus = {
+  id = NOX_baseline_local_register
+  icon = GFX_goal_generic_political_pressure
+  x = 61 y = 1 cost = 5
+  prerequisite = { focus = NOX_baseline_call_delegates }
+  available = { NOX_trifarix_mechanic_active = yes has_country_leader = { character = swainn ruling_only = yes } NOT = { has_completed_focus = NOX_publish_the_dissents } NOT = { has_idea = NOX_baseline_emergency_council } }
+  cancel_if_invalid = yes
+  completion_reward = { add_stability = 0.02 }
+  ai_will_do = { factor = 1 }
+ }
+ focus = {
+  id = NOX_baseline_office_and_inheritance
+  icon = GFX_goal_generic_political_pressure
+  x = 63 y = 1 cost = 5
+  prerequisite = { focus = NOX_baseline_call_delegates }
+  available = { NOX_trifarix_mechanic_active = yes has_country_leader = { character = swainn ruling_only = yes } NOT = { has_completed_focus = NOX_publish_the_dissents } NOT = { has_idea = NOX_baseline_emergency_council } }
+  cancel_if_invalid = yes
+  completion_reward = { add_political_power = 25 }
+  ai_will_do = { factor = 1 }
+ }
+ focus = {
+  id = NOX_baseline_provincial_charter
+  icon = GFX_goal_generic_national_unity
+  x = 62 y = 2 cost = 5
+  prerequisite = { focus = NOX_baseline_local_register }
+  prerequisite = { focus = NOX_baseline_office_and_inheritance }
+  available = { NOT = { has_idea = NOX_baseline_sealed_cabinet } NOT = { has_completed_focus = NOX_publish_the_dissents } NOT = { has_idea = NOX_baseline_emergency_council } NOX_trifarix_mechanic_active = yes has_country_leader = { character = swainn ruling_only = yes } OR = { AND = { NOT = { has_country_flag = NOX_charter_revised } has_country_flag = NOX_baseline_charter_votes_passed } NOX_charter_personal_terms_ready = yes } OR = { AND = { has_country_flag = NOX_baseline_del_delegate exists = DEL DEL = { is_subject_of = NOX } NOT = { has_war_with = DEL } } AND = { has_country_flag = NOX_baseline_war_delegate exists = WAR WAR = { is_subject_of = NOX } NOT = { has_war_with = WAR } } } }
+  cancel_if_invalid = yes
+  completion_reward = { if = { limit = { has_country_flag = NOX_charter_revised } set_country_flag = NOX_charter_handover_unfinished set_country_flag = NOX_charter_handover_retry if = { limit = { has_country_flag = NOX_charter_darius_refusal_terms } set_country_flag = NOX_charter_retry_refusal } NOX_charter_install_chamber = yes } else = { NOX_charter_commit = yes add_ideas = NOX_baseline_charter_of_obligations } }
+  ai_will_do = { factor = 1 }
+ }
+	focus = {
+		id = NOX_baseline_convoy_register
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 50
+		y = 0
+		cost = 5
+		prerequisite = { focus = NOX_after_dalu_bay }
+		completion_reward = { add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = NOX } }
+		ai_will_do = { factor = 5 }
+	}
+	focus = {
+		id = NOX_baseline_repair_contracts
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 50
+		y = 1
+		cost = 5
+		prerequisite = { focus = NOX_baseline_convoy_register }
+		completion_reward = { navy_experience = 10 }
+		ai_will_do = { factor = 5 }
+	}
+	focus = {
+		id = NOX_baseline_coastal_lookouts
+		icon = GFX_goal_generic_wolf_pack
+		x = 52
+		y = 1
+		cost = 5
+		prerequisite = { focus = NOX_basilich_shipwrights }
+		completion_reward = { navy_experience = 10 }
+		ai_will_do = { factor = 5 }
+	}
+	focus = {
+		id = NOX_baseline_garrison_shipping
+		icon = GFX_goal_generic_amphibious_assault
+		x = 51
+		y = 1
+		cost = 5
+		prerequisite = { focus = NOX_baseline_convoy_register }
+		completion_reward = { add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = NOX } }
+		ai_will_do = { factor = 5 }
+	}
+	focus = {
+		id = NOX_baseline_merchant_insurance
+		icon = GFX_goal_generic_political_pressure
+		x = 50
+		y = 2
+		cost = 7
+		prerequisite = { focus = NOX_baseline_repair_contracts }
+		available = { political_power > 24 }
+		cancel_if_invalid = yes
+		completion_reward = { add_political_power = -25 add_stability = 0.03 }
+		ai_will_do = { factor = 5 }
+	}
+	focus = {
+		id = NOX_baseline_admiralty_review
+		icon = GFX_focus_GER_navy
+		x = 51
+		y = 3
+		cost = 7
+		prerequisite = { focus = NOX_the_noxian_admiralty }
+		prerequisite = { focus = NOX_baseline_coastal_lookouts }
+		completion_reward = { navy_experience = 15 }
+		ai_will_do = { factor = 5 }
+	}
+
+
+ focus = {
+  id = NOX_baseline_cabinet_countersignatures
+  icon = GFX_goal_generic_political_pressure
+  x = 66 y = 0 cost = 5
+  prerequisite = { focus = NOX_hear_the_dissent }
+  available = { NOX_charter_docket_clear = yes NOX_public_docket_clear = yes has_country_leader = { character = swainn ruling_only = yes } has_character = darius NOX_trifarix_mechanic_active = yes NOT = { has_idea = NOX_baseline_emergency_council } NOT = { has_completed_focus = NOX_publish_the_dissents } NOT = { has_completed_focus = NOX_baseline_provincial_charter } }
+  cancel_if_invalid = yes
+  completion_reward = { NOX_vote_guile_cabinet = yes }
+  ai_will_do = { factor = 1 }
+ }
+ focus = {
+  id = NOX_baseline_guild_security
+  icon = GFX_goal_generic_political_pressure
+  x = 65 y = 1 cost = 5
+  prerequisite = { focus = NOX_baseline_cabinet_countersignatures }
+  available = { NOT = { has_completed_focus = NOX_publish_the_dissents } NOT = { has_completed_focus = NOX_baseline_provincial_charter } NOT = { has_idea = NOX_baseline_emergency_council } has_country_flag = NOX_baseline_cabinet_vote_passed has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes }
+  cancel_if_invalid = yes
+  completion_reward = { add_political_power = 20 }
+  ai_will_do = { factor = 1 }
+ }
+ focus = {
+  id = NOX_baseline_cabinet_vision_clerk
+  icon = GFX_goal_generic_political_pressure
+  x = 67 y = 1 cost = 5
+  prerequisite = { focus = NOX_baseline_cabinet_countersignatures }
+  available = { NOT = { has_completed_focus = NOX_publish_the_dissents } NOT = { has_completed_focus = NOX_baseline_provincial_charter } NOT = { has_idea = NOX_baseline_emergency_council } has_country_flag = NOX_baseline_cabinet_vote_passed has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes }
+  cancel_if_invalid = yes
+  completion_reward = { add_stability = 0.02 }
+  ai_will_do = { factor = 1 }
+ }
+ focus = {
+  id = NOX_baseline_cabinet_secrecy
+  icon = GFX_goal_generic_political_pressure
+  x = 65 y = 2 cost = 5
+  prerequisite = { focus = NOX_baseline_guild_security }
+  available = { NOT = { has_completed_focus = NOX_publish_the_dissents } NOT = { has_completed_focus = NOX_baseline_provincial_charter } NOT = { has_idea = NOX_baseline_emergency_council } has_country_flag = NOX_baseline_cabinet_vote_passed has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes }
+  cancel_if_invalid = yes
+  completion_reward = { country_event = { id = nox_baseline.60 } }
+  ai_will_do = { factor = 1 }
+ }
+ focus = {
+  id = NOX_baseline_cabinet_mandate
+  icon = GFX_goal_generic_political_pressure
+  x = 66 y = 3 cost = 10
+  prerequisite = { focus = NOX_baseline_cabinet_secrecy }
+  prerequisite = { focus = NOX_baseline_cabinet_vision_clerk }
+  available = { has_country_flag = NOX_baseline_cabinet_vote_passed has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes NOT = { has_idea = NOX_baseline_emergency_council } NOT = { has_completed_focus = NOX_publish_the_dissents } NOT = { has_completed_focus = NOX_baseline_provincial_charter } }
+  cancel_if_invalid = yes
+  completion_reward = { add_ideas = NOX_baseline_sealed_cabinet }
+  ai_will_do = { factor = 1 }
+ }
+ focus = {
+  id = NOX_baseline_cabinet_review
+  icon = GFX_goal_generic_political_pressure
+  x = 66 y = 4 cost = 5
+  prerequisite = { focus = NOX_baseline_cabinet_mandate }
+  available = { has_idea = NOX_baseline_sealed_cabinet has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes }
+  cancel_if_invalid = yes
+  completion_reward = { country_event = { id = nox_baseline.61 } }
+  ai_will_do = { factor = 1 }
+ }
+
+ focus = {
+  id = NOX_baseline_rose_approach
+  icon = GFX_goal_generic_political_pressure
+  x = 70 y = 0 cost = 5
+  prerequisite = { focus = NOX_bargain_with_the_black_rose }
+  available = { has_character = leblanc has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes }
+  cancel_if_invalid = yes
+  completion_reward = { NOX_baseline_rose_seek_support = yes }
+  ai_will_do = { factor = 1 }
+ }
+
+ focus = {
+  id = NOX_baseline_rose_first_accounts
+  icon = GFX_goal_generic_political_pressure
+  x = 70 y = 1 cost = 5
+  prerequisite = { focus = NOX_baseline_rose_approach }
+  available = { has_character = leblanc has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes has_country_flag = NOX_baseline_rose_backers_ready }
+  cancel_if_invalid = yes
+  completion_reward = { add_political_power = 15 }
+  ai_will_do = { factor = 1 }
+ }
+
+ focus = {
+  id = NOX_baseline_rose_verify_backers
+  icon = GFX_goal_generic_political_pressure
+  x = 70 y = 2 cost = 5
+  prerequisite = { focus = NOX_baseline_rose_first_accounts }
+  available = { has_character = leblanc has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes has_country_flag = NOX_baseline_rose_backers_ready }
+  cancel_if_invalid = yes
+  completion_reward = { add_stability = 0.02 }
+  ai_will_do = { factor = 1 }
+ }
+
+ focus = {
+  id = NOX_baseline_rose_terms
+  icon = GFX_goal_generic_political_pressure
+  x = 70 y = 3 cost = 10
+  prerequisite = { focus = NOX_baseline_rose_verify_backers }
+  available = { has_character = leblanc has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes has_country_flag = NOX_baseline_rose_backers_ready NOT = { has_idea = NOX_baseline_rose_arrangement } NOT = { has_idea = NOX_baseline_crimson_arrangement } }
+  cancel_if_invalid = yes
+  completion_reward = { country_event = { id = nox_baseline.90 } }
+  ai_will_do = { factor = 1 }
+ }
+
+ focus = {
+  id = NOX_baseline_crimson_approach
+  icon = GFX_goal_generic_political_pressure
+  x = 74 y = 0 cost = 5
+  prerequisite = { focus = NOX_the_crimson_circle }
+  available = { has_character = vladimir has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes }
+  cancel_if_invalid = yes
+  completion_reward = { NOX_baseline_crimson_seek_support = yes }
+  ai_will_do = { factor = 1 }
+ }
+
+ focus = {
+  id = NOX_baseline_crimson_first_accounts
+  icon = GFX_goal_generic_political_pressure
+  x = 74 y = 1 cost = 5
+  prerequisite = { focus = NOX_baseline_crimson_approach }
+  available = { has_character = vladimir has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes has_country_flag = NOX_baseline_crimson_backers_ready }
+  cancel_if_invalid = yes
+  completion_reward = { add_political_power = 15 }
+  ai_will_do = { factor = 1 }
+ }
+
+ focus = {
+  id = NOX_baseline_crimson_verify_backers
+  icon = GFX_goal_generic_political_pressure
+  x = 74 y = 2 cost = 5
+  prerequisite = { focus = NOX_baseline_crimson_first_accounts }
+  available = { has_character = vladimir has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes has_country_flag = NOX_baseline_crimson_backers_ready }
+  cancel_if_invalid = yes
+  completion_reward = { add_stability = 0.02 }
+  ai_will_do = { factor = 1 }
+ }
+
+ focus = {
+  id = NOX_baseline_crimson_terms
+  icon = GFX_goal_generic_political_pressure
+  x = 74 y = 3 cost = 10
+  prerequisite = { focus = NOX_baseline_crimson_verify_backers }
+  available = { has_character = vladimir has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes has_country_flag = NOX_baseline_crimson_backers_ready NOT = { has_idea = NOX_baseline_rose_arrangement } NOT = { has_idea = NOX_baseline_crimson_arrangement } }
+  cancel_if_invalid = yes
+  completion_reward = { country_event = { id = nox_baseline.91 } }
+  ai_will_do = { factor = 1 }
+ }
+
+ focus = {
+  id = NOX_baseline_duty_after_crisis
+  icon = GFX_goal_generic_army_doctrines
+  x = 58 y = 4 cost = 5
+  prerequisite = { focus = NOX_baseline_hands_commission }
+  available = { has_country_flag = NOX_baseline_commission_was_approved NOT = { has_idea = NOX_baseline_emergency_council } OR = { has_country_leader = { character = swainn ruling_only = yes } AND = { has_country_flag = NOX_emergency_secretariat_active has_country_leader = { character = NOX_acting_secretariat ruling_only = yes } } } NOX_trifarix_mechanic_active = yes }
+  cancel_if_invalid = yes
+  completion_reward = { army_experience = 15 }
+  ai_will_do = { factor = 1 }
+ }
+ focus = {
+  id = NOX_baseline_rose_public_accounts
+  icon = GFX_goal_generic_political_pressure
+  x = 70 y = 4 cost = 5
+  prerequisite = { focus = NOX_baseline_rose_terms }
+  available = { has_idea = NOX_baseline_rose_arrangement has_character = leblanc has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes }
+  cancel_if_invalid = yes
+  completion_reward = { country_event = { id = nox_baseline.110 } }
+  ai_will_do = { factor = 1 }
+ }
+ focus = {
+  id = NOX_baseline_crimson_settle_accounts
+  icon = GFX_goal_generic_political_pressure
+  x = 74 y = 4 cost = 5
+  prerequisite = { focus = NOX_baseline_crimson_terms }
+  available = { has_idea = NOX_baseline_crimson_arrangement has_character = vladimir has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes }
+  cancel_if_invalid = yes
+  completion_reward = { country_event = { id = nox_baseline.111 } }
+  ai_will_do = { factor = 1 }
+ }
 }

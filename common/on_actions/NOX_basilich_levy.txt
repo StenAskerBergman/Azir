@@ -1,0 +1,15 @@
+on_actions = { on_daily_NOX = { effect = {
+ if = { limit = { OR = { NOX_ionian_joint_live = yes NOX_ionian_independent_live = yes AND = { has_war_with = ION OR = { has_country_flag = NOX_ionian_commission_active has_country_flag = NOX_ionian_independent_active } } } } set_country_flag = NOX_basilich_commission_active } else = { clr_country_flag = NOX_basilich_commission_active }
+ if = { limit = { has_country_flag = NOX_basilich_consent_window NOT = { NOX_basilich_predispatch = yes } } clr_country_flag = NOX_basilich_consent_window NIO = { clr_country_flag = NIO_basilich_transport_consented } }
+ if = { limit = { has_country_flag = NOX_basilich_petition_pending OR = { NOT = { has_country_flag = NOX_basilich_petition_window } NOT = { NOX_basilich_levy_context = yes } NOT = { NOX_basilich_levy_destination_valid = yes } } } clr_country_flag = NOX_basilich_petition_pending clr_country_flag = NOX_basilich_petition_window }
+ if = { limit = { has_country_flag = NOX_basilich_audit_pending OR = { NOT = { NOX_basilich_levy_context = yes } NOT = { NOX_basilich_levy_destination_valid = yes } } } clr_country_flag = NOX_basilich_audit_pending clr_country_flag = NOX_basilich_audit_window clr_country_flag = NOX_basilich_audit_pausing add_political_power = 35 }
+ else_if = { limit = { has_country_flag = NOX_basilich_audit_pending NOT = { has_country_flag = NOX_basilich_audit_window } NOX_basilich_levy_context = yes NOX_basilich_levy_destination_valid = yes } clr_country_flag = NOX_basilich_audit_pending clr_country_flag = NOX_basilich_audit_pausing NOX_basilich_authorize_delivery = yes }
+ if = { limit = { has_country_flag = NOX_basilich_transport_pending OR = { has_country_flag = NOX_basilich_levy_site_interrupted NOT = { has_country_flag = NOX_basilich_commission_active } has_capitulated = yes NOT = { capital_scope = { is_controlled_by = ROOT } } NOT = { 202 = { is_owned_and_controlled_by = ROOT } } NOT = { NOX_basilich_levy_destination_valid = yes } } } clr_country_flag = NOX_basilich_transport_pending clr_country_flag = NOX_basilich_transport_window }
+ else_if = { limit = { has_country_flag = NOX_basilich_transport_pending NOT = { has_country_flag = NOX_basilich_transport_window } } clr_country_flag = NOX_basilich_transport_pending NIO = { add_manpower = 1200 } }
+ if = { limit = { NOT = { has_country_flag = NOX_basilich_petition_pending } NOT = { has_country_flag = NOX_basilich_audit_pending } NOT = { has_country_flag = NOX_basilich_transport_pending } } clr_country_flag = NOX_basilich_levy_site_interrupted }
+} }
+ on_state_control_changed = { effect = {
+  if = { limit = { FROM.FROM = { state = 202 } NOX = { exists = yes has_country_flag = NOX_basilich_consent_window } } NOX = { clr_country_flag = NOX_basilich_consent_window if = { limit = { country_exists = NIO } NIO = { clr_country_flag = NIO_basilich_transport_consented } } } }
+  if = { limit = { FROM.FROM = { state = 202 } NOX = { exists = yes OR = { has_country_flag = NOX_basilich_petition_pending has_country_flag = NOX_basilich_audit_pending has_country_flag = NOX_basilich_transport_pending } } } NOX = { set_country_flag = NOX_basilich_levy_site_interrupted } }
+ } }
+}

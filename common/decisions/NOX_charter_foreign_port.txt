@@ -1,0 +1,38 @@
+NOX_trifarix_category = {
+ NOX_charter_offer_foreign_port = {
+  icon = generic_political_discourse cost = 35 fire_only_once = no
+  visible = { NOX_charter_chamber_governs = yes }
+  available = { NOX_charter_port_owner_eligible = yes NOT = { has_country_flag = NOX_charter_district_pending } NOT = { has_country_flag = NOX_charter_district_cooldown } }
+  complete_effect = {
+   if = { limit = { NOX_charter_port_owner_eligible = yes NOT = { has_country_flag = NOX_charter_district_pending } NOT = { has_country_flag = NOX_charter_district_cooldown } }
+    set_country_flag = NOX_charter_district_pending set_country_flag = NOX_charter_foreign_port_pending
+    set_country_flag = { flag = NOX_charter_foreign_port_window days = 21 }
+    set_country_flag = { flag = NOX_charter_district_cooldown days = 120 }
+    202 = { owner = { save_global_event_target_as = NOX_charter_port_recipient set_country_flag = NOX_charter_port_recipient_pending country_event = { id = nox_charter_foreign_port.1 days = 1 } } }
+   } else = { add_political_power = 35 }
+  }
+  ai_will_do = { factor = 1 }
+ }
+}
+NOX_charter_foreign_port_category = {
+ NOX_charter_foreign_port_accept = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = NOX_charter_port_recipient_pending }
+  available = { 202 = { is_owned_and_controlled_by = ROOT } NOX = { exists = yes NOX_charter_port_offer_live = yes } }
+  complete_effect = { if = { limit = { has_country_flag = NOX_charter_port_recipient_pending 202 = { is_owned_and_controlled_by = ROOT } NOX = { exists = yes NOX_charter_port_offer_live = yes } }
+   clr_country_flag = NOX_charter_port_recipient_pending add_political_power = 15
+   NOX = { clr_country_flag = NOX_charter_district_pending clr_country_flag = NOX_charter_foreign_port_pending clr_country_flag = NOX_charter_foreign_port_window set_country_flag = NOX_charter_service_202 add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = NOX } clear_global_event_target = NOX_charter_port_recipient }
+  } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_charter_foreign_port_refuse = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = NOX_charter_port_recipient_pending }
+  available = { 202 = { is_owned_and_controlled_by = ROOT } NOX = { exists = yes NOX_charter_port_offer_live = yes } }
+  complete_effect = { if = { limit = { has_country_flag = NOX_charter_port_recipient_pending 202 = { is_owned_and_controlled_by = ROOT } NOX = { exists = yes NOX_charter_port_offer_live = yes } }
+   clr_country_flag = NOX_charter_port_recipient_pending
+   NOX = { clr_country_flag = NOX_charter_district_pending clr_country_flag = NOX_charter_foreign_port_pending clr_country_flag = NOX_charter_foreign_port_window add_political_power = 30 clear_global_event_target = NOX_charter_port_recipient }
+  } }
+  ai_will_do = { factor = 1 }
+ }
+}

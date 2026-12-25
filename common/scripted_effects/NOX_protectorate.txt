@@ -1,0 +1,32 @@
+NOX_protectorate_install = {
+ if = { limit = { NOX_protectorate_offer_valid = yes }
+  # Same person and existing commander role; do not retire or recreate Darius.
+  add_country_leader_role = { character = darius promote_leader = yes country_leader = { ideology = oligarchy_ideology traits = { } } }
+  if = { limit = { has_country_leader = { character = darius ruling_only = yes } has_country_leader_ideology = oligarchy_ideology }
+   clr_country_flag = NOX_protectorate_offered clr_country_flag = NOX_emergency_chair_active clr_country_flag = NOX_emergency_chair_deadline
+   set_country_flag = NOX_protectorate_installed
+   remove_ideas = NOX_baseline_emergency_council
+   add_ideas = NOX_protectorate_administration
+   NOX_trifarix_check_council = yes
+  }
+ }
+}
+NOX_protectorate_restore = {
+ if = { limit = { NOX_protectorate_governs = yes }
+  set_country_flag = NOX_institution_restore_authorized
+  if = { limit = { NOX_emergency_swain_available = yes } promote_character = { character = swainn ideology = noxianTrifarix } }
+  else = { set_country_flag = NOX_emergency_secretariat_active if = { limit = { NOT = { has_character = NOX_acting_secretariat } } recruit_character = NOX_acting_secretariat } promote_character = { character = NOX_acting_secretariat ideology = noxianTrifarix } }
+  if = { limit = { OR = { has_country_leader = { character = swainn ruling_only = yes } has_country_leader = { character = NOX_acting_secretariat ruling_only = yes } } }
+   clr_country_flag = NOX_protectorate_installed clr_country_flag = NOX_emergency_chair_deadline
+   set_country_flag = NOX_emergency_civilian_restored set_country_flag = NOX_unity_emergency_restoration_recorded
+   if = { limit = { has_country_leader = { character = swainn ruling_only = yes } has_country_flag = NOX_emergency_swain_chief_receipt NOT = { any_character = { is_army_chief = yes } } } activate_advisor = swainn clr_country_flag = NOX_emergency_swain_chief_receipt }
+   if = { limit = { has_idea = NOX_protectorate_administration } remove_ideas = NOX_protectorate_administration }
+   remove_country_leader_role = { character = darius ideology = oligarchy_ideology }
+   # The original caretaker role was created by this commission and must not
+   # remain as an unrecorded political alternative after civilian restoration.
+   remove_country_leader_role = { character = darius ideology = noxianTrifarix }
+   NOX_trifarix_check_council = yes
+  }
+  else = { clr_country_flag = NOX_institution_restore_authorized }
+ }
+}

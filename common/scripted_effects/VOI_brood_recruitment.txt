@@ -1,0 +1,57 @@
+# Leave the field army's entire shortfall available for native reinforcement.
+# The additional wartime buffer is one three-battalion Rupture Brood.
+VOI_ai_brood_budget = {
+    set_temp_variable = { VOI_brood_threshold = num_target_equipment_in_armies@VOI_biomass }
+    subtract_from_temp_variable = { VOI_brood_threshold = num_equipment_in_armies@VOI_biomass }
+    clamp_temp_variable = { var = VOI_brood_threshold min = 0 }
+    if = {
+        limit = { has_war = yes }
+        add_to_temp_variable = { VOI_brood_threshold = 300 }
+    }
+    # has_equipment uses a strict greater-than test.
+    add_to_temp_variable = { VOI_brood_threshold = 999 }
+}
+
+VOI_ai_plan_brood = {
+    # Use one recruitment path for the AI. Keep its ten-battalion cost fixed.
+    if = {
+        limit = { NOT = { has_country_flag = VOI_ai_brood_lock } }
+        set_division_template_lock = { division_template = "Voidling Brood" is_locked = yes }
+        set_country_flag = VOI_ai_brood_lock
+    }
+    VOI_ai_brood_budget = yes
+    if = {
+        limit = { has_variable = VOI_biomass_promised }
+        add_to_temp_variable = { VOI_brood_threshold = VOI_biomass_promised }
+    }
+    # Commit at most one new brood each week. The biomass remains available
+    # to the reinforcement system until this brood is ready to deploy.
+    if = {
+        limit = {
+            VOI_ai_brood_site = yes
+            has_equipment = { VOI_biomass > VOI_brood_threshold }
+        }
+        add_to_variable = { VOI_biomass_promised = 1000 }
+        country_event = { id = voi_broods.1 days = 90 }
+    }
+}
+
+VOI_ai_deploy_brood = {
+    # Verify the stockpile debit before spawning a fully equipped formation.
+    set_temp_variable = { VOI_brood_spent = num_equipment@VOI_biomass }
+    add_equipment_to_stockpile = { type = VOI_biomass_1 amount = -1000 }
+    subtract_from_temp_variable = { VOI_brood_spent = num_equipment@VOI_biomass }
+    if = {
+        limit = { check_variable = { VOI_brood_spent = 1000 } }
+        capital_scope = {
+            create_unit = {
+                division = "division_template = \"Voidling Brood\" start_experience_factor = 0.1 start_equipment_factor = 1 start_manpower_factor = 1"
+                owner = ROOT
+            }
+        }
+    }
+    else_if = {
+        limit = { check_variable = { VOI_brood_spent > 0 } }
+        add_equipment_to_stockpile = { type = VOI_biomass_1 amount = VOI_brood_spent producer = ROOT }
+    }
+}

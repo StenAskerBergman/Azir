@@ -96,30 +96,16 @@ technologies = {
 			light_armor
 		}
 
-		on_research_complete_limit = {
-			NOT = {	has_template_containing_unit = light_armor }
-			NOT = {	has_template_containing_unit = heavy_armor }
-			NOT = {	has_template_containing_unit = medium_armor }
-		}
+		# The template condition belongs inside the effect. Existing tank owners also need the standard design.
+		allow = { NOT = { is_researching_technology = tank_equipment_vehicle_tech_1 } }
 		on_research_complete = {
 			hidden_effect = {
 				if = {
-					limit = {
-						has_tech = motorised_infantry
-					}
-
-					load_oob = "unlock_tanks_mot"
+					limit = { NOT = { has_tech = tank_equipment_vehicle_tech_1 } }
+					set_technology = { tank_equipment_vehicle_tech_1 = 1 popup = no }
 				}
-				if = {
-					limit = {
-						NOT = { has_tech = motorised_infantry }
-					}
-
-					load_oob = "unlock_tanks"
-				}
+				rt_issue_light_siege_engine = yes
 			}
-
-			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
 		}
 
 		path = {

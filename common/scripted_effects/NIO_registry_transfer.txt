@@ -1,0 +1,19 @@
+NIO_registry_close_transfer = { clr_country_flag = NIO_registry_transfer_pending clr_country_flag = NIO_registry_final_confirmation clr_country_flag = NIO_registry_confirmation_window clr_country_flag = NIO_registry_offer_68 clr_country_flag = NIO_registry_offer_70 clr_country_flag = NIO_registry_offer_both }
+# ION scope: retain the existing payment receipt without paying compensation again.
+NIO_preserve_requisitions_record = {
+ if = { limit = { NIO = { has_country_flag = NIO_requisitions_compensated } } set_country_flag = ION_nio_requisitions_compensation_recorded }
+ if = { limit = { NIO = { NIO_civilian_registry_admissible = yes } } set_country_flag = ION_nio_admitted_registry_received }
+}
+NIO_registry_accept_transfer = {
+ if = { limit = { NIO = { OR = { AND = { has_country_flag = NIO_registry_offer_both NOT = { any_owned_state = { NOT = { OR = { state = 68 state = 70 } } } } } AND = { has_country_flag = NIO_registry_offer_68 NOT = { any_owned_state = { NOT = { state = 68 } } } } AND = { has_country_flag = NIO_registry_offer_70 NOT = { any_owned_state = { NOT = { state = 70 } } } } } } }
+  NIO = { clr_country_flag = NIO_registry_transfer_pending set_country_flag = NIO_registry_final_confirmation set_country_flag = { flag = NIO_registry_confirmation_window days = 14 } }
+ } else = {
+  NIO_preserve_requisitions_record = yes
+  NIO = { clr_country_flag = NIO_registry_transfer_pending }
+  if = { limit = { NIO = { has_country_flag = NIO_registry_offer_both } } 68 = { transfer_state_to = ION } 70 = { transfer_state_to = ION } }
+  else_if = { limit = { NIO = { has_country_flag = NIO_registry_offer_68 } } 68 = { transfer_state_to = ION } }
+  else_if = { limit = { NIO = { has_country_flag = NIO_registry_offer_70 } } 70 = { transfer_state_to = ION } }
+  if = { limit = { NOT = { has_country_flag = ION_coast_first_coastal_transfer } } set_country_flag = ION_coast_first_coastal_transfer add_stability = 0.035 NIO = { add_stability = 0.015 } }
+  NIO = { set_country_flag = NIO_reunification_first_transfer NIO_registry_close_transfer = yes }
+ }
+}

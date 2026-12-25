@@ -1,0 +1,30 @@
+# Pay the Rokrund site or domestic fallback only once, checking state ownership at resolution.
+NOX_rokrund_award_site = {
+ if = {
+  limit = { NOT = { has_country_flag = NOX_rokrund_site_receipt } }
+  set_country_flag = NOX_rokrund_site_receipt
+  if = {
+   limit = { 171 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes include_constructions = yes } } }
+   171 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+  }
+  else = { add_tech_bonus = { name = NOX_rokrund_domestic_bonus bonus = 0.5 uses = 1 category = industry } }
+ }
+}
+
+# The records and local case are separate. A missing province never pays a local award.
+NOX_rokrund_try_workshop_bonus = {
+ if = {
+  limit = {
+   NOT = { has_country_flag = NOX_rokrund_workshop_bonus_paid }
+   NOT = { has_country_flag = NOX_granth_migration_pending }
+   has_country_flag = NOX_granth_migration_reviewed
+   has_country_flag = NOX_rokrund_case_reviewed
+   has_country_flag = NOX_rokrund_local_resolved
+   has_country_flag = NOX_granth_plot_closed
+   171 = { is_owned_and_controlled_by = ROOT }
+  }
+  set_country_flag = NOX_rokrund_workshop_bonus_paid
+  add_tech_bonus = { name = NOX_rokrund_sapper_bonus bonus = 0.5 uses = 1 category = support_demolitions_tech_category }
+  add_tech_bonus = { name = NOX_rokrund_infantry_bonus bonus = 0.5 uses = 1 category = infantry_weapons }
+ }
+}

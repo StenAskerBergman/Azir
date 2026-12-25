@@ -1,0 +1,8 @@
+# Keep country-specific governing bonuses only while the Swain-led Trifarix remains active.
+# Immediate government hooks cover ordinary changes; the country-scoped daily fallback also
+# catches a leader replacement within the same ruling ideology.
+on_actions = {
+ on_ruling_party_change = { effect = { if = { limit = { tag = NOX } NOX_baseline_cleanup_government = yes } } }
+ on_government_change = { effect = { if = { limit = { tag = NOX } NOX_baseline_cleanup_government = yes } } }
+ on_daily_NOX = { effect = { NOX_baseline_cleanup_government = yes } }
+}

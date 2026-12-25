@@ -1,0 +1,26 @@
+# Global agreement, independent of which country is evaluating a raid or focus.
+FRE_winter_peace_active = {
+    has_global_flag = FRE_winter_peace_in_force
+    AVA = { exists = yes NOT = { has_war_with = WIN } }
+    WIN = { exists = yes }
+}
+
+FRE_winter_peace_parties_ready = {
+    AVA = { exists = yes has_capitulated = no NOT = { has_war_with = WIN } }
+    WIN = { exists = yes has_capitulated = no }
+    NOT = { has_global_flag = FRE_winter_peace_signed }
+}
+
+FRE_winter_peace_can_offer = {
+    FRE_winter_peace_parties_ready = yes
+    AVA = { NOT = { has_country_flag = AVA_peace_pending } }
+    WIN = { NOT = { has_country_flag = WIN_peace_pending } }
+}
+
+FRE_winter_peace_withdrawal_open = {
+    FRE_winter_peace_active = yes
+    NOR = {
+        has_global_flag = FRE_winter_peace_notice
+        has_global_flag = FRE_winter_peace_exit_request
+    }
+}

@@ -1,7 +1,7 @@
 PIL_bop_decisions = {
     PIL_cooperative_charter = {
         icon = generic_construction
-        allowed = { tag = PLT }
+        allowed = { always = no tag = PLT }
         visible = { has_global_flag = PIL_ZAU_inspection_answered NOT = { has_country_flag = PIL_bridge_committed } }
         available = {
             PIL_ZAU_bridge_live = yes
@@ -30,7 +30,7 @@ PIL_bop_decisions = {
 
     PIL_exclusive_charter = {
         icon = generic_construction
-        allowed = { tag = PLT }
+        allowed = { always = no tag = PLT }
         visible = { has_global_flag = PIL_ZAU_inspection_answered NOT = { has_country_flag = PIL_bridge_committed } }
         available = {
             PIL_ZAU_bridge_live = yes
@@ -57,7 +57,7 @@ PIL_bop_decisions = {
 
     PIL_exploit_concession = {
         icon = generic_construction
-        allowed = { tag = PLT }
+        allowed = { always = no tag = PLT }
         visible = { PIL_bridge_coercive = yes PIL_ZAU_bridge_unresolved = yes }
         available = {
             PIL_ZAU_bridge_live = yes
@@ -84,7 +84,7 @@ PIL_bop_decisions = {
 
     PIL_answer_breach = {
         icon = generic_construction
-        allowed = { tag = PLT }
+        allowed = { always = no tag = PLT }
         visible = { has_country_flag = PIL_betrayed NOT = { has_country_flag = PIL_breach_answered } }
         available = {
             has_country_flag = PIL_betrayed
@@ -108,7 +108,7 @@ PIL_bop_decisions = {
 
     PIL_fallback_freight = {
         icon = generic_construction
-        allowed = { tag = PLT }
+        allowed = { always = no tag = PLT }
         visible = { OR = { has_country_flag = PIL_breach_answered PIL_ZAU_mutual_hardening = yes } NOT = { has_idea = PIL_fallback_freight_idea } }
         available = {
             OR = { has_country_flag = PIL_breach_answered PIL_ZAU_mutual_hardening = yes }
@@ -132,7 +132,7 @@ PIL_bop_decisions = {
 
     PIL_fortify_crossing = {
         icon = generic_construction
-        allowed = { tag = PLT }
+        allowed = { always = no tag = PLT }
         visible = { PIL_ZAU_mutual_hardening = yes NOT = { has_country_flag = PIL_crossing_fortified } }
         available = {
             PIL_ZAU_bridge_live = yes
@@ -153,7 +153,7 @@ PIL_bop_decisions = {
 
     PIL_hear_industrial_delegates = {
         icon = generic_construction
-        allowed = { PIL_is_piltover = yes }
+        allowed = { always = no PIL_is_piltover = yes }
         visible = {
             NOT = { has_country_flag = PIL_bridge_committed }
             OR = {
@@ -182,9 +182,9 @@ PIL_bop_decisions = {
     PIL_enact_public_licensing = {
         icon = generic_construction
         allowed = { PIL_is_piltover = yes }
-        visible = { has_completed_focus = PIL_warrants NOT = { has_idea = PIL_public_licensing_policy } }
+        visible = { has_completed_focus = TC_P022 NOT = { has_idea = PIL_public_licensing_policy } }
         available = {
-            has_completed_focus = PIL_open_patents
+            has_completed_focus = TC_P021
             PIL_academy_range = yes
             NOT = { has_idea = PIL_exclusive_procurement_policy }
         }
@@ -215,7 +215,7 @@ PIL_bop_decisions = {
     PIL_claim_civilian_study = {
         icon = generic_construction
         allowed = { PIL_is_piltover = yes }
-        visible = { has_completed_focus = PIL_public_warrant_council }
+        visible = { has_completed_focus = TC_P030 }
         available = {
             PIL_public_study_available = yes
             NOT = { has_decision = PIL_repeal_public_licensing }
@@ -237,11 +237,11 @@ PIL_bop_decisions = {
         icon = generic_construction
         allowed = { PIL_is_piltover = yes }
         visible = {
-            has_completed_focus = PIL_charter_board
+            has_completed_focus = TC_P071
             NOT = { has_idea = PIL_exclusive_procurement_policy }
         }
         available = {
-            has_completed_focus = PIL_ferros
+            has_completed_focus = TC_P013
             PIL_ferros_range = yes
             NOT = {
                 OR = { has_idea = PIL_inspection_regime has_idea = PIL_public_licensing_policy }
@@ -327,7 +327,7 @@ PIL_bop_decisions = {
         icon = generic_construction
         allowed = { PIL_is_piltover = yes }
         visible = {
-            has_completed_focus = PIL_council_prerogative
+            has_completed_focus = TC_P072
             has_country_flag = PIL_requisition_draw_ready
         }
         available = {
@@ -349,7 +349,7 @@ PIL_bop_decisions = {
         icon = generic_construction
         allowed = { PIL_is_piltover = yes }
         visible = {
-            has_completed_focus = PIL_independent_inspectorate
+            has_completed_focus = TC_P038
             NOT = {
                 OR = { has_country_flag = PIL_audit_findings_pending has_country_flag = PIL_audit_concluded }
             }

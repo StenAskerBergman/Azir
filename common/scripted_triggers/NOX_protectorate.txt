@@ -1,0 +1,17 @@
+NOX_protectorate_offer_valid = {
+ NOX_emergency_managed_chair_serving = yes
+ darius = { NOT = { has_ideology = oligarchy_ideology } }
+ has_completed_focus = NOX_baseline_soldiers_leave
+ NOX_baseline_emergency_crisis = yes
+ check_variable = { NOX_trifarix_might >= 40 }
+ has_country_flag = NOX_emergency_home_payroll_paid
+ OR = { AND = { has_country_flag = NOX_emergency_losses_heard has_country_flag = NOX_emergency_swain_consented has_character = swainn } has_country_flag = NOX_emergency_independent_review_active }
+ NOT = { has_country_flag = NOX_protectorate_installed }
+}
+NOX_protectorate_governs = { has_country_flag = NOX_protectorate_installed has_country_leader = { character = darius ruling_only = yes } has_country_leader_ideology = oligarchy_ideology }
+NOX_protectorate_ending_valid = {
+ NOX_protectorate_governs = yes is_subject = no has_capitulated = no capital_scope = { is_controlled_by = ROOT } has_completed_focus = NOX_noxus_will_rise
+ has_country_flag = NOX_emergency_home_payroll_paid has_country_flag = NOX_emergency_home_reserve_released
+ OR = { has_country_flag = NOX_emergency_stability_threat_resolved has_country_flag = NOX_emergency_defensive_threat_resolved has_country_flag = NOX_basilich_claim_settled }
+ has_idea = noxianStrength NOT = { has_country_flag = NOX_emergency_ending_receipt } NOT = { has_completed_focus = NOX_remembered_forever }
+}

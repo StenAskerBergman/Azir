@@ -16,16 +16,64 @@ NOX_trifarix_initialize = {
 		set_country_flag = { flag = NOX_trifarix_vision_invested days = 180 }
 		if = { limit = { NOT = { has_variable = NOX_trifarix_guile } } set_variable = { NOX_trifarix_guile = 25 } }
 		set_country_flag = { flag = NOX_trifarix_guile_invested days = 180 }
+		set_country_flag = NOX_trifarix_initializing
 		NOX_trifarix_check_council = yes
+		clr_country_flag = NOX_trifarix_initializing
 		NOX_trifarix_refresh = yes
 	}
 }
 
+# One-time legacy initialization records the live ideology, not the interim spirits.
+NOX_trifarix_record_institution = {
+ if = { limit = { tag = NOX NOT = { has_country_flag = NOX_institution_recorded } }
+  set_country_flag = NOX_institution_recorded
+  if = { limit = { NOX_trifarix_council_governs = yes } set_country_flag = NOX_institution_council if = { limit = { has_country_flag = NOX_trifarix_abolished } set_country_flag = NOX_institution_restore_authorized } }
+  else = { set_country_flag = NOX_institution_outside }
+ }
+}
+# Record the first observed subject status as a baseline, not a new takeover.
+NOX_trifarix_observe_subjection = {
+ if = { limit = { tag = NOX has_country_flag = NOX_trifarix_initialized has_country_flag = NOX_institution_recorded }
+  if = { limit = { NOT = { has_country_flag = NOX_institution_subject_state_recorded } }
+   set_country_flag = NOX_institution_subject_state_recorded
+   if = { limit = { is_subject = no } set_country_flag = NOX_institution_observed_independent }
+  }
+  else_if = { limit = { has_country_flag = NOX_institution_observed_independent is_subject = yes }
+   NOX_trifarix_suspend_for_subjection = yes
+   clr_country_flag = NOX_institution_observed_independent
+  }
+  else_if = { limit = { is_subject = no NOT = { has_country_flag = NOX_institution_observed_independent } } set_country_flag = NOX_institution_observed_independent }
+ }
+}
+NOX_trifarix_suspend_for_subjection = {
+ if = { limit = { tag = NOX has_country_flag = NOX_institution_recorded has_country_flag = NOX_trifarix_initialized }
+  clr_country_flag = NOX_unity_emergency_restoration_recorded
+  if = { limit = { NOX_trifarix_mechanic_active = yes } NOX_trifarix_award_active_milestones = yes }
+  set_country_flag = NOX_trifarix_abolished
+  clr_country_flag = NOX_institution_council
+  clr_country_flag = NOX_institution_restore_authorized
+  set_country_flag = NOX_institution_outside
+  NOX_trifarix_refresh = yes
+ }
+}
+NOX_trifarix_remove_tiers = {
+ if = { limit = { has_idea = NOX_principle_of_might } remove_ideas = NOX_principle_of_might }
+ if = { limit = { has_idea = NOX_unyielding_might } remove_ideas = NOX_unyielding_might }
+ if = { limit = { has_idea = NOX_overwhelming_might } remove_ideas = NOX_overwhelming_might }
+ if = { limit = { has_idea = NOX_the_invincible_hand } remove_ideas = NOX_the_invincible_hand }
+ if = { limit = { has_idea = NOX_principle_of_vision } remove_ideas = NOX_principle_of_vision }
+ if = { limit = { has_idea = NOX_unclouded_vision } remove_ideas = NOX_unclouded_vision }
+ if = { limit = { has_idea = NOX_unrivalled_vision } remove_ideas = NOX_unrivalled_vision }
+ if = { limit = { has_idea = NOX_the_all_seeing_eye } remove_ideas = NOX_the_all_seeing_eye }
+ if = { limit = { has_idea = NOX_principle_of_guile } remove_ideas = NOX_principle_of_guile }
+ if = { limit = { has_idea = NOX_unseen_guile } remove_ideas = NOX_unseen_guile }
+ if = { limit = { has_idea = NOX_unfathomable_guile } remove_ideas = NOX_unfathomable_guile }
+ if = { limit = { has_idea = NOX_the_unseen_blade } remove_ideas = NOX_the_unseen_blade }
+}
 NOX_trifarix_refresh = {
-	NOX_trifarix_refresh_might = yes
-	NOX_trifarix_refresh_vision = yes
-	NOX_trifarix_refresh_guile = yes
-	NOX_trifarix_refresh_balance = yes
+ if = { limit = { NOX_trifarix_mechanic_active = yes } NOX_trifarix_refresh_might = yes NOX_trifarix_refresh_vision = yes NOX_trifarix_refresh_guile = yes }
+ else = { NOX_trifarix_remove_tiers = yes }
+ NOX_trifarix_refresh_balance = yes
 }
 
 # Input: temp variable NOX_trifarix_delta (positive or negative).
@@ -397,19 +445,31 @@ NOX_trifarix_refresh_balance = {
 # (for example after a government change). The principle spirits stay as Noxian cultural
 # identity but are frozen; the decisions and the balance spirit are disabled until it returns.
 NOX_trifarix_check_council = {
+ if = { limit = { tag = NOX NOT = { has_country_flag = NOX_institution_recorded } } set_country_flag = NOX_institution_migrating }
+ NOX_trifarix_record_institution = yes
 	if = {
 		limit = { tag = NOX has_country_flag = NOX_trifarix_initialized NOT = { has_country_flag = NOX_trifarix_abolished } NOX_trifarix_council_governs = no }
+		clr_country_flag = NOX_unity_emergency_restoration_recorded
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_initializing } NOT = { has_country_flag = NOX_trifarix_reconcile_no_preaward } NOT = { has_country_flag = NOX_institution_migrating } } NOX_trifarix_award_active_milestones = yes }
 		set_country_flag = NOX_trifarix_abolished
-		NOX_trifarix_refresh_balance = yes
+  clr_country_flag = NOX_institution_council
+  clr_country_flag = NOX_institution_restore_authorized
+  set_country_flag = NOX_institution_outside
+  NOX_trifarix_refresh = yes
 	}
 	else_if = {
-		limit = { tag = NOX has_country_flag = NOX_trifarix_abolished NOX_trifarix_council_governs = yes }
+		limit = { tag = NOX has_country_flag = NOX_trifarix_abolished NOX_trifarix_council_governs = yes has_country_flag = NOX_institution_restore_authorized }
+		NOX_trifarix_spend_inactive_milestones = yes
 		clr_country_flag = NOX_trifarix_abolished
+  clr_country_flag = NOX_institution_restore_authorized
+  clr_country_flag = NOX_institution_outside
+  set_country_flag = NOX_institution_council
 		set_country_flag = { flag = NOX_trifarix_might_invested days = 180 }
 		set_country_flag = { flag = NOX_trifarix_vision_invested days = 180 }
 		set_country_flag = { flag = NOX_trifarix_guile_invested days = 180 }
 		NOX_trifarix_refresh = yes
 	}
+ clr_country_flag = NOX_institution_migrating
 }
 
 NOX_trifarix_gain_might_10 = {
@@ -502,11 +562,33 @@ NOX_trifarix_lose_guile_5 = {
 
 # Called from on_monthly_NOX only. One-time milestones (flags NOX_trifarix_ms_*) reward reforms and
 # institutions once; neglected principles (no positive change for 180 days) lose 5 points a month.
-NOX_trifarix_monthly = {
-	NOX_trifarix_initialize = yes
-	NOX_trifarix_check_council = yes
-	if = {
-		limit = { NOX_trifarix_mechanic_active = yes }
+# Consume earned milestones without paying while the existing mechanic is inactive.
+# This conservatively marks unrecorded milestones in old inactive saves as spent.
+NOX_trifarix_spend_inactive_milestones = {
+ if = {
+  limit = { tag = NOX has_country_flag = NOX_trifarix_initialized NOX_trifarix_mechanic_active = no }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_army_effort } OR = { has_completed_focus = army_effort has_completed_focus = NOX_expand_the_warbands } } set_country_flag = NOX_trifarix_ms_army_effort }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_doctrine_effort } OR = { has_completed_focus = doctrine_effort has_completed_focus = NOX_legion_warhost_warband } } set_country_flag = NOX_trifarix_ms_doctrine_effort }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_doctrine_effort_2 } OR = { has_completed_focus = doctrine_effort_2 has_completed_focus = NOX_the_trifarian_doctrine } } set_country_flag = NOX_trifarix_ms_doctrine_effort_2 }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_special_forces } OR = { has_completed_focus = special_forces has_completed_focus = NOX_xamari_redblades } } set_country_flag = NOX_trifarix_ms_special_forces }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_extensive_conscription } OR = { has_idea = extensive_conscription has_idea = service_by_requirement has_idea = all_adults_serve has_idea = scraping_the_barrel } } set_country_flag = NOX_trifarix_ms_extensive_conscription }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_service_by_requirement } OR = { has_idea = service_by_requirement has_idea = all_adults_serve has_idea = scraping_the_barrel } } set_country_flag = NOX_trifarix_ms_service_by_requirement }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_political_effort } OR = { has_completed_focus = political_effort has_completed_focus = NOX_convene_the_trifarix } } set_country_flag = NOX_trifarix_ms_political_effort }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_political_reform } OR = { has_completed_focus = NOX_the_audience_chamber has_completed_focus = FOCUS_rt_oligarchy_2 has_completed_focus = FOCUS_rt_neutrality_2 has_completed_focus = FOCUS_rt_democratic_2 has_completed_focus = FOCUS_rt_absolutists_2 has_completed_focus = FOCUS_rt_fascism_2 has_completed_focus = FOCUS_rt_mages_2 has_completed_focus = FOCUS_rt_theocracy_2 has_completed_focus = FOCUS_rt_royalist_2 has_completed_focus = FOCUS_rt_chiefdom_2 has_completed_focus = FOCUS_rt_communism_2 has_completed_focus = FOCUS_rt_desolation_2 } } set_country_flag = NOX_trifarix_ms_political_reform }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_research_slot_4 } amount_research_slots > 3 } set_country_flag = NOX_trifarix_ms_research_slot_4 }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_research_slot_5 } amount_research_slots > 4 } set_country_flag = NOX_trifarix_ms_research_slot_5 }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_research_slot_6 } amount_research_slots > 5 } set_country_flag = NOX_trifarix_ms_research_slot_6 }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_technology_sharing } OR = { has_completed_focus = technology_sharing has_country_flag = NOX_baseline_pil_exchange_success AND = { has_completed_focus = NOX_the_city_of_progress NOT = { has_country_flag = NOX_baseline_pil_open } } } } set_country_flag = NOX_trifarix_ms_technology_sharing }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_intelligence_agency } has_intelligence_agency = yes } set_country_flag = NOX_trifarix_ms_intelligence_agency }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_clientelism } OR = { has_completed_focus = FOCUS_rt_oligarchy_3 has_completed_focus = NOX_the_great_houses } } set_country_flag = NOX_trifarix_ms_clientelism }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_interventionism } OR = { has_completed_focus = interventionism_focus has_completed_focus = NOX_whispers_in_foreign_courts } } set_country_flag = NOX_trifarix_ms_interventionism }
+ }
+}
+
+# Apply already-earned milestones before suspension, without decay or crisis processing.
+NOX_trifarix_award_active_milestones = {
+ if = {
+  limit = { NOX_trifarix_mechanic_active = yes }
 		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_army_effort } OR = { has_completed_focus = army_effort has_completed_focus = NOX_expand_the_warbands } } set_country_flag = NOX_trifarix_ms_army_effort NOX_trifarix_gain_might_5 = yes }
 		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_doctrine_effort } OR = { has_completed_focus = doctrine_effort has_completed_focus = NOX_legion_warhost_warband } } set_country_flag = NOX_trifarix_ms_doctrine_effort NOX_trifarix_gain_might_5 = yes }
 		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_doctrine_effort_2 } OR = { has_completed_focus = doctrine_effort_2 has_completed_focus = NOX_the_trifarian_doctrine } } set_country_flag = NOX_trifarix_ms_doctrine_effort_2 NOX_trifarix_gain_might_5 = yes }
@@ -518,10 +600,22 @@ NOX_trifarix_monthly = {
 		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_research_slot_4 } amount_research_slots > 3 } set_country_flag = NOX_trifarix_ms_research_slot_4 NOX_trifarix_gain_vision_5 = yes }
 		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_research_slot_5 } amount_research_slots > 4 } set_country_flag = NOX_trifarix_ms_research_slot_5 NOX_trifarix_gain_vision_5 = yes }
 		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_research_slot_6 } amount_research_slots > 5 } set_country_flag = NOX_trifarix_ms_research_slot_6 NOX_trifarix_gain_vision_5 = yes }
-		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_technology_sharing } OR = { has_completed_focus = technology_sharing has_completed_focus = NOX_the_city_of_progress } } set_country_flag = NOX_trifarix_ms_technology_sharing NOX_trifarix_gain_vision_5 = yes }
+		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_technology_sharing } OR = { has_completed_focus = technology_sharing has_country_flag = NOX_baseline_pil_exchange_success AND = { has_completed_focus = NOX_the_city_of_progress NOT = { has_country_flag = NOX_baseline_pil_open } } } } set_country_flag = NOX_trifarix_ms_technology_sharing NOX_trifarix_gain_vision_5 = yes }
 		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_intelligence_agency } has_intelligence_agency = yes } set_country_flag = NOX_trifarix_ms_intelligence_agency NOX_trifarix_gain_guile_10 = yes }
 		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_clientelism } OR = { has_completed_focus = FOCUS_rt_oligarchy_3 has_completed_focus = NOX_the_great_houses } } set_country_flag = NOX_trifarix_ms_clientelism NOX_trifarix_gain_guile_5 = yes }
 		if = { limit = { NOT = { has_country_flag = NOX_trifarix_ms_interventionism } OR = { has_completed_focus = interventionism_focus has_completed_focus = NOX_whispers_in_foreign_courts } } set_country_flag = NOX_trifarix_ms_interventionism NOX_trifarix_gain_guile_5 = yes }
+ }
+}
+
+NOX_trifarix_monthly = {
+	NOX_trifarix_initialize = yes
+	# A monthly-first legacy load cannot establish a pre-suspension transition.
+	if = { limit = { tag = NOX has_country_flag = NOX_trifarix_initialized NOT = { has_country_flag = NOX_trifarix_abolished } NOX_trifarix_council_governs = no } set_country_flag = NOX_trifarix_reconcile_no_preaward NOX_trifarix_check_council = yes clr_country_flag = NOX_trifarix_reconcile_no_preaward }
+	NOX_trifarix_spend_inactive_milestones = yes
+	NOX_trifarix_check_council = yes
+	if = {
+		limit = { NOX_trifarix_mechanic_active = yes }
+		NOX_trifarix_award_active_milestones = yes
 		# Political crisis: stability below 30%, at most once every 180 days
 		if = {
 			limit = { has_stability < 0.30 NOT = { has_country_flag = NOX_trifarix_crisis_cooldown } }

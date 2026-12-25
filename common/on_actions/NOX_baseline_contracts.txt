@@ -1,0 +1,9 @@
+on_actions = {
+ on_daily_NOX = { effect = {
+  if = { limit = { has_idea = NOX_avenge_the_placidium_idea NOT = { has_war_with = ION } } remove_ideas = NOX_avenge_the_placidium_idea }
+  NOX_warmason_contract_review = yes
+  # A new paid proposal is held until the supervised survey is delivered.
+  if = { limit = { has_country_flag = NOX_warmason_survey_escrow_20 NOT = { has_country_flag = NOX_baseline_survey_pending } NOT = { NOX_warmason_contract_valid = yes } } NOX_warmason_refund_survey_escrow = yes }
+ } }
+ on_daily_WAR = { effect = { NOX_warmason_contract_review = yes } }
+}

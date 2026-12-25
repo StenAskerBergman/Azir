@@ -1,0 +1,19 @@
+# Native startup guards — 18 December 2026
+
+The baseline is diagnostics/log-cleanup/2026-12-18-native/error.log, including the 990.01.01.12 history/startup diagnostics. No native launch was performed by this repair agent.
+
+| Baseline source | Cause and repair | Preserved behavior |
+| --- | --- | --- |
+| common/on_actions/12_wuw_on_actions.txt:2019, :2024 | DLC presence alone attempted Belgian colonial units on Runeterra state 295. Require BEL exists, owns the Force Publique template and controls state 295 before the existing block. | Both exact unit strings, ownership, experience/equipment ratios and prioritized provinces remain unchanged. |
+| common/on_actions/14_sea_on_actions.txt:201–387 | Great Wall startup executed Chinese-map effects under DLC-only eligibility, including 16 state flag setters and invalid Runeterra state IDs. Require CHI exists in addition to the DLC. CHI has no starting states in the integrated Runeterra campaign. | All 16 original state blocks, province modifier lists and global array entries remain intact for an eligible Chinese campaign. This guard restores missing country eligibility; it does not assert portability to arbitrary future custom maps. |
+| common/on_actions/16_taog_on_actions.txt:1269, :1272 | Absent SIA and unrecruited SIA characters were used as scopes. Require SIA exists for the Siam startup block, then guard each original character flag operation with has_character. | Age variable, birthday event, characters and exact flag value remain unchanged. No character is added or recruited. |
+| history/countries/DEM - Demacia.txt:42 | Setting MRE's occupation law failed because DEM has no occupied MRE population at this opening. Require a DEM-controlled state with resistance whose occupied_country_tag is MRE before entering the unchanged law scope. | The original local_police_force_garrison choice remains available if an opening actually includes MRE occupation. The guard adds no recurring logic or future occupation policy. |
+| common/on_actions/azir_regional_resources.txt:5 | A scripted effect was invoked from on_startup's empty scope. Enter fixed state 51 (The Academy) before invoking the existing once-only helper. | All original state-specific deposits and the global once-only flag remain in the untouched common/scripted_effects/azir_regional_resources.txt. Deterministic single invocation, with no country iteration or random scope. |
+
+## Evidence and limits
+
+[Exact edit receipt](native-startup-guards-receipt.json) contains all before/after blocks, hashes and inverse-restoration results. All five full-file inverse hashes pass, proving no edits outside the recorded replacements. All five files have balanced lexical blocks. Existing original DEM UTF-8 BOM and unrelated content are preserved. No validators were modified. `git diff --check` reports only the pre-existing support_weaponry/fireteam_weaponry CRLF lines 20–21 in the shared DEM diff; the new law block uses LF and adds no whitespace warning.
+
+The installed trigger reference documents has_template as COUNTRY (documentation/triggers_documentation.md:4769), has_character as COUNTRY (:3293), has_resistance as STATE (:4532) and occupied_country_tag as STATE (:6702). State 51 exists in local history/states/51-The Academy.txt and is the first intended deposit in the existing resource helper. No gameplay or character design decision is required by these eligibility/scope corrections.
+
+Native proof remains pending. In a fresh integrated campaign, inspect startup logs for absence of the BEL create_unit, Great Wall invalid-state flag, SIA missing-character, DEM occupation-law and regional-resource invalid-scope diagnostics. Check the original advanced_components/petricite/azirite/whipwillow/shimmer deposits on the named target states and confirm reload does not duplicate deposits. Script guards cannot establish a clean native run or gameplay acceptance.

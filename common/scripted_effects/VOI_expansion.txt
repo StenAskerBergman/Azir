@@ -1,0 +1,59 @@
+# Country scope, ROOT is the Void. The monthly debit and conversion are
+# identical everywhere, so current population ranks remaining food directly.
+VOI_ai_set_opponent_limit = {
+    set_temp_variable = { VOI_opponent_limit = num_divisions }
+    multiply_temp_variable = { VOI_opponent_limit = 1.5 }
+}
+
+VOI_ai_plan_invasion = {
+    VOI_ai_set_opponent_limit = yes
+    set_temp_variable = { VOI_best_population = 0 }
+    every_neighbor_country = {
+        limit = { VOI_ai_valid_neighbour = yes }
+        every_owned_state = {
+            limit = { VOI_ai_peace_target = yes }
+            # Compare inside the loop, after the previous state updated the maximum.
+            if = {
+                limit = { check_variable = { state_population_k > VOI_best_population } }
+                set_temp_variable = { VOI_best_population = state_population_k }
+                save_event_target_as = VOI_ai_objective
+            }
+        }
+    }
+    if = {
+        limit = { check_variable = { VOI_best_population > 0 } }
+        event_target:VOI_ai_objective = {
+            owner = {
+                save_event_target_as = VOI_ai_opponent
+                ROOT = { add_ai_strategy = { type = prepare_for_war id = PREV value = 100 } }
+            }
+        }
+        set_country_flag = { flag = VOI_ai_preparing days = 35 }
+        country_event = { id = voi_expansion.1 days = 30 }
+    }
+}
+
+# The weekly front request is separate from target selection. It also works
+# when another country attacked first or several governments join the defence.
+VOI_ai_prioritise_front = {
+    set_temp_variable = { VOI_best_population = 0 }
+    every_enemy_country = {
+        every_controlled_state = {
+            limit = {
+                VOI_ai_living_border = yes
+                owner = { has_war_with = ROOT }
+            }
+            if = {
+                limit = { check_variable = { state_population_k > VOI_best_population } }
+                set_temp_variable = { VOI_best_population = state_population_k }
+                save_event_target_as = VOI_ai_front
+            }
+        }
+    }
+    if = {
+        limit = { check_variable = { VOI_best_population > 0 } }
+        event_target:VOI_ai_front = {
+            set_state_flag = { flag = VOI_ai_feeding_front days = 7 }
+        }
+    }
+}

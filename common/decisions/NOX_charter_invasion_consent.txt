@@ -1,0 +1,38 @@
+NOX_trifarix_category = {
+ NOX_charter_ask_del_expedition = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no days_re_enable = 30
+  visible = { NOX_charter_chamber_governs = yes NOX_charter_district_178_honored = yes }
+  available = { has_country_flag = NOX_charter_payroll_paid 178 = { is_owned_and_controlled_by = DEL } DEL = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = DEL } } NOT = { has_war_with = DEL } NOT = { has_country_flag = NOX_charter_invasion_178_consent } NOT = { has_country_flag = NOX_charter_invasion_178_pending } }
+  complete_effect = { set_country_flag = { flag = NOX_charter_invasion_178_pending days = 21 } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_charter_ask_rokrund_expedition = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no days_re_enable = 30
+  visible = { NOX_charter_chamber_governs = yes NOX_charter_district_171_honored = yes }
+  available = { has_country_flag = NOX_charter_payroll_paid 171 = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = NOX_rokrund_local_coercive } NOT = { has_country_flag = NOX_charter_invasion_171_consent } }
+  complete_effect = { country_event = { id = nox_charter_expedition.1 } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_charter_ask_basilich_expedition = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no days_re_enable = 30
+  visible = { NOX_charter_chamber_governs = yes NOX_charter_district_202_honored = yes }
+  available = { has_country_flag = NOX_charter_payroll_paid 202 = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = NOX_basilich_levy_coercive } NOT = { has_country_flag = NOX_charter_invasion_202_consent } }
+  complete_effect = { country_event = { id = nox_charter_expedition.2 } }
+  ai_will_do = { factor = 1 }
+ }
+}
+DEL_mine_accounts_category = {
+ NOX_charter_del_expedition_accept = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { NOX = { has_country_flag = NOX_charter_invasion_178_pending } }
+  available = { 178 = { is_owned_and_controlled_by = DEL } has_capitulated = no capital_scope = { is_controlled_by = DEL } NOX = { NOX_charter_chamber_governs = yes has_country_flag = NOX_charter_payroll_paid NOX_charter_district_178_honored = yes NOT = { has_war_with = DEL } } }
+  complete_effect = { if = { limit = { 178 = { is_owned_and_controlled_by = DEL } has_capitulated = no capital_scope = { is_controlled_by = DEL } NOX = { has_country_flag = NOX_charter_invasion_178_pending NOX_charter_chamber_governs = yes has_country_flag = NOX_charter_payroll_paid NOX_charter_district_178_honored = yes NOT = { has_war_with = DEL } } } NOX = { clr_country_flag = NOX_charter_invasion_178_pending set_country_flag = { flag = NOX_charter_invasion_178_consent days = 180 } } } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_charter_del_expedition_refuse = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { NOX = { has_country_flag = NOX_charter_invasion_178_pending } }
+  complete_effect = { NOX = { clr_country_flag = NOX_charter_invasion_178_pending } }
+  ai_will_do = { factor = 1 }
+ }
+}

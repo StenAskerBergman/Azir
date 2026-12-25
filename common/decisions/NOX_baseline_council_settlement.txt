@@ -1,0 +1,58 @@
+# A bounded domestic settlement; it does not claim the four proposed campaign endings.
+NOX_trifarix_category = {
+ # An old reviewed case or a new loss needs an actual hearing in this exile period.
+ NOX_council_hear_rokrund_exile = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_a_council_that_endures has_country_flag = NOX_rokrund_case_reviewed NOT = { has_country_flag = NOX_council_settlement_receipt } NOT = { has_completed_focus = NOX_remembered_forever } }
+  available = { NOT = { 171 = { is_owned_and_controlled_by = ROOT } } has_capitulated = no has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes NOT = { has_idea = NOX_baseline_emergency_council } NOT = { has_idea = NOX_baseline_sealed_cabinet } NOT = { has_completed_focus = NOX_baseline_provincial_charter } NOT = { has_country_flag = NOX_council_exile_hearing } }
+  cost = 0
+  fire_only_once = no
+  complete_effect = { set_country_flag = NOX_council_exile_hearing }
+  ai_will_do = { factor = 1 }
+ }
+ # Record a new, continuous 180-day period; earlier unrecorded absence does not count.
+ NOX_council_begin_rokrund_exile = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_a_council_that_endures NOT = { has_country_flag = NOX_council_settlement_receipt } NOT = { has_completed_focus = NOX_remembered_forever } }
+  available = { NOX_council_rokrund_exile_valid = yes NOT = { has_country_flag = NOX_council_exile_started } NOT = { has_country_flag = NOX_council_exile_complete } }
+  cost = 0
+  fire_only_once = no
+  complete_effect = { set_country_flag = NOX_council_exile_started set_country_flag = { flag = NOX_council_exile_wait days = 180 } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_council_settlement = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_a_council_that_endures NOT = { has_country_flag = NOX_council_settlement_receipt } NOT = { has_completed_focus = NOX_remembered_forever } }
+  available = {
+   has_completed_focus = NOX_focus_on_unity
+   has_country_leader = { character = swainn ruling_only = yes }
+   NOX_trifarix_mechanic_active = yes
+   has_idea = noxianStrength
+   NOT = { has_idea = NOX_stand_with_noxus }
+   NOT = { has_idea = NOX_baseline_emergency_council }
+   NOT = { has_idea = NOX_baseline_sealed_cabinet }
+   NOT = { has_completed_focus = NOX_baseline_provincial_charter }
+   has_war = no
+   OR = {
+    AND = { has_country_flag = NOX_rokrund_case_reviewed has_country_flag = NOX_rokrund_local_resolved NOT = { has_country_flag = NOX_rokrund_local_coercive } 171 = { is_owned_and_controlled_by = ROOT } }
+    AND = { has_country_flag = NOX_council_exile_complete NOX_council_rokrund_exile_valid = yes }
+   }
+   has_country_flag = NOX_audience_heard_might
+   has_country_flag = NOX_audience_heard_vision
+   has_country_flag = NOX_audience_heard_guile
+   check_variable = { NOX_trifarix_might > 24 }
+   check_variable = { NOX_trifarix_vision > 24 }
+   check_variable = { NOX_trifarix_guile > 24 }
+  }
+  cost = 25
+  fire_only_once = yes
+  complete_effect = {
+   set_country_flag = NOX_council_settlement_receipt
+   swap_ideas = { remove_idea = noxianStrength add_idea = NOX_council_settlement_idea }
+  }
+  ai_will_do = { factor = 1 }
+ }
+}

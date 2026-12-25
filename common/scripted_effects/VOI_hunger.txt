@@ -1,0 +1,90 @@
+# Country scope, the actual host may be the dynamic side of the civil war.
+VOI_hunger_progress = {
+    if = {
+        limit = { NOT = { has_global_flag = VOI_hunger_underway } }
+        save_global_event_target_as = VOI_hunger_host
+        set_global_flag = VOI_hunger_underway
+        every_country = {
+            limit = { VOI_hunger_nation = yes }
+            country_event = { id = voi_hunger.1 }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = VOI_hunger_border_warned }
+            VOI_resistance_still_fighting = yes
+            count_triggers = {
+                amount = 2
+                controls_state = 92
+                controls_state = 93
+                controls_state = 95
+                controls_state = 98
+            }
+        }
+        set_global_flag = VOI_hunger_border_warned
+        every_country = {
+            limit = { VOI_hunger_nation = yes is_neighbor_of = event_target:VOI_hunger_host }
+            country_event = { id = voi_hunger.2 }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { has_country_flag = VOI_rupture_exhausted }
+            VOI_resistance_still_fighting = no
+        }
+        set_country_flag = VOI_rupture_exhausted
+        set_global_flag = VOI_hunger_ceasefires
+        country_event = { id = voi_hunger.9 }
+        every_country = {
+            limit = { VOI_hunger_nation = yes }
+            country_event = { id = voi_hunger.3 }
+        }
+    }
+    # Depletion and invasion can occur in either order.
+    if = {
+        limit = {
+            NOT = { has_global_flag = VOI_hunger_summit }
+            OR = {
+                92 = { has_state_flag = VOI_population_depleted }
+                93 = { has_state_flag = VOI_population_depleted }
+                95 = { has_state_flag = VOI_population_depleted }
+                98 = { has_state_flag = VOI_population_depleted }
+            }
+        }
+        set_global_flag = VOI_hunger_summit
+        every_country = {
+            limit = { VOI_hunger_nation = yes }
+            country_event = { id = voi_hunger.4 }
+        }
+    }
+    if = {
+        limit = { any_enemy_country = { VOI_hunger_nation = yes has_defensive_war_with = ROOT } }
+        every_enemy_country = {
+            limit = {
+                VOI_hunger_nation = yes
+                has_defensive_war_with = ROOT
+                NOT = { has_country_flag = VOI_hunger_appealed }
+            }
+            set_country_flag = VOI_hunger_appealed
+            save_event_target_as = VOI_hunger_defender
+            every_country = {
+                limit = {
+                    VOI_hunger_can_defend = yes
+                    NOT = { has_country_flag = VOI_hunger_invited }
+                }
+                set_country_flag = VOI_hunger_invited
+                country_event = { id = voi_hunger.5 }
+            }
+        }
+    }
+}
+
+VOI_end_hunger = {
+    clr_global_flag = VOI_hunger_underway
+    clr_global_flag = VOI_hunger_ceasefires
+    set_global_flag = VOI_hunger_ended
+    every_country = {
+        limit = { VOI_hunger_nation = yes }
+        country_event = { id = voi_hunger.6 }
+    }
+}

@@ -1,0 +1,28 @@
+focus_tree = {
+ id = BLZ_port_tree
+ country = { factor = 0 modifier = { add = 100 original_tag = BLZ } }
+ default = no
+ initial_show_position = { focus = BLZ_open_port_books }
+ shared_focus = industrial_effort
+ shared_focus = army_effort
+ shared_focus = aviation_effort
+ shared_focus = naval_effort
+ shared_focus = political_effort
+ focus = {
+  id = BLZ_open_port_books icon = GFX_goal_generic_construction x = 56 y = 0 cost = 5
+  completion_reward = { add_political_power = 20 set_country_flag = BLZ_port_accounts_open }
+  ai_will_do = { factor = 10 }
+ }
+ focus = {
+  id = BLZ_barrels_wells icon = GFX_goal_generic_construction x = 55 y = 1 cost = 5
+  prerequisite = { focus = BLZ_open_port_books }
+  completion_reward = { add_stability = 0.02 }
+  ai_will_do = { factor = 10 }
+ }
+ focus = {
+  id = BLZ_hearing_in_the_bells icon = GFX_goal_generic_political_pressure x = 57 y = 1 cost = 5
+  prerequisite = { focus = BLZ_open_port_books }
+  completion_reward = { add_political_power = 20 set_country_flag = BLZ_merchant_testimony }
+  ai_will_do = { factor = 10 }
+ }
+}

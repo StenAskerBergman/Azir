@@ -1,0 +1,28 @@
+# Each office must be heard once per round; the permanent receipts record actual hearings.
+NOX_council_audience_close_round = {
+ set_country_flag = { flag = NOX_audience_cooldown days = 120 }
+ if = {
+  limit = { has_country_flag = NOX_audience_round_vision has_country_flag = NOX_audience_round_might has_country_flag = NOX_audience_round_guile }
+  clr_country_flag = NOX_audience_round_vision
+  clr_country_flag = NOX_audience_round_might
+  clr_country_flag = NOX_audience_round_guile
+ }
+}
+NOX_council_hear_vision = {
+ set_country_flag = NOX_audience_heard_vision
+ set_country_flag = NOX_audience_round_vision
+ NOX_trifarix_gain_vision_5 = yes
+ NOX_council_audience_close_round = yes
+}
+NOX_council_hear_might = {
+ set_country_flag = NOX_audience_heard_might
+ set_country_flag = NOX_audience_round_might
+ NOX_trifarix_gain_might_5 = yes
+ NOX_council_audience_close_round = yes
+}
+NOX_council_hear_guile = {
+ set_country_flag = NOX_audience_heard_guile
+ set_country_flag = NOX_audience_round_guile
+ NOX_trifarix_gain_guile_5 = yes
+ NOX_council_audience_close_round = yes
+}

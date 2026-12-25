@@ -1,0 +1,55 @@
+# Country scope. Follow the actual host, including the dynamic rebel tag.
+VOI_ai_host = {
+    is_ai = yes
+    has_country_flag = VOI_rupture_exhausted
+    has_country_flag = VOI_primary_civil_war_side
+    VOI_feeds_broods = yes
+    VOI_hunger_active = yes
+    tag = event_target:VOI_hunger_host
+}
+
+VOI_ai_can_expand = {
+    VOI_ai_host = yes
+    has_war = no
+    has_civil_war = no
+    has_border_war = no
+    is_subject = no
+    num_divisions > 5
+    has_country_flag = { flag = VOI_rupture_exhausted days > 59 }
+}
+
+# Candidate country in scope, host is ROOT. Count formations rather than
+# manpower because pure broods have no human personnel.
+VOI_ai_valid_neighbour = {
+    exists = yes
+    has_capitulated = no
+    is_neighbor_of = ROOT
+    NOT = { is_puppet_of = ROOT }
+    NOT = { check_variable = { num_divisions > VOI_opponent_limit } }
+    ROOT = {
+        can_declare_war_on = PREV
+        NOR = {
+            is_in_faction_with = PREV
+            has_non_aggression_pact_with = PREV
+            has_truce_with = PREV
+            has_guaranteed = PREV
+        }
+    }
+}
+
+# State scope. An occupied state in a third party's war is not an invasion route.
+VOI_ai_living_border = {
+    state_population > 0
+    NOT = { has_state_flag = VOI_population_depleted }
+    any_neighbor_state = { is_controlled_by = ROOT }
+}
+
+VOI_ai_peace_target = {
+    VOI_ai_living_border = yes
+    is_controlled_by = OWNER
+    owner = { has_full_control_of_state = PREV }
+    any_neighbor_state = {
+        is_owned_and_controlled_by = ROOT
+        is_demilitarized_zone = no
+    }
+}

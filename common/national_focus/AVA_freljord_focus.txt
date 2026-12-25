@@ -23,7 +23,11 @@ focus_tree = {
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
-		completion_reward = { add_political_power = 50 custom_effect_tooltip = AVA_heir_tt }
+		completion_reward = {
+			add_political_power = 50
+			custom_effect_tooltip = AVA_heir_tt
+			if = { limit = { has_country_leader = { character = AVA_ashe ruling_only = yes } } add_ideas = AVA_avarosa_heritage }
+		}
 	}
 
 	focus = {
@@ -47,7 +51,7 @@ focus_tree = {
 		prerequisite = { focus = AVA_remember_the_ebrataal }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
-		completion_reward = { add_stability = 0.03 set_country_flag = AVA_coalition_open unlock_decision_category_tooltip = AVA_hearth_compact_category }
+		completion_reward = { add_stability = 0.03 set_country_flag = AVA_coalition_open unlock_decision_category_tooltip = AVA_hearth_compact_category set_country_flag = AVA_tribal_gathering_started country_event = ava_tribal_promises.1 }
 	}
 
 	focus = {
@@ -370,6 +374,7 @@ focus_tree = {
 				}
 			}
 			add_ideas = AVA_hearth_shield
+			add_ideas = AVA_frost_archers
 			if = {
 				limit = { has_country_flag = AVA_braum_teaches }
 				army_experience = 15
@@ -410,6 +415,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			add_ideas = AVA_northern_scouts
+			add_ideas = AVA_ice_fortresses
 			every_owned_state = {
 				limit = {
 					is_core_of = ROOT
@@ -625,9 +632,35 @@ focus_tree = {
 		y = 13
 		cost = 10
 		prerequisite = { focus = AVA_the_covenant_of_the_north }
+		available = { AVA_tribal_priority_resolved = yes }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
-		completion_reward = { add_ideas = AVA_federation_of_the_north_idea }
+		completion_reward = { add_ideas = AVA_federation_of_the_north_idea country_event = ava_tribal_promises.2 }
+	}
+
+	focus = {
+		id = AVA_story_frostpriests
+		icon = GFX_goal_generic_political_pressure
+		x = 19
+		y = 3
+		cost = 5
+		prerequisite = { focus = AVA_one_tribe_one_people }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = ava_frost_inquiry.1 }
+	}
+
+	focus = {
+		id = AVA_story_frozen_north
+		icon = GFX_goal_generic_political_pressure
+		x = 19
+		y = 4
+		cost = 5
+		prerequisite = { focus = AVA_story_frostpriests }
+		available = { has_country_flag = AVA_frost_inquiry_open }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = ava_frost_inquiry.2 }
 	}
 
 }

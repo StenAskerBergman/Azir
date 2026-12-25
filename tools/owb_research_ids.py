@@ -92,7 +92,7 @@ def inventory():
         for ident, locations in sorted(records.items()):
             conflicts = installed[domain].get(ident, [])
             # Share the infantry archetype, but keep the imported first model
-            # distinct from Muster Arms, which histories and aid still grant.
+            # distinct from Basic Arms, which histories and aid still grant.
             shared = domain == "equipments" and ident in {"convoy", "convoy_1", "infantry_equipment", "support_equipment"}
             target = "owb_" + ident if conflicts and not shared else ident
             if target != ident and (target in installed[domain] or target in records):

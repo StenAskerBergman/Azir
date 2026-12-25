@@ -1,0 +1,11 @@
+on_actions = {
+ on_daily_NOX = { effect = {
+  # Close an expired or invalid proposal exactly once, including a dismissed popup.
+  if = { limit = { has_country_flag = NOX_charter_district_pending has_country_flag = NOX_charter_basilich_port_pending OR = { NOT = { has_country_flag = NOX_charter_district_reply_window } NOT = { NOX_charter_chamber_governs = yes } has_capitulated = yes NOT = { capital_scope = { is_controlled_by = ROOT } } NOT = { 202 = { is_owned_and_controlled_by = ROOT } } has_country_flag = NOX_basilich_levy_coercive } }
+   clr_country_flag = NOX_charter_district_pending
+   clr_country_flag = NOX_charter_basilich_port_pending
+   clr_country_flag = NOX_charter_district_reply_window
+   add_political_power = 35
+  }
+ } }
+}

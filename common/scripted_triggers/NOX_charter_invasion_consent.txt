@@ -1,0 +1,14 @@
+NOX_charter_invasion_consent_ready = {
+ has_country_flag = NOX_charter_payroll_paid
+ OR = {
+  AND = { NOX_charter_invasion_171_valid = yes NOX_charter_invasion_202_valid = yes }
+  AND = { NOX_charter_invasion_171_valid = yes NOX_charter_invasion_178_valid = yes }
+  AND = { NOX_charter_invasion_202_valid = yes NOX_charter_invasion_178_valid = yes }
+ }
+}
+NOX_charter_invasion_171_valid = { NOX_charter_district_171_honored = yes 171 = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = NOX_rokrund_local_coercive } has_country_flag = NOX_charter_invasion_171_consent }
+NOX_charter_invasion_202_valid = { NOX_charter_district_202_honored = yes NOT = { has_country_flag = NOX_basilich_levy_coercive } OR = { AND = { 202 = { is_owned_and_controlled_by = ROOT } has_country_flag = NOX_charter_invasion_202_consent } NOX_charter_foreign_202_consent_valid = yes } }
+NOX_charter_foreign_202_context = { NOX_charter_port_owner_eligible = yes has_country_flag = NOX_charter_payroll_paid NOX_charter_district_202_honored = yes }
+NOX_charter_foreign_202_target_valid = { NOX_charter_foreign_202_context = yes 202 = { is_owned_and_controlled_by = event_target:NOX_charter_invasion_202_recipient } }
+NOX_charter_foreign_202_consent_valid = { NOX_charter_foreign_202_target_valid = yes has_country_flag = NOX_charter_invasion_202_foreign_consent }
+NOX_charter_invasion_178_valid = { NOX_charter_district_178_honored = yes 178 = { is_owned_and_controlled_by = DEL } DEL = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = DEL } } NOT = { has_war_with = DEL } has_country_flag = NOX_charter_invasion_178_consent }

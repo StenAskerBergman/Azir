@@ -1,0 +1,27 @@
+# These are personal undertakings, distinct from votes by the three offices.
+# A reservation must still be live when a proposal is recorded or used.
+NOX_charter_personal_terms_context = {
+ NOX_charter_reservation_valid = yes
+ is_subject = no
+ has_character = swainn
+ has_country_leader = { character = swainn ruling_only = yes }
+ has_character = darius
+ any_army_leader = { is_character = darius }
+}
+NOX_charter_personal_terms_ready = {
+ NOX_charter_personal_terms_context = yes
+ NOX_charter_vision_live = yes
+ has_country_flag = NOX_charter_swain_withdrawal_terms
+ OR = {
+  AND = { has_country_flag = NOX_charter_darius_service_terms has_country_flag = NOX_charter_payroll_paid }
+  AND = { has_country_flag = NOX_charter_darius_refusal_terms has_country_flag = NOX_charter_payroll_deferred NOT = { has_country_flag = NOX_charter_payroll_window } NOT = { has_country_flag = NOX_charter_payroll_paid } }
+ }
+ NOX_charter_waiver_valid = yes
+}
+NOX_charter_chamber_governs = {
+ original_tag = NOX
+ is_subject = no
+ has_country_flag = NOX_charter_chamber_installed
+ has_country_leader = { character = NOX_chamber_of_stewards ruling_only = yes }
+ has_country_leader_ideology = oligarchy_ideology
+}

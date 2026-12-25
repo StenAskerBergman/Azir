@@ -1,0 +1,890 @@
+ZAU_bop_decisions = {
+    TC_Z_recall = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_Z207_done TC_free_ballot = yes }
+        available = { always = yes }
+        cost = 35
+        complete_effect = { set_country_flag = TC_session }
+        ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { OR = { AND = { TC_seek_common = yes NOT = { has_country_flag = TC_G_public } } AND = { TC_corporate_government = yes NOT = { has_country_flag = TC_G_exclusive } } } } } }
+    }
+    TC_Z_adjourn = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_session }
+        available = { TC_Z_sitting = yes }
+        cost = 0
+        complete_effect = { clr_country_flag = TC_session set_country_flag = { flag = TC_term days = 180 } }
+        ai_will_do = { factor = 1 modifier = { factor = 0 OR = { AND = { TC_seek_common = yes NOT = { has_country_flag = TC_G_public } } AND = { TC_corporate_government = yes NOT = { has_country_flag = TC_G_exclusive } } } } }
+    }
+    TC_recall_stewards = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_session has_country_flag = TC_Z023_done NOT = { has_country_flag = TC_Z023_active } has_country_flag = TC_Z_retired }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_Z023 = yes TC_seat_G_public = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_Z023 = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_session has_country_flag = TC_Z023_done NOT = { has_country_flag = TC_Z023_active } NOT = { has_country_flag = TC_Z_retired } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_Z023 = yes TC_seat_G_public = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_Z035 = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_session has_country_flag = TC_Z035_done NOT = { has_country_flag = TC_Z035_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_Z035 = yes TC_seat_G_contested = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_Z050 = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_session has_country_flag = TC_Z050_done NOT = { has_country_flag = TC_Z050_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_Z050 = yes TC_seat_G_public = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_Z062 = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_session has_country_flag = TC_Z062_done NOT = { has_country_flag = TC_Z062_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_Z062 = yes TC_seat_G_exclusive = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_Z073 = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_session has_country_flag = TC_Z073_done NOT = { has_country_flag = TC_Z073_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_Z073 = yes TC_seat_G_contested = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_Z084 = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_session has_country_flag = TC_Z084_done NOT = { has_country_flag = TC_Z084_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_Z084 = yes TC_seat_G_contested = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_Z_G_public = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_G_public } }
+        available = { NOT = { has_country_flag = TC_G_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } has_country_flag = TC_Z207_done has_country_flag = TC_session NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_G_public = yes set_country_flag = { flag = TC_G_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } clr_country_flag = TC_session set_country_flag = { flag = TC_term days = 180 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_Z_G_contested = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_G_public has_country_flag = TC_G_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_G_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } has_country_flag = TC_Z207_done has_country_flag = TC_session NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 40
+        complete_effect = { TC_seat_G_contested = yes set_country_flag = { flag = TC_G_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } clr_country_flag = TC_session set_country_flag = { flag = TC_term days = 180 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_Z_G_exclusive = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_G_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_G_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } has_country_flag = TC_Z207_done has_country_flag = TC_session } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_G_exclusive = yes set_country_flag = { flag = TC_G_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } clr_country_flag = TC_session set_country_flag = { flag = TC_term days = 180 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_Z_J_public = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_J_public } }
+        available = { NOT = { has_country_flag = TC_J_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_J_public = yes set_country_flag = { flag = TC_J_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_Z_J_contested = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_J_public has_country_flag = TC_J_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_J_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } }
+        cost = 40
+        complete_effect = { TC_seat_J_contested = yes set_country_flag = { flag = TC_J_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = no TC_seek_primacy = no } } } }
+    }
+    TC_Z_J_exclusive = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_J_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_J_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_J_exclusive = yes set_country_flag = { flag = TC_J_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_Z_S_public = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_S_public } }
+        available = { NOT = { has_country_flag = TC_S_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_S_public = yes set_country_flag = { flag = TC_S_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_Z_S_contested = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_S_public has_country_flag = TC_S_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_S_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } }
+        cost = 40
+        complete_effect = { TC_seat_S_contested = yes set_country_flag = { flag = TC_S_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = no TC_seek_primacy = no } } } }
+    }
+    TC_Z_S_exclusive = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_S_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_S_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_S_exclusive = yes set_country_flag = { flag = TC_S_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_Z_I_public = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_I_public } }
+        available = { NOT = { has_country_flag = TC_I_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_I_public = yes set_country_flag = { flag = TC_I_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_Z_I_contested = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_I_public has_country_flag = TC_I_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_I_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } }
+        cost = 40
+        complete_effect = { TC_seat_I_contested = yes set_country_flag = { flag = TC_I_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = no TC_seek_primacy = no } } } }
+    }
+    TC_Z_I_exclusive = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_I_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_I_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_I_exclusive = yes set_country_flag = { flag = TC_I_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_Z_U_public = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_U_public } }
+        available = { NOT = { has_country_flag = TC_U_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_U_public = yes set_country_flag = { flag = TC_U_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_Z_U_contested = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_U_public has_country_flag = TC_U_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_U_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } }
+        cost = 40
+        complete_effect = { TC_seat_U_contested = yes set_country_flag = { flag = TC_U_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = no TC_seek_primacy = no } } } }
+    }
+    TC_Z_U_exclusive = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_U_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_U_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_U_exclusive = yes set_country_flag = { flag = TC_U_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_Z_renew = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_Z207_done NOT = { has_idea = TC_emergency } }
+        available = { NOT = { has_global_flag = TC_dependency } has_war = yes has_country_flag = TC_session }
+        cost = 40
+        complete_effect = { TC_begin_emergency = yes clr_country_flag = TC_session }
+        ai_will_do = { factor = 0 }
+    }
+}
+TC_Z_civil_hearings = {
+    TC_Z_recall_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_Z207_done TC_free_ballot = yes }
+        available = { always = yes }
+        cost = 35
+        complete_effect = { set_country_flag = TC_session }
+        ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { OR = { AND = { TC_seek_common = yes NOT = { has_country_flag = TC_G_public } } AND = { TC_corporate_government = yes NOT = { has_country_flag = TC_G_exclusive } } } } } }
+    }
+    TC_Z_adjourn_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_session }
+        available = { TC_Z_sitting = yes }
+        cost = 0
+        complete_effect = { clr_country_flag = TC_session set_country_flag = { flag = TC_term days = 180 } }
+        ai_will_do = { factor = 1 modifier = { factor = 0 OR = { AND = { TC_seek_common = yes NOT = { has_country_flag = TC_G_public } } AND = { TC_corporate_government = yes NOT = { has_country_flag = TC_G_exclusive } } } } }
+    }
+    TC_recall_stewards_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_session has_country_flag = TC_Z023_done NOT = { has_country_flag = TC_Z023_active } has_country_flag = TC_Z_retired }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_Z023 = yes TC_seat_G_public = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_Z023_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_session has_country_flag = TC_Z023_done NOT = { has_country_flag = TC_Z023_active } NOT = { has_country_flag = TC_Z_retired } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_Z023 = yes TC_seat_G_public = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_Z035_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_session has_country_flag = TC_Z035_done NOT = { has_country_flag = TC_Z035_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_Z035 = yes TC_seat_G_contested = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_Z050_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_session has_country_flag = TC_Z050_done NOT = { has_country_flag = TC_Z050_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_Z050 = yes TC_seat_G_public = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_Z062_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_session has_country_flag = TC_Z062_done NOT = { has_country_flag = TC_Z062_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_Z062 = yes TC_seat_G_exclusive = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_Z073_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_session has_country_flag = TC_Z073_done NOT = { has_country_flag = TC_Z073_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_Z073 = yes TC_seat_G_contested = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_Z084_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_session has_country_flag = TC_Z084_done NOT = { has_country_flag = TC_Z084_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_Z084 = yes TC_seat_G_contested = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_Z_G_public_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_G_public } }
+        available = { NOT = { has_country_flag = TC_G_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } has_country_flag = TC_Z207_done has_country_flag = TC_session NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_G_public = yes set_country_flag = { flag = TC_G_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } clr_country_flag = TC_session set_country_flag = { flag = TC_term days = 180 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_Z_G_contested_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_G_public has_country_flag = TC_G_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_G_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } has_country_flag = TC_Z207_done has_country_flag = TC_session NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 40
+        complete_effect = { TC_seat_G_contested = yes set_country_flag = { flag = TC_G_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } clr_country_flag = TC_session set_country_flag = { flag = TC_term days = 180 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_Z_G_exclusive_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_G_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_G_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } has_country_flag = TC_Z207_done has_country_flag = TC_session } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_G_exclusive = yes set_country_flag = { flag = TC_G_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } clr_country_flag = TC_session set_country_flag = { flag = TC_term days = 180 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_Z_J_public_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_J_public } }
+        available = { NOT = { has_country_flag = TC_J_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_J_public = yes set_country_flag = { flag = TC_J_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_Z_J_contested_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_J_public has_country_flag = TC_J_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_J_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } }
+        cost = 40
+        complete_effect = { TC_seat_J_contested = yes set_country_flag = { flag = TC_J_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = no TC_seek_primacy = no } } } }
+    }
+    TC_Z_J_exclusive_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_J_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_J_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_J_exclusive = yes set_country_flag = { flag = TC_J_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_Z_S_public_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_S_public } }
+        available = { NOT = { has_country_flag = TC_S_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_S_public = yes set_country_flag = { flag = TC_S_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_Z_S_contested_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_S_public has_country_flag = TC_S_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_S_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } }
+        cost = 40
+        complete_effect = { TC_seat_S_contested = yes set_country_flag = { flag = TC_S_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = no TC_seek_primacy = no } } } }
+    }
+    TC_Z_S_exclusive_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_S_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_S_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_S_exclusive = yes set_country_flag = { flag = TC_S_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_Z_I_public_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_I_public } }
+        available = { NOT = { has_country_flag = TC_I_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_I_public = yes set_country_flag = { flag = TC_I_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_Z_I_contested_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_I_public has_country_flag = TC_I_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_I_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } }
+        cost = 40
+        complete_effect = { TC_seat_I_contested = yes set_country_flag = { flag = TC_I_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = no TC_seek_primacy = no } } } }
+    }
+    TC_Z_I_exclusive_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_I_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_I_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_I_exclusive = yes set_country_flag = { flag = TC_I_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_Z_U_public_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_U_public } }
+        available = { NOT = { has_country_flag = TC_U_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_U_public = yes set_country_flag = { flag = TC_U_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_Z_U_contested_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_U_public has_country_flag = TC_U_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_U_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } }
+        cost = 40
+        complete_effect = { TC_seat_U_contested = yes set_country_flag = { flag = TC_U_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = no TC_seek_primacy = no } } } }
+    }
+    TC_Z_U_exclusive_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_Z_sitting = yes NOT = { has_country_flag = TC_U_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_U_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_U_exclusive = yes set_country_flag = { flag = TC_U_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_Z_renew_civil = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { has_country_flag = TC_Z207_done NOT = { has_idea = TC_emergency } }
+        available = { NOT = { has_global_flag = TC_dependency } has_war = yes has_country_flag = TC_session }
+        cost = 40
+        complete_effect = { TC_begin_emergency = yes clr_country_flag = TC_session }
+        ai_will_do = { factor = 0 }
+    }
+}
+PIL_bop_decisions = {
+    TC_P_recall = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P209_done TC_free_ballot = yes }
+        available = { always = yes }
+        cost = 35
+        complete_effect = { set_country_flag = TC_session }
+        ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { OR = { AND = { TC_seek_common = yes NOT = { has_country_flag = TC_G_public } } AND = { TC_corporate_government = yes NOT = { has_country_flag = TC_G_exclusive } } } } } }
+    }
+    TC_P_adjourn = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_session }
+        available = { TC_P_sitting = yes }
+        cost = 0
+        complete_effect = { clr_country_flag = TC_session set_country_flag = { flag = TC_term days = 180 } }
+        ai_will_do = { factor = 1 modifier = { factor = 0 OR = { AND = { TC_seek_common = yes NOT = { has_country_flag = TC_G_public } } AND = { TC_corporate_government = yes NOT = { has_country_flag = TC_G_exclusive } } } } }
+    }
+    TC_return_P023 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_session has_country_flag = TC_P023_done NOT = { has_country_flag = TC_P023_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_P023 = yes TC_seat_G_public = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_P035 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_session has_country_flag = TC_P035_done NOT = { has_country_flag = TC_P035_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_P035 = yes TC_seat_G_contested = yes TC_seat_J_public = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_P045 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_session has_country_flag = TC_P045_done NOT = { has_country_flag = TC_P045_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_P045 = yes TC_seat_G_contested = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_P058 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_session has_country_flag = TC_P058_done NOT = { has_country_flag = TC_P058_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_P058 = yes TC_seat_G_exclusive = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_P074 = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_session has_country_flag = TC_P074_done NOT = { has_country_flag = TC_P074_active } }
+        available = { TC_P_quorum = yes }
+        cost = 60
+        complete_effect = { TC_elect_P074 = yes TC_seat_G_exclusive = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_P_G_public = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_G_public } }
+        available = { NOT = { has_country_flag = TC_G_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } has_country_flag = TC_P209_done has_country_flag = TC_session NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_G_public = yes set_country_flag = { flag = TC_G_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } clr_country_flag = TC_session set_country_flag = { flag = TC_term days = 180 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_P_G_contested = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_G_public has_country_flag = TC_G_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_G_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } has_country_flag = TC_P209_done has_country_flag = TC_session NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 40
+        complete_effect = { TC_seat_G_contested = yes set_country_flag = { flag = TC_G_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } clr_country_flag = TC_session set_country_flag = { flag = TC_term days = 180 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_P_G_exclusive = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_G_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_G_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } has_country_flag = TC_P209_done has_country_flag = TC_session } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_G_exclusive = yes set_country_flag = { flag = TC_G_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } clr_country_flag = TC_session set_country_flag = { flag = TC_term days = 180 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_P_J_public = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_J_public } }
+        available = { NOT = { has_country_flag = TC_J_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_J_public = yes set_country_flag = { flag = TC_J_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_P_J_contested = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_J_public has_country_flag = TC_J_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_J_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } }
+        cost = 40
+        complete_effect = { TC_seat_J_contested = yes set_country_flag = { flag = TC_J_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = no TC_seek_primacy = no } } } }
+    }
+    TC_P_J_exclusive = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_J_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_J_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_J_exclusive = yes set_country_flag = { flag = TC_J_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_P_S_public = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_S_public } }
+        available = { NOT = { has_country_flag = TC_S_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_S_public = yes set_country_flag = { flag = TC_S_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_P_S_contested = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_S_public has_country_flag = TC_S_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_S_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } }
+        cost = 40
+        complete_effect = { TC_seat_S_contested = yes set_country_flag = { flag = TC_S_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = no TC_seek_primacy = no } } } }
+    }
+    TC_P_S_exclusive = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_S_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_S_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_S_exclusive = yes set_country_flag = { flag = TC_S_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_P_K_public = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_K_public } }
+        available = { NOT = { has_country_flag = TC_K_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_K_public = yes set_country_flag = { flag = TC_K_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_P_K_contested = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_K_public has_country_flag = TC_K_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_K_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } }
+        cost = 40
+        complete_effect = { TC_seat_K_contested = yes set_country_flag = { flag = TC_K_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = no TC_seek_primacy = no } } } }
+    }
+    TC_P_K_exclusive = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_K_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_K_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_K_exclusive = yes set_country_flag = { flag = TC_K_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_P_C_public = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_C_public } }
+        available = { NOT = { has_country_flag = TC_C_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_C_public = yes set_country_flag = { flag = TC_C_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_P_C_contested = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_C_public has_country_flag = TC_C_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_C_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } }
+        cost = 40
+        complete_effect = { TC_seat_C_contested = yes set_country_flag = { flag = TC_C_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = no TC_seek_primacy = no } } } }
+    }
+    TC_P_C_exclusive = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_C_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_C_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_C_exclusive = yes set_country_flag = { flag = TC_C_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_P_renew = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P209_done NOT = { has_idea = TC_emergency } }
+        available = { NOT = { has_global_flag = TC_dependency } has_war = yes has_country_flag = TC_session }
+        cost = 40
+        complete_effect = { TC_begin_emergency = yes clr_country_flag = TC_session }
+        ai_will_do = { factor = 0 }
+    }
+    TC_foreclose = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_idea = TC_lien }
+        available = { always = yes }
+        cost = 100
+        complete_effect = { TC_end_lien = yes }
+        ai_will_do = { factor = 0 }
+    }
+}
+TC_P_civil_hearings = {
+    TC_P_recall_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P209_done TC_free_ballot = yes }
+        available = { always = yes }
+        cost = 35
+        complete_effect = { set_country_flag = TC_session }
+        ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { OR = { AND = { TC_seek_common = yes NOT = { has_country_flag = TC_G_public } } AND = { TC_corporate_government = yes NOT = { has_country_flag = TC_G_exclusive } } } } } }
+    }
+    TC_P_adjourn_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_session }
+        available = { TC_P_sitting = yes }
+        cost = 0
+        complete_effect = { clr_country_flag = TC_session set_country_flag = { flag = TC_term days = 180 } }
+        ai_will_do = { factor = 1 modifier = { factor = 0 OR = { AND = { TC_seek_common = yes NOT = { has_country_flag = TC_G_public } } AND = { TC_corporate_government = yes NOT = { has_country_flag = TC_G_exclusive } } } } }
+    }
+    TC_return_P023_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_session has_country_flag = TC_P023_done NOT = { has_country_flag = TC_P023_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_P023 = yes TC_seat_G_public = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_P035_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_session has_country_flag = TC_P035_done NOT = { has_country_flag = TC_P035_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_P035 = yes TC_seat_G_contested = yes TC_seat_J_public = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_P045_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_session has_country_flag = TC_P045_done NOT = { has_country_flag = TC_P045_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_P045 = yes TC_seat_G_contested = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_P058_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_session has_country_flag = TC_P058_done NOT = { has_country_flag = TC_P058_active } }
+        available = { always = yes }
+        cost = 60
+        complete_effect = { TC_elect_P058 = yes TC_seat_G_exclusive = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_return_P074_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_session has_country_flag = TC_P074_done NOT = { has_country_flag = TC_P074_active } }
+        available = { TC_P_quorum = yes }
+        cost = 60
+        complete_effect = { TC_elect_P074 = yes TC_seat_G_exclusive = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_P_G_public_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_G_public } }
+        available = { NOT = { has_country_flag = TC_G_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } has_country_flag = TC_P209_done has_country_flag = TC_session NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_G_public = yes set_country_flag = { flag = TC_G_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } clr_country_flag = TC_session set_country_flag = { flag = TC_term days = 180 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_P_G_contested_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_G_public has_country_flag = TC_G_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_G_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } has_country_flag = TC_P209_done has_country_flag = TC_session NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 40
+        complete_effect = { TC_seat_G_contested = yes set_country_flag = { flag = TC_G_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } clr_country_flag = TC_session set_country_flag = { flag = TC_term days = 180 } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_P_G_exclusive_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_G_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_G_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } has_country_flag = TC_P209_done has_country_flag = TC_session } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_G_exclusive = yes set_country_flag = { flag = TC_G_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } clr_country_flag = TC_session set_country_flag = { flag = TC_term days = 180 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_P_J_public_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_J_public } }
+        available = { NOT = { has_country_flag = TC_J_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_J_public = yes set_country_flag = { flag = TC_J_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_P_J_contested_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_J_public has_country_flag = TC_J_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_J_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } }
+        cost = 40
+        complete_effect = { TC_seat_J_contested = yes set_country_flag = { flag = TC_J_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = no TC_seek_primacy = no } } } }
+    }
+    TC_P_J_exclusive_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_J_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_J_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_J_exclusive = yes set_country_flag = { flag = TC_J_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_P_S_public_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_S_public } }
+        available = { NOT = { has_country_flag = TC_S_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_S_public = yes set_country_flag = { flag = TC_S_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_P_S_contested_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_S_public has_country_flag = TC_S_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_S_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } }
+        cost = 40
+        complete_effect = { TC_seat_S_contested = yes set_country_flag = { flag = TC_S_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = no TC_seek_primacy = no } } } }
+    }
+    TC_P_S_exclusive_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_S_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_S_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_S_exclusive = yes set_country_flag = { flag = TC_S_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_P_K_public_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_K_public } }
+        available = { NOT = { has_country_flag = TC_K_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_K_public = yes set_country_flag = { flag = TC_K_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_P_K_contested_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_K_public has_country_flag = TC_K_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_K_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } }
+        cost = 40
+        complete_effect = { TC_seat_K_contested = yes set_country_flag = { flag = TC_K_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = no TC_seek_primacy = no } } } }
+    }
+    TC_P_K_exclusive_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_K_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_K_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_K_exclusive = yes set_country_flag = { flag = TC_K_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_P_C_public_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_C_public } }
+        available = { NOT = { has_country_flag = TC_C_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } TC_corporate_government = no }
+        cost = 75
+        complete_effect = { TC_seat_C_public = yes set_country_flag = { flag = TC_C_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = yes } } } }
+    }
+    TC_P_C_contested_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { NOT = { OR = { has_country_flag = TC_C_public has_country_flag = TC_C_exclusive } } } }
+        available = { NOT = { has_country_flag = TC_C_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } NOT = { has_global_flag = TC_dependency } }
+        cost = 40
+        complete_effect = { TC_seat_C_contested = yes set_country_flag = { flag = TC_C_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_common = no TC_seek_primacy = no } } } }
+    }
+    TC_P_C_exclusive_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_P_sitting = yes NOT = { has_country_flag = TC_C_exclusive } }
+        available = { OR = { AND = { NOT = { has_country_flag = TC_C_review } NOT = { has_country_flag = TC_hearing } NOT = { has_country_flag = TC_provisional } } AND = { has_global_flag = TC_dependency has_global_flag = TC_interrupted NOT = { has_country_flag = TC_provisional } } } TC_corporate_government = yes }
+        cost = 75
+        complete_effect = { TC_seat_C_exclusive = yes set_country_flag = { flag = TC_C_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } }
+        ai_will_do = { factor = 2 modifier = { factor = 0 NOT = { AND = { TC_seek_primacy = yes } } } }
+    }
+    TC_P_renew_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_country_flag = TC_P209_done NOT = { has_idea = TC_emergency } }
+        available = { NOT = { has_global_flag = TC_dependency } has_war = yes has_country_flag = TC_session }
+        cost = 40
+        complete_effect = { TC_begin_emergency = yes clr_country_flag = TC_session }
+        ai_will_do = { factor = 0 }
+    }
+    TC_foreclose_civil = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { has_idea = TC_lien }
+        available = { always = yes }
+        cost = 100
+        complete_effect = { TC_end_lien = yes }
+        ai_will_do = { factor = 0 }
+    }
+}

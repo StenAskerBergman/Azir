@@ -1,0 +1,17 @@
+add_namespace = nox_charter_signatories
+
+# Historical snapshot, not an assertion that the same governments still rule.
+country_event = {
+ id = nox_charter_signatories.1
+ title = nox_charter_signatories.1.t
+ desc = nox_charter_signatories.1.d
+ desc = { trigger = { has_country_flag = NOX_charter_signatory_del } text = nox_charter_signatories.del_signed }
+ desc = { trigger = { has_country_flag = NOX_charter_attendee_del NOT = { has_country_flag = NOX_charter_signatory_del } } text = nox_charter_signatories.del_attended }
+ desc = { trigger = { NOT = { has_country_flag = NOX_charter_attendee_del } } text = nox_charter_signatories.del_empty }
+ desc = { trigger = { has_country_flag = NOX_charter_signatory_war } text = nox_charter_signatories.war_signed }
+ desc = { trigger = { has_country_flag = NOX_charter_attendee_war NOT = { has_country_flag = NOX_charter_signatory_war } } text = nox_charter_signatories.war_attended }
+ desc = { trigger = { NOT = { has_country_flag = NOX_charter_attendee_war } } text = nox_charter_signatories.war_empty }
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_charter_signatories.1.a }
+}

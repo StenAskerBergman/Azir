@@ -1,0 +1,117 @@
+NOX_trifarix_category = {
+ NOX_rokrund_review_the_records = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { date > 990.12.31 OR = { has_country_flag = NOX_rokrund_orders_checked has_country_flag = NOX_rokrund_orders_trusted AND = { has_country_flag = NOX_granth_legacy_receipt has_country_flag = NOX_granth_migration_reviewed NOT = { has_country_flag = NOX_granth_migration_pending } } } NOT = { has_country_flag = NOX_rokrund_case_reviewed } }
+  available = { 171 = { is_owned_and_controlled_by = ROOT } }
+  cost = 25
+  fire_only_once = yes
+  complete_effect = { country_event = { id = nox_rokrund.5 } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_rokrund_archive_in_exile = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { date > 990.12.31 OR = { has_country_flag = NOX_rokrund_orders_checked has_country_flag = NOX_rokrund_orders_trusted AND = { has_country_flag = NOX_granth_legacy_receipt has_country_flag = NOX_granth_migration_reviewed NOT = { has_country_flag = NOX_granth_migration_pending } } } NOT = { has_country_flag = NOX_rokrund_case_reviewed } }
+  available = { NOT = { 171 = { is_owned_and_controlled_by = ROOT } } }
+  fire_only_once = yes
+  complete_effect = { set_country_flag = NOX_rokrund_case_reviewed set_country_flag = NOX_rokrund_province_displaced add_political_power = 15 }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_rokrund_supervised_restitution = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_rokrund_requisition_recorded NOT = { has_country_flag = NOX_rokrund_local_resolved } }
+  available = { 171 = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = NOX_rokrund_restitution_pending } NOT = { has_country_flag = NOX_rokrund_recapture_hearing_pending } }
+  cost = 35
+  fire_only_once = no
+  days_re_enable = 45
+  complete_effect = { set_country_flag = NOX_rokrund_restitution_pending country_event = { id = nox_rokrund.6 days = 35 } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_rokrund_military_settlement = {
+  icon = generic_army_support
+  allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_rokrund_requisition_recorded NOT = { has_country_flag = NOX_rokrund_local_resolved } }
+  available = { NOT = { command_power < 20 } 171 = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = NOX_rokrund_restitution_pending } NOT = { has_country_flag = NOX_rokrund_recapture_hearing_pending } }
+  fire_only_once = yes
+  complete_effect = { add_command_power = -20 add_stability = -0.04 set_country_flag = NOX_rokrund_local_resolved set_country_flag = NOX_rokrund_local_coercive NOX_rokrund_try_workshop_bonus = yes }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_rokrund_claim_workshop_bonus = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_rokrund_case_reviewed has_country_flag = NOX_rokrund_local_resolved has_country_flag = NOX_granth_plot_closed has_country_flag = NOX_granth_migration_reviewed NOT = { has_country_flag = NOX_granth_migration_pending } NOT = { has_country_flag = NOX_rokrund_workshop_bonus_paid } }
+  available = { 171 = { is_owned_and_controlled_by = ROOT } }
+  fire_only_once = yes
+  complete_effect = { NOX_rokrund_try_workshop_bonus = yes }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_rokrund_recovered_province_hearing = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_rokrund_province_displaced NOT = { has_country_flag = NOX_granth_legacy_receipt } NOT = { has_country_flag = NOX_rokrund_site_legacy_recorded } NOT = { has_country_flag = NOX_rokrund_local_resolved } }
+  available = { 171 = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = NOX_rokrund_restitution_pending } NOT = { has_country_flag = NOX_rokrund_recapture_hearing_pending } }
+  cost = 25
+  fire_only_once = no
+  days_re_enable = 45
+  complete_effect = { set_country_flag = NOX_rokrund_recapture_hearing_pending country_event = { id = nox_rokrund.7 days = 35 } }
+  ai_will_do = { factor = 1 }
+ }
+ # An old completed focus recorded no local choice. Hear the current case without
+ # claiming a past inspection, requisition or any new workshop payment.
+ NOX_rokrund_legacy_local_hearing = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { OR = { has_country_flag = NOX_rokrund_site_legacy_recorded AND = { has_country_flag = NOX_granth_legacy_receipt has_country_flag = NOX_granth_migration_reviewed NOT = { has_country_flag = NOX_granth_migration_pending } } } NOT = { has_country_flag = NOX_rokrund_local_resolved } }
+  available = { 171 = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = NOX_rokrund_restitution_pending } NOT = { has_country_flag = NOX_rokrund_recapture_hearing_pending } }
+  cost = 25
+  fire_only_once = no
+  days_re_enable = 45
+  complete_effect = { set_country_flag = NOX_rokrund_recapture_hearing_pending country_event = { id = nox_rokrund.8 days = 35 } }
+  ai_will_do = { factor = 1 }
+ }
+ # An unmarked completed focus can be an old paid focus or an unanswered new popup.
+ # The player identifies the record; neither option invents a local disposition.
+ NOX_rokrund_site_record_legacy = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_rokrund_saltpetre NOT = { has_country_flag = NOX_rokrund_petition_redesign_started } NOT = { has_country_flag = NOX_rokrund_site_receipt } NOT = { has_country_flag = NOX_rokrund_inspection_pending } NOT = { has_country_flag = NOX_rokrund_petition_deferred } }
+  cost = 0
+  fire_only_once = yes
+  complete_effect = { set_country_flag = NOX_rokrund_site_receipt set_country_flag = NOX_rokrund_site_legacy_recorded }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_rokrund_site_reopen_petition = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_rokrund_saltpetre NOT = { has_country_flag = NOX_rokrund_petition_redesign_started } NOT = { has_country_flag = NOX_rokrund_site_receipt } NOT = { has_country_flag = NOX_rokrund_inspection_pending } NOT = { has_country_flag = NOX_rokrund_petition_deferred } }
+  cost = 0
+  fire_only_once = yes
+  complete_effect = { set_country_flag = NOX_rokrund_petition_redesign_started country_event = { id = nox_rokrund.1 } }
+  ai_will_do = { factor = 0 }
+ }
+ # Reissue is safe if a marked popup was lost or is still open: all copies
+ # share the site receipt and pending-inspection guard.
+ NOX_rokrund_petition_reissue = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_rokrund_saltpetre has_country_flag = NOX_rokrund_petition_redesign_started NOT = { has_country_flag = NOX_rokrund_site_receipt } }
+  available = { NOT = { has_country_flag = NOX_rokrund_inspection_pending } NOT = { has_country_flag = NOX_rokrund_petition_deferred } NOT = { has_country_flag = NOX_rokrund_petition_reissue_wait } }
+  cost = 0
+  fire_only_once = no
+  complete_effect = { set_country_flag = { flag = NOX_rokrund_petition_reissue_wait days = 45 } country_event = { id = nox_rokrund.1 } }
+  ai_will_do = { factor = 1 }
+ }
+ # An already-open inquiry and a reissued copy share the same order receipts.
+ NOX_rokrund_reissue_orders_inquiry = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_break_the_black_powder_plot has_country_flag = NOX_rokrund_redesign_started has_country_flag = NOX_granth_migration_reviewed NOT = { has_country_flag = NOX_granth_migration_pending } NOT = { has_country_flag = NOX_granth_legacy_receipt } NOT = { has_country_flag = NOX_rokrund_orders_checked } NOT = { has_country_flag = NOX_rokrund_orders_trusted } NOT = { has_country_flag = NOX_rokrund_orders_check_pending } }
+  available = { NOT = { has_country_flag = NOX_rokrund_orders_reissue_wait } OR = { NOT = { has_country_flag = NOX_orders_exile_deferred } 171 = { is_owned_and_controlled_by = ROOT } } }
+  cost = 0
+  fire_only_once = no
+  complete_effect = { set_country_flag = { flag = NOX_rokrund_orders_reissue_wait days = 45 } country_event = { id = nox_rokrund.3 } }
+  ai_will_do = { factor = 1 }
+ }
+}

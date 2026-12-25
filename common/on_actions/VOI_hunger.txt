@@ -1,0 +1,38 @@
+on_actions = {
+    on_daily = {
+        effect = {
+            if = {
+                limit = {
+                    has_country_flag = VOI_primary_civil_war_side
+                    VOI_feeds_broods = yes
+                    NOT = { has_global_flag = VOI_hunger_ended }
+                }
+                VOI_hunger_progress = yes
+            }
+        }
+    }
+    on_capitulation = {
+        effect = {
+            if = {
+                limit = { has_global_flag = VOI_hunger_underway tag = event_target:VOI_hunger_host }
+                VOI_end_hunger = yes
+            }
+        }
+    }
+    on_civil_war_end_before_annexation = {
+        effect = {
+            if = {
+                limit = { has_global_flag = VOI_hunger_underway FROM = { tag = event_target:VOI_hunger_host } }
+                VOI_end_hunger = yes
+            }
+        }
+    }
+    on_annex = {
+        effect = {
+            if = {
+                limit = { has_global_flag = VOI_hunger_underway FROM = { tag = event_target:VOI_hunger_host } }
+                VOI_end_hunger = yes
+            }
+        }
+    }
+}

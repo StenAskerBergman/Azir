@@ -1,0 +1,15 @@
+NOX_federation_del_eligible = {
+ is_faction_leader = yes has_capitulated = no capital_scope = { is_controlled_by = NOX }
+ DEL = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = DEL } is_in_faction = no NOT = { has_wargoal_against = NOX } NOT = { any_owned_state = { is_claimed_by = NOX } } }
+ NOT = { has_war_with = DEL } NOT = { has_wargoal_against = DEL } NOT = { any_owned_state = { is_claimed_by = DEL } } OR = { DEL = { is_subject_of = NOX } AND = { DEL = { is_subject = no } NOX_del_terms_participants_valid = yes OR = { has_country_flag = NOX_del_ore_pact has_country_flag = NOX_del_relief_period } } }
+}
+NOX_federation_war_eligible = {
+ is_faction_leader = yes has_capitulated = no capital_scope = { is_controlled_by = NOX }
+ WAR = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = WAR } is_in_faction = no NOT = { has_wargoal_against = NOX } NOT = { any_owned_state = { is_claimed_by = NOX } } }
+ NOT = { has_war_with = WAR } NOT = { has_wargoal_against = WAR } NOT = { any_owned_state = { is_claimed_by = WAR } } OR = { WAR = { is_subject_of = NOX } AND = { WAR = { is_subject = no } NOX_warmason_contract_valid = yes } }
+}
+NOX_federation_nio_eligible = {
+ is_faction_leader = yes has_capitulated = no capital_scope = { is_controlled_by = NOX }
+ NIO = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = NIO } is_in_faction = no NOT = { has_wargoal_against = NOX } NOT = { any_owned_state = { is_claimed_by = NOX } } }
+ NOT = { has_war_with = NIO } NOT = { has_wargoal_against = NIO } NOT = { any_owned_state = { is_claimed_by = NIO } } NIO = { is_subject_of = NOX }
+}

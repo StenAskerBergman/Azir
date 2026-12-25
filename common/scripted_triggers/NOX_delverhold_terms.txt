@@ -1,0 +1,36 @@
+# Scope: NOX. No subject relationship is assumed or changed.
+NOX_del_terms_participants_valid = {
+ has_capitulated = no
+ capital_scope = { is_controlled_by = NOX }
+ DEL = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = DEL } }
+ NOT = { has_war_with = DEL }
+ 178 = { is_owned_and_controlled_by = DEL }
+}
+NOX_del_offer_start_valid = {
+ has_completed_focus = NOX_the_ironspike_tithes
+ NOX_del_terms_participants_valid = yes
+ NOT = { has_country_flag = NOX_del_terms_pending }
+ NOT = { has_country_flag = NOX_del_inspection_offer }
+ NOT = { has_country_flag = NOX_del_inspection_active }
+ NOT = { has_country_flag = NOX_del_domestic_account_pending }
+ NOT = { has_country_flag = NOX_del_ore_pact }
+ NOT = { has_country_flag = NOX_del_relief_period }
+ NOT = { has_country_flag = NOX_del_terms_cooldown }
+}
+NOX_del_inspection_start_valid = {
+ has_country_flag = NOX_del_inspection_offer
+ has_country_flag = NOX_del_inspection_window
+ NOT = { has_country_flag = NOX_del_account_examined }
+ NOT = { has_country_flag = NOX_del_inspection_active }
+ NOX_del_terms_participants_valid = yes
+}
+NOX_del_domestic_account_start_valid = {
+ has_country_flag = NOX_del_terms_failed
+ NOT = { has_country_flag = NOX_del_terms_pending }
+ NOT = { has_country_flag = NOX_del_inspection_offer }
+ NOT = { has_country_flag = NOX_del_inspection_active }
+ NOT = { has_country_flag = NOX_del_domestic_account_pending }
+ NOT = { has_country_flag = NOX_del_domestic_account_examined }
+ has_capitulated = no
+ capital_scope = { is_controlled_by = NOX }
+}

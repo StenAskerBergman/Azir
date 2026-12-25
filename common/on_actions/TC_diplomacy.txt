@@ -1,0 +1,29 @@
+on_actions = {
+    on_daily_PLT = {
+        effect = {
+            if = {
+                limit = { OR = { has_country_flag = TC_P149_done ZAU = { has_country_flag = TC_Z164_done } } }
+                TC_refresh_pair = yes
+            }
+        }
+    }
+    on_daily_ZAU = {
+        effect = {
+            if = { limit = { NOT = { country_exists = PLT } has_country_flag = TC_Z164_done } TC_refresh_pair = yes }
+        }
+    }
+    on_war_relation_added = {
+        effect = {
+            if = {
+                limit = {
+                    OR = {
+                        AND = { tag = ZAU FROM = { tag = PLT } }
+                        AND = { tag = PLT FROM = { tag = ZAU } }
+                    }
+                }
+                TC_dissolve = yes
+                TC_refresh_pair = yes
+            }
+        }
+    }
+}

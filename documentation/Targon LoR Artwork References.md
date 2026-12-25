@@ -1,5 +1,7 @@
 # Targon LoR artwork references
 
+Read [Targon focus art and political beliefs](<Targon Focus Art and Political Beliefs.md>) before choosing a motif. It separates Riot lore, the 990 scenario and the decisions available to the player.
+
 Riot Data Dragon 7_12_0. Reviewed all 254 Targon-tagged records among 2512 cards, including multi-region entries, tokens, champion levels and spells. The index adds 12 cross-region leads. A code can share art with another code. Thematic sections overlap and include related imagery. Only the Celestial grouping follows a formal subtype. Cross-region coverage uses card names and flavor text and may miss unlabelled background appearances.
 
 Full illustrations and card faces link to Riot. The archive checks used the local League Universe source ledger and image contact sheets. The final sections group variants and artist reproductions separately. Skin variants use alternate continuities.

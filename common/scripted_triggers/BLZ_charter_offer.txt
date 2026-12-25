@@ -1,0 +1,14 @@
+BLZ_charter_participants_valid = {
+ BLZ = { exists = yes has_capitulated = no capital_scope = { is_owned_and_controlled_by = BLZ } 99 = { is_owned_and_controlled_by = BLZ } }
+ NOX = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = NOX } NOT = { has_war_with = BLZ } }
+}
+BLZ_charter_recorded_authority_valid = {
+ BLZ = {
+  has_country_flag = BLZ_charter_authority_recorded
+  NOT = { has_country_flag = BLZ_charter_authority_interrupted }
+  OR = {
+   AND = { has_country_flag = BLZ_charter_was_independent is_subject = no }
+   AND = { has_country_flag = BLZ_charter_was_subject is_subject = yes is_subject_of = event_target:BLZ_charter_overlord }
+  }
+ }
+}

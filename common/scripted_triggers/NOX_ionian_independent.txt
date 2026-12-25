@@ -1,0 +1,19 @@
+NOX_ionian_independent_ready = {
+ has_completed_focus = NOX_return_to_ionia
+ NOX_ionian_preparation_common = yes NOX_ionian_preparation_selected_port_valid = yes
+ NOX_home_reserve_ionian_valid = yes NOX_ionian_independent_vote_valid = yes
+ has_equipment = { convoy > 59 }
+}
+NOX_ionian_independent_live = {
+ has_country_flag = NOX_ionian_independent_active
+ is_subject = no has_capitulated = no has_civil_war = no capital_scope = { is_owned_and_controlled_by = ROOT }
+ has_country_leader = { character = swainn ruling_only = yes }
+ NOX_trifarix_mechanic_active = yes NOX_trifarix_council_governs = yes
+ NOX_home_reserve_ionian_valid = yes NOX_ionian_preparation_selected_port_valid = yes
+ has_tech = naval_invasion_tech_1 has_equipment = { convoy > 59 }
+ any_owned_state = { is_controlled_by = ROOT non_damaged_building_level = { building = dockyard level = 1 } }
+ ION = { exists = yes is_subject = no has_capitulated = no has_civil_war = no capital_scope = { is_owned_and_controlled_by = ION } NOT = { is_in_faction_with = NOX } }
+ NOT = { has_war_with = ION }
+ can_declare_war_on = ION
+ OR = { AND = { NOT = { has_country_flag = NOX_ionian_independent_dispatched } OR = { AND = { has_country_flag = NOX_ionian_countdown_managed check_variable = { var = NOX_ionian_days_left value > 0 } } AND = { NOT = { has_country_flag = NOX_ionian_countdown_managed } has_country_flag = NOX_ionian_independent_window } } NOT = { has_wargoal_against = ION } } AND = { has_country_flag = NOX_ionian_independent_dispatched has_country_flag = NOX_ionian_independent_dispatch_window } }
+}

@@ -105,65 +105,44 @@ country_event = {
 	}
 	}
 
-    country_event = {
-        id = icathia.5
-		title = icathia.5.t
-		desc = icathia.5.d
+# Raise both forces only after the engine has divided the regular army.
+country_event = {
+    id = icathia.5
+    title = icathia.5.t
+    desc = icathia.5.d
+    is_triggered_only = yes
+    trigger = {
+        has_country_flag = VOI_primary_civil_war_side
+        has_country_flag = resisted_the_void
+        NOT = { has_country_flag = VOI_split_army_raised }
+    }
+    immediate = {
+        set_country_flag = VOI_split_army_raised
+        rt_clear_resistance_void_doctrine = yes
+        VOI_raise_resistance = yes
+    }
+    option = {
+        name = icathia.5.a
+        add_war_support = 0.03
+    }
+}
 
-        is_triggered_only = yes
-
-        # Spawn Resistance divisions
-        immediate = {
-			hidden_effect = {
-				division_template = {
-					name = "Resistance Division"
-					priority = 2
-					regiments = {
-						infantry = { x = 0 y = 0 }
-						infantry = { x = 0 y = 1 }
-						infantry = { x = 0 y = 2 }
-					}
-				}
-				random_owned_controlled_state = {
-					limit = { ROOT = { has_full_control_of_state = PREV } }
-					prioritize = { 93 95 }
-					create_unit = {
-						division = "name = \"Resistance Division\" division_template = \"Resistance Division\" start_experience_factor = 1.0"
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Resistance Division\" division_template = \"Resistance Division\" start_experience_factor = 1.0"
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Resistance Division\" division_template = \"Resistance Division\" start_experience_factor = 1.0"
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Resistance Division\" division_template = \"Resistance Division\" start_experience_factor = 1.0"
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Resistance Division\" division_template = \"Resistance Division\" start_experience_factor = 1.0"
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Resistance Division\" division_template = \"Resistance Division\" start_experience_factor = 1.0"
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Resistance Division\" division_template = \"Resistance Division\" start_experience_factor = 1.0"
-						owner = ROOT
-					}
-				}
-			}
-		}
-
-		option = {
-			name = icathia.5.a
-			add_war_support = 0.03
-		}
-	}
+country_event = {
+    id = icathia.9
+    title = icathia.9.t
+    desc = icathia.9.d
+    is_triggered_only = yes
+    trigger = {
+        has_country_flag = VOI_primary_civil_war_side
+        has_country_flag = embraced_the_void
+        NOT = { has_country_flag = VOI_split_army_raised }
+    }
+    immediate = {
+        set_country_flag = VOI_split_army_raised
+        VOI_raise_rupture_host = yes
+    }
+    option = { name = icathia.9.a }
+}
 
 # The chosen side remains the player's country. The opposing side takes the
 # dynamic tag, with the Rupture on the Void side and old Icathia on the other.
@@ -182,14 +161,16 @@ country_event = {
             limit = {
                 OR = {
                     has_civil_war = yes
-                    num_of_controlled_states < 2
+                    NOT = { owns_state = 91 }
+                    NOT = { owns_state = 93 }
+                    NOT = { controls_state = 91 }
+                    NOT = { controls_state = 93 }
                 }
             }
             country_event = { id = icathia.6 days = 14 }
         }
         else = {
             set_global_flag = icathian_civil_war
-            set_country_flag = VOI_primary_civil_war_side
             remove_mission = VOI_zilean_speech_mission
             remove_mission = VOI_malzahar_speech_mission
             if = {
@@ -205,20 +186,20 @@ country_event = {
                     set_capital = { state = 93 }
                 }
                 start_civil_war = {
-                    reserve_dynamic_country = yes
+                    keep_all_characters = yes
+                    army_ratio = 0.5
                     ideology = desolation
                     size = 0.5
                     states = { 91 94 96 97 }
-                    set_country_flag = VOI_primary_civil_war_side
-                    set_cosmetic_tag = VOI_void_followers
-                    clr_country_flag = resisted_the_void
-                    clr_country_flag = Resisted_The_Void
-                    clr_country_flag = VOI_hybrid_path
+                    save_event_target_as = VOI_revolt
+                    set_capital = { state = 91 remember_old_capital = no }
                     load_focus_tree = { tree = VOI_focus keep_completed = no }
                     complete_national_focus = VOI_The_Voids_Influence
                     complete_national_focus = VOI_Embrace_the_Void
-                    set_country_flag = embraced_the_void
                 }
+                VOI_transfer_void_command = yes
+                VOI_prepare_resistance_side = yes
+                event_target:VOI_revolt = { VOI_prepare_void_side = yes }
             }
             else = {
                 if = {
@@ -233,20 +214,20 @@ country_event = {
                     set_capital = { state = 91 }
                 }
                 start_civil_war = {
-                    reserve_dynamic_country = yes
+                    keep_all_characters = yes
+                    army_ratio = 0.5
                     ideology = mages
                     size = 0.5
                     states = { 92 93 95 98 }
-                    set_country_flag = VOI_primary_civil_war_side
-                    set_cosmetic_tag = VOI_icathians
-                    clr_country_flag = embraced_the_void
-                    remove_ideas = { void_influence crushed_void_resistance }
+                    save_event_target_as = VOI_revolt
+                    set_capital = { state = 93 remember_old_capital = no }
                     load_focus_tree = { tree = VOI_focus keep_completed = no }
                     complete_national_focus = VOI_The_Voids_Influence
                     complete_national_focus = VOI_Resist_the_Void
-                    set_country_flag = resisted_the_void
-                    rt_clear_resistance_void_doctrine = yes
                 }
+                VOI_transfer_resistance_command = yes
+                VOI_prepare_void_side = yes
+                event_target:VOI_revolt = { VOI_prepare_resistance_side = yes }
             }
         }
     }

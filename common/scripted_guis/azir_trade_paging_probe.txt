@@ -1,0 +1,37 @@
+scripted_gui = {
+    azir_trade_page_controls = {
+        context_type = player_context
+        visible = { always = no }
+        parent_window_token = trade_tab
+        window_name = "azir_trade_page_controls"
+        effects = {
+            page_previous_click = {
+                set_variable = { azir_trade_page_offset = 0 }
+                log = "Trade paging probe: previous offset=[?azir_trade_page_offset]"
+            }
+            page_next_click = {
+                set_variable = { azir_trade_page_offset = -276 }
+                log = "Trade paging probe: next offset=[?azir_trade_page_offset]"
+            }
+        }
+        triggers = {
+            page_two_marker_visible = { check_variable = { azir_trade_page_offset < 0 } }
+            page_previous_click_enabled = { check_variable = { azir_trade_page_offset < 0 } }
+            page_next_click_enabled = { NOT = { check_variable = { azir_trade_page_offset < 0 } } }
+        }
+    }
+    azir_trade_page_resources = {
+        context_type = player_context
+        visible = { always = no }
+        parent_window_name = "resources"
+        window_name = "azir_trade_page_resources"
+        properties = { resources_grid = { x = azir_trade_page_offset } }
+    }
+    azir_trade_page_filters = {
+        context_type = player_context
+        visible = { always = no }
+        parent_window_name = "filters"
+        window_name = "azir_trade_page_filters"
+        properties = { resources_grid = { x = azir_trade_page_offset } }
+    }
+}

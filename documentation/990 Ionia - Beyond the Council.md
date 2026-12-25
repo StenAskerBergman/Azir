@@ -23,7 +23,7 @@ The second column records recruitment on disk. Only Irelia is promoted by ION at
 | Lillia | — | Dreams of families separated by the fighting. See The doll below. |
 | Master Yi | BHL | Bahrl decides whether to share a teacher while rebuilding Wuju. |
 | Rakan | ION | May guide a party under his own terms even when Xayah refuses a commission. |
-| Sett | — | Navori pit economy. Who collects the gate depends on the local succession below. |
+| Sett | NIO (outside the five) | Optional colonial adviser at Bahrli Outpost until Ionian control transfers him to Ionia. See the Ionia development ledger. |
 | Shen | ION | Can offer protection at the crossing while refusing a political office. |
 | Syndra | — | [Fae’lor](<990 Ionia - Two Crises.md>) can lose its fortress. Whoever holds the port acquires no right to her service. |
 | Varus | — | Houhjo hears survivors of Pallas. Keep Kai and Valmar in the account even if the path closes. |
@@ -51,6 +51,8 @@ ION_pit_accounts costs 20 PP over 21 days while [ION_navori_fighting_pits](../co
 | Pay the injured from the gate | +3%, +1%, 0 | A public fund accepts claims under a ring name. Once during a later war, spend 10 PP to staff a recovery hall for 90 days of +5% trickleback. |
 | Contract with the promoter | +5%, +3%, −3 | Gain 10 army experience immediately. A later change of promoter suspends the contract bonuses for 30 days, retaining the stability cost. |
 | Close the public galleries | 0, 0, +1 | Lose the training pipeline. The next promoter must organize privately and cannot claim a state contract. |
+
+**Superseded proposal for Sett.** The Bahrli agreement replaces this proposed succession. The existing Navori pits spirit stays independent.
 
 **Who owns the gate?** At opening use an unnamed promoter unless an established takeover exists. From day 180 with open galleries and no prior takeover, offer ION_recognize_the_boss for 0 PP over 7 days. A challenger has taken the business. Record Sett as owner whether the government recognizes him publicly or keeps the old payee on paper. Recognition preserves the relevant fund or contract after any suspension. Keeping the old payee removes the recovery option or contract permanently, replacing a contract with the original pit values. Show this loss before confirmation. If ignored, after 30 eligible days default to recognition. Freeze that clock while the petition slot is occupied. No new takeover if already established. This timing is invented for play. His mother’s knowledge, his father’s identity and the precise fight with Prahn remain private.
 

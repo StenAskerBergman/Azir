@@ -1,0 +1,24 @@
+NIO_frontier_settlement = {
+ NIO_open_registry_talks = {
+  icon = generic_political_discourse cost = 20 fire_only_once = no
+  visible = { has_completed_focus = NIO_ratify_separate_charter NOT = { has_country_flag = NIO_registry_talks_accepted } }
+  available = { NIO_registry_talks_context = yes NOT = { has_country_flag = NIO_registry_talks_pending } NOT = { has_country_flag = NIO_registry_talks_cooldown } }
+  complete_effect = { if = { limit = { NIO_registry_talks_context = yes NOT = { has_country_flag = NIO_registry_talks_pending } NOT = { has_country_flag = NIO_registry_talks_cooldown } } set_country_flag = { flag = NIO_registry_talks_pending days = 30 } set_country_flag = { flag = NIO_registry_talks_cooldown days = 70 } ION = { country_event = { id = nio_registry_talks.1 days = 1 } } } else = { add_political_power = 20 } }
+  ai_will_do = { factor = 1 }
+ }
+}
+ION_frontier_settlement = {
+ ION_accept_registry_talks = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { NIO = { exists = yes has_country_flag = NIO_registry_talks_pending } }
+  available = { NIO_registry_talks_context = yes }
+  complete_effect = { if = { limit = { NIO_registry_talks_context = yes NIO = { has_country_flag = NIO_registry_talks_pending } } NIO = { clr_country_flag = NIO_registry_talks_pending set_country_flag = NIO_registry_talks_accepted } } }
+  ai_will_do = { factor = 1 }
+ }
+ ION_refuse_registry_talks = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { NIO = { exists = yes has_country_flag = NIO_registry_talks_pending } }
+  complete_effect = { NIO = { clr_country_flag = NIO_registry_talks_pending } }
+  ai_will_do = { factor = 1 }
+ }
+}

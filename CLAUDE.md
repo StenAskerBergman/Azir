@@ -1,5 +1,7 @@
 # Azir (Runeterra - Azir)
 
+Before generating, editing, or delegating image generation for this mod, read and apply the [Image generation protocol](documentation/IMAGE_GENERATION_PROTOCOL.md).
+
 Before planning or editing, read [Planner.md](Planner.md) for the author's Trello board, design constraints, execution rules and current repair checkpoint. Current code determines implementation status; the progress review provides historical design context.
 
 HOI4 submod that ports the League of Legends / Runeterra universe into Hearts of Iron IV. Depends on a base "Runeterra" mod (see `descriptor.mod`) — this mod adds/patches content on top of it, with a focus on Shurima, Targon, Void/Icathia, Xerath, and Nazumah.

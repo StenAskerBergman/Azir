@@ -1,4 +1,17 @@
 AVA_hearth_compact_category = {
+	AVA_fund_winter_relief = {
+		icon = generic_civil_support
+		cost = 0
+		fire_only_once = yes
+		visible = { has_completed_focus = AVA_winter_reserves has_country_flag = AVA_stores_shared NOT = { has_country_flag = AVA_winter_relief_funded } }
+		available = { has_capitulated = no has_equipment = { support_equipment > 19 } }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = support_equipment amount = -20 }
+			set_country_flag = AVA_winter_relief_funded
+			add_ideas = AVA_food_relief
+		}
+		ai_will_do = { factor = 2 }
+	}
 	AVA_ratify_hearth_compact = {
 		icon = generic_civil_support
 		cost = 75
@@ -55,52 +68,149 @@ WIN_winter_survival_category = {
 		complete_effect = { set_country_flag = { flag = WIN_stance_cooldown days = 120 value = 1 } add_timed_idea = { idea = WIN_stance_phoenix days = 60 } }
 		ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { has_war = yes } } }
 	}
-	WIN_launch_winter_raid = {
-		icon = generic_prepare_civil_war
-		cost = 25
-		days_re_enable = 120
-		visible = { has_country_flag = WIN_policy_raid }
-		target_trigger = {
-			FROM = { is_neighbor_of = ROOT NOT = { is_in_faction_with = ROOT } NOT = { is_subject_of = ROOT } NOT = { ROOT = { is_subject_of = PREV } } }
-		}
-		available = { has_manpower > 999 }
-		complete_effect = {
-			add_manpower = -500
-			add_equipment_to_stockpile = { type = infantry_equipment amount = 300 }
-			army_experience = 5
-			FROM = { add_stability = -0.02 add_opinion_modifier = { target = ROOT modifier = FRE_winter_raid } country_event = win_freljord.95 }
-		}
-		ai_will_do = { factor = 0.5 }
-	}
+    WIN_raid_recovery = {
+        icon = generic_prepare_civil_war
+        days_mission_timeout = 120
+        activation = { always = no }
+        available = { always = no }
+        timeout_effect = { custom_effect_tooltip = WIN_raid_ready_again_tt }
+    }
+    WIN_launch_winter_raid = {
+        icon = generic_prepare_civil_war
+        cost = 25
+        target_root_trigger = { tag = WIN }
+        target_array = neighbors
+        target_trigger = { FROM = { exists = yes } }
+        visible = { has_country_flag = WIN_policy_raid }
+        available = {
+            custom_trigger_tooltip = { tooltip = WIN_raid_ready_tt WIN_raid_can_prepare = yes WIN_raid_idle = yes }
+            custom_trigger_tooltip = { tooltip = WIN_target_tt FROM = { WIN_local_target = yes } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = WIN_launch_winter_raid_tt
+            hidden_effect = {
+                FROM = { save_event_target_as = WIN_local_victim }
+                if = {
+                    limit = { has_country_flag = WIN_pledge_restraint NOT = { has_country_flag = WIN_restraint_broken } }
+                    set_country_flag = WIN_raid_confirming
+                    country_event = WIN_local.1
+                }
+                else = { WIN_depart_local_raid = yes }
+            }
+        }
+        ai_will_do = { base = 0.5 modifier = { factor = 0 has_country_flag = WIN_pledge_restraint NOT = { has_country_flag = WIN_restraint_broken } } }
+    }
+    WIN_survival_raid = {
+        icon = generic_prepare_civil_war
+        cost = 15
+        target_root_trigger = { tag = WIN }
+        target_array = neighbors
+        target_trigger = { FROM = { exists = yes } }
+        visible = { has_country_flag = WIN_policy_raid has_country_flag = WIN_pledge_restraint NOT = { has_country_flag = WIN_restraint_broken } }
+        available = {
+            has_country_flag = WIN_pledge_restraint
+            NOT = { has_country_flag = WIN_restraint_broken }
+            custom_trigger_tooltip = { tooltip = WIN_need_tt WIN_survival_need = yes }
+            custom_trigger_tooltip = { tooltip = WIN_raid_ready_tt WIN_raid_can_prepare = yes WIN_raid_idle = yes }
+            custom_trigger_tooltip = { tooltip = WIN_target_tt FROM = { WIN_local_target = yes } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = WIN_survival_raid_tt
+            hidden_effect = {
+                FROM = { save_event_target_as = WIN_local_victim }
+                set_country_flag = WIN_raid_limited
+                WIN_depart_local_raid = yes
+            }
+        }
+        ai_will_do = { base = 1 }
+    }
 }
 
 FRO_true_ice_vigil_category = {
+	FRO_shore_up_dec = {
+		icon = generic_construction
+		cost = 35
+		days_re_enable = 90
+		visible = { has_country_flag = FRO_vigil_started }
+		available = { check_variable = { FRO_seal_integrity < 93 } }
+		complete_effect = {
+			custom_effect_tooltip = FRO_shore_up_tt
+			hidden_effect = {
+				add_to_variable = { FRO_seal_integrity = 8 }
+				FRO_vigil_update = yes
+			}
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { FRO_seal_integrity > 52 } } }
+	}
+	FRO_relief_watch_dec = {
+		icon = generic_research
+		cost = 30
+		days_re_enable = 60
+		visible = { has_country_flag = FRO_vigil_started }
+		available = { check_variable = { FRO_restlessness > 7 } }
+		complete_effect = {
+			custom_effect_tooltip = FRO_relief_watch_tt
+			hidden_effect = {
+				add_to_variable = { FRO_restlessness = -8 }
+				FRO_vigil_update = yes
+			}
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { FRO_restlessness < 60 } } }
+	}
 	FRO_dreamwalk_dec = {
 		icon = generic_research
 		cost = 50
 		days_re_enable = 120
 		visible = { has_completed_focus = FRO_walk_the_dreaming_ice }
-		available = { has_country_leader = { character = FRO_lissandra ruling_only = yes } }
-		complete_effect = { custom_effect_tooltip = FRO_seal_tt_p12 hidden_effect = { add_to_variable = { FRO_seal_integrity = 12 } FRO_seal_update = yes } }
-		ai_will_do = { factor = 1 modifier = { factor = 3 check_variable = { FRO_seal_integrity < 40 } } }
+		available = {
+			check_variable = { FRO_restlessness > 14 }
+			OR = {
+				has_country_leader = { name = "Lissandra" ruling_only = yes }
+				has_country_leader = { name = "FRO_lissandra" ruling_only = yes }
+				has_country_leader = { character = FRO_lissandra ruling_only = yes }
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = FRO_dreamwalk_tt
+			hidden_effect = {
+				add_to_variable = { FRO_restlessness = -15 }
+				FRO_vigil_update = yes
+			}
+		}
+		ai_will_do = { factor = 2 modifier = { factor = 0 check_variable = { FRO_restlessness < 45 } } }
+	}
+	FRO_expand_sanctum_dec = {
+		icon = generic_construction
+		cost = 40
+		days_re_enable = 90
+		visible = { has_country_flag = FRO_sanctum_expanded check_variable = { FRO_sanctum < 5 } }
+		available = { check_variable = { FRO_sanctum > 0 } }
+		complete_effect = {
+			custom_effect_tooltip = FRO_expansion_cost_tt
+			hidden_effect = {
+				add_to_variable = { FRO_sanctum = 1 }
+				FRO_vigil_update = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
 	}
 	FRO_reinforce_prison_dec = {
 		icon = generic_construction
 		cost = 35
 		days_re_enable = 90
 		visible = { has_completed_focus = FRO_reinforce_the_true_ice }
-		available = { has_manpower > 999 }
-		complete_effect = { add_manpower = -1000 custom_effect_tooltip = FRO_seal_tt_p10 hidden_effect = { add_to_variable = { FRO_seal_integrity = 10 } FRO_seal_update = yes } }
-		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { FRO_seal_integrity > 80 } } }
+		available = { has_manpower > 999 check_variable = { FRO_seal_integrity < 91 } }
+		complete_effect = { add_manpower = -1000 custom_effect_tooltip = FRO_seal_tt_p10 hidden_effect = { add_to_variable = { FRO_seal_integrity = 10 } FRO_vigil_update = yes } }
+		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { FRO_seal_integrity > 45 } } }
 	}
 	FRO_harvest_true_ice_dec = {
 		icon = generic_industry
 		cost = 25
 		days_re_enable = 120
-		visible = { has_completed_focus = FRO_harvest_the_true_ice }
+		visible = { has_completed_focus = FRO_harvest_the_true_ice NOT = { has_country_flag = FRO_quarry_closed } }
 		available = { NOT = { has_country_flag = FRO_seal_critical } }
-		complete_effect = { add_timed_idea = { idea = FRO_true_ice_harvest days = 120 } custom_effect_tooltip = FRO_seal_tt_m10 hidden_effect = { add_to_variable = { FRO_seal_integrity = -10 } FRO_seal_update = yes } }
-		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { FRO_seal_integrity < 50 } } }
+		complete_effect = { add_timed_idea = { idea = FRO_true_ice_harvest days = 120 } custom_effect_tooltip = FRO_seal_tt_m10 hidden_effect = { add_to_variable = { FRO_seal_integrity = -10 } FRO_vigil_update = yes } }
+		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { FRO_seal_integrity < 70 } } }
 	}
 	FRO_equip_iceborn_retainers = {
 		icon = generic_industry
@@ -109,6 +219,7 @@ FRO_true_ice_vigil_category = {
 		visible = {
 			original_tag = FRO
 			has_completed_focus = FRO_harvest_the_true_ice
+			NOT = { has_country_flag = FRO_quarry_closed }
 			NOT = { has_tech = rt_true_ice_retainers }
 		}
 		available = {
@@ -122,7 +233,7 @@ FRO_true_ice_vigil_category = {
 				set_technology = { rt_true_ice_retainers = 1 popup = no }
 				add_equipment_to_stockpile = { type = rt_true_ice_armament_1 amount = 24 producer = ROOT }
 				add_to_variable = { FRO_seal_integrity = -10 }
-				FRO_seal_update = yes
+				FRO_vigil_update = yes
 			}
 		}
 		ai_will_do = { factor = 0 }

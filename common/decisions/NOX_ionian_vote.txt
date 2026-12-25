@@ -1,0 +1,53 @@
+NOX_trifarix_category = {
+ NOX_ionian_call_joint_vote = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { NIO = { exists = yes has_country_flag = NIO_charter_war_pending } NOT = { has_country_flag = NOX_ionian_vote_window } }
+  available = { NOX_ionian_vote_context = yes NOX_home_reserve_ionian_valid = yes }
+  complete_effect = { if = { limit = { NOX_ionian_vote_context = yes NOX_home_reserve_ionian_valid = yes NOT = { has_country_flag = NOX_ionian_vote_window } }
+   NOX_ionian_vote_clear = yes
+   clr_country_flag = NOX_ionian_vote_might_last_yes clr_country_flag = NOX_ionian_vote_vision_last_yes clr_country_flag = NOX_ionian_vote_guile_last_yes
+   if = { limit = { NOX_ionian_vote_might_valid = yes } set_country_flag = NOX_ionian_vote_might_signed }
+   if = { limit = { NOX_ionian_vote_vision_valid = yes } set_country_flag = NOX_ionian_vote_vision_signed }
+   if = { limit = { NOX_ionian_vote_guile_valid = yes } set_country_flag = NOX_ionian_vote_guile_signed }
+   if = { limit = { has_country_flag = NOX_ionian_vote_might_signed } set_country_flag = NOX_ionian_vote_might_last_yes }
+   if = { limit = { has_country_flag = NOX_ionian_vote_vision_signed } set_country_flag = NOX_ionian_vote_vision_last_yes }
+   if = { limit = { has_country_flag = NOX_ionian_vote_guile_signed } set_country_flag = NOX_ionian_vote_guile_last_yes }
+   set_country_flag = { flag = NOX_ionian_vote_window days = 30 }
+   if = { limit = { NOT = { NOX_ionian_vote_majority_valid = yes } } NOX_ionian_vote_close = yes }
+   country_event = { id = nox_ionian_vote.1 }
+  } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_ionian_withdraw_joint_vote = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = NOX_ionian_vote_window }
+  complete_effect = { if = { limit = { has_country_flag = NOX_ionian_vote_window NOT = { has_country_flag = NOX_ionian_commission_active } } NOX_ionian_vote_close = yes } }
+  ai_will_do = { factor = 0 }
+ }
+ NOX_ionian_independent_hearing = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no days_remove = 21
+  visible = { has_completed_focus = NOX_return_to_ionia NOT = { has_country_flag = NOX_ionian_independent_hearing_ready } NOT = { has_country_flag = NOX_ionian_independent_vote_window } }
+  available = { NOX_ionian_independent_vote_context = yes NOT = { has_country_flag = NOX_ionian_independent_hearing_active } }
+  complete_effect = { if = { limit = { NOX_ionian_independent_vote_context = yes NOT = { has_country_flag = NOX_ionian_independent_hearing_active } } set_country_flag = NOX_ionian_independent_hearing_active } }
+  cancel_trigger = { NOT = { NOX_ionian_independent_vote_context = yes } }
+  cancel_effect = { if = { limit = { has_country_flag = NOX_ionian_independent_hearing_active } NOX_ionian_independent_vote_close = yes } }
+  remove_effect = { if = { limit = { has_country_flag = NOX_ionian_independent_hearing_active NOX_ionian_independent_vote_context = yes } clr_country_flag = NOX_ionian_independent_hearing_active set_country_flag = NOX_ionian_independent_hearing_ready } else = { if = { limit = { has_country_flag = NOX_ionian_independent_hearing_active } NOX_ionian_independent_vote_close = yes } } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_ionian_call_independent_vote = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = NOX_ionian_independent_hearing_ready }
+  available = { NOX_ionian_independent_vote_context = yes }
+  complete_effect = { if = { limit = { has_country_flag = NOX_ionian_independent_hearing_ready NOX_ionian_independent_vote_context = yes }
+   NOX_ionian_independent_vote_clear = yes
+   clr_country_flag = NOX_ionian_vote_might_last_yes clr_country_flag = NOX_ionian_vote_vision_last_yes clr_country_flag = NOX_ionian_vote_guile_last_yes
+   if = { limit = { NOX_ionian_independent_might_valid = yes } set_country_flag = NOX_ionian_independent_might_signed set_country_flag = NOX_ionian_vote_might_last_yes }
+   if = { limit = { NOX_ionian_independent_vision_valid = yes } set_country_flag = NOX_ionian_independent_vision_signed set_country_flag = NOX_ionian_vote_vision_last_yes }
+   if = { limit = { NOX_ionian_vote_guile_valid = yes } set_country_flag = NOX_ionian_independent_guile_signed set_country_flag = NOX_ionian_vote_guile_last_yes }
+   set_country_flag = { flag = NOX_ionian_independent_vote_window days = 60 }
+   if = { limit = { NOT = { NOX_ionian_independent_vote_valid = yes } } NOX_ionian_independent_vote_close = yes }
+   country_event = { id = nox_ionian_vote.1 }
+  } }
+  ai_will_do = { factor = 1 }
+ }
+}

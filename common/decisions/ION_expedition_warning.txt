@@ -1,0 +1,46 @@
+ION_expedition_warning_category = {
+ ION_expedition_public_hearing = {
+  icon = generic_political_discourse cost = 15 fire_only_once = no
+  visible = { tag = ION has_country_flag = ION_expedition_warning_received NOT = { has_country_flag = ION_expedition_hearing_held } }
+  available = { ION_expedition_warning_live = yes ION_expedition_warning_has_recipient = yes }
+  complete_effect = {
+   if = { limit = { ION_expedition_warning_live = yes NOT = { has_country_flag = ION_expedition_hearing_held } ION_expedition_warning_has_recipient = yes }
+    ION_expedition_clear_provincial_replies = yes
+    set_country_flag = ION_expedition_hearing_held set_country_flag = { flag = ION_expedition_hearing_window days = 14 }
+    if = { limit = { 66 = { has_variable = ION_bahrl_threat_perception is_owned_and_controlled_by = ION } } 66 = { set_state_flag = ION_warning_bahrl_pending set_state_flag = ION_warning_bahrl_owner_ion } country_event = { id = ion_expedition_warning.1 } }
+    else_if = { limit = { BHL = { exists = yes is_subject = no ION_reg_seated = yes } 66 = { has_variable = ION_bahrl_threat_perception is_owned_and_controlled_by = BHL } } 66 = { set_state_flag = ION_warning_bahrl_pending set_state_flag = ION_warning_bahrl_owner_bhl } BHL = { country_event = { id = ion_expedition_warning.1 } } }
+    if = { limit = { 79 = { has_variable = ION_shon_xan_threat_perception is_owned_and_controlled_by = ION } } 79 = { set_state_flag = ION_warning_shon_pending set_state_flag = ION_warning_shon_owner_ion } country_event = { id = ion_expedition_warning.1 } }
+    else_if = { limit = { SXN = { exists = yes is_subject = no ION_reg_seated = yes } 79 = { has_variable = ION_shon_xan_threat_perception is_owned_and_controlled_by = SXN } } 79 = { set_state_flag = ION_warning_shon_pending set_state_flag = ION_warning_shon_owner_sxn } SXN = { country_event = { id = ion_expedition_warning.1 } } }
+   } else = { add_political_power = 15 }
+  }
+  ai_will_do = { factor = 1 }
+ }
+ ION_expedition_bahrl_heed = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { 66 = { has_state_flag = ION_warning_bahrl_pending } ION_warning_bahrl_recipient = yes }
+  available = { ION = { has_country_flag = ION_expedition_hearing_window } ION_expedition_warning_live = yes ION_reg_seated = yes 66 = { has_variable = ION_bahrl_threat_perception } }
+  complete_effect = { if = { limit = { 66 = { has_state_flag = ION_warning_bahrl_pending has_variable = ION_bahrl_threat_perception } ION_warning_bahrl_recipient = yes ION = { has_country_flag = ION_expedition_hearing_window } ION_expedition_warning_live = yes ION_reg_seated = yes } 66 = { clr_state_flag = ION_warning_bahrl_pending add_to_variable = { var = ION_bahrl_threat_perception value = 10 } clamp_variable = { var = ION_bahrl_threat_perception min = 0 max = 100 } } } }
+  ai_will_do = { factor = 1 }
+ }
+ ION_expedition_bahrl_decline = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { 66 = { has_state_flag = ION_warning_bahrl_pending } ION_warning_bahrl_recipient = yes }
+  available = { ION = { has_country_flag = ION_expedition_hearing_window } ION_expedition_warning_live = yes ION_reg_seated = yes }
+  complete_effect = { if = { limit = { 66 = { has_state_flag = ION_warning_bahrl_pending } ION_warning_bahrl_recipient = yes ION = { has_country_flag = ION_expedition_hearing_window } ION_expedition_warning_live = yes ION_reg_seated = yes } 66 = { clr_state_flag = ION_warning_bahrl_pending } } }
+  ai_will_do = { factor = 0 }
+ }
+ ION_expedition_shon_heed = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { 79 = { has_state_flag = ION_warning_shon_pending } ION_warning_shon_recipient = yes }
+  available = { ION = { has_country_flag = ION_expedition_hearing_window } ION_expedition_warning_live = yes ION_reg_seated = yes 79 = { has_variable = ION_shon_xan_threat_perception } }
+  complete_effect = { if = { limit = { 79 = { has_state_flag = ION_warning_shon_pending has_variable = ION_shon_xan_threat_perception } ION_warning_shon_recipient = yes ION = { has_country_flag = ION_expedition_hearing_window } ION_expedition_warning_live = yes ION_reg_seated = yes } 79 = { clr_state_flag = ION_warning_shon_pending add_to_variable = { var = ION_shon_xan_threat_perception value = 10 } clamp_variable = { var = ION_shon_xan_threat_perception min = 0 max = 100 } } } }
+  ai_will_do = { factor = 1 }
+ }
+ ION_expedition_shon_decline = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { 79 = { has_state_flag = ION_warning_shon_pending } ION_warning_shon_recipient = yes }
+  available = { ION = { has_country_flag = ION_expedition_hearing_window } ION_expedition_warning_live = yes ION_reg_seated = yes }
+  complete_effect = { if = { limit = { 79 = { has_state_flag = ION_warning_shon_pending } ION_warning_shon_recipient = yes ION = { has_country_flag = ION_expedition_hearing_window } ION_expedition_warning_live = yes ION_reg_seated = yes } 79 = { clr_state_flag = ION_warning_shon_pending } } }
+  ai_will_do = { factor = 0 }
+ }
+}

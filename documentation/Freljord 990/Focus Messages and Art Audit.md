@@ -154,7 +154,7 @@ Capital 253 · Sejuani, Olaf and Udyr are already recruited. [National art chat]
 | 47 · **[The Blooded Warriors](../../common/national_focus/WIN_freljord_focus.txt#L194)**<br>`WIN_the_blooded_warriors` | 45 | Scarred veterans teaching the next rank to hold formation. | What the survivors learned matters more than a single glorious death. | Warrior spirit, bonus XP for Olaf’s oath and the strength pledge check. `win_freljord.200` |
 | 48 · **[Beasts of the Northern Host](../../common/national_focus/WIN_freljord_focus.txt#L219)**<br>`WIN_beasts_of_the_northern_host` | 45 | A heavy boar harness beside winter fodder and a laden pack. | The whole host has to learn to move at the animals’ pace. | Two doctrine bonuses and 10 XP. No mounts are delivered.  |
 | 49 · **[Warfare in the Dead of Winter](../../common/national_focus/WIN_freljord_focus.txt#L239)**<br>`WIN_dead_of_winter` | 46 + 47 | A column following old hoofprints through a whiteout. | Once the host can move in winter, Sejuani must decide where to take it. | Winter warfare spirit and a raid or defence policy decision. `win_freljord.10` |
-| 50 · **[Blood on the Noxian Border](../../common/national_focus/WIN_freljord_focus.txt#L252)**<br>`WIN_blood_on_the_noxian_border` | 49 + 39 | A Noxian supply crate at a snowbound boundary marker. | A nearby exposed supply line is an opportunity with diplomatic consequences. | 20 XP. A neighbouring Noxus outside the same faction adds supplies and an adverse response. `win_freljord.95` |
+| 50 · **[Ambush the Winterspike Road](../../common/national_focus/WIN_freljord_focus.txt#L252)**<br>`WIN_blood_on_the_noxian_border` | 49 + 39 | A Noxian supply crate at a snowbound bend. | Send a warband through the pass with permission or use a forward position. | 20 army XP. A successful ambush adds 500 infantry equipment and costs 25 Noxian opinion. `win_winterspike.1-5` |
 
 ### The river bargain
 
@@ -189,7 +189,7 @@ Capital 253 · Sejuani, Olaf and Udyr are already recruited. [National art chat]
 
 | # · Focus | After | What to show | What the player should understand | What completion does |
 |---|---|---|---|---|
-| 65 · **[The Borders We Choose](../../common/national_focus/WIN_freljord_focus.txt#L505)**<br>`WIN_the_borders_we_choose` | 61 | A border post with a lookout facing either home or the far trail. | The earlier choice between defence and raiding now shapes the frontier. | Defence builds eligible forts and stability. The fallback gives war support. `win_freljord.200` |
+| 65 · **[The Borders We Choose](../../common/national_focus/WIN_freljord_focus.txt#L505)**<br>`WIN_the_borders_we_choose` | 61 | A border post with a lookout facing either home or the far trail. | The earlier choice between defence and raiding now shapes the frontier. | Defence builds eligible forts and stability. Raiding gives war support. The pledge review checks the policy, provisions and conduct. `WIN_local.9` |
 | 66 · **[Only the Strong Endure](../../common/national_focus/WIN_freljord_focus.txt#L545)**<br>`WIN_survival_of_the_strongest` | 65 + 44 + 49 | A weather-beaten camp still lit as the first thaw runs under it. | The proof of strength is a community alive to see another spring. | Survival spirit plus stability on peace or war support otherwise.  |
 
 

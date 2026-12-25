@@ -1,0 +1,56 @@
+# WIN country scope. Return the same count in standard 990 kit, not individual variants.
+WIN_raid_commit_kit = {
+    if = {
+        limit = { WIN_raid_has_kit = yes }
+        add_equipment_to_stockpile = { type = infantry_equipment amount = -100 }
+        set_country_flag = WIN_raid_kit_committed
+        set_variable = { WIN_raid_loot = 0 }
+    }
+}
+
+WIN_raid_return_kit = {
+    if = {
+        limit = { has_country_flag = WIN_raid_kit_committed }
+        clr_country_flag = WIN_raid_kit_committed
+        add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 100 }
+    }
+}
+
+# Victim country scope. Use the actual transfer, not a paired deletion and grant.
+# Record the stockpile delta immediately, before any subsequent raid effects.
+WIN_raid_transfer_loot = {
+    WIN = { set_variable = { WIN_raid_loot = 0 } }
+    if = {
+        limit = {
+            WIN_raid_has_loot = yes
+            NOT = { tag = WIN }
+            WIN = { exists = yes }
+        }
+        set_temp_variable = { WIN_raid_before = num_equipment@infantry_equipment }
+        set_temp_variable = { WIN_raid_amount = WIN_raid_before }
+        clamp_temp_variable = { var = WIN_raid_amount min = 0 max = WIN_raid_cap }
+        send_equipment = { target = WIN type = infantry_equipment amount = WIN_raid_amount }
+        subtract_from_temp_variable = { WIN_raid_before = num_equipment@infantry_equipment }
+        set_variable = { WIN.WIN_raid_loot = WIN_raid_before }
+    }
+}
+
+WIN_raid_take_loot_300 = {
+    set_temp_variable = { WIN_raid_cap = 300 }
+    WIN_raid_transfer_loot = yes
+}
+
+WIN_raid_take_loot_150 = {
+    set_temp_variable = { WIN_raid_cap = 150 }
+    WIN_raid_transfer_loot = yes
+}
+
+WIN_raid_take_loot_75 = {
+    set_temp_variable = { WIN_raid_cap = 75 }
+    WIN_raid_transfer_loot = yes
+}
+
+WIN_raid_take_loot_37 = {
+    set_temp_variable = { WIN_raid_cap = 37 }
+    WIN_raid_transfer_loot = yes
+}

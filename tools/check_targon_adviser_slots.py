@@ -1,4 +1,4 @@
-"""Check the six existing Targon military advisers use the game high-command slot."""
+"""Check Targon campaign appointments, recruitment and delayed commands."""
 import re
 from pathlib import Path
 from check_champion_formation_links import direct_blocks
@@ -6,7 +6,7 @@ from validate_hoi4_mod import strip_comments
 
 ROOT = Path(__file__).resolve().parents[1]
 GAME = Path('E:/SteamLibrary/steamapps/common/Hearts of Iron IV')
-CHARACTERS = ('TAR_kayle', 'TAR_leona', 'TAR_diana', 'TAR_rahvun', 'TAR_taric', 'TAR_aphelios')
+CHARACTERS = ('TAR_leona', 'TAR_diana', 'TAR_rahvun', 'TAR_taric', 'TAR_aphelios')
 
 
 def main():
@@ -32,7 +32,32 @@ def main():
     if len(cygnus) != 1 or not all(re.search(pattern, cygnus[0]) for pattern in (
             r'\bslot\s*=\s*political_advisor\b', r'\bledger\s*=\s*civilian\b', r'\bcost\s*=\s*150\b')):
         raise SystemExit('Cygnus: expected the civilian political adviser role and cost')
-    print('Six Targon high-command advisers and Cygnus political adviser checked; native availability unverified.')
+    history = strip_comments((ROOT / "history/countries/TAR - Targon.txt").read_text(encoding="utf-8-sig"))
+    recruited = set(re.findall(r"\brecruit_character\s*=\s*(TAR_\w+)", history))
+    expected = set(CHARACTERS) | {"TAR_cygnus", "TAR_pantheon", "TAR_soraka"}
+    if recruited.intersection(characters) != expected:
+        raise SystemExit(f"Unexpected Targon roster: {recruited.intersection(characters) ^ expected}")
+    effects = (ROOT / "common/scripted_effects/TAR_campaign_commands.txt").read_text()
+    triggers = dict(direct_blocks((ROOT / "common/scripted_triggers/TAR_campaign_commands.txt").read_text()))
+    for name, body in characters.items():
+        roles = dict(direct_blocks(body))
+        if name not in expected or name == "TAR_soraka":
+            if roles.keys() & {"advisor", "corps_commander", "field_marshal", "country_leader"}:
+                raise SystemExit(f"{name}: unexpected office or command")
+            continue
+        if "available" not in dict(direct_blocks(roles["advisor"])):
+            raise SystemExit(f"{name}: missing appointment gate")
+        if name in {"TAR_pantheon", "TAR_rahvun"}:
+            continue
+        gate = "TAR_can_appoint_" + name[4:]
+        if gate not in triggers or gate not in roles["advisor"] or gate not in effects:
+            raise SystemExit(f"{name}: missing shared appointment trigger")
+        role = "field_marshal" if name in {"TAR_leona", "TAR_diana"} else "corps_commander"
+        if (roles.keys() & {"field_marshal", "corps_commander"}
+                or f"has_character = {name}" not in effects
+                or len(re.findall(rf"add_{role}_role\s*=\s*{{\s*character\s*=\s*{name}\b", effects)) != 1):
+            raise SystemExit(f"{name}: check delayed field command and ownership guard")
+    print("Five high command, two political, one relief contact. Native availability unverified.")
 
 
 if __name__ == '__main__':

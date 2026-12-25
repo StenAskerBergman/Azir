@@ -1,0 +1,7 @@
+on_actions = {
+ on_daily_NOX = { effect = { NOX_council_check_rokrund_exile = yes } }
+ on_ruling_party_change = { effect = { if = { limit = { tag = NOX } NOX_council_check_rokrund_exile = yes } } }
+ on_government_change = { effect = { if = { limit = { tag = NOX } NOX_council_check_rokrund_exile = yes } } }
+ # ROOT is the capitulated country; clear the timer without relying on hook ordering.
+ on_capitulation = { effect = { if = { limit = { original_tag = NOX } clr_country_flag = NOX_council_exile_hearing clr_country_flag = NOX_council_exile_started clr_country_flag = NOX_council_exile_wait clr_country_flag = NOX_council_exile_complete } } }
+}

@@ -1,0 +1,128 @@
+AVA_tribal_promises = {
+ AVA_tribal_convene = {
+  icon = GFX_decision_generic_political_discourse
+  cost = 0
+  fire_only_once = yes
+  visible = { NOT = { has_country_flag = AVA_tribal_gathering_started } }
+  available = { has_capitulated = no }
+  complete_effect = { set_country_flag = AVA_tribal_gathering_started country_event = ava_tribal_promises.1 }
+  ai_will_do = { factor = 10 }
+ }
+ AVA_tribal_ebrataal = {
+  icon = GFX_decision_generic_political_discourse
+  cost = 25
+  fire_only_once = yes
+  visible = { has_country_flag = AVA_tribal_gathering_started NOT = { has_country_flag = AVA_tribal_ebrataal_kept } }
+  available = { has_capitulated = no }
+  complete_effect = { set_country_flag = AVA_tribal_ebrataal_kept add_stability = 0.03 }
+  ai_will_do = { factor = 2 }
+ }
+ AVA_tribal_fund_ice = {
+  icon = GFX_decision_generic_political_discourse
+  cost = 25
+  fire_only_once = yes
+  visible = { has_country_flag = AVA_tribal_gathering_started NOT = { OR = { has_country_flag = AVA_tribal_ice_kept has_country_flag = AVA_tribal_ice_broken has_country_flag = AVA_tribal_ice_amended has_country_flag = AVA_tribal_ice_repaired } } }
+  available = { has_capitulated = no has_completed_focus = AVA_the_harvest_roads  }
+  complete_effect = { set_country_flag = AVA_tribal_ice_kept army_experience = 10 add_ideas = AVA_tribal_winter_guides }
+  ai_will_do = { factor = 2 }
+ }
+ AVA_tribal_amend_ice = {
+  icon = GFX_decision_generic_political_discourse
+  cost = 25
+  fire_only_once = yes
+  visible = { has_country_flag = AVA_tribal_gathering_started has_country_flag = AVA_tribal_priority_ice NOT = { OR = { has_country_flag = AVA_tribal_ice_kept has_country_flag = AVA_tribal_ice_broken has_country_flag = AVA_tribal_ice_amended has_country_flag = AVA_tribal_ice_repaired } } }
+  available = { has_capitulated = no  }
+  complete_effect = { set_country_flag = AVA_tribal_ice_amended }
+  ai_will_do = { factor = 0 }
+ }
+ AVA_tribal_break_ice = {
+  icon = GFX_decision_generic_political_discourse
+  cost = 0
+  fire_only_once = yes
+  visible = { has_country_flag = AVA_tribal_gathering_started has_country_flag = AVA_tribal_priority_ice NOT = { OR = { has_country_flag = AVA_tribal_ice_kept has_country_flag = AVA_tribal_ice_broken has_country_flag = AVA_tribal_ice_amended has_country_flag = AVA_tribal_ice_repaired } } }
+  available = { has_capitulated = no  }
+  complete_effect = { set_country_flag = AVA_tribal_ice_broken add_stability = -0.03 }
+  ai_will_do = { factor = 0 }
+ }
+ AVA_tribal_repair_ice = {
+  icon = GFX_decision_generic_political_discourse
+  cost = 40
+  fire_only_once = yes
+  visible = { has_country_flag = AVA_tribal_gathering_started has_country_flag = AVA_tribal_ice_broken NOT = { has_country_flag = AVA_tribal_ice_repaired } }
+  available = { has_capitulated = no has_completed_focus = AVA_the_harvest_roads  }
+  complete_effect = { set_country_flag = AVA_tribal_ice_repaired army_experience = 10 add_ideas = AVA_tribal_winter_guides }
+  ai_will_do = { factor = 0 }
+ }
+ AVA_tribal_fund_red = {
+  icon = GFX_decision_generic_political_discourse
+  cost = 0
+  fire_only_once = yes
+  visible = { has_country_flag = AVA_tribal_gathering_started NOT = { OR = { has_country_flag = AVA_tribal_red_kept has_country_flag = AVA_tribal_red_broken has_country_flag = AVA_tribal_red_amended has_country_flag = AVA_tribal_red_repaired } } }
+  available = { has_capitulated = no has_completed_focus = AVA_a_shield_for_the_north has_equipment = { support_equipment > 19 } }
+  complete_effect = { set_country_flag = AVA_tribal_red_kept add_equipment_to_stockpile = { type = support_equipment amount = -20 } add_war_support = 0.02 add_ideas = AVA_tribal_coastal_escorts }
+  ai_will_do = { factor = 2 }
+ }
+ AVA_tribal_amend_red = {
+  icon = GFX_decision_generic_political_discourse
+  cost = 25
+  fire_only_once = yes
+  visible = { has_country_flag = AVA_tribal_gathering_started has_country_flag = AVA_tribal_priority_red NOT = { OR = { has_country_flag = AVA_tribal_red_kept has_country_flag = AVA_tribal_red_broken has_country_flag = AVA_tribal_red_amended has_country_flag = AVA_tribal_red_repaired } } }
+  available = { has_capitulated = no  }
+  complete_effect = { set_country_flag = AVA_tribal_red_amended }
+  ai_will_do = { factor = 0 }
+ }
+ AVA_tribal_break_red = {
+  icon = GFX_decision_generic_political_discourse
+  cost = 0
+  fire_only_once = yes
+  visible = { has_country_flag = AVA_tribal_gathering_started has_country_flag = AVA_tribal_priority_red NOT = { OR = { has_country_flag = AVA_tribal_red_kept has_country_flag = AVA_tribal_red_broken has_country_flag = AVA_tribal_red_amended has_country_flag = AVA_tribal_red_repaired } } }
+  available = { has_capitulated = no  }
+  complete_effect = { set_country_flag = AVA_tribal_red_broken add_stability = -0.03 }
+  ai_will_do = { factor = 0 }
+ }
+ AVA_tribal_repair_red = {
+  icon = GFX_decision_generic_political_discourse
+  cost = 15
+  fire_only_once = yes
+  visible = { has_country_flag = AVA_tribal_gathering_started has_country_flag = AVA_tribal_red_broken NOT = { has_country_flag = AVA_tribal_red_repaired } }
+  available = { has_capitulated = no has_completed_focus = AVA_a_shield_for_the_north has_equipment = { support_equipment > 19 } }
+  complete_effect = { set_country_flag = AVA_tribal_red_repaired add_equipment_to_stockpile = { type = support_equipment amount = -20 } add_war_support = 0.02 add_ideas = AVA_tribal_coastal_escorts }
+  ai_will_do = { factor = 0 }
+ }
+ AVA_tribal_fund_stone = {
+  icon = GFX_decision_generic_political_discourse
+  cost = 35
+  fire_only_once = yes
+  visible = { has_country_flag = AVA_tribal_gathering_started NOT = { OR = { has_country_flag = AVA_tribal_stone_kept has_country_flag = AVA_tribal_stone_broken has_country_flag = AVA_tribal_stone_amended has_country_flag = AVA_tribal_stone_repaired } } }
+  available = { has_capitulated = no has_completed_focus = AVA_southern_granaries  }
+  complete_effect = { set_country_flag = AVA_tribal_stone_kept add_political_power = 10 add_ideas = AVA_tribal_stonepicks }
+  ai_will_do = { factor = 2 }
+ }
+ AVA_tribal_amend_stone = {
+  icon = GFX_decision_generic_political_discourse
+  cost = 25
+  fire_only_once = yes
+  visible = { has_country_flag = AVA_tribal_gathering_started has_country_flag = AVA_tribal_priority_stone NOT = { OR = { has_country_flag = AVA_tribal_stone_kept has_country_flag = AVA_tribal_stone_broken has_country_flag = AVA_tribal_stone_amended has_country_flag = AVA_tribal_stone_repaired } } }
+  available = { has_capitulated = no  }
+  complete_effect = { set_country_flag = AVA_tribal_stone_amended }
+  ai_will_do = { factor = 0 }
+ }
+ AVA_tribal_break_stone = {
+  icon = GFX_decision_generic_political_discourse
+  cost = 0
+  fire_only_once = yes
+  visible = { has_country_flag = AVA_tribal_gathering_started has_country_flag = AVA_tribal_priority_stone NOT = { OR = { has_country_flag = AVA_tribal_stone_kept has_country_flag = AVA_tribal_stone_broken has_country_flag = AVA_tribal_stone_amended has_country_flag = AVA_tribal_stone_repaired } } }
+  available = { has_capitulated = no  }
+  complete_effect = { set_country_flag = AVA_tribal_stone_broken add_stability = -0.03 }
+  ai_will_do = { factor = 0 }
+ }
+ AVA_tribal_repair_stone = {
+  icon = GFX_decision_generic_political_discourse
+  cost = 50
+  fire_only_once = yes
+  visible = { has_country_flag = AVA_tribal_gathering_started has_country_flag = AVA_tribal_stone_broken NOT = { has_country_flag = AVA_tribal_stone_repaired } }
+  available = { has_capitulated = no has_completed_focus = AVA_southern_granaries  }
+  complete_effect = { set_country_flag = AVA_tribal_stone_repaired add_political_power = 10 add_ideas = AVA_tribal_stonepicks }
+  ai_will_do = { factor = 0 }
+ }
+}

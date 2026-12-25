@@ -1,0 +1,12 @@
+NOX_public_orders_disposed = { OR = { has_country_flag = NOX_orders_exile_deferred has_country_flag = NOX_rokrund_orders_checked has_country_flag = NOX_rokrund_orders_trusted AND = { has_country_flag = NOX_granth_legacy_receipt has_country_flag = NOX_granth_migration_reviewed NOT = { has_country_flag = NOX_granth_migration_pending } } } }
+NOX_public_hearing_context = { NOX_charter_docket_clear = yes original_tag = NOX has_capitulated = no capital_scope = { is_controlled_by = ROOT } has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes has_completed_focus = NOX_hear_the_dissent NOT = { has_idea = NOX_baseline_sealed_cabinet } NOT = { has_idea = NOX_baseline_emergency_council } NOT = { has_completed_focus = NOX_baseline_provincial_charter } NOX_public_orders_disposed = yes NOT = { has_country_flag = NOX_emergency_hearing_open } NOT = { has_country_flag = NOX_emergency_hearing_active } NOT = { has_country_flag = NOX_emergency_hearing_ready } NOT = { has_country_flag = NOX_emergency_approval_reserved } NOT = { has_country_flag = NOX_baseline_delegates_pending } NOT = { has_country_flag = NOX_baseline_charter_votes_passed } NOT = { has_country_flag = NOX_baseline_cabinet_vote_passed } }
+# Only recorded signatures count; an office that loses eligibility cannot be replaced silently.
+NOX_public_hearing_signatures_valid = {
+ OR = {
+  AND = { has_country_flag = NOX_vote_might_yes has_country_flag = NOX_public_service_paid any_army_leader = { is_character = darius } has_country_flag = NOX_vote_vision_yes NOX_public_orders_disposed = yes has_country_leader = { character = swainn ruling_only = yes } }
+  AND = { has_country_flag = NOX_vote_might_yes has_country_flag = NOX_public_service_paid any_army_leader = { is_character = darius } has_country_flag = NOX_vote_guile_yes has_country_flag = NOX_public_witness_paid }
+  AND = { has_country_flag = NOX_vote_vision_yes NOX_public_orders_disposed = yes has_country_leader = { character = swainn ruling_only = yes } has_country_flag = NOX_vote_guile_yes has_country_flag = NOX_public_witness_paid }
+ }
+}
+NOX_public_hearing_reservation_valid = { NOX_public_hearing_context = yes has_country_flag = NOX_public_hearing_reserved has_country_flag = NOX_public_hearing_window NOX_public_hearing_signatures_valid = yes }
+NOX_public_docket_clear = { NOT = { has_country_flag = NOX_public_hearing_open } NOT = { has_country_flag = NOX_public_hearing_active } NOT = { has_country_flag = NOX_public_hearing_ready } NOT = { has_country_flag = NOX_public_hearing_reserved } }

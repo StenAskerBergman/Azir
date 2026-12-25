@@ -1,0 +1,66 @@
+# PROPOSED INSERTION ONLY: paste these six blocks inside NOX_noxus_focus focus_tree,
+# before its final closing brace, after checking the shared live file has not changed.
+# No new game-loaded focus is defined by this diagnostics file.
+	focus = {
+		id = NOX_baseline_convoy_register
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 70
+		y = 0
+		cost = 5
+		prerequisite = { focus = NOX_after_dalu_bay }
+		completion_reward = { add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = NOX } }
+		ai_will_do = { factor = 5 }
+	}
+	focus = {
+		id = NOX_baseline_repair_contracts
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 70
+		y = 1
+		cost = 5
+		prerequisite = { focus = NOX_baseline_convoy_register }
+		completion_reward = { navy_experience = 10 }
+		ai_will_do = { factor = 5 }
+	}
+	focus = {
+		id = NOX_baseline_coastal_lookouts
+		icon = GFX_goal_generic_wolf_pack
+		x = 74
+		y = 1
+		cost = 5
+		prerequisite = { focus = NOX_basilich_shipwrights }
+		completion_reward = { navy_experience = 10 }
+		ai_will_do = { factor = 5 }
+	}
+	focus = {
+		id = NOX_baseline_garrison_shipping
+		icon = GFX_goal_generic_amphibious_assault
+		x = 72
+		y = 1
+		cost = 5
+		prerequisite = { focus = NOX_baseline_convoy_register }
+		completion_reward = { add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = NOX } }
+		ai_will_do = { factor = 5 }
+	}
+	focus = {
+		id = NOX_baseline_merchant_insurance
+		icon = GFX_goal_generic_political_pressure
+		x = 70
+		y = 2
+		cost = 7
+		prerequisite = { focus = NOX_baseline_repair_contracts }
+		available = { political_power > 24 }
+		cancel_if_invalid = yes
+		completion_reward = { add_political_power = -25 add_stability = 0.03 }
+		ai_will_do = { factor = 5 }
+	}
+	focus = {
+		id = NOX_baseline_admiralty_review
+		icon = GFX_focus_GER_navy
+		x = 74
+		y = 3
+		cost = 7
+		prerequisite = { focus = NOX_the_noxian_admiralty }
+		prerequisite = { focus = NOX_baseline_coastal_lookouts }
+		completion_reward = { navy_experience = 15 }
+		ai_will_do = { factor = 5 }
+	}

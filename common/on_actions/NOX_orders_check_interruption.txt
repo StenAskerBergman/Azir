@@ -1,0 +1,5 @@
+on_actions = { on_daily_NOX = { effect = {
+ if = { limit = { has_country_flag = NOX_orders_check_managed has_country_flag = NOX_rokrund_orders_check_pending OR = { has_capitulated = yes NOT = { capital_scope = { is_controlled_by = ROOT } } NOT = { 171 = { is_owned_and_controlled_by = ROOT } } } }
+  clr_country_flag = NOX_orders_check_managed clr_country_flag = NOX_rokrund_orders_check_pending if = { limit = { has_country_flag = NOX_orders_check_discounted } add_political_power = 10 clr_country_flag = NOX_orders_check_discounted set_country_flag = NOX_witness_clerk_discount } else = { add_political_power = 25 } set_country_flag = { flag = NOX_orders_check_cooldown days = 40 }
+ }
+} } }

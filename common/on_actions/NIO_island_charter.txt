@@ -1,0 +1,26 @@
+on_actions = {
+ on_daily_NIO = { effect = {
+  if = {
+   limit = { NOT = { has_country_flag = NIO_island_charter_adopted } }
+   if = {
+    limit = { NOT = { NIO_island_charter_observation_valid = yes } }
+    clr_country_flag = NIO_island_charter_observing
+    clr_country_flag = NIO_island_charter_peace_wait
+    clr_country_flag = NIO_island_charter_peace_complete
+   }
+   else_if = {
+    limit = { NOT = { has_country_flag = NIO_island_charter_observing } NOT = { has_country_flag = NIO_island_charter_peace_complete } }
+    set_country_flag = NIO_island_charter_observing
+    set_country_flag = { flag = NIO_island_charter_peace_wait days = 90 }
+   }
+   else_if = {
+    limit = { has_country_flag = NIO_island_charter_observing NOT = { has_country_flag = NIO_island_charter_peace_wait } }
+    clr_country_flag = NIO_island_charter_observing
+    set_country_flag = NIO_island_charter_peace_complete
+   }
+  }
+ } }
+ # Invalidate even if a war or change of controller ends before the next daily observation.
+ on_war = { effect = { if = { limit = { tag = NIO NOT = { has_country_flag = NIO_island_charter_adopted } } clr_country_flag = NIO_island_charter_observing clr_country_flag = NIO_island_charter_peace_wait clr_country_flag = NIO_island_charter_peace_complete } } }
+ on_state_control_changed = { effect = { if = { limit = { FROM.FROM = { state = 69 } NIO = { exists = yes NOT = { has_country_flag = NIO_island_charter_adopted } } } NIO = { clr_country_flag = NIO_island_charter_observing clr_country_flag = NIO_island_charter_peace_wait clr_country_flag = NIO_island_charter_peace_complete } } } }
+}

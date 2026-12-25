@@ -1,0 +1,35 @@
+# Country scope. Only the recorded Darius appointment may restore the civilian chair.
+NOX_emergency_restore_civilian = {
+ if = {
+  limit = { has_country_flag = NOX_emergency_chair_active has_country_leader = { character = darius ruling_only = yes } NOX_trifarix_mechanic_active = yes NOX_trifarix_council_governs = yes }
+  if = {
+   limit = { NOX_emergency_swain_available = yes }
+   promote_character = { character = swainn ideology = noxianTrifarix }
+   # Lift the advisor availability gate only after the civilian chair is back.
+   if = { limit = { has_country_leader = { character = swainn ruling_only = yes } }
+    clr_country_flag = NOX_emergency_chair_active
+    if = { limit = { has_country_flag = NOX_emergency_swain_chief_receipt NOT = { any_character = { is_army_chief = yes } } } activate_advisor = swainn clr_country_flag = NOX_emergency_swain_chief_receipt }
+   }
+  }
+  else = {
+   set_country_flag = NOX_emergency_secretariat_active
+   if = { limit = { NOT = { has_character = NOX_acting_secretariat } } recruit_character = NOX_acting_secretariat }
+   promote_character = { character = NOX_acting_secretariat ideology = noxianTrifarix }
+  }
+  if = {
+   limit = { OR = { has_country_leader = { character = swainn ruling_only = yes } has_country_leader = { character = NOX_acting_secretariat ruling_only = yes } } }
+   set_country_flag = NOX_emergency_civilian_restored
+   if = { limit = { has_country_flag = NOX_baseline_commission_was_approved } set_country_flag = NOX_unity_emergency_restoration_recorded }
+   country_event = { id = nox_emergency.2 days = 1 }
+   if = { limit = { has_character = darius } remove_country_leader_role = { character = darius ideology = noxianTrifarix } }
+  }
+ }
+ # Never promote over another regime, including a same-ideology successor.
+ if = { limit = { has_idea = NOX_baseline_emergency_council } remove_ideas = NOX_baseline_emergency_council }
+ # If promotion failed while Darius still rules, retain the receipt and retry next day.
+ if = { limit = { OR = { NOT = { has_country_leader = { character = darius ruling_only = yes } } NOT = { NOX_trifarix_mechanic_active = yes } NOT = { NOX_trifarix_council_governs = yes } } }
+  clr_country_flag = NOX_emergency_chair_active
+  clr_country_flag = NOX_emergency_chair_deadline
+ }
+ clr_country_flag = NOX_emergency_independent_review_active
+}

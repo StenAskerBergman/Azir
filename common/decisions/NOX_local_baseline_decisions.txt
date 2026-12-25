@@ -1,0 +1,195 @@
+NIO_settlement_administration = {
+	NIO_review_station_supplies = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { has_completed_focus = NIO_hold_the_existing_posts NOT = { has_country_flag = NIO_station_supply_review_done } }
+		available = { has_capitulated = no }
+		complete_effect = { set_country_flag = NIO_station_supply_review_done add_timed_idea = { idea = NIO_station_supply_review days = 180 } }
+		ai_will_do = { factor = 2 }
+	}
+	NIO_review_shore_training = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { has_completed_focus = NIO_garrison_courts NOT = { has_country_flag = NIO_shore_training_review_done } }
+		available = { has_capitulated = no }
+		complete_effect = { set_country_flag = NIO_shore_training_review_done add_timed_idea = { idea = NIO_officer_training_review days = 180 } }
+		ai_will_do = { factor = 2 }
+	}
+	NIO_audit_private_contracts = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { has_completed_focus = NIO_limit_the_countersignature NOT = { has_country_flag = NIO_private_contract_audit_done } }
+		available = { has_capitulated = no }
+		complete_effect = { set_country_flag = NIO_private_contract_audit_done add_timed_idea = { idea = NIO_patron_contract_audit days = 180 } }
+		ai_will_do = { factor = 2 }
+	}
+	NIO_establish_household_repair_fund = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { has_completed_focus = NIO_guarantee_households NOT = { has_country_flag = NIO_household_repair_fund_done } }
+		available = { has_capitulated = no }
+		complete_effect = { set_country_flag = NIO_household_repair_fund_done add_timed_idea = { idea = NIO_household_repair_fund days = 180 } }
+		ai_will_do = { factor = 2 }
+	}
+	NIO_port_stocktake = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { has_completed_focus = NIO_audit_the_settlements NOT = { has_country_flag = NIO_port_stocktake_done } }
+		available = { has_capitulated = no }
+		complete_effect = {
+			set_country_flag = NIO_port_stocktake_done
+			add_equipment_to_stockpile = { type = owb_support_equipment_1 amount = 100 producer = NIO }
+		}
+		ai_will_do = { factor = 2 }
+	}
+}
+BLZ_port_accounts_category = {
+	BLZ_direct_dues_to_budget = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { has_country_flag = BLZ_port_accounts_open NOT = { has_country_flag = BLZ_port_dues_allocated } }
+		available = { has_capitulated = no 99 = { is_owned_and_controlled_by = BLZ } }
+		complete_effect = { set_country_flag = BLZ_port_dues_allocated add_political_power = 20 }
+		ai_will_do = { factor = 1 }
+	}
+	BLZ_direct_dues_to_works = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { has_country_flag = BLZ_port_accounts_open NOT = { has_country_flag = BLZ_port_dues_allocated } }
+		available = { has_capitulated = no 99 = { is_owned_and_controlled_by = BLZ } }
+		complete_effect = { set_country_flag = BLZ_port_dues_allocated add_timed_idea = { idea = BLZ_port_works_fund days = 180 } }
+		ai_will_do = { factor = 1 }
+	}
+	BLZ_publish_administration_accounts = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { has_country_flag = BLZ_representation_settled NOT = { has_country_flag = BLZ_administration_accounts_published } }
+		available = { has_capitulated = no 99 = { is_owned_and_controlled_by = BLZ } }
+		complete_effect = { set_country_flag = BLZ_administration_accounts_published add_stability = 0.02 }
+		ai_will_do = { factor = 2 }
+	}
+	BLZ_local_hearings = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = { has_country_flag = BLZ_port_hearing_done NOT = { has_country_flag = BLZ_representation_settled } }
+		available = { has_capitulated = no 99 = { is_owned_and_controlled_by = BLZ } has_country_flag = BLZ_port_hearing_done NOT = { has_country_flag = BLZ_representation_settled } }
+		complete_effect = { if = { limit = { has_capitulated = no 99 = { is_owned_and_controlled_by = BLZ } has_country_flag = BLZ_port_hearing_done NOT = { has_country_flag = BLZ_representation_settled } } set_country_flag = BLZ_representation_settled add_ideas = BLZ_local_hearings_idea } else = { add_political_power = 30 } }
+		ai_will_do = { factor = 1 }
+	}
+	BLZ_appointed_council = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = { has_country_flag = BLZ_port_hearing_done NOT = { has_country_flag = BLZ_representation_settled } }
+		available = { has_capitulated = no 99 = { is_owned_and_controlled_by = BLZ } has_country_flag = BLZ_port_hearing_done NOT = { has_country_flag = BLZ_representation_settled } }
+		complete_effect = { if = { limit = { has_capitulated = no 99 = { is_owned_and_controlled_by = BLZ } has_country_flag = BLZ_port_hearing_done NOT = { has_country_flag = BLZ_representation_settled } } set_country_flag = BLZ_representation_settled add_ideas = BLZ_appointed_council_idea } else = { add_political_power = 30 } }
+		ai_will_do = { factor = 1 }
+	}
+	BLZ_open_port_accounts = {
+		icon = generic_political_discourse
+		cost = 10
+		visible = { NOT = { has_country_flag = BLZ_port_accounts_open } }
+		available = { has_capitulated = no 99 = { is_owned_and_controlled_by = BLZ } }
+		complete_effect = { set_country_flag = BLZ_port_accounts_open }
+		ai_will_do = { factor = 2 }
+	}
+	BLZ_hear_port_households = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { has_country_flag = BLZ_port_accounts_open NOT = { has_country_flag = BLZ_port_hearing_done } }
+		available = { has_capitulated = no 99 = { is_owned_and_controlled_by = BLZ } }
+		complete_effect = { set_country_flag = BLZ_port_hearing_done add_stability = 0.02 }
+		ai_will_do = { factor = 2 }
+	}
+	BLZ_repair_public_wells = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { NOT = { has_country_flag = BLZ_public_wells_repaired } }
+		available = { has_capitulated = no 99 = { is_owned_and_controlled_by = BLZ } }
+		complete_effect = { set_country_flag = BLZ_public_wells_repaired add_stability = 0.02 }
+		ai_will_do = { factor = 2 }
+	}
+}
+DEL_mine_accounts_category = {
+	DEL_publish_ore_assessment = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = { has_country_flag = DEL_mine_hearing_done NOT = { has_country_flag = DEL_ore_assessment_published } }
+		available = { has_capitulated = no 178 = { is_owned_and_controlled_by = DEL } }
+		complete_effect = { set_country_flag = DEL_ore_assessment_published add_stability = 0.02 }
+		ai_will_do = { factor = 2 }
+	}
+	DEL_affirm_service_exemption = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = { has_country_flag = DEL_mine_hearing_done NOT = { has_country_flag = DEL_service_policy_settled } }
+		available = { has_capitulated = no 178 = { is_owned_and_controlled_by = DEL } }
+		complete_effect = { set_country_flag = DEL_service_policy_settled add_ideas = DEL_exempt_service_idea }
+		ai_will_do = { factor = 1 }
+	}
+	DEL_prepare_service_terms = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = { has_country_flag = DEL_mine_hearing_done NOT = { has_country_flag = DEL_service_policy_settled } }
+		available = { has_capitulated = no 178 = { is_owned_and_controlled_by = DEL } }
+		complete_effect = { set_country_flag = DEL_service_policy_settled add_ideas = DEL_negotiated_service_idea }
+		ai_will_do = { factor = 1 }
+	}
+	DEL_inspect_the_pits = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { NOT = { has_country_flag = DEL_pits_inspected } }
+		available = { has_capitulated = no 178 = { is_owned_and_controlled_by = DEL } }
+		complete_effect = { set_country_flag = DEL_pits_inspected add_political_power = 10 }
+		ai_will_do = { factor = 1 }
+	}
+	DEL_hear_mine_workers = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { has_country_flag = DEL_pits_inspected NOT = { has_country_flag = DEL_mine_hearing_done } }
+		available = { has_capitulated = no 178 = { is_owned_and_controlled_by = DEL } }
+		complete_effect = { set_country_flag = DEL_mine_hearing_done add_stability = 0.02 }
+		ai_will_do = { factor = 2 }
+	}
+}
+WAR_survey_accounts_category = {
+	WAR_review_signed_survey = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { has_country_flag = WAR_survey_terms_recorded has_idea = NOX_baseline_survey_contract NOT = { has_country_flag = WAR_signed_survey_reviewed } }
+		available = { has_capitulated = no 307 = { is_owned_and_controlled_by = WAR } }
+		complete_effect = { set_country_flag = WAR_signed_survey_reviewed army_experience = 10 }
+		ai_will_do = { factor = 2 }
+	}
+	WAR_prioritize_local_works = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = { has_country_flag = WAR_survey_terms_recorded NOT = { has_country_flag = WAR_works_policy_settled } }
+		available = { has_capitulated = no 307 = { is_owned_and_controlled_by = WAR } }
+		complete_effect = { set_country_flag = WAR_works_policy_settled add_ideas = WAR_local_works_idea }
+		ai_will_do = { factor = 1 }
+	}
+	WAR_prioritize_contracts = {
+		icon = generic_political_discourse
+		cost = 30
+		visible = { has_country_flag = WAR_survey_terms_recorded NOT = { has_country_flag = WAR_works_policy_settled } }
+		available = { has_capitulated = no 307 = { is_owned_and_controlled_by = WAR } }
+		complete_effect = { set_country_flag = WAR_works_policy_settled add_ideas = WAR_contract_priority_idea }
+		ai_will_do = { factor = 1 }
+	}
+	WAR_local_survey = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { NOT = { has_country_flag = WAR_local_survey_done } }
+		available = { has_capitulated = no 307 = { is_owned_and_controlled_by = WAR } }
+		complete_effect = { set_country_flag = WAR_local_survey_done army_experience = 10 }
+		ai_will_do = { factor = 2 }
+	}
+	WAR_record_surveyors_terms = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = { has_country_flag = WAR_local_survey_done NOT = { has_country_flag = WAR_survey_terms_recorded } }
+		available = { has_capitulated = no 307 = { is_owned_and_controlled_by = WAR } }
+		complete_effect = { set_country_flag = WAR_survey_terms_recorded add_stability = 0.02 }
+		ai_will_do = { factor = 2 }
+	}
+}

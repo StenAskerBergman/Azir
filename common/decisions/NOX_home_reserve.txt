@@ -1,0 +1,37 @@
+NOX_trifarix_category = {
+ NOX_home_reserve_review_commanders = {
+  icon = generic_army_support cost = 0 fire_only_once = no
+  visible = { NOX_home_reserve_context = yes NOT = { has_country_flag = NOX_home_reserve_candidate_open } }
+  available = { any_army_leader = { always = yes } }
+  complete_effect = { if = { limit = { NOX_home_reserve_context = yes any_army_leader = { always = yes } } NOX_home_reserve_clear_candidates = yes NOX_home_reserve_offer_candidate = yes } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_home_reserve_next_commander = {
+  icon = generic_army_support cost = 0 fire_only_once = no
+  visible = { NOX_home_reserve_context = yes has_country_flag = NOX_home_reserve_candidate_open }
+  available = { any_army_leader = { always = yes } }
+  complete_effect = { if = { limit = { NOX_home_reserve_context = yes any_army_leader = { always = yes } } NOX_home_reserve_offer_candidate = yes } }
+  ai_will_do = { factor = 0 }
+ }
+ NOX_home_reserve_assign_commander = {
+  icon = generic_army_support cost = 0 fire_only_once = no
+  visible = { NOX_home_reserve_context = yes NOX_home_reserve_candidate_valid = yes }
+  available = { command_power > 9.99 }
+  complete_effect = { if = { limit = { NOX_home_reserve_context = yes NOX_home_reserve_candidate_valid = yes command_power > 9.99 }
+   add_command_power = -10
+   random_army_leader = { limit = { has_character_flag = NOX_home_reserve_candidate } set_character_flag = NOX_home_reserve_commander set_variable = { ROOT.NOX_home_reserve_assigned_person = THIS } }
+   set_country_flag = NOX_home_reserve_assigned
+   if = { limit = { NOX_emergency_managed_chair_serving = yes } set_country_flag = NOX_home_reserve_emergency }
+   else = { set_country_flag = NOX_home_reserve_ionian }
+   NOX_home_reserve_clear_candidates = yes
+  } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_home_reserve_cancel_ionian = {
+  icon = generic_army_support cost = 0 fire_only_once = no
+  visible = { has_country_flag = NOX_home_reserve_ionian NOT = { has_country_flag = NOX_ionian_commission_active } NOT = { has_country_flag = NOX_ionian_independent_active } NOT = { has_country_flag = NOX_home_reserve_ionian_war_observed } }
+  available = { NOT = { has_war_with = ION } }
+  complete_effect = { if = { limit = { has_country_flag = NOX_home_reserve_ionian NOT = { has_country_flag = NOX_ionian_commission_active } NOT = { has_country_flag = NOX_ionian_independent_active } NOT = { has_war_with = ION } } NOX_home_reserve_release = yes } }
+  ai_will_do = { factor = 0 }
+ }
+}

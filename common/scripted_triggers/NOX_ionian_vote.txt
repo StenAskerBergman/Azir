@@ -1,0 +1,67 @@
+# Country scope: an incoming colonial petition may be decided immediately.
+NOX_ionian_vote_context = {
+ original_tag = NOX has_country_leader = { character = swainn ruling_only = yes }
+ NOX_trifarix_mechanic_active = yes NOX_trifarix_council_governs = yes
+ NOX_public_docket_clear = yes NOX_charter_docket_clear = yes
+ NOT = { has_country_flag = NOX_emergency_hearing_open }
+ NOT = { has_country_flag = NOX_emergency_hearing_active }
+ NOT = { has_country_flag = NOX_emergency_hearing_ready }
+ NOT = { has_country_flag = NOX_emergency_approval_reserved }
+ NOT = { has_country_flag = NOX_cabinet_preparation_open }
+ NOT = { has_country_flag = NOX_cabinet_preparation_approved }
+ NOT = { has_country_flag = NOX_ionian_independent_hearing_active }
+ NOT = { has_country_flag = NOX_ionian_independent_hearing_ready }
+ NOT = { has_country_flag = NOX_ionian_independent_vote_window }
+ NOT = { has_country_flag = NOX_ionian_vote_cooldown }
+ NIO = { exists = yes has_country_flag = NIO_charter_war_pending }
+ NIO_charter_war_eligible = yes
+ NOX_ionian_preparation_common = yes NOX_ionian_preparation_selected_port_valid = yes
+}
+NOX_ionian_independent_vote_context = {
+ original_tag = NOX has_country_leader = { character = swainn ruling_only = yes }
+ NOX_trifarix_mechanic_active = yes NOX_trifarix_council_governs = yes
+ NOX_public_docket_clear = yes NOX_charter_docket_clear = yes
+ NOT = { has_country_flag = NOX_emergency_hearing_open }
+ NOT = { has_country_flag = NOX_emergency_hearing_active }
+ NOT = { has_country_flag = NOX_emergency_hearing_ready }
+ NOT = { has_country_flag = NOX_emergency_approval_reserved }
+ NOT = { has_country_flag = NOX_cabinet_preparation_open }
+ NOT = { has_country_flag = NOX_cabinet_preparation_approved }
+ NOT = { has_country_flag = NOX_ionian_vote_window }
+ NOT = { has_country_flag = NOX_ionian_vote_cooldown }
+ NOT = { has_country_flag = NOX_ionian_independent_active }
+ has_completed_focus = NOX_return_to_ionia
+ NOX_ionian_preparation_common = yes NOX_ionian_preparation_selected_port_valid = yes
+ NOX_home_reserve_ionian_valid = yes
+}
+NOX_ionian_independent_might_valid = { any_army_leader = { is_character = darius } NOX_home_reserve_ionian_valid = yes has_equipment = { convoy > 59 } }
+NOX_ionian_independent_vision_valid = { has_country_leader = { character = swainn ruling_only = yes } has_completed_focus = NOX_return_to_ionia NOT = { AND = { 171 = { is_owned_and_controlled_by = ROOT } has_country_flag = NOX_rokrund_requisition_recorded NOT = { has_country_flag = NOX_rokrund_local_resolved } } } }
+NOX_ionian_independent_vote_valid = {
+ NOX_ionian_independent_vote_context = yes has_country_flag = NOX_ionian_independent_vote_window
+ OR = {
+  AND = { has_country_flag = NOX_ionian_independent_might_signed NOX_ionian_independent_might_valid = yes has_country_flag = NOX_ionian_independent_vision_signed NOX_ionian_independent_vision_valid = yes }
+  AND = { has_country_flag = NOX_ionian_independent_might_signed NOX_ionian_independent_might_valid = yes has_country_flag = NOX_ionian_independent_guile_signed NOX_ionian_vote_guile_valid = yes }
+  AND = { has_country_flag = NOX_ionian_independent_vision_signed NOX_ionian_independent_vision_valid = yes has_country_flag = NOX_ionian_independent_guile_signed NOX_ionian_vote_guile_valid = yes }
+ }
+}
+NOX_ionian_vote_might_valid = {
+ any_army_leader = { is_character = darius }
+ NOX_home_reserve_ionian_valid = yes
+ has_equipment = { convoy > 29 }
+}
+NOX_ionian_vote_vision_valid = {
+ has_country_leader = { character = swainn ruling_only = yes }
+ NOT = { AND = { 171 = { is_owned_and_controlled_by = ROOT } has_country_flag = NOX_rokrund_requisition_recorded NOT = { has_country_flag = NOX_rokrund_local_resolved } } }
+ NIO = { exists = yes has_country_flag = NIO_charter_war_pending }
+}
+NOX_ionian_vote_guile_valid = {
+ NIO = { exists = yes NIO_civilian_registry_admissible = yes has_country_flag = NIO_requisitions_compensated }
+}
+NOX_ionian_vote_majority_valid = {
+ NOX_ionian_vote_context = yes has_country_flag = NOX_ionian_vote_window
+ OR = {
+  AND = { has_country_flag = NOX_ionian_vote_might_signed NOX_ionian_vote_might_valid = yes has_country_flag = NOX_ionian_vote_vision_signed NOX_ionian_vote_vision_valid = yes }
+  AND = { has_country_flag = NOX_ionian_vote_might_signed NOX_ionian_vote_might_valid = yes has_country_flag = NOX_ionian_vote_guile_signed NOX_ionian_vote_guile_valid = yes }
+  AND = { has_country_flag = NOX_ionian_vote_vision_signed NOX_ionian_vote_vision_valid = yes has_country_flag = NOX_ionian_vote_guile_signed NOX_ionian_vote_guile_valid = yes }
+ }
+}

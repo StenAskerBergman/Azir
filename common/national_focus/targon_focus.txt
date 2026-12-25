@@ -21,7 +21,7 @@ focus_tree = {
         icon = GFX_focus_TAR_our_past
         x = 8
         y = 0
-        cost = 10
+        cost = 1
 		# No allow_branch on the root: the obsolete-branch HIDE rule is the Quarior default, and hiding the root hides the whole tree.
 
         completion_reward = {
@@ -94,7 +94,7 @@ focus_tree = {
 
     focus = {
         id = TAR_healers_of_targon
-        icon = GFX_goal_generic_improve_relations
+        icon = GFX_focus_TAR_healers_of_targon
         prerequisite = { focus = TAR_path_of_mending }
         relative_position_id = TAR_path_of_mending
         x = 0
@@ -112,7 +112,7 @@ focus_tree = {
 
 	focus = {
 		id = TAR_rakkor_mediation
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_TAR_rakkor_mediation
 		prerequisite = { focus = TAR_healers_of_targon }
 		relative_position_id = TAR_healers_of_targon
 		x = 0
@@ -135,7 +135,7 @@ focus_tree = {
 
     focus = {
 		id = TAR_tarics_shield
-        icon = GFX_goal_generic_construct_mil_factory
+        icon = GFX_focus_TAR_tarics_shield
         prerequisite = {
 			focus = TAR_healers_of_targon
 		}
@@ -147,12 +147,13 @@ focus_tree = {
         completion_reward = {
 			army_experience = 25
 			set_country_flag = TAR_taric_protection_pledged
+			TAR_assign_campaign_commands = yes
         }
     }
 
     focus = {
 		id = TAR_sorakas_gift
-        icon = GFX_focus_generic_welfare
+        icon = GFX_focus_TAR_sorakas_gift
         prerequisite = { focus = TAR_healers_of_targon }
         relative_position_id = TAR_healers_of_targon
         x = 2
@@ -171,7 +172,7 @@ focus_tree = {
 
 	focus = {
 		id = TAR_celestial_alliance
-		icon = GFX_goal_generic_improve_relations
+		icon = GFX_focus_TAR_celestial_alliance
 		prerequisite = { focus = TAR_rakkor_mediation }
 		relative_position_id = TAR_rakkor_mediation
 		x = 0
@@ -200,7 +201,7 @@ focus_tree = {
 
 	focus = {
 		id = TAR_balance_restored
-		icon = GFX_goal_generic_major_war
+		icon = GFX_focus_TAR_balance_restored
 		prerequisite = { focus = TAR_celestial_alliance }
 		relative_position_id = TAR_celestial_alliance
 		x = 0
@@ -220,6 +221,7 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
+			custom_effect_tooltip = TAR_smiths_shared_tt
 			add_stability = 0.10
 			add_political_power = 100
 			if = {
@@ -234,7 +236,7 @@ focus_tree = {
 
 	focus = {
 		id = TAR_pantheon_demands
-		icon = GFX_goal_generic_improve_relations
+		icon = GFX_focus_TAR_pantheon_demands
 		prerequisite = {
 			focus = TAR_embrace_the_eclipse
 			focus = TAR_sorakas_gift
@@ -436,7 +438,7 @@ focus_tree = {
 
     focus = {
         id = TAR_siding_with_the_rakkor
-        icon = GFX_goal_generic_construct_mil_factory
+        icon = GFX_focus_TAR_siding_with_the_rakkor
         prerequisite = {
 			focus = TAR_strengthen_the_solari
 			focus = TAR_path_of_mending
@@ -462,7 +464,7 @@ focus_tree = {
 
 	focus = {
 		id = TAR_hold_the_light
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_TAR_hold_the_light
 		prerequisite = { focus = TAR_siding_with_the_rakkor }
 		relative_position_id = TAR_siding_with_the_rakkor
 		x = 0
@@ -476,7 +478,7 @@ focus_tree = {
 
 	focus = {
 		id = TAR_purify_the_mountains
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_TAR_purify_the_mountains
 		prerequisite = { focus = TAR_strengthen_the_solari }
 		relative_position_id = TAR_strengthen_the_solari
 		x = -4
@@ -503,7 +505,7 @@ focus_tree = {
 	# TAR_solar_ascendancy - Expands on Solari fanaticism and jingoistic ambitions
 	focus = {
 		id = TAR_solar_ascendancy
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_focus_TAR_solar_ascendancy
 		prerequisite = { focus = TAR_purify_the_mountains }
 		relative_position_id = TAR_purify_the_mountains
 		x = 0
@@ -525,7 +527,7 @@ focus_tree = {
 
 	focus = {
 		id = TAR_religious_zeal
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_TAR_religious_zeal
 		prerequisite = { focus = TAR_solar_ascendancy }
 		relative_position_id = TAR_solar_ascendancy
 		x = -1
@@ -552,7 +554,7 @@ focus_tree = {
 	# Removes or reduces the influence of the Lunari in the Balance of Power
 	focus = {
 		id = TAR_crusade_of_light
-		icon = GFX_goal_generic_major_war
+		icon = GFX_focus_TAR_crusade_of_light
 		prerequisite = { focus = TAR_religious_zeal }
 		relative_position_id = TAR_religious_zeal
 		x = 0
@@ -579,7 +581,7 @@ focus_tree = {
 
 	focus = {
 		id = TAR_Sunforger
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_TAR_Sunforger
 		prerequisite = { focus = TAR_crusade_of_light }
 		relative_position_id = TAR_crusade_of_light
 		x = -1
@@ -587,6 +589,7 @@ focus_tree = {
 		cost = 5
 
 	    completion_reward = {
+            custom_effect_tooltip = TAR_smiths_sunforgers_tt
             capital_scope = {
                 if = {
                     limit = { is_owned_by = ROOT is_controlled_by = ROOT }
@@ -599,7 +602,7 @@ focus_tree = {
 
 	focus = {
 		id = TAR_rahvun
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_TAR_rahvun
 		prerequisite = { focus = TAR_Sunforger }
 		relative_position_id = TAR_Sunforger
 		x = 1
@@ -922,6 +925,9 @@ focus_tree = {
 		available = { has_country_flag = TAR_mandate_rejectors }
 
         completion_reward = {
+            custom_effect_tooltip = TAR_smiths_moon_tt
+            set_country_flag = TAR_aphelios_committed
+            TAR_assign_campaign_commands = yes
             country_event = { id = tar_unified.30 }
             TAR_start_remembrance = yes
         }
@@ -959,7 +965,8 @@ focus_tree = {
 		}
 		available = { has_character = TAR_aphelios }
         completion_reward = {
-            set_country_flag = TAR_aphelios_silent country_event = { id = tar_unified.32 }
+            set_country_flag = TAR_aphelios_silent
+            country_event = { id = tar_unified.34 }
             army_experience = 50
         }
     }
@@ -1490,6 +1497,7 @@ focus_tree = {
 			has_civil_war = no
 		}
 		completion_reward = {
+			custom_effect_tooltip = TAR_smiths_shared_tt
 			add_ideas = TAR_blessing_of_the_mountain
 			set_country_flag = TAR_rakkor_sovereignty_ratified
 		}
@@ -1561,6 +1569,7 @@ focus_tree = {
 		available = { has_country_flag = TAR_eclipse_solari_victory }
 		ai_will_do = { factor = 3 }
 		completion_reward = {
+			custom_effect_tooltip = TAR_smiths_reconcile_tt
 			remove_ideas = TAR_solari_supremacy
 			remove_ideas = TAR_zealous_crusader
 			add_ideas = TAR_celestial_unity
@@ -1581,6 +1590,7 @@ focus_tree = {
 		available = { has_country_flag = TAR_eclipse_solari_victory }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			custom_effect_tooltip = TAR_smiths_purge_tt
 			add_ideas = TAR_solari_supremacy
 			if = {
 				limit = { NOT = { has_idea = TAR_solar_ascendancy } }

@@ -1,0 +1,69 @@
+NOX_trifarix_category = {
+ NOX_emergency_begin_hearing = {
+  icon = generic_political_discourse
+  cost = 0
+  fire_only_once = no
+  visible = { has_country_flag = NOX_emergency_hearing_open NOT = { has_country_flag = NOX_emergency_hearing_ready } }
+  available = { NOT = { has_country_flag = NOX_emergency_hearing_active } NOT = { has_country_flag = NOX_emergency_hearing_cooldown } NOT = { has_country_flag = NOX_emergency_approval_reserved } NOX_emergency_context_valid = yes }
+  days_remove = 21
+  complete_effect = { set_country_flag = NOX_emergency_hearing_active }
+  cancel_trigger = { NOT = { NOX_emergency_context_valid = yes } }
+  cancel_effect = { if = { limit = { has_country_flag = NOX_emergency_hearing_active } NOX_emergency_close_hearing = yes } }
+  remove_effect = {
+   if = { limit = { has_country_flag = NOX_emergency_hearing_active NOX_emergency_context_valid = yes } clr_country_flag = NOX_emergency_hearing_active set_country_flag = NOX_emergency_hearing_ready }
+   else = { if = { limit = { has_country_flag = NOX_emergency_hearing_active } NOX_emergency_close_hearing = yes } }
+  }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_emergency_independent_review = {
+  icon = generic_political_discourse
+  cost = 15
+  fire_only_once = no
+  visible = { OR = { has_country_flag = NOX_emergency_hearing_active has_country_flag = NOX_emergency_hearing_ready } NOT = { has_country_flag = NOX_emergency_review_paid } }
+  available = { NOX_emergency_context_valid = yes }
+  complete_effect = { set_country_flag = NOX_emergency_review_paid }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_emergency_call_vote = {
+  icon = generic_political_discourse
+  cost = 0
+  fire_only_once = no
+  visible = { has_country_flag = NOX_emergency_hearing_ready }
+  complete_effect = { NOX_emergency_record_vote = yes }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_emergency_close_without_vote = {
+  icon = generic_political_discourse
+  cost = 0
+  fire_only_once = no
+  visible = { has_country_flag = NOX_emergency_hearing_ready }
+  complete_effect = { NOX_emergency_close_hearing = yes }
+  ai_will_do = { factor = 0 }
+ }
+ NOX_emergency_withdraw_approval = {
+  icon = generic_political_discourse
+  cost = 0
+  fire_only_once = no
+  visible = { has_country_flag = NOX_emergency_approval_reserved }
+  complete_effect = { NOX_emergency_close_hearing = yes }
+  ai_will_do = { factor = 0 }
+ }
+ NOX_emergency_reinstate_swain_chief = {
+  icon = generic_political_discourse
+  cost = 0
+  fire_only_once = no
+  visible = { has_country_flag = NOX_emergency_swain_chief_receipt NOT = { has_country_flag = NOX_emergency_chair_active } has_country_flag = NOX_emergency_civilian_restored has_country_leader = { character = swainn ruling_only = yes } }
+  available = { has_character = swainn NOT = { any_character = { is_army_chief = yes } } NOX_trifarix_mechanic_active = yes }
+  complete_effect = { activate_advisor = swainn clr_country_flag = NOX_emergency_swain_chief_receipt }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_unity_reaffirm_civilian_mandate = {
+  icon = generic_political_discourse
+  cost = 0
+  fire_only_once = no
+  visible = { has_country_flag = NOX_baseline_commission_was_approved has_country_flag = NOX_emergency_civilian_restored NOT = { has_country_flag = NOX_unity_emergency_restoration_recorded } NOT = { has_completed_focus = NOX_focus_on_unity } }
+  available = { NOX_unity_reaffirmation_available = yes }
+  complete_effect = { if = { limit = { NOX_unity_reaffirmation_available = yes } set_country_flag = NOX_unity_emergency_restoration_recorded } }
+  ai_will_do = { factor = 1 }
+ }
+}

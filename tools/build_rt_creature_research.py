@@ -73,8 +73,8 @@ ALL_CREATURE_ARCHETYPES = [
 LANES = [
     ("Animal Husbandry", "Breeding, fodder and handlers. Pack beasts do the work of trucks.",
      [("rt_creature_domestication", 0, None)]),
-    ("Mounted Warfare", "Riders, scouts and mounted infantry: the motorised role, without fuel.",
-     [("rt_creature_riding_beasts", 0, None), ("rt_mounted_scouts", 4, "Mounted Practice")]),
+    ("Riding Beasts", "Raise mounts for scouts and mounted infantry.",
+     [("rt_creature_riding_beasts", 0, None)]),
     ("Armored War Beasts", "Barded mounts and creature carriers: protected mobility and breakthrough.",
      [("rt_creature_barded_mounts", 0, None)]),
     ("Monstrous Creatures", "Huge beasts for assault and shock. Slow, hungry and hard to control.",
@@ -129,24 +129,28 @@ NODES = [
     # --- Mounted Warfare (generic) ---
     dict(id="rt_creature_riding_beasts", x=0, y=0, kind="unlock", year=990, cost=1.5, icon="Rell:E",
          deps=["rt_creature_domestication"],
-         paths=["rt_creature_mounted_infantry", "rt_creature_outrider_screens"],
+         paths=["rt_creature_riding_strains_2"],
          equip=["rt_riding_beast_equipment_1"], units=["rt_creature_scout_company"],
          name="Riding Beasts",
          desc="Saddles, tack and trained mounts become standard army issue. Mounted scouts can join any division as a reconnaissance company."),
-    dict(id="rt_creature_mounted_infantry", x=0, y=2, kind="unlock", year=991, cost=1.75, icon="Rell:W",
-         paths=["rt_creature_riding_strains_2"], units=["rt_mounted_infantry"],
+    dict(id="rt_creature_mounted_infantry", folder="rt_riders_folder", x=4, y=8, kind="unlock", year=991, cost=1.75, icon="Rell:W",
+         deps=["rt_creature_riding_beasts"], paths=["rt_creature_outrider_screens", "rt_creature_mounted_drill"], units=["rt_mounted_infantry"],
          name="Mounted Infantry",
          desc="Infantry ride to the battle and fight on foot. Mounted Infantry move far faster than marching troops and use no fuel, but they eat more, need forage and struggle in jungle, marsh and mountains."),
-    dict(id="rt_creature_outrider_screens", x=2, y=2, kind="capability", year=992, cost=1.5, icon="Nidalee:P",
-         paths=["rt_creature_mounted_raiding"],
+    dict(id="rt_creature_outrider_screens", folder="rt_riders_folder", x=0, y=14, kind="capability", year=992, cost=1.5, icon="Nidalee:P",
+         paths=["rt_creature_mounted_raiding", "rt_creature_light_cavalry"],
          effects=["recon_factor = 0.05", "rt_creature_scout_company = { defense = 0.10 max_organisation = 5 }"],
          name="Outrider Screens",
          desc="Mounted outriders ride ahead of the army, find the enemy first and fall back before they are pinned."),
+    dict(id="rt_creature_light_cavalry", folder="rt_riders_folder", x=0, y=20, kind="unlock", year=993, cost=1.75,
+         deps=["rt_mounted_scouts"], units=["rt_light_cavalry"], icon="original:light_cavalry",
+         name="Light Cavalry",
+         desc="Train riders to fight from the saddle. On open ground they can turn an exposed flank and ride down retreating troops. Existing cavalry formations keep their equipment and training."),
     dict(id="rt_creature_riding_strains_2", x=0, y=4, kind="unlock", year=994, cost=1.75, icon="Rell:Q",
-         paths=["rt_creature_riding_strains_3", "rt_creature_mounted_drill"], equip=["rt_riding_beast_equipment_2"],
+         paths=["rt_creature_riding_strains_3"], equip=["rt_riding_beast_equipment_2"],
          name="Bred Chargers",
          desc="Larger, faster mounts from the army's own studs replace animals bought or requisitioned locally."),
-    dict(id="rt_creature_mounted_raiding", x=2, y=4, kind="capability", year=996, cost=1.75, icon="Nidalee:W",
+    dict(id="rt_creature_mounted_raiding", folder="rt_riders_folder", x=4, y=17, kind="capability", year=996, cost=1.75, icon="Nidalee:W",
          effects=["rt_mounted_infantry = { breakthrough = 0.10 plains = { attack = 0.05 } desert = { attack = 0.05 } }"],
          name="Mounted Raiding",
          desc="Mounted columns cut across open ground to strike flanks, depots and stragglers."),
@@ -154,7 +158,7 @@ NODES = [
          equip=["rt_riding_beast_equipment_3"],
          name="Endurance Strains",
          desc="Mounts bred to cover long distances on little water let mounted formations keep their pace for weeks."),
-    dict(id="rt_creature_mounted_drill", x=2, y=6, kind="improve", year=995, cost=1.75, icon="Rell:P",
+    dict(id="rt_creature_mounted_drill", folder="rt_riders_folder", x=4, y=11, kind="improve", year=995, cost=1.75, icon="Rell:P",
          effects=["rt_mounted_infantry = { max_organisation = 5 defense = 0.05 }"],
          name="Dismount Drill",
          desc="Riders practise dismounting, sending the horses back and forming a firing line in moments."),
@@ -244,11 +248,11 @@ NODES = [
          name="Brackern Bond",
          desc="The Brackern are ancient and intelligent crystal-bodied beings, not beasts of burden. Only an agreement with them can field Brackern Crystal Riders: few in number, armoured in living crystal and deadly against armour."),
     dict(id="rt_creature_brackern_elders", x=0, y=2, kind="unlock", year=997, cost=2.5, icon="Skarner:W",
-         allow_branch=BRACKERN, paths=["rt_creature_brackern_resonance"], equip=["rt_brackern_equipment_2"],
+         allow_branch=BRACKERN,  equip=["rt_brackern_equipment_2"],
          name="Brackern Elders",
          desc="Older Brackern with thicker crystal growth join the pact."),
-    dict(id="rt_creature_brackern_resonance", x=0, y=4, kind="capability", year=999, cost=2.5, icon="Skarner:R",
-         allow_branch=BRACKERN,
+    dict(id="rt_creature_brackern_resonance", folder="rt_riders_folder", x=9, y=36, kind="capability", year=999, cost=2.5, icon="Skarner:R",
+         deps=["rt_creature_brackern_elders", "rt_creature_mounted_infantry"], allow_branch=BRACKERN,
          effects=["rt_brackern_crystal_riders = { max_organisation = 5 mountain = { attack = 0.10 } hills = { attack = 0.10 } }"],
          name="Crystal Resonance",
          desc="The Brackern sense movement through the rock, and their riders fight best where the ground is stone."),
@@ -256,13 +260,13 @@ NODES = [
     # --- Magical Creatures: Ionian spirit beasts (Ionia, or an explicit campaign flag) ---
     dict(id="rt_creature_spirit_beast_pacts", x=0, y=0, kind="capability", year=992, cost=2.0, icon="Udyr:P",
          allow_branch=SPIRIT, deps=["rt_creature_riding_beasts"],
-         paths=["rt_creature_spirit_guided_hunts"],
+         
          effects=["category_cavalry = { max_organisation = 5 }",
                   "rt_mounted_infantry = { forest = { attack = 0.10 } jungle = { attack = 0.10 } }"],
          name="Spirit Beast Pacts",
          desc="Ionian riders honour the spirits of the animals that carry them. The pact steadies mounted troops and guides them through the forests of the First Lands."),
-    dict(id="rt_creature_spirit_guided_hunts", x=0, y=2, kind="capability", year=995, cost=2.0, icon="Udyr:E",
-         allow_branch=SPIRIT,
+    dict(id="rt_creature_spirit_guided_hunts", folder="rt_riders_folder", x=6, y=36, kind="capability", year=995, cost=2.0, icon="Udyr:E",
+         deps=["rt_creature_spirit_beast_pacts", "rt_creature_mounted_infantry"], allow_branch=SPIRIT,
          effects=["recon_factor = 0.10", "category_rt_creatures = { defense = 0.05 }"],
          name="Spirit-Guided Hunts",
          desc="Spirit animals lead scouts to the enemy's camp and warn of danger before it arrives."),
@@ -370,6 +374,17 @@ UNITS_DEF = [
          icons=("unit_camelry_icon.dds", "onmap_unit_camelry_icon.dds", "gfx/texticons/unit_camelry_icon_small.dds"),
          name="Mounted Infantry",
          desc="Infantry who ride to battle and fight on foot: the fuel-free counterpart of motorised infantry. Fast on open ground, slowed by forest, jungle, marsh and mountains, and hungrier than foot troops."),
+    dict(id="rt_light_cavalry", abbr="LCAV", sprite="cavalry", icon_cat="other", group="mobile", cavalry=True,
+         type="infantry", cats="category_front_line\n\t\t\tcategory_army\n\t\t\tcategory_cavalry\n\t\t\tcategory_rt_mounted",
+         stats="combat_width = 2\n\t\tmax_strength = 25\n\t\tmax_organisation = 65\n\t\tmaximum_speed = 0.142857\n\t\tbreakthrough = 0.35\n\t\trecon = 0.5\n\t\tdefault_morale = 0.3\n\t\tmanpower = 1000\n\t\ttraining_time = 120\n\t\tsuppression = 2\n\t\tweight = 0.6\n\t\tsupply_consumption = 0.08\n\t\tcan_be_parachuted = no",
+         transport="rt_riding_beast_equipment",
+         need={"infantry_equipment": 100, "rt_riding_beast_equipment": 35}, essential=["infantry_equipment", "rt_riding_beast_equipment"],
+         terrain={"plains": "attack = 0.05\n\t\t\tmovement = 0.1", "desert": "movement = 0.1",
+                  "forest": "attack = -0.1\n\t\t\tmovement = -0.2", "jungle": "attack = -0.2\n\t\t\tmovement = -0.3",
+                  "marsh": "attack = -0.2\n\t\t\tmovement = -0.3", "mountain": "attack = -0.15\n\t\t\tmovement = -0.2",
+                  "urban": "attack = -0.2", "river": "attack = -0.1\n\t\t\tmovement = -0.1", "amphibious": "attack = -0.3"},
+         icons=("unit_cavalry_icon.dds", "onmap_unit_cavalry_icon.dds", "gfx/texticons/unit_cavalry_icon_small.dds"),
+         name="Light Cavalry", desc="Lightly equipped riders fight from the saddle. They move quickly across open plains but struggle in dense terrain and city streets."),
     dict(id="rt_barded_beast_riders", abbr="BARD", sprite="cavalry", icon_cat="armored", group="mobile", cavalry=True,
          type="infantry", cats="category_front_line\n\t\t\tcategory_army\n\t\t\tcategory_cavalry\n\t\t\tcategory_rt_creatures\n\t\t\tcategory_rt_armored_beasts",
          stats="combat_width = 2\n\t\tmax_strength = 8\n\t\tmax_organisation = 30\n\t\tdefault_morale = 0.3\n\t\tmanpower = 600\n\t\ttraining_time = 150\n\t\tsuppression = 2\n\t\tweight = 0.8\n\t\tsupply_consumption = 0.1\n\t\tcan_be_parachuted = no",
@@ -468,7 +483,7 @@ def render_tech(node: dict) -> str:
             out.append(f"\t\t\t\t{group} = {{ instant = yes {stats} }}")
         out.append("\t\t\t} }")
         out.append("\t\t}")
-    out.append(f"\t\tfolder = {{ name = {FOLDER} position = {{ x = {node['x']} y = {node['y']} }} }}")
+    out.append(f"\t\tfolder = {{ name = {node.get('folder', FOLDER)} position = {{ x = {node['x']} y = {node['y']} }} }}")
     out.append(f"\t\tcategories = {{ {CATEGORIES} }}")
     out.append("\t\tai_will_do = { factor = 2 }")
     out.append("\t}")
@@ -694,6 +709,10 @@ def build_icons() -> None:
     CACHE.mkdir(parents=True, exist_ok=True)
     meta: dict[str, dict] = {}
     for node in NODES:
+        if node["id"] in {"rt_creature_outrider_screens", "rt_creature_light_cavalry"}:
+            source = ROOT / "documentation/research-design-reference/riders" / (node["id"].removeprefix("rt_creature_") + ".png")
+            subprocess.run(["magick", str(source), "-define", "dds:compression=dxt5", str(ICON_DIR / (node["id"] + ".dds"))], check=True)
+            continue
         champion, slot = node["icon"].split(":")
         if champion not in meta:
             path = CACHE / f"champion-{champion}.json"
@@ -727,6 +746,8 @@ def check() -> list[str]:
     for keep in ["rt_mounted_scouts", "rt_mounted_maneuvers", "rt_mounted_pursuit", "rt_void_hybridization", "rt_void_hybrid_control"]:
         if not re.search(rf"^\s*{keep} = \{{", existing, re.M):
             errors.append(f"preserved node {keep} missing")
+    if re.search(r"^\s*rt_mounted_scouts = \{", existing, re.M):
+        known.add("rt_mounted_scouts")
     for node in NODES:
         for ref in node.get("paths", []) + node.get("deps", []):
             if ref not in known:
@@ -736,6 +757,7 @@ def check() -> list[str]:
     # Each lane tree: every node reachable from its root via paths only.
     children = {n["id"]: n.get("paths", []) for n in NODES}
     roots = [root for _, _, trees in LANES for root, _, _ in trees if root in known]
+    roots.extend(n["id"] for n in NODES if n.get("folder") and not any(n["id"] in targets for targets in children.values()))
     reached: dict[str, str] = {}
     for root in roots:
         stack = [root]
@@ -755,7 +777,12 @@ def check() -> list[str]:
         if key in cells:
             errors.append(f"{node['id']} overlaps {cells[key]}")
         cells[key] = node["id"]
-        if not 0 <= node["x"] < LANE_WIDTH // SLOT:
+        # LEFT grids use x for the row and y for the column.
+        if node.get("folder") == "rt_riders_folder":
+            valid = 0 <= node["x"] <= 13 and 8 <= node["y"] <= 36
+        else:
+            valid = 0 <= node["x"] < LANE_WIDTH // SLOT
+        if not valid:
             errors.append(f"{node['id']} outside its lane")
     # Every equipment model and sub-unit is unlocked exactly once.
     unlocked_eq = [e for n in NODES for e in n.get("equip", [])]

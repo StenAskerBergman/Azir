@@ -1,0 +1,36 @@
+focus_tree = {
+ id = DEL_accounts_tree
+ country = { factor = 0 modifier = { add = 100 original_tag = DEL } }
+ default = no
+ initial_show_position = { focus = DEL_inspect_mine_accounts }
+ shared_focus = industrial_effort
+ shared_focus = army_effort
+ shared_focus = aviation_effort
+ shared_focus = naval_effort
+ shared_focus = political_effort
+ focus = {
+  id = DEL_inspect_mine_accounts icon = GFX_goal_generic_construction x = 56 y = 0 cost = 5
+  completion_reward = { add_political_power = 20 }
+  ai_will_do = { factor = 10 }
+ }
+ focus = {
+  id = DEL_exemption_before_council icon = GFX_goal_generic_political_pressure x = 56 y = 1 cost = 5
+  prerequisite = { focus = DEL_inspect_mine_accounts }
+  completion_reward = { set_country_flag = DEL_exemption_offer_open unlock_decision_tooltip = DEL_offer_exemption }
+  ai_will_do = { factor = 10 }
+ }
+ focus = {
+  id = DEL_local_settlement icon = GFX_goal_generic_construction x = 56 y = 2 cost = 5 prerequisite = { focus = DEL_exemption_before_council }
+  available = { OR = { DEL_exemption_signed_valid = yes has_country_flag = DEL_exemption_refused has_country_flag = DEL_exemption_local_fallback } } cancel_if_invalid = yes
+  completion_reward = {
+   if = { limit = { DEL_exemption_signed_valid = yes }
+    clr_country_flag = DEL_exemption_signed set_country_flag = { flag = DEL_exemption_contract_active days = 180 }
+    add_timed_idea = { idea = DEL_exemption_roads days = 180 }
+    NOX = { set_country_flag = NOX_del_exemption_honored set_country_flag = { flag = DEL_exemption_contract_active days = 180 } add_timed_idea = { idea = DEL_exemption_roads days = 180 } }
+   }
+   else_if = { limit = { has_country_flag = DEL_exemption_refused } add_political_power = 15 }
+   else_if = { limit = { has_country_flag = DEL_exemption_local_fallback } set_country_flag = DEL_exemption_local_settled add_political_power = 15 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+}

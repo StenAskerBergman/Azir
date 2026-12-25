@@ -1,0 +1,16 @@
+NOX_charter_close = {
+ if = { limit = { has_country_flag = NOX_charter_appeal_paid } add_political_power = 10 clr_country_flag = NOX_charter_appeal_paid }
+ clr_country_flag = NOX_charter_open clr_country_flag = NOX_charter_active clr_country_flag = NOX_charter_ready clr_country_flag = NOX_charter_reserved clr_country_flag = NOX_charter_window clr_country_flag = NOX_baseline_charter_votes_passed
+ clr_country_flag = NOX_charter_handover_retry clr_country_flag = NOX_charter_retry_refusal
+ set_country_flag = { flag = NOX_charter_cooldown days = 14 }
+}
+NOX_charter_call = {
+ clr_country_flag = NOX_charter_might_yes clr_country_flag = NOX_charter_vision_yes clr_country_flag = NOX_charter_guile_yes
+ if = { limit = { any_army_leader = { is_character = darius } NOX_charter_waiver_valid = yes } set_country_flag = NOX_charter_might_yes }
+ if = { limit = { NOX_charter_account_examined = yes has_country_flag = NOX_charter_domestic_exemptions_recognized } set_country_flag = NOX_charter_vision_yes }
+ if = { limit = { has_country_flag = NOX_charter_appeal_paid } set_country_flag = NOX_charter_guile_yes }
+ if = { limit = { has_country_flag = NOX_charter_ready NOX_charter_context = yes NOX_charter_majority = yes }
+  clr_country_flag = NOX_charter_ready clr_country_flag = NOX_charter_open set_country_flag = NOX_charter_reserved set_country_flag = { flag = NOX_charter_window days = 60 } set_country_flag = NOX_baseline_charter_votes_passed country_event = { id = nox_charter_hearing.1 }
+ } else = { NOX_charter_close = yes country_event = { id = nox_charter_hearing.2 } }
+}
+NOX_charter_commit = { if = { limit = { NOX_charter_reservation_valid = yes } if = { limit = { has_country_flag = NOX_charter_appeal_paid } clr_country_flag = NOX_charter_appeal_paid set_country_flag = NOX_charter_guild_appeal_granted } clr_country_flag = NOX_charter_reserved clr_country_flag = NOX_charter_window } }

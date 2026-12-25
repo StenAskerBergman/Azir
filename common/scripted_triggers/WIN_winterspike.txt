@@ -1,0 +1,147 @@
+# Country triggers. Keep the participants explicit for the Notai reply.
+WIN_winterspike_enemy = {
+    WIN = {
+        exists = yes
+        has_capitulated = no
+        NOR = {
+            is_in_faction_with = NOX
+            is_subject_of = NOX
+            has_non_aggression_pact_with = NOX
+            has_truce_with = NOX
+        }
+    }
+    NOX = { exists = yes has_capitulated = no NOT = { is_subject_of = WIN } }
+}
+
+# The target is a Noxian column, never the Delverhold garrison.
+# Lesser Ironspike supplies the imperial road through the Delverhold.
+
+
+# 248 touches 178 and 180. From 249 only 180 is reachable.
+WIN_winterspike_crossing = {
+    OR = {
+        AND = { controls_state = 248 WIN_winterspike_traffic_178 = yes }
+        AND = {
+            OR = { controls_state = 248 controls_state = 249 }
+            WIN_winterspike_traffic_180 = yes
+        }
+    }
+}
+
+WIN_winterspike_pass = {
+    OR = {
+        WIN = { controls_state = 276 }
+        FOC = {
+            exists = yes
+            controls_state = 276
+            NOT = { has_war_with = WIN }
+            OR = {
+                is_subject_of = WIN
+                is_in_faction_with = WIN
+                WIN = { has_military_access_to = FOC }
+            }
+        }
+    }
+}
+
+WIN_winterspike_notai_route = {
+    WIN_winterspike_enemy = yes
+    WIN_winterspike_pass = yes
+    NTA = {
+        exists = yes
+        has_capitulated = no
+        WIN_winterspike_crossing = yes
+        NOR = {
+            has_war_with = WIN
+            is_in_faction_with = NOX
+            is_subject_of = NOX
+        }
+    }
+}
+
+WIN_winterspike_can_ask = {
+    WIN_winterspike_notai_route = yes
+    NTA = { is_subject = no }
+}
+
+WIN_winterspike_open_route = {
+    WIN_winterspike_enemy = yes
+    OR = {
+        WIN = { WIN_winterspike_crossing = yes }
+        AND = {
+            WIN = { controls_state = 262 }
+            OR = {
+                WIN_winterspike_traffic_179 = yes
+                WIN_winterspike_traffic_180 = yes
+            }
+        }
+        AND = {
+            WIN = { OR = { controls_state = 178 controls_state = 179 } }
+            NOX = { controls_state = 181 }
+        }
+        AND = {
+            WIN_winterspike_notai_route = yes
+            OR = {
+                WIN = { has_military_access_to = NTA }
+                NTA = { is_in_faction_with = WIN }
+                NTA = { is_subject_of = WIN }
+            }
+        }
+    }
+}
+
+# Concrete call variants: same authored bodies with fixed arguments.
+WIN_winterspike_traffic_178 = {
+    OR = {
+        NOX = { controls_state = 178 }
+        AND = {
+            NOX = { controls_state = 181 }
+            DEL = {
+                exists = yes
+                controls_state = 178
+                NOR = {
+                    has_war_with = NOX
+                    is_subject_of = WIN
+                    is_in_faction_with = WIN
+                    AND = { is_subject = yes NOT = { is_subject_of = NOX } }
+                }
+            }
+        }
+    }
+}
+WIN_winterspike_traffic_180 = {
+    OR = {
+        NOX = { controls_state = 180 }
+        AND = {
+            NOX = { controls_state = 181 }
+            DEL = {
+                exists = yes
+                controls_state = 180
+                NOR = {
+                    has_war_with = NOX
+                    is_subject_of = WIN
+                    is_in_faction_with = WIN
+                    AND = { is_subject = yes NOT = { is_subject_of = NOX } }
+                }
+            }
+        }
+    }
+}
+WIN_winterspike_traffic_179 = {
+    OR = {
+        NOX = { controls_state = 179 }
+        AND = {
+            NOX = { controls_state = 181 }
+            DEL = {
+                exists = yes
+                controls_state = 179
+                NOR = {
+                    has_war_with = NOX
+                    is_subject_of = WIN
+                    is_in_faction_with = WIN
+                    AND = { is_subject = yes NOT = { is_subject_of = NOX } }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,11 @@
+TC_convention_ready = { check_variable = { TC_score < -2 } has_country_flag = TC_G_public has_country_flag = TC_J_public NOT = { OR = { has_country_flag = TC_G_exclusive has_country_flag = TC_J_exclusive has_country_flag = TC_S_exclusive has_country_flag = TC_I_exclusive has_country_flag = TC_U_exclusive has_country_flag = TC_K_exclusive has_country_flag = TC_C_exclusive } } NOT = { has_country_flag = TC_provisional } TC_corporate_government = no }
+TC_ratification_ready = { TC_convention_ready = yes check_variable = { TC_score < -3 } }
+TC_exclusive_ready = { check_variable = { TC_score = 5 } TC_corporate_government = yes NOT = { has_country_flag = TC_provisional } }
+TC_corporate_government = { OR = { has_country_flag = TC_Z062_active has_country_flag = TC_P058_active has_country_flag = TC_P074_active } }
+TC_free_ballot = { NOT = { has_country_flag = TC_provisional } NOT = { has_country_flag = TC_session } OR = { has_war = yes has_stability < 0.4 NOT = { has_country_flag = TC_term } } }
+TC_Z_sitting = { OR = { has_country_flag = TC_Z023_active has_country_flag = TC_Z035_active has_country_flag = TC_Z050_active has_country_flag = TC_Z062_active has_country_flag = TC_Z073_active has_country_flag = TC_Z084_active } }
+TC_P_sitting = { OR = { has_country_flag = TC_P023_active has_country_flag = TC_P035_active has_country_flag = TC_P045_active has_country_flag = TC_P058_active has_country_flag = TC_P074_active } }
+TC_seek_primacy = { OR = { TC_corporate_government = yes AND = { has_country_flag = TC_G_exclusive has_country_flag = TC_aggrieved } } }
+TC_seek_common = { TC_seek_primacy = no OR = { has_country_flag = TC_G_public has_country_flag = TC_Z073_active has_country_flag = TC_P035_active AND = { has_country_flag = TC_common NOT = { has_country_flag = TC_G_exclusive } } } }
+TC_reconsider_intent = { NOT = { has_country_flag = TC_provisional } OR = { AND = { TC_seek_common = yes NOT = { has_country_flag = TC_common } } AND = { TC_seek_primacy = yes NOT = { has_country_flag = TC_primary } } AND = { TC_seek_common = no TC_seek_primacy = no TC_separate = no } } }
+TC_ballot_open = { OR = { has_country_flag = TC_session TC_free_ballot = yes } }

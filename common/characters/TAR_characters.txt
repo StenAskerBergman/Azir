@@ -11,13 +11,6 @@ characters = {
 				small = GFX_portrait_tar_kayle_small
 			}
 		}
-		advisor = {
-			slot = high_command
-			idea_token = TAR_kayle
-			ledger = army
-			cost = 150
-			traits = { army_chief_offensive_1 TAR_celestial TAR_reformer }
-		}
 	}
 
 	TAR_morgana = {
@@ -28,13 +21,6 @@ characters = {
 				large = GFX_portrait_tar_morgana_large
 				small = GFX_portrait_tar_morgana_small
 			}
-		}
-		advisor = {
-			slot = political_advisor
-			idea_token = TAR_morgana
-			ledger = civilian
-			cost = 150
-			traits = { pacifist TAR_celestial TAR_reformer }
 		}
 	}
 
@@ -61,18 +47,10 @@ characters = {
         advisor = {
             slot = high_command
             idea_token = TAR_leona
+            available = { TAR_can_appoint_leona = yes }
             ledger = army
             cost = 150
             traits = { army_chief_defensive_1 division_defense TAR_solari_faith }
-        }
-        field_marshal = {
-            traits = { organizer defensive_doctrine tar_solari }
-            skill = 4
-            attack_skill = 3
-            defense_skill = 5
-            planning_skill = 4
-            logistics_skill = 4
-            legacy_id = -1
         }
     }
 
@@ -99,18 +77,11 @@ characters = {
         advisor = {
             slot = high_command
             idea_token = TAR_diana
+            visible = { TAR_can_appoint_diana = yes }
+            available = { TAR_can_appoint_diana = yes }
             ledger = army
             cost = 150
             traits = { night_operations_specialist irregular_warfare TAR_reformer TAR_lunari_faith }
-        }
-        field_marshal = {
-            traits = { guerrilla_leader night_operations_specialist tar_reformer tar_lunari }
-            skill = 5
-            attack_skill = 5
-            defense_skill = 3
-            planning_skill = 4
-            logistics_skill = 3
-            legacy_id = -1
         }
     }
 
@@ -174,18 +145,11 @@ characters = {
         advisor = {
             slot = political_advisor
             idea_token = TAR_cygnus
+            visible = { TAR_can_appoint_cygnus = yes }
+            available = { TAR_can_appoint_cygnus = yes }
 			ledger = civilian
             cost = 150
             traits = { covert_operations night_operations_specialist TAR_lunari_faith } # tar_reformer
-        }
-        corps_commander = {
-            traits = { ambusher guerrilla_leader tar_lunari } # tar_reformer
-            skill = 5
-            attack_skill = 4
-            defense_skill = 4
-            planning_skill = 3
-            logistics_skill = 3
-            legacy_id = -1
         }
     }
 
@@ -199,18 +163,6 @@ characters = {
                 small = GFX_portrait_tar_aurelion_sol_small
             }
         }
-        country_leader = {
-            desc = POLITICS_AURELION_SOL_DESC
-            ideology = cosmic_dragon # Cosmic Ideology
-            traits = { cosmic_power TAR_celestial TAR_reformer }
-        }
-        advisor = {
-            slot = political_advisor
-            idea_token = TAR_aurelionSol
-            ledger = army
-            cost = 150
-            traits = { star_forge cosmic_insight }
-        }
     }
 
     # Soraka - Celestial Targonian tar_reformer
@@ -222,13 +174,6 @@ characters = {
                 large = GFX_portrait_tar_soraka_large
                 small = GFX_portrait_tar_soraka_small
             }
-        }
-        advisor = {
-            slot = political_advisor
-            idea_token = TAR_soraka
-			ledger = civilian
-            cost = 150
-            traits = { divine_healer pacifist TAR_celestial TAR_reformer }
         }
     }
 
@@ -242,13 +187,6 @@ characters = {
                 small = GFX_portrait_tar_zoe_small
             }
         }
-        advisor = {
-            slot = political_advisor
-            idea_token = TAR_Zoe
-			ledger = civilian
-            cost = 150
-            traits = { TAR_celestial TAR_lunari_faith }
-        }
     }
 
     # Bard - Celestial Aspect tar_purist
@@ -261,13 +199,6 @@ characters = {
                 small = GFX_portrait_tar_Bard_small
             }
         }
-        advisor = {
-            slot = political_advisor
-            idea_token = TAR_bard
-			ledger = civilian
-            cost = 150
-            traits = { TAR_celestial }
-        }
     }
 
     # Taric - Celestial Targonian tar_reformer
@@ -276,6 +207,10 @@ characters = {
         gender = male
         portraits = {
             civilian = {
+                large = GFX_portrait_tar_taric_large
+                small = GFX_portrait_tar_taric_small
+            }
+            army = {
                 large = GFX_portrait_tar_taric_large
                 small = GFX_portrait_tar_taric_small
             }
@@ -288,18 +223,10 @@ characters = {
         advisor = {
             slot = high_command
             idea_token = TAR_taric
+            available = { TAR_can_appoint_taric = yes }
             ledger = army
             cost = 150
             traits = { protector_of_targon celestial_defender TAR_celestial TAR_reformer }
-        }
-        corps_commander = {
-            traits = { charismatic_defender logistics_wizard celestial tar_reformer }
-            skill = 4
-            attack_skill = 3
-            defense_skill = 6
-            planning_skill = 4
-            logistics_skill = 5
-            legacy_id = -1
         }
     }
 
@@ -312,27 +239,6 @@ characters = {
                 small = GFX_portrait_tar_alune_small
             }
         }
-        advisor = {
-            slot = political_advisor
-            idea_token = TAR_Alune
-            available = {
-                OR = {
-                    NOT = { original_tag = TAR }
-                    has_completed_focus = TAR_change_of_hearts
-                }
-            }
-			ledger = civilian
-            cost = 150
-            traits = { strategic_genius astral_guidance TAR_lunari_faith TAR_reformer }
-        }
-        corps_commander = {
-            traits = {
-                astral_mastery
-                moonshadow_tactics
-                tar_lunari
-                tar_reformer
-            }
-        }
     }
 
     TAR_aphelios = {
@@ -343,22 +249,19 @@ characters = {
                 large = GFX_portrait_tar_aphelios_large
                 small = GFX_portrait_tar_aphelios_small
             }
+            army = {
+                large = GFX_portrait_tar_aphelios_large
+                small = GFX_portrait_tar_aphelios_small
+            }
         }
         advisor = {
             slot = high_command
             idea_token = TAR_aphelios
+            visible = { TAR_can_appoint_aphelios = yes }
+            available = { TAR_can_appoint_aphelios = yes }
 			ledger = army
             cost = 150
             traits = { silent_sentinel covert_operations TAR_lunari_faith } # tar_reformer
-        }
-        corps_commander = {
-            traits = { ambusher night_operations_specialist tar_lunari } # tar_reformer
-            skill = 5
-            attack_skill = 4
-            defense_skill = 3
-            planning_skill = 4
-            logistics_skill = 3
-            legacy_id = -1
         }
 
 

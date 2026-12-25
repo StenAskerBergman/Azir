@@ -1,0 +1,96 @@
+add_namespace = nox_granth
+# Granth's posting is assigned in the fiction at this point, not at game start.
+country_event = {
+ id = nox_granth.1
+ title = nox_granth.1.t
+ desc = nox_granth.1.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ immediate = {
+  set_country_flag = NOX_granth_notice_open
+ }
+ option = { name = nox_granth.1.a }
+}
+# Retained for saves with a queued pre-update callback; the daily effect checks
+# both authority and the age of the current window before doing anything.
+country_event = {
+ id = nox_granth.2
+ hidden = yes
+ is_triggered_only = yes
+ immediate = { NOX_granth_daily = yes }
+}
+country_event = {
+ id = nox_granth.3
+ title = nox_granth.3.t
+ desc = nox_granth.3.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ immediate = {
+  set_country_flag = NOX_granth_confrontation_open
+ }
+ option = { name = nox_granth.3.a }
+}
+country_event = {
+ id = nox_granth.4
+ hidden = yes
+ is_triggered_only = yes
+ immediate = { NOX_granth_daily = yes }
+}
+country_event = {
+ id = nox_granth.5
+ title = nox_granth.5.t
+ desc = nox_granth.5.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_granth.5.a }
+}
+country_event = {
+ id = nox_granth.6
+ title = nox_granth.6.t
+ desc = nox_granth.6.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_granth.6.a }
+}
+country_event = {
+ id = nox_granth.7
+ title = nox_granth.7.t
+ desc = nox_granth.7.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_granth.7.a }
+}
+# Old and redesigned completed focuses are indistinguishable without receipts.
+country_event = {
+ id = nox_granth.8
+ title = nox_granth.8.t
+ desc = nox_granth.8.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nox_granth.8.old
+  trigger = { has_country_flag = NOX_granth_migration_pending }
+  clr_country_flag = NOX_granth_migration_pending
+  set_country_flag = NOX_granth_version_initialized
+  set_country_flag = NOX_granth_migration_reviewed
+  set_country_flag = NOX_granth_plot_closed
+  set_country_flag = NOX_granth_legacy_receipt
+  set_country_flag = NOX_rokrund_workshop_bonus_paid
+ }
+ option = {
+  name = nox_granth.8.new
+  trigger = { has_country_flag = NOX_granth_migration_pending }
+  clr_country_flag = NOX_granth_migration_pending
+  clr_country_flag = NOX_granth_legacy_receipt
+  clr_country_flag = NOX_granth_plot_closed
+  set_country_flag = NOX_granth_version_initialized
+  set_country_flag = NOX_granth_migration_reviewed
+  set_country_flag = NOX_rokrund_redesign_started
+  # Reissue the unanswered inquiry. A surviving older popup is safe: both
+  # share one set of mutually exclusive order-status receipts.
+  if = {
+   limit = { NOT = { has_country_flag = NOX_rokrund_orders_check_pending } NOT = { has_country_flag = NOX_rokrund_orders_checked } NOT = { has_country_flag = NOX_rokrund_orders_trusted } }
+   country_event = { id = nox_rokrund.3 }
+  }
+ }
+}

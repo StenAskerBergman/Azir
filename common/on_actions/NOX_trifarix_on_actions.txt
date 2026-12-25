@@ -1,11 +1,20 @@
-# Noxus - Trifarix progression hooks. Every hook is limited to Noxus; the only recurring
-# check is on_monthly_NOX. Scopes verified against the installed 1.20 on_actions comments.
+# Noxus - Trifarix progression hooks. Every hook is limited to Noxus.
 on_actions = {
 	on_startup = {
 		effect = {
-			NOX = { NOX_trifarix_initialize = yes }
+			NOX = { NOX_trifarix_initialize = yes NOX_trifarix_observe_subjection = yes }
 		}
 	}
+
+	on_daily_NOX = { effect = {
+  if = { limit = { tag = NOX has_country_flag = NOX_trifarix_initialized NOT = { has_country_flag = NOX_institution_recorded } } NOX_trifarix_check_council = yes }
+  if = { limit = { tag = NOX has_country_flag = NOX_trifarix_abolished } NOX_trifarix_remove_tiers = yes NOX_trifarix_refresh_balance = yes }
+		if = { limit = { tag = NOX NOT = { has_country_flag = NOX_trifarix_initialized } NOX_trifarix_council_governs = no } NOX_trifarix_initialize = yes }
+		# A stale initialized save cannot establish when its government changed.
+		if = { limit = { tag = NOX has_country_flag = NOX_trifarix_initialized NOT = { has_country_flag = NOX_trifarix_abolished } NOX_trifarix_council_governs = no } set_country_flag = NOX_trifarix_reconcile_no_preaward NOX_trifarix_check_council = yes clr_country_flag = NOX_trifarix_reconcile_no_preaward }
+		NOX_trifarix_observe_subjection = yes
+		NOX_trifarix_spend_inactive_milestones = yes
+	} }
 
 	on_monthly_NOX = {
 		effect = {
@@ -16,7 +25,7 @@ on_actions = {
 	# ROOT = country whose ruling party changed
 	on_ruling_party_change = {
 		effect = {
-			if = { limit = { tag = NOX } NOX_trifarix_check_council = yes }
+			if = { limit = { tag = NOX } NOX_trifarix_spend_inactive_milestones = yes NOX_trifarix_check_council = yes }
 		}
 	}
 
@@ -57,6 +66,12 @@ on_actions = {
 	# ROOT = nation being puppeted, FROM = overlord
 	on_puppet = {
 		effect = {
+			# Only a new, observed subjection of Noxus itself suspends the recorded council.
+			if = {
+				limit = { tag = NOX has_country_flag = NOX_institution_subject_state_recorded has_country_flag = NOX_institution_observed_independent }
+				NOX_trifarix_suspend_for_subjection = yes
+				clr_country_flag = NOX_institution_observed_independent
+			}
 			FROM = {
 				if = {
 					limit = { tag = NOX NOX_trifarix_mechanic_active = yes NOT = { has_country_flag = NOX_trifarix_diplomacy_cooldown } NOT = { ROOT = { tag = NIO has_country_flag = NIO_990_subject_transaction } } }

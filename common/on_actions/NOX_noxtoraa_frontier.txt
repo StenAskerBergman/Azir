@@ -1,0 +1,27 @@
+# A broken or expired compact cannot revive if peace later returns.
+on_actions = { on_daily_NOX = { effect = {
+ if = {
+  limit = { has_country_flag = NOX_shuriman_compact_accepted OR = {
+   has_war_with = SHU
+   NOT = { has_country_flag = NOX_baseline_restraint_shu }
+   NOT = { SHU = { exists = yes has_country_flag = NOX_baseline_restraint_shu } }
+  } }
+  clr_country_flag = NOX_shuriman_compact_accepted
+ }
+ # A pending revised focus can settle when both governments recover, before expiry.
+ if = {
+  limit = {
+   has_completed_focus = NOX_the_noxtoraa_over_shurima
+   has_country_flag = NOX_noxtoraa_frontier_revised
+   has_country_flag = NOX_noxtoraa_frontier_territorial_pending
+   NOT = { has_country_flag = NOX_noxtoraa_frontier_resolved }
+   has_country_flag = NOX_shuriman_compact_accepted
+   has_country_flag = NOX_baseline_restraint_shu
+   has_capitulated = no
+   capital_scope = { is_controlled_by = NOX }
+   SHU = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = SHU } has_country_flag = NOX_baseline_restraint_shu }
+   NOT = { has_war_with = SHU }
+  }
+  NOX_noxtoraa_frontier_resolution = yes
+ }
+} } }

@@ -1,0 +1,10 @@
+NIO_officer_review_clear = {
+ clr_country_flag = NIO_officer_review_active
+ clr_country_flag = NIO_officer_review_interrupted
+ clr_country_flag = NIO_officer_review_site_recorded
+ event_target:NIO_officer_review_capital = { clr_state_flag = NIO_officer_review_site }
+ clear_global_event_target = NIO_officer_review_capital
+}
+NIO_officer_review_cancel = {
+ if = { limit = { has_country_flag = NIO_officer_review_active } add_political_power = 40 NIO_officer_review_clear = yes }
+}

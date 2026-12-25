@@ -1,0 +1,13 @@
+NIO_frontier_settlement = {
+ NIO_propose_shared_rescue = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = NIO_shared_rescue_open NOT = { has_country_flag = NIO_shared_rescue_agreed } }
+  available = { NIO_shared_rescue_compact_valid = yes NOT = { has_country_flag = NIO_shared_rescue_pending } NOT = { has_country_flag = NIO_shared_rescue_cooldown } }
+  complete_effect = { if = { limit = { NIO_shared_rescue_compact_valid = yes NOT = { has_country_flag = NIO_shared_rescue_pending } NOT = { has_country_flag = NIO_shared_rescue_cooldown } } set_country_flag = { flag = NIO_shared_rescue_pending days = 30 } set_country_flag = { flag = NIO_shared_rescue_cooldown days = 90 } ION = { country_event = { id = nio_shared_rescue.1 days = 1 } } } }
+  ai_will_do = { factor = 1 }
+ }
+}
+ION_frontier_settlement = {
+ ION_accept_shared_rescue = { icon = generic_political_discourse cost = 0 fire_only_once = no visible = { NIO = { has_country_flag = NIO_shared_rescue_pending } } available = { NIO = { NIO_shared_rescue_compact_valid = yes } } complete_effect = { if = { limit = { NIO = { has_country_flag = NIO_shared_rescue_pending NIO_shared_rescue_compact_valid = yes } } NIO = { clr_country_flag = NIO_shared_rescue_pending set_country_flag = NIO_shared_rescue_agreed } set_country_flag = ION_shared_rescue_agreed } } ai_will_do = { factor = 1 } }
+ ION_refuse_shared_rescue = { icon = generic_political_discourse cost = 0 fire_only_once = no visible = { NIO = { has_country_flag = NIO_shared_rescue_pending } } complete_effect = { NIO = { clr_country_flag = NIO_shared_rescue_pending } } ai_will_do = { factor = 1 } }
+}

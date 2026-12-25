@@ -1,0 +1,41 @@
+# The hearing is consumed only after the chamber is actually promoted.
+# This changes one political office only. Swain's field-marshal role and Darius's
+# corps-commander role remain on their existing character identities.
+NOX_charter_install_chamber = {
+ if = { limit = { OR = { NOX_charter_personal_terms_ready = yes NOX_charter_retry_valid = yes } }
+  # A fresh paid oath supersedes a refusal saved by an earlier failed attempt.
+  # Snapshot the valid personal outcome before promotion invalidates the old chair context.
+  clr_country_flag = NOX_charter_current_refusal
+  if = { limit = { OR = { AND = { NOX_charter_personal_terms_ready = yes has_country_flag = NOX_charter_darius_refusal_terms } AND = { NOT = { NOX_charter_personal_terms_ready = yes } NOX_charter_retry_valid = yes has_country_flag = NOX_charter_retry_refusal } } } set_country_flag = NOX_charter_current_refusal }
+  if = { limit = { NOX_charter_personal_terms_ready = yes } clr_country_flag = NOX_charter_retry_refusal if = { limit = { has_country_flag = NOX_charter_current_refusal } set_country_flag = NOX_charter_retry_refusal } }
+  if = { limit = { has_country_flag = NOX_charter_current_refusal } NOX_charter_prepare_darius_adviser = yes }
+  if = { limit = { OR = { NOT = { has_country_flag = NOX_charter_current_refusal } darius = { has_advisor_role = army_chief } } }
+  if = { limit = { NOT = { has_character = NOX_chamber_of_stewards } } recruit_character = NOX_chamber_of_stewards }
+  promote_character = { character = NOX_chamber_of_stewards ideology = oligarchy_ideology }
+  if = { limit = { has_country_leader = { character = NOX_chamber_of_stewards ruling_only = yes } }
+  if = { limit = { has_country_flag = NOX_charter_appeal_paid } clr_country_flag = NOX_charter_appeal_paid set_country_flag = NOX_charter_guild_appeal_granted }
+  clr_country_flag = NOX_charter_reserved
+  clr_country_flag = NOX_charter_window
+  if = { limit = { any_character = { is_character = swainn is_army_chief = yes } }
+   set_country_flag = NOX_charter_swain_army_chief_receipt
+   deactivate_advisor = swainn
+  }
+  if = { limit = { has_country_flag = NOX_baseline_del_delegate DEL = { exists = yes is_subject_of = NOX has_capitulated = no capital_scope = { is_controlled_by = DEL } } NOT = { has_war_with = DEL } } set_country_flag = NOX_charter_attendee_del }
+  if = { limit = { has_country_flag = NOX_baseline_war_delegate WAR = { exists = yes is_subject_of = NOX has_capitulated = no capital_scope = { is_controlled_by = WAR } } NOT = { has_war_with = WAR } } set_country_flag = NOX_charter_attendee_war }
+  if = { limit = { has_country_flag = NOX_charter_del_waiver_signed has_country_flag = NOX_baseline_del_delegate DEL = { exists = yes is_subject_of = NOX has_capitulated = no capital_scope = { is_controlled_by = DEL } } NOT = { has_war_with = DEL } } set_country_flag = NOX_charter_signatory_del }
+  if = { limit = { has_country_flag = NOX_charter_war_waiver_signed has_country_flag = NOX_baseline_war_delegate WAR = { exists = yes is_subject_of = NOX has_capitulated = no capital_scope = { is_controlled_by = WAR } } NOT = { has_war_with = WAR } } set_country_flag = NOX_charter_signatory_war }
+  if = { limit = { has_country_flag = NOX_charter_current_refusal } set_country_flag = NOX_charter_darius_refused_oath darius = { remove_unit_leader_role = yes } }
+  clr_country_flag = NOX_charter_handover_retry
+  clr_country_flag = NOX_charter_retry_refusal
+  clr_country_flag = NOX_charter_handover_unfinished
+  set_country_flag = NOX_charter_chamber_installed
+  add_ideas = NOX_baseline_charter_of_obligations
+  NOX_trifarix_check_council = yes
+  country_event = { id = nox_charter_signatories.1 days = 1 }
+  }
+  else = { set_country_flag = NOX_charter_handover_retry if = { limit = { has_country_flag = NOX_charter_darius_refusal_terms } set_country_flag = NOX_charter_retry_refusal } }
+  }
+  else = { set_country_flag = NOX_charter_handover_retry if = { limit = { has_country_flag = NOX_charter_darius_refusal_terms } set_country_flag = NOX_charter_retry_refusal } }
+  clr_country_flag = NOX_charter_current_refusal
+ }
+}

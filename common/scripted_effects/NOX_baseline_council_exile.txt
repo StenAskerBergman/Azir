@@ -1,0 +1,17 @@
+NOX_council_check_rokrund_exile = {
+ if = {
+  limit = { NOT = { NOX_council_rokrund_exile_conditions = yes } }
+  clr_country_flag = NOX_council_exile_hearing
+ }
+ if = {
+  limit = { NOT = { NOX_council_rokrund_exile_valid = yes } }
+  clr_country_flag = NOX_council_exile_started
+  clr_country_flag = NOX_council_exile_wait
+  clr_country_flag = NOX_council_exile_complete
+ }
+ else_if = {
+  limit = { has_country_flag = NOX_council_exile_started NOT = { has_country_flag = NOX_council_exile_wait } }
+  clr_country_flag = NOX_council_exile_started
+  set_country_flag = NOX_council_exile_complete
+ }
+}

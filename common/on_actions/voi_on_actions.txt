@@ -57,12 +57,40 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					has_country_flag = VOI_primary_civil_war_side
-					has_country_flag = resisted_the_void
 					FROM = { has_country_flag = VOI_primary_civil_war_side }
 					FROM = { has_country_flag = embraced_the_void }
+					has_country_flag = resisted_the_void
+					OR = {
+						has_country_flag = VOI_primary_civil_war_side
+						has_country_flag = VOI_rival_government
+					}
 				}
-				country_event = { id = icathia.7 }
+				# Either human army can take the Rupture. The original government
+				# conducts the settlement once the defeated tag has been annexed.
+				if = {
+					limit = { has_country_flag = VOI_rival_government }
+					random_other_country = {
+						limit = {
+							has_country_flag = VOI_primary_civil_war_side
+							has_country_flag = resisted_the_void
+							has_capitulated = no
+						}
+						country_event = { id = icathia.12 days = 1 }
+					}
+					if = {
+						limit = {
+							NOT = {
+								any_other_country = {
+									has_country_flag = VOI_primary_civil_war_side
+									has_country_flag = resisted_the_void
+									has_capitulated = no
+								}
+							}
+						}
+						set_rule = { can_join_factions = yes can_create_factions = yes }
+					}
+				}
+				else = { country_event = { id = icathia.12 days = 1 } }
 			}
 		}
 	}

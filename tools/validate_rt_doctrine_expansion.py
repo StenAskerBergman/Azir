@@ -95,14 +95,17 @@ def verify_finish_pages(gui: str, categories: str) -> None:
     for path in (tech, equipment, companies, gates, scripted_loc, pages.GFX):
         balanced(path)
     for tech_id, family, company in (
-        ("rt_sling_drills", "rt_sling_kit", "rt_slinger_company"),
-        ("rt_bow_workshops", "rt_bow_kit", "rt_archer_company"),
+        ("rt_sling_drills", "infantry_equipment", "rt_slinger_company"),
+        ("rt_bow_workshops", "infantry_equipment", "rt_archer_company"),
         ("rt_powder_armories", "rt_powder_kit", "rt_powder_company"),
     ):
         tech_body = block(tech.read_text(), tech_id)
-        assert f"enable_equipments = {{ {family}_1 }}" in tech_body
+        shared = family == "infantry_equipment"
+        model = {"rt_sling_drills": "owb_infantry_equipment_1", "rt_bow_workshops": "ballistic_equipment_1"}.get(tech_id, f"{family}_1")
+        assert f"enable_equipments = {{ {model} }}" in tech_body
         assert f"enable_subunits = {{ {company} }}" in tech_body
-        assert f"archetype = {family}" in block(equipment.read_text(), f"{family}_1")
+        source = equipment.with_name("owb_inf_infantry_eq.txt") if shared else equipment
+        assert f"archetype = {family}" in block(source.read_text(), model)
         assert f"need = {{ {family} =" in block(companies.read_text(), company)
         assert gui.count(f'name = "{tech_id}_tree"') == 1
         assert f'GFX_{tech_id}_medium' in pages.GFX.read_text()
@@ -338,13 +341,26 @@ def main() -> None:
         assert match and required_reward in match[0], focus_id
     balanced(silverwing.TARGET)
     demacia = silverwing.TARGET.read_text(encoding="utf-8-sig")
+    assert silverwing.build() == demacia
     for focus_id, reward in (
+        ("DEM_quality_over_quantity", "category = infantry_weapons_tech_category"),
+        ("DEM_naval_modernization", "category = naval_light_hull_tech_category"),
+        ("DEM_naval_modernization", "category = naval_medium_hull_tech_category"),
+        ("DEM_raptor_training", "technology = rt_swiftwing_combat_drills"),
         ("DEM_silverwing_bonding", "set_technology = { rt_swiftwing_flight = 1 popup = no }"),
         ("DEM_develop_a_stockpile", "type = rt_swiftwing_1"),
     ):
         focus = re.search(rf"(?ms)^\tid = {focus_id}\n.*?^\}}$", demacia)
         assert focus and focus[0].count(reward) == 1, focus_id
-    assert "rt_swiftwing_1" in block(air_tech.read_text(), "rt_swiftwing_flight")
+    flight = block(air_tech.read_text(), "rt_swiftwing_flight")
+    assert "rt_swiftwing_1" in flight and "leads_to_tech = rt_swiftwing_combat_drills" in flight
+    drills = block(air_tech.read_text(), "rt_swiftwing_combat_drills")
+    assert "has_completed_focus = DEM_silverwing_bonding" in drills
+    effects = block(drills, "rt_swiftwing_wing")
+    assert "air_attack = 0.05" in effects and "air_agility = 0.05" in effects
+    wing = block((ROOT / "common/units/rt_swiftwing_wing.txt").read_text(), "rt_swiftwing_wing")
+    assert "rt_swiftwing = 1" in block(wing, "need") and "land_air_wing_size = 50" in wing
+    assert "GFX_rt_swiftwing_combat_drills_medium" in air_gfx.read_text()
     assert gui.count('name = "rt_swiftwing_flight_tree"') == 1
     nazumah = (focuses / "nazumah_focus.txt").read_text(encoding="utf-8-sig")
     airport = re.search(r"(?ms)^\t\tid = NAZ_the_capital_city_airport\n.*?^\t\}$", nazumah)

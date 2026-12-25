@@ -1,0 +1,64 @@
+add_namespace = fro_vigil
+
+country_event = {
+	id = fro_vigil.1
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { original_tag = FRO has_country_flag = FRO_vigil_started }
+	immediate = {
+		add_to_variable = { FRO_seal_integrity = FRO_seal_drift }
+		add_to_variable = { FRO_restlessness = FRO_dream_drift }
+		FRO_vigil_update = yes
+		if = {
+			limit = {
+				OR = {
+					check_variable = { FRO_seal_integrity < 1 }
+					check_variable = { FRO_restlessness > 99 }
+				}
+			}
+			add_to_variable = { FRO_seal_integrity = 20 }
+			add_to_variable = { FRO_restlessness = -30 }
+			add_stability = -0.03
+			add_political_power = -35
+			FRO_vigil_update = yes
+			country_event = fro_vigil.4
+		}
+		country_event = { id = fro_vigil.1 days = 30 }
+	}
+}
+
+country_event = {
+	id = fro_vigil.2
+	title = fro_vigil.2.t
+	desc = fro_vigil.2.d
+	picture = GFX_rt_lor_frostguard_seal
+	is_triggered_only = yes
+	option = {
+		name = fro_vigil.2.a
+		custom_effect_tooltip = FRO_vigil_2_tt
+	}
+}
+
+country_event = {
+	id = fro_vigil.3
+	title = fro_vigil.3.t
+	desc = fro_vigil.3.d
+	picture = GFX_rt_lor_frostguard_seal
+	is_triggered_only = yes
+	option = {
+		name = fro_vigil.3.a
+		custom_effect_tooltip = FRO_vigil_3_tt
+	}
+}
+
+country_event = {
+	id = fro_vigil.4
+	title = fro_vigil.4.t
+	desc = fro_vigil.4.d
+	picture = GFX_rt_lor_frostguard_seal
+	is_triggered_only = yes
+	option = {
+		name = fro_vigil.4.a
+		custom_effect_tooltip = FRO_vigil_4_tt
+	}
+}

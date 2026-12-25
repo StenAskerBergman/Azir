@@ -17,7 +17,9 @@ def check():
         lines = path.read_text(encoding='utf-8-sig').splitlines(keepends=True)
         index = 0
         while index < len(lines):
-            if ANIMATION_RE.match(uncomment(lines[index])):
+            if ANIMATION_RE.match(uncomment(lines[index])) or (
+                path.name == "new_targon_characters.gfx" and lines[index].strip() == "spriteType = {"
+            ):
                 block, index = balanced_block(lines, index)
                 name, texture = NAME_RE.search(block), TEXTURE_RE.search(block)
                 if name and texture:
@@ -41,10 +43,14 @@ def check():
                 errors.append(f'{character}: {size} portrait {name} not referenced')
             definitions = sprites.get(name, [])
             if len(definitions) != 1:
-                errors.append(f'{name}: expected one local animated sprite, found {len(definitions)}')
+                errors.append(f'{name}: expected one local portrait sprite, found {len(definitions)}')
                 continue
             path, texture, block = definitions[0]
-            if not re.search(r'\bnoOfFrames\s*=\s*60\b', block, re.I) or not re.search(
+            compact = character.startswith("TAR_") and size == "small"
+            if compact:
+                if ANIMATION_RE.match(block):
+                    errors.append(f'{name}: expected static advisor portrait')
+            elif not re.search(r'\bnoOfFrames\s*=\s*60\b', block, re.I) or not re.search(
                     r'\banimation_rate_fps\s*=\s*15\b', block, re.I):
                 errors.append(f'{name}: expected 60 frames at 15 fps')
             target = (ROOT / texture).resolve()
@@ -53,8 +59,9 @@ def check():
                 continue
             with target.open('rb') as stream:
                 header = stream.read(128)
-            if len(header) != 128 or header[:4] != b'DDS ' or struct.unpack_from('<II', header, 12) != (210, 9360):
-                errors.append(f'{name}: expected 9360x210 DDS strip')
+            height, width = (68, 60) if compact else (210, 9360)
+            if len(header) != 128 or header[:4] != b'DDS ' or struct.unpack_from('<II', header, 12) != (height, width):
+                errors.append(f'{name}: expected {width}x{height} DDS')
             sources.add(path.relative_to(ROOT).as_posix())
             sources.add(target.relative_to(ROOT).as_posix())
     return errors, sources, len(pairs)

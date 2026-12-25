@@ -54,6 +54,8 @@ country_event = {
 		name = ava_freljord.2.a
 		set_country_flag = AVA_ruling_mercy
 		add_stability = 0.05
+		set_country_flag = AVA_snow_hearing_started
+		country_event = ava_snow_hearing.1
 		ai_chance = { base = 10 }
 	}
 	option = {
@@ -62,6 +64,8 @@ country_event = {
 		add_war_support = 0.05
 		add_stability = -0.03
 		add_political_power = 50
+		set_country_flag = AVA_snow_hearing_started
+		country_event = ava_snow_hearing.1
 		ai_chance = {
 			base = 3
 			modifier = { factor = 0 is_historical_focus_on = yes }
@@ -340,18 +344,22 @@ country_event = {
 	option = {
 		name = ava_freljord.10.a
 		trigger = {
-			country_exists = WIN
-			NOT = { has_war_with = WIN }
-			has_political_power > 29
+			OR = {
+				AND = { FRE_winter_peace_can_offer = yes has_political_power > 29 }
+				FRE_winter_peace_active = yes
+				WIN = { has_country_flag = WIN_peace_pending }
+			}
 		}
-		custom_effect_tooltip = AVA_offer_pending_tt
 		set_country_flag = AVA_route_peace
-		set_country_flag = AVA_peace_pending
-		add_political_power = -30
-		WIN = { country_event = ava_freljord.50 }
-		hidden_effect = {
-			country_event = { id = ava_freljord.59 days = 21 }
+		if = {
+			limit = { FRE_winter_peace_can_offer = yes has_political_power > 29 }
+			custom_effect_tooltip = AVA_offer_pending_tt
+			add_political_power = -30
+			set_country_flag = AVA_peace_pending
+			WIN = { country_event = ava_freljord.50 }
+			hidden_effect = { country_event = { id = ava_freljord.59 days = 21 } }
 		}
+		else = { custom_effect_tooltip = FRE_winter_peace_existing_tt }
 		ai_chance = { base = 10 }
 	}
 	option = {
@@ -378,22 +386,40 @@ country_event = {
 	desc = ava_freljord.50.d
 	picture = GFX_report_event_generic_sign_treaty1
 	is_triggered_only = yes
-	option = {
-		name = ava_freljord.50.a
-		add_opinion_modifier = { target = FROM modifier = FRE_hard_won_peace }
-		FROM = {
-			clr_country_flag = AVA_peace_pending
-			set_country_flag = AVA_peace_accepted
-			add_opinion_modifier = { target = ROOT modifier = FRE_hard_won_peace }
-			country_event = ava_freljord.51
-			country_event = { id = ava_freljord.53 days = 180 }
-		}
-		ai_chance = { base = 6 }
-	}
+	timeout_days = 22
 	option = {
 		name = ava_freljord.50.b
-		FROM = { clr_country_flag = AVA_peace_pending set_country_flag = AVA_peace_refused country_event = ava_freljord.52 }
+		if = {
+			limit = { AVA = { has_country_flag = AVA_peace_pending } }
+			AVA = {
+				clr_country_flag = AVA_peace_pending
+				set_country_flag = AVA_peace_refused
+				country_event = ava_freljord.52
+			}
+		}
 		ai_chance = { base = 4 }
+	}
+	option = {
+		name = ava_freljord.50.a
+		trigger = {
+			FRE_winter_peace_parties_ready = yes
+			AVA = { has_country_flag = AVA_peace_pending }
+		}
+		custom_effect_tooltip = FRE_winter_peace_accept_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					FRE_winter_peace_parties_ready = yes
+					AVA = { has_country_flag = AVA_peace_pending }
+				}
+				FRE_winter_peace_sign = yes
+				AVA = {
+					country_event = ava_freljord.51
+					country_event = { id = ava_freljord.53 days = 180 }
+				}
+			}
+		}
+		ai_chance = { base = 6 }
 	}
 }
 
@@ -429,27 +455,12 @@ country_event = {
 	desc = ava_freljord.53.d
 	picture = GFX_report_event_generic_sign_treaty3
 	is_triggered_only = yes
+	trigger = { FRE_winter_peace_active = yes NOT = { has_global_flag = FRE_winter_peace_proven } }
+	immediate = { FRE_winter_peace_mature = yes }
 	option = {
 		name = ava_freljord.53.a
-		trigger = {
-			country_exists = WIN
-			NOT = { has_war_with = WIN }
-		}
+		custom_effect_tooltip = FRE_winter_peace_reward_tt
 		custom_effect_tooltip = AVA_sisters_coda_tt
-		set_country_flag = AVA_peace_kept
-		add_stability = 0.05
-		add_political_power = 50
-		ai_chance = { base = 10 }
-	}
-	option = {
-		name = ava_freljord.53.b
-		trigger = {
-			OR = {
-				NOT = { country_exists = WIN }
-				has_war_with = WIN
-			}
-		}
-		add_war_support = 0.03
 		ai_chance = { base = 10 }
 	}
 }
@@ -458,14 +469,13 @@ country_event = {
 	id = ava_freljord.59
 	hidden = yes
 	is_triggered_only = yes
-	option = {
+	immediate = {
 		if = {
 			limit = { has_country_flag = AVA_peace_pending }
 			clr_country_flag = AVA_peace_pending
 			set_country_flag = AVA_peace_refused
 			country_event = ava_freljord.52
 		}
-		ai_chance = { base = 10 }
 	}
 }
 
@@ -480,6 +490,7 @@ country_event = {
 		add_political_power = 25
 		add_opinion_modifier = { target = FROM modifier = FRE_trade_partner }
 		FROM = {
+			if = { limit = { has_country_flag = AVA_trade_pending } add_ideas = AVA_fur_trade }
 			clr_country_flag = AVA_trade_pending
 			set_country_flag = AVA_trade_accepted
 			add_opinion_modifier = { target = ROOT modifier = FRE_trade_partner }

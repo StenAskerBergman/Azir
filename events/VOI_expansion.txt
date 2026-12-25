@@ -1,0 +1,39 @@
+add_namespace = voi_expansion
+
+# Keep the original country and state together across the preparation period.
+# Always unwind the preparation weight, even on cancellation or player takeover.
+country_event = {
+    id = voi_expansion.1
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = { has_event_target = VOI_ai_opponent }
+            event_target:VOI_ai_opponent = {
+                ROOT = { add_ai_strategy = { type = prepare_for_war id = PREV value = -100 } }
+            }
+        }
+        VOI_ai_set_opponent_limit = yes
+        if = {
+            limit = {
+                has_country_flag = VOI_ai_preparing
+                VOI_ai_can_expand = yes
+                has_event_target = VOI_ai_objective
+                has_event_target = VOI_ai_opponent
+                event_target:VOI_ai_opponent = { VOI_ai_valid_neighbour = yes }
+                event_target:VOI_ai_objective = {
+                    is_owned_by = event_target:VOI_ai_opponent
+                    VOI_ai_peace_target = yes
+                }
+            }
+            clr_country_flag = VOI_ai_preparing
+            set_country_flag = { flag = VOI_ai_recovering days = 60 }
+            declare_war_on = { target = event_target:VOI_ai_opponent type = annex_everything }
+            if = {
+                limit = { has_war_with = event_target:VOI_ai_opponent }
+                VOI_ai_prioritise_front = yes
+            }
+        }
+        else = { clr_country_flag = VOI_ai_preparing }
+    }
+}

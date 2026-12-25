@@ -1,0 +1,112 @@
+# Open the public docket; a separate hearing records its signatures.
+NOX_vote_public_record = { if = { limit = { NOX_public_hearing_context = yes NOT = { has_country_flag = NOX_public_hearing_open } NOT = { has_country_flag = NOX_public_hearing_active } NOT = { has_country_flag = NOX_public_hearing_ready } NOT = { has_country_flag = NOX_public_hearing_reserved } NOT = { has_country_flag = NOX_public_hearing_cooldown } NOT = { has_country_flag = NOX_public_record_passed } NOT = { has_completed_focus = NOX_publish_the_dissents } } set_country_flag = NOX_public_hearing_open set_country_flag = NOX_public_hearing_revised } }
+
+# The reconsideration decision opens the docket before entry or for a legacy save.
+# Neither establishes a new political leader.
+NOX_vote_emergency_commission = {
+ if = {
+  limit = { NOT = { has_idea = NOX_baseline_emergency_council } NOT = { has_country_flag = NOX_baseline_commission_was_approved } NOT = { has_country_flag = NOX_emergency_hearing_open } NOT = { has_country_flag = NOX_emergency_hearing_active } NOT = { has_country_flag = NOX_emergency_hearing_ready } NOT = { has_country_flag = NOX_emergency_hearing_cooldown } NOT = { has_country_flag = NOX_emergency_approval_reserved } NOX_emergency_context_valid = yes }
+  set_country_flag = NOX_emergency_hearing_open
+ }
+}
+
+NOX_vote_provincial_charter = { if = { limit = { NOX_charter_payroll_ready = yes NOX_charter_context = yes NOX_charter_docket_clear = yes NOT = { has_country_flag = NOX_charter_cooldown } } set_country_flag = NOX_charter_payroll_rules_applied set_country_flag = NOX_charter_open set_country_flag = NOX_charter_revised } }
+
+# Do not leave a council-specific bonus on another government. Called by country-scoped hooks.
+NOX_baseline_cleanup_government = {
+ if = { limit = { NOT = { has_character = leblanc } } if = { limit = { has_idea = NOX_baseline_rose_arrangement } remove_ideas = NOX_baseline_rose_arrangement } clr_country_flag = NOX_baseline_rose_backers_ready }
+ if = { limit = { NOT = { has_character = vladimir } } if = { limit = { has_idea = NOX_baseline_crimson_arrangement } remove_ideas = NOX_baseline_crimson_arrangement } clr_country_flag = NOX_baseline_crimson_backers_ready }
+ if = {
+  limit = { has_idea = NOX_baseline_emergency_council NOT = { has_character = darius } }
+  remove_ideas = NOX_baseline_emergency_council
+ }
+ if = {
+  limit = {
+   OR = {
+    NOT = { NOX_trifarix_mechanic_active = yes }
+    AND = {
+     NOT = { has_country_leader = { character = swainn ruling_only = yes } }
+     NOT = { AND = { has_country_flag = NOX_emergency_chair_active has_country_leader = { character = darius ruling_only = yes } NOX_trifarix_council_governs = yes } }
+     NOT = { AND = { has_country_flag = NOX_emergency_secretariat_active has_country_leader = { character = NOX_acting_secretariat ruling_only = yes } NOX_trifarix_council_governs = yes } }
+    }
+   }
+  }
+  if = { limit = { has_idea = NOX_reviewed_mandate } remove_ideas = NOX_reviewed_mandate }
+  if = { limit = { has_idea = NOX_council_settlement_idea } remove_ideas = NOX_council_settlement_idea }
+  if = { limit = { has_idea = NOX_baseline_charter_of_obligations NOT = { NOX_charter_chamber_governs = yes } } remove_ideas = NOX_baseline_charter_of_obligations }
+  if = { limit = { has_idea = NOX_baseline_emergency_council NOT = { AND = { has_country_flag = NOX_emergency_chair_active has_country_leader = { character = darius ruling_only = yes } NOX_trifarix_mechanic_active = yes } } } remove_ideas = NOX_baseline_emergency_council }
+  if = { limit = { has_idea = NOX_baseline_sealed_cabinet } remove_ideas = NOX_baseline_sealed_cabinet }
+  if = { limit = { has_idea = NOX_baseline_rose_arrangement } remove_ideas = NOX_baseline_rose_arrangement }
+  if = { limit = { has_idea = NOX_baseline_crimson_arrangement } remove_ideas = NOX_baseline_crimson_arrangement }
+  clr_country_flag = NOX_baseline_rose_backers_ready
+  clr_country_flag = NOX_baseline_crimson_backers_ready
+  clr_country_flag = NOX_baseline_cabinet_vote_passed
+  clr_country_flag = NOX_public_record_passed
+  clr_country_flag = NOX_baseline_charter_votes_passed
+ }
+}
+
+NOX_vote_guile_cabinet = {
+ clr_country_flag = NOX_vote_abstention_recorded
+ if = {
+  limit = { has_country_leader = { character = swainn ruling_only = yes } has_character = darius NOX_trifarix_mechanic_active = yes NOT = { has_idea = NOX_baseline_emergency_council } NOT = { has_completed_focus = NOX_publish_the_dissents } NOT = { has_completed_focus = NOX_baseline_provincial_charter } }
+  clr_country_flag = NOX_baseline_cabinet_vote_passed
+  clr_country_flag = NOX_cabinet_might_yes
+ clr_country_flag = NOX_cabinet_might_no
+  clr_country_flag = NOX_cabinet_vision_yes
+ clr_country_flag = NOX_cabinet_vision_no
+  clr_country_flag = NOX_cabinet_guile_yes
+ clr_country_flag = NOX_cabinet_guile_no
+  random_list = { 70 = { set_country_flag = NOX_cabinet_might_yes } 30 = { set_country_flag = NOX_cabinet_might_no } }
+  random_list = { 70 = { set_country_flag = NOX_cabinet_vision_yes } 30 = { set_country_flag = NOX_cabinet_vision_no } }
+  random_list = { 70 = { set_country_flag = NOX_cabinet_guile_yes } 30 = { set_country_flag = NOX_cabinet_guile_no } }
+  if = { limit = { OR = { AND = { has_country_flag = NOX_cabinet_might_yes has_country_flag = NOX_cabinet_vision_yes } AND = { has_country_flag = NOX_cabinet_might_yes has_country_flag = NOX_cabinet_guile_yes } AND = { has_country_flag = NOX_cabinet_vision_yes has_country_flag = NOX_cabinet_guile_yes } } } set_country_flag = NOX_baseline_cabinet_vote_passed }
+  if = { limit = { NOT = { has_country_flag = NOX_cabinet_might_yes } NOT = { has_country_flag = NOX_cabinet_vision_yes } NOT = { has_country_flag = NOX_cabinet_guile_yes } } country_event = { id = nox_baseline.70 days = 1 } }
+  if = { limit = { has_country_flag = NOX_cabinet_might_yes NOT = { has_country_flag = NOX_cabinet_vision_yes } NOT = { has_country_flag = NOX_cabinet_guile_yes } } country_event = { id = nox_baseline.71 days = 1 } }
+  if = { limit = { NOT = { has_country_flag = NOX_cabinet_might_yes } has_country_flag = NOX_cabinet_vision_yes NOT = { has_country_flag = NOX_cabinet_guile_yes } } country_event = { id = nox_baseline.72 days = 1 } }
+  if = { limit = { has_country_flag = NOX_cabinet_might_yes has_country_flag = NOX_cabinet_vision_yes NOT = { has_country_flag = NOX_cabinet_guile_yes } } country_event = { id = nox_baseline.73 days = 1 } }
+  if = { limit = { NOT = { has_country_flag = NOX_cabinet_might_yes } NOT = { has_country_flag = NOX_cabinet_vision_yes } has_country_flag = NOX_cabinet_guile_yes } country_event = { id = nox_baseline.74 days = 1 } }
+  if = { limit = { has_country_flag = NOX_cabinet_might_yes NOT = { has_country_flag = NOX_cabinet_vision_yes } has_country_flag = NOX_cabinet_guile_yes } country_event = { id = nox_baseline.75 days = 1 } }
+  if = { limit = { NOT = { has_country_flag = NOX_cabinet_might_yes } has_country_flag = NOX_cabinet_vision_yes has_country_flag = NOX_cabinet_guile_yes } country_event = { id = nox_baseline.76 days = 1 } }
+  if = { limit = { has_country_flag = NOX_cabinet_might_yes has_country_flag = NOX_cabinet_vision_yes has_country_flag = NOX_cabinet_guile_yes } country_event = { id = nox_baseline.77 days = 1 } }
+ }
+ else = { country_event = { id = nox_baseline.21 days = 1 } }
+}
+
+NOX_baseline_rose_seek_support = {
+ if = {
+  limit = { has_character = leblanc has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes }
+  clr_country_flag = NOX_baseline_rose_backers_ready
+  clr_country_flag = NOX_baseline_rose_office_yes
+  clr_country_flag = NOX_baseline_rose_office_no
+  clr_country_flag = NOX_baseline_rose_house_yes
+  clr_country_flag = NOX_baseline_rose_house_no
+  random_list = { 70 = { set_country_flag = NOX_baseline_rose_office_yes } 30 = { set_country_flag = NOX_baseline_rose_office_no } }
+  random_list = { 70 = { set_country_flag = NOX_baseline_rose_house_yes } 30 = { set_country_flag = NOX_baseline_rose_house_no } }
+  if = { limit = { has_country_flag = NOX_baseline_rose_office_yes has_country_flag = NOX_baseline_rose_house_yes } set_country_flag = NOX_baseline_rose_backers_ready }
+  if = { limit = { NOT = { has_country_flag = NOX_baseline_rose_office_yes } NOT = { has_country_flag = NOX_baseline_rose_house_yes } } country_event = { id = nox_baseline.100 days = 1 } }
+  if = { limit = { has_country_flag = NOX_baseline_rose_office_yes NOT = { has_country_flag = NOX_baseline_rose_house_yes } } country_event = { id = nox_baseline.101 days = 1 } }
+  if = { limit = { NOT = { has_country_flag = NOX_baseline_rose_office_yes } has_country_flag = NOX_baseline_rose_house_yes } country_event = { id = nox_baseline.102 days = 1 } }
+  if = { limit = { has_country_flag = NOX_baseline_rose_office_yes has_country_flag = NOX_baseline_rose_house_yes } country_event = { id = nox_baseline.103 days = 1 } }
+ }
+ else = { country_event = { id = nox_baseline.21 days = 1 } }
+}
+
+NOX_baseline_crimson_seek_support = {
+ if = {
+  limit = { has_character = vladimir has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes }
+  clr_country_flag = NOX_baseline_crimson_backers_ready
+  clr_country_flag = NOX_baseline_crimson_office_yes
+  clr_country_flag = NOX_baseline_crimson_office_no
+  clr_country_flag = NOX_baseline_crimson_house_yes
+  clr_country_flag = NOX_baseline_crimson_house_no
+  random_list = { 70 = { set_country_flag = NOX_baseline_crimson_office_yes } 30 = { set_country_flag = NOX_baseline_crimson_office_no } }
+  random_list = { 70 = { set_country_flag = NOX_baseline_crimson_house_yes } 30 = { set_country_flag = NOX_baseline_crimson_house_no } }
+  if = { limit = { has_country_flag = NOX_baseline_crimson_office_yes has_country_flag = NOX_baseline_crimson_house_yes } set_country_flag = NOX_baseline_crimson_backers_ready }
+  if = { limit = { NOT = { has_country_flag = NOX_baseline_crimson_office_yes } NOT = { has_country_flag = NOX_baseline_crimson_house_yes } } country_event = { id = nox_baseline.104 days = 1 } }
+  if = { limit = { has_country_flag = NOX_baseline_crimson_office_yes NOT = { has_country_flag = NOX_baseline_crimson_house_yes } } country_event = { id = nox_baseline.105 days = 1 } }
+  if = { limit = { NOT = { has_country_flag = NOX_baseline_crimson_office_yes } has_country_flag = NOX_baseline_crimson_house_yes } country_event = { id = nox_baseline.106 days = 1 } }
+  if = { limit = { has_country_flag = NOX_baseline_crimson_office_yes has_country_flag = NOX_baseline_crimson_house_yes } country_event = { id = nox_baseline.107 days = 1 } }
+ }
+ else = { country_event = { id = nox_baseline.21 days = 1 } }
+}

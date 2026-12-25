@@ -1,0 +1,57 @@
+DEL_mine_accounts_category = {
+ DEL_offer_exemption = {
+  icon = generic_political_discourse cost = 25 fire_only_once = no
+  visible = { has_country_flag = DEL_exemption_offer_open NOT = { has_completed_focus = DEL_local_settlement } NOT = { has_country_flag = DEL_exemption_refused } NOT = { has_country_flag = DEL_exemption_local_fallback } }
+  available = { DEL_exemption_participants_valid = yes has_country_flag = DEL_exemption_offer_open NOT = { has_completed_focus = DEL_local_settlement } NOT = { has_country_flag = DEL_exemption_refused } NOT = { has_country_flag = DEL_exemption_pending } NOT = { has_country_flag = DEL_exemption_signed } NOT = { has_country_flag = DEL_exemption_counter_pending } NOT = { has_country_flag = DEL_exemption_local_fallback } }
+  complete_effect = { if = { limit = { DEL_exemption_participants_valid = yes has_country_flag = DEL_exemption_offer_open NOT = { has_completed_focus = DEL_local_settlement } NOT = { has_country_flag = DEL_exemption_refused } NOT = { has_country_flag = DEL_exemption_pending } NOT = { has_country_flag = DEL_exemption_signed } NOT = { has_country_flag = DEL_exemption_counter_pending } NOT = { has_country_flag = DEL_exemption_local_fallback } } clr_country_flag = DEL_exemption_expired set_country_flag = DEL_exemption_pending set_country_flag = { flag = DEL_exemption_window days = 30 } NOX = { country_event = { id = del_exemption.1 days = 1 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 1 }
+ }
+ DEL_exemption_choose_local_after_silence = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = DEL_exemption_expired NOT = { has_country_flag = DEL_exemption_local_fallback } NOT = { has_completed_focus = DEL_local_settlement } }
+  available = { has_capitulated = no capital_scope = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = DEL_exemption_pending } NOT = { has_country_flag = DEL_exemption_counter_pending } NOT = { has_country_flag = DEL_exemption_signed } NOT = { has_country_flag = DEL_exemption_refused } }
+  complete_effect = { if = { limit = { has_capitulated = no capital_scope = { is_owned_and_controlled_by = ROOT } has_country_flag = DEL_exemption_expired NOT = { has_completed_focus = DEL_local_settlement } NOT = { has_country_flag = DEL_exemption_local_fallback } NOT = { has_country_flag = DEL_exemption_pending } NOT = { has_country_flag = DEL_exemption_counter_pending } NOT = { has_country_flag = DEL_exemption_signed } NOT = { has_country_flag = DEL_exemption_refused } } clr_country_flag = DEL_exemption_expired set_country_flag = DEL_exemption_local_fallback } }
+  ai_will_do = { factor = 1 }
+ }
+ DEL_exemption_choose_local_without_nox = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = DEL_exemption_offer_open NOT = { has_country_flag = DEL_exemption_local_fallback } NOT = { has_completed_focus = DEL_local_settlement } }
+  available = { has_capitulated = no capital_scope = { is_owned_and_controlled_by = ROOT } NOT = { DEL_exemption_participants_valid = yes } NOT = { has_country_flag = DEL_exemption_pending } NOT = { has_country_flag = DEL_exemption_counter_pending } NOT = { has_country_flag = DEL_exemption_signed } NOT = { has_country_flag = DEL_exemption_refused } }
+  complete_effect = { if = { limit = { has_capitulated = no capital_scope = { is_owned_and_controlled_by = ROOT } has_country_flag = DEL_exemption_offer_open NOT = { has_completed_focus = DEL_local_settlement } NOT = { has_country_flag = DEL_exemption_local_fallback } NOT = { DEL_exemption_participants_valid = yes } NOT = { has_country_flag = DEL_exemption_pending } NOT = { has_country_flag = DEL_exemption_counter_pending } NOT = { has_country_flag = DEL_exemption_signed } NOT = { has_country_flag = DEL_exemption_refused } } clr_country_flag = DEL_exemption_expired set_country_flag = DEL_exemption_local_fallback } }
+  ai_will_do = { factor = 1 }
+ }
+ DEL_accept_exemption_counter = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = DEL_exemption_counter_pending }
+  available = { DEL_exemption_participants_valid = yes has_country_flag = DEL_exemption_window }
+  complete_effect = { if = { limit = { DEL_exemption_participants_valid = yes has_country_flag = DEL_exemption_counter_pending has_country_flag = DEL_exemption_window } clr_country_flag = DEL_exemption_counter_pending clr_country_flag = DEL_exemption_window set_country_flag = DEL_exemption_counter_publication set_country_flag = DEL_exemption_signed } }
+  ai_will_do = { factor = 1 }
+ }
+ DEL_refuse_exemption_counter = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = DEL_exemption_counter_pending }
+  available = { DEL_exemption_participants_valid = yes has_country_flag = DEL_exemption_window }
+  complete_effect = { if = { limit = { DEL_exemption_participants_valid = yes has_country_flag = DEL_exemption_counter_pending has_country_flag = DEL_exemption_window } clr_country_flag = DEL_exemption_counter_pending clr_country_flag = DEL_exemption_window set_country_flag = DEL_exemption_refused } }
+  ai_will_do = { factor = 1 }
+ }
+}
+NOX_trifarix_category = {
+ NOX_accept_del_exemption = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no visible = { DEL = { has_country_flag = DEL_exemption_pending } }
+  available = { DEL_exemption_participants_valid = yes DEL = { has_country_flag = DEL_exemption_pending has_country_flag = DEL_exemption_window } }
+  complete_effect = { if = { limit = { DEL_exemption_participants_valid = yes DEL = { has_country_flag = DEL_exemption_pending has_country_flag = DEL_exemption_window } } DEL = { clr_country_flag = DEL_exemption_pending clr_country_flag = DEL_exemption_window set_country_flag = DEL_exemption_signed } } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_counter_del_exemption = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no visible = { DEL = { has_country_flag = DEL_exemption_pending } }
+  available = { DEL_exemption_participants_valid = yes DEL = { has_country_flag = DEL_exemption_pending has_country_flag = DEL_exemption_window } }
+  complete_effect = { if = { limit = { DEL_exemption_participants_valid = yes DEL = { has_country_flag = DEL_exemption_pending has_country_flag = DEL_exemption_window } } DEL = { clr_country_flag = DEL_exemption_pending set_country_flag = DEL_exemption_counter_pending country_event = { id = del_exemption.2 days = 1 } } } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_refuse_del_exemption = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no visible = { DEL = { has_country_flag = DEL_exemption_pending } }
+  available = { DEL_exemption_participants_valid = yes DEL = { has_country_flag = DEL_exemption_pending has_country_flag = DEL_exemption_window } }
+  complete_effect = { if = { limit = { DEL_exemption_participants_valid = yes DEL = { has_country_flag = DEL_exemption_pending has_country_flag = DEL_exemption_window } } DEL = { clr_country_flag = DEL_exemption_pending clr_country_flag = DEL_exemption_window set_country_flag = DEL_exemption_refused } } }
+  ai_will_do = { factor = 1 }
+ }
+}

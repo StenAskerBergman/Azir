@@ -1,0 +1,76 @@
+NOX_trifarix_category = {
+ NOX_del_offer_terms = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_the_ironspike_tithes NOT = { has_country_flag = NOX_del_terms_pending } NOT = { has_country_flag = NOX_del_inspection_offer } NOT = { has_country_flag = NOX_del_inspection_active } NOT = { has_country_flag = NOX_del_domestic_account_pending } NOT = { has_country_flag = NOX_del_ore_pact } NOT = { has_country_flag = NOX_del_relief_period } }
+  available = { NOX_del_offer_start_valid = yes }
+  cost = 0
+  fire_only_once = no
+  complete_effect = { if = { limit = { NOX_del_offer_start_valid = yes } set_country_flag = NOX_del_terms_pending set_country_flag = { flag = NOX_del_reply_window days = 21 } DEL = { country_event = { id = nox_del_terms.1 days = 1 } } } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_del_begin_inspection = {
+  icon = generic_political_discourse cost = 10 fire_only_once = no
+  visible = { has_country_flag = NOX_del_inspection_offer has_country_flag = NOX_del_inspection_window NOT = { has_country_flag = NOX_del_account_examined } }
+  available = { NOX_del_inspection_start_valid = yes OR = { has_country_flag = NOX_witness_steward_discount NOT = { has_political_power < 30 } } }
+  days_remove = 35
+  complete_effect = { if = { limit = { NOX_del_inspection_start_valid = yes OR = { has_country_flag = NOX_witness_steward_discount NOT = { has_political_power < 20 } } } clr_country_flag = NOX_del_inspection_interrupted clr_country_flag = NOX_del_inspection_discount_used if = { limit = { has_country_flag = NOX_witness_steward_discount } clr_country_flag = NOX_witness_steward_discount set_country_flag = NOX_del_inspection_discount_used } else = { add_political_power = -20 } clr_country_flag = NOX_del_inspection_offer clr_country_flag = NOX_del_inspection_window set_country_flag = NOX_del_inspection_active } else = { add_political_power = 10 } }
+  cancel_trigger = { OR = { NOT = { NOX_del_terms_participants_valid = yes } has_country_flag = NOX_del_inspection_interrupted } }
+  cancel_effect = { NOX_del_inspection_cancel = yes }
+  remove_effect = {
+   if = { limit = { has_country_flag = NOX_del_inspection_active NOT = { has_country_flag = NOX_del_inspection_interrupted } NOX_del_terms_participants_valid = yes NOT = { has_country_flag = NOX_del_account_examined } }
+    clr_country_flag = NOX_del_inspection_active clr_country_flag = NOX_del_inspection_discount_used clr_country_flag = NOX_del_terms_failed set_country_flag = NOX_del_account_examined set_country_flag = NOX_del_terms_pending set_country_flag = { flag = NOX_del_reply_window days = 21 }
+    add_tech_bonus = { name = NOX_del_inspection_production bonus = 0.25 uses = 1 category = industry_specialisation_category }
+    DEL = { set_country_flag = DEL_del_inspection_completed add_tech_bonus = { name = DEL_del_inspection_extraction bonus = 0.25 uses = 1 category = extraction_category } country_event = { id = nox_del_terms.1 } }
+   }
+   else = { NOX_del_inspection_cancel = yes }
+  }
+  ai_will_do = { factor = 1 }
+ }
+
+ NOX_del_domestic_accounts = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_del_terms_failed NOT = { has_country_flag = NOX_del_terms_pending } NOT = { has_country_flag = NOX_del_inspection_offer } NOT = { has_country_flag = NOX_del_inspection_active } NOT = { has_country_flag = NOX_del_domestic_account_examined } }
+  available = { NOX_del_domestic_account_start_valid = yes }
+  cost = 15
+  fire_only_once = no
+  days_remove = 35
+  complete_effect = { if = { limit = { NOX_del_domestic_account_start_valid = yes } set_country_flag = NOX_del_domestic_account_pending } else = { add_political_power = 15 } }
+  cancel_trigger = { OR = { has_capitulated = yes has_country_flag = NOX_del_domestic_account_examined NOT = { capital_scope = { is_controlled_by = NOX } } } }
+  cancel_effect = { if = { limit = { has_country_flag = NOX_del_domestic_account_pending } add_political_power = 15 clr_country_flag = NOX_del_domestic_account_pending } }
+  remove_effect = { if = { limit = { has_country_flag = NOX_del_domestic_account_pending NOT = { has_country_flag = NOX_del_domestic_account_examined } has_capitulated = no capital_scope = { is_controlled_by = NOX } } clr_country_flag = NOX_del_domestic_account_pending set_country_flag = NOX_del_domestic_account_examined } else = { if = { limit = { has_country_flag = NOX_del_domestic_account_pending } add_political_power = 15 clr_country_flag = NOX_del_domestic_account_pending } } }
+  ai_will_do = { factor = 1 }
+ }
+}
+
+DEL_mine_accounts_category = {
+ DEL_del_terms_shipments = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { NOX = { exists = yes has_country_flag = NOX_del_terms_pending has_country_flag = NOX_del_reply_window } }
+  available = { NOX = { exists = yes has_country_flag = NOX_del_terms_pending has_country_flag = NOX_del_reply_window NOX_del_terms_participants_valid = yes NOT = { has_country_flag = NOX_del_ore_pact } NOT = { has_political_power < 20 } } }
+  complete_effect = { if = { limit = { NOX = { exists = yes has_country_flag = NOX_del_terms_pending has_country_flag = NOX_del_reply_window NOX_del_terms_participants_valid = yes NOT = { has_country_flag = NOX_del_ore_pact } NOT = { has_political_power < 20 } } }  add_political_power = 20 set_country_flag = { flag = DEL_del_ore_agreement days = 365 } NOX = { add_political_power = -20 clr_country_flag = NOX_del_terms_failed clr_country_flag = NOX_del_terms_pending clr_country_flag = NOX_del_reply_window set_country_flag = NOX_del_exemption_honored set_country_flag = NOX_charter_del_ore_observing set_country_flag = NOX_charter_del_ore_maturity_started set_country_flag = { flag = NOX_charter_del_ore_maturity days = 365 } set_country_flag = { flag = NOX_del_ore_pact days = 365 } add_timed_idea = { idea = NOX_del_ore_pact_idea days = 365 } country_event = { id = nox_del_terms.2 } }  } }
+  ai_will_do = { factor = 5 }
+ }
+ DEL_del_terms_relief = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { NOX = { exists = yes has_country_flag = NOX_del_terms_pending has_country_flag = NOX_del_reply_window } }
+  available = { NOX = { exists = yes has_country_flag = NOX_del_terms_pending has_country_flag = NOX_del_reply_window NOX_del_terms_participants_valid = yes } }
+  complete_effect = { if = { limit = { NOX = { exists = yes has_country_flag = NOX_del_terms_pending has_country_flag = NOX_del_reply_window NOX_del_terms_participants_valid = yes } }  set_country_flag = DEL_del_exemption_relief_agreed if = { limit = { NOT = { has_country_flag = DEL_del_terms_relief_paid } } set_country_flag = DEL_del_terms_relief_paid add_stability = 0.03 } NOX = { clr_country_flag = NOX_del_terms_failed clr_country_flag = NOX_del_terms_pending clr_country_flag = NOX_del_reply_window set_country_flag = NOX_del_exemption_honored set_country_flag = NOX_del_civilian_agreement set_country_flag = { flag = NOX_del_relief_period days = 180 } country_event = { id = nox_del_terms.3 } }  } }
+  ai_will_do = { factor = 3 }
+ }
+ DEL_del_terms_inspection = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { NOX = { exists = yes has_country_flag = NOX_del_terms_pending has_country_flag = NOX_del_reply_window NOT = { has_country_flag = NOX_del_account_examined } } }
+  available = { NOX = { exists = yes has_country_flag = NOX_del_terms_pending has_country_flag = NOX_del_reply_window NOX_del_terms_participants_valid = yes NOT = { has_country_flag = NOX_del_account_examined } } }
+  complete_effect = { if = { limit = { NOX = { exists = yes has_country_flag = NOX_del_terms_pending has_country_flag = NOX_del_reply_window NOX_del_terms_participants_valid = yes NOT = { has_country_flag = NOX_del_account_examined } } }  NOX = { clr_country_flag = NOX_del_terms_pending clr_country_flag = NOX_del_reply_window set_country_flag = NOX_del_inspection_offer set_country_flag = { flag = NOX_del_inspection_window days = 21 } }  } }
+  ai_will_do = { factor = 2 }
+ }
+ DEL_del_terms_refuse = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { NOX = { exists = yes has_country_flag = NOX_del_terms_pending has_country_flag = NOX_del_reply_window } }
+  available = { NOX = { exists = yes has_country_flag = NOX_del_terms_pending has_country_flag = NOX_del_reply_window } }
+  complete_effect = { if = { limit = { NOX = { exists = yes has_country_flag = NOX_del_terms_pending has_country_flag = NOX_del_reply_window } }  NOX = { NOX_del_terms_fail = yes }  } }
+  ai_will_do = { factor = 2 }
+ }
+}

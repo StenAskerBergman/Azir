@@ -1,5 +1,7 @@
 # Freljord regional technical handoff
 
+**Superseded for launches, 15 December 2026.** Use [main Azir](<Main Azir integration.md>) for every future playtest. The branch and diagnostic instructions below describe historical sources only.
+
 28 November 2026 · Coordinator's source baseline and integration contract. Country chats retain their design and implementation ownership. This record is authoritative for coordination at the pinned revision, not evidence of a successful launch or approval to change gameplay.
 
 ## Build identity and layers

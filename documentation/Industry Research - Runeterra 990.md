@@ -54,7 +54,7 @@ The short path is a real economic strategy. At Basic access, toolmakers only get
 
 - **Construction** is the spine. The foundation grants 5% construction speed and repair, the first step adds 10% of each. Extraction and habitation branch off that step and later ranks require corresponding construction knowledge. Keep this dependency. A country can concentrate on building faster, extracting more or protecting what it has.
 - **Extraction** improves existing deposits and speeds construction of resource buildings. **Resource production** unlocks buildings and then raises their yield. A rich territory benefits from the former. A resource-poor port can spend construction capacity on the latter.
-- **Habitation** cuts factory conversion costs and air damage, expands fuel storage and affects migration. Call it **Settlement Planning** and show storage, separated work yards and protected districts. A nicer house alone would poorly explain those effects.
+- **Habitation** develops population growth, settlement capacity and protection against bombing. See the 18 December implementation below.
 - **Agriculture** grants growth and migration appeal plus 250 manpower at the root and 500 at each of seven steps. The 3,750 total can dominate a small country's opening. Check that against starting manpower and any startup compensation before retaining the numbers. Frame the immediate gain as freeing labour through more reliable provisions.
 - **Recycling** improves conversion, fuel yield and automatic repairs, with retention on later steps. Use **Recovery & Reuse**. Check which equipment can actually convert and which fuel and migration systems are active before promising those benefits.
 
@@ -210,11 +210,11 @@ Static checks cover the ten ranks, costs, text, sprites and cross-branch require
 | 997 | Cement and Concrete | Hydraulic Mortar | `construction_industry_tech_5` |
 | 999 | Composites | Reinforced Structures | `construction_industry_tech_6` |
 
-### Habitation · 15 December 2026 proposal
+### Habitation · approved and installed 18 December 2026
 
-[Compare the installed OWB icons and the ten proposals](../diagnostics/industry-990/habitation/comparison.png) · [Full size](../diagnostics/industry-990/habitation/concepts.png) · [52 regional references](../diagnostics/industry-990/regional-architecture.html)
+[Compare the original OWB icons and the approved artwork](../diagnostics/industry-990/habitation/comparison.png) · [Full size](../diagnostics/industry-990/habitation/concepts.png) · [52 regional references](../diagnostics/industry-990/regional-architecture.html)
 
-Use the architecture to show how people live together. Tier order describes the scale of the project, without ranking the cultures. The same technologies remain available across regions. No Habitation names, art or effects changed.
+Use the architecture to show how people live together. Tier order describes the scale of the project, without ranking the cultures. The same technologies remain available across regions. [Installed icons at game size](../diagnostics/industry-990/habitation/installed.png)
 
 | Tier | First | Second |
 |---|---|---|
@@ -224,9 +224,22 @@ Use the architecture to show how people live together. Tier order describes the 
 | Advanced | VII Cliff Dwellings · Rakkor galleries inside the mountainside | VIII Protected Warehouses · Noxian masonry around a recessed loading bay |
 | Sophisticated | IX Stacked Tenements · Zaunite homes joined by stairs and pipes | X Sheltered Production Districts · Piltovan roofed workshop courts |
 
-The new steps are I, II, VII and IX. Proposed dates are 990, 990, 996 and 998 respectively. Retain the other six dates and use the matching Construction rank for each step. The firebreak and storehouse functions are design inferences. The new illustrations do not claim specific historic buildings or a fixed 990 skyline.
+The author approved the ten ranks, artwork and redesigned bonuses on 18 December. Each rank costs 0.60 base research, requires the corresponding Construction technology and uses its access tier. Protected Warehouses follows Advanced Construction VIII. Country starting grants are unchanged. The six existing IDs remain in place. Factory conversion discounts and nomadicity were removed. Population growth stacks with Agriculture.
 
-For review, each step costs 0.60 and gives −3% factory conversion cost in both directions, −3% industrial air damage and +6% fuel capacity. This retains the original totals of 6, −30%, −30% and +60%. The inherited exodus_nomadicity modifier totals −0.52. Its gameplay effect is unverified. Review its consumer before assigning it to mobile settlements.
+| Rank | Year | Technology | Modifiers |
+|---|---|---|---|
+| 1 | 990 | Seasonal Camps | -5% winter attrition, +5% monthly population growth |
+| 2 | 990 | Travelling Homes | -2% supply consumption, +5% monthly population growth |
+| 3 | 990 | Planned Settlements | +10% monthly population growth, +5% infrastructure construction speed |
+| 4 | 992 | Communal Storehouses | -3% supply consumption, +10% fuel capacity |
+| 5 | 993 | Separated Work Yards | +5% building slots, -5% industrial bombing damage |
+| 6 | 995 | Firebreaks | -10% industrial bombing damage, +5% repair speed |
+| 7 | 996 | Cliff Dwellings | +5% building slots, +10% monthly population growth |
+| 8 | 997 | Protected Warehouses | +15% fuel capacity, -5% industrial bombing damage |
+| 9 | 998 | Stacked Tenements | +10% building slots, +15% monthly population growth |
+| 10 | 999 | Sheltered Production Districts | -10% industrial bombing damage, +10% repair speed |
+
+Static checks passed for positions, paths, costs, modifiers, localisation and textures. Native layout, effective research times, AI timing and balance remain unverified.
 
 #### Reference notes
 
@@ -249,9 +262,9 @@ The gallery links to Riot Universe art. Supplementary review used local Legends 
 | [Bandle City](https://universe.leagueoflegends.com/en_US/region/bandle-city/) | The Bandle Tree, Deep in the Bandlewood | Spiral tree thresholds suit regional art. |
 | [Void](https://universe.leagueoflegends.com/en_US/region/void/) | The Fall of Icathia, The Rupture | Destruction and intrusion provide no ordinary housing model. |
 
-#### Existing six Habitation IDs
+#### Retained Habitation IDs
 
-| Year | OWB | Proposed | Script ID |
+| Year | OWB | Installed | Script ID |
 |---|---|---|---|
 | 990 | Tribal Huts | Planned Settlements | `habitation_industry_tech_1` |
 | 992 | Adobe Housing | Communal Storehouses | `habitation_industry_tech_2` |
@@ -324,3 +337,49 @@ The gallery links to Riot Universe art. Supplementary review used local Legends 
 | 990 | Underground Hydroponics | Underground Grow Beds | `underground_hydroponics_tech` |
 | 992 | HEPA 20 Cartridge Filter | Ventilation Galleries | `underground_ventilation_tech` |
 | 994 | Advanced Lockdown Protocols | District Shelters | `underground_security_tech` |
+
+## 15 December 2026 · Vertical layout and remaining decisions
+
+On 15 December the tree had 91 technologies, nine GUI roots and 95 distinct internal prerequisite edges. Static checks found unique positions, localised names and descriptions, existing sprite bindings, an acyclic graph and no internal prerequisite dated later than its dependent technology. The ordinary branches total 83 nodes and the two inherited Unique branches total eight. The 18 December Habitation update brings the tree to 95 technologies and 87 ordinary nodes.
+
+Resource Production now labels its four paths Iron, Stone, Coal and Runes in English. Its building names and technology descriptions follow the actual resource outputs. The four initial technologies still unlock three building levels each. The approved pump, powerhouse and engraved-plate illustrations remain visible, including ten Stone and Coal icons whose subjects reflect the inherited labels. The existing Power III to Circuitry I link remains in effect as Coal III to Runes I.
+
+Agriculture and Recovery & Reuse use descriptions grounded in the depicted processes. Agriculture's final three names now describe soil enrichment, mechanical harvesting and selected crop varieties. Costs, effects, tier gates, artwork and all prerequisite links are preserved.
+
+| Decision | Options and consequences | Recommendation |
+|---|---|---|
+| Dedicated Works | Keep −3 points of retention per rank or reduce the penalty. The current path ends at −21 points on its own and −16 after the shared +5. Reducing the penalty improves its ability to change production lines and narrows the tradeoff against Local Workshops. | Keep current values for a regular line-switch and a stable-line test at equal accessible ranks. |
+| Resource art and Rune prerequisite | Keep the installed art and Coal III link or approve illustrations for the ten Stone and Coal technologies and choose a different prerequisite for Runes I. A new prerequisite changes which branch countries must research first. | Approve quarry and mine illustrations. Keep the link until the author defines what the trade resource Runes represents and how widely it should be producible. |
+| Inherited Unique, eight nodes | Retain the Vault and Underground lines or approve site restoration and lower-city replacements with defined eligibility. | Keep current gates and review both lines alongside the ten reserved concepts. |
+| Agriculture population and migration | Keep the 3,750 cumulative manpower and +0.39 national appeal or rebalance for smaller tags after playtesting. Migration and nomadicity need runtime evidence. | Preserve values and measure the small-country opening first. |
+| Recovery conversion and fuel bonuses | Keep existing bonuses or revise once the eligible equipment and actual conversion use are confirmed. | Preserve script and verify a production line with eligible equipment. |
+
+Country grants and shared level access belong to Starting Technology. Native verification uses Fresh Icathia in the live Azir plus Workshop Runeterra playset. Open Research → Industry and scroll to each corner. Check all headings, no clipped nodes or arrows, reciprocal exclusions on both forks, resource names at building unlocks, and whether the bottom Unique row is reachable by scrolling. Collect overlapping captures at fixed zoom for the composite.
+
+### Resource and modifier checks
+
+The four resource chains apply 14 output increases to the matching building and resource keys. Each increase is +2 per building level. The ordinary branches alone reach 13 Iron, 13 Stone, 11 Coal and 7 Runes per level before other modifiers. Specialised Casting retains its Purchase Better Drills decision link. English technology category labels now match the corresponding building names.
+
+Agriculture grants 250 manpower at the root and 500 at each of seven subsequent ranks. The eight national-appeal values sum to +0.39. The six former Habitation nomadicity values totalled −0.52 before removal. Both modifiers are declared in the local modifier definitions, and neither has an identified script reader in local scripted effects, scripted triggers, on-actions or events. National appeal also appears on a coring modifier and a decision. Those writers do not establish a gameplay consumer. Runtime evidence is still required before redistributing either modifier.
+
+### Access audit by script gate
+
+Of the 83 ordinary technologies, four Primitive Construction and Extraction nodes have no shared level dependency. Basic gates cover 30 nodes, Intermediate 22, Advanced five and Sophisticated 22. These counts describe the gates written on each node. A country must also satisfy the node's research links and any cross-branch dependencies.
+
+The five nodes at Advanced use Tools or Habitation access. Agriculture VI, Advanced Recycling, and rank IV of Iron, Stone and Coal are all dated 996 but require Sophisticated Exploitation. The shared Exploitation track has no Advanced key. The 18 December Habitation update aligned Protected Warehouses with Advanced Construction VIII. Preserve the other five gates unless the author approves moving those nodes, since doing so changes what countries can research. A separate Advanced Exploitation gate and its distribution belong to Starting Technology.
+
+### Dedicated Works comparison at equal access
+
+The table shows additive branch contributions in percentage points, before the shared Organisation root. Compare the last available rank at each access tier. The efficiency column is the Dedicated Works line efficiency, expressed as a fraction of the Local Workshops line efficiency, needed to tie factory output with equal factories and zero other factory-output modifiers. It follows directly from (1 + Local output bonus) ÷ (1 + Dedicated output bonus). It does not predict the actual efficiency after a switch.
+
+| Access and rank | Local / Dedicated factory output bonus | Local / Dedicated slot bonus | Local / Dedicated dockyard bonus | Dedicated retention penalty | Efficiency needed to tie |
+|---|---:|---:|---:|---:|---:|
+| Basic II | 18 / 24 | 24 / 20 | 6 / 8 | −6 | 95.2% |
+| Intermediate V | 39 / 54 | 60 / 50 | 15 / 20 | −15 | 90.3% |
+| Sophisticated VII | 51 / 72 | 84 / 70 | 21 / 28 | −21 | 87.8% |
+
+For live comparison, use rank V first so the test does not depend on resolving Sophisticated Tools grants. Use the same equipment, factory count and starting efficiency. Compare daily production before the switch, immediately after switching both branches to the same replacement model, and the cumulative output during recovery. The Local path also has +10 percentage points of recruitable population factor at V and +14 at VII, so judge the factory comparison alongside slots and recruitment.
+
+## Industry screen · 18 December 2026
+
+[Full static preview](../diagnostics/industry-990/industry-layout.png) of the restored vertical layout with all ten Habitation ranks. The preview illustrates the headings, tier bands, connectors and years. Native rendering remains unverified.

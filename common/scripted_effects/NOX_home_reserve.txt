@@ -1,0 +1,26 @@
+# Country scope. Character flags validate that the selected commander still serves here.
+NOX_home_reserve_clear_candidates = {
+ if = { limit = { has_variable = NOX_home_reserve_candidate_person } var:ROOT.NOX_home_reserve_candidate_person = { clr_character_flag = NOX_home_reserve_candidate clr_character_flag = NOX_home_reserve_seen } }
+ every_army_leader = { clr_character_flag = NOX_home_reserve_candidate clr_character_flag = NOX_home_reserve_seen }
+ clear_variable = NOX_home_reserve_candidate_person
+ clr_country_flag = NOX_home_reserve_candidate_open
+}
+NOX_home_reserve_offer_candidate = {
+ if = { limit = { has_variable = NOX_home_reserve_candidate_person } var:ROOT.NOX_home_reserve_candidate_person = { clr_character_flag = NOX_home_reserve_candidate } }
+ every_army_leader = { clr_character_flag = NOX_home_reserve_candidate }
+ if = { limit = { NOT = { any_army_leader = { NOT = { has_character_flag = NOX_home_reserve_seen } } } } every_army_leader = { clr_character_flag = NOX_home_reserve_seen } }
+ if = { limit = { any_army_leader = { NOT = { has_character_flag = NOX_home_reserve_seen } } }
+  random_army_leader = { limit = { NOT = { has_character_flag = NOX_home_reserve_seen } } set_character_flag = NOX_home_reserve_candidate set_character_flag = NOX_home_reserve_seen set_variable = { ROOT.NOX_home_reserve_candidate_person = THIS } }
+  set_country_flag = NOX_home_reserve_candidate_open
+ }
+}
+NOX_home_reserve_release = {
+ if = { limit = { has_variable = NOX_home_reserve_assigned_person } var:ROOT.NOX_home_reserve_assigned_person = { clr_character_flag = NOX_home_reserve_commander } }
+ every_army_leader = { clr_character_flag = NOX_home_reserve_commander }
+ clear_variable = NOX_home_reserve_assigned_person
+ clr_country_flag = NOX_home_reserve_assigned
+ clr_country_flag = NOX_home_reserve_emergency
+ clr_country_flag = NOX_home_reserve_ionian
+ clr_country_flag = NOX_home_reserve_ionian_war_observed
+ NOX_home_reserve_clear_candidates = yes
+}

@@ -1,0 +1,124 @@
+TC_diplomacy = {
+    TC_table_B = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_matrix_B = yes }
+        available = { TC_table_ready_B = yes OR = { NOT = { has_country_flag = TC_Z062_active } has_political_power > 104 } ZAU = { TC_Z_no_table = yes } NOT = { has_country_flag = TC_table_pending_B } }
+        cost = 30
+        days_re_enable = 120
+        complete_effect = {
+            set_country_flag = { flag = TC_table_pending_B days = 30 } 
+            PLT = { country_event = { id = tcmatrix.2 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    TC_table_C = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_matrix_C = yes }
+        available = { TC_table_ready_C = yes NOT = { has_country_flag = TC_table_pending_C } }
+        cost = 75
+        days_re_enable = 120
+        complete_effect = {
+            set_country_flag = { flag = TC_table_pending_C days = 30 } 
+            PLT = { country_event = { id = tcmatrix.3 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    TC_table_C_release = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_cities_at_peace = yes PLT = { is_subject_of = ZAU } }
+        available = { TC_table_ready_C_release = yes NOT = { has_country_flag = TC_table_pending_C_release } }
+        cost = 30
+        days_re_enable = 120
+        complete_effect = {
+            set_country_flag = { flag = TC_table_pending_C_release days = 30 } set_country_flag = { flag = TC_C_notice days = 120 }
+            ZAU = { country_event = { id = tcmatrix.10 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    TC_C_break = {
+        icon = generic_prepare_civil_war
+        allowed = { tag = PLT }
+        visible = { TC_cities_at_peace = yes PLT = { is_subject_of = ZAU } has_country_flag = TC_C_notice }
+        available = { ZAU = { has_war = no has_civil_war = no } PLT = { has_war = no has_civil_war = no } NOT = { has_country_flag = TC_table_pending_C_release } NOT = { has_truce_with = ZAU } NOT = { has_non_aggression_pact_with = ZAU } }
+        cost = 75
+        complete_effect = {
+            clr_country_flag = TC_C_notice
+            ZAU = { end_puppet = PLT }
+            if = { limit = { is_in_faction_with = ZAU } leave_faction = yes }
+            declare_war_on = { target = ZAU type = independence_wargoal }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    TC_table_D = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_matrix_D = yes }
+        available = { TC_table_ready_D = yes ZAU = { TC_Z_no_table = yes } NOT = { has_country_flag = TC_table_pending_D } }
+        cost = 30
+        days_re_enable = 120
+        complete_effect = {
+            set_country_flag = { flag = TC_table_pending_D days = 30 } 
+            ZAU = { country_event = { id = tcmatrix.4 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    TC_table_E = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_matrix_E = yes }
+        available = { TC_table_ready_E = yes PLT = { NOT = { has_country_flag = TC_table_pending_E_reverse } } NOT = { has_country_flag = TC_table_pending_E } }
+        cost = 30
+        days_re_enable = 120
+        complete_effect = {
+            set_country_flag = { flag = TC_table_pending_E days = 30 } 
+            PLT = { country_event = { id = tcmatrix.5 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    TC_table_E_reverse = {
+        icon = generic_construction
+        allowed = { tag = PLT }
+        visible = { TC_matrix_E = yes }
+        available = { TC_table_ready_E_reverse = yes ZAU = { NOT = { has_country_flag = TC_table_pending_E } } NOT = { has_country_flag = TC_table_pending_E_reverse } }
+        cost = 30
+        days_re_enable = 120
+        complete_effect = {
+            set_country_flag = { flag = TC_table_pending_E_reverse days = 30 } 
+            ZAU = { country_event = { id = tcmatrix.11 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    TC_response_F = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_matrix_F = yes }
+        available = { TC_Z_holdings = yes has_idea = TC_concession PLT = { has_idea = TC_lien NOT = { OR = { has_country_flag = TC_C_contested has_country_flag = TC_C_review has_country_flag = TC_hearing has_country_flag = TC_provisional } } } }
+        cost = 35
+        days_re_enable = 180
+        complete_effect = { PLT = { TC_seat_C_contested = yes set_country_flag = { flag = TC_C_review days = 90 } set_country_flag = { flag = TC_hearing days = 30 } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_response_G = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_matrix_G = yes }
+        available = { has_country_flag = TC_Z_oppression OR = { is_subject_of = PLT PLT = { has_country_flag = TC_P_warplan } } NOT = { has_idea = TC_district_drill } }
+        cost = 35
+        days_re_enable = 180
+        complete_effect = { set_country_flag = TC_Z_uprising_vote set_country_flag = TC_Z_strike_vote add_timed_idea = { idea = TC_district_drill days = 180 } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_response_H = {
+        icon = generic_construction
+        allowed = { tag = ZAU }
+        visible = { TC_matrix_H = yes }
+        available = { PLT = { has_country_flag = TC_P_signed_202 } NOT = { has_idea = TC_terms_H_ZAU } }
+        cost = 35
+        days_re_enable = 180
+        complete_effect = { ZAU = { add_timed_idea = { idea = TC_terms_H_ZAU days = 180 } } }
+        ai_will_do = { factor = 1 }
+    }
+}

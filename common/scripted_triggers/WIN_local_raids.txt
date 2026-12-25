@@ -1,0 +1,84 @@
+# The preparation reserve comes out of stock, not deployed strength.
+WIN_survival_need = {
+    OR = {
+        has_idea = WIN_rationing
+        has_idea = WIN_lean_winter
+        AND = {
+            has_country_flag = WIN_hunt_failed
+            NOT = { has_country_flag = WIN_hunt_prepared }
+            NOT = { has_country_flag = WIN_rationed }
+            NOT = { has_country_flag = WIN_relief_received }
+            NOT = { has_country_flag = WIN_cauldron_success }
+            NOT = { has_completed_focus = WIN_feed_the_warband }
+        }
+        AND = {
+            set_temp_variable = { WIN_shortfall = num_target_equipment_in_armies@infantry_equipment }
+            subtract_from_temp_variable = { WIN_shortfall = num_equipment_in_armies@infantry_equipment }
+            check_variable = { WIN_shortfall > 249 }
+        }
+    }
+}
+
+WIN_raid_idle = {
+    NOR = {
+        has_country_flag = WIN_raid_confirming
+        has_country_flag = WIN_raid_active
+    }
+}
+WIN_raid_can_prepare = {
+    tag = WIN
+    has_capitulated = no
+    has_country_flag = WIN_policy_raid
+    NOT = { has_country_flag = WIN_raid_recovering }
+    has_manpower > 999
+    WIN_raid_has_kit = yes
+}
+
+# Scope is the potential victim, including when rechecked in a delayed event.
+WIN_local_target = {
+    exists = yes
+    has_capitulated = no
+    is_neighbor_of = WIN
+    NOR = {
+        tag = WIN
+        tag = NOX # separate Winterspike expedition
+        is_in_faction_with = WIN
+        is_subject_of = WIN
+        has_war_with = WIN
+        has_truce_with = WIN
+        has_non_aggression_pact_with = WIN
+        has_military_access_to = WIN
+        WIN = {
+            OR = {
+                is_subject_of = PREV
+                has_military_access_to = PREV
+            }
+        }
+        AND = { tag = AVA WIN = { FRE_winter_peace_active = yes } }
+    }
+    any_owned_state = {
+        is_fully_controlled_by = PREV
+        any_neighbor_state = { is_owned_by = WIN is_fully_controlled_by = WIN }
+    }
+    WIN_raid_has_loot = yes
+}
+
+WIN_restraint_ready = {
+    has_country_flag = WIN_pledge_restraint
+    NOT = { has_country_flag = WIN_restraint_broken }
+    NOT = { has_country_flag = WIN_promise_kept }
+    has_completed_focus = WIN_the_borders_we_choose
+    WIN_raid_idle = yes
+    OR = {
+        has_country_flag = WIN_policy_defend
+        AND = {
+            has_country_flag = WIN_policy_raid
+            OR = {
+                has_completed_focus = WIN_feed_the_warband
+                has_country_flag = WIN_relief_received
+                has_country_flag = WIN_cauldron_success
+                has_country_flag = WIN_survival_supplied
+            }
+        }
+    }
+}

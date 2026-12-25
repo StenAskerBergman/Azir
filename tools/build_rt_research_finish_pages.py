@@ -19,9 +19,9 @@ PANEL_BACKGROUNDS = {
     "rt_earned_powers_folder": ("#211916", "#372a23", "#705541"),
 }
 ICONS = {
-    "rt_sling_drills": "rt_irregular_people_of_the_land",
-    "rt_bow_workshops": "rt_expedition_guarded_convoys",
-    "rt_powder_armories": "rt_hextech_firepower",
+    "rt_sling_drills": "rt_arms_slingshot_weaponry_tech",
+    "rt_bow_workshops": "rt_arms_bow_weaponry_tech",
+    "rt_powder_armories": "rt_field_firearm",
 }
 TAB_ICONS = {
     "rt_ranged_arms_folder": ("rt_expedition_guarded_convoys", "#403828"),
@@ -126,7 +126,7 @@ def install_art() -> None:
     glyph_dir = ROOT / "gfx/interface/doctrines/icons"
     bindings = [
         f'    spriteType = {{ name = "GFX_{ident}_medium" texturefile = '
-        f'"gfx/interface/doctrines/icons/{source}.dds" }}'
+        f'"gfx/interface/techtree/{source}.dds" }}'
         for ident, source in ICONS.items()
     ]
     bindings.append('    spriteType = { name = "GFX_rt_true_ice_retainers_medium" texturefile = '

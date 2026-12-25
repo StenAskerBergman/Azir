@@ -1,0 +1,138 @@
+# Country scope. Only one Void host exists. Keep a separate paid threshold
+# on each enemy, since casualties_inflicted_by is a per-opponent trigger.
+VOI_feed_from_war = {
+    save_event_target_as = VOI_feeding_host
+    set_temp_variable = { VOI_war_biomass = 0 }
+    every_enemy_country = {
+        # The engine can drop a previous war's casualties on a rematch.
+        if = {
+            limit = {
+                has_variable = VOI_paid_losses_k
+                casualties_inflicted_by = { opponent = PREV thousands < VOI_paid_losses_k }
+            }
+            clear_variable = VOI_paid_losses_k
+        }
+        set_temp_variable = { VOI_next_k = 1 }
+        if = {
+            limit = { has_variable = VOI_paid_losses_k }
+            add_to_temp_variable = { VOI_next_k = VOI_paid_losses_k }
+        }
+        # Limit the work per enemy per pulse even on extreme casualty spikes.
+        set_temp_variable = { VOI_batches = 0 }
+        while_loop_effect = {
+            limit = {
+                check_variable = { VOI_batches < 100 }
+                NOT = { casualties_inflicted_by = { opponent = PREV thousands < VOI_next_k } }
+            }
+            set_variable = { VOI_paid_losses_k = VOI_next_k }
+            add_to_temp_variable = { VOI_next_k = 1 }
+            add_to_temp_variable = { VOI_batches = 1 }
+            add_to_temp_variable = { VOI_war_biomass = 50 }
+        }
+    }
+
+    # Record the first full occupation even if peace follows before month-end.
+    every_controlled_state = {
+        limit = {
+            NOT = { has_variable = VOI_monthly_consumption }
+            owner = { has_war_with = event_target:VOI_feeding_host }
+            controller = { has_full_control_of_state = PREV }
+        }
+        VOI_record_conquest = yes
+    }
+    if = {
+        limit = { check_variable = { VOI_war_biomass > 0 } }
+        add_equipment_to_stockpile = {
+            type = VOI_biomass_1
+            amount = VOI_war_biomass
+            producer = event_target:VOI_feeding_host
+        }
+    }
+}
+
+# State scope. Keep the original quota across annexation, liberation and reload.
+# Population in thousands times 80 gives 8% in people without overflowing.
+VOI_record_conquest = {
+    if = {
+        limit = { NOT = { has_variable = VOI_monthly_consumption } }
+        set_variable = { VOI_monthly_consumption = state_population_k }
+        multiply_variable = { VOI_monthly_consumption = 80 }
+        round_variable = VOI_monthly_consumption
+        clamp_variable = { var = VOI_monthly_consumption min = 1 }
+    }
+}
+
+# Monthly country pulse. Only the pulse debits population, never a transfer.
+VOI_consume_conquests = {
+    set_temp_variable = { VOI_monthly_biomass = 0 }
+    every_controlled_state = {
+        limit = {
+            NOT = { has_state_flag = VOI_population_depleted }
+            controller = { has_full_control_of_state = PREV }
+            OR = {
+                owner = { has_war_with = ROOT }
+                AND = {
+                    is_owned_by = ROOT
+                    OR = {
+                        has_variable = VOI_monthly_consumption
+                        # Legacy one-time harvest from an earlier save.
+                        has_state_flag = VOI_population_consumed
+                    }
+                }
+            }
+        }
+        VOI_record_conquest = yes
+        if = {
+            limit = { state_population > 0 }
+            set_temp_variable = { VOI_debit = VOI_monthly_consumption }
+            set_temp_variable = { VOI_previous_k = 0 }
+            # Only read raw population below the fixed-point overflow limit.
+            if = {
+                limit = { state_population_k < 2000 }
+                clamp_temp_variable = { var = VOI_debit max = state_population }
+                set_temp_variable = { VOI_previous_people = state_population }
+            }
+            else = {
+                set_temp_variable = { VOI_previous_k = state_population_k }
+            }
+            multiply_temp_variable = { VOI_debit = -1 }
+            add_manpower = VOI_debit
+
+            # Credit only the observed decrease. Carry incomplete groups of 250
+            # in the state so repeated small deductions still pay correctly.
+            if = {
+                limit = { check_variable = { VOI_previous_k > 0 } }
+                set_temp_variable = { VOI_consumed = VOI_previous_k }
+                subtract_from_temp_variable = { VOI_consumed = state_population_k }
+                multiply_temp_variable = { VOI_consumed = 1000 }
+                round_temp_variable = VOI_consumed
+            }
+            else = {
+                set_temp_variable = { VOI_consumed = VOI_previous_people }
+                subtract_from_temp_variable = { VOI_consumed = state_population }
+            }
+            clamp_temp_variable = { var = VOI_consumed min = 0 }
+            if = {
+                limit = { has_variable = VOI_unconverted }
+                add_to_temp_variable = { VOI_consumed = VOI_unconverted }
+            }
+            set_variable = { VOI_unconverted = VOI_consumed }
+            modulo_variable = { var = VOI_unconverted value = 250 }
+            subtract_from_temp_variable = { VOI_consumed = VOI_unconverted }
+            divide_temp_variable = { VOI_consumed = 250 }
+            add_to_temp_variable = { VOI_monthly_biomass = VOI_consumed }
+        }
+        if = {
+            limit = { NOT = { state_population > 0 } }
+            set_state_flag = VOI_population_depleted
+        }
+    }
+    if = {
+        limit = { check_variable = { VOI_monthly_biomass > 0 } }
+        add_equipment_to_stockpile = {
+            type = VOI_biomass_1
+            amount = VOI_monthly_biomass
+            producer = ROOT
+        }
+    }
+}

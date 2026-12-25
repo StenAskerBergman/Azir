@@ -5,11 +5,18 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			# Quarior histories grant generic fighters to nearly every tag.
-			# New games begin without that aircraft line; an authored route can
-			# later set rt_general_aircraft_access and grant a specific design.
-			every_country = {
-				set_technology = { early_fighter = 0 cv_early_fighter = 0 popup = no }
+			# Remove inherited fighter designs once at the 990 opening.
+			if = {
+				limit = {
+					date > 989.12.31
+					date < 990.1.2
+					NOT = { has_global_flag = rt_990_opening_fighters_initialized }
+				}
+				every_country = {
+					limit = { NOT = { has_country_flag = rt_general_aircraft_access } }
+					set_technology = { early_fighter = 0 cv_early_fighter = 0 popup = no }
+				}
+				set_global_flag = rt_990_opening_fighters_initialized
 			}
 			# Armies with an established riding tradition begin with the first
 			# Animal Husbandry and Mounted Warfare nodes (Beasts & Creatures page).

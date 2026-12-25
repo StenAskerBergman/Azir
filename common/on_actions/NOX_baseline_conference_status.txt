@@ -1,0 +1,9 @@
+# A single country-scoped check records one timeout per unanswered conference.
+on_actions = {
+ on_daily_NOX = { effect = {
+  if = { limit = { has_country_flag = NOX_baseline_talks_dem_sent NOT = { has_country_flag = NOX_baseline_talks_dem_pending } NOT = { has_country_flag = NOX_baseline_talks_dem_resolved } } set_country_flag = NOX_baseline_talks_dem_resolved set_country_flag = NOX_baseline_talks_dem_failed }
+  if = { limit = { has_country_flag = NOX_baseline_talks_win_sent NOT = { has_country_flag = NOX_baseline_talks_win_pending } NOT = { has_country_flag = NOX_baseline_talks_win_resolved } } set_country_flag = NOX_baseline_talks_win_resolved set_country_flag = NOX_baseline_talks_win_failed }
+  if = { limit = { has_country_flag = NOX_baseline_talks_blg_sent NOT = { has_country_flag = NOX_baseline_talks_blg_pending } NOT = { has_country_flag = NOX_baseline_talks_blg_resolved } } set_country_flag = NOX_baseline_talks_blg_resolved set_country_flag = NOX_baseline_talks_blg_failed }
+  if = { limit = { has_country_flag = NOX_baseline_talks_shu_sent NOT = { has_country_flag = NOX_baseline_talks_shu_pending } NOT = { has_country_flag = NOX_baseline_talks_shu_resolved } } set_country_flag = NOX_baseline_talks_shu_resolved set_country_flag = NOX_baseline_talks_shu_failed }
+ } }
+}

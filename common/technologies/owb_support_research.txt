@@ -108,6 +108,8 @@ technologies = {
 			fireteam_infantry
 			fireteam_support
 			power_armour_fireteam_infantry
+			rt_volley_company
+			rt_volley_battalion
 		}
 		enable_equipments = {
 			fireteam_equipment_1
@@ -2830,6 +2832,7 @@ technologies = {
 	}
 
 	med_company_tech_1 = {
+		allow = { NOT = { is_researching_technology = tech_field_hospital } }
 
 		enable_subunits = {
 			medical_chem_company
@@ -2884,6 +2887,10 @@ technologies = {
 
 		on_research_complete = {
 			if = {
+				limit = { NOT = { has_tech = tech_field_hospital } NOT = { is_researching_technology = tech_field_hospital } }
+				set_technology = { tech_field_hospital = 1 popup = no }
+			}
+			if = {
 				limit = {
 					OR = {
 						has_country_flag = owb_coring_source_original_tag_TAR
@@ -2898,6 +2905,7 @@ technologies = {
 	}
 
 	med_company_tech_2 = {
+		allow = { NOT = { is_researching_technology = tech_field_hospital2 } }
 
 		category_medical_support = {
 			casualty_trickleback = 0.05
@@ -2950,6 +2958,10 @@ technologies = {
 
 		on_research_complete = {
 			if = {
+				limit = { NOT = { has_tech = tech_field_hospital2 } NOT = { is_researching_technology = tech_field_hospital2 } }
+				set_technology = { tech_field_hospital2 = 1 popup = no }
+			}
+			if = {
 				limit = {
 					OR = {
 						has_country_flag = owb_coring_source_original_tag_TAR
@@ -2964,6 +2976,7 @@ technologies = {
 	}
 
 	med_company_tech_3 = {
+		allow = { NOT = { is_researching_technology = tech_field_hospital3 } }
 
 		category_medical_support = {
 			casualty_trickleback = 0.05
@@ -3016,6 +3029,10 @@ technologies = {
 
 		on_research_complete = {
 			if = {
+				limit = { NOT = { has_tech = tech_field_hospital3 } NOT = { is_researching_technology = tech_field_hospital3 } }
+				set_technology = { tech_field_hospital3 = 1 popup = no }
+			}
+			if = {
 				limit = {
 					OR = {
 						has_country_flag = owb_coring_source_original_tag_TAR
@@ -3030,6 +3047,14 @@ technologies = {
 	}
 
 	med_company_tech_4 = {
+		allow = { NOT = { is_researching_technology = tech_field_hospital4 } }
+		# Optional wagon formation. Existing foot companies keep their original kit requirement.
+		enable_subunits = { field_hospital }
+		field_hospital = {
+			casualty_trickleback = 0.15
+			experience_loss_factor = -0.15
+			default_morale = 0.09
+		}
 
 		category_medical_support = {
 			casualty_trickleback = 0.05
@@ -3082,6 +3107,10 @@ technologies = {
 
 		on_research_complete = {
 			if = {
+				limit = { NOT = { has_tech = tech_field_hospital4 } NOT = { is_researching_technology = tech_field_hospital4 } }
+				set_technology = { tech_field_hospital4 = 1 popup = no }
+			}
+			if = {
 				limit = {
 					OR = {
 						has_country_flag = owb_coring_source_original_tag_TAR
@@ -3096,6 +3125,11 @@ technologies = {
 	}
 
 	med_company_tech_5 = {
+		field_hospital = {
+			casualty_trickleback = 0.05
+			experience_loss_factor = -0.05
+			default_morale = 0.03
+		}
 
 		category_medical_support = {
 			casualty_trickleback = 0.05
@@ -3162,6 +3196,11 @@ technologies = {
 	}
 
 	med_company_tech_6 = {
+		field_hospital = {
+			casualty_trickleback = 0.05
+			experience_loss_factor = -0.05
+			default_morale = 0.03
+		}
 
 		category_medical_support = {
 			casualty_trickleback = 0.05
@@ -3522,6 +3561,7 @@ technologies = {
 	}
 
 	logistics_company_tech_1 = {
+		allow = { NOT = { is_researching_technology = tech_logistics_company } }
 
 		enable_subunits = {
 			owb_logistics_company
@@ -3574,9 +3614,17 @@ technologies = {
 				date > "993.1.1"
 			}
 		}
+
+		on_research_complete = {
+			if = {
+				limit = { NOT = { has_tech = tech_logistics_company } NOT = { is_researching_technology = tech_logistics_company } }
+				set_technology = { tech_logistics_company = 1 popup = no }
+			}
+		}
 	}
 
 	logistics_company_tech_2 = {
+		allow = { NOT = { is_researching_technology = tech_logistics_company2 } }
 
 		category_logistics_support = {
 			supply_consumption_factor = -0.05
@@ -3625,9 +3673,23 @@ technologies = {
 				date > "995.1.1"
 			}
 		}
+
+		on_research_complete = {
+			if = {
+				limit = { NOT = { has_tech = tech_logistics_company2 } NOT = { is_researching_technology = tech_logistics_company2 } }
+				set_technology = { tech_logistics_company2 = 1 popup = no }
+			}
+		}
 	}
 
 	logistics_company_tech_3 = {
+		allow = { NOT = { is_researching_technology = tech_logistics_company3 } }
+		# Optional wagon formation. Existing foot companies keep their original kit requirement.
+		enable_subunits = { logistics_company }
+		logistics_company = {
+			supply_consumption_factor = -0.20
+			initiative = 0.06
+		}
 
 		category_logistics_support = {
 			supply_consumption_factor = -0.05
@@ -3676,9 +3738,21 @@ technologies = {
 				date > "996.1.1"
 			}
 		}
+
+		on_research_complete = {
+			if = {
+				limit = { NOT = { has_tech = tech_logistics_company3 } NOT = { is_researching_technology = tech_logistics_company3 } }
+				set_technology = { tech_logistics_company3 = 1 popup = no }
+			}
+		}
 	}
 
 	logistics_company_tech_4 = {
+		allow = { NOT = { is_researching_technology = tech_logistics_company4 } }
+		logistics_company = {
+			supply_consumption_factor = -0.05
+			initiative = 0.03
+		}
 
 		category_logistics_support = {
 			supply_consumption_factor = -0.05
@@ -3727,9 +3801,20 @@ technologies = {
 				date > "998.1.1"
 			}
 		}
+
+		on_research_complete = {
+			if = {
+				limit = { NOT = { has_tech = tech_logistics_company4 } NOT = { is_researching_technology = tech_logistics_company4 } }
+				set_technology = { tech_logistics_company4 = 1 popup = no }
+			}
+		}
 	}
 
 	logistics_company_tech_5 = {
+		logistics_company = {
+			supply_consumption_factor = -0.05
+			initiative = 0.03
+		}
 
 		category_logistics_support = {
 			supply_consumption_factor = -0.05
@@ -3781,6 +3866,10 @@ technologies = {
 	}
 
 	logistics_company_tech_6 = {
+		logistics_company = {
+			supply_consumption_factor = -0.05
+			initiative = 0.03
+		}
 
 		category_logistics_support = {
 			supply_consumption_factor = -0.05

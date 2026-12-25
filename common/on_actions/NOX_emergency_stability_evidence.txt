@@ -1,0 +1,14 @@
+on_actions = { on_daily_NOX = { effect = {
+ # Record only a newly observed period, never infer its duration for an old save.
+ if = { limit = { has_country_flag = NOX_baseline_commission_was_approved NOT = { has_country_flag = NOX_emergency_stability_threat_resolved } }
+  if = { limit = { OR = { NOT = { NOX_emergency_managed_payroll_authority = yes } has_stability < 0.5 } }
+   clr_country_flag = NOX_emergency_stability_observing clr_country_flag = NOX_emergency_stability_window
+  }
+  else_if = { limit = { NOX_emergency_managed_payroll_authority = yes NOT = { has_stability < 0.5 } NOT = { has_country_flag = NOX_emergency_stability_observing } }
+   set_country_flag = NOX_emergency_stability_observing set_country_flag = { flag = NOX_emergency_stability_window days = 90 }
+  }
+  else_if = { limit = { has_country_flag = NOX_emergency_stability_observing NOT = { has_country_flag = NOX_emergency_stability_window } }
+   clr_country_flag = NOX_emergency_stability_observing set_country_flag = NOX_emergency_stability_threat_resolved
+  }
+ }
+} } }

@@ -1,0 +1,16 @@
+NOX_trifarix_category = {
+ NOX_charter_fund_service_pay = {
+  icon = generic_political_discourse cost = 50 fire_only_once = no
+  visible = { has_completed_focus = NOX_baseline_office_and_inheritance NOT = { has_country_flag = NOX_charter_payroll_paid } }
+  available = { has_capitulated = no capital_scope = { is_controlled_by = ROOT } NOX_charter_payroll_authority = yes }
+  complete_effect = { if = { limit = { NOT = { has_country_flag = NOX_charter_payroll_paid } NOX_charter_payroll_authority = yes has_capitulated = no capital_scope = { is_controlled_by = ROOT } } set_country_flag = NOX_charter_payroll_paid clr_country_flag = NOX_charter_payroll_window if = { limit = { has_idea = NOX_charter_payroll_standoff } remove_ideas = NOX_charter_payroll_standoff } if = { limit = { has_idea = NOX_charter_payroll_arrears } remove_ideas = NOX_charter_payroll_arrears } } else = { add_political_power = 50 } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_charter_defer_service_pay = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_completed_focus = NOX_baseline_office_and_inheritance NOT = { has_country_flag = NOX_charter_payroll_paid } NOT = { has_country_flag = NOX_charter_payroll_deferred } }
+  available = { has_capitulated = no capital_scope = { is_controlled_by = ROOT } NOX_charter_payroll_authority = yes NOT = { NIO = { has_country_flag = NIO_charter_war_pending } } }
+  complete_effect = { if = { limit = { NOT = { has_country_flag = NOX_charter_payroll_paid } NOT = { has_country_flag = NOX_charter_payroll_deferred } NOX_charter_payroll_authority = yes has_capitulated = no capital_scope = { is_controlled_by = ROOT } NOT = { NIO = { has_country_flag = NIO_charter_war_pending } } } set_country_flag = NOX_charter_payroll_deferred set_country_flag = { flag = NOX_charter_payroll_window days = 90 } add_ideas = NOX_charter_payroll_standoff } }
+  ai_will_do = { factor = 0 }
+ }
+}

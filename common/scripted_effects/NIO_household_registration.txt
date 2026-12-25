@@ -1,0 +1,9 @@
+NIO_household_registration_clear = {
+ clr_country_flag = NIO_household_registration_active
+ clr_country_flag = NIO_household_registration_interrupted
+ event_target:NIO_household_registration_capital = { clr_state_flag = NIO_household_registration_site }
+ clear_global_event_target = NIO_household_registration_capital
+}
+NIO_household_registration_cancel = {
+ if = { limit = { has_country_flag = NIO_household_registration_active } add_political_power = 25 NIO_household_registration_clear = yes }
+}

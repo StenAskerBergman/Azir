@@ -1,0 +1,28 @@
+NOX_frontier_settlement = {
+ NOX_ionian_approve_independent = {
+  icon = generic_political_discourse cost = 40 fire_only_once = no
+  visible = { has_completed_focus = NOX_return_to_ionia NOT = { has_country_flag = NOX_ionian_independent_active } }
+  available = { NOX_ionian_independent_ready = yes }
+  complete_effect = { if = { limit = { NOX_ionian_independent_ready = yes }
+   set_country_flag = NOX_ionian_independent_active set_country_flag = NOX_ionian_countdown_managed set_variable = { var = NOX_ionian_days_left value = 70 } clr_country_flag = NOX_basilich_audit_pause_used clr_country_flag = NOX_basilich_audit_pausing set_country_flag = { flag = NOX_ionian_independent_window days = 70 } set_country_flag = { flag = NOX_ionian_independent_preparing days = 35 }
+   NOX_ionian_independent_vote_clear = yes
+   if = { limit = { NIO = { exists = yes has_country_flag = NIO_charter_war_pending } } NIO = { clr_country_flag = NIO_charter_war_pending clr_country_flag = NIO_charter_request_tracking set_country_flag = NIO_charter_war_refused country_event = { id = ionia_frontier_settlement.3 } } }
+   ION = { country_event = { id = nox_ionian_independent.1 } }
+  } else = { add_political_power = 40 } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_ionian_dispatch_independent = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = NOX_ionian_independent_active NOT = { has_country_flag = NOX_ionian_independent_dispatched } }
+  available = { NOX_ionian_independent_live = yes NOT = { has_country_flag = NOX_ionian_independent_preparing } NOT = { has_country_flag = NOX_basilich_audit_pending } }
+  complete_effect = { if = { limit = { NOX_ionian_independent_live = yes NOT = { has_country_flag = NOX_ionian_independent_preparing } NOT = { has_country_flag = NOX_basilich_audit_pending } } set_country_flag = NOX_ionian_independent_dispatched set_country_flag = { flag = NOX_ionian_independent_dispatch_window days = 30 } create_wargoal = { type = NOX_ionian_expedition_wargoal target = ION } ION = { country_event = { id = nox_ionian_independent.2 } } } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_ionian_cancel_independent = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = NOX_ionian_independent_active }
+  available = { NOT = { has_war_with = ION } }
+  complete_effect = { if = { limit = { has_country_flag = NOX_ionian_independent_active NOT = { has_war_with = ION } } NOX_ionian_independent_close = yes } }
+  ai_will_do = { factor = 0 }
+ }
+}

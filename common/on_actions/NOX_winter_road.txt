@@ -1,0 +1,13 @@
+on_actions = { on_daily_NOX = { effect = {
+ if = {
+  limit = {
+   has_country_flag = NOX_winter_road_pending
+   OR = {
+    has_capitulated = yes
+    NOT = { has_country_flag = { flag = NOX_winter_road_pending days < 21 } }
+    NOT = { 262 = { owner = { exists = yes has_country_flag = NOX_winter_road_recipient has_capitulated = no NOT = { has_war_with = NOX } 262 = { is_owned_and_controlled_by = PREV } } } }
+   }
+  }
+  NOX_winter_road_home = yes
+ }
+} } }

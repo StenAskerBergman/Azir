@@ -1,0 +1,27 @@
+on_actions = {
+    on_weekly = {
+        effect = {
+            if = {
+                limit = { VOI_ai_brood_command = yes }
+                VOI_ai_plan_brood = yes
+            }
+        }
+    }
+
+    # Never leave the player's normal template locked after an AI handover.
+    on_daily = {
+        effect = {
+            if = {
+                limit = {
+                    has_country_flag = VOI_ai_brood_lock
+                    VOI_ai_brood_command = no
+                }
+                if = {
+                    limit = { has_template = "Voidling Brood" }
+                    set_division_template_lock = { division_template = "Voidling Brood" is_locked = no }
+                }
+                clr_country_flag = VOI_ai_brood_lock
+            }
+        }
+    }
+}

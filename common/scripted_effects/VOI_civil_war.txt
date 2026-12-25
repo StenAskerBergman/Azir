@@ -1,0 +1,194 @@
+VOI_transfer_void_command = {
+    if = {
+        limit = { has_character = VOI_Malzahar VOI_Malzahar = { NOT = { has_character_flag = dead } } }
+        VOI_Malzahar = { set_nationality = event_target:VOI_revolt }
+    }
+    if = {
+        limit = { has_character = VOI_Belveth VOI_Belveth = { NOT = { has_character_flag = dead } } }
+        VOI_Belveth = { set_nationality = event_target:VOI_revolt }
+    }
+    if = {
+        limit = { has_character = VOI_Reksai VOI_Reksai = { NOT = { has_character_flag = dead } } }
+        VOI_Reksai = { set_nationality = event_target:VOI_revolt }
+    }
+    if = {
+        limit = { has_character = VOI_Khazix VOI_Khazix = { NOT = { has_character_flag = dead } } }
+        VOI_Khazix = { set_nationality = event_target:VOI_revolt }
+    }
+    if = {
+        limit = { has_character = VOI_Chogath VOI_Chogath = { NOT = { has_character_flag = dead } } }
+        VOI_Chogath = { set_nationality = event_target:VOI_revolt }
+    }
+    if = {
+        limit = { has_character = VOI_Kogmaw VOI_Kogmaw = { NOT = { has_character_flag = dead } } }
+        VOI_Kogmaw = { set_nationality = event_target:VOI_revolt }
+    }
+    if = {
+        limit = { has_character = VOI_Velkoz VOI_Velkoz = { NOT = { has_character_flag = dead } } }
+        VOI_Velkoz = { set_nationality = event_target:VOI_revolt }
+    }
+}
+
+VOI_transfer_resistance_command = {
+    if = {
+        limit = { has_character = VOI_Jax VOI_Jax = { NOT = { has_character_flag = dead } } }
+        VOI_Jax = { set_nationality = event_target:VOI_revolt }
+    }
+    if = {
+        limit = { has_character = VOI_Kassadin VOI_Kassadin = { NOT = { has_character_flag = dead } } }
+        VOI_Kassadin = { set_nationality = event_target:VOI_revolt }
+    }
+    if = {
+        limit = { has_character = VOI_Kaisa VOI_Kaisa = { NOT = { has_character_flag = dead } } }
+        VOI_Kaisa = { set_nationality = event_target:VOI_revolt }
+    }
+    if = {
+        limit = { has_character = VOI_Zilean VOI_Zilean = { NOT = { has_character_flag = dead } } }
+        VOI_Zilean = { set_nationality = event_target:VOI_revolt }
+    }
+}
+
+VOI_prepare_void_side = {
+    set_country_flag = VOI_primary_civil_war_side
+    set_country_flag = embraced_the_void
+    clr_country_flag = resisted_the_void
+    clr_country_flag = Resisted_The_Void
+    clr_country_flag = VOI_hybrid_path
+    set_cosmetic_tag = VOI_void_followers
+    remove_ideas = void_resistance
+    if = {
+        limit = { controls_province = 2883 NOT = { has_idea = void_influence } }
+        add_ideas = void_influence
+    }
+    if = {
+        limit = { has_character = VOI_Malzahar VOI_Malzahar = { NOT = { has_character_flag = dead } } }
+        promote_character = VOI_Malzahar
+    }
+    mark_focus_tree_layout_dirty = yes
+    country_event = { id = icathia.9 }
+}
+
+VOI_prepare_resistance_side = {
+    set_country_flag = VOI_primary_civil_war_side
+    set_country_flag = resisted_the_void
+    set_country_flag = Resisted_The_Void
+    clr_country_flag = embraced_the_void
+    set_cosmetic_tag = VOI_icathians
+    remove_ideas = { void_influence crushed_void_resistance }
+    if = {
+        limit = { NOT = { has_idea = void_resistance } }
+        add_ideas = void_resistance
+    }
+    if = {
+        limit = { has_character = VOI_Jax VOI_Jax = { NOT = { has_character_flag = dead } } }
+        promote_character = VOI_Jax
+    }
+    mark_focus_tree_layout_dirty = yes
+    country_event = { id = icathia.5 }
+}
+
+VOI_raise_resistance = {
+    if = {
+        limit = { NOT = { has_template = "Resistance Division" } }
+        division_template = {
+            name = "Resistance Division"
+            priority = 2
+            regiments = {
+                infantry = { x = 0 y = 0 }
+                infantry = { x = 0 y = 1 }
+                infantry = { x = 0 y = 2 }
+            }
+        }
+    }
+    capital_scope = {
+        create_unit = {
+            division = "division_template = \"Resistance Division\" start_experience_factor = 1.0 start_manpower_factor = 1 start_equipment_factor = 1"
+            owner = ROOT
+        }
+        create_unit = {
+            division = "division_template = \"Resistance Division\" start_experience_factor = 1.0 start_manpower_factor = 1 start_equipment_factor = 1"
+            owner = ROOT
+        }
+        create_unit = {
+            division = "division_template = \"Resistance Division\" start_experience_factor = 1.0 start_manpower_factor = 1 start_equipment_factor = 1"
+            owner = ROOT
+        }
+        create_unit = {
+            division = "division_template = \"Resistance Division\" start_experience_factor = 1.0 start_manpower_factor = 1 start_equipment_factor = 1"
+            owner = ROOT
+        }
+        create_unit = {
+            division = "division_template = \"Resistance Division\" start_experience_factor = 1.0 start_manpower_factor = 1 start_equipment_factor = 1"
+            owner = ROOT
+        }
+        create_unit = {
+            division = "division_template = \"Resistance Division\" start_experience_factor = 1.0 start_manpower_factor = 1 start_equipment_factor = 1"
+            owner = ROOT
+        }
+        create_unit = {
+            division = "division_template = \"Resistance Division\" start_experience_factor = 1.0 start_manpower_factor = 1 start_equipment_factor = 1"
+            owner = ROOT
+        }
+    }
+}
+
+VOI_raise_rupture_host = {
+    set_technology = { azir_voi_brood_growth = 1 popup = no }
+    add_equipment_to_stockpile = { type = VOI_biomass_1 amount = 500 producer = ROOT }
+    if = {
+        limit = { NOT = { has_template = "Rupture Cultists" } }
+        division_template = {
+            name = "Rupture Cultists"
+            regiments = {
+                infantry = { x = 0 y = 0 }
+                infantry = { x = 0 y = 1 }
+                infantry = { x = 0 y = 2 }
+            }
+        }
+    }
+    if = {
+        limit = { NOT = { has_template = "Rupture Brood" } }
+        division_template = {
+            name = "Rupture Brood"
+            override_model = VOI_voidling_infantry_entity
+            is_locked = yes
+            force_allow_recruiting = yes
+            division_cap = 4
+            regiments = {
+                azir_voi_voidling = { x = 0 y = 0 }
+                azir_voi_voidling = { x = 0 y = 1 }
+                azir_voi_voidling = { x = 0 y = 2 }
+            }
+        }
+    }
+    capital_scope = {
+        create_unit = {
+            division = "division_template = \"Rupture Cultists\" start_experience_factor = 0.5 start_manpower_factor = 1 start_equipment_factor = 1"
+            owner = ROOT
+        }
+        create_unit = {
+            division = "division_template = \"Rupture Cultists\" start_experience_factor = 0.5 start_manpower_factor = 1 start_equipment_factor = 1"
+            owner = ROOT
+        }
+        create_unit = {
+            division = "division_template = \"Rupture Cultists\" start_experience_factor = 0.5 start_manpower_factor = 1 start_equipment_factor = 1"
+            owner = ROOT
+        }
+        create_unit = {
+            division = "division_template = \"Rupture Brood\" start_experience_factor = 0.5 start_manpower_factor = 1 start_equipment_factor = 1"
+            owner = ROOT
+        }
+        create_unit = {
+            division = "division_template = \"Rupture Brood\" start_experience_factor = 0.5 start_manpower_factor = 1 start_equipment_factor = 1"
+            owner = ROOT
+        }
+        create_unit = {
+            division = "division_template = \"Rupture Brood\" start_experience_factor = 0.5 start_manpower_factor = 1 start_equipment_factor = 1"
+            owner = ROOT
+        }
+        create_unit = {
+            division = "division_template = \"Rupture Brood\" start_experience_factor = 0.5 start_manpower_factor = 1 start_equipment_factor = 1"
+            owner = ROOT
+        }
+    }
+}

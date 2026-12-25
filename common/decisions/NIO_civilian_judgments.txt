@@ -1,0 +1,33 @@
+NIO_settlement_administration = {
+ NIO_publish_civilian_judgments = {
+  icon = generic_political_discourse cost = 20 fire_only_once = no
+  visible = { has_completed_focus = NIO_garrison_courts NOT = { has_country_flag = NIO_officer_judgments_public } NOT = { has_country_flag = NIO_officer_privilege } }
+  available = { has_war = no has_capitulated = no capital_scope = { is_owned_and_controlled_by = ROOT } }
+  complete_effect = { if = { limit = { has_completed_focus = NIO_garrison_courts NOT = { has_country_flag = NIO_officer_judgments_public } NOT = { has_country_flag = NIO_officer_privilege } has_war = no has_capitulated = no capital_scope = { is_owned_and_controlled_by = ROOT } } set_country_flag = NIO_officer_judgments_public } else = { add_political_power = 20 } }
+  ai_will_do = { factor = 1 }
+ }
+ NIO_keep_officers_privilege = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_completed_focus = NIO_garrison_courts NOT = { has_country_flag = NIO_officer_judgments_public } NOT = { has_country_flag = NIO_officer_privilege } }
+  available = { has_capitulated = no capital_scope = { is_owned_and_controlled_by = ROOT } }
+  complete_effect = { if = { limit = { has_completed_focus = NIO_garrison_courts NOT = { has_country_flag = NIO_officer_judgments_public } NOT = { has_country_flag = NIO_officer_privilege } has_capitulated = no capital_scope = { is_owned_and_controlled_by = ROOT } } set_country_flag = NIO_officer_privilege army_experience = 10 } }
+  ai_will_do = { factor = 1 }
+ }
+ NIO_review_officers_privilege = {
+  icon = generic_political_discourse cost = 40 fire_only_once = no days_remove = 70
+  visible = { has_country_flag = NIO_officer_privilege NOT = { has_country_flag = NIO_officer_judgments_public } NOT = { has_country_flag = NIO_civilian_review_payment_due } }
+  available = { has_war = no has_capitulated = no NOT = { has_country_flag = NIO_officer_review_active } NOT = { AND = { NOT = { has_completed_focus = NIO_civilian_review } focus_progress = { focus = NIO_civilian_review progress > 0 } } } capital_scope = { is_owned_and_controlled_by = ROOT } }
+  complete_effect = { set_country_flag = NIO_officer_review_active set_country_flag = NIO_officer_review_site_recorded clr_country_flag = NIO_officer_review_interrupted capital_scope = { save_global_event_target_as = NIO_officer_review_capital set_state_flag = NIO_officer_review_site } }
+  cancel_trigger = { OR = { has_war = yes has_capitulated = yes has_country_flag = NIO_officer_review_interrupted NOT = { has_country_flag = NIO_officer_privilege } NOT = { capital_scope = { has_state_flag = NIO_officer_review_site is_owned_and_controlled_by = ROOT } } } }
+  cancel_effect = { NIO_officer_review_cancel = yes }
+  remove_effect = { if = { limit = { has_country_flag = NIO_officer_review_active has_country_flag = NIO_officer_privilege has_war = no has_capitulated = no NOT = { has_country_flag = NIO_officer_review_interrupted } capital_scope = { has_state_flag = NIO_officer_review_site is_owned_and_controlled_by = ROOT } } clr_country_flag = NIO_officer_privilege set_country_flag = NIO_officer_judgments_public NIO_officer_review_clear = yes } else = { NIO_officer_review_cancel = yes } }
+  ai_will_do = { factor = 1 }
+ }
+ NIO_civilian_review_pay_due = {
+  icon = generic_political_discourse cost = 40 fire_only_once = no
+  visible = { has_country_flag = NIO_civilian_review_payment_due has_country_flag = NIO_officer_privilege NOT = { has_country_flag = NIO_officer_judgments_public } }
+  available = { has_war = no has_capitulated = no capital_scope = { is_owned_and_controlled_by = ROOT } }
+  complete_effect = { if = { limit = { has_country_flag = NIO_civilian_review_payment_due has_country_flag = NIO_officer_privilege NOT = { has_country_flag = NIO_officer_judgments_public } has_war = no has_capitulated = no capital_scope = { is_owned_and_controlled_by = ROOT } } clr_country_flag = NIO_civilian_review_payment_due clr_country_flag = NIO_officer_privilege set_country_flag = NIO_officer_judgments_public } else = { add_political_power = 40 } }
+  ai_will_do = { factor = 1 }
+ }
+}

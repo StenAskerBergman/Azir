@@ -1,0 +1,27 @@
+ION_expedition_warning_live = {
+ ION = { exists = yes ION_reg_seated = yes has_country_flag = ION_expedition_warning_received }
+ NIO = { exists = yes has_country_flag = NIO_manifest_managed_approval NIO_campaign_manifest_authority = yes }
+ NOX = { exists = yes OR = { NOX_ionian_joint_live = yes AND = { NOT = { has_country_flag = NOX_ionian_commission_active } has_wargoal_against = ION } } }
+}
+ION_expedition_warning_has_recipient = {
+ OR = {
+  66 = { has_variable = ION_bahrl_threat_perception is_owned_and_controlled_by = ION }
+  AND = { BHL = { exists = yes is_subject = no ION_reg_seated = yes } 66 = { has_variable = ION_bahrl_threat_perception is_owned_and_controlled_by = BHL } }
+  79 = { has_variable = ION_shon_xan_threat_perception is_owned_and_controlled_by = ION }
+  AND = { SXN = { exists = yes is_subject = no ION_reg_seated = yes } 79 = { has_variable = ION_shon_xan_threat_perception is_owned_and_controlled_by = SXN } }
+ }
+}
+ION_warning_bahrl_recipient = {
+ is_subject = no
+ OR = {
+  AND = { tag = ION 66 = { has_state_flag = ION_warning_bahrl_owner_ion is_owned_and_controlled_by = ION } }
+  AND = { tag = BHL 66 = { has_state_flag = ION_warning_bahrl_owner_bhl is_owned_and_controlled_by = BHL } }
+ }
+}
+ION_warning_shon_recipient = {
+ is_subject = no
+ OR = {
+  AND = { tag = ION 79 = { has_state_flag = ION_warning_shon_owner_ion is_owned_and_controlled_by = ION } }
+  AND = { tag = SXN 79 = { has_state_flag = ION_warning_shon_owner_sxn is_owned_and_controlled_by = SXN } }
+ }
+}

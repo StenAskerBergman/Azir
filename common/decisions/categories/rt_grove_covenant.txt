@@ -4,8 +4,16 @@ rt_grove_covenant = {
 	allowed = { original_tag = ION }
 	visible = {
 		tag = ION
-		has_country_flag = ION_constitution_vastayan
-		has_completed_focus = ION_an_assembly_at_the_grove
+		OR = {
+			AND = {
+				has_country_flag = ION_constitution_vastayan
+				has_completed_focus = ION_legacy_an_assembly_at_the_grove
+			}
+			AND = {
+				has_country_flag = ION_hills_delegation
+				has_completed_focus = ION_an_assembly_at_the_grove
+			}
+		}
 		OR = {
 			NOT = { has_country_flag = rt_grove_project_settled }
 			has_country_flag = rt_grove_breached

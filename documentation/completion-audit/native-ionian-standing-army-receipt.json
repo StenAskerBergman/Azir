@@ -1,0 +1,23 @@
+{
+  "path": "common\\national_focus\\ION_provincial_990.txt",
+  "before_sha256": "56fc23e166c410090611b6d5c662ce09b1e4e7a9c10d9fe9acace02b984df70f",
+  "after_sha256": "5a3eb6aae221642ecf27291c7571118d813cdc1387ecfa490a2830409e3a2ceb",
+  "before": "            create_unit = { division = \"name = \\\"First Regiment\\\" division_template = \\\"Navori Line\\\" start_experience_factor = 0.25 start_equipment_factor = 0.8\" owner = ION prioritize_location = 5247 }\n            create_unit = { division = \"name = \\\"Second Regiment\\\" division_template = \\\"Navori Line\\\" start_experience_factor = 0.25 start_equipment_factor = 0.8\" owner = ION prioritize_location = 5247 }\n",
+  "after": "            if = {\n                limit = { controls_state = 85 controls_province = 5247 }\n                85 = {\n                    create_unit = { division = \"name = \\\"First Regiment\\\" division_template = \\\"Navori Line\\\" start_experience_factor = 0.25 start_equipment_factor = 0.8\" owner = ION prioritize_location = 5247 }\n                    create_unit = { division = \"name = \\\"Second Regiment\\\" division_template = \\\"Navori Line\\\" start_experience_factor = 0.25 start_equipment_factor = 0.8\" owner = ION prioritize_location = 5247 }\n                }\n            }\n            else = {\n                capital_scope = {\n                    create_unit = { division = \"name = \\\"First Regiment\\\" division_template = \\\"Navori Line\\\" start_experience_factor = 0.25 start_equipment_factor = 0.8\" owner = ION }\n                    create_unit = { division = \"name = \\\"Second Regiment\\\" division_template = \\\"Navori Line\\\" start_experience_factor = 0.25 start_equipment_factor = 0.8\" owner = ION }\n                }\n            }\n",
+  "original_units": [
+    "            create_unit = { division = \"name = \\\"First Regiment\\\" division_template = \\\"Navori Line\\\" start_experience_factor = 0.25 start_equipment_factor = 0.8\" owner = ION prioritize_location = 5247 }\n",
+    "            create_unit = { division = \"name = \\\"Second Regiment\\\" division_template = \\\"Navori Line\\\" start_experience_factor = 0.25 start_equipment_factor = 0.8\" owner = ION prioritize_location = 5247 }\n"
+  ],
+  "original_focus": "    focus = {\n        id = ION_nv_standing_army\n        icon = GFX_focus_ION_nv_standing_army\n        x = 36\n        y = 4\n        cost = 3\n        prerequisite = { focus = ION_nv_national_levy }\n        prerequisite = { focus = ION_nv_state_armories }\n        available = { ION_campaign_council_seated = yes }\n        cancel_if_invalid = yes\n        completion_reward = {\n            custom_effect_tooltip = nv_b5_tt\n            division_template = { name = \"Navori Line\" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } } } add_ideas = nv_standing\n            create_unit = { division = \"name = \\\"First Regiment\\\" division_template = \\\"Navori Line\\\" start_experience_factor = 0.25 start_equipment_factor = 0.8\" owner = ION prioritize_location = 5247 }\n            create_unit = { division = \"name = \\\"Second Regiment\\\" division_template = \\\"Navori Line\\\" start_experience_factor = 0.25 start_equipment_factor = 0.8\" owner = ION prioritize_location = 5247 }\n        }\n        ai_will_do = { factor = 2 }\n    }\n",
+  "scope_source": "state85 owns province5247; ION capital85; fallback capital_scope",
+  "fallback": "current capital_scope with fixed priority omitted; original unit string/template/owner/ratios retained",
+  "proof": {
+    "inverse_file_sha256": "PASS",
+    "unchanged_other_rewards": "PASS exact restored file hash",
+    "two_units_per_exclusive_branch": "PASS",
+    "unchanged_division_strings_owner_experience_equipment": "PASS",
+    "fixed_priority_requires_control": "PASS controls_state85 and controls_province5247",
+    "fallback": "capital_scope without fixed priority",
+    "availability": "ION_campaign_council_seated requires non-capitulated ION and owned/controlled state85"
+  }
+}

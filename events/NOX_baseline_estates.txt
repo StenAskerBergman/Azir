@@ -1,0 +1,30 @@
+﻿# A single account of the response to Darkwill's former clients.
+add_namespace = nox_estates_baseline
+
+country_event = {
+ id = nox_estates_baseline.1
+ title = nox_estates_baseline.1.t
+ desc = nox_estates_baseline.1.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nox_estates_baseline.1.review
+  trigger = { NOT = { has_country_flag = NOX_baseline_estates_resolved } }
+  set_country_flag = NOX_baseline_estates_resolved
+  set_country_flag = NOX_baseline_estates_service_reviewed
+  add_stability = 0.05
+  ai_chance = { factor = 70 }
+ }
+ option = {
+  name = nox_estates_baseline.1.confiscate
+  trigger = { NOT = { has_country_flag = NOX_baseline_estates_resolved } NOT = { AND = { has_idea = NOX_baseline_emergency_council has_country_flag = NOX_emergency_independent_review_active } } }
+  set_country_flag = NOX_baseline_estates_resolved
+  set_country_flag = NOX_baseline_estates_coercion
+  add_political_power = 50
+  ai_chance = { factor = 30 }
+ }
+ option = {
+  name = nox_estates_baseline.1.already
+  trigger = { has_country_flag = NOX_baseline_estates_resolved }
+ }
+}

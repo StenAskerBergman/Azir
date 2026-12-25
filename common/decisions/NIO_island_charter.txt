@@ -1,0 +1,39 @@
+NIO_settlement_administration = {
+ NIO_adopt_island_charter = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NIO }
+  visible = { has_country_flag = NIO_reunification_first_transfer NOT = { has_country_flag = NIO_island_charter_adopted } }
+  available = { NIO_island_charter_adoption_valid = yes }
+  cost = 25
+  fire_only_once = no
+  complete_effect = {
+   if = {
+    limit = { NIO_island_charter_adoption_valid = yes }
+    set_country_flag = NIO_island_charter_adopted
+    if = { limit = { 68 = { is_claimed_by = ROOT } } set_country_flag = NIO_island_charter_claim_68_recorded }
+    if = { limit = { 70 = { is_claimed_by = ROOT } } set_country_flag = NIO_island_charter_claim_70_recorded }
+    every_state = {
+     if = { limit = { is_claimed_by = ROOT } set_state_flag = NIO_island_charter_claim_recorded }
+     if = { limit = { is_core_of = ROOT } set_state_flag = NIO_island_charter_core_recorded }
+    }
+    add_stability = 0.03
+    custom_effect_tooltip = NIO_island_charter_claims_tt
+   }
+   else = { add_political_power = 25 }
+  }
+  ai_will_do = { factor = 1 }
+ }
+ # An informational map entry shows the historical snapshot without changing title.
+ NIO_review_island_charter_rights = {
+  icon = generic_political_discourse
+  state_target = yes
+  target_array = global.states
+  on_map_mode = map_and_decisions_view
+  allowed = { original_tag = NIO }
+  visible = { has_country_flag = NIO_island_charter_adopted }
+  target_trigger = { FROM = { OR = { has_state_flag = NIO_island_charter_claim_recorded has_state_flag = NIO_island_charter_core_recorded } } }
+  available = { always = no }
+  complete_effect = { }
+  ai_will_do = { factor = 0 }
+ }
+}

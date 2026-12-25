@@ -1,0 +1,27 @@
+add_namespace = nox_crimson_retainer
+country_event = {
+ id = nox_crimson_retainer.1
+ title = nox_crimson_retainer.1.t
+ desc = nox_crimson_retainer.1.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ trigger = { has_country_flag = NOX_crimson_retainer_demand_pending }
+ option = {
+  name = nox_crimson_retainer.1.renew
+  trigger = { has_country_flag = NOX_crimson_retainer_managed has_country_flag = NOX_crimson_retainer_demand_pending has_character = vladimir NOX_trifarix_mechanic_active = yes has_idea = NOX_crimson_circle NOT = { has_political_power < 25 } }
+  add_political_power = -25
+  clr_country_flag = NOX_crimson_retainer_demand_pending
+ }
+ option = {
+  name = nox_crimson_retainer.1.withdraw
+  trigger = { has_country_flag = NOX_crimson_retainer_managed has_country_flag = NOX_crimson_retainer_demand_pending }
+  clr_country_flag = NOX_crimson_retainer_demand_pending
+  clr_country_flag = NOX_crimson_retainer_managed
+  if = { limit = { has_idea = NOX_crimson_circle } remove_ideas = NOX_crimson_circle }
+  set_country_flag = NOX_crimson_retainer_withdrawn
+ }
+ option = {
+  name = nox_crimson_retainer.1.expired
+  trigger = { OR = { NOT = { has_country_flag = NOX_crimson_retainer_managed } NOT = { has_country_flag = NOX_crimson_retainer_demand_pending } } }
+ }
+}

@@ -1,0 +1,96 @@
+"""Verify the approved 990 naval roster and standard plan bindings."""
+
+import csv
+import re
+from pathlib import Path
+
+from check_champion_formation_links import direct_blocks, strip_comments
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SLOTS = {
+    "HULL": "Model",
+    "ENGINE": "fixed_ship_engine_slot",
+    "BATTERY": "fixed_ship_battery_slot",
+}
+
+
+def read(path):
+    return strip_comments((ROOT / path).read_text(encoding="utf-8-sig"))
+
+
+def block(source, key):
+    matches = [body for name, body in direct_blocks(source) if name == key]
+    assert len(matches) == 1, (key, len(matches))
+    return matches[0]
+
+
+def verify_plan(body, row):
+    for parameter, column in SLOTS.items():
+        assert re.search(rf"\b{parameter}\s*=\s*{row[column]}\b", body), row["ID"]
+
+
+def main():
+    opening = read("common/on_actions/rt_990_naval_and_electronics.txt")
+    naval = read("common/technologies/owb_tech_naval.txt")
+    effect = read("common/scripted_effects/rt_standard_ship_plan.txt")
+    for source in (opening, naval, effect):
+        assert 'has_dlc = "Man the Guns"' not in source
+
+    start = block(block(block(opening, "on_actions"), "on_startup"), "effect")
+    gate = block(start, "if")
+    guard = block(gate, "limit")
+    assert "date > 989.12.31" in guard and "date < 990.1.2" in guard
+    assert "has_global_flag = rt_990_naval_and_electronics_initialized" in guard
+
+    grants = {}
+    opening_plans = {}
+    for key, branch in direct_blocks(block(gate, "every_country")):
+        assert key == "if"
+        tags = set(re.findall(r"original_tag\s*=\s*(\w+)", block(branch, "limit")))
+        for tech in re.findall(r"(\w+)\s*=\s*1\b", block(branch, "set_technology")):
+            grants.setdefault(tech, set()).update(tags)
+        for action, plan in direct_blocks(branch):
+            if action == "rt_create_standard_ship_plan":
+                model = re.search(r"\bHULL\s*=\s*(\w+)", plan)[1]
+                assert model not in opening_plans
+                opening_plans[model] = (tags, plan)
+
+    expected_basic = set(
+        "AUR AVA BHL BLG BLZ CQI DEM FRO HAR HJO HLD ION IXT KUM NAZ NIO NOX "
+        "PLT PLY SHI SHK STO SXN TAR URS VOI WIN ZAU ZHY".split()
+    )
+    assert grants["naval_tech_level_tribal"] == expected_basic
+    assert grants["naval_tech_level_settler"] == {"BLG", "NOX"}
+    assert grants["electronics_tech_level_tribal"] == {"PLT", "ZAU"}
+    for project in ("nautics_tech_1", "naval_module_tech", "naval_support_module_tech", "light_navy_hull_tech_1"):
+        assert grants[project] == {"ION", "NIO", "NOX"}
+    for project in ("medium_navy_hull_tech_1", "heavy_navy_hull_tech_1", "naval_invasion_tech_1"):
+        assert grants[project] == {"NOX"}
+    assert grants["naval_detection_module_tech_2"] == {"ION"}
+
+    technologies = block(naval, "technologies")
+    assert "naval_tech_level_tribal = 1" in block(block(technologies, "nautics_tech_1"), "dependencies")
+    with (ROOT / "documentation/technology-990/990 ship designs.csv").open(
+        encoding="utf-8-sig", newline=""
+    ) as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == 16
+    expected_plans = {
+        "owb_ship_hull_light_1": {"ION", "NIO", "NOX"},
+        "ship_hull_medium_1": {"NOX"},
+        "owb_ship_hull_heavy_1": {"NOX"},
+    }
+    assert {model: entry[0] for model, entry in opening_plans.items()} == expected_plans
+    for row in rows:
+        tech = block(technologies, row["ID"])
+        assert row["Model"] in block(tech, "enable_equipments").split()
+        plan = block(block(tech, "on_research_complete"), "rt_create_standard_ship_plan")
+        verify_plan(plan, row)
+        if row["Model"] in opening_plans:
+            verify_plan(opening_plans[row["Model"]][1], row)
+    print("PASS: 29 basic Naval grants, two second tiers, two Electronics grants, three ship packages and 16 research plans")
+
+
+if __name__ == "__main__":
+    main()

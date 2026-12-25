@@ -36,12 +36,16 @@ equipments = {
 		}
 	}
 
+	# Retain the former model for older stocks.
+	# Both cycle studies now issue motorbike_equipment_1 in its dedicated family.
 	light_motorized_equipment_1 = {
 		archetype = owb_motorized_equipment
 		parent = bike_equipment_1
+		active = no
+		is_buildable = no
 		priority = 30
 		visual_level = 2
-		is_convertable = yes
+		is_convertable = no
 
 		defense = 3
 		breakthrough = 3
@@ -63,7 +67,8 @@ equipments = {
 
 	light_motorized_equipment_2 = {
 		archetype = owb_motorized_equipment
-		parent = light_motorized_equipment_1
+		picture = light_motorized_equipment_vehicle_tech_2
+		parent = bike_equipment_1
 		priority = 30
 		visual_level = 4
 		is_convertable = yes
@@ -138,6 +143,7 @@ equipments = {
 
 	heavy_motorized_equipment_1 = {
 		archetype = owb_motorized_equipment
+		picture = heavy_motorized_equipment_vehicle_tech_1
 		parent = bike_equipment_1
 		priority = 30
 		visual_level = 3
@@ -186,9 +192,13 @@ equipments = {
 		}
 	}
 
+	# Retain the former carrier ID for existing stockpiles. Both research
+	# routes now issue mechanized_equipment_1 instead of a freight vehicle.
 	heavy_motorized_equipment_3 = {
-		archetype = owb_motorized_equipment
-		parent = heavy_motorized_equipment_2
+		archetype = mechanized_equipment
+		active = no
+		is_buildable = no
+		picture = mechanised_infantry
 		priority = 30
 		visual_level = 7
 		is_convertable = yes
@@ -212,8 +222,10 @@ equipments = {
 	}
 
 	heavy_motorized_equipment_4 = {
-		archetype = owb_motorized_equipment
-		parent = heavy_motorized_equipment_3
+		year = 1000
+		archetype = mechanized_equipment
+		parent = mechanized_equipment_1
+		picture = heavy_motorized_equipment_vehicle_tech_4
 		priority = 30
 		visual_level = 9
 		is_convertable = yes
@@ -238,7 +250,7 @@ equipments = {
 
 	bubblefish_heavy_motorized_equipment = {
 		archetype = owb_motorized_equipment
-		parent = heavy_motorized_equipment_4
+		parent = heavy_motorized_equipment_2
 		priority = 30
 		visual_level = 10
 		is_convertable = yes

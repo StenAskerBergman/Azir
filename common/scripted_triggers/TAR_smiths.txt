@@ -1,0 +1,75 @@
+﻿# The rebel can have a generated original tag. Both sides inherit completed focuses.
+TAR_in_eclipse = {
+    OR = {
+        has_country_flag = TAR_eclipse_solari_side
+        has_country_flag = TAR_eclipse_lunari_side
+    }
+}
+
+TAR_before_eclipse = {
+    TAR_in_eclipse = no
+    NOT = { has_country_flag = TAR_eclipse_solari_victory }
+    NOT = { has_country_flag = TAR_eclipse_lunari_victory }
+}
+
+TAR_uses_smiths = {
+    OR = {
+        original_tag = TAR
+        TAR_in_eclipse = yes
+        has_country_flag = TAR_eclipse_solari_victory
+        has_country_flag = TAR_eclipse_lunari_victory
+    }
+}
+
+TAR_smiths_share_settlement = {
+    OR = {
+        has_country_flag = TAR_balance_ratified
+        has_country_flag = TAR_accord_ratified
+        has_country_flag = TAR_rakkor_sovereignty_ratified
+        has_country_flag = TAR_moon_recognized
+    }
+}
+
+TAR_can_hire_solari_smiths = {
+    TAR_uses_smiths = yes
+    OR = {
+        has_country_flag = TAR_eclipse_solari_side
+        has_country_flag = TAR_eclipse_solari_victory
+        AND = {
+            TAR_before_eclipse = yes
+            OR = {
+                has_country_flag = TAR_rakkor_pledge_solari
+                has_completed_focus = TAR_Sunforger
+                TAR_smiths_share_settlement = yes
+            }
+        }
+    }
+}
+
+TAR_can_hire_lunari_smiths = {
+    TAR_uses_smiths = yes
+    NOT = { has_country_flag = TAR_purge_success }
+    OR = {
+        has_country_flag = TAR_eclipse_lunari_side
+        has_country_flag = TAR_eclipse_lunari_victory
+        AND = {
+            has_country_flag = TAR_eclipse_solari_victory
+            has_completed_focus = TAR_integrate_opposition
+        }
+        AND = {
+            TAR_before_eclipse = yes
+            OR = {
+                has_completed_focus = TAR_into_the_shadows
+                TAR_smiths_share_settlement = yes
+            }
+        }
+    }
+}
+
+TAR_can_hire_rakkor_smiths = {
+    TAR_uses_smiths = yes
+    OR = {
+        TAR_in_eclipse = no
+        has_country_flag = TAR_clan_smiths_at_war
+    }
+}

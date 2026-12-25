@@ -1,11 +1,12 @@
 ﻿capital = 215
 
-oob = "DEM"
 
 set_research_slots = 3
 set_stability = 0.85
 set_war_support = 0.65
 set_technology = {
+	rt_creature_domestication = 1
+	rt_creature_riding_beasts = 1
 	# Cumulative research access only. Economic Revitalization advances Industry.
 	tools_tech_level_tribal = 1
 	tools_tech_level_settler = 1
@@ -17,15 +18,22 @@ set_technology = {
 	tech_support = 1		
 	tech_recon = 1
 	tech_engineers = 1
-	gw_artillery = 1
+	support_weaponry = 1
+	fireteam_weaponry_tech = 1
 	interwar_antiair = 1
-	early_fighter = 1
-	cv_early_fighter = 1
 	early_submarine = 1
 	early_destroyer = 1
 	early_heavy_cruiser = 1
 	transport = 1
 	basic_train = 1
+}
+oob = "DEM"
+# Cover the OOB shortfall, rounding each battalion up. Full issue is 2205 mounts.
+DEM = {
+    add_equipment_to_stockpile = {
+        type = rt_riding_beast_equipment_1
+        amount = 252
+    }
 }
 DEM = {
 	add_equipment_to_stockpile = {
@@ -39,9 +47,12 @@ DEM = {
 }
 
 DEM = {
-	MRE = {
-		set_occupation_law = local_police_force_garrison  
-	} 
+	if = {
+		limit = { any_controlled_state = { has_resistance = yes occupied_country_tag = MRE } }
+		MRE = {
+			set_occupation_law = local_police_force_garrison
+		}
+	}
 }
 
 add_ideas = {

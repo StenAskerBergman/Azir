@@ -1,0 +1,16 @@
+NIO_first_commission_clear = {
+ clr_country_flag = NIO_first_commission_active
+ clr_country_flag = NIO_first_commission_households_active
+ clr_country_flag = NIO_first_commission_interrupted
+ clr_country_flag = NIO_first_commission_discounted
+ clr_country_flag = NIO_first_commission_garrison_reserved
+ event_target:NIO_first_commission_capital = { clr_state_flag = NIO_first_commission_site }
+ clear_global_event_target = NIO_first_commission_capital
+}
+NIO_first_commission_cancel = {
+ if = { limit = { has_country_flag = NIO_first_commission_active }
+  if = { limit = { has_country_flag = NIO_first_commission_discounted } add_political_power = 15 }
+  else = { add_political_power = 25 }
+  NIO_first_commission_clear = yes
+ }
+}

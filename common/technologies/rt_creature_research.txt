@@ -97,8 +97,7 @@ technologies = {
 		research_cost = 1.5
 		start_year = 990
 		dependencies = { rt_creature_domestication = 1 }
-		path = { leads_to_tech = rt_creature_mounted_infantry research_cost_coeff = 1 }
-		path = { leads_to_tech = rt_creature_outrider_screens research_cost_coeff = 1 }
+		path = { leads_to_tech = rt_creature_riding_strains_2 research_cost_coeff = 1 }
 		enable_equipments = { rt_riding_beast_equipment_1 }
 		show_equipment_icon = yes
 		enable_subunits = { rt_creature_scout_company }
@@ -110,9 +109,11 @@ technologies = {
 	rt_creature_mounted_infantry = {
 		research_cost = 1.75
 		start_year = 991
-		path = { leads_to_tech = rt_creature_riding_strains_2 research_cost_coeff = 1 }
+		dependencies = { rt_creature_riding_beasts = 1 }
+		path = { leads_to_tech = rt_creature_outrider_screens research_cost_coeff = 1 }
+		path = { leads_to_tech = rt_creature_mounted_drill research_cost_coeff = 1 }
 		enable_subunits = { rt_mounted_infantry }
-		folder = { name = rt_beasts_research_folder position = { x = 0 y = 2 } }
+		folder = { name = rt_riders_folder position = { x = 4 y = 8 } }
 		categories = { creatures_tech_category beasts_tech_category }
 		ai_will_do = { factor = 2 }
 	}
@@ -121,9 +122,20 @@ technologies = {
 		research_cost = 1.5
 		start_year = 992
 		path = { leads_to_tech = rt_creature_mounted_raiding research_cost_coeff = 1 }
+		path = { leads_to_tech = rt_creature_light_cavalry research_cost_coeff = 1 }
 		recon_factor = 0.05
 		rt_creature_scout_company = { defense = 0.10 max_organisation = 5 }
-		folder = { name = rt_beasts_research_folder position = { x = 2 y = 2 } }
+		folder = { name = rt_riders_folder position = { x = 0 y = 14 } }
+		categories = { creatures_tech_category beasts_tech_category }
+		ai_will_do = { factor = 2 }
+	}
+
+	rt_creature_light_cavalry = {
+		research_cost = 1.75
+		start_year = 993
+		dependencies = { rt_mounted_scouts = 1 }
+		enable_subunits = { rt_light_cavalry }
+		folder = { name = rt_riders_folder position = { x = 0 y = 20 } }
 		categories = { creatures_tech_category beasts_tech_category }
 		ai_will_do = { factor = 2 }
 	}
@@ -132,7 +144,6 @@ technologies = {
 		research_cost = 1.75
 		start_year = 994
 		path = { leads_to_tech = rt_creature_riding_strains_3 research_cost_coeff = 1 }
-		path = { leads_to_tech = rt_creature_mounted_drill research_cost_coeff = 1 }
 		enable_equipments = { rt_riding_beast_equipment_2 }
 		show_equipment_icon = yes
 		folder = { name = rt_beasts_research_folder position = { x = 0 y = 4 } }
@@ -144,7 +155,7 @@ technologies = {
 		research_cost = 1.75
 		start_year = 996
 		rt_mounted_infantry = { breakthrough = 0.10 plains = { attack = 0.05 } desert = { attack = 0.05 } }
-		folder = { name = rt_beasts_research_folder position = { x = 2 y = 4 } }
+		folder = { name = rt_riders_folder position = { x = 4 y = 17 } }
 		categories = { creatures_tech_category beasts_tech_category }
 		ai_will_do = { factor = 2 }
 	}
@@ -163,7 +174,7 @@ technologies = {
 		research_cost = 1.75
 		start_year = 995
 		rt_mounted_infantry = { max_organisation = 5 defense = 0.05 }
-		folder = { name = rt_beasts_research_folder position = { x = 2 y = 6 } }
+		folder = { name = rt_riders_folder position = { x = 4 y = 11 } }
 		categories = { creatures_tech_category beasts_tech_category }
 		ai_will_do = { factor = 2 }
 	}
@@ -364,7 +375,6 @@ technologies = {
 		research_cost = 2.5
 		start_year = 997
 		allow_branch = { OR = { original_tag = IXT has_country_flag = rt_creature_brackern_access has_tech = rt_creature_brackern_bond } }
-		path = { leads_to_tech = rt_creature_brackern_resonance research_cost_coeff = 1 }
 		enable_equipments = { rt_brackern_equipment_2 }
 		show_equipment_icon = yes
 		folder = { name = rt_beasts_research_folder position = { x = 0 y = 2 } }
@@ -376,8 +386,9 @@ technologies = {
 		research_cost = 2.5
 		start_year = 999
 		allow_branch = { OR = { original_tag = IXT has_country_flag = rt_creature_brackern_access has_tech = rt_creature_brackern_bond } }
+		dependencies = { rt_creature_brackern_elders = 1 rt_creature_mounted_infantry = 1 }
 		rt_brackern_crystal_riders = { max_organisation = 5 mountain = { attack = 0.10 } hills = { attack = 0.10 } }
-		folder = { name = rt_beasts_research_folder position = { x = 0 y = 4 } }
+		folder = { name = rt_riders_folder position = { x = 9 y = 36 } }
 		categories = { creatures_tech_category beasts_tech_category }
 		ai_will_do = { factor = 2 }
 	}
@@ -387,7 +398,6 @@ technologies = {
 		start_year = 992
 		allow_branch = { OR = { original_tag = ION has_country_flag = rt_creature_spirit_beast_access has_tech = rt_creature_spirit_beast_pacts } }
 		dependencies = { rt_creature_riding_beasts = 1 }
-		path = { leads_to_tech = rt_creature_spirit_guided_hunts research_cost_coeff = 1 }
 		category_cavalry = { max_organisation = 5 }
 		rt_mounted_infantry = { forest = { attack = 0.10 } jungle = { attack = 0.10 } }
 		folder = { name = rt_beasts_research_folder position = { x = 0 y = 0 } }
@@ -399,9 +409,10 @@ technologies = {
 		research_cost = 2.0
 		start_year = 995
 		allow_branch = { OR = { original_tag = ION has_country_flag = rt_creature_spirit_beast_access has_tech = rt_creature_spirit_beast_pacts } }
+		dependencies = { rt_creature_spirit_beast_pacts = 1 rt_creature_mounted_infantry = 1 }
 		recon_factor = 0.10
 		category_rt_creatures = { defense = 0.05 }
-		folder = { name = rt_beasts_research_folder position = { x = 0 y = 2 } }
+		folder = { name = rt_riders_folder position = { x = 6 y = 36 } }
 		categories = { creatures_tech_category beasts_tech_category }
 		ai_will_do = { factor = 2 }
 	}

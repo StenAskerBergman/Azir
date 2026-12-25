@@ -1,0 +1,36 @@
+NOX_trifarix_category = {
+ NOX_protectorate_offer = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = NOX_emergency_chair_active has_completed_focus = NOX_baseline_soldiers_leave NOT = { has_country_flag = NOX_protectorate_offered } }
+  available = { NOX_protectorate_offer_valid = yes }
+  complete_effect = { if = { limit = { NOX_protectorate_offer_valid = yes } set_country_flag = NOX_protectorate_offered } }
+  ai_will_do = { factor = 0 }
+ }
+ NOX_protectorate_accept = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = NOX_protectorate_offered }
+  available = { NOX_protectorate_offer_valid = yes }
+  complete_effect = { if = { limit = { has_country_flag = NOX_protectorate_offered NOX_protectorate_offer_valid = yes } NOX_protectorate_install = yes } }
+  ai_will_do = { factor = 0 }
+ }
+ NOX_protectorate_decline = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = NOX_protectorate_offered }
+  complete_effect = { clr_country_flag = NOX_protectorate_offered }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_protectorate_return_authority = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { NOX_protectorate_governs = yes }
+  available = { is_subject = no has_capitulated = no capital_scope = { is_controlled_by = ROOT } }
+  complete_effect = { if = { limit = { NOX_protectorate_governs = yes is_subject = no has_capitulated = no capital_scope = { is_controlled_by = ROOT } } NOX_protectorate_restore = yes } }
+  ai_will_do = { factor = 0 }
+ }
+ NOX_protectorate_conclude = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { NOX_protectorate_governs = yes NOT = { has_country_flag = NOX_emergency_ending_receipt } }
+  available = { NOX_protectorate_ending_valid = yes }
+  complete_effect = { if = { limit = { NOX_protectorate_ending_valid = yes } set_country_flag = NOX_emergency_ending_receipt remove_ideas = NOX_protectorate_administration swap_ideas = { remove_idea = noxianStrength add_idea = NOX_protectorate_enduring_limits } } }
+  ai_will_do = { factor = 1 }
+ }
+}

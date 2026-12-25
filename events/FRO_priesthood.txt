@@ -1,0 +1,148 @@
+add_namespace = fro_priesthood
+
+country_event = {
+	id = fro_priesthood.1
+	title = fro_priesthood.1.t
+	desc = fro_priesthood.1.d
+	picture = GFX_rt_lor_frostguard_seal
+	is_triggered_only = yes
+	option = {
+		name = fro_priesthood.1.a
+		ai_chance = { base = 10 }
+		set_country_flag = FRO_policy_silence
+		custom_effect_tooltip = FRO_choose_silence_tt
+	}
+	option = {
+		name = fro_priesthood.1.b
+		ai_chance = { base = 3 modifier = { factor = 0 is_historical_focus_on = yes } }
+		set_country_flag = FRO_policy_truth
+		custom_effect_tooltip = FRO_choose_truth_tt
+		if = {
+			limit = { has_country_flag = FRO_pledge_secrecy NOT = { has_country_flag = FRO_promise_kept } }
+			remove_ideas = FRO_pledge_secrecy
+			clr_country_flag = FRO_pledge_secrecy
+			add_political_power = -25
+		}
+	}
+}
+
+country_event = {
+	id = fro_priesthood.2
+	title = fro_priesthood.2.t
+	desc = fro_priesthood.2.d
+	picture = GFX_rt_lor_frostguard_seal
+	is_triggered_only = yes
+	option = {
+		name = fro_priesthood.2.a
+		ai_chance = { base = 6 }
+		add_political_power = -10
+		army_experience = 10
+		if = {
+			limit = { country_exists = FRO NOT = { has_war_with = FRO } }
+			FRO = { army_experience = 5 }
+		}
+	}
+	option = {
+		name = fro_priesthood.2.b
+		ai_chance = { base = 4 }
+		add_political_power = 5
+	}
+}
+
+country_event = {
+	id = fro_priesthood.3
+	title = fro_priesthood.3.t
+	desc = fro_priesthood.3.d
+	picture = GFX_fre_witness
+	is_triggered_only = yes
+	option = {
+		name = fro_priesthood.3.a
+		ai_chance = { base = 6 }
+		army_experience = 15
+		add_stability = -0.01
+	}
+	option = {
+		name = fro_priesthood.3.b
+		ai_chance = { base = 4 }
+		trigger = { has_country_flag = FRO_policy_silence }
+		add_stability = 0.02
+		add_political_power = -10
+	}
+	option = {
+		name = fro_priesthood.3.c
+		ai_chance = { base = 7 }
+		trigger = { has_country_flag = FRO_policy_truth }
+		add_stability = 0.02
+		add_war_support = 0.01
+	}
+}
+
+country_event = {
+	id = fro_priesthood.4
+	title = fro_priesthood.4.t
+	desc = fro_priesthood.4.d
+	picture = GFX_rt_lor_frostguard_seal
+	is_triggered_only = yes
+	option = {
+		name = fro_priesthood.4.a
+		ai_chance = { base = 6 }
+		add_political_power = 55
+		add_stability = -0.02
+		if = {
+			limit = { country_exists = URS }
+			URS = { country_event = fro_priesthood.5 }
+		}
+	}
+	option = {
+		name = fro_priesthood.4.b
+		ai_chance = { base = 4 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = fro_priesthood.5
+	title = fro_priesthood.5.t
+	desc = fro_priesthood.5.d
+	picture = GFX_rt_lor_frostguard_seal
+	is_triggered_only = yes
+	option = {
+		name = fro_priesthood.5.a
+		ai_chance = { base = 6 }
+		add_war_support = 0.03
+		add_stability = -0.01
+	}
+	option = {
+		name = fro_priesthood.5.b
+		ai_chance = { base = 4 }
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = fro_priesthood.6
+	title = fro_priesthood.6.t
+	desc = fro_priesthood.6.d
+	picture = GFX_rt_lor_frostguard_seal
+	is_triggered_only = yes
+	option = {
+		name = fro_priesthood.6.a
+		ai_chance = { base = 5 }
+		add_stability = -0.01
+		add_war_support = 0.01
+		if = {
+			limit = { country_exists = FRO }
+			FRO = { add_political_power = 20 }
+		}
+	}
+	option = {
+		name = fro_priesthood.6.b
+		ai_chance = { base = 5 }
+		add_political_power = -15
+		if = {
+			limit = { country_exists = FRO }
+			FRO = { add_political_power = -10 }
+		}
+	}
+}
+

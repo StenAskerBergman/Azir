@@ -1,0 +1,73 @@
+add_namespace = fre_winter_peace
+
+country_event = {
+    id = fre_winter_peace.1
+    title = fre_winter_peace.1.t
+    desc = fre_winter_peace.1.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    timeout_days = 22
+    option = {
+        name = fre_winter_peace.1.b
+        ai_chance = { base = 1 }
+        if = {
+            limit = { has_global_flag = FRE_winter_peace_exit_request }
+            clr_global_flag = FRE_winter_peace_exit_request
+            FROM = { country_event = fre_winter_peace.5 }
+        }
+    }
+    option = {
+        name = fre_winter_peace.1.a
+        ai_chance = { base = 1 }
+        trigger = { FRE_winter_peace_active = yes has_global_flag = FRE_winter_peace_exit_request }
+        if = {
+            limit = { FRE_winter_peace_active = yes has_global_flag = FRE_winter_peace_exit_request }
+            FRE_winter_peace_release = yes
+        }
+    }
+}
+
+country_event = {
+    id = fre_winter_peace.2
+    title = fre_winter_peace.2.t
+    desc = fre_winter_peace.2.d
+    picture = GFX_report_event_generic_sign_treaty3
+    is_triggered_only = yes
+    option = { name = fre_winter_peace.2.a }
+}
+
+country_event = {
+    id = fre_winter_peace.3
+    title = fre_winter_peace.3.t
+    desc = fre_winter_peace.3.d
+    picture = GFX_report_event_finnish_soldiers_snow
+    is_triggered_only = yes
+    option = {
+        name = fre_winter_peace.3.a
+        add_war_support = 0.03
+        ai_chance = { base = 1 }
+    }
+    option = {
+        name = fre_winter_peace.3.b
+        add_stability = 0.02
+        ai_chance = { base = 1 }
+    }
+}
+
+country_event = {
+    id = fre_winter_peace.4
+    title = fre_winter_peace.4.t
+    desc = fre_winter_peace.4.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = fre_winter_peace.4.a }
+}
+
+country_event = {
+    id = fre_winter_peace.5
+    title = fre_winter_peace.5.t
+    desc = fre_winter_peace.5.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = fre_winter_peace.5.a }
+}

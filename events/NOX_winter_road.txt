@@ -1,0 +1,39 @@
+add_namespace = nox_winter_road
+# Resolve the funded survey before approaching the current owner of Winterspike.
+country_event = {
+ id = nox_winter_road.1
+ hidden = yes
+ is_triggered_only = yes
+ immediate = {
+  if = { limit = { NOT = { has_country_flag = NOX_winter_road_paid } }
+   if = { limit = { has_capitulated = no 262 = { is_owned_and_controlled_by = ROOT } } NOX_winter_road_full = yes }
+   else_if = { limit = { has_capitulated = no 262 = { owner = { exists = yes has_capitulated = no NOT = { tag = NOX } NOT = { has_war_with = NOX } 262 = { is_owned_and_controlled_by = PREV } } } }
+    set_country_flag = NOX_winter_road_pending
+    262 = { owner = { set_country_flag = NOX_winter_road_recipient country_event = { id = nox_winter_road.2 } } }
+   }
+   else = { NOX_winter_road_home = yes }
+  }
+ }
+}
+country_event = {
+ id = nox_winter_road.2
+ title = nox_winter_road.2.t
+ desc = nox_winter_road.2.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nox_winter_road.2.accept
+  trigger = { has_country_flag = NOX_winter_road_recipient has_capitulated = no 262 = { is_owned_and_controlled_by = ROOT } NOT = { has_war_with = NOX } NOX = { exists = yes has_capitulated = no has_country_flag = { flag = NOX_winter_road_pending days < 21 } NOT = { has_country_flag = NOX_winter_road_paid } } }
+  clr_country_flag = NOX_winter_road_recipient
+  NOX = { NOX_winter_road_full = yes }
+  ai_chance = { factor = 50 }
+ }
+ option = {
+  name = nox_winter_road.2.refuse
+  clr_country_flag = NOX_winter_road_recipient
+  if = { limit = { NOX = { exists = yes has_country_flag = NOX_winter_road_pending NOT = { has_country_flag = NOX_winter_road_paid } } } NOX = { NOX_winter_road_home = yes } }
+  ai_chance = { factor = 50 }
+ }
+}
+country_event = { id = nox_winter_road.3 title = nox_winter_road.3.t desc = nox_winter_road.3.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_winter_road.ok } }
+country_event = { id = nox_winter_road.4 title = nox_winter_road.4.t desc = nox_winter_road.4.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_winter_road.ok } }

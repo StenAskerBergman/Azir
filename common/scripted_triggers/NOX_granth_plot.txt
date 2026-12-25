@@ -1,0 +1,26 @@
+# Current implementation recognizes the functioning Swain-led council only.
+# A future caretaker implementation needs its own lawful authority test.
+NOX_granth_council_authority = {
+ original_tag = NOX
+ has_capitulated = no
+ has_country_leader = { character = swainn ruling_only = yes }
+ NOX_trifarix_mechanic_active = yes
+ NOX_trifarix_council_governs = yes
+ NOT = { has_idea = NOX_baseline_emergency_council }
+ NOT = { has_idea = NOX_baseline_sealed_cabinet }
+ NOT = { has_completed_focus = NOX_baseline_provincial_charter }
+}
+NOX_granth_notice_choice_valid = {
+ NOX_granth_council_authority = yes
+ has_country_flag = NOX_granth_migration_reviewed
+ has_country_flag = { flag = NOX_granth_notice_open days < 21 }
+ NOT = { has_country_flag = NOX_granth_plot_closed }
+ 171 = { is_owned_and_controlled_by = ROOT }
+}
+NOX_granth_confrontation_choice_valid = {
+ NOX_granth_council_authority = yes
+ has_country_flag = NOX_granth_migration_reviewed
+ has_country_flag = { flag = NOX_granth_confrontation_open days < 21 }
+ NOT = { has_country_flag = NOX_granth_plot_closed }
+ 171 = { is_owned_and_controlled_by = ROOT }
+}

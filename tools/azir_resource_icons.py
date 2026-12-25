@@ -69,12 +69,26 @@ def advanced_components():
 
 def petricite():
     img = canvas()
-    shaded_polygon(img, [(20, 46), (50, 18), (88, 28), (98, 66), (70, 96), (26, 84)], (248, 244, 232), (176, 168, 150))
-    shaded_polygon(img, [(50, 18), (88, 28), (98, 66), (60, 54)], (255, 252, 244), (214, 206, 188), width=3)
-    d = ImageDraw.Draw(img)
-    for line in ([(60, 54), (52, 72), (40, 80)], [(60, 54), (78, 74), (74, 88)], [(60, 54), (34, 54)]):
-        d.line(line, fill=(90, 170, 240, 255), width=5, joint="curve")
-        d.line(line, fill=(210, 240, 255, 255), width=2)
+    bark = (67, 59, 52, 255)
+    for x, y in ((5, 58), (19, 38)):
+        def face(points, light, dark):
+            shaded_polygon(img, [(x + dx, y + dy) for dx, dy in points],
+                           light, dark, outline=bark, width=3)
+
+        # Long projecting fibres break up the far end of each split.
+        face([(0, 10), (51, -23), (46, -15), (65, -26), (58, -16),
+              (72, -21), (23, 18)], (255, 253, 238), (225, 219, 199))
+        face([(23, 18), (72, -21), (65, -11), (73, -13), (66, -1),
+              (23, 36)], (231, 228, 213), (165, 161, 145))
+        face([(0, 10), (23, 18), (23, 36), (4, 29)], (251, 235, 203), (207, 189, 161))
+        pen = ImageDraw.Draw(img)
+        for points, color, width in (
+            ([(8, 10), (22, 3), (30, 0), (49, -14)], (136, 122, 102), 4),
+            ([(28, 19), (40, 8), (49, 4), (63, -8)], (104, 98, 86), 4),
+            ([(29, 24), (44, 13), (53, 8)], (251, 247, 225), 4),
+            ([(5, 15), (13, 19), (10, 23), (16, 29)], bark, 3),
+        ):
+            pen.line([(x + dx, y + dy) for dx, dy in points], fill=color, width=width)
     return img
 
 

@@ -9,6 +9,27 @@ from import_owb_tech_levels import GAME, SOURCE
 from owb_doctrine_dependencies import installed, wrapped
 
 
+def install_jet_particles(outputs):
+    source = SOURCE / "gfx/particles/owb"
+    definitions = (source / "owb_particles.gfx").read_text("utf-8-sig")
+    exhaust = re.findall(
+        r'(?ms)^\tpdxparticle = \{\n\t\tname = "(?:jet_(?:adv_)?exhaust_particle|minigun_jet_particle|box_rocket_particle)".*?^\t\}',
+        definitions,
+    )
+    if len(exhaust) != 4:
+        raise ValueError("Expected both OWB jet exhaust particles and aircraft minigun/rocket particles")
+    outputs["gfx/particles/owb_air_effects.gfx"] = (
+        "objectTypes = {\n" + "\n".join(exhaust) + "\n}\n"
+    ).encode()
+    outputs["gfx/particles/owb_air_effects.asset"] = (
+        (source / "fighter_jet.asset").read_bytes() + b"\n"
+        + (source / "jet_miningun.asset").read_bytes() + b"\n"
+        + (source / "box_rocket_particle.asset").read_bytes().replace(
+            b"gfx/particles/owb/box_rocket.dds", b"gfx/particles/owb_baseline/box_rocket.dds")
+    )
+    outputs["gfx/particles/owb_baseline/box_rocket.dds"] = (source / "box_rocket.dds").read_bytes()
+
+
 def build_aircraft(catalog, outputs):
     files = sorted((SOURCE / EQUIPMENT_DIR).glob("air*.txt"))
     files.append(SOURCE / EQUIPMENT_DIR / "emplacement_gun_ammo_eq.txt")
@@ -43,6 +64,7 @@ def build_aircraft(catalog, outputs):
     actor_names = {name: "owb_" + name for name in re.findall(r'(?m)^\s*entity\s*=\s*\{\s*name\s*=\s*"(\w+)"', actor_text)}
     models[actor_file] = re.sub(r'"(\w+_entity)"', lambda m: '"' + actor_names.get(m[1], m[1]) + '"', actor_text).encode()
     outputs.update(models)
+    install_jet_particles(outputs)
 
     def bind_models(text):
         return re.sub(r'(\bsprite\s*=\s*)(\w+)', lambda m: m[1] + ("owb_" if m[2] in owned else "") + m[2], text)

@@ -1,0 +1,31 @@
+FRO_true_ice_vigil_category = {
+	FRO_extend_winter = {
+		icon = generic_prepare_civil_war
+		cost = 50
+		days_re_enable = 90
+		target_root_trigger = { has_country_flag = FRO_route_ascendant }
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				is_subject = no
+				check_variable = { num_owned_states > 0 }
+				OR = {
+					controls_state = 250
+					controls_state = 253
+					controls_state = 238
+					ROOT = { has_completed_focus = FRO_the_frostguard_ascendant }
+					any_subject_country = { OR = { controls_state = 250 controls_state = 253 controls_state = 238 } }
+				}
+			}
+		}
+		visible = {
+			has_country_flag = FRO_route_ascendant
+			NOT = { has_war_with = FROM }
+			NOT = { has_wargoal_against = FROM }
+			NOT = { is_in_faction_with = FROM }
+		}
+		available = { is_subject = no }
+		complete_effect = { create_wargoal = { type = annex_everything target = FROM } }
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } modifier = { factor = 0 NOT = { is_neighbor_of = FROM } } }
+	}
+}

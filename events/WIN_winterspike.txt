@@ -1,0 +1,81 @@
+add_namespace = win_winterspike
+
+# A single crossing, never diplomatic access. Refusal is the timeout default.
+country_event = {
+    id = win_winterspike.1
+    title = win_winterspike.1.t
+    desc = win_winterspike.1.d
+    picture = GFX_rt_lor_winter_claw_raid
+    is_triggered_only = yes
+    timeout_days = 15
+    option = {
+        name = win_winterspike.1.b
+        ai_chance = { base = 0 }
+        if = {
+            limit = { WIN = { has_country_flag = WIN_winterspike_pending } }
+            WIN = {
+                clr_country_flag = WIN_winterspike_pending
+                country_event = win_winterspike.5
+            }
+        }
+    }
+    option = {
+        name = win_winterspike.1.a
+        ai_chance = { base = 1 }
+        trigger = {
+            WIN = { has_country_flag = WIN_winterspike_pending }
+            WIN_winterspike_can_ask = yes
+        }
+        if = {
+            limit = { WIN = { has_country_flag = WIN_winterspike_pending } }
+            WIN = {
+                clr_country_flag = WIN_winterspike_pending
+                if = {
+                    limit = { WIN_winterspike_can_ask = yes }
+                    WIN_winterspike_ambush = yes
+                }
+                else = { country_event = win_winterspike.5 }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = win_winterspike.2
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = { has_country_flag = WIN_winterspike_pending }
+            clr_country_flag = WIN_winterspike_pending
+            country_event = win_winterspike.5
+        }
+    }
+}
+
+country_event = {
+    id = win_winterspike.3
+    title = win_winterspike.3.t
+    desc = win_winterspike.3.d
+    picture = GFX_rt_lor_winter_claw_raid
+    is_triggered_only = yes
+    option = { name = win_winterspike.3.a }
+}
+
+country_event = {
+    id = win_winterspike.4
+    title = win_winterspike.4.t
+    desc = win_winterspike.4.d
+    picture = GFX_rt_lor_winter_claw_raid
+    is_triggered_only = yes
+    option = { name = win_winterspike.4.a }
+}
+
+country_event = {
+    id = win_winterspike.5
+    title = win_winterspike.5.t
+    desc = win_winterspike.5.d
+    picture = GFX_rt_lor_winter_claw_raid
+    is_triggered_only = yes
+    option = { name = win_winterspike.5.a }
+}

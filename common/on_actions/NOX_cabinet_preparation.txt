@@ -1,0 +1,8 @@
+on_actions = { on_daily_NOX = { effect = {
+ if = { limit = { has_country_flag = NOX_cabinet_payroll_reserved OR = { NOT = { NOX_cabinet_preparation_context = yes } NOT = { NOX_cabinet_collector_post_valid = yes } } } NOX_cabinet_close_preparation = yes }
+ if = { limit = { has_country_flag = NOX_cabinet_preparation_approved OR = { NOT = { has_country_flag = NOX_cabinet_signature_window } NOT = { NOX_cabinet_might_signature_valid = yes } NOT = { NOX_cabinet_guile_signature_valid = yes } } } NOX_cabinet_close_preparation = yes }
+} }
+ on_state_control_changed = { effect = {
+  if = { limit = { NOX = { exists = yes has_country_flag = NOX_cabinet_payroll_reserved } OR = { AND = { FROM.FROM = { state = 171 } NOX = { has_country_flag = NOX_cabinet_collector_171 } } AND = { FROM.FROM = { state = 190 } NOX = { has_country_flag = NOX_cabinet_collector_190 } } } } NOX = { set_country_flag = NOX_cabinet_collector_interrupted } }
+ } }
+}

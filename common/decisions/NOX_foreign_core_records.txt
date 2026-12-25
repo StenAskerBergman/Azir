@@ -1,0 +1,32 @@
+# An administrative record, not a claim, authorization or war goal.
+NOX_trifarix_category = {
+ NOX_record_foreign_core_grievance = {
+  icon = generic_political_discourse
+  cost = 0
+  state_target = yes
+  target_array = ROOT.core_states
+  on_map_mode = map_and_decisions_view
+  allowed = { original_tag = NOX }
+  visible = { OR = { has_country_flag = NOX_baseline_talks_dem_failed has_country_flag = NOX_baseline_talks_win_failed has_country_flag = NOX_baseline_talks_shu_failed } }
+  available = { has_capitulated = no capital_scope = { is_controlled_by = ROOT } }
+  target_trigger = {
+   FROM = { is_core_of = ROOT }
+   OR = {
+    AND = { has_country_flag = NOX_baseline_talks_dem_failed DEM = { exists = yes } FROM = { is_owned_and_controlled_by = DEM NOT = { has_state_flag = NOX_foreign_core_record_dem } } }
+    AND = { has_country_flag = NOX_baseline_talks_win_failed WIN = { exists = yes } FROM = { is_owned_and_controlled_by = WIN NOT = { has_state_flag = NOX_foreign_core_record_win } } }
+    AND = { has_country_flag = NOX_baseline_talks_shu_failed SHU = { exists = yes } FROM = { is_owned_and_controlled_by = SHU NOT = { has_state_flag = NOX_foreign_core_record_shu } } }
+   }
+  }
+  fire_only_once = no
+  complete_effect = {
+   if = { limit = { has_capitulated = no capital_scope = { is_controlled_by = ROOT } FROM = { is_core_of = ROOT } }
+    FROM = {
+    if = { limit = { is_owned_and_controlled_by = DEM ROOT = { has_country_flag = NOX_baseline_talks_dem_failed } } set_state_flag = NOX_foreign_core_record_dem }
+    else_if = { limit = { is_owned_and_controlled_by = WIN ROOT = { has_country_flag = NOX_baseline_talks_win_failed } } set_state_flag = NOX_foreign_core_record_win }
+    else_if = { limit = { is_owned_and_controlled_by = SHU ROOT = { has_country_flag = NOX_baseline_talks_shu_failed } } set_state_flag = NOX_foreign_core_record_shu }
+    }
+   }
+  }
+  ai_will_do = { factor = 0 }
+ }
+}

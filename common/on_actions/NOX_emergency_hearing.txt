@@ -1,0 +1,22 @@
+on_actions = {
+ on_daily_NOX = {
+  effect = {
+   # A restored mandate belongs to this civilian government, not an outside successor.
+   if = { limit = { has_country_flag = NOX_unity_emergency_restoration_recorded NOT = { NOX_unity_reaffirmation_available = yes } } clr_country_flag = NOX_unity_emergency_restoration_recorded }
+   # Observe pre-existing spirit-only commissions without resetting their timer or appointing anyone.
+   if = { limit = { has_idea = NOX_baseline_emergency_council NOT = { has_country_flag = NOX_emergency_chair_active } has_country_leader = { character = swainn ruling_only = yes } } set_country_flag = NOX_emergency_legacy_observed }
+   if = { limit = { has_country_flag = NOX_emergency_legacy_observed NOT = { has_idea = NOX_baseline_emergency_council } }
+    if = { limit = { has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes } set_country_flag = NOX_emergency_civilian_restored }
+    clr_country_flag = NOX_emergency_legacy_observed
+   }
+   if = {
+    limit = { has_country_flag = NOX_emergency_chair_active OR = { NOT = { has_country_flag = NOX_emergency_chair_deadline } NOT = { has_idea = NOX_baseline_emergency_council } NOT = { NOX_emergency_darius_serving = yes } NOT = { has_country_leader = { character = darius ruling_only = yes } } NOT = { NOX_trifarix_mechanic_active = yes } NOT = { NOX_trifarix_council_governs = yes } } }
+    NOX_emergency_restore_civilian = yes
+   }
+   if = {
+    limit = { OR = { has_country_flag = NOX_emergency_hearing_ready has_country_flag = NOX_emergency_approval_reserved } OR = { NOT = { NOX_emergency_context_valid = yes } AND = { has_country_flag = NOX_emergency_approval_reserved NOT = { has_country_flag = NOX_emergency_approval_window } } } }
+    NOX_emergency_close_hearing = yes
+   }
+  }
+ }
+}

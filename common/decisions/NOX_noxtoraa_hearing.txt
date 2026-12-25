@@ -1,0 +1,50 @@
+# One negotiated local agreement, never a foreign government or territorial transfer.
+NOX_trifarix_category = {
+ NOX_noxtoraa_negotiate_local_terms = {
+  icon = generic_political_discourse
+  cost = 25
+  state_target = yes
+  target_array = owned_states
+  on_map_mode = map_and_decisions_view
+  target_trigger = { FROM = { NOX_noxtoraa_state_eligible = yes } }
+  visible = { has_country_flag = NOX_noxtoraa_hearing_open NOT = { has_country_flag = NOX_noxtoraa_focus_resolved } }
+  available = { has_capitulated = no NOT = { has_country_flag = NOX_noxtoraa_hearing_pending } FROM = { NOX_noxtoraa_state_eligible = yes } }
+  days_remove = 30
+  fire_only_once = no
+  complete_effect = {
+   set_country_flag = NOX_noxtoraa_hearing_pending
+   FROM = { set_state_flag = NOX_noxtoraa_hearing_target clr_state_flag = NOX_noxtoraa_hearing_interrupted }
+  }
+  cancel_trigger = { OR = { has_capitulated = yes NOT = { has_country_flag = NOX_noxtoraa_hearing_pending } has_country_flag = NOX_noxtoraa_focus_resolved FROM = { OR = { NOT = { NOX_noxtoraa_state_eligible = yes } has_state_flag = NOX_noxtoraa_hearing_interrupted } } } }
+  cancel_effect = {
+   if = { limit = { has_country_flag = NOX_noxtoraa_hearing_pending } add_political_power = 25 clr_country_flag = NOX_noxtoraa_hearing_pending }
+   FROM = { clr_state_flag = NOX_noxtoraa_hearing_target clr_state_flag = NOX_noxtoraa_hearing_interrupted }
+  }
+  remove_effect = {
+   if = {
+    limit = { has_country_flag = NOX_noxtoraa_hearing_pending NOT = { has_country_flag = NOX_noxtoraa_focus_resolved } has_capitulated = no FROM = { NOX_noxtoraa_state_eligible = yes NOT = { has_state_flag = NOX_noxtoraa_hearing_interrupted } has_state_flag = NOX_noxtoraa_hearing_target } }
+    random_list = {
+     70 = {
+      FROM = { set_state_flag = NOX_noxtoraa_local_agreement set_state_flag = NOX_noxtoraa_compliance_paid add_compliance = 10 }
+      set_country_flag = NOX_noxtoraa_focus_resolved
+      country_event = { id = nox_noxtoraa.1 }
+     }
+     30 = { country_event = { id = nox_noxtoraa.2 } }
+    }
+   }
+   else = { if = { limit = { has_country_flag = NOX_noxtoraa_hearing_pending } add_political_power = 25 } }
+   clr_country_flag = NOX_noxtoraa_hearing_pending
+   FROM = { clr_state_flag = NOX_noxtoraa_hearing_target clr_state_flag = NOX_noxtoraa_hearing_interrupted }
+  }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_noxtoraa_domestic_hearing = {
+  icon = generic_political_discourse
+  cost = 0
+  fire_only_once = yes
+  visible = { has_country_flag = NOX_noxtoraa_hearing_open NOT = { has_country_flag = NOX_noxtoraa_focus_resolved } }
+  available = { NOT = { has_country_flag = NOX_noxtoraa_hearing_pending } }
+  complete_effect = { add_political_power = 20 set_country_flag = NOX_noxtoraa_focus_resolved }
+  ai_will_do = { factor = 0.1 }
+ }
+}

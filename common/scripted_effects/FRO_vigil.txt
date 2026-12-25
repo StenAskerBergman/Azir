@@ -1,0 +1,109 @@
+# Called at the opening focus. A single country event owns the next watch.
+FRO_begin_vigil = {
+	if = {
+		limit = { NOT = { has_variable = FRO_seal_integrity } }
+		set_variable = { FRO_seal_integrity = 60 }
+	}
+	if = {
+		limit = { NOT = { has_variable = FRO_restlessness } }
+		set_variable = { FRO_restlessness = 25 }
+	}
+	if = {
+		limit = { NOT = { has_variable = FRO_sanctum } }
+		set_variable = { FRO_sanctum = 1 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = FRO_vigil_started } }
+		set_country_flag = FRO_vigil_started
+		country_event = { id = fro_vigil.1 days = 30 }
+	}
+	FRO_vigil_update = yes
+}
+
+FRO_vigil_update = {
+	FRO_seal_update = yes
+	clamp_variable = { var = FRO_restlessness min = 0 max = 100 }
+	clamp_variable = { var = FRO_sanctum min = 0 max = 5 }
+	if = {
+		limit = { check_variable = { FRO_restlessness > 74 } NOT = { has_country_flag = FRO_restless_crisis } }
+		set_country_flag = FRO_restless_crisis
+		add_ideas = FRO_sleepless_watch
+		country_event = fro_vigil.2
+	}
+	else_if = {
+		limit = { check_variable = { FRO_restlessness < 50 } has_country_flag = FRO_restless_crisis }
+		clr_country_flag = FRO_restless_crisis
+		remove_ideas = FRO_sleepless_watch
+		country_event = fro_vigil.3
+	}
+
+	# The first vault is already occupied in 990. Only new chambers take a domestic toll.
+	if = {
+		limit = { check_variable = { FRO_sanctum > 1 } check_variable = { FRO_sanctum < 3 } }
+		if = {
+			limit = { NOT = { has_idea = FRO_sanctum_2 } }
+			add_ideas = FRO_sanctum_2
+		}
+	}
+	else_if = {
+		limit = { has_idea = FRO_sanctum_2 }
+		remove_ideas = FRO_sanctum_2
+	}
+	if = {
+		limit = { check_variable = { FRO_sanctum > 2 } check_variable = { FRO_sanctum < 4 } }
+		if = {
+			limit = { NOT = { has_idea = FRO_sanctum_3 } }
+			add_ideas = FRO_sanctum_3
+		}
+	}
+	else_if = {
+		limit = { has_idea = FRO_sanctum_3 }
+		remove_ideas = FRO_sanctum_3
+	}
+	if = {
+		limit = { check_variable = { FRO_sanctum > 3 } check_variable = { FRO_sanctum < 5 } }
+		if = {
+			limit = { NOT = { has_idea = FRO_sanctum_4 } }
+			add_ideas = FRO_sanctum_4
+		}
+	}
+	else_if = {
+		limit = { has_idea = FRO_sanctum_4 }
+		remove_ideas = FRO_sanctum_4
+	}
+	if = {
+		limit = { check_variable = { FRO_sanctum > 4 } check_variable = { FRO_sanctum < 6 } }
+		if = {
+			limit = { NOT = { has_idea = FRO_sanctum_5 } }
+			add_ideas = FRO_sanctum_5
+		}
+	}
+	else_if = {
+		limit = { has_idea = FRO_sanctum_5 }
+		remove_ideas = FRO_sanctum_5
+	}
+
+	# Keep the forecast and the actual monthly event on the same arithmetic.
+	set_variable = { FRO_seal_drift = -1 }
+	set_variable = { FRO_dream_drift = 3 }
+	subtract_from_variable = { FRO_dream_drift = FRO_sanctum }
+	if = {
+		limit = { has_country_flag = FRO_seal_critical }
+		add_to_variable = { FRO_dream_drift = 1 }
+	}
+	if = {
+		limit = { has_country_flag = FRO_restless_crisis }
+		add_to_variable = { FRO_seal_drift = -1 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = FRO_end_vigil
+				has_country_flag = FRO_end_hope
+				has_country_flag = FRO_end_ice
+			}
+		}
+		add_to_variable = { FRO_seal_drift = 1 }
+		add_to_variable = { FRO_dream_drift = -2 }
+	}
+}

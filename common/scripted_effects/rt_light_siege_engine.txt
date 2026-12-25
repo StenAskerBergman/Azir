@@ -1,0 +1,37 @@
+# Both research pages reach this effect. A linked technology can complete
+# before its caller returns, so guard the design and template as one issue.
+rt_issue_light_siege_engine = {
+	if = {
+		limit = { NOT = { has_country_flag = rt_light_siege_engine_issued } }
+		set_country_flag = rt_light_siege_engine_issued
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			create_equipment_variant = {
+				name = "Light Siege Engine I"
+				type = light_tank_chassis_1
+				parent_version = 0
+				icon = GFX_tank_equipment_vehicle_tech_1_medium
+				modules = {
+					turret_type_slot = tank_light_one_man_tank_turret
+					main_armament_slot = tank_small_cannon
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_riveted_armor
+					engine_type_slot = rt_compact_steam_engine
+				}
+				obsolete = no
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_template_containing_unit = light_armor }
+				NOT = { has_template_containing_unit = heavy_armor }
+				NOT = { has_template_containing_unit = medium_armor }
+			}
+			if = {
+				limit = { has_tech = motorised_infantry }
+				load_oob = "unlock_tanks_mot"
+			}
+			else = { load_oob = "unlock_tanks" }
+		}
+	}
+}

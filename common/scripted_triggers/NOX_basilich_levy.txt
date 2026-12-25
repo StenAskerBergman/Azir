@@ -1,0 +1,19 @@
+NOX_basilich_predispatch = {
+ OR = { AND = { NOX_ionian_joint_live = yes NOT = { has_country_flag = NOX_ionian_commission_dispatched } } AND = { NOX_ionian_independent_live = yes NOT = { has_country_flag = NOX_ionian_independent_dispatched } } }
+}
+NOX_basilich_levy_context = {
+ original_tag = NOX
+ has_country_flag = NOX_basilich_commission_active
+ NOX_basilich_predispatch = yes
+ NOT = { has_country_flag = NOX_basilich_levy_site_interrupted }
+ has_capitulated = no
+ capital_scope = { is_controlled_by = ROOT }
+ 202 = { is_owned_and_controlled_by = ROOT }
+ NOT = { has_country_flag = NOX_basilich_levy_issued }
+}
+NOX_basilich_levy_destination_valid = {
+ OR = {
+  has_country_flag = NOX_basilich_recipient_home
+  AND = { has_country_flag = NOX_basilich_recipient_nio NIO = { exists = yes is_subject_of = NOX has_country_flag = NIO_basilich_transport_consented has_capitulated = no capital_scope = { is_controlled_by = NIO } } NOT = { has_war_with = NIO } }
+ }
+}

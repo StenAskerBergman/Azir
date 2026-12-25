@@ -34,6 +34,22 @@ def tab_position(index: int, custom: bool = True) -> str:
     return f'position = {{ x = {22 + (index + (10 if custom else 0)) * 91} y = 0 }}'
 
 
+def campaign_slot(index: int) -> int:
+    """Reserve one empty column between Naval Modules and Industry."""
+    return index + 1 if index >= 9 else index
+
+
+# The live campaign replaces Vehicles with Riders and retires Horse.
+LIVE_END = ('rt_chemical_research_folder', 'rt_hextech_research_folder',
+            'rt_beasts_research_folder', 'rt_air_combat_folder',
+            'fallout_tech_level_folder', 'fallout_focus_tree_folder')
+
+
+def live_end_slot(folder: str) -> int:
+    index = LIVE_END.index(folder)
+    return 17 + index + (index >= 4)  # Leave a gap before the two reference pages.
+
+
 def normalize_layout(data: str) -> str:
     """Normalize only folder headers/navigation; preserve all nested research widgets."""
     positions = {f'{folder}_tab': tab_position(i, False)
@@ -41,8 +57,18 @@ def normalize_layout(data: str) -> str:
     positions.update({f'{folder}_tab': tab_position(i) for i, folder in enumerate(CUSTOM_TABS)})
     campaign = 'name = "fallout_infantry_folder_tab"' in data
     if campaign:
-        # OWB owns the foreground strip. Its access button is column 13.
-        positions["fallout_tech_level_folder_tab"] = tab_position(12, False)
+        # Keep the secondary tabs aligned with the campaign strip after the naval gap.
+        positions.update({f'{folder}_tab': tab_position(campaign_slot(10 + i), False)
+                          for i, folder in enumerate(CUSTOM_TABS)})
+        if 'name = "rt_riders_folder_tab"' in data:
+            positions.update({f'{folder}_tab': tab_position(live_end_slot(folder), False)
+                              for folder in LIVE_END})
+            # Disabled legacy buttons must remain distinct from the other legacy tabs.
+            for index, folder in enumerate(('rt_robotics_research_folder', 'rt_ranged_arms_folder',
+                                            'rt_mythic_relics_folder', 'rt_earned_powers_folder')):
+                positions[folder + '_tab'] = tab_position(13 + index, False)
+        else:
+            positions["fallout_tech_level_folder_tab"] = tab_position(campaign_slot(17), False)
     buttons = re.compile(r'(?ms)^\t\t\tbuttonType = \{\n.*?^\t\t\t\}')
     def button(match):
         text = match[0]

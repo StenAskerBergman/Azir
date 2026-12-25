@@ -4957,9 +4957,7 @@ guiTypes = {
 			gridboxtype = { name = "rt_creature_domestication_tree" position = { x = 3 y = 153 } size = { width = 358 height = 1180 } slotsize = { width=60 height=60 } format = "UP" }
 			instantTextBoxType = { name = "rt_beasts_1_title" position = { x = 396 y = 20 } font = "hoi_24header" text = "RT_RT_BEASTS_1_TITLE" maxWidth = 360 maxHeight = 32 format = center }
 			instantTextBoxType = { name = "rt_beasts_1_caption" position = { x = 396 y = 58 } font = "hoi_16mbs" text = "RT_RT_BEASTS_1_CAPTION" maxWidth = 360 maxHeight = 40 format = center }
-			gridboxtype = { name = "rt_creature_riding_beasts_tree" position = { x = 387 y = 153 } size = { width = 238 height = 1180 } slotsize = { width=60 height=60 } format = "UP" }
-			instantTextBoxType = { name = "rt_mounted_scouts_label" position = { x = 627 y = 112 } font = "hoi_16mbs" text = "RT_RT_BEASTS_SUB_MOUNTED_PRACTICE" maxWidth = 118 maxHeight = 20 format = left }
-			gridboxtype = { name = "rt_mounted_scouts_tree" position = { x = 627 y = 153 } size = { width = 118 height = 1180 } slotsize = { width=60 height=60 } format = "UP" }
+			gridboxtype = { name = "rt_creature_riding_beasts_tree" position = { x = 387 y = 153 } size = { width = 358 height = 1180 } slotsize = { width=60 height=60 } format = "UP" }
 			instantTextBoxType = { name = "rt_beasts_2_title" position = { x = 780 y = 20 } font = "hoi_24header" text = "RT_RT_BEASTS_2_TITLE" maxWidth = 360 maxHeight = 32 format = center }
 			instantTextBoxType = { name = "rt_beasts_2_caption" position = { x = 780 y = 58 } font = "hoi_16mbs" text = "RT_RT_BEASTS_2_CAPTION" maxWidth = 360 maxHeight = 40 format = center }
 			gridboxtype = { name = "rt_creature_barded_mounts_tree" position = { x = 771 y = 153 } size = { width = 358 height = 1180 } slotsize = { width=60 height=60 } format = "UP" }
@@ -6796,12 +6794,6 @@ guiTypes = {
 				format = "LEFT"
 			}
 
-			gridboxtype = {
-				name = "warbike_unlock_tech_tree"
-				position = { x = 0 y = 150 }
-				slotsize = { width = 70 height = 70 }
-				format = "LEFT"
-			}
 
 			gridboxtype = {
 				name = "interwoven_support_tech_tree"
@@ -7452,6 +7444,13 @@ guiTypes = {
 			}
 
 			gridboxtype = {
+				name = "naval_detection_module_tech_2_tree"
+				position = { x = 0 y = 150 }
+				slotsize = { width = 70 height = 70 }
+				format = "LEFT"
+			}
+
+			gridboxtype = {
 				name = "brk_black_flag_ships_tech_tree"
 				position = { x = 0 y = 150 }
 				slotsize = { width = 70 height = 70 }
@@ -7992,12 +7991,6 @@ guiTypes = {
 				format = "LEFT"
 			}
 
-			gridboxtype = {
-				name = "robot_synth_tech_1_tree"
-				position = { x = 0 y = 150 }
-				slotsize = { width = 70 height = 70 }
-				format = "LEFT"
-			}
 		}
 
 		containerWindowType = {
@@ -9660,8 +9653,16 @@ guiTypes = {
 
 		}
 
+		# HOI4 resolves the disabled vehicle folder before checking availability.
 		containerWindowType = {
 			name = "fallout_vehicle_folder"
+			position = { x=0 y=60 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 left = 13 bottom = 24 right = 25 }
+		}
+
+		containerWindowType = {
+			name = "rt_riders_folder"
 			position = { x=0 y=60 }
 			size = { width = 100%% height = 100%% }
 			margin = { top = 13 left = 13 bottom = 24 right = 25 }
@@ -9674,240 +9675,54 @@ guiTypes = {
 				quadTextureSprite ="GFX_owb_tiled_window_2b_border"
 			}
 
-			containerWindowType = {
-				name = "techtree_stripes"
-				position = { x= 0 y= 0 }
-				size = {
-					width = 2695 height = 1000
-					min = { width = 100%% height = 100%% }
-				}
-				clipping = no
-
-				iconType = {
-					name ="vehicle_techtree_bg"
-					spriteType = "GFX_owb_vehicles_tech_bg"
-					position = { x=0 y=0 }
-					alwaystransparent = yes
-				}
-
-				
-				instantTextBoxType = {
-					name = "motorisation_header"
-					position = { x = 50 y = 130 }
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_HEADER_MOTORIZATION"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "motorisation_upgrade_header"
-					position = { x = 50 y = 260 }
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_HEADER_UPGRADES"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "mechanisation_header"
-					position = { x = 50 y = 415 }
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_HEADER_MECHANISATION"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "mechanisation_upgrade_header"
-					position = { x = 50 y = 550 }
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_HEADER_UPGRADES"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "tanks_header"
-					position = { x = 50 y = 685 }
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_HEADER_TANKS"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "caravan_header"
-					position = { x = 50 y = 990 }
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_HEADER_CARAVANS"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
-					Orientation = "UPPER_LEFT"
-				}
-
-				
-				instantTextBoxType = {
-					name = "tribal_column_header"
-					position = { x = 490 y = 20 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_TRIBAL_HEADER"
-					maxWidth = 200
-					maxHeight = 32
-					format = left
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "civilized_column_header"
-					position = { x = 765 y = 20 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_CIVILIZED_HEADER"
-					maxWidth = 200
-					maxHeight = 32
-					format = left
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "advanced_column_header"
-					position = { x = 1745 y = 20 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_ADVANCED_HEADER"
-					maxWidth = 210
-					maxHeight = 32
-					format = left
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "unique_column_header"
-					position = { x = 2425 y = 20 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_SPECIAL_HEADER"
-					maxWidth = 200
-					maxHeight = 32
-					format = left
-					Orientation = "UPPER_LEFT"
-				}
-
-			}
-
-			
-			
-			containerWindowType = {
-				name = "tribal_tiled_research_bg"
-				position = { x = 460 y=0 }
-				size = { width = 275 height = 1300 }
-				clipping = no
-
-				background = {
-					name = "Background"
-					quadTextureSprite ="GFX_owb_yellow_tiled_research_bg"
-				}
-			}
-
-			containerWindowType = {
-				name = "civilized_tiled_research_bg"
-				position = { x = 735 y=0 }
-				size = { width = 980 height = 1300 }
-				clipping = no
-
-				background = {
-					name = "Background"
-					quadTextureSprite ="GFX_owb_green_tiled_research_bg"
-				}
-			}
-
-			containerWindowType = {
-				name = "advanced_tiled_research_bg"
-				position = { x = 1715 y=0 }
-				size = { width = 680 height = 1300 }
-				clipping = no
-
-				background = {
-					name = "Background"
-					quadTextureSprite ="GFX_owb_blue_tiled_research_bg"
-				}
-			}
-
-			containerWindowType = {
-				name = "unique_tiled_research_bg"
-				position = { x = 2395 y=0 }
-				size = { width = 300 height = 1300 }
-				clipping = no
-
-				background = {
-					name = "Background"
-					quadTextureSprite ="GFX_owb_purple_tiled_research_bg"
-				}
-			}
-
-			
+			iconType = { name = "rt_riders_wallpaper" spriteType = "GFX_rt_riders_page_bg" position = { x = 0 y = 0 } alwaystransparent = yes }
+			containerWindowType = { name = "rt_riders_yellow" position = { x = 460 y = 0 } size = { width = 275 height = 1300 } clipping = no background = { name = "Background" quadTextureSprite = "GFX_owb_yellow_tiled_research_bg" } }
+			instantTextBoxType = { name = "rt_riders_basic" position = { x = 490 y = 65 } font = "hoi_24header" text = "RT_RIDERS_BASIC" maxWidth = 235 maxHeight = 38 format = left }
+			containerWindowType = { name = "rt_riders_green" position = { x = 735 y = 0 } size = { width = 980 height = 1300 } clipping = no background = { name = "Background" quadTextureSprite = "GFX_owb_green_tiled_research_bg" } }
+			instantTextBoxType = { name = "rt_riders_intermediate" position = { x = 765 y = 65 } font = "hoi_24header" text = "RT_RIDERS_INTERMEDIATE" maxWidth = 940 maxHeight = 38 format = left }
+			containerWindowType = { name = "rt_riders_blue" position = { x = 1715 y = 0 } size = { width = 680 height = 1300 } clipping = no background = { name = "Background" quadTextureSprite = "GFX_owb_blue_tiled_research_bg" } }
+			instantTextBoxType = { name = "rt_riders_sophisticated" position = { x = 1745 y = 65 } font = "hoi_24header" text = "RT_RIDERS_SOPHISTICATED" maxWidth = 640 maxHeight = 38 format = left }
+			containerWindowType = { name = "rt_riders_purple" position = { x = 2395 y = 0 } size = { width = 300 height = 1300 } clipping = no background = { name = "Background" quadTextureSprite = "GFX_owb_purple_tiled_research_bg" } }
+			instantTextBoxType = { name = "rt_riders_unique" position = { x = 2425 y = 65 } font = "hoi_24header" text = "RT_RIDERS_UNIQUE" maxWidth = 260 maxHeight = 38 format = left }
+			instantTextBoxType = { name = "rt_riders_light" position = { x = 48 y = 170 } font = "hoi_24header" text = "RT_RIDERS_LIGHT" maxWidth = 385 maxHeight = 38 format = left }
+			instantTextBoxType = { name = "rt_riders_equipment" position = { x = 48 y = 310 } font = "hoi_24header" text = "RT_RIDERS_EQUIPMENT" maxWidth = 385 maxHeight = 38 format = left }
+			instantTextBoxType = { name = "rt_riders_infantry" position = { x = 48 y = 450 } font = "hoi_24header" text = "RT_RIDERS_INFANTRY" maxWidth = 385 maxHeight = 38 format = left }
+			instantTextBoxType = { name = "rt_riders_field" position = { x = 48 y = 590 } font = "hoi_24header" text = "RT_RIDERS_FIELD" maxWidth = 385 maxHeight = 38 format = left }
+			instantTextBoxType = { name = "rt_riders_heavy" position = { x = 48 y = 800 } font = "hoi_24header" text = "RT_RIDERS_HEAVY" maxWidth = 385 maxHeight = 38 format = left }
+			instantTextBoxType = { name = "rt_riders_logistics" position = { x = 48 y = 940 } font = "hoi_24header" text = "RT_RIDERS_LOGISTICS" maxWidth = 385 maxHeight = 38 format = left }
+			instantTextBoxType = { name = "rt_riders_roads" position = { x = 48 y = 1080 } font = "hoi_24header" text = "RT_RIDERS_ROADS" maxWidth = 385 maxHeight = 38 format = left }
 			gridboxtype = {
-				name = "bike_tech_1_tree"
+				name = "rt_creature_mounted_infantry_tree"
 				position = { x = 0 y = 150 }
 				slotsize = { width = 70 height = 70 }
 				format = "LEFT"
 			}
-
+			gridboxtype = {
+				name = "rt_mounted_scouts_tree"
+				position = { x = 0 y = 150 }
+				slotsize = { width = 70 height = 70 }
+				format = "LEFT"
+			}
+			gridboxtype = {
+				name = "rt_mounted_maneuvers_tree"
+				position = { x = 0 y = 150 }
+				slotsize = { width = 70 height = 70 }
+				format = "LEFT"
+			}
+			gridboxtype = {
+				name = "rt_creature_brackern_resonance_tree"
+				position = { x = 0 y = 150 }
+				slotsize = { width = 70 height = 70 }
+				format = "LEFT"
+			}
+			gridboxtype = {
+				name = "rt_creature_spirit_guided_hunts_tree"
+				position = { x = 0 y = 150 }
+				slotsize = { width = 70 height = 70 }
+				format = "LEFT"
+			}
 			gridboxtype = {
 				name = "basic_supply_transport_tech_tree"
-				position = { x = 0 y = 150 }
-				slotsize = { width = 70 height = 70 }
-				format = "LEFT"
-			}
-
-			gridboxtype = {
-				name = "tire_vehicle_tech_tree"
-				position = { x = 0 y = 150 }
-				slotsize = { width = 70 height = 70 }
-				format = "LEFT"
-			}
-
-			gridboxtype = {
-				name = "engine_vehicle_tech_tree"
-				position = { x = 0 y = 150 }
-				slotsize = { width = 70 height = 70 }
-				format = "LEFT"
-			}
-
-			gridboxtype = {
-				name = "plating_vehicle_tech_tree"
-				position = { x = 0 y = 150 }
-				slotsize = { width = 70 height = 70 }
-				format = "LEFT"
-			}
-
-			gridboxtype = {
-				name = "chariot_vehicle_tech_tree"
 				position = { x = 0 y = 150 }
 				slotsize = { width = 70 height = 70 }
 				format = "LEFT"
@@ -9930,499 +9745,368 @@ guiTypes = {
 
 			containerWindowType = {
 				name = "techtree_stripes"
-				position = { x= 0 y= 0 }
-				size = {
-					width = 2110 height = 1940
-					min = { width = 100%% height = 100%% }
-				}
+				position = { x = 0 y = 0 }
+				size = { width = 2100 height = 1310 min = { width = 100%% height = 100%% } }
 				clipping = no
 
-				iconType = {
-					name ="industry_techtree_bg"
-					spriteType = "GFX_owb_industry_techtree_bg"
-					position = { x=0 y=0 }
-					alwaystransparent = yes
+				instantTextBoxType = {
+					name = "rt_industry_tools"
+					position = { x = 17 y = 63 }
+					font = "owb_levels_32"
+					text = "RT_INDUSTRY_TOOLS"
+					maxWidth = 316
+					maxHeight = 42
+					format = center
+					Orientation = "UPPER_LEFT"
 				}
 
-				
+				instantTextBoxType = {
+					name = "rt_industry_organisation"
+					position = { x = 346 y = 63 }
+					font = "owb_levels_32"
+					text = "RT_INDUSTRY_ORGANISATION"
+					maxWidth = 400
+					maxHeight = 42
+					format = center
+					Orientation = "UPPER_LEFT"
+				}
 
 				instantTextBoxType = {
-					name = "header_tools_scavenging"
-					position = { x = 50 y = 130 }   
-
+					name = "rt_industry_public_works"
+					position = { x = 766 y = 63 }
 					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
+					text = "RT_INDUSTRY_PUBLIC_WORKS"
+					maxWidth = 440
+					maxHeight = 42
+					format = center
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "rt_industry_procured"
+					position = { x = 23 y = 220 }
+					font = "hoi_18mbs"
 					text = "OWB_HEADER_TOOLS_SCAVENGING"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
+					maxWidth = 150
+					maxHeight = 42
+					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "header_tools_production"
-					position = { x = 50 y = 270 }
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
+					name = "rt_industry_domestic"
+					position = { x = 177 y = 220 }
+					font = "hoi_18mbs"
 					text = "OWB_HEADER_TOOLS_PRODUCTION"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
+					maxWidth = 150
+					maxHeight = 42
+					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "header_generalized_production"
-					position = { x = 50 y = 410 }   
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
+					name = "rt_industry_local"
+					position = { x = 344 y = 218 }
+					font = "hoi_18mbs"
 					text = "OWB_HEADER_GENERALIZED_PRODUCTION"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
+					maxWidth = 206
+					maxHeight = 42
+					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "header_generalized_production_subtitle"
-					position = { x = 50 y = 445 }
-
+					name = "rt_industry_dedicated"
+					position = { x = 542 y = 218 }
 					font = "hoi_18mbs"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_HEADER_GENERALIZED_PRODUCTION_SUBTITLE"
-					maxWidth = 400
-					maxHeight = 24
-					format = left
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "header_specialized_production"
-					position = { x = 50 y = 550 }   
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
 					text = "OWB_HEADER_SPECIALIZED_PRODUCTION"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
+					maxWidth = 206
+					maxHeight = 42
+					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "header_specialized_production_subtitle"
-					position = { x = 50 y = 585 }
-
+					name = "rt_industry_local_sub"
+					position = { x = 360 y = 248 }
 					font = "hoi_18mbs"
-					borderSize = { x = 0 y = 0 }
+					text = "OWB_HEADER_GENERALIZED_PRODUCTION_SUBTITLE"
+					maxWidth = 190
+					maxHeight = 26
+					format = center
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "rt_industry_dedicated_sub"
+					position = { x = 535 y = 248 }
+					font = "hoi_18mbs"
 					text = "OWB_HEADER_SPECIALIZED_PRODUCTION_SUBTITLE"
-					maxWidth = 400
-					maxHeight = 24
-					format = left
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "rt_extraction_primitive_heading"
-					position = { x = 525 y = 658 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "RT_EXTRACTION_PRIMITIVE"
-					maxWidth = 280
-					maxHeight = 32
+					maxWidth = 190
+					maxHeight = 26
 					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "rt_extraction_basic_heading"
-					position = { x = 875 y = 658 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "RT_EXTRACTION_BASIC"
-					maxWidth = 280
-					maxHeight = 32
+					name = "rt_industry_tools_or"
+					position = { x = 148 y = 192 }
+					font = "hoi_18mbs"
+					text = "RT_INDUSTRY_OR"
+					maxWidth = 55
+					maxHeight = 42
 					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "rt_extraction_intermediate_heading"
-					position = { x = 1225 y = 658 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "RT_EXTRACTION_INTERMEDIATE"
-					maxWidth = 280
-					maxHeight = 32
+					name = "rt_industry_organisation_or"
+					position = { x = 519 y = 192 }
+					font = "hoi_18mbs"
+					text = "RT_INDUSTRY_OR"
+					maxWidth = 55
+					maxHeight = 42
 					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "rt_extraction_advanced_heading"
-					position = { x = 1575 y = 658 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "RT_EXTRACTION_ADVANCED"
-					maxWidth = 280
-					maxHeight = 32
-					format = center
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "rt_extraction_sophisticated_heading"
-					position = { x = 1925 y = 658 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "RT_EXTRACTION_SOPHISTICATED"
-					maxWidth = 280
-					maxHeight = 32
-					format = center
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "header_extraction"
-					position = { x = 50 y = 690 }   
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
+					name = "rt_industry_extraction"
+					position = { x = 762 y = 117 }
+					font = "hoi_18mbs"
 					text = "OWB_HEADER_EXTRACTION"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "rt_construction_primitive_heading"
-					position = { x = 525 y = 798 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "RT_CONSTRUCTION_PRIMITIVE"
-					maxWidth = 280
-					maxHeight = 32
+					maxWidth = 120
+					maxHeight = 42
 					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "rt_construction_basic_heading"
-					position = { x = 875 y = 798 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "RT_CONSTRUCTION_BASIC"
-					maxWidth = 280
-					maxHeight = 32
-					format = center
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "rt_construction_intermediate_heading"
-					position = { x = 1225 y = 798 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "RT_CONSTRUCTION_INTERMEDIATE"
-					maxWidth = 280
-					maxHeight = 32
-					format = center
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "rt_construction_advanced_heading"
-					position = { x = 1575 y = 798 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "RT_CONSTRUCTION_ADVANCED"
-					maxWidth = 280
-					maxHeight = 32
-					format = center
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "rt_construction_sophisticated_heading"
-					position = { x = 1925 y = 798 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "RT_CONSTRUCTION_SOPHISTICATED"
-					maxWidth = 280
-					maxHeight = 32
-					format = center
-					Orientation = "UPPER_LEFT"
-				}
-
-				instantTextBoxType = {
-					name = "header_construction"
-					position = { x = 50 y = 830 }   
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
+					name = "rt_industry_construction"
+					position = { x = 882 y = 117 }
+					font = "hoi_18mbs"
 					text = "OWB_HEADER_CONSTRUCTION"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
+					maxWidth = 120
+					maxHeight = 42
+					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "header_habitation"
-					position = { x = 50 y = 970 }   
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
+					name = "rt_industry_habitation"
+					position = { x = 1002 y = 117 }
+					font = "hoi_18mbs"
 					text = "OWB_HEADER_HABITATION"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
+					maxWidth = 120
+					maxHeight = 42
+					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "header_agriculture"
-					position = { x = 50 y = 1110 }   
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
+					name = "rt_industry_agriculture"
+					position = { x = 1273 y = 63 }
+					font = "hoi_18mbs"
 					text = "OWB_HEADER_AGRICULTURE"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
+					maxWidth = 150
+					maxHeight = 42
+					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "header_recycling"
-					position = { x = 50 y = 1250 }   
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_HEADER_RECYCLING"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
+					name = "rt_industry_recovery"
+					position = { x = 1423 y = 63 }
+					font = "hoi_18mbs"
+					text = "RT_INDUSTRY_RECOVERY"
+					maxWidth = 170
+					maxHeight = 42
+					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "header_scrap_metal"
-					position = { x = 50 y = 1390 }
-
+					name = "rt_industry_resources"
+					position = { x = 1595 y = 63 }
 					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_HEADER_SCRAP_METAL"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
+					text = "RT_INDUSTRY_RESOURCES"
+					maxWidth = 484
+					maxHeight = 42
+					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "header_water"
-					position = { x = 50 y = 1530 }  
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_HEADER_WATER"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
+					name = "rt_industry_metal"
+					position = { x = 1585 y = 212 }
+					font = "hoi_18mbs"
+					text = "RT_INDUSTRY_METAL"
+					maxWidth = 120
+					maxHeight = 24
+					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "header_energy"
-					position = { x = 50 y = 1670 }
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_HEADER_ENERGY"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
+					name = "rt_industry_water"
+					position = { x = 1690 y = 212 }
+					font = "hoi_18mbs"
+					text = "RT_INDUSTRY_STONE"
+					maxWidth = 120
+					maxHeight = 24
+					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "header_circuitry"
-					position = { x = 50 y = 1810 }
-
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_HEADER_CIRCUITRY"
-					maxWidth = 600
-					maxHeight = 62
-					format = left
-					Orientation = "UPPER_LEFT"
-				}
-
-				
-				instantTextBoxType = {
-					name = "tribal_column_header"
-					position = { x = 490 y = 20 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_TRIBAL_HEADER"
-					maxWidth = 200
-					maxHeight = 32
-					format = left
+					name = "rt_industry_power"
+					position = { x = 1830 y = 212 }
+					font = "hoi_18mbs"
+					text = "RT_INDUSTRY_POWER"
+					maxWidth = 120
+					maxHeight = 24
+					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "civilized_column_header"
-					position = { x = 1180 y = 20 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_CIVILIZED_HEADER"
-					maxWidth = 200
-					maxHeight = 32
-					format = left
+					name = "rt_industry_circuitry"
+					position = { x = 1970 y = 497 }
+					font = "hoi_18mbs"
+					text = "RT_INDUSTRY_RUNES"
+					maxWidth = 120
+					maxHeight = 24
+					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "advanced_column_header"
-					position = { x = 1730 y = 20 }
+					name = "rt_industry_unique"
+					position = { x = 35 y = 980 }
 					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_ADVANCED_HEADER"
-					maxWidth = 210
-					maxHeight = 32
-					format = left
+					text = "RT_INDUSTRY_UNIQUE"
+					maxWidth = 2030
+					maxHeight = 42
+					format = center
 					Orientation = "UPPER_LEFT"
 				}
 
 				instantTextBoxType = {
-					name = "unique_column_header"
-					position = { x = 2330 y = 20 }
-					font = "owb_levels_32"
-					borderSize = { x = 0 y = 0 }
-					text = "OWB_SPECIAL_HEADER"
-					maxWidth = 200
-					maxHeight = 32
-					format = left
+					name = "rt_industry_primitive"
+					position = { x = 1102 y = 228 }
+					font = "hoi_18mbs"
+					text = "RT_CONSTRUCTION_PRIMITIVE"
+					maxWidth = 110
+					maxHeight = 42
+					format = center
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "rt_industry_basic"
+					position = { x = 1102 y = 386 }
+					font = "hoi_18mbs"
+					text = "RT_CONSTRUCTION_BASIC"
+					maxWidth = 110
+					maxHeight = 42
+					format = center
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "rt_industry_intermediate"
+					position = { x = 1102 y = 544 }
+					font = "hoi_18mbs"
+					text = "RT_CONSTRUCTION_INTERMEDIATE"
+					maxWidth = 110
+					maxHeight = 42
+					format = center
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "rt_industry_advanced"
+					position = { x = 1102 y = 702 }
+					font = "hoi_18mbs"
+					text = "RT_CONSTRUCTION_ADVANCED"
+					maxWidth = 110
+					maxHeight = 42
+					format = center
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "rt_industry_sophisticated"
+					position = { x = 1102 y = 860 }
+					font = "hoi_18mbs"
+					text = "RT_CONSTRUCTION_SOPHISTICATED"
+					maxWidth = 110
+					maxHeight = 42
+					format = center
 					Orientation = "UPPER_LEFT"
 				}
 			}
-
-			
-			
-			containerWindowType = {
-				name = "tribal_tiled_research_bg"
-				position = { x = 460 y=0 }
-				size = { width = 690 height = 1940 }
-				clipping = no
-
-				background = {
-					name = "Background"
-					quadTextureSprite ="GFX_owb_orange_tiled_research_bg"
-				}
-			}
-
-			containerWindowType = {
-				name = "civilized_tiled_research_bg"
-				position = { x = 1150 y=0 }
-				size = { width = 550 height = 1940 }
-				clipping = no
-
-				background = {
-					name = "Background"
-					quadTextureSprite ="GFX_owb_green_tiled_research_bg"
-				}
-			}
-
-			containerWindowType = {
-				name = "advanced_tiled_research_bg"
-				position = { x = 1700 y=0 }
-				size = { width = 600 height = 1940 }
-				clipping = no
-
-				background = {
-					name = "Background"
-					quadTextureSprite ="GFX_owb_blue_tiled_research_bg"
-				}
-			}
-
-			containerWindowType = {
-				name = "unique_tiled_research_bg"
-				position = { x = 2300 y=0 }
-				size = { width = 400 height = 1940 }
-				clipping = no
-
-				background = {
-					name = "Background"
-					quadTextureSprite ="GFX_owb_purple_tiled_research_bg"
-				}
-			}
-
-			
 
 			gridboxtype = {
 				name = "tool_engineering_tree"
-				position = { x= 0 y=150 }
-				slotsize = { width=70 height= 70 }
+				position = { x = 0 y = 70 }
+				slotsize = { width = 35 height = 35 }
 				format = "LEFT"
 			}
 
 			gridboxtype = {
 				name = "basic_industry_tech_tree"
-				position = { x= 0 y=150 }
-				slotsize = { width=70 height= 70 }
+				position = { x = 0 y = 70 }
+				slotsize = { width = 35 height = 35 }
 				format = "LEFT"
 			}
 
 			gridboxtype = {
 				name = "extraction_industry_tech_7_tree"
-				position = { x = 0 y = 150 }
-				slotsize = { width = 70 height = 70 }
+				position = { x = 0 y = 70 }
+				slotsize = { width = 35 height = 35 }
 				format = "LEFT"
 			}
 
 			gridboxtype = {
 				name = "rt_site_clearing_tree"
-				position = { x = 0 y = 150 }
-				slotsize = { width = 70 height = 70 }
+				position = { x = 0 y = 70 }
+				slotsize = { width = 35 height = 35 }
 				format = "LEFT"
 			}
 
 			gridboxtype = {
 				name = "pre_agriculture_industry_tech_tree"
-				position = { x= 0 y=150 }
-				slotsize = { width=70 height= 70 }
+				position = { x = 0 y = 70 }
+				slotsize = { width = 35 height = 35 }
 				format = "LEFT"
 			}
 
 			gridboxtype = {
 				name = "pre_recycling_industry_tech_tree"
-				position = { x= 0 y=150 }
-				slotsize = { width=70 height= 70 }
+				position = { x = 0 y = 70 }
+				slotsize = { width = 35 height = 35 }
 				format = "LEFT"
 			}
 
 			gridboxtype = {
 				name = "resource_generator_tech_tree"
-				position = { x = 0 y = 150 }
-				slotsize = { width = 70 height = 70 }
+				position = { x = 0 y = 70 }
+				slotsize = { width = 35 height = 35 }
 				format = "LEFT"
 			}
 
 			gridboxtype = {
 				name = "vault_industry_tech_tree"
-				position = { x = 0 y = 150 }
-				slotsize = { width = 70 height = 70 }
+				position = { x = 0 y = 70 }
+				slotsize = { width = 35 height = 35 }
 				format = "LEFT"
 			}
 
 			gridboxtype = {
 				name = "underground_industry_tech_tree"
-				position = { x = 0 y = 150 }
-				slotsize = { width = 70 height = 70 }
+				position = { x = 0 y = 70 }
+				slotsize = { width = 35 height = 35 }
 				format = "LEFT"
 			}
 		}
@@ -10701,7 +10385,7 @@ guiTypes = {
 			# BEGIN OWB access tab
 			buttonType = {
 				name = "fallout_tech_level_folder_tab"
-				position = { x = 1114 y = 0 }
+				position = { x = 2024 y = 0 }
 				quadTextureSprite = "GFX_fallout_tech_level_folder_tab"
 				frame = 1
 				clicksound = click_default
@@ -10718,7 +10402,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "fallout_focus_tree_folder_tab"
-				position = { x = 1023 y = 0 }
+				position = { x = 2115 y = 0 }
 				quadTextureSprite = "GFX_fallout_focus_tree_folder_tab"
 				frame = 1
 				clicksound = click_default
@@ -10758,7 +10442,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "fallout_engineering_folder_tab"
-				position = { x = 932 y = 0 }
+				position = { x = 1023 y = 0 }
 				quadTextureSprite = "GFX_fallout_techtree_engineering_tab"
 				frame = 1
 				clicksound = click_default
@@ -10782,7 +10466,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "fallout_air_doctrine_folder_tab"
-				position = { x = 1478 y = 0 }
+				position = { x = 1387 y = 0 }
 				quadTextureSprite = "GFX_fallout_air_techs_folder_tab"
 				frame = 1
 				clicksound = click_default
@@ -10790,7 +10474,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "fallout_naval_doctrine_folder_tab"
-				position = { x = 1387 y = 0 }
+				position = { x = 1296 y = 0 }
 				quadTextureSprite = "GFX_fallout_naval_folder_tab"
 				frame = 1
 				clicksound = click_default
@@ -10798,7 +10482,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "fallout_perks_doctrine_folder_tab"
-				position = { x = 1296 y = 0 }
+				position = { x = 1205 y = 0 }
 				quadTextureSprite = "GFX_fallout_land_doctrine_folder_tab"
 				frame = 1
 				clicksound = click_default
@@ -10814,16 +10498,16 @@ guiTypes = {
 			}
 
 			buttonType = {
-				name = "fallout_vehicle_folder_tab"
+				name = "rt_riders_folder_tab"
 				position = { x = 204 y = 0 }
-				quadTextureSprite = "GFX_fallout_armour_folder_tab"
+				quadTextureSprite = "GFX_rt_beasts_research_folder_tab"
 				frame = 1
 				clicksound = click_default
 			}
 
 			buttonType = {
 				name = "fallout_industry_folder_tab"
-				position = { x = 841 y = 0 }
+				position = { x = 932 y = 0 }
 				quadTextureSprite = "GFX_fallout_industry_folder_tab"
 				frame = 1
 				clicksound = click_default
@@ -10831,7 +10515,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "fallout_tech_tribal_folder_tab"
-				position = { x = 1569 y = 0 }
+				position = { x = 1478 y = 0 }
 				quadTextureSprite = "GFX_fallout_tech_tribal_folder_tab"
 				frame = 1
 				clicksound = click_default
@@ -10839,12 +10523,21 @@ guiTypes = {
 
 			buttonType = {
 				name = "fallout_tech_implant_folder_tab"
-				position = { x = 1205 y = 0 }
+				position = { x = 1114 y = 0 }
 				quadTextureSprite = "GFX_fallout_tech_implant_folder_tab"
 				frame = 1
 				clicksound = click_default
 			}
 			# END OWB creature preview tabs
+			# Disabled in technology_tags. Riders keeps its own visible tab.
+			buttonType = {
+				name = "fallout_vehicle_folder_tab"
+				position = { x = 841 y = 0 }
+				quadTextureSprite = "GFX_armour_folder_tab"
+				frame = 1
+				clicksound = ui_research_tab_armor
+			}
+
 			buttonType = {
 				name = "infantry_folder_tab"
 				position = { x = 22 y = 0 }
@@ -10943,7 +10636,7 @@ guiTypes = {
 
 			# Azir: Runeterra land doctrines tab (placeholder: vanilla land doctrine tab art)
 			buttonType = {
-				position = { x = 932 y = 0 }
+				position = { x = 1023 y = 0 }
 				name = "rt_land_doctrine_folder_tab"
 				quadTextureSprite = "GFX_land_doctrine_folder_tab"
 				frame = 1
@@ -10951,7 +10644,7 @@ guiTypes = {
 			}
 			buttonType = {
 			    name = "rt_arcane_magic_folder_tab"
-			    position = { x = 1023 y = 0 }
+			    position = { x = 1114 y = 0 }
 			    quadTextureSprite = "GFX_rt_arcane_magic_folder_tab"
 			    frame = 1
 			    clicksound = ui_research_tab_infantry
@@ -10959,28 +10652,28 @@ guiTypes = {
 			# BEGIN Runeterra capability tabs
 			buttonType = {
 				name = "rt_chemical_research_folder_tab"
-				position = { x = 1114 y = 0 }
+				position = { x = 1569 y = 0 }
 				quadTextureSprite = "GFX_rt_chemical_research_folder_tab"
 				frame = 1
 				clicksound = ui_research_tab_infantry
 			}
 			buttonType = {
 				name = "rt_hextech_research_folder_tab"
-				position = { x = 1205 y = 0 }
+				position = { x = 1660 y = 0 }
 				quadTextureSprite = "GFX_rt_hextech_research_folder_tab"
 				frame = 1
 				clicksound = ui_research_tab_infantry
 			}
 			buttonType = {
 				name = "rt_robotics_research_folder_tab"
-				position = { x = 1296 y = 0 }
+				position = { x = 1205 y = 0 }
 				quadTextureSprite = "GFX_rt_robotics_research_folder_tab"
 				frame = 1
 				clicksound = ui_research_tab_infantry
 			}
 			buttonType = {
 				name = "rt_beasts_research_folder_tab"
-				position = { x = 1387 y = 0 }
+				position = { x = 1751 y = 0 }
 				quadTextureSprite = "GFX_rt_beasts_research_folder_tab"
 				frame = 1
 				clicksound = ui_research_tab_infantry
@@ -10989,7 +10682,7 @@ guiTypes = {
 			# BEGIN Runeterra air combat tab
 			buttonType = {
 				name = "rt_air_combat_folder_tab"
-				position = { x = 1478 y = 0 }
+				position = { x = 1842 y = 0 }
 				quadTextureSprite = "GFX_rt_air_combat_folder_tab"
 				frame = 1
 				clicksound = ui_research_tab_infantry
@@ -10999,21 +10692,21 @@ guiTypes = {
 			# BEGIN Runeterra armory and record tabs
 			buttonType = {
 				name = "rt_ranged_arms_folder_tab"
-				position = { x = 1569 y = 0 }
+				position = { x = 1296 y = 0 }
 				quadTextureSprite = "GFX_rt_ranged_arms_folder_tab"
 				frame = 1
 				clicksound = ui_research_tab_infantry
 			}
 			buttonType = {
 				name = "rt_mythic_relics_folder_tab"
-				position = { x = 1660 y = 0 }
+				position = { x = 1387 y = 0 }
 				quadTextureSprite = "GFX_rt_mythic_relics_folder_tab"
 				frame = 1
 				clicksound = ui_research_tab_infantry
 			}
 			buttonType = {
 				name = "rt_earned_powers_folder_tab"
-				position = { x = 1751 y = 0 }
+				position = { x = 1478 y = 0 }
 				quadTextureSprite = "GFX_rt_earned_powers_folder_tab"
 				frame = 1
 				clicksound = ui_research_tab_infantry
@@ -11031,14 +10724,14 @@ guiTypes = {
 			iconType = {
 				name = "highlight_engineering_folder"
 				spriteType = "GFX_tutorial_research_folder_icon_glow"
-				position = { x = 932 y = 0 }
+				position = { x = 1023 y = 0 }
 				hide = yes
 				alwaystransparent = yes
 			}
 			iconType = {
 				name = "highlight_industry_folder"
 				spriteType = "GFX_tutorial_research_folder_icon_glow"
-				position = { x = 841 y = 0 }
+				position = { x = 932 y = 0 }
 				hide = yes
 				alwaystransparent = yes
 			}
@@ -13234,7 +12927,7 @@ guiTypes = {
 	}
 
 	containerWindowType = {
-		name = "techtree_fallout_vehicle_folder_item"
+		name = "techtree_rt_riders_folder_item"
 		position = { x=-56 y=-7 }
 		size = { width = 183 height = 84 }
 		clipping = no
@@ -13309,14 +13002,14 @@ guiTypes = {
 	}
 
 	containerWindowType = {
-		name = "techtree_fallout_vehicle_folder_small_item"
+		name = "techtree_rt_riders_folder_small_item"
 		position = { x=0 y=0 }
 		size = { width = 72 height = 72 }
 		clipping = no
 
 		background = {
 			name = "bg"
-			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+			quadTextureSprite ="GFX_technology_rt_riders_folder_small_unavailable_item_bg"
 		}
 
 		iconType = {

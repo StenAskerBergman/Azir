@@ -1,0 +1,76 @@
+add_namespace = nox_arena_baseline
+country_event = {
+ id = nox_arena_baseline.1
+ title = nox_arena_baseline.1.t
+ desc = nox_arena_baseline.1.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nox_arena_baseline.1.compact
+  trigger = { has_character = aurok NOT = { has_country_flag = NOX_baseline_captive_exhibitions } NOT = { has_country_flag = NOX_baseline_minotaur_receipt } }
+  set_country_flag = NOX_baseline_minotaur_receipt
+  random_list = {
+   75 = { add_manpower = 5000 set_country_flag = NOX_baseline_minotaur_volunteers_pending country_event = { id = nox_arena_baseline.2 days = 90 } }
+   25 = { set_country_flag = NOX_baseline_minotaur_refusal_pending country_event = { id = nox_arena_baseline.3 days = 1 } }
+  }
+  ai_chance = { factor = 50 }
+ }
+ option = {
+  name = nox_arena_baseline.1.ordinary
+  trigger = { NOT = { has_country_flag = NOX_baseline_minotaur_receipt } }
+  set_country_flag = NOX_baseline_minotaur_receipt
+  add_manpower = 3000
+  ai_chance = { factor = 40 }
+ }
+ option = {
+  name = nox_arena_baseline.1.forced
+  trigger = { NOT = { has_country_flag = NOX_baseline_minotaur_receipt } }
+  set_country_flag = NOX_baseline_minotaur_receipt
+  set_country_flag = NOX_baseline_minotaur_coercion
+  add_manpower = 10000
+  add_stability = -0.05
+  ai_chance = { factor = 10 }
+ }
+}
+country_event = {
+ id = nox_arena_baseline.3
+ title = nox_arena_baseline.3.t
+ desc = nox_arena_baseline.3.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_arena_baseline.3.a trigger = { has_country_flag = NOX_baseline_minotaur_refusal_pending } clr_country_flag = NOX_baseline_minotaur_refusal_pending add_manpower = 3000 }
+ option = { name = nox_arena_baseline.3.forced trigger = { has_country_flag = NOX_baseline_minotaur_refusal_pending } clr_country_flag = NOX_baseline_minotaur_refusal_pending set_country_flag = NOX_baseline_minotaur_coercion add_manpower = 10000 add_stability = -0.05 }
+ option = { name = nox_arena_baseline.3.closed trigger = { NOT = { has_country_flag = NOX_baseline_minotaur_refusal_pending } } }
+}
+country_event = {
+ id = nox_arena_baseline.2
+ title = nox_arena_baseline.2.t
+ desc = nox_arena_baseline.2.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ trigger = { has_country_flag = NOX_baseline_minotaur_volunteers_pending }
+ immediate = { set_country_flag = NOX_minotaur_arrival_notice_open }
+ option = {
+  name = nox_arena_baseline.2.arrive
+  trigger = { has_country_flag = NOX_baseline_minotaur_volunteers_pending has_character = aurok NOT = { has_country_flag = NOX_baseline_captive_exhibitions } }
+  clr_country_flag = NOX_baseline_minotaur_volunteers_pending
+  clr_country_flag = NOX_minotaur_arrival_notice_open
+  add_manpower = 5000
+ }
+ option = {
+  name = nox_arena_baseline.2.lapse
+  trigger = { OR = { NOT = { has_country_flag = NOX_baseline_minotaur_volunteers_pending } NOT = { has_character = aurok } has_country_flag = NOX_baseline_captive_exhibitions } }
+  clr_country_flag = NOX_baseline_minotaur_volunteers_pending
+  clr_country_flag = NOX_minotaur_arrival_notice_open
+  set_country_flag = NOX_baseline_minotaur_volunteers_cancelled
+  set_country_flag = NOX_minotaur_cancellation_notified
+ }
+}
+country_event = {
+ id = nox_arena_baseline.4
+ title = nox_arena_baseline.4.t
+ desc = nox_arena_baseline.4.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_arena_baseline.4.a }
+}

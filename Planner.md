@@ -2,6 +2,14 @@
 
 Updated 7 October 2026. Use this planner to choose bounded repairs, preserve the author's country designs, and record the evidence needed before a Workshop release. The current codebase determines what is implemented; historical progress claims do not establish that a mechanic works.
 
+## Runeterra visual default
+
+Before any image-generation call, edit, or handoff for this mod, follow the [Image generation protocol](documentation/IMAGE_GENERATION_PROTOCOL.md). It is the single source for the League style, realism confirmations, and art preferences.
+
+## Main playtest build and Freljord, 15 December 2026
+
+The author chose the expanded Freljord in local Azir alongside the split Ionia. All future tests use local Azir with Workshop Runeterra and optional Runeterra Radio. The author requested integration of Quarior into active Azir on 15 December. Keep the separate patch disabled. The local integration uses Quarior 1.2.9 replacement paths and 1,580 imported runtime files (21 text files deduplicated and one redundant French file excluded from the English folder), preserves 481 Azir paths and relies on 99 identical files in Workshop Runeterra. This supersedes older three-mod launch notes. Integration is local and uncommitted at the time of this entry. The launcher checks the active stack. Start fresh for opening-map tests. This supersedes older companion-mod, standalone and candidate test instructions, including the open Freljord integration choice below. See [Freljord integration](<documentation/Freljord 990/Main Azir integration.md>).
+
 ## Trello and design intent
 
 The author's board is [Runeterra Shurima on Trello](https://trello.com/b/kCzJIYNA/runeterra-shurima). Read relevant cards before planning country or focus-tree work. Access may require the author's signed-in account; do not assume another agent can access it. Board access does not authorize editing cards or messaging contributors.
@@ -1423,13 +1431,13 @@ Runeterra regional resources phase 1, 8 December 2026: kept the base mod's seven
 
 ### Targon completion - 8 December 2026
 
-Author-approved D1–D16 implemented on the 51-focus base (D1). The missing mechanics were recovered from `fd8ba0b`, giving **55 focuses**: Rebuild Targon, Reconcile Sun and Moon, Purge the Lunari and The Other Side of the Mountain were added at x 7–9, y 13–15, and no existing focus moved. The 12 audit bugs are fixed, the 17 lost focus hooks are restored, 23 orphaned events are reachable again, and the corridor and handover missions plus their six decisions are live. Settlement obligations now gate Balance Restored, Rakkor Sovereignty, Divine Mandate and Find the Heretics.
+Author-approved D1–D16 implemented on the 51-focus base (D1). The missing mechanics were recovered from `fd8ba0b`, giving **55 focuses**: Rebuild Targon, Reconcile Sun and Moon, Purge the Lunari and The Other Side of the Mountain were added at x 7 to 9 at base rows 10, 11 and 13, and no existing focus moved. The 12 audit bugs are fixed, the 17 lost focus hooks are restored, 23 orphaned events are reachable again, and the corridor and handover missions plus their six decisions are live. Settlement obligations now gate Balance Restored, Rakkor Sovereignty, Divine Mandate and Find the Heretics.
 
 Leona's Reform is a separate route: a pledge hearing, three pledge decisions in `TAR_unified_missions.txt`, a breach that the Eclipse council can hear, and the Accord. Mandate gates close the cross-route leaks; the eligibility matrix is in audit §5.4. Eclipse access goes through `TAR_eclipse_council_ready`: Prepare for War, a Purist war demand, Crush the Heretics for Atreus, or a Reform breach. Mending stays peace-only. Leona follows the Solari side in the Eclipse and Cygnus the Lunari side. Adjourning the council no longer prevents a later Eclipse.
 
 **Unfinished AI behaviour:** an AI Targon never starts the Eclipse. This is a temporary restriction.
 
-Art used: existing `TAR_our_past.dds` for The Ascended Conflict and vanilla substitutes for three undefined sprites and Ilena Deyre's large portrait. No artwork or animated portrait was replaced.
+Art used: existing `TAR_our_past.dds` for The Ascended Conflict and vanilla substitutes for three undefined sprites. Ilena Deyre now uses the Targon officer sprites GFX_portrait_rt_TAR_2 and GFX_idea_rt_face_TAR_2. No artwork or animated portrait was replaced.
 
 Static checks: the repo validator reports no Targon item (its 261 issues are DEM/MRE/OWB). The Targon cross-reference, flag, sprite, layout, brace and encoding checks pass. **Native playtesting has not been done**; the open tests are listed in audit §5.6. Nothing was committed.
 

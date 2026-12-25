@@ -1,0 +1,50 @@
+﻿# Called in the rebel after both side flags are in place. TAR holds the prewar
+# pledge. The council's later rally takes precedence over the earlier pledge.
+TAR_settle_smith_contracts = {
+    if = {
+        limit = { TAR = { has_country_flag = TAR_eclipse_rakkor_support } }
+        if = {
+            limit = { has_country_flag = TAR_eclipse_lunari_side }
+            set_country_flag = TAR_clan_smiths_at_war
+        }
+        else = { TAR = { set_country_flag = TAR_clan_smiths_at_war } }
+    }
+    else_if = {
+        limit = { TAR = { has_country_flag = TAR_rakkor_pledge_solari } }
+        if = {
+            limit = { has_country_flag = TAR_eclipse_solari_side }
+            set_country_flag = TAR_clan_smiths_at_war
+        }
+        else = { TAR = { set_country_flag = TAR_clan_smiths_at_war } }
+    }
+
+    # An existing commission follows its smiths. Neither side gets a free choice.
+    if = {
+        limit = { TAR = { has_idea = TAR_solari_smiths } TAR_can_hire_solari_smiths = yes }
+        TAR = { remove_ideas = TAR_solari_smiths }
+        add_ideas = TAR_solari_smiths
+    }
+    if = {
+        limit = { TAR = { has_idea = TAR_lunari_smiths } TAR_can_hire_lunari_smiths = yes }
+        TAR = { remove_ideas = TAR_lunari_smiths }
+        add_ideas = TAR_lunari_smiths
+    }
+    if = {
+        limit = { TAR = { has_idea = TAR_rakkor_smiths TAR_can_hire_rakkor_smiths = no } }
+        TAR = { remove_ideas = TAR_rakkor_smiths }
+        if = {
+            limit = { TAR_can_hire_rakkor_smiths = yes }
+            add_ideas = TAR_rakkor_smiths
+        }
+    }
+    TAR = {
+        if = {
+            limit = { has_idea = TAR_rakkor_tenacity TAR_can_hire_rakkor_smiths = no }
+            remove_ideas = TAR_rakkor_tenacity
+        }
+    }
+    if = {
+        limit = { has_idea = TAR_rakkor_tenacity TAR_can_hire_rakkor_smiths = no }
+        remove_ideas = TAR_rakkor_tenacity
+    }
+}

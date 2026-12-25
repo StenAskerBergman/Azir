@@ -1,0 +1,30 @@
+# An installed government or a recorded lawful civilian restoration, not a vote alone.
+NOX_unity_reaffirmation_available = {
+ original_tag = NOX is_subject = no has_capitulated = no
+ capital_scope = { is_controlled_by = ROOT }
+ has_country_flag = NOX_baseline_commission_was_approved
+ has_country_flag = NOX_emergency_civilian_restored
+ NOT = { has_country_flag = NOX_emergency_chair_active }
+ NOT = { has_idea = NOX_baseline_emergency_council }
+ NOX_trifarix_mechanic_active = yes NOX_trifarix_council_governs = yes
+ OR = {
+  has_country_leader = { character = swainn ruling_only = yes }
+  AND = { has_country_flag = NOX_emergency_secretariat_active has_country_leader = { character = NOX_acting_secretariat ruling_only = yes } }
+ }
+}
+NOX_unity_mandate_valid = {
+ original_tag = NOX is_subject = no has_capitulated = no
+ capital_scope = { is_controlled_by = ROOT }
+ OR = {
+  NOX_charter_chamber_governs = yes
+  NOX_protectorate_governs = yes
+  AND = {
+   NOX_trifarix_mechanic_active = yes NOX_trifarix_council_governs = yes
+   NOT = { has_idea = NOX_baseline_emergency_council }
+   OR = {
+    AND = { has_completed_focus = NOX_a_council_that_endures has_country_leader = { character = swainn ruling_only = yes } }
+    AND = { has_country_flag = NOX_emergency_civilian_restored has_country_flag = NOX_unity_emergency_restoration_recorded OR = { has_country_leader = { character = swainn ruling_only = yes } AND = { has_country_flag = NOX_emergency_secretariat_active has_country_leader = { character = NOX_acting_secretariat ruling_only = yes } } } }
+   }
+  }
+ }
+}

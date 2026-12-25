@@ -32,7 +32,7 @@ from owb_coring_presentation import build_coring_presentation
 from owb_coring_test_scenario import build_coring_test_scenario
 from owb_research_tooltip_icons import build_research_tooltip_icons
 from owb_coring_identity import rewrite_game_identities
-from rt_research_tabs import CUSTOM_TABS, ORIGINAL_COLUMNS, PAGE_Y, normalize_layout, tab_position
+from rt_research_tabs import CUSTOM_TABS, ORIGINAL_COLUMNS, PAGE_Y, campaign_slot, normalize_layout, tab_position
 
 CREATURES = "fallout_tech_creatures_folder"
 REWARDS = "fallout_focus_tree_folder"
@@ -169,8 +169,8 @@ def source_page_gui():
 
 
 TAB_ORDER = (INFANTRY, SUPPORT, VEHICLES, ROBOTICS, CREATURES, LAND, AIR, NAVAL,
-             NAVAL_MODULES, INDUSTRY, ELECTRONICS, REWARDS, TECH_LEVELS, IMPLANTS,
-             PERKS, NAVAL_DOCTRINE, AIR_DOCTRINE, TRIBAL, HORSE)
+             NAVAL_MODULES, INDUSTRY, ELECTRONICS, IMPLANTS,
+             PERKS, NAVAL_DOCTRINE, AIR_DOCTRINE, TRIBAL, HORSE, TECH_LEVELS, REWARDS)
 
 
 def preview_navigation(gui, tags, pages, source_gui, source_folders):
@@ -185,7 +185,7 @@ def preview_navigation(gui, tags, pages, source_gui, source_folders):
         if key not in visible:
             continue
         button = named_block(gui, "buttonType", key + "_tab")
-        positioned, count = re.subn(r'position\s*=\s*\{[^}]*\}', tab_position(index, False), button)
+        positioned, count = re.subn(r'position\s*=\s*\{[^}]*\}', tab_position(campaign_slot(index), False), button)
         if count != 1:
             raise ValueError(f"Ambiguous button position for {key}")
         gui = gui.replace(button, positioned)
@@ -202,7 +202,7 @@ def preview_navigation(gui, tags, pages, source_gui, source_folders):
         glow = named_block(origin, "iconType", name)
         if origin == strip:
             updated_strip = updated_strip.replace(glow, "")
-        key.append(re.sub(r'position\s*=\s*\{[^}]*\}', tab_position(order.index(folder), False), glow))
+        key.append(re.sub(r'position\s*=\s*\{[^}]*\}', tab_position(campaign_slot(order.index(folder)), False), glow))
     gui = gui.replace(strip, updated_strip.rstrip()[:-1] + "\n" + "\n".join(key) + "\n\t\t}")
     folders = definitions(tags, "technology_folders")
     host = set(CUSTOM_TABS) | {key for group in ORIGINAL_COLUMNS for key in group}
@@ -240,9 +240,9 @@ def verify_preview_tabs(gui, tags, folders, bindings, outputs):
         button = named_block(gui, "buttonType", folder + "_tab")
         pos = re.search(r'position = \{ x = (\d+) y = (\d+) \}', button)
         x, y = map(int, pos.groups())
-        if (x, y) != (22 + TAB_ORDER.index(folder) * 91, 0):
+        if (x, y) != (22 + campaign_slot(TAB_ORDER.index(folder)) * 91, 0):
             raise ValueError(f"{folder} is outside its assigned tab slot")
-        if (x, y) in seen or y != 0 or (x - 22) % 91 or not 22 <= x <= 22 + 18 * 91:
+        if (x, y) in seen or y != 0 or (x - 22) % 91 or not 22 <= x <= 22 + campaign_slot(len(TAB_ORDER) - 1) * 91:
             raise ValueError(f"{folder} has an invalid or overlapping preview tab")
         seen.add((x, y))
         sprite = re.search(r'quadTextureSprite\s*=\s*"([^"]+)"', button)[1]

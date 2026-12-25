@@ -1,0 +1,61 @@
+# Called by the human government's event. The actual enemy may be VOI or a dynamic tag.
+VOI_form_rival_government = {
+    random_enemy_country = {
+        limit = { has_country_flag = VOI_primary_civil_war_side has_country_flag = embraced_the_void has_capitulated = no }
+        save_event_target_as = VOI_common_enemy
+    }
+    random_owned_controlled_state = {
+        limit = { VOI_rival_seat = yes }
+        prioritize = { 95 92 98 93 }
+        save_event_target_as = VOI_rival_state
+    }
+    if = {
+        limit = { has_event_target = VOI_common_enemy has_event_target = VOI_rival_state }
+        create_dynamic_country = {
+            original_tag = VOI
+            copy_tag = ROOT
+            save_event_target_as = VOI_rival
+            transfer_state = event_target:VOI_rival_state
+            add_state_core = event_target:VOI_rival_state
+            set_capital = { state = event_target:VOI_rival_state remember_old_capital = no }
+            inherit_technology = ROOT
+            clr_country_flag = VOI_primary_civil_war_side
+            clr_country_flag = embraced_the_void
+            set_country_flag = resisted_the_void
+            set_country_flag = VOI_rival_government
+            if = {
+                limit = { ROOT = { has_government = mages } }
+                set_popularities = { royalist = 70 mages = 30 }
+                set_politics = { ruling_party = royalist elections_allowed = no }
+                set_cosmetic_tag = VOI_traditionalists
+            }
+            else = {
+                set_popularities = { mages = 70 royalist = 30 }
+                set_politics = { ruling_party = mages elections_allowed = no }
+                set_cosmetic_tag = VOI_reformists
+            }
+            load_focus_tree = { tree = VOI_focus copy_completed_from = ROOT }
+            set_rule = { can_join_factions = no can_create_factions = no }
+            add_to_war = { targeted_alliance = ROOT enemy = event_target:VOI_common_enemy hostility_reason = asked_to_join }
+        }
+        if = {
+            limit = { event_target:VOI_rival = { has_war_with = event_target:VOI_common_enemy } }
+            event_target:VOI_rival = { add_civil_war_target = event_target:VOI_common_enemy }
+            set_country_flag = VOI_resistance_fractured
+            transfer_units_fraction = {
+                target = event_target:VOI_rival
+                size = 0.30
+                army_ratio = 0.30
+                stockpile_ratio = 0.30
+                navy_ratio = 0
+                air_ratio = 0
+                keep_unit_leaders_trigger = { always = yes }
+            }
+            event_target:VOI_common_enemy = { country_event = { id = icathia.11 } }
+        }
+        else_if = {
+            limit = { event_target:VOI_rival = { exists = yes } }
+            annex_country = { target = event_target:VOI_rival transfer_troops = yes }
+        }
+    }
+}

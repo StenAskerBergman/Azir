@@ -1,0 +1,68 @@
+FRE_winter_peace_category = {
+    # Both sides see the same countdown. Only the proposer's .53 event pays.
+    FRE_winter_peace_trial = {
+        icon = generic_prepare_civil_war
+        days_mission_timeout = 180
+        is_good = yes
+        fire_only_once = yes
+        activation = { always = no }
+        available = { always = no }
+        cancel_trigger = { FRE_winter_peace_active = no }
+        timeout_effect = { custom_effect_tooltip = FRE_winter_peace_trial_tt }
+    }
+    FRE_winter_peace_mutual = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        available = {
+            FRE_winter_peace_withdrawal_open = yes
+            NOT = { has_global_flag = FRE_winter_peace_exit_cooldown }
+        }
+        complete_effect = {
+            if = {
+                limit = { FRE_winter_peace_withdrawal_open = yes }
+                set_global_flag = { flag = FRE_winter_peace_exit_request days = 21 value = 1 }
+                set_global_flag = { flag = FRE_winter_peace_exit_cooldown days = 30 value = 1 }
+                if = {
+                    limit = { tag = WIN }
+                    AVA = { country_event = fre_winter_peace.1 }
+                }
+                else = { WIN = { country_event = fre_winter_peace.1 } }
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    FRE_winter_peace_withdraw = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        days_remove = 30
+        available = {
+            FRE_winter_peace_withdrawal_open = yes
+            has_global_flag = FRE_winter_peace_proven
+        }
+        complete_effect = {
+            set_global_flag = FRE_winter_peace_notice
+            if = {
+                limit = { tag = WIN }
+                AVA = { country_event = fre_winter_peace.4 }
+            }
+            else = { WIN = { country_event = fre_winter_peace.4 } }
+        }
+        remove_effect = {
+            if = {
+                limit = { FRE_winter_peace_active = yes has_global_flag = FRE_winter_peace_notice }
+                FRE_winter_peace_release = yes
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    FRE_winter_peace_break = {
+        icon = generic_prepare_civil_war
+        cost = 0
+        available = { has_political_power > 49 FRE_winter_peace_active = yes }
+        complete_effect = {
+            custom_effect_tooltip = FRE_winter_peace_break_tt
+            hidden_effect = { FRE_winter_peace_betray = yes }
+        }
+        ai_will_do = { factor = 0 }
+    }
+}

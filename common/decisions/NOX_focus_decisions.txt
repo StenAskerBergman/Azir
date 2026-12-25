@@ -6,13 +6,13 @@ NOX_trifarix_category = {
 		icon = generic_army_support
 		allowed = { original_tag = NOX }
 		visible = { has_completed_focus = NOX_the_hand_of_noxus }
-		available = { any_army_leader = { always = yes } }
+		available = { any_army_leader = { skill < 9 } NOT = { has_country_flag = NOX_witness_soldier_discount } NOT = { has_country_flag = NOX_officer_review_shared_wait } }
 		cost = 50
 		fire_only_once = no
 		days_re_enable = 180
 		complete_effect = {
-			random_army_leader = { add_skill_level = 1 }
-			NOX_trifarix_gain_might_5 = yes
+			if = { limit = { any_army_leader = { skill < 9 } NOT = { has_country_flag = NOX_witness_soldier_discount } NOT = { has_country_flag = NOX_officer_review_shared_wait } } set_country_flag = { flag = NOX_officer_review_shared_wait days = 180 } random_army_leader = { limit = { skill < 9 } add_skill_level = 1 } NOX_trifarix_gain_might_5 = yes }
+			else = { add_political_power = 50 }
 		}
 		ai_will_do = {
 			factor = 1
@@ -20,16 +20,27 @@ NOX_trifarix_category = {
 			modifier = { factor = 2 has_war = yes }
 		}
 	}
+	NOX_find_general_veteran = {
+		icon = generic_army_support
+		allowed = { original_tag = NOX }
+		visible = { has_completed_focus = NOX_the_hand_of_noxus has_country_flag = NOX_witness_soldier_discount }
+		available = { any_army_leader = { skill < 9 } NOT = { has_country_flag = NOX_officer_review_shared_wait } }
+		cost = 30
+		fire_only_once = no
+		complete_effect = { if = { limit = { has_country_flag = NOX_witness_soldier_discount any_army_leader = { skill < 9 } NOT = { has_country_flag = NOX_officer_review_shared_wait } } clr_country_flag = NOX_witness_soldier_discount set_country_flag = { flag = NOX_officer_review_shared_wait days = 180 } random_army_leader = { limit = { skill < 9 } add_skill_level = 1 } NOX_trifarix_gain_might_5 = yes } else = { add_political_power = 30 } }
+		ai_will_do = { factor = 1 }
+	}
 
 	NOX_political_favors = {
 		icon = generic_political_discourse
 		allowed = { original_tag = NOX }
 		visible = { has_completed_focus = NOX_the_faceless_seat }
 		available = {
-			OR = {
-				NOT = { NOX_trifarix_mechanic_active = yes }
-				check_variable = { NOX_trifarix_guile > 14 }
-			}
+			NOX_trifarix_mechanic_active = yes
+			NOX_trifarix_council_governs = yes
+			NOT = { has_idea = NOX_baseline_sealed_cabinet }
+			NOT = { has_idea = NOX_baseline_charter_of_obligations }
+			check_variable = { NOX_trifarix_guile > 14 }
 		}
 		cost = 25
 		fire_only_once = no

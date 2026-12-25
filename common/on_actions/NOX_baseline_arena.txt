@@ -1,0 +1,21 @@
+# A compact's second group is cancelled if its conditions cease to hold.
+on_actions = {
+ on_daily_NOX = {
+  effect = {
+   if = {
+    limit = {
+     has_country_flag = NOX_baseline_minotaur_volunteers_pending
+     OR = { NOT = { has_character = aurok } has_country_flag = NOX_baseline_captive_exhibitions }
+    }
+    clr_country_flag = NOX_baseline_minotaur_volunteers_pending
+    set_country_flag = NOX_baseline_minotaur_volunteers_cancelled
+    # An already-open arrival event supplies its own lapse notice.
+    if = {
+     limit = { NOT = { has_country_flag = NOX_minotaur_arrival_notice_open } NOT = { has_country_flag = NOX_minotaur_cancellation_notified } }
+     set_country_flag = NOX_minotaur_cancellation_notified
+     country_event = { id = nox_arena_baseline.4 days = 1 }
+    }
+   }
+  }
+ }
+}

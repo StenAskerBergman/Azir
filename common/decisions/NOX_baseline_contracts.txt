@@ -1,0 +1,56 @@
+NOX_trifarix_category = {
+	NOX_baseline_offer_warmason = {
+		icon = generic_construct_infrastructure
+		allowed = { original_tag = NOX }
+		visible = { has_country_flag = NOX_baseline_survey_open NOT = { has_country_flag = NOX_baseline_survey_closed } }
+		available = { NOX_warmason_offer_start_valid = yes }
+		cost = 20
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOX_warmason_offer_start_valid = yes }
+			set_country_flag = NOX_baseline_survey_offered
+			set_country_flag = NOX_warmason_survey_escrow_20
+			set_country_flag = { flag = NOX_baseline_survey_pending days = 30 }
+			WAR = { country_event = { id = nox_baseline_contracts.1 days = 1 } }
+			} else = { add_political_power = 20 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+	NOX_baseline_domestic_survey = {
+		icon = generic_construct_infrastructure
+		allowed = { original_tag = NOX }
+		visible = { has_country_flag = NOX_baseline_survey_open NOT = { has_country_flag = NOX_baseline_survey_closed } }
+		available = { NOT = { has_country_flag = NOX_baseline_survey_pending } }
+		cost = 0
+		fire_only_once = yes
+		complete_effect = { set_country_flag = NOX_baseline_survey_closed add_political_power = 15 }
+		ai_will_do = { factor = 1 }
+	}
+	NOX_baseline_offer_zaun = {
+		icon = generic_scientific_exchange
+		allowed = { original_tag = NOX }
+		visible = { has_country_flag = NOX_baseline_exchange_open NOT = { has_country_flag = NOX_baseline_exchange_closed } }
+		available = { has_capitulated = no capital_scope = { is_controlled_by = NOX } ZAU = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = ZAU } } NOT = { has_war_with = ZAU } NOT = { has_country_flag = NOX_baseline_exchange_offered } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = NOX_baseline_exchange_offered
+			set_country_flag = { flag = NOX_baseline_exchange_pending days = 30 }
+			ZAU = { country_event = { id = nox_baseline_contracts.2 days = 1 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+	NOX_baseline_domestic_workshop = {
+		icon = generic_scientific_exchange
+		allowed = { original_tag = NOX }
+		visible = { has_country_flag = NOX_baseline_exchange_open NOT = { has_country_flag = NOX_baseline_exchange_closed } }
+		available = { NOT = { has_country_flag = NOX_baseline_exchange_pending } }
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = NOX_baseline_exchange_closed
+			add_tech_bonus = { name = NOX_baseline_domestic_workshop bonus = 0.5 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

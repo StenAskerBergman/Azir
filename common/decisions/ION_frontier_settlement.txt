@@ -32,6 +32,7 @@ ION_frontier_settlement = {
 		}
 		complete_effect = {
 			clr_country_flag = ION_coast_territory_border_pending
+			NIO_preserve_requisitions_record = yes
 			68 = { transfer_state_to = ION }
 			ION = { ION_sett_review = yes }
 			70 = { transfer_state_to = ION }
@@ -83,20 +84,13 @@ ION_frontier_settlement = {
 			ION_coast_faelor_transfer_eligible = yes
 		}
 		complete_effect = {
+			if = { limit = { has_country_flag = ION_coast_territory_faelor_pending ION_coast_faelor_transfer_eligible = yes }
 			clr_country_flag = ION_coast_territory_faelor_pending
-			set_country_flag = ION_coast_peaceful_reunification
 			if = {
 				limit = { NIO = { NOT = { any_owned_state = { NOT = { state = 69 } } } } }
-				annex_country = { target = NIO transfer_troops = no }
+				NIO = { set_country_flag = NIO_legacy_faelor_confirmation set_country_flag = { flag = NIO_legacy_faelor_confirmation_window days = 14 } }
 			}
-			else = { 69 = { transfer_state_to = ION } }
-			add_stability = 0.045
-			country_event = { id = ionia_frontier_settlement.16 }
-			if = {
-				limit = { country_exists = NIO }
-				NIO = {
-					country_event = { id = ionia_frontier_settlement.16 }
-				}
+			else = { NIO_faelor_preserve_records = yes NIO_faelor_classify_settlement = yes 69 = { transfer_state_to = ION } country_event = { id = ionia_frontier_settlement.16 } NIO = { country_event = { id = ionia_frontier_settlement.16 } } }
 			}
 		}
 		ai_will_do = { factor = 5 }
@@ -131,8 +125,12 @@ ION_frontier_settlement = {
 		}
 		available = {
 			ION_coast_anti_imperial_eligible = yes
+			NOT = { has_country_flag = ION_coast_territory_border_pending }
+			NOT = { has_country_flag = ION_coast_territory_faelor_pending }
+			NIO = { NOT = { has_country_flag = NIO_registry_transfer_pending } NOT = { has_country_flag = NIO_registry_final_confirmation } NOT = { has_country_flag = NIO_legacy_faelor_confirmation } }
 		}
 		complete_effect = {
+			if = { limit = { ION_coast_anti_imperial_eligible = yes NOT = { has_country_flag = ION_coast_territory_border_pending } NOT = { has_country_flag = ION_coast_territory_faelor_pending } NIO = { has_country_flag = NIO_charter_compact_pending NOT = { has_country_flag = NIO_registry_transfer_pending } NOT = { has_country_flag = NIO_registry_final_confirmation } NOT = { has_country_flag = NIO_legacy_faelor_confirmation } } }
 			set_country_flag = ION_coast_compact_concluded
 			give_guarantee = NIO
 			give_military_access = NIO
@@ -144,6 +142,7 @@ ION_frontier_settlement = {
 				country_event = { id = ionia_frontier_settlement.20 }
 			}
 			country_event = { id = ionia_frontier_settlement.20 }
+			} else = { add_political_power = 25 }
 		}
 		ai_will_do = { factor = 4 }
 	}
@@ -179,12 +178,18 @@ NIO_frontier_settlement = {
 			NIO_charter_war_eligible = yes
 		}
 		complete_effect = {
+			if = { limit = { NIO_charter_war_eligible = yes NOT = { has_country_flag = NIO_charter_war_pending } }
+			if = { limit = { has_country_flag = NIO_charter_war_refused } set_country_flag = NIO_charter_war_ever_refused clr_country_flag = NIO_charter_war_refused }
+			clr_country_flag = NIO_charter_war_expired
+			clr_country_flag = NIO_charter_war_canceled
+			set_country_flag = NIO_charter_request_tracking
 			set_country_flag = NIO_charter_war_attempted
 			set_country_flag = { flag = NIO_charter_war_pending days = 30 }
 			set_country_flag = { flag = NIO_charter_war_cooldown days = 85 }
 			NOX = {
 				country_event = { id = ionia_frontier_settlement.1 }
 			}
+			} else = { add_political_power = 30 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -242,13 +247,20 @@ NIO_frontier_settlement = {
 		available = {
 			ION_coast_full_territorial_dialogue = yes
 			has_country_flag = NIO_settlement_council
-			NOT = { has_country_flag = NIO_imperial_campaign_authorized }
+			has_completed_focus = NIO_guarantee_households
+			NOT = { has_country_flag = NIO_sought_ionian_compact }
+			NOT = { has_country_flag = NIO_ionian_compact_concluded }
+			NOT = { has_country_flag = NIO_charter_compact_pending }
+			NOT = { NIO_campaign_manifest_authority = yes }
 		}
 		complete_effect = {
+			if = { limit = { ION = { has_country_flag = ION_coast_territory_invite } ION_coast_full_territorial_dialogue = yes has_country_flag = NIO_settlement_council has_completed_focus = NIO_guarantee_households NOT = { has_country_flag = NIO_sought_ionian_compact } NOT = { has_country_flag = NIO_ionian_compact_concluded } NOT = { has_country_flag = NIO_charter_compact_pending } NOT = { NIO_campaign_manifest_authority = yes } }
+			set_country_flag = NIO_registry_legacy_council_migrated
 			ION = {
 				clr_country_flag = ION_coast_territory_invite
 			}
 			set_country_flag = NIO_sought_reunification
+			}
 		}
 		ai_will_do = { factor = 3 modifier = { factor = 0.1 has_country_flag = NIO_imperial_charter } }
 	}
@@ -279,6 +291,7 @@ NIO_frontier_settlement = {
 			NOT = { ION = { has_country_flag = ION_coast_territory_border_cooldown } }
 		}
 		available = {
+			always = no # New proposals use the selected-state registry route.
 			ION_coast_border_transfer_eligible = yes
 		}
 		complete_effect = {
@@ -295,19 +308,26 @@ NIO_frontier_settlement = {
 		icon = generic_political_discourse
 		cost = 30
 		visible = {
-			has_country_flag = NIO_reunification_first_transfer
+			OR = { has_country_flag = NIO_reunification_first_transfer has_country_flag = NIO_registry_talks_accepted has_country_flag = NIO_sought_reunification }
 			NOT = { ION = { has_country_flag = ION_coast_peaceful_reunification } }
+			NOT = { ION = { has_country_flag = ION_faelor_full_settlement_receipt } }
+			NOT = { ION = { has_country_flag = ION_coast_mixed_reunification } }
+			NOT = { ION = { has_country_flag = ION_coast_reunification_history_unresolved } }
 			NOT = { ION = { has_country_flag = ION_coast_territory_faelor_cooldown } }
 		}
 		available = {
 			ION_coast_faelor_transfer_eligible = yes
+			NOT = { has_country_flag = NIO_registry_transfer_pending }
+			NOT = { has_country_flag = NIO_registry_final_confirmation }
 		}
 		complete_effect = {
+			if = { limit = { ION_coast_faelor_transfer_eligible = yes NOT = { has_country_flag = NIO_registry_transfer_pending } NOT = { has_country_flag = NIO_registry_final_confirmation } }
 			ION = {
 				set_country_flag = { flag = ION_coast_territory_faelor_pending days = 30 }
 				set_country_flag = { flag = ION_coast_territory_faelor_cooldown days = 70 }
 				country_event = { id = ionia_frontier_settlement.15 }
 			}
+			} else = { add_political_power = 30 }
 		}
 		ai_will_do = { factor = 2 modifier = { factor = 0.1 has_country_flag = NIO_imperial_charter } }
 	}
@@ -322,13 +342,19 @@ NIO_frontier_settlement = {
 		}
 		available = {
 			ION_coast_anti_imperial_eligible = yes
+			NOT = { has_country_flag = NIO_registry_transfer_pending }
+			NOT = { has_country_flag = NIO_registry_final_confirmation }
+			NOT = { has_country_flag = NIO_legacy_faelor_confirmation }
+			ION = { NOT = { has_country_flag = ION_coast_territory_border_pending } NOT = { has_country_flag = ION_coast_territory_faelor_pending } }
 		}
 		complete_effect = {
+			if = { limit = { ION_coast_anti_imperial_eligible = yes NOT = { has_country_flag = NIO_registry_transfer_pending } NOT = { has_country_flag = NIO_registry_final_confirmation } NOT = { has_country_flag = NIO_legacy_faelor_confirmation } ION = { NOT = { has_country_flag = ION_coast_territory_border_pending } NOT = { has_country_flag = ION_coast_territory_faelor_pending } } }
 			set_country_flag = { flag = NIO_charter_compact_cooldown days = 70 }
 			set_country_flag = { flag = NIO_charter_compact_pending days = 30 }
 			ION = {
 				country_event = { id = ionia_frontier_settlement.19 }
 			}
+			} else = { add_political_power = 30 }
 		}
 		ai_will_do = { factor = 4 }
 	}
@@ -342,28 +368,55 @@ NOX_frontier_settlement = {
 			NIO = { has_country_flag = NIO_charter_war_pending }
 		}
 		available = {
-			NIO_charter_war_eligible = yes
+			NOX_ionian_joint_ready = yes
+			OR = { NIO = { has_country_flag = NIO_imperial_campaign_authorized } has_equipment = { infantry_equipment_1 > 599 } }
 		}
 		complete_effect = {
+			if = { limit = { NOX_ionian_joint_ready = yes NIO = { has_country_flag = NIO_charter_war_pending } OR = { NIO = { has_country_flag = NIO_imperial_campaign_authorized } has_equipment = { infantry_equipment_1 > 599 } } }
 			NIO = {
 				clr_country_flag = NIO_charter_war_pending
+				clr_country_flag = NIO_charter_request_tracking
 				clr_country_flag = NIO_charter_war_refused
 			}
-			create_wargoal = { type = annex_everything target = ION }
+			set_country_flag = NOX_ionian_commission_active
+			set_country_flag = NOX_ionian_countdown_managed set_variable = { var = NOX_ionian_days_left value = 70 }
+			clr_country_flag = NOX_basilich_audit_pause_used clr_country_flag = NOX_basilich_audit_pausing
+			clr_country_flag = NOX_ionian_nio_authority_interrupted
+			clr_country_flag = NOX_ionian_nio_charter clr_country_flag = NOX_ionian_nio_military clr_country_flag = NOX_ionian_nio_rose clr_country_flag = NOX_ionian_nio_council
+			if = { limit = { NIO = { has_country_flag = NIO_imperial_charter } } set_country_flag = NOX_ionian_nio_charter }
+			if = { limit = { NIO = { has_country_flag = NIO_military_directorate } } set_country_flag = NOX_ionian_nio_military }
+			if = { limit = { NIO = { has_country_flag = NIO_rose_directorate } } set_country_flag = NOX_ionian_nio_rose }
+			if = { limit = { NIO = { has_country_flag = NIO_settlement_council } } set_country_flag = NOX_ionian_nio_council }
+			clr_country_flag = NOX_ionian_vote_window clr_country_flag = NOX_ionian_vote_might_signed clr_country_flag = NOX_ionian_vote_vision_signed clr_country_flag = NOX_ionian_vote_guile_signed
+			set_country_flag = { flag = NOX_ionian_commission_window days = 70 }
+			set_country_flag = { flag = NOX_ionian_commission_preparing days = 35 }
+			if = { limit = { has_country_leader = { character = swainn ruling_only = yes } } set_country_flag = NOX_ionian_chair_swain }
+			else_if = { limit = { NOX_charter_chamber_governs = yes } set_country_flag = NOX_ionian_chair_chamber }
+			else_if = { limit = { has_country_flag = NOX_emergency_secretariat_active has_country_leader = { character = NOX_acting_secretariat ruling_only = yes } } set_country_flag = NOX_ionian_chair_secretariat }
+			if = { limit = { NIO = { NOT = { has_country_flag = NIO_imperial_campaign_authorized } } }
+				send_equipment = { target = NIO type = infantry_equipment_1 amount = 600 old_prioritised = yes }
+				NIO = { set_country_flag = NIO_imperial_campaign_authorized set_country_flag = NIO_campaign_stock_transfer_recorded army_experience = 15 }
+			}
 			NIO = {
-				if = {
-					limit = { NOT = { has_country_flag = NIO_imperial_campaign_authorized } }
-					set_country_flag = NIO_imperial_campaign_authorized
-					add_equipment_to_stockpile = { type = infantry_equipment amount = 600 producer = NOX }
-					army_experience = 15
-				}
+				clr_country_flag = NIO_manifest_managed_approval clr_country_flag = NIO_manifest_swain_approval clr_country_flag = NIO_manifest_darius_approval clr_country_flag = NIO_manifest_chamber_approval clr_country_flag = NIO_manifest_secretariat_approval
+				set_country_flag = NIO_expeditionary_command_managed
+				if = { limit = { NOX = { has_country_flag = NOX_ionian_chair_swain } } set_country_flag = NIO_manifest_managed_approval set_country_flag = NIO_manifest_swain_approval }
+				else_if = { limit = { NOX = { has_country_flag = NOX_ionian_chair_chamber } } set_country_flag = NIO_manifest_managed_approval set_country_flag = NIO_manifest_chamber_approval }
+				else_if = { limit = { NOX = { has_country_flag = NOX_ionian_chair_secretariat } } set_country_flag = NIO_manifest_managed_approval set_country_flag = NIO_manifest_secretariat_approval }
 			}
 			ION = {
+				clr_country_flag = ION_expedition_hearing_held
+				clr_country_flag = ION_expedition_hearing_window
+				clr_country_flag = ION_expedition_warning_received
+				66 = { clr_state_flag = ION_warning_bahrl_pending }
+				79 = { clr_state_flag = ION_warning_shon_pending }
+				set_country_flag = ION_expedition_warning_received
 				country_event = { id = ionia_frontier_settlement.22 }
 			}
 			NIO = {
 				country_event = { id = ionia_frontier_settlement.2 }
 			}
+			} else = { add_political_power = 40 }
 		}
 		ai_will_do = { factor = 1 modifier = { factor = 4 NIO = { has_country_flag = NIO_military_directorate } } modifier = { factor = 0.5 is_historical_focus_on = yes } }
 	}
@@ -380,6 +433,9 @@ NOX_frontier_settlement = {
 		complete_effect = {
 			NIO = {
 				clr_country_flag = NIO_charter_war_pending
+				clr_country_flag = NIO_charter_request_tracking
+				clr_country_flag = NIO_manifest_managed_approval
+				clr_country_flag = NIO_manifest_swain_approval clr_country_flag = NIO_manifest_darius_approval clr_country_flag = NIO_manifest_chamber_approval clr_country_flag = NIO_manifest_secretariat_approval
 				set_country_flag = NIO_charter_war_refused
 				country_event = { id = ionia_frontier_settlement.3 }
 			}

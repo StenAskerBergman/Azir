@@ -1,6 +1,7 @@
 """Static contract for Irelia's five independent governments. No game launch."""
 from pathlib import Path
 import re
+from check_champion_formation_links import direct_blocks, strip_comments
 
 ROOT = Path(__file__).resolve().parents[1]
 SEATS = ("ION", "BHL", "SXN", "HJO", "ZHY")
@@ -13,7 +14,8 @@ def read(path):
 def helpers(script):
     """Index the concrete top-level scripted effects and triggers by name."""
     blocks = {}
-    for name, body in re.findall(r"^(nvf_\w+) = \{(.*?)^\}", script, re.M | re.S):
+    for name, body in direct_blocks(strip_comments(script)):
+        assert name.startswith('nvf_'), name
         assert name not in blocks, name
         blocks[name] = " ".join(body.split())
     return blocks
@@ -44,6 +46,11 @@ def main():
         invading = triggers[f"nvf_invading_{target}"]
         assert f"has_country_flag = nvf_target@{target}" in invading
         assert f"has_offensive_war_with = {target}" in invading
+        for guard in ('exists = yes', 'has_capitulated = no', 'has_civil_war = no'):
+            assert guard in invading, (target, guard)
+        assert 'NOR = { ' + ' '.join(f'original_tag = {seat}' for seat in SEATS) + ' }' in invading
+    assert 'has_defensive_war = yes' in triggers['nvf_attacked']
+    assert 'any_enemy_country = { nvf_invading_PREV = yes }' in triggers['nvf_attacked']
     request = triggers["nvf_request_valid"]
     assert "has_defensive_war = yes" in request and "nvf_invading_ROOT = yes" in request
     assert "has_country_flag = nvf_called@ROOT" in request and "has_country_flag = nvf_recent@ROOT" in request
@@ -99,12 +106,22 @@ def main():
         assert "nvf_recalled" in triggers[f"nvf_can_aid_{tag}"]
         fight_gate = triggers[f"nvf_can_fight_{tag}"]
         assert "has_truce_with = ROOT" in fight_gate and "has_non_aggression_pact_with = ROOT" in fight_gate
+        for guard in ('has_war_with = ROOT', 'has_guaranteed = ROOT',
+                      'is_guaranteed_by = ROOT', 'is_subject_of = ROOT'):
+            assert guard in fight_gate, (tag, guard)
         assert f"nvf_fight_{tag} = yes" in fight
         assert script.count(f"nvf_fight_{tag} = yes") == 1
         war = effects[f"nvf_fight_{tag}"]
+        # Aid and military entry must record the reply just as declining does.
+        for response in ("send_aid", "fight"):
+            effect = f"nvf_{response}_{tag}"
+            assert effects[effect].startswith(f"nvf_answer_{tag} = yes "), effect
         assert "add_to_war = {" in war and "single_target_only = yes" in war
         assert "enemy = event_target:nvf_enemy" in war and f"targeted_alliance = {tag}" in war
-        assert "has_war_support < 0.40" in war and "add_stability = -0.03" in war
+        # A failed entry must not charge the low-support stability penalty.
+        penalty = ("if = { limit = { has_war_with = event_target:nvf_enemy } "
+                   "if = { limit = { has_war_support < 0.40 } add_stability = -0.03 } }")
+        assert penalty in war.partition("add_to_war = {")[2] and war.count("add_stability =") == 1, tag
         index = effects[f"nvf_index_{tag}"]
         assert f"NOT = {{ has_war_with = {tag} }} }} nvf_clear_call_{tag} = yes" in index
         assert f"limit = {{ has_country_flag = nvf_target@{tag} }}" in index

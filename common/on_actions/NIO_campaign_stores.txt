@@ -1,0 +1,18 @@
+on_actions = { on_daily_NIO = { effect = {
+ # A tracked, otherwise valid request may expire; invalidated requests do not count as refusal.
+ if = { limit = { has_country_flag = NIO_charter_request_tracking has_country_flag = NIO_charter_war_pending NOT = { NIO_charter_war_eligible = yes } }
+  clr_country_flag = NIO_charter_request_tracking clr_country_flag = NIO_charter_war_pending set_country_flag = NIO_charter_war_canceled
+ }
+ else_if = { limit = { has_country_flag = NIO_charter_request_tracking NOT = { has_country_flag = NIO_charter_war_pending } }
+  clr_country_flag = NIO_charter_request_tracking
+  if = { limit = { NIO_charter_war_eligible = yes } set_country_flag = NIO_charter_war_expired }
+  else = { set_country_flag = NIO_charter_war_canceled }
+ }
+ # Only new completions are managed; legacy unmarked ideas are not retroactively removed.
+ if = { limit = { has_country_flag = NIO_campaign_stores_managed }
+  if = { limit = { NIO_campaign_manifest_authority = yes NOT = { has_country_flag = NIO_joint_petitions_closed } } if = { limit = { NOT = { has_idea = NIO_expeditionary_stores } } add_ideas = NIO_expeditionary_stores } }
+  else = { if = { limit = { has_idea = NIO_expeditionary_stores } remove_ideas = NIO_expeditionary_stores } }
+ }
+} }
+ on_state_control_changed = { effect = { if = { limit = { FROM.FROM = { has_state_flag = NIO_return_stores_site } NIO = { exists = yes has_country_flag = NIO_return_stores_active } } NIO = { set_country_flag = NIO_return_stores_interrupted } } } }
+}

@@ -1,0 +1,5 @@
+on_actions = {
+ on_war = { effect = { if = { limit = { tag = NIO has_country_flag = NIO_open_gates_active } set_country_flag = NIO_open_gates_interrupted } } }
+ # Record an observed loss of the last eligible post even if it is recovered before the daily check.
+ on_state_control_changed = { effect = { if = { limit = { FROM.FROM = { OR = { state = 68 state = 69 state = 70 } } NIO = { exists = yes has_country_flag = NIO_open_gates_active NOT = { NIO_open_gates_valid = yes } } } NIO = { set_country_flag = NIO_open_gates_interrupted } } } }
+}

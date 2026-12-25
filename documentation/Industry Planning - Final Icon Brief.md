@@ -1,6 +1,6 @@
 # Organisation of Labour · Final icon brief
 
-Approved design, 14 December 2026. This is a production reference. The artwork below is a preview. Final individual textures, bindings and in-game checks remain pending.
+Approved design, 14 December 2026. This is a production reference. The artwork below is a preview. Individual textures and bindings installed 15 December 2026. See [native-size preview](../diagnostics/industry-990/industry-planning/paths-native.png). In-game checks remain pending.
 
 ![Approved headings and numbered icon concepts](../diagnostics/industry-990/industry-planning/numbered.png)
 

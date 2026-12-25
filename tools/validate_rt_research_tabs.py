@@ -4,11 +4,11 @@ from __future__ import annotations
 import re
 from pathlib import Path
 from PIL import Image, ImageChops
+from check_champion_formation_links import direct_blocks, strip_comments
 from rt_research_tabs import (ROOT, GAME, CUSTOM_TABS, ORIGINAL_COLUMNS, FRAME_SIZE,
-                              PAGE_Y, PAGE_BOTTOM, normalize_layout)
+                              PAGE_Y, PAGE_BOTTOM, campaign_slot, normalize_layout, LIVE_END, live_end_slot)
 
-LAYERS = [GAME, Path('E:/SteamLibrary/steamapps/workshop/content/394360/3032467701'),
-          Path('E:/SteamLibrary/steamapps/workshop/content/394360/3297129305'), ROOT]
+LAYERS = [GAME, Path('E:/SteamLibrary/steamapps/workshop/content/394360/3032467701'), ROOT]
 
 
 def effective_sprites() -> dict:
@@ -42,24 +42,47 @@ def texture_path(relative: str, layers=LAYERS) -> Path:
 
 
 def main() -> None:
-    from build_owb_creature_research import TAB_ORDER, HORSE
+    from build_owb_creature_research import TAB_ORDER, HORSE, VEHICLES
     gui = (ROOT/'interface/countrytechtreeview.gui').read_text(encoding='utf-8-sig')
     assert normalize_layout(gui) == gui, 'Research tab layout is not normalized'
     assert re.search(r'name = "folder_tabs"\s+position = \{ x=0 y=7 \}\s+size = \{ width = 100%% height = 78 \}\s+horizontalScrollbar = "bottom_horizontal_slider"',gui)
     panels = re.findall(r'name = "(\w+folder)"\s+position = \{ x=0 y=(\d+) \}\s+size = \{ width = 100%% height = 100%% \}\s+margin = \{ top = 13 left = (?:0|13) bottom = (\d+) right = 25 \}',gui)
     folders = {folder for group in ORIGINAL_COLUMNS for folder in group} | set(CUSTOM_TABS)
-    campaign = [f for f in TAB_ORDER if f != HORSE] if 'fallout_infantry_folder_tab' in gui else []
+    campaign = [('rt_riders_folder' if folder == VEHICLES else folder)
+                for folder in TAB_ORDER if folder != HORSE] if 'fallout_infantry_folder_tab' in gui else []
     if campaign:
         tags = (ROOT/'common/technology_tags/00_technology.txt').read_text(encoding='utf-8-sig')
+        folder_rules = dict(direct_blocks(dict(direct_blocks(strip_comments(tags)))['technology_folders']))
+        # HOI4 looks up both widgets even for folders with available = { always = no }.
+        folders.add(VEHICLES)
+        registered = {name for name, body in folder_rules.items()
+                      if not re.search(r'(?m)^\s*doctrine\s*=\s*yes\b', body)}
+        assert registered == folders | set(campaign), registered ^ (folders | set(campaign))
+        visible = {'rt_air_combat_folder', 'rt_beasts_research_folder'}
+        conditional = {
+            'rt_chemical_research_folder': 'OR = { has_country_flag = rt_doctrine_show_chemtech has_country_flag = rt_doctrine_show_shimmer }',
+            'rt_hextech_research_folder': 'has_country_flag = rt_doctrine_show_hextech',
+            'fallout_air_folder': 'has_tech = air_tech_level_tribal',
+        }
+        for folder in visible:
+            assert 'available' not in dict(direct_blocks(folder_rules[folder])), folder
+        for folder, requirement in conditional.items():
+            available = dict(direct_blocks(folder_rules[folder]))['available']
+            assert ' '.join(available.split()) == requirement, folder
         for folder in folders - set(campaign):
+            if folder in visible or folder in conditional:
+                continue
             assert re.search(r'(?ms)^\s*'+folder+r'\s*=\s*\{(?:(?!^\t\}).)*?available\s*=\s*\{\s*always\s*=\s*no', tags), folder
         folders.update(campaign)
-    assert len(panels)==len(folders) and {name for name,_,_ in panels}==folders, panels
+    panel_names = {name for name, _, _ in panels}
+    assert panel_names == folders, panel_names ^ folders
+    assert len(panels) == len(folders), 'Duplicate research panel'
     assert all(int(y)==PAGE_Y and int(bottom)==PAGE_BOTTOM for _,y,bottom in panels)
     sheets = set()
     sprites = effective_sprites()
     buttons = re.findall(r'(?ms)^\t\t\tbuttonType = \{\n(.*?)^\t\t\t\}',gui)
     expected = {folder+'_tab' for folder in folders}
+    strip_end = 22 + (live_end_slot(LIVE_END[-1]) + 1 if campaign else 20) * FRAME_SIZE[0]
     boxes = {}; names_seen = set(); ownership = []
     for body in buttons:
         name = re.search(r'name = "([^"]+)"',body)[1]
@@ -77,11 +100,17 @@ def main() -> None:
             rgba = image.convert('RGBA')
         folder = name.removesuffix('_tab')
         if folder in campaign:
-            assert texture.stem.startswith('rt_tab_'), texture
+            if folder == 'rt_riders_folder':
+                assert texture.stem == 'rt_beasts_tab', texture
+            else:
+                assert texture.stem.startswith('rt_tab_'), texture
             sheets.add(texture)
             for x0 in (0,91):
                 bottom = rgba.crop((x0,0,x0+91,61)).getchannel('A').getbbox()[3]
-                assert 7+bottom-1 == PAGE_Y, (name,bottom)
+                if folder == 'rt_riders_folder':
+                    assert bottom == 55, (name, bottom)
+                else:
+                    assert 7+bottom-1 == PAGE_Y, (name,bottom)
         if folder in campaign or (folder in CUSTOM_TABS and not name.startswith('rt_land_doctrine')):
             assert path.parent==ROOT/'interface', path
             header = texture.read_bytes()[:128]
@@ -93,14 +122,18 @@ def main() -> None:
                 assert max(hi-lo for lo,hi in icon.getextrema())>30, (name,frame,'blank glyph')
             assert ImageChops.difference(rgba.crop((0,0,91,61)).convert('RGB'),rgba.crop((91,0,182,61)).convert('RGB')).getbbox(), name
         x,y = map(int,re.search(r'position = \{ x = (\d+) y = (\d+) \}',body).groups())
-        assert 0<=x and x+91<=1842 and y==0, (name,x,y)
-        if folder in campaign:
-            assert x == 22 + campaign.index(folder)*91, (folder,x)
+        assert 0<=x and x+91<=strip_end and y==0, (name,x,y)
+        if folder in LIVE_END:
+            assert x == 22 + live_end_slot(folder)*91, (folder,x)
+        elif folder in campaign:
+            assert x == 22 + campaign_slot(campaign.index(folder))*91, (folder,x)
         boxes[name]=(x,y,x+91,y+61)
         ownership.append(f'{name}: {path.relative_to(path.parents[1])} -> {relative}')
     assert names_seen==expected, expected-names_seen
     if campaign:
         assert len(sheets) == 15, sheets
+        assert boxes['fallout_naval_folder_tab'][2] == boxes['fallout_naval_modules_folder_tab'][0]
+        assert boxes['fallout_industry_folder_tab'][0] - boxes['fallout_naval_modules_folder_tab'][2] == FRAME_SIZE[0]
     allowed={frozenset(folder+'_tab' for folder in group) for group in ORIGINAL_COLUMNS if len(group)>1}
     pairs=list(boxes.items())
     for i,(left,a) in enumerate(pairs):
@@ -110,7 +143,16 @@ def main() -> None:
                 continue  # Disabled legacy strip occupies the same columns.
             if overlaps:
                 assert frozenset((left,right)) in allowed, (left,right,'overlapping hitboxes')
-    assert boxes['rt_earned_powers_folder_tab'][2]==1842
+    if campaign:
+        active = set(campaign) | set(LIVE_END)
+        ordered = [f for f in folder_rules if f in active]
+        assert ordered[-2:] == ['fallout_tech_level_folder', 'fallout_focus_tree_folder']
+        bounds = [boxes[f + '_tab'] for f in ordered]
+        assert all(a[2] <= b[0] for a, b in zip(bounds, bounds[1:])), 'Active tabs overlap or cycle out of order'
+        assert bounds[-2][0] - bounds[-3][2] == FRAME_SIZE[0]
+        assert bounds[-2][2] == bounds[-1][0] and bounds[-1][2] == strip_end
+    else:
+        assert boxes['rt_earned_powers_folder_tab'][2] == strip_end
     assert 'quadTextureSprite = "GFX_land_doctrine_folder_tab"' in next(b for b in buttons if 'name = "rt_land_doctrine_folder_tab"' in b)
     print(f'Research tabs PASS: {len(boxes)} buttons, {len(panels)} panels, two frames per button, no unapproved overlaps or sprite conflicts.')
     for line in ownership:

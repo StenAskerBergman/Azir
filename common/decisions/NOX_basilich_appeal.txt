@@ -1,0 +1,30 @@
+NOX_trifarix_category = {
+ NOX_basilich_pay_families = {
+  icon = generic_political_discourse cost = 40 fire_only_once = no
+  visible = { has_country_flag = NOX_basilich_appeal_open NOT = { has_country_flag = NOX_basilich_strike } }
+  available = { NOX_basilich_appeal_authority = yes has_country_flag = NOX_basilich_levy_coercive }
+  complete_effect = { if = { limit = { has_country_flag = NOX_basilich_appeal_open NOX_basilich_appeal_authority = yes has_country_flag = NOX_basilich_levy_coercive } NOX_basilich_settle_appeal = yes } else = { add_political_power = 40 } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_basilich_refuse_appeal = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = NOX_basilich_appeal_open NOT = { has_country_flag = NOX_basilich_strike } }
+  available = { NOX_basilich_appeal_authority = yes has_country_flag = NOX_basilich_levy_coercive }
+  complete_effect = { if = { limit = { has_country_flag = NOX_basilich_appeal_open NOX_basilich_appeal_authority = yes has_country_flag = NOX_basilich_levy_coercive }
+   clr_country_flag = NOX_basilich_appeal_open add_stability = -0.05
+   if = { limit = { NOT = { has_country_flag = NOX_basilich_first_appeal_refused } } set_country_flag = NOX_basilich_first_appeal_refused set_country_flag = NOX_basilich_appeal_waiting set_country_flag = { flag = NOX_basilich_appeal_delay days = 90 } }
+   else = { set_country_flag = NOX_basilich_strike }
+  } }
+  ai_will_do = { factor = 0 }
+ }
+ NOX_basilich_hear_striking_families = {
+  icon = generic_political_discourse cost = 50 fire_only_once = no days_remove = 35
+  visible = { has_country_flag = NOX_basilich_strike }
+  available = { NOX_basilich_appeal_authority = yes NOT = { has_country_flag = NOX_basilich_strike_hearing_active } }
+  complete_effect = { if = { limit = { has_country_flag = NOX_basilich_strike NOX_basilich_appeal_authority = yes NOT = { has_country_flag = NOX_basilich_strike_hearing_active } } clr_country_flag = NOX_basilich_strike_hearing_interrupted set_country_flag = NOX_basilich_strike_hearing_active } else = { add_political_power = 50 } }
+  cancel_trigger = { OR = { NOT = { NOX_basilich_appeal_authority = yes } has_country_flag = NOX_basilich_strike_hearing_interrupted NOT = { has_country_flag = NOX_basilich_strike } } }
+  cancel_effect = { if = { limit = { has_country_flag = NOX_basilich_strike_hearing_active } clr_country_flag = NOX_basilich_strike_hearing_active clr_country_flag = NOX_basilich_strike_hearing_interrupted add_political_power = 50 } }
+  remove_effect = { if = { limit = { has_country_flag = NOX_basilich_strike_hearing_active NOT = { has_country_flag = NOX_basilich_strike_hearing_interrupted } has_country_flag = NOX_basilich_strike NOX_basilich_appeal_authority = yes } clr_country_flag = NOX_basilich_strike_hearing_active NOX_basilich_settle_appeal = yes } else = { if = { limit = { has_country_flag = NOX_basilich_strike_hearing_active } clr_country_flag = NOX_basilich_strike_hearing_active clr_country_flag = NOX_basilich_strike_hearing_interrupted add_political_power = 50 } } }
+  ai_will_do = { factor = 1 }
+ }
+}

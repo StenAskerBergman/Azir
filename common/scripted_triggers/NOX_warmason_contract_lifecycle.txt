@@ -1,0 +1,20 @@
+NOX_warmason_contract_valid = {
+ NOX = { exists = yes has_capitulated = no has_country_flag = NOX_baseline_survey_active capital_scope = { is_controlled_by = NOX } }
+ WAR = { exists = yes has_capitulated = no has_country_flag = NOX_baseline_survey_active capital_scope = { is_controlled_by = WAR } }
+ NOX = { NOT = { has_war_with = WAR } }
+}
+NOX_warmason_offer_start_valid = {
+ has_country_flag = NOX_baseline_survey_open
+ NOT = { has_country_flag = NOX_baseline_survey_closed }
+ NOT = { has_country_flag = NOX_baseline_survey_offered }
+ NOT = { has_country_flag = NOX_baseline_survey_pending }
+ NOT = { has_idea = NOX_baseline_survey_contract }
+ WAR = { NOT = { has_country_flag = WAR_survey_offer_pending } }
+ WAR = { NOT = { has_country_flag = WAR_survey_offer_accepted } }
+ WAR = { NOT = { has_country_flag = WAR_imperial_survey_paid } }
+ WAR = { NOT = { has_idea = NOX_baseline_survey_contract } }
+ has_capitulated = no
+ capital_scope = { is_controlled_by = NOX }
+ WAR = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = WAR } }
+ NOT = { has_war_with = WAR }
+}

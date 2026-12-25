@@ -41,7 +41,7 @@ Prepared for the current shared checkout at Git HEAD `ff5b149d9dcc`, which also 
 
 ### Leona assignment and guard observation - added 28 November 2026
 
-In each Eclipse choice, record which country owns Leona and whether she retains her field-marshal role before and after the split, victory and reload. Check the Leona guard decision and any previously created guard template on both sides. The current decision requires Leona to be present and ruling; her definition also supplies a field-marshal role. `TAR_establish_eclipse_rebels` explicitly transfers Rahvun, Diana, Aphelios and Alune, but has no explicit Leona transfer. The source does not establish where the engine places her or which side the author intends in every route. Record the observed assignment without assuming it, and report any modelled formation that remains where she is absent. This is a draft test step, not a completed playtest.
+In each Eclipse choice, record which country owns Leona and whether she retains her field-marshal role before and after the split, victory and reload. Check the Leona guard decision and any previously created guard template on both sides. The current decision requires Leona to be present and ruling; her definition also supplies a field-marshal role. `TAR_establish_eclipse_rebels` explicitly assigns Leona and Rahvun to the Solari side and Diana, Aphelios, Alune and Cygnus to the Lunari side. Verify the resulting ownership in both orientations. Record the observed assignment without assuming it, and report any modelled formation that remains where she is absent. This is a draft test step, not a completed playtest.
 
 ## High-command adviser slot repair — 29 November 2026
 

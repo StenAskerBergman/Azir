@@ -1,0 +1,139 @@
+add_namespace = tcmatrix
+
+country_event = {
+    id = tcmatrix.2
+    title = tcmatrix.2.t
+    desc = tcmatrix.2.d
+    picture = GFX_PIL_ZAU_paper
+    is_triggered_only = yes
+    option = {
+        name = tcmatrix.2.a
+        trigger = { TC_table_ready_B = yes ZAU = { has_country_flag = TC_table_pending_B } }
+        ai_chance = { base = 4 }
+        ZAU = { clr_country_flag = TC_table_pending_B }
+        ZAU = { TC_Z_transfer = yes } ZAU = { add_timed_idea = { idea = TC_terms_B_ZAU days = 180 } } PLT = { add_timed_idea = { idea = TC_terms_B_PLT days = 180 } }
+    }
+    option = {
+        name = tcmatrix.2.b
+        ai_chance = { base = 2 }
+        if = {
+            limit = { TC_table_ready_B = yes ZAU = { has_country_flag = TC_table_pending_B } }
+            ZAU = { clr_country_flag = TC_table_pending_B TC_Z_refuse = yes }
+        }
+    }
+}
+
+country_event = {
+    id = tcmatrix.3
+    title = tcmatrix.3.t
+    desc = tcmatrix.3.d
+    picture = GFX_PIL_ZAU_paper
+    is_triggered_only = yes
+    option = {
+        name = tcmatrix.3.a
+        trigger = { TC_table_ready_C = yes ZAU = { has_country_flag = TC_table_pending_C } }
+        ai_chance = { base = 1 modifier = { factor = 0 NOT = { has_stability < 0.30 } } }
+        ZAU = { clr_country_flag = TC_table_pending_C }
+        TC_end_lien = yes TC_P_cession = yes clr_country_flag = TC_C_notice clr_country_flag = TC_table_pending_C_release ZAU = { puppet = PLT }
+    }
+    option = {
+        name = tcmatrix.3.b
+        ai_chance = { base = 2 }
+        if = {
+            limit = { TC_table_ready_C = yes ZAU = { has_country_flag = TC_table_pending_C } }
+            ZAU = { clr_country_flag = TC_table_pending_C  }
+        }
+    }
+}
+
+country_event = {
+    id = tcmatrix.10
+    title = tcmatrix.10.t
+    desc = tcmatrix.10.d
+    picture = GFX_PIL_ZAU_paper
+    is_triggered_only = yes
+    option = {
+        name = tcmatrix.10.a
+        trigger = { TC_table_ready_C_release = yes PLT = { has_country_flag = TC_table_pending_C_release } }
+        ai_chance = { base = 2 }
+        PLT = { clr_country_flag = TC_table_pending_C_release }
+        PLT = { clr_country_flag = TC_C_notice } end_puppet = PLT
+    }
+    option = {
+        name = tcmatrix.10.b
+        ai_chance = { base = 2 }
+        if = {
+            limit = { TC_table_ready_C_release = yes PLT = { has_country_flag = TC_table_pending_C_release } }
+            PLT = { clr_country_flag = TC_table_pending_C_release  }
+        }
+    }
+}
+
+country_event = {
+    id = tcmatrix.4
+    title = tcmatrix.4.t
+    desc = tcmatrix.4.d
+    picture = GFX_PIL_ZAU_paper
+    is_triggered_only = yes
+    option = {
+        name = tcmatrix.4.a
+        trigger = { TC_table_ready_D = yes PLT = { has_country_flag = TC_table_pending_D } }
+        ai_chance = { base = 4 }
+        PLT = { clr_country_flag = TC_table_pending_D }
+        TC_Z_settle = yes ZAU = { add_timed_idea = { idea = TC_terms_D_ZAU days = 180 } } PLT = { add_timed_idea = { idea = TC_terms_D_PLT days = 180 } }
+    }
+    option = {
+        name = tcmatrix.4.b
+        ai_chance = { base = 2 }
+        if = {
+            limit = { TC_table_ready_D = yes PLT = { has_country_flag = TC_table_pending_D } }
+            PLT = { clr_country_flag = TC_table_pending_D  }
+        }
+    }
+}
+
+country_event = {
+    id = tcmatrix.5
+    title = tcmatrix.5.t
+    desc = tcmatrix.5.d
+    picture = GFX_PIL_ZAU_paper
+    is_triggered_only = yes
+    option = {
+        name = tcmatrix.5.a
+        trigger = { TC_table_ready_E = yes ZAU = { has_country_flag = TC_table_pending_E } }
+        ai_chance = { base = 4 }
+        ZAU = { clr_country_flag = TC_table_pending_E }
+        PLT = { add_timed_idea = { idea = TC_terms_E_PLT days = 180 } } ZAU = { add_timed_idea = { idea = TC_terms_E_ZAU days = 180 } }
+    }
+    option = {
+        name = tcmatrix.5.b
+        ai_chance = { base = 2 }
+        if = {
+            limit = { TC_table_ready_E = yes ZAU = { has_country_flag = TC_table_pending_E } }
+            ZAU = { clr_country_flag = TC_table_pending_E  }
+        }
+    }
+}
+
+country_event = {
+    id = tcmatrix.11
+    title = tcmatrix.11.t
+    desc = tcmatrix.11.d
+    picture = GFX_PIL_ZAU_paper
+    is_triggered_only = yes
+    option = {
+        name = tcmatrix.11.a
+        trigger = { TC_table_ready_E_reverse = yes PLT = { has_country_flag = TC_table_pending_E_reverse } }
+        ai_chance = { base = 4 }
+        PLT = { clr_country_flag = TC_table_pending_E_reverse }
+        PLT = { add_timed_idea = { idea = TC_terms_E_PLT days = 180 } } ZAU = { add_timed_idea = { idea = TC_terms_E_ZAU days = 180 } }
+    }
+    option = {
+        name = tcmatrix.11.b
+        ai_chance = { base = 2 }
+        if = {
+            limit = { TC_table_ready_E_reverse = yes PLT = { has_country_flag = TC_table_pending_E_reverse } }
+            PLT = { clr_country_flag = TC_table_pending_E_reverse  }
+        }
+    }
+}

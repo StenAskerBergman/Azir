@@ -1,0 +1,173 @@
+# WIN scope. Honouring the pledge never licenses a later betrayal.
+WIN_break_restraint = {
+    if = {
+        limit = {
+            has_country_flag = WIN_pledge_restraint
+            NOT = { has_country_flag = WIN_restraint_broken }
+        }
+        set_country_flag = WIN_restraint_broken
+        clr_country_flag = WIN_promise_kept
+        if = { limit = { has_idea = WIN_pledge_restraint } remove_ideas = WIN_pledge_restraint }
+        if = { limit = { has_idea = WIN_promise_kept } remove_ideas = WIN_promise_kept }
+        add_timed_idea = { idea = WIN_broken_word days = 180 }
+        country_event = WIN_local.8
+    }
+}
+
+WIN_review_restraint = {
+    if = {
+        limit = { WIN_restraint_ready = yes }
+        set_country_flag = WIN_promise_kept
+        remove_ideas = WIN_pledge_restraint
+        add_ideas = WIN_promise_kept
+        add_political_power = 50
+        country_event = WIN_local.7
+    }
+}
+
+# The selected target travels with this event chain, never in a global slot.
+WIN_depart_local_raid = {
+    if = {
+        limit = {
+            WIN_raid_can_prepare = yes
+            WIN_raid_idle = yes
+            event_target:WIN_local_victim = { WIN_local_target = yes }
+            OR = {
+                NOT = { has_country_flag = WIN_raid_limited }
+                AND = { WIN_survival_need = yes NOT = { has_country_flag = WIN_restraint_broken } }
+            }
+        }
+        WIN_raid_commit_kit = yes
+        set_country_flag = WIN_raid_active
+        activate_mission = WIN_raid_recovery
+        set_country_flag = { flag = WIN_raid_recovering days = 120 value = 1 }
+        if = {
+            limit = { has_country_flag = WIN_raid_limited }
+            add_manpower = -250
+        }
+        else = {
+            WIN_break_restraint = yes
+            add_manpower = -500
+        }
+        event_target:WIN_local_victim = {
+            set_country_flag = { flag = WIN_raid_warned days = 15 value = 1 }
+            country_event = WIN_local.2
+        }
+        country_event = { id = WIN_local.3 days = 14 }
+    }
+    else = {
+        if = {
+            limit = { has_country_flag = WIN_raid_limited }
+            add_political_power = 15
+            clr_country_flag = WIN_raid_limited
+        }
+        else = { add_political_power = 25 }
+        country_event = WIN_local.6
+        WIN_review_restraint = yes
+    }
+}
+
+# Victim scope. Moving supplies halves the cap, rounded down.
+WIN_raid_seize_stores = {
+    if = {
+        limit = { WIN = { has_country_flag = WIN_raid_limited } }
+        if = {
+            limit = { WIN = { has_country_flag = WIN_raid_contested } }
+            if = { limit = { has_country_flag = WIN_raid_evacuated } WIN_raid_take_loot_37 = yes }
+            else = { WIN_raid_take_loot_75 = yes }
+        }
+        else_if = { limit = { has_country_flag = WIN_raid_evacuated } WIN_raid_take_loot_75 = yes }
+        else = { WIN_raid_take_loot_150 = yes }
+    }
+    else = {
+        if = {
+            limit = { WIN = { has_country_flag = WIN_raid_contested } }
+            if = { limit = { has_country_flag = WIN_raid_evacuated } WIN_raid_take_loot_75 = yes }
+            else = { WIN_raid_take_loot_150 = yes add_stability = -0.01 }
+        }
+        else_if = { limit = { has_country_flag = WIN_raid_evacuated } WIN_raid_take_loot_150 = yes add_stability = -0.01 }
+        else = { WIN_raid_take_loot_300 = yes add_stability = -0.02 }
+    }
+}
+
+# WIN scope. Return the party first, then deduct only actual casualties.
+WIN_resolve_local_raid = {
+    clr_country_flag = WIN_raid_active
+    WIN_raid_return_kit = yes
+    if = { limit = { has_country_flag = WIN_raid_limited } add_manpower = 250 }
+    else = { add_manpower = 500 }
+    if = {
+        limit = {
+            has_capitulated = no
+            event_target:WIN_local_victim = { WIN_local_target = yes has_country_flag = WIN_raid_warned }
+            OR = {
+                NOT = { has_country_flag = WIN_raid_limited }
+                AND = { WIN_survival_need = yes NOT = { has_country_flag = WIN_restraint_broken } }
+            }
+        }
+        random_list = {
+            55 = {
+                modifier = { factor = 1.2 has_idea = WIN_winter_warfare }
+                modifier = { factor = 1.2 has_idea = WIN_raidbound_host_idea }
+                modifier = { factor = 0.5 event_target:WIN_local_victim = { has_country_flag = WIN_raid_guarded } }
+                add_manpower = -25
+                set_variable = { WIN_raid_losses = 25 }
+                army_experience = 5
+                set_variable = { WIN_raid_xp = 5 }
+                event_target:WIN_local_victim = { WIN_raid_seize_stores = yes }
+            }
+            30 = {
+                set_country_flag = WIN_raid_contested
+                add_manpower = -75
+                set_variable = { WIN_raid_losses = 75 }
+                army_experience = 3
+                set_variable = { WIN_raid_xp = 3 }
+                event_target:WIN_local_victim = { WIN_raid_seize_stores = yes }
+            }
+            15 = {
+                modifier = { factor = 2 event_target:WIN_local_victim = { has_country_flag = WIN_raid_guarded } }
+                add_manpower = -150
+                set_variable = { WIN_raid_losses = 150 }
+                army_experience = 2
+                set_variable = { WIN_raid_xp = 2 }
+            }
+        }
+        if = {
+            limit = { has_country_flag = WIN_raid_limited check_variable = { WIN_raid_loot > 0 } }
+            set_country_flag = WIN_survival_supplied
+        }
+        event_target:WIN_local_victim = {
+            if = {
+                limit = { WIN = { has_country_flag = WIN_raid_limited } }
+                add_opinion_modifier = { target = WIN modifier = WIN_limited_raid }
+            }
+            else = { add_opinion_modifier = { target = WIN modifier = FRE_winter_raid } }
+            country_event = WIN_local.5
+            if = {
+                limit = { is_subject = yes }
+                overlord = { country_event = WIN_local.10 }
+            }
+        }
+        country_event = WIN_local.4
+    }
+    else = {
+        if = { limit = { has_country_flag = WIN_raid_limited } add_political_power = 15 }
+        else = { add_political_power = 25 }
+        country_event = WIN_local.6
+        if = {
+            limit = { event_target:WIN_local_victim = { exists = yes } }
+            event_target:WIN_local_victim = { country_event = WIN_local.11 }
+        }
+    }
+    if = {
+        limit = { event_target:WIN_local_victim = { exists = yes } }
+        event_target:WIN_local_victim = {
+            clr_country_flag = WIN_raid_warned
+            clr_country_flag = WIN_raid_evacuated
+            clr_country_flag = WIN_raid_guarded
+        }
+    }
+    clr_country_flag = WIN_raid_contested
+    clr_country_flag = WIN_raid_limited
+    WIN_review_restraint = yes
+}

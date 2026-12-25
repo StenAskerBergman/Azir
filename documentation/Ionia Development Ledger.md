@@ -1,5 +1,66 @@
 # Ionia development ledger
 
+## Ionian Grievances · 19 December 2026
+
+The author kept both opening focuses, requested the provincial petitions with independent responses and asked for wider civilian grievances. **Hear the People of Ionia** supersedes the interim title Hear the Provinces. The same focus ID, artwork, timing and prerequisites apply to both trees. The new decisions require the provincial Navori start. [Ionian Grievances](<Navori - Hear the Provinces.md>) records the choices, campaign inventions, evidence and tests. The four civil hearings, permanent effects and balancing values are implementation decisions. Static check with `python -B tools/check_ionian_grievances.py`. Native results pending.
+
+## Navori government revision · 18 December 2026
+
+The author approved the [162-focus proposal](codex://threads/01a28b22-955c-7783-8494-1b8a69e7ae6b). This supersedes the earlier second selection of a national government for the Navori start. The legacy Council retains its own settlement. Begin a fresh ION game. Old saves can contain incompatible completed focuses and lack the interim council.
+
+- Karma’s Charter and Brotherhood Rule put the Placidium Council in charge pending ratification. Ratify the Provincial Compact seats Karma. Grant the National Mandate seats Shaito. His initial requisition warrants last up to 180 days. A later extension lasts 120 days from the second vote. The first supply choice survives expiry. See [Who Signs](<990 Ionia - Who Signs.md>).
+- Irelia keeps the chair through Irelia’s Call and Seat the Joint Assembly. All four provincial offers can fail without blocking the cabinet.
+- Shadow Accord seats the council. In the council branch, take Terms for the Shadow Patrols and accept public or covert patrols with state 83 secured. In the campaign roster, commission Zed for 25 PP and appoint him for 35 PP. Recall is free. Ending service returns authority to the council on the weekly check.
+- Recognize the Hills Delegation follows Vastayan Hills with the agreement, state 77 and Xayah present. She speaks for signatories while the existing government remains in office. Kinkou talks and the Retreat agreement remain independent. Give Bahrl the Floor opens Hear the Provincial Claims, then A Reconstruction Budget. Choose guilds or national yards.
+- These offices and votes are campaign choices. [Riot’s Xayah](https://universe.leagueoflegends.com/en_US/champion/xayah/) and [the regional cast research](<Lore/Ionia and Noxus - Cast and Allegiances.md>) ground the roles of the tribal representative, the resistance and the Order.
+
+**Verification.** Local 76802ff plus uncommitted changes. All 162 titles, icon bindings, icon pixels, prerequisites and exclusions matched the approved preview. Run `python -B tools/check_navori_governments.py`, `tools/check_ionia_united_defense.py` and `tools/check_ionia_second_invasion.py` with Python. All three passed. The repository validator reported the same 92 findings before and after. The checked launcher preview selected fresh ION with Workshop Runeterra and local Azir. Native layout, interim council portrait, leadership transitions, deadline expiry, reload and multiplayer remain unverified.
+
+## United Defense · 18 December 2026
+
+**Author decision.** A village may promise food, refuse a standing army and still ask its neighbors to fight when an invader arrives. [Riot's Ionia](https://universe.leagueoflegends.com/en_US/region/ionia/) supplies the allied provinces and the split over militarization. These five governments, the terms of their promises and the following responses are choices in the 990 campaign.
+
+**Where to find it.** As Navori, follow Irelia through the four offers, Stand Together, Village Watches and United Defense. All four offers can fail. The separate Common Charter invitation still checks compatible governments and consent. The observer signal (ion_reg.22) warns neighbors, and the Noxian coastal alarm still serves its own purpose. Neither sends armies. Congress and the union vote keep their own requirements.
+
+- After Stand Together, a seated, independent council at peace can spend 25 political power on Rehearse the Warning. Once United Defense opens, a prepared defender entrenches 20% faster for its next invasion. No new readiness score. The drill can be bought again in peace.
+- A foreign declaration against Navori, Bahrl, Shon-Xan, Houhjo or Zhyun opens the defender's free call against that country. It requires the independent Navori seat and the calling council's own seat. No occupation is required. Foreign war goals alone, joining another council's war and disputes between the five do not qualify. The Noxian focus and frontier decision grant war goals. The actual declaration starts the response.
+- The defender gains 15% organization recovery and four points of reinforcement rate. For 15 political power the other provinces can also raise local reserves for up to 90 days (+12% core defense, +25% mobilization speed, 90-day reuse). Navori keeps its own Answer the Beacon decision, 150-day reuse and separate emergency authority.
+- Each eligible council can decline, deliver relief or fight that attacker. An unanswered request closes after 14 days. The event times out on day 15. Direct military participation uses the game's single-enemy war entry effect. No faction, units, cores, territory or authority change hands. Ordinary peace terms apply after entry. The AI favors relief with observers and fighting with high support, drills or a shared faction. Below 40% war support the AI avoids entry and a player who joins loses three stability points. These values are provisional.
+- Standing pledges activate for Navori without a second payment. Emergency relief from Navori or Bahrl cuts supply use by 10% or 12% respectively. Shon-Xan can send guides (+15% entrenchment speed) separately from its home guards. Houhjo improves recovery by 12% until recalled. Recall ends all ferry service permanently. Zhyun adds 12% factory output at a cost of 4% production efficiency cap. Relief is a national modifier, not a shipment or a grant of military access.
+- Each attacker remembers its declaration target and one call per defender until the two countries are at peace. A temporary interruption closes pending answers without reopening the call. A short 18-day lock from the request protects a rapid peace and redeclaration against late replies. Daily checks remove expired effects, retain help for other active invasions and prevent duplicate bonuses. The drill is spent when active defense ends. A declared local emergency can keep Navori's own companies on duty separately.
+
+**Checks.** Run `python -B tools/check_ionia_united_defense.py` and `python -B tools/check_ionia_second_invasion.py`. The external trigger simulation covered all 405 combinations of five callers and four independent three-way replies. The scripts use the installed declaration hook and saved target name convention. These checks do not prove engine behavior or multiplayer synchronization.
+
+**Author playtest, fresh 990.** Use a fresh game because a declaration before the hook was installed has no recorded target.
+
+1. As ION, let all four offers lapse. Complete Stand Together and rehearse in Decisions → United Defense. Finish Village Watches and United Defense. Start an offensive war. Expect no defensive call. In a separate run have Noxus declare directly on ION. Check the named attacker, Zhyun cost warning, reserve decision and drill before any land changes hands.
+2. With a BHL player, have Bahrl receive the first declaration. Choose Ask for Help Against the attacker. Have ION send supplies, HJO decline, SXN fight and ZHY stay silent. Bahrl should gain the supply benefit. Only Shon-Xan should join, keeping its army. Verify that a normal ally entering this war also cannot issue a new call. Repeat with a signed Houhjo pledge and recall the boats. Check both players after saving and reloading.
+3. Overlap two declarations. End one before answering. Its late reply must do nothing. Check the other call and its aid survive. Interrupt an attacker's eligibility on day 19 and restore it on day 40 without peace. No second request should appear. After final peace and a daily tick, check that relief, defense bonuses and reserves end, the drill becomes available and no government or union vote has changed. Check a fresh declaration after the lock expires.
+
+## Navori political routes · 18 December 2026
+
+The approved 48-focus Placidium design is integrated in the local 990 tree. All 128 existing Navori IDs remain, 14 serve the political design and 34 are new. The legacy Council has private copies of its 13 overlapping definitions. Use a fresh game. The shared provincial map and the reconstruction and testimony choices remain separate.
+
+- Irelia requests four independent commitments. Signed offers unlock wartime depot supply, local Shon-Xan defense, recallable evacuation support and guild output. Losing eligibility ends the relevant pledge. A 30-day silence closes the offer. The Common Charter remains a separate faction process.
+- Karma keeps the local veto in administered Bahrl and Shon-Xan. Independent councils can trade and vote separately on equipment orders. Monasteries shelter families and require renewed authority for further aid.
+- The Brotherhood creates two permanent regiments. An accepted demand creates a subject. A refusal opens a 90-day war goal. Only offensive occupation of the refusing government's own core territory triggers district opposition. Existing cores remain intact.
+- Shadow schools use intelligence, disruption and ambush decisions against NOX or NIO. School exposure, lost contacts, refusal and safe withdrawal change the next operation. No automatic divisions or appointments.
+- Hills and Retreat hearings run independently. The Retreat farmers sign separately. Access depends on agreements and local control. Kinkou inspections can stop work and suspend passage. Construction, military movement, recovery and civilian capacity represent routes and restrictions at campaign scale.
+
+Static checks cover the graph, script references, expiry and pledge combinations. Native play and multiplayer synchronization remain untested. In fresh ION, compare four refusals against four approvals, then recall Houhjo's crews during a defensive war. In separate runs check veto, coercion against one district, exposure with and without escape paths, and an independent Retreat agreement followed by seizure of the Hills keys.
+
+## Sett at Bahrli Outpost · 990
+
+The author placed the pits in state 68 for this campaign. [Riot’s biography](https://universe.leagueoflegends.com/en_US/story/champion/sett/) supports the change from soldiers to local customers. [Big Head, Bad News](https://universe.leagueoflegends.com/en_US/story/sett-color-story/) informs his business interests. The location and civilian appointment are campaign inventions.
+
+NIO starts with the sole character. Navori or the provincial union recipient holding all five seats can earn his agreement by controlling 68. The agreement follows Sett through union and survives loss of the outpost. The Navori pits spirit is independent. On 18 December 2026 the author replaced the training proposal with civilian entertainment. The Boss of the Pits costs 100 political power and grants 2% stability while hired (provisional). Sett promotes fights, supports his mother and hides how he earns the money. He prefers the ring to war. War alone does not end the appointment. His future relationship with the Vastaya remains open. This campaign role implies no political allegiance in Riot's stories.
+
+Author decision, 18 December 2026 — Noxian Ionia can hire Sett while controlling Bahrli before the Ionian agreement. Loss to any country ends his colonial appointment. Ionian control by any means transfers him permanently as an optional hire. His customers change with control of the pits.
+
+Native check pending. In fresh 990 Noxian Ionia, hire Sett in Politics. Check +2% stability and no military bonus in both governments. Verify departure on loss of state 68. As Navori, check he is initially unavailable. Capture 68 or use Ratify the First Handover while 69 stays colonial. Expect one offer, no automatic appointment and no second offer after recapture. Check a provincial union successor after a daily tick.
+
+## Opening architecture
+
 28 November 2026 · Approved architecture and playable opening · 990.1.1.12
 
 ## Author direction · 12 December 2026

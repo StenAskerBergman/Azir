@@ -1,0 +1,8 @@
+on_actions = { on_daily_NOX = { effect = {
+ if = { limit = { has_country_flag = NOX_home_reserve_candidate_open NOT = { NOX_home_reserve_context = yes } } NOX_home_reserve_clear_candidates = yes }
+ if = { limit = { has_country_flag = NOX_home_reserve_candidate_open NOX_home_reserve_context = yes NOT = { NOX_home_reserve_candidate_valid = yes } } NOX_home_reserve_clear_candidates = yes }
+ if = { limit = { has_country_flag = NOX_home_reserve_emergency NOT = { NOX_home_reserve_emergency_valid = yes } } NOX_home_reserve_release = yes }
+ if = { limit = { has_country_flag = NOX_home_reserve_ionian has_war_with = ION } set_country_flag = NOX_home_reserve_ionian_war_observed }
+ else_if = { limit = { has_country_flag = NOX_home_reserve_ionian has_country_flag = NOX_home_reserve_ionian_war_observed NOT = { has_war_with = ION } } NOX_home_reserve_release = yes }
+ else_if = { limit = { has_country_flag = NOX_home_reserve_ionian NOT = { NOX_home_reserve_ionian_valid = yes } } NOX_home_reserve_release = yes }
+} } }

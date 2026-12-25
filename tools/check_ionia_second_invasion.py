@@ -32,6 +32,7 @@ def main():
         assert f"has_state_flag = ION_bell_pending_{controller}@ROOT" in effects
     assert "is_controlled_by = ROOT" in effects and "every_owned_state" in effects
     assert "ION_bahrl_refuge_breached" in triggers
+    assert "NIO = { exists = yes has_country_flag = NIO_manifest_managed_approval NIO_campaign_manifest_authority = yes }" in triggers
     assert "has_idea = NOX_undead_juggernaut" in effects
     assert "idea = NOX_undead_juggernaut" not in events
     assert not re.search(r"\b(declare_war_on|create_wargoal|add_to_faction|annex_country)\s*=", script)

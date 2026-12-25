@@ -1,0 +1,118 @@
+# Arena and veterans' affairs: one decision per policy, no new leader or character transfer.
+NOX_trifarix_category = {
+ NOX_baseline_arena_existing_circuit = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_the_reckoner_arenas has_idea = NOX_reckoner_arenas NOT = { has_country_flag = NOX_baseline_arena_policy_set } }
+  cost = 0
+  fire_only_once = yes
+  complete_effect = { set_country_flag = NOX_baseline_arena_policy_set }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_discharge_exhibitions = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_citizenship_through_service has_country_flag = NOX_baseline_captive_exhibitions NOT = { has_country_flag = NOX_citizenship_exhibitions_disputed } }
+  cost = 25
+  fire_only_once = yes
+  complete_effect = { clr_country_flag = NOX_citizenship_hearing_pending set_country_flag = NOX_citizenship_hearing_disposed clr_country_flag = NOX_baseline_captive_exhibitions if = { limit = { has_idea = NOX_baseline_captive_arena } remove_ideas = NOX_baseline_captive_arena } add_stability = 0.03 }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_discharge_minotaur_grievance = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_citizenship_through_service has_country_flag = NOX_baseline_minotaur_coercion NOT = { has_country_flag = NOX_citizenship_levy_disputed } }
+  cost = 25
+  fire_only_once = yes
+  complete_effect = { clr_country_flag = NOX_citizenship_hearing_pending set_country_flag = NOX_citizenship_hearing_disposed clr_country_flag = NOX_baseline_minotaur_coercion add_stability = 0.03 }
+  ai_will_do = { factor = 1 }
+ }
+ # Rejection closes that named case; a distinct later grievance remains eligible.
+ NOX_citizenship_reject_exhibitions = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_citizenship_through_service has_country_flag = NOX_citizenship_hearing_pending has_country_flag = NOX_baseline_captive_exhibitions }
+  cost = 0
+  fire_only_once = yes
+  complete_effect = { clr_country_flag = NOX_citizenship_hearing_pending set_country_flag = NOX_citizenship_hearing_disposed set_country_flag = NOX_citizenship_exhibitions_disputed }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_citizenship_reject_levy = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_citizenship_through_service has_country_flag = NOX_citizenship_hearing_pending has_country_flag = NOX_baseline_minotaur_coercion }
+  cost = 0
+  fire_only_once = yes
+  complete_effect = { clr_country_flag = NOX_citizenship_hearing_pending set_country_flag = NOX_citizenship_hearing_disposed set_country_flag = NOX_citizenship_levy_disputed }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_citizenship_veteran_application = {
+  icon = generic_army_support
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_citizenship_through_service has_country_flag = NOX_citizenship_hearing_pending NOT = { has_country_flag = NOX_baseline_captive_exhibitions } NOT = { has_country_flag = NOX_baseline_minotaur_coercion } }
+  cost = 10
+  fire_only_once = yes
+  complete_effect = { clr_country_flag = NOX_citizenship_hearing_pending set_country_flag = NOX_citizenship_hearing_disposed add_stability = 0.02 }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_arena_safeguards = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_the_reckoner_arenas NOT = { has_country_flag = NOX_baseline_arena_policy_set } }
+  available = { always = yes }
+  cost = 0
+  fire_only_once = yes
+  complete_effect = { set_country_flag = NOX_baseline_arena_policy_set if = { limit = { has_idea = NOX_reckoner_arenas } remove_ideas = NOX_reckoner_arenas } add_stability = 0.03 }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_arena_draven = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_the_reckoner_arenas NOT = { has_country_flag = NOX_baseline_arena_policy_set } }
+  available = { has_character = draven NOT = { has_idea = NOX_reckoner_arenas } }
+  cost = 25
+  fire_only_once = yes
+  complete_effect = { set_country_flag = NOX_baseline_arena_policy_set add_ideas = NOX_reckoner_arenas }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_arena_promoters = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_the_reckoner_arenas NOT = { has_country_flag = NOX_baseline_arena_policy_set } }
+  available = { always = yes }
+  cost = 0
+  fire_only_once = yes
+  complete_effect = { set_country_flag = NOX_baseline_arena_policy_set set_country_flag = NOX_baseline_captive_exhibitions if = { limit = { has_idea = NOX_reckoner_arenas } remove_ideas = NOX_reckoner_arenas } add_ideas = NOX_baseline_captive_arena }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_veterans_open_rolls = {
+  icon = generic_army_support
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_expand_the_warbands NOT = { has_country_flag = NOX_baseline_veterans_policy_set } }
+  available = { 202 = { is_owned_and_controlled_by = ROOT } }
+  cost = 25
+  fire_only_once = yes
+  complete_effect = { set_country_flag = NOX_baseline_veterans_policy_set add_stability = 0.02 }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_veterans_officer_review = {
+  icon = generic_army_support
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_expand_the_warbands NOT = { has_country_flag = NOX_baseline_veterans_policy_set } }
+  available = { 202 = { is_owned_and_controlled_by = ROOT } }
+  cost = 25
+  fire_only_once = yes
+  complete_effect = { set_country_flag = NOX_baseline_veterans_policy_set army_experience = 10 add_stability = -0.01 }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_baseline_veterans_medical_stores = {
+  icon = generic_army_support
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_expand_the_warbands NOT = { has_country_flag = NOX_baseline_veterans_policy_set } }
+  available = { 202 = { is_owned_and_controlled_by = ROOT } }
+  cost = 25
+  fire_only_once = yes
+  complete_effect = { set_country_flag = NOX_baseline_veterans_policy_set add_equipment_to_stockpile = { type = owb_support_equipment_1 amount = 50 producer = NOX } }
+  ai_will_do = { factor = 1 }
+ }
+}

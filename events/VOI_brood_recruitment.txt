@@ -1,0 +1,23 @@
+add_namespace = voi_broods
+
+# Oldest commitment settles first. New losses can consume the stock that
+# was available at planning time. Never charge for a cancelled order.
+country_event = {
+    id = voi_broods.1
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = { check_variable = { VOI_biomass_promised > 999 } }
+            subtract_from_variable = { VOI_biomass_promised = 1000 }
+            if = {
+                limit = { VOI_ai_brood_command = yes VOI_ai_brood_site = yes }
+                VOI_ai_brood_budget = yes
+                if = {
+                    limit = { has_equipment = { VOI_biomass > VOI_brood_threshold } }
+                    VOI_ai_deploy_brood = yes
+                }
+            }
+        }
+    }
+}

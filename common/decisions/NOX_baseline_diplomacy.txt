@@ -1,0 +1,113 @@
+﻿NOX_trifarix_category = {
+	NOX_baseline_faction_del_offer = {
+  icon = generic_political_discourse allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_baseline_federation_open has_country_flag = NOX_federation_del_migrated }
+  available = { NOX_federation_del_eligible = yes NOT = { has_country_flag = NOX_baseline_faction_del_pending } NOT = { has_country_flag = NOX_federation_del_cooldown } }
+  cost = 10 fire_only_once = no
+  complete_effect = { if = { limit = { NOX_federation_del_eligible = yes NOT = { has_country_flag = NOX_baseline_faction_del_pending } NOT = { has_country_flag = NOX_federation_del_cooldown } } set_country_flag = { flag = NOX_baseline_faction_del_pending days = 30 } set_country_flag = NOX_federation_del_managed_pending set_country_flag = { flag = NOX_federation_del_cooldown days = 180 } DEL = { country_event = { id = nox_federation.1 days = 1 } } } else = { add_political_power = 10 } }
+  ai_will_do = { factor = 1 }
+ }
+	NOX_baseline_faction_war_offer = {
+  icon = generic_political_discourse allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_baseline_federation_open has_country_flag = NOX_federation_war_migrated }
+  available = { NOX_federation_war_eligible = yes NOT = { has_country_flag = NOX_baseline_faction_war_pending } NOT = { has_country_flag = NOX_federation_war_cooldown } }
+  cost = 10 fire_only_once = no
+  complete_effect = { if = { limit = { NOX_federation_war_eligible = yes NOT = { has_country_flag = NOX_baseline_faction_war_pending } NOT = { has_country_flag = NOX_federation_war_cooldown } } set_country_flag = { flag = NOX_baseline_faction_war_pending days = 30 } set_country_flag = NOX_federation_war_managed_pending set_country_flag = { flag = NOX_federation_war_cooldown days = 180 } WAR = { country_event = { id = nox_federation.1 days = 1 } } } else = { add_political_power = 10 } }
+  ai_will_do = { factor = 1 }
+ }
+	NOX_baseline_faction_nio_offer = {
+  icon = generic_political_discourse allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_baseline_federation_open has_country_flag = NOX_federation_nio_migrated }
+  available = { NOX_federation_nio_eligible = yes NOT = { has_country_flag = NOX_baseline_faction_nio_pending } NOT = { has_country_flag = NOX_federation_nio_cooldown } }
+  cost = 10 fire_only_once = no
+  complete_effect = { if = { limit = { NOX_federation_nio_eligible = yes NOT = { has_country_flag = NOX_baseline_faction_nio_pending } NOT = { has_country_flag = NOX_federation_nio_cooldown } } set_country_flag = { flag = NOX_baseline_faction_nio_pending days = 30 } set_country_flag = NOX_federation_nio_managed_pending set_country_flag = { flag = NOX_federation_nio_cooldown days = 180 } NIO = { country_event = { id = nox_federation.1 days = 1 } } } else = { add_political_power = 10 } }
+  ai_will_do = { factor = 1 }
+ }
+	NOX_baseline_talks_ion_offer = {
+		icon = generic_political_discourse
+		allowed = { original_tag = NOX }
+		visible = { has_country_flag = NOX_baseline_frontier_ion_open NOT = { has_country_flag = NOX_baseline_talks_ion_sent } }
+		available = {  ION = { exists = yes  } NOT = { has_war_with = ION } }
+		cost = 25
+		fire_only_once = yes
+		complete_effect = { set_country_flag = NOX_baseline_talks_ion_sent set_country_flag = { flag = NOX_baseline_talks_ion_pending days = 30 } ION = { country_event = { id = nox_baseline_diplomacy.4 days = 1 } } }
+		ai_will_do = { factor = 1 }
+	}
+	NOX_baseline_talks_dem_offer = {
+		icon = generic_political_discourse
+		allowed = { original_tag = NOX }
+		visible = { has_country_flag = NOX_baseline_frontier_dem_open NOT = { has_country_flag = NOX_baseline_talks_dem_sent } }
+		available = {  DEM = { exists = yes  } NOT = { has_war_with = DEM } }
+		cost = 20
+		fire_only_once = yes
+		complete_effect = { set_country_flag = NOX_baseline_talks_dem_sent set_country_flag = { flag = NOX_baseline_talks_dem_pending days = 30 } DEM = { country_event = { id = nox_baseline_diplomacy.5 days = 1 } } }
+		ai_will_do = { factor = 1 }
+	}
+	NOX_baseline_talks_shu_offer = {
+		icon = generic_political_discourse
+		allowed = { original_tag = NOX }
+		visible = { has_country_flag = NOX_baseline_frontier_shu_open NOT = { has_country_flag = NOX_baseline_talks_shu_sent } }
+		available = { has_capitulated = no capital_scope = { is_controlled_by = NOX } SHU = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = SHU } } NOT = { has_war_with = SHU } }
+		cost = 20
+		fire_only_once = yes
+		complete_effect = { set_country_flag = NOX_baseline_talks_shu_sent set_country_flag = { flag = NOX_baseline_talks_shu_pending days = 30 } SHU = { country_event = { id = nox_baseline_diplomacy.6 days = 1 } } }
+		ai_will_do = { factor = 1 }
+	}
+	NOX_baseline_talks_win_offer = {
+		icon = generic_political_discourse
+		allowed = { original_tag = NOX }
+		visible = { has_country_flag = NOX_baseline_frontier_win_open NOT = { has_country_flag = NOX_baseline_talks_win_sent } }
+		available = { WIN = { exists = yes } NOT = { has_war_with = WIN } }
+		cost = 20
+		fire_only_once = yes
+		complete_effect = { set_country_flag = NOX_baseline_talks_win_sent set_country_flag = { flag = NOX_baseline_talks_win_pending days = 30 } WIN = { country_event = { id = nox_baseline_diplomacy.7 days = 1 } } }
+		ai_will_do = { factor = 1 }
+	}
+	NOX_baseline_talks_blg_offer = {
+		icon = generic_political_discourse
+		allowed = { original_tag = NOX }
+		visible = { has_country_flag = NOX_baseline_frontier_blg_open NOT = { has_country_flag = NOX_baseline_talks_blg_sent } }
+		available = { BLG = { exists = yes } NOT = { has_war_with = BLG } }
+		cost = 20
+		fire_only_once = yes
+		complete_effect = { set_country_flag = NOX_baseline_talks_blg_sent set_country_flag = { flag = NOX_baseline_talks_blg_pending days = 30 } BLG = { country_event = { id = nox_baseline_diplomacy.8 days = 1 } } }
+		ai_will_do = { factor = 1 }
+	}
+
+	NOX_baseline_withdraw_dem = {
+		icon = generic_political_discourse
+		allowed = { original_tag = NOX }
+		visible = { has_country_flag = NOX_baseline_talks_dem_failed NOT = { has_country_flag = NOX_baseline_withdraw_dem_done } }
+		cost = 0
+		fire_only_once = yes
+		complete_effect = { set_country_flag = NOX_baseline_withdraw_dem_done add_political_power = 15 army_experience = 5 }
+		ai_will_do = { factor = 1 }
+	}
+	NOX_baseline_withdraw_win = {
+		icon = generic_political_discourse
+		allowed = { original_tag = NOX }
+		visible = { has_country_flag = NOX_baseline_talks_win_failed NOT = { has_country_flag = NOX_baseline_withdraw_win_done } }
+		cost = 0
+		fire_only_once = yes
+		complete_effect = { set_country_flag = NOX_baseline_withdraw_win_done add_political_power = 15 army_experience = 5 }
+		ai_will_do = { factor = 1 }
+	}
+	NOX_baseline_withdraw_blg = {
+		icon = generic_political_discourse
+		allowed = { original_tag = NOX }
+		visible = { has_country_flag = NOX_baseline_talks_blg_failed NOT = { has_country_flag = NOX_baseline_withdraw_blg_done } }
+		cost = 0
+		fire_only_once = yes
+		complete_effect = { set_country_flag = NOX_baseline_withdraw_blg_done add_political_power = 15 navy_experience = 5 }
+		ai_will_do = { factor = 1 }
+	}
+	NOX_baseline_withdraw_shu = {
+		icon = generic_political_discourse
+		allowed = { original_tag = NOX }
+		visible = { has_country_flag = NOX_baseline_talks_shu_failed NOT = { has_country_flag = NOX_baseline_withdraw_shu_done } }
+		cost = 0
+		fire_only_once = yes
+		complete_effect = { set_country_flag = NOX_baseline_withdraw_shu_done add_political_power = 15 army_experience = 5 }
+		ai_will_do = { factor = 1 }
+	}
+}

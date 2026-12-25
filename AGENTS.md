@@ -1,5 +1,7 @@
 # Agent guidance
 
+Before generating, editing, or delegating image generation for this mod, read and apply the [Image generation protocol](documentation/IMAGE_GENERATION_PROTOCOL.md).
+
 Read [Planner.md](Planner.md) before planning or editing this mod. It contains design and multiplayer constraints, execution rules, recorded repairs and remaining release blockers.
 
 **Coordination · 5 December 2026.** Follow the author's current instructions and recorded decisions in project chats and repository notes. Verify implementation against the live checkout. Trello cards and earlier board procedures are historical references. Work can proceed without card lookup, card assignment, board synchronization or a Trello checkpoint. Use Trello when the author specifically requests it.
@@ -7,6 +9,10 @@ Read [Planner.md](Planner.md) before planning or editing this mod. It contains d
 Use current code as implementation truth and preserve unrelated work in this local checkout. Follow direct user instructions over documentation. Use [CLAUDE.md](CLAUDE.md) for folder conventions and [the progress review](HOI4_Modding_Progress_Review.md) for historical design context.
 
 Before staging or committing, follow [COMMIT_SCOPE.md](COMMIT_SCOPE.md) and the current `commit-scope.json`. Never infer commit scope from dirty status, folder membership, or an earlier commit request. Never use blanket `git add -A` or `git add .`. Run `python -B tools/check_commit_scope.py` against the final staged index before every commit; a failure blocks the commit. Preserve excluded and unrelated staged work without resetting or unstaging it unless authorized.
+
+## Twin Cities direct editing
+
+Edit [Zaun](common/national_focus/TC_ZAU.txt) and [Piltover](common/national_focus/TC_PLT.txt) directly. These plain HOI4 trees and their associated scripts, localisation, GUI and graphics are authoritative. There is no generation step. Keep historical Twin Cities tooling and catalogues local and excluded from Git. See [the editing guide](<documentation/Twin Cities 990 focus trees.md>) for related files and checks.
 
 ## Skills, sub-agents and design decisions
 
@@ -37,6 +43,8 @@ Keep the author's finished or accepted focus art, frames and shine, including in
 For each candidate, show the existing icon and identify the exact focus, its real reward, and what the player could misread. Country art chats own the candidate and its reason. The manager relays the original and proposed icons at native size, one request at a time. The author permits standalone previews for confirmed generic placeholders without a separate preview request. Show the current icon and the candidate at native size, one focus at a time. Use diagnostics for these previews. Reserve the shared Premade checkout for substantial graph, effect, shared-binding or conflicting design work. The author chooses what enters the live mod. Preserve intentionally generic art and seek direction where intent is unclear. For other redesigns ask before rendering. Get the author's explicit approval for the named focus and chosen version before replacing a live texture, changing its binding, frame or shine, or altering a shared sprite.
 
 ## Local HOI4 verification
+
+**Author decision, 15 December 2026.** All future Runeterra playtests use this live local Azir checkout with Workshop Runeterra and optional Runeterra Radio. Quarior is integrated in local Azir. Keep the separate Workshop patch disabled. Run the checked launcher below. Never substitute standalone snapshots, alternate branches or temporary playsets. Hold queued tests until their content is integrated here. Use Fresh for starting maps and new content. Only use a save when testing a specific compatible checkpoint or reload. Earlier standalone test instructions are historical.
 
 Route native launches and playtests through the [Runeterra Play Tester Thread](codex://threads/01a20b9a-d1fe-7c91-94bb-1b4adbe40dbc) (PTT, ID `01a20b9a-d1fe-7c91-94bb-1b4adbe40dbc`). When the author requests an in-game test, or the change needs native evidence that static checks cannot supply, prepare the request below. Send the request as part of the authorized task and let the PTT schedule the launch and record the result. The implementation chat owns static verification and follow-up fixes.
 

@@ -1,0 +1,23 @@
+NOX_trifarix_category = {
+ NOX_charter_negotiate_swain_withdrawal = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = NOX_charter_reserved NOT = { has_country_flag = NOX_charter_swain_withdrawal_terms } }
+  available = { NOX_charter_personal_terms_context = yes NOX_charter_vision_live = yes }
+  complete_effect = { if = { limit = { NOX_charter_personal_terms_context = yes NOX_charter_vision_live = yes } set_country_flag = NOX_charter_swain_withdrawal_terms } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_charter_record_darius_service = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = NOX_charter_reserved NOT = { has_country_flag = NOX_charter_darius_service_terms } }
+  available = { NOX_charter_personal_terms_context = yes NOX_charter_waiver_valid = yes has_country_flag = NOX_charter_payroll_paid }
+  complete_effect = { if = { limit = { NOX_charter_personal_terms_context = yes NOX_charter_waiver_valid = yes has_country_flag = NOX_charter_payroll_paid } clr_country_flag = NOX_charter_darius_refusal_terms set_country_flag = NOX_charter_darius_service_terms } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_charter_record_darius_refusal = {
+  icon = generic_political_discourse cost = 0 fire_only_once = no
+  visible = { has_country_flag = NOX_charter_reserved has_country_flag = NOX_charter_payroll_deferred NOT = { has_country_flag = NOX_charter_darius_refusal_terms } }
+  available = { NOX_charter_personal_terms_context = yes NOX_charter_waiver_valid = yes NOT = { has_country_flag = NOX_charter_payroll_window } NOT = { has_country_flag = NOX_charter_payroll_paid } }
+  complete_effect = { if = { limit = { NOX_charter_personal_terms_context = yes NOX_charter_waiver_valid = yes has_country_flag = NOX_charter_payroll_deferred NOT = { has_country_flag = NOX_charter_payroll_window } NOT = { has_country_flag = NOX_charter_payroll_paid } } clr_country_flag = NOX_charter_darius_service_terms set_country_flag = NOX_charter_darius_refusal_terms } }
+  ai_will_do = { factor = 1 }
+ }
+}

@@ -1,0 +1,17 @@
+# ION scope, invoked only after the actual transfer has been revalidated.
+# These are historical receipts, not live acknowledgments for a later offer.
+NIO_faelor_preserve_records = {
+ NIO_preserve_requisitions_record = yes
+ if = { limit = { NOT = { has_country_flag = ION_faelor_post_68_recorded } NIO = { has_country_flag = NIO_faelor_post_68_accepted NIO_faelor_post_68_record_valid = yes } }
+  set_country_flag = ION_faelor_post_68_recorded
+  if = { limit = { 68 = { is_owned_and_controlled_by = NIO } } set_country_flag = ION_faelor_post_68_retained } else = { set_country_flag = ION_faelor_post_68_disputed }
+  event_target:NIO_faelor_post_68_owner = { save_global_event_target_as = ION_faelor_post_68_recorded_owner }
+  event_target:NIO_faelor_post_68_controller = { save_global_event_target_as = ION_faelor_post_68_recorded_controller }
+ }
+ if = { limit = { NOT = { has_country_flag = ION_faelor_post_70_recorded } NIO = { has_country_flag = NIO_faelor_post_70_accepted NIO_faelor_post_70_record_valid = yes } }
+  set_country_flag = ION_faelor_post_70_recorded
+  if = { limit = { 70 = { is_owned_and_controlled_by = NIO } } set_country_flag = ION_faelor_post_70_retained } else = { set_country_flag = ION_faelor_post_70_disputed }
+  event_target:NIO_faelor_post_70_owner = { save_global_event_target_as = ION_faelor_post_70_recorded_owner }
+  event_target:NIO_faelor_post_70_controller = { save_global_event_target_as = ION_faelor_post_70_recorded_controller }
+ }
+}

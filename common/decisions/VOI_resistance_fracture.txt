@@ -1,0 +1,20 @@
+VOI_resistance_command = {
+    VOI_hold_the_coalition = {
+        icon = generic_ignite_civil_war
+        days_mission_timeout = 14
+        is_good = no
+        cancel_if_not_visible = yes
+        activation = { VOI_can_fracture = yes }
+        visible = { VOI_can_fracture = yes }
+        available = { hidden_trigger = { always = no } }
+        timeout_effect = {
+            custom_effect_tooltip = VOI_fracture_tt
+            hidden_effect = {
+                if = {
+                    limit = { VOI_can_fracture = yes }
+                    country_event = { id = icathia.10 }
+                }
+            }
+        }
+    }
+}

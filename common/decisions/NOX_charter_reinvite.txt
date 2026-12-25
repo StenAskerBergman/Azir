@@ -1,0 +1,27 @@
+NOX_trifarix_category = {
+ NOX_charter_reinvite_delegations = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_completed_focus = NOX_baseline_provincial_charter has_country_flag = NOX_charter_handover_unfinished NOT = { has_country_flag = NOX_charter_chamber_installed } }
+  available = { NOX_charter_reinvite_context = yes }
+  cost = 25
+  fire_only_once = no
+  days_re_enable = 90
+  complete_effect = {
+   if = { limit = { NOX_charter_reinvite_context = yes }
+    set_country_flag = NOX_baseline_delegates_pending
+    clr_country_flag = NOX_baseline_del_delegate
+    clr_country_flag = NOX_baseline_del_replied
+    clr_country_flag = NOX_baseline_war_delegate
+    clr_country_flag = NOX_baseline_war_replied
+    clr_country_flag = NOX_charter_del_waiver_signed
+    clr_country_flag = NOX_charter_war_waiver_signed
+    if = { limit = { DEL = { exists = yes is_subject_of = NOX has_capitulated = no capital_scope = { is_controlled_by = DEL } } NOT = { has_war_with = DEL } } DEL = { country_event = { id = nox_baseline.30 days = 1 } } }
+    if = { limit = { WAR = { exists = yes is_subject_of = NOX has_capitulated = no capital_scope = { is_controlled_by = WAR } } NOT = { has_war_with = WAR } } WAR = { country_event = { id = nox_baseline.31 days = 1 } } }
+    country_event = { id = nox_baseline.32 days = 30 }
+   }
+   else = { add_political_power = 25 }
+  }
+  ai_will_do = { factor = 1 }
+ }
+}

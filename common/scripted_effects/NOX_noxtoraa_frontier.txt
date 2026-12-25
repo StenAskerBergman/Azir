@@ -1,0 +1,23 @@
+# Scope: NOX. A compact has an explicit acceptance record and remains valid only during bilateral restraint.
+NOX_noxtoraa_frontier_resolution = {
+ if = {
+  limit = {
+   NOT = { has_country_flag = NOX_noxtoraa_frontier_resolved }
+   has_country_flag = NOX_shuriman_compact_accepted
+   has_country_flag = NOX_baseline_restraint_shu
+   has_capitulated = no
+   capital_scope = { is_controlled_by = NOX }
+   SHU = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = SHU } has_country_flag = NOX_baseline_restraint_shu }
+   NOT = { has_war_with = SHU }
+  }
+  set_country_flag = NOX_noxtoraa_frontier_resolved
+  clr_country_flag = NOX_noxtoraa_frontier_territorial_pending
+  add_political_power = 25
+  SHU = { add_political_power = 25 }
+ }
+ else_if = {
+  limit = { NOT = { has_country_flag = NOX_noxtoraa_frontier_resolved } }
+  set_country_flag = NOX_noxtoraa_frontier_territorial_pending
+  custom_effect_tooltip = NOX_noxtoraa_frontier_territorial_pending_tt
+ }
+}

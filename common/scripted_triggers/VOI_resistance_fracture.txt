@@ -1,0 +1,48 @@
+VOI_fighting_the_host = {
+    has_country_flag = VOI_primary_civil_war_side
+    has_country_flag = resisted_the_void
+    NOT = { has_country_flag = embraced_the_void }
+    has_capitulated = no
+    any_enemy_country = {
+        has_country_flag = VOI_primary_civil_war_side
+        has_country_flag = embraced_the_void
+        has_capitulated = no
+    }
+}
+
+VOI_home_front_broken = {
+    count_triggers = {
+        amount = 2
+        NOT = { controls_state = 92 }
+        NOT = { controls_state = 93 }
+        NOT = { controls_state = 95 }
+        NOT = { controls_state = 98 }
+    }
+}
+
+# State scope. Never give the breakaway an occupied state or the government seat.
+VOI_rival_seat = {
+    OR = { state = 92 state = 93 state = 95 state = 98 }
+    is_capital = no
+    is_owned_and_controlled_by = ROOT
+    ROOT = { has_full_control_of_state = PREV }
+}
+
+VOI_can_fracture = {
+    VOI_fighting_the_host = yes
+    NOT = { has_country_flag = VOI_resistance_fractured }
+    OR = { has_government = mages has_government = royalist }
+    VOI_home_front_broken = yes
+    num_of_controlled_states > 1
+    any_owned_state = { is_capital = yes is_controlled_by = ROOT }
+    any_owned_state = { VOI_rival_seat = yes }
+}
+
+VOI_rival_survives = {
+    has_country_flag = VOI_resistance_fractured
+    any_other_country = {
+        has_country_flag = VOI_rival_government
+        exists = yes
+        has_capitulated = no
+    }
+}

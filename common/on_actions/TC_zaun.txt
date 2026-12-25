@@ -1,0 +1,105 @@
+on_actions = {
+    on_weekly_ZAU = {
+        effect = {
+            if = {
+                limit = { has_country_flag = TC_Z001_done }
+
+                TC_Z_remember_founder = yes
+
+                if = { limit = { OR = { is_subject = yes has_war_with = PLT } has_country_flag = TC_Z_equal } clr_country_flag = TC_Z_equal clr_country_flag = TC_Z_equality_guarantee }
+
+                if = { limit = { has_country_flag = TC_Z020_done TC_Z_districts = yes NOT = { has_idea = TC_zaun_wards } } add_ideas = TC_zaun_wards } else = { if = { limit = { has_idea = TC_zaun_wards NOT = { AND = { has_country_flag = TC_Z020_done TC_Z_districts = yes } } } remove_ideas = TC_zaun_wards } }
+
+                if = { limit = { has_country_flag = TC_Z027_done has_country_flag = TC_U_public NOT = { has_idea = TC_zaun_services } } add_ideas = TC_zaun_services } else = { if = { limit = { has_idea = TC_zaun_services NOT = { AND = { has_country_flag = TC_Z027_done has_country_flag = TC_U_public } } } remove_ideas = TC_zaun_services } }
+
+                if = { limit = { has_country_flag = TC_Z028_done has_country_flag = TC_S_public NOT = { has_idea = TC_zaun_civil } } add_ideas = TC_zaun_civil } else = { if = { limit = { has_idea = TC_zaun_civil NOT = { AND = { has_country_flag = TC_Z028_done has_country_flag = TC_S_public } } } remove_ideas = TC_zaun_civil } }
+
+                if = { limit = { has_country_flag = TC_Z042_done has_country_flag = TC_I_exclusive NOT = { has_idea = TC_zaun_lease } } add_ideas = TC_zaun_lease } else = { if = { limit = { has_idea = TC_zaun_lease NOT = { AND = { has_country_flag = TC_Z042_done has_country_flag = TC_I_exclusive } } } remove_ideas = TC_zaun_lease } }
+
+                if = { limit = { has_country_flag = TC_Z052_done has_country_flag = TC_S_public NOT = { has_idea = TC_zaun_firelights } } add_ideas = TC_zaun_firelights } else = { if = { limit = { has_idea = TC_zaun_firelights NOT = { AND = { has_country_flag = TC_Z052_done has_country_flag = TC_S_public } } } remove_ideas = TC_zaun_firelights } }
+
+                if = { limit = { has_country_flag = TC_Z056_done has_country_flag = TC_I_public NOT = { has_idea = TC_zaun_roofs } } add_ideas = TC_zaun_roofs } else = { if = { limit = { has_idea = TC_zaun_roofs NOT = { AND = { has_country_flag = TC_Z056_done has_country_flag = TC_I_public } } } remove_ideas = TC_zaun_roofs } }
+
+                if = { limit = { has_country_flag = TC_Z064_done has_country_flag = TC_U_exclusive NOT = { has_idea = TC_zaun_deduct } } add_ideas = TC_zaun_deduct } else = { if = { limit = { has_idea = TC_zaun_deduct NOT = { AND = { has_country_flag = TC_Z064_done has_country_flag = TC_U_exclusive } } } remove_ideas = TC_zaun_deduct } }
+
+                if = { limit = { has_country_flag = TC_Z_continuity NOT = { AND = { has_country_flag = TC_Z073_active } } } clr_country_flag = TC_Z_continuity add_timed_idea = { idea = TC_zaun_continuity days = 90 } }
+
+                if = { limit = { has_country_flag = TC_Z092_done is_subject = no NOT = { has_idea = TC_zaun_charter_92 } } add_ideas = TC_zaun_charter_92 } else = { if = { limit = { has_idea = TC_zaun_charter_92 NOT = { AND = { has_country_flag = TC_Z092_done is_subject = no } } } remove_ideas = TC_zaun_charter_92 } }
+
+                if = { limit = { has_country_flag = TC_Z093_done is_subject = no NOT = { has_idea = TC_zaun_charter_93 } } add_ideas = TC_zaun_charter_93 } else = { if = { limit = { has_idea = TC_zaun_charter_93 NOT = { AND = { has_country_flag = TC_Z093_done is_subject = no } } } remove_ideas = TC_zaun_charter_93 } }
+
+                if = { limit = { has_country_flag = TC_Z094_done is_subject = no NOT = { has_idea = TC_zaun_charter_94 } } add_ideas = TC_zaun_charter_94 } else = { if = { limit = { has_idea = TC_zaun_charter_94 NOT = { AND = { has_country_flag = TC_Z094_done is_subject = no } } } remove_ideas = TC_zaun_charter_94 } }
+
+                if = { limit = { has_country_flag = TC_Z095_done is_subject = no NOT = { has_idea = TC_zaun_charter_95 } } add_ideas = TC_zaun_charter_95 } else = { if = { limit = { has_idea = TC_zaun_charter_95 NOT = { AND = { has_country_flag = TC_Z095_done is_subject = no } } } remove_ideas = TC_zaun_charter_95 } }
+
+                if = { limit = { has_country_flag = TC_Z096_done is_subject = no NOT = { has_idea = TC_zaun_charter_96 } } add_ideas = TC_zaun_charter_96 } else = { if = { limit = { has_idea = TC_zaun_charter_96 NOT = { AND = { has_country_flag = TC_Z096_done is_subject = no } } } remove_ideas = TC_zaun_charter_96 } }
+
+                if = { limit = { has_country_flag = TC_Z097_done is_subject = no NOT = { has_idea = TC_zaun_charter_97 } } add_ideas = TC_zaun_charter_97 } else = { if = { limit = { has_idea = TC_zaun_charter_97 NOT = { AND = { has_country_flag = TC_Z097_done is_subject = no } } } remove_ideas = TC_zaun_charter_97 } }
+
+                if = { limit = { has_country_flag = TC_Z098_done is_subject_of = PLT has_country_flag = TC_Z_compact NOT = { has_idea = TC_zaun_home_rule } } add_ideas = TC_zaun_home_rule } else = { if = { limit = { has_idea = TC_zaun_home_rule NOT = { AND = { has_country_flag = TC_Z098_done is_subject_of = PLT has_country_flag = TC_Z_compact } } } remove_ideas = TC_zaun_home_rule } }
+
+                if = { limit = { has_country_flag = TC_Z109_done 50 = { is_owned_and_controlled_by = ZAU } NOT = { has_idea = TC_zaun_shifts } } add_ideas = TC_zaun_shifts } else = { if = { limit = { has_idea = TC_zaun_shifts NOT = { AND = { has_country_flag = TC_Z109_done 50 = { is_owned_and_controlled_by = ZAU } } } } remove_ideas = TC_zaun_shifts } }
+
+                if = { limit = { has_country_flag = TC_Z136_done 49 = { is_owned_and_controlled_by = ZAU } NOT = { has_idea = TC_zaun_chemtech } } add_ideas = TC_zaun_chemtech } else = { if = { limit = { has_idea = TC_zaun_chemtech NOT = { AND = { has_country_flag = TC_Z136_done 49 = { is_owned_and_controlled_by = ZAU } } } } remove_ideas = TC_zaun_chemtech } }
+
+                if = { limit = { has_country_flag = TC_Z_family_care NOT = { has_idea = TC_zaun_care } } add_ideas = TC_zaun_care } else = { if = { limit = { has_idea = TC_zaun_care NOT = { AND = { has_country_flag = TC_Z_family_care } } } remove_ideas = TC_zaun_care } }
+
+                if = { limit = { has_country_flag = TC_Z_ward_care NOT = { has_idea = TC_zaun_contain } } add_ideas = TC_zaun_contain } else = { if = { limit = { has_idea = TC_zaun_contain NOT = { AND = { has_country_flag = TC_Z_ward_care } } } remove_ideas = TC_zaun_contain } }
+
+                if = { limit = { has_country_flag = TC_Z146_done 49 = { is_owned_and_controlled_by = ZAU } NOT = { has_idea = TC_zaun_research } } add_ideas = TC_zaun_research } else = { if = { limit = { has_idea = TC_zaun_research NOT = { AND = { has_country_flag = TC_Z146_done 49 = { is_owned_and_controlled_by = ZAU } } } } remove_ideas = TC_zaun_research } }
+
+                if = { limit = { has_idea = TC_concession NOT = { AND = { TC_Z_holdings = yes } } } if = { limit = { country_exists = PLT } PLT = { TC_end_lien = yes } } else = { remove_ideas = TC_concession TC_Z_foreclose = yes } }
+
+                if = { limit = { has_country_flag = TC_Z_grant_CRY NOT = { AND = { country_exists = CRY NOT = { has_war_with = CRY } CRY = { 118 = { is_owned_and_controlled_by = CRY } } } } } clr_country_flag = TC_Z_grant_CRY }
+
+                if = { limit = { has_country_flag = TC_Z_grant_IXT NOT = { AND = { country_exists = IXT NOT = { has_war_with = IXT } IXT = { 28 = { is_owned_and_controlled_by = IXT } } } } } clr_country_flag = TC_Z_grant_IXT }
+
+                if = { limit = { has_country_flag = TC_Z_grant_BLG NOT = { AND = { country_exists = BLG NOT = { has_war_with = BLG } BLG = { 11 = { is_owned_and_controlled_by = BLG } } } } } clr_country_flag = TC_Z_grant_BLG }
+
+                if = { limit = { has_country_flag = TC_Z_grant_KUM NOT = { AND = { country_exists = KUM NOT = { has_war_with = KUM } KUM = { 31 = { is_owned_and_controlled_by = KUM } } } } } clr_country_flag = TC_Z_grant_KUM }
+
+                if = { limit = { has_country_flag = TC_Z175_done has_country_flag = TC_Z_grant_IXT NOT = { has_idea = TC_zaun_jungle } } add_ideas = TC_zaun_jungle } else = { if = { limit = { has_idea = TC_zaun_jungle NOT = { AND = { has_country_flag = TC_Z175_done has_country_flag = TC_Z_grant_IXT } } } remove_ideas = TC_zaun_jungle } }
+
+                if = { limit = { has_country_flag = TC_Z_advance_CRY NOT = { country_exists = CRY } } clr_country_flag = TC_Z_advance_CRY add_stability = -0.01 }
+
+                if = { limit = { has_country_flag = TC_Z_advance_IXT NOT = { country_exists = IXT } } clr_country_flag = TC_Z_advance_IXT add_stability = -0.01 }
+
+                if = { limit = { has_country_flag = TC_Z_advance_BLG NOT = { country_exists = BLG } } clr_country_flag = TC_Z_advance_BLG add_stability = -0.01 }
+
+                if = { limit = { has_country_flag = TC_Z_advance_KUM NOT = { country_exists = KUM } } clr_country_flag = TC_Z_advance_KUM add_stability = -0.01 }
+
+                if = { limit = { has_country_flag = TC_Z062_active OR = { AND = { has_country_flag = TC_Z_advance_CRY has_country_flag = TC_Z_grant_CRY } AND = { has_country_flag = TC_Z_advance_IXT has_country_flag = TC_Z_grant_IXT } AND = { has_country_flag = TC_Z_advance_BLG has_country_flag = TC_Z_grant_BLG } AND = { has_country_flag = TC_Z_advance_KUM has_country_flag = TC_Z_grant_KUM } } NOT = { has_idea = TC_zaun_receipts } } add_ideas = TC_zaun_receipts } else = { if = { limit = { has_idea = TC_zaun_receipts NOT = { AND = { has_country_flag = TC_Z062_active OR = { AND = { has_country_flag = TC_Z_advance_CRY has_country_flag = TC_Z_grant_CRY } AND = { has_country_flag = TC_Z_advance_IXT has_country_flag = TC_Z_grant_IXT } AND = { has_country_flag = TC_Z_advance_BLG has_country_flag = TC_Z_grant_BLG } AND = { has_country_flag = TC_Z_advance_KUM has_country_flag = TC_Z_grant_KUM } } } } } remove_ideas = TC_zaun_receipts } }
+
+                if = { limit = { OR = { has_country_flag = TC_Z_op_120_CRY has_country_flag = TC_Z_op_121_CRY has_country_flag = TC_Z_op_122_CRY has_country_flag = TC_Z_op_123_CRY has_country_flag = TC_Z_op_124_CRY has_country_flag = TC_Z_op_125_CRY has_country_flag = TC_Z_op_126_CRY } TC_Z_access_CRY = no } if = { limit = { NOT = { AND = { has_country_flag = TC_Z_vacant_CRY } } } set_country_flag = TC_Z_vacant_CRY } else = { if = { limit = { has_country_flag = { flag = TC_Z_vacant_CRY days > 29 } } clr_country_flag = TC_Z_op_120_CRY clr_country_flag = TC_Z_op_121_CRY clr_country_flag = TC_Z_op_122_CRY clr_country_flag = TC_Z_op_123_CRY clr_country_flag = TC_Z_op_124_CRY clr_country_flag = TC_Z_op_125_CRY clr_country_flag = TC_Z_op_126_CRY clr_country_flag = TC_Z_vacant_CRY } } } else = { if = { limit = { has_country_flag = TC_Z_vacant_CRY } clr_country_flag = TC_Z_vacant_CRY } }
+
+                if = { limit = { OR = { has_country_flag = TC_Z_op_120_IXT has_country_flag = TC_Z_op_121_IXT has_country_flag = TC_Z_op_122_IXT has_country_flag = TC_Z_op_123_IXT has_country_flag = TC_Z_op_124_IXT has_country_flag = TC_Z_op_125_IXT has_country_flag = TC_Z_op_126_IXT } TC_Z_access_IXT = no } if = { limit = { NOT = { AND = { has_country_flag = TC_Z_vacant_IXT } } } set_country_flag = TC_Z_vacant_IXT } else = { if = { limit = { has_country_flag = { flag = TC_Z_vacant_IXT days > 29 } } clr_country_flag = TC_Z_op_120_IXT clr_country_flag = TC_Z_op_121_IXT clr_country_flag = TC_Z_op_122_IXT clr_country_flag = TC_Z_op_123_IXT clr_country_flag = TC_Z_op_124_IXT clr_country_flag = TC_Z_op_125_IXT clr_country_flag = TC_Z_op_126_IXT clr_country_flag = TC_Z_vacant_IXT } } } else = { if = { limit = { has_country_flag = TC_Z_vacant_IXT } clr_country_flag = TC_Z_vacant_IXT } }
+
+                if = { limit = { OR = { has_country_flag = TC_Z_op_120_BLG has_country_flag = TC_Z_op_121_BLG has_country_flag = TC_Z_op_122_BLG has_country_flag = TC_Z_op_123_BLG has_country_flag = TC_Z_op_124_BLG has_country_flag = TC_Z_op_125_BLG has_country_flag = TC_Z_op_126_BLG } TC_Z_access_BLG = no } if = { limit = { NOT = { AND = { has_country_flag = TC_Z_vacant_BLG } } } set_country_flag = TC_Z_vacant_BLG } else = { if = { limit = { has_country_flag = { flag = TC_Z_vacant_BLG days > 29 } } clr_country_flag = TC_Z_op_120_BLG clr_country_flag = TC_Z_op_121_BLG clr_country_flag = TC_Z_op_122_BLG clr_country_flag = TC_Z_op_123_BLG clr_country_flag = TC_Z_op_124_BLG clr_country_flag = TC_Z_op_125_BLG clr_country_flag = TC_Z_op_126_BLG clr_country_flag = TC_Z_vacant_BLG } } } else = { if = { limit = { has_country_flag = TC_Z_vacant_BLG } clr_country_flag = TC_Z_vacant_BLG } }
+
+                if = { limit = { OR = { has_country_flag = TC_Z_op_120_KUM has_country_flag = TC_Z_op_121_KUM has_country_flag = TC_Z_op_122_KUM has_country_flag = TC_Z_op_123_KUM has_country_flag = TC_Z_op_124_KUM has_country_flag = TC_Z_op_125_KUM has_country_flag = TC_Z_op_126_KUM } TC_Z_access_KUM = no } if = { limit = { NOT = { AND = { has_country_flag = TC_Z_vacant_KUM } } } set_country_flag = TC_Z_vacant_KUM } else = { if = { limit = { has_country_flag = { flag = TC_Z_vacant_KUM days > 29 } } clr_country_flag = TC_Z_op_120_KUM clr_country_flag = TC_Z_op_121_KUM clr_country_flag = TC_Z_op_122_KUM clr_country_flag = TC_Z_op_123_KUM clr_country_flag = TC_Z_op_124_KUM clr_country_flag = TC_Z_op_125_KUM clr_country_flag = TC_Z_op_126_KUM clr_country_flag = TC_Z_vacant_KUM } } } else = { if = { limit = { has_country_flag = TC_Z_vacant_KUM } clr_country_flag = TC_Z_vacant_KUM } }
+
+                if = { limit = { has_country_flag = TC_Z120_done TC_Z_charter_120 = yes NOT = { has_idea = TC_zaun_firm_120 } } add_ideas = TC_zaun_firm_120 } else = { if = { limit = { has_idea = TC_zaun_firm_120 NOT = { AND = { has_country_flag = TC_Z120_done TC_Z_charter_120 = yes } } } remove_ideas = TC_zaun_firm_120 } }
+
+                if = { limit = { has_country_flag = TC_Z121_done TC_Z_charter_121 = yes NOT = { has_idea = TC_zaun_firm_121 } } add_ideas = TC_zaun_firm_121 } else = { if = { limit = { has_idea = TC_zaun_firm_121 NOT = { AND = { has_country_flag = TC_Z121_done TC_Z_charter_121 = yes } } } remove_ideas = TC_zaun_firm_121 } }
+
+                if = { limit = { has_country_flag = TC_Z122_done TC_Z_charter_122 = yes NOT = { has_idea = TC_zaun_firm_122 } } add_ideas = TC_zaun_firm_122 } else = { if = { limit = { has_idea = TC_zaun_firm_122 NOT = { AND = { has_country_flag = TC_Z122_done TC_Z_charter_122 = yes } } } remove_ideas = TC_zaun_firm_122 } }
+
+                if = { limit = { has_country_flag = TC_Z123_done TC_Z_charter_123 = yes NOT = { has_idea = TC_zaun_firm_123 } } add_ideas = TC_zaun_firm_123 } else = { if = { limit = { has_idea = TC_zaun_firm_123 NOT = { AND = { has_country_flag = TC_Z123_done TC_Z_charter_123 = yes } } } remove_ideas = TC_zaun_firm_123 } }
+
+                if = { limit = { has_country_flag = TC_Z124_done TC_Z_charter_124 = yes NOT = { has_idea = TC_zaun_firm_124 } } add_ideas = TC_zaun_firm_124 } else = { if = { limit = { has_idea = TC_zaun_firm_124 NOT = { AND = { has_country_flag = TC_Z124_done TC_Z_charter_124 = yes } } } remove_ideas = TC_zaun_firm_124 } }
+
+                if = { limit = { has_country_flag = TC_Z125_done TC_Z_charter_125 = yes NOT = { has_idea = TC_zaun_firm_125 } } add_ideas = TC_zaun_firm_125 } else = { if = { limit = { has_idea = TC_zaun_firm_125 NOT = { AND = { has_country_flag = TC_Z125_done TC_Z_charter_125 = yes } } } remove_ideas = TC_zaun_firm_125 } }
+
+                if = { limit = { has_country_flag = TC_Z126_done TC_Z_charter_126 = yes NOT = { has_idea = TC_zaun_firm_126 } } add_ideas = TC_zaun_firm_126 } else = { if = { limit = { has_idea = TC_zaun_firm_126 NOT = { AND = { has_country_flag = TC_Z126_done TC_Z_charter_126 = yes } } } remove_ideas = TC_zaun_firm_126 } }
+
+                if = { limit = { has_country_flag = TC_Z127_done TC_Z_seven = yes NOT = { has_idea = TC_zaun_cartel } } add_ideas = TC_zaun_cartel } else = { if = { limit = { has_idea = TC_zaun_cartel NOT = { AND = { has_country_flag = TC_Z127_done TC_Z_seven = yes } } } remove_ideas = TC_zaun_cartel } }
+
+                if = { limit = { has_country_flag = TC_Z185_done TC_Z_foreign_office = yes has_country_flag = TC_Z062_active NOT = { has_idea = TC_zaun_overseas } } add_ideas = TC_zaun_overseas } else = { if = { limit = { has_idea = TC_zaun_overseas NOT = { AND = { has_country_flag = TC_Z185_done TC_Z_foreign_office = yes has_country_flag = TC_Z062_active } } } remove_ideas = TC_zaun_overseas } }
+
+                if = { limit = { has_country_flag = TC_Z186_done TC_Z_seven = yes TC_Z_sovereign = yes NOT = { has_idea = TC_zaun_empire } } add_ideas = TC_zaun_empire } else = { if = { limit = { has_idea = TC_zaun_empire NOT = { AND = { has_country_flag = TC_Z186_done TC_Z_seven = yes TC_Z_sovereign = yes } } } remove_ideas = TC_zaun_empire } }
+
+                if = { limit = { has_country_flag = TC_Z_shutdown NOT = { AND = { has_country_flag = TC_Z_responded } } } set_country_flag = { flag = TC_Z_responded days = 30 } if = { limit = { OR = { has_country_flag = TC_Z_vent_safe has_country_flag = TC_Z_backup has_country_flag = TC_Z_pump_reserve has_country_flag = TC_Z_payroll_cover has_idea = TC_shared_air } } add_equipment_to_stockpile = { type = support_equipment amount = 15 producer = ZAU } } else = { add_timed_idea = { idea = TC_zaun_outage days = 45 } } if = { limit = { OR = { has_country_flag = TC_Z_refuge has_country_flag = TC_Z_shrine } } add_stability = 0.01 } else = { add_stability = -0.02 } }
+            }
+        }
+    }
+}

@@ -1,0 +1,13 @@
+ION_frontier_settlement = {
+ ION_restitute_coastal_households = {
+  icon = generic_political_discourse
+  cost = 20 fire_only_once = no days_remove = 35
+  visible = { has_country_flag = ION_nio_admitted_registry_received NOT = { has_country_flag = ION_coastal_restitution_completed } }
+  available = { ION_port_restitution_context = yes NOT = { has_country_flag = ION_coastal_restitution_active } }
+  complete_effect = { if = { limit = { ION_port_restitution_context = yes NOT = { has_country_flag = ION_coastal_restitution_active } NOT = { has_country_flag = ION_coastal_restitution_completed } } clr_country_flag = ION_coastal_restitution_interrupted set_country_flag = ION_coastal_restitution_active capital_scope = { save_global_event_target_as = ION_coastal_restitution_capital set_state_flag = ION_coastal_restitution_capital_site } } else = { add_political_power = 20 } }
+  cancel_trigger = { OR = { NOT = { ION_port_restitution_context = yes } has_country_flag = ION_coastal_restitution_interrupted NOT = { capital_scope = { has_state_flag = ION_coastal_restitution_capital_site } } } }
+  cancel_effect = { if = { limit = { has_country_flag = ION_coastal_restitution_active } ION_coastal_restitution_clear = yes add_political_power = 20 } }
+  remove_effect = { if = { limit = { has_country_flag = ION_coastal_restitution_active NOT = { has_country_flag = ION_coastal_restitution_interrupted } capital_scope = { has_state_flag = ION_coastal_restitution_capital_site } ION_port_restitution_context = yes NOT = { has_country_flag = ION_coastal_restitution_completed } } ION_coastal_restitution_clear = yes set_country_flag = ION_coastal_restitution_completed add_stability = 0.03 } else = { if = { limit = { has_country_flag = ION_coastal_restitution_active } ION_coastal_restitution_clear = yes add_political_power = 20 } } }
+  ai_will_do = { factor = 1 }
+ }
+}

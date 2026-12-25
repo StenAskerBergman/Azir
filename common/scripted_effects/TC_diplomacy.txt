@@ -1,0 +1,441 @@
+TC_match_grants = {
+    if = { limit = { PLT = { has_country_flag = TC_ventilation NOT = { has_idea = TC_shared_air } } ZAU = { has_country_flag = TC_ventilation } } PLT = { add_ideas = TC_shared_air } ZAU = { add_ideas = TC_shared_air } }
+    if = { limit = { NOT = { has_global_flag = TC_licences_lapsed } PLT = { has_country_flag = TC_scholars NOT = { has_idea = TC_scholarships } } ZAU = { has_country_flag = TC_scholars } } PLT = { add_ideas = TC_scholarships } ZAU = { add_ideas = TC_scholarships } }
+    if = { limit = { NOT = { has_global_flag = TC_licences_lapsed } PLT = { has_country_flag = TC_patent_pool NOT = { has_idea = TC_pool } } ZAU = { has_country_flag = TC_patent_pool } } PLT = { add_ideas = TC_pool } ZAU = { add_ideas = TC_pool } }
+}
+TC_open_register = {
+    clr_country_flag = TC_reserved
+    clr_country_flag = TC_lapsed
+    set_country_flag = TC_open
+    add_timed_idea = { idea = TC_capacity days = 30 }
+    TC_refresh_pair = yes
+}
+TC_reserve_register = {
+    clr_country_flag = TC_open
+    set_country_flag = TC_reserved
+    remove_ideas = TC_capacity
+    if = { limit = { has_idea = TC_disrupted } PLT = { remove_ideas = TC_priority remove_ideas = TC_disrupted } ZAU = { remove_ideas = TC_priority remove_ideas = TC_disrupted } }
+    TC_refresh_pair = yes
+}
+TC_take_freight = {
+    PLT = { clr_country_flag = TC_P_claim_paid }
+    add_political_power = -30
+    clr_country_flag = TC_restitution
+    set_global_flag = { flag = TC_claim_window days = 180 }
+    set_country_flag = TC_breached
+    add_timed_idea = { idea = TC_priority days = 120 }
+    if = { limit = { tag = PLT } ZAU = { clr_country_flag = TC_restitution set_country_flag = TC_aggrieved remove_ideas = TC_capacity add_timed_idea = { idea = TC_disrupted days = 120 } } }
+    else = { PLT = { clr_country_flag = TC_restitution set_country_flag = TC_aggrieved TC_P_settle_freight = yes remove_ideas = TC_capacity add_timed_idea = { idea = TC_disrupted days = 120 } } }
+    TC_refresh_pair = yes
+}
+TC_manage_freight = {
+    if = {
+        limit = {
+            OR = {
+                TC_accord = yes
+                AND = { tag = PLT has_country_flag = TC_unified_state
+                    50 = { is_owned_and_controlled_by = PLT }
+                    52 = { is_owned_and_controlled_by = PLT }
+                }
+            }
+        }
+        if = { limit = { NOT = { has_idea = TC_freight } } add_ideas = TC_freight remove_ideas = TC_capacity remove_ideas = TC_detour_cost }
+        clr_country_flag = TC_lapsed
+    }
+    else = {
+        if = { limit = { has_idea = TC_freight } remove_ideas = TC_freight set_country_flag = TC_lapsed }
+        if = { limit = { has_country_flag = TC_detour NOT = { has_idea = TC_detour_cost } } add_ideas = TC_detour_cost }
+        if = { limit = { has_country_flag = TC_open NOT = { has_country_flag = TC_lapsed } NOT = { has_idea = TC_capacity } NOT = { has_idea = TC_disrupted } } set_country_flag = TC_lapsed }
+    }
+    if = { limit = { OR = { has_idea = TC_priority has_idea = TC_disrupted } TC_approaches = no } remove_ideas = TC_priority remove_ideas = TC_disrupted }
+}
+# Cargo moves atomically once every 60 days. The two depots retain a
+# fraction for field hospitals, training and maintenance in transit.
+TC_exchange_cargo = {
+    PLT = { add_equipment_to_stockpile = { type = infantry_equipment amount = -80 } }
+    ZAU = { add_equipment_to_stockpile = { type = support_equipment amount = -12 } }
+    PLT = {
+        add_equipment_to_stockpile = { type = owb_support_equipment_1 amount = 10 producer = ZAU }
+        if = { limit = { NOT = { has_idea = TC_first_consignment } NOT = { has_global_flag = TC_interrupted } } add_ideas = TC_first_consignment }
+    }
+    ZAU = {
+        add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 60 producer = PLT }
+        if = { limit = { NOT = { has_idea = TC_first_consignment } NOT = { has_global_flag = TC_interrupted } } add_ideas = TC_first_consignment }
+    }
+    set_global_flag = { flag = TC_paid_shipment days = 60 }
+}
+TC_suspend_contract = {
+    remove_ideas = TC_orders
+    remove_ideas = TC_trade_orders
+    remove_ideas = TC_first_consignment
+    remove_ideas = TC_north
+    remove_ideas = TC_south
+    add_ideas = TC_supply_gap
+    country_event = { id = tcdip.5 }
+}
+TC_resume_contract = {
+    remove_ideas = TC_supply_gap
+    if = { limit = { NOT = { has_idea = TC_first_consignment } } add_ideas = TC_first_consignment }
+    if = {
+        limit = { has_global_flag = TC_dependency }
+        if = { limit = { tag = PLT } add_ideas = TC_north }
+        else = { add_ideas = TC_south }
+    }
+}
+TC_review_contract = {
+    if = {
+        limit = { NOT = { has_global_flag = TC_paid_shipment } TC_corridor = yes TC_cargo = yes }
+        TC_exchange_cargo = yes
+    }
+    if = {
+        limit = { TC_running = no }
+        clr_global_flag = TC_stabilizing
+        if = {
+            limit = { NOT = { has_global_flag = TC_interrupted } }
+            set_global_flag = TC_interrupted
+            set_global_flag = { flag = TC_route_grace days = 30 }
+            PLT = { TC_suspend_contract = yes }
+            ZAU = { TC_suspend_contract = yes }
+        }
+        else_if = {
+            limit = { NOT = { has_global_flag = TC_route_grace } }
+            TC_dissolve = yes
+        }
+    }
+    else_if = {
+        limit = { has_global_flag = TC_interrupted }
+        # A single day of good access cannot refinance another 30-day outage.
+        if = {
+            limit = { NOT = { has_global_flag = TC_stabilizing } }
+            set_global_flag = TC_stabilizing
+            clr_global_flag = TC_proving_days
+            set_global_flag = { flag = TC_proving_days days = 7 }
+        }
+        else_if = {
+            limit = { NOT = { has_global_flag = TC_proving_days } }
+            clr_global_flag = TC_stabilizing
+            clr_global_flag = TC_interrupted
+            clr_global_flag = TC_route_grace
+            PLT = { TC_resume_contract = yes }
+            ZAU = { TC_resume_contract = yes }
+        }
+    }
+    if = {
+        limit = {
+            has_global_flag = TC_deliveries
+            NOT = { has_global_flag = TC_interrupted }
+            PLT = { has_country_flag = TC_orders }
+            ZAU = { has_country_flag = TC_orders }
+        }
+        if = {
+            limit = { has_global_flag = TC_dependency PLT = { NOT = { has_idea = TC_orders } } }
+            PLT = { remove_ideas = TC_trade_orders add_ideas = TC_orders }
+            ZAU = { remove_ideas = TC_trade_orders add_ideas = TC_orders }
+        }
+        else_if = {
+            limit = { NOT = { has_global_flag = TC_dependency } PLT = { NOT = { has_idea = TC_trade_orders } } }
+            PLT = { add_ideas = TC_trade_orders }
+            ZAU = { add_ideas = TC_trade_orders }
+        }
+    }
+}
+TC_share_command = {
+    if = {
+        limit = { PLT = { is_in_faction = no } ZAU = { is_in_faction = no } }
+        PLT = { create_faction_from_template = faction_template_TC_cities add_to_faction = ZAU }
+        set_global_flag = TC_created_alliance
+    }
+}
+TC_activate_union = {
+    clr_global_flag = TC_licences_lapsed
+    TC_match_grants = yes
+    clr_global_flag = TC_review_union
+    clr_global_flag = TC_continuity
+    set_global_flag = TC_union
+    TC_share_command = yes
+    PLT = { add_ideas = TC_combined } ZAU = { add_ideas = TC_combined }
+    if = { limit = { ZAU = { has_country_flag = TC_federal } } PLT = { add_ideas = TC_federation } ZAU = { add_ideas = TC_federation } }
+    if = { limit = { ZAU = { has_country_flag = TC_central } } PLT = { add_ideas = TC_centralism } ZAU = { add_ideas = TC_centralism } }
+    if = { limit = { ZAU = { has_country_flag = TC_scientific } } PLT = { add_ideas = TC_science } ZAU = { add_ideas = TC_science } }
+    if = { limit = { ZAU = { has_country_flag = TC_restored } } PLT = { add_ideas = TC_restoration } ZAU = { add_ideas = TC_restoration } }
+}
+TC_activate_dependency = {
+    clr_global_flag = TC_specialization_lost
+    set_global_flag = TC_dependency
+    TC_share_command = yes
+    PLT = { add_ideas = TC_north add_ideas = TC_southern_exposure }
+    ZAU = { add_ideas = TC_south add_ideas = TC_northern_exposure }
+    TC_review_contract = yes
+}
+TC_merge_cities = {
+    if = {
+        limit = { has_global_flag = TC_union TC_cities_at_peace = yes PLT = { has_country_flag = TC_sign_merger } ZAU = { has_country_flag = TC_sign_merger } }
+        clr_global_flag = TC_union
+        clr_global_flag = TC_created_alliance
+        PLT = {
+            ZAU = { every_owned_state = { limit = { is_core_of = ZAU } add_core_of = PLT } }
+            annex_country = { target = ZAU transfer_troops = yes }
+            set_country_flag = TC_unified_state
+        }
+    }
+}
+TC_sign_independence = {
+    if = {
+        limit = { TC_conference = yes NOT = { has_global_flag = TC_independence } }
+        set_country_flag = { flag = TC_sign_independence days = 30 }
+        if = {
+            limit = { PLT = { has_country_flag = TC_sign_independence } ZAU = { has_country_flag = TC_sign_independence } }
+            PLT = { clr_country_flag = TC_sign_independence } ZAU = { clr_country_flag = TC_sign_independence } set_global_flag = TC_independence
+        }
+    }
+}
+TC_sign_markets = {
+    if = {
+        limit = { TC_markets_ready = yes NOT = { has_global_flag = TC_markets } }
+        set_country_flag = { flag = TC_sign_markets days = 30 }
+        if = {
+            limit = { PLT = { has_country_flag = TC_sign_markets } ZAU = { has_country_flag = TC_sign_markets } }
+            PLT = { clr_country_flag = TC_sign_markets } ZAU = { clr_country_flag = TC_sign_markets } set_global_flag = TC_markets
+        }
+    }
+}
+TC_sign_deliveries = {
+    if = {
+        limit = { TC_can_contract = yes NOT = { has_global_flag = TC_deliveries } }
+        set_country_flag = { flag = TC_sign_deliveries days = 30 }
+        if = {
+            limit = { PLT = { has_country_flag = TC_sign_deliveries } ZAU = { has_country_flag = TC_sign_deliveries } }
+            PLT = { clr_country_flag = TC_sign_deliveries } ZAU = { clr_country_flag = TC_sign_deliveries } set_global_flag = TC_deliveries
+            if = {
+                limit = { has_global_flag = TC_specialization_lost }
+                set_global_flag = { flag = TC_retraining days = 154 }
+            }
+            TC_exchange_cargo = yes
+        }
+    }
+}
+TC_sign_concordat = {
+    if = {
+        limit = { TC_peak_ready = yes NOT = { has_global_flag = TC_dependency } }
+        set_country_flag = { flag = TC_sign_concordat days = 30 }
+        if = {
+            limit = { PLT = { has_country_flag = TC_sign_concordat } ZAU = { has_country_flag = TC_sign_concordat } }
+            PLT = { clr_country_flag = TC_sign_concordat } ZAU = { clr_country_flag = TC_sign_concordat } TC_activate_dependency = yes
+        }
+    }
+}
+TC_sign_constitution = {
+    if = {
+        limit = { TC_convention = yes TC_signing_ready = yes NOT = { has_global_flag = TC_union } }
+        set_country_flag = { flag = TC_sign_constitution days = 30 }
+        if = {
+            limit = { PLT = { has_country_flag = TC_sign_constitution } ZAU = { has_country_flag = TC_sign_constitution } }
+            PLT = { clr_country_flag = TC_sign_constitution } ZAU = { clr_country_flag = TC_sign_constitution } TC_activate_union = yes
+        }
+    }
+}
+TC_sign_merger = {
+    if = {
+        limit = { has_global_flag = TC_union has_country_flag = TC_central TC_cities_at_peace = yes PLT = { has_war = no } ZAU = { has_war = no } NOT = { has_country_flag = TC_unified_state } }
+        set_country_flag = { flag = TC_sign_merger days = 30 }
+        if = {
+            limit = { PLT = { has_country_flag = TC_sign_merger } ZAU = { has_country_flag = TC_sign_merger } }
+            TC_merge_cities = yes
+        }
+    }
+}
+TC_clear_signatures = {
+    clr_country_flag = TC_sign_independence
+    clr_country_flag = TC_sign_markets
+    clr_country_flag = TC_sign_deliveries
+    clr_country_flag = TC_quay_terms
+    clr_country_flag = TC_orders
+    clr_country_flag = TC_plan
+    clr_country_flag = TC_escrow
+    clr_country_flag = TC_sign_concordat
+    remove_ideas = TC_orders
+    remove_ideas = TC_trade_orders
+    remove_ideas = TC_supply_gap
+    remove_ideas = TC_first_consignment
+}
+TC_reset_stage = {
+    clr_global_flag = TC_paid_shipment
+    clr_global_flag = TC_retraining
+    clr_global_flag = TC_stabilizing
+    clr_global_flag = TC_proving_days
+    clr_global_flag = TC_independence
+    clr_global_flag = TC_markets
+    clr_global_flag = TC_deliveries
+    clr_global_flag = TC_interrupted
+    clr_global_flag = TC_route_grace
+    PLT = { TC_clear_signatures = yes }
+    ZAU = { TC_clear_signatures = yes }
+}
+TC_lose_reserves = {
+    remove_ideas = TC_northern_exposure
+    remove_ideas = TC_southern_exposure
+    set_country_flag = TC_concordat_failed
+    set_country_flag = TC_rebuilding
+    set_country_flag = { flag = TC_replacement_timer days = 270 }
+    clr_country_flag = TC_audited
+    add_timed_idea = { idea = TC_relief days = 60 }
+    if = { limit = { has_capitulated = no } country_event = { id = tcdip.4 } }
+    if = { limit = { tag = PLT } remove_ideas = TC_north add_ideas = TC_lost_south }
+    else = { remove_ideas = TC_south add_ideas = TC_lost_north }
+}
+TC_restore_reserves = {
+    add_equipment_to_stockpile = { type = infantry_equipment amount = -120 }
+    add_equipment_to_stockpile = { type = support_equipment amount = -20 }
+    army_experience = -10
+    clr_country_flag = TC_rebuilding
+    clr_country_flag = TC_concordat_failed
+    remove_ideas = TC_lost_south
+    remove_ideas = TC_lost_north
+    remove_ideas = TC_relief
+}
+TC_reopen_constitution = {
+    set_country_flag = TC_redraft
+    clr_country_flag = TC_federal
+    clr_country_flag = TC_central
+    clr_country_flag = TC_restored
+    clr_country_flag = TC_scientific
+    clr_country_flag = TC_joint_reserves
+}
+TC_dissolve = {
+    if = {
+        limit = { has_global_flag = TC_dependency }
+        set_global_flag = TC_specialization_lost
+        clr_global_flag = TC_dependency
+        PLT = { TC_lose_reserves = yes } ZAU = { TC_lose_reserves = yes }
+    }
+    if = {
+        limit = { has_global_flag = TC_union }
+        clr_global_flag = TC_union
+        set_global_flag = TC_review_union
+        set_global_flag = { flag = TC_continuity days = 180 }
+        set_global_flag = TC_licences_lapsed
+        PLT = { remove_ideas = TC_project remove_ideas = TC_restoration_fund remove_ideas = TC_scholarships remove_ideas = TC_pool remove_ideas = TC_combined remove_ideas = TC_federation remove_ideas = TC_centralism remove_ideas = TC_science remove_ideas = TC_restoration } ZAU = { remove_ideas = TC_project remove_ideas = TC_restoration_fund remove_ideas = TC_scholarships remove_ideas = TC_pool remove_ideas = TC_combined remove_ideas = TC_federation remove_ideas = TC_centralism remove_ideas = TC_science remove_ideas = TC_restoration }
+    }
+    TC_check_continuity = yes
+    if = {
+        limit = { has_global_flag = TC_created_alliance }
+        clr_global_flag = TC_created_alliance
+        if = {
+            limit = { PLT = { is_faction_leader = yes is_in_faction_with = ZAU has_faction_template = faction_template_TC_cities } }
+            PLT = {
+                if = { limit = { num_faction_members < 3 } dismantle_faction = yes }
+                else = { remove_from_faction = ZAU }
+            }
+        }
+    }
+    TC_reset_stage = yes
+    PLT = { clr_country_flag = TC_sign_merger clr_country_flag = TC_ratified clr_country_flag = TC_sign_constitution } ZAU = { clr_country_flag = TC_sign_merger clr_country_flag = TC_ratified clr_country_flag = TC_sign_constitution }
+}
+TC_check_continuity = {
+    # A peaceful separation preserves the draft for one confidence term.
+    if = {
+        limit = {
+            has_global_flag = TC_review_union
+            OR = {
+                NOT = { has_global_flag = TC_continuity }
+                TC_matrix_A = no
+                TC_sovereign_pair = no
+                PLT = { TC_convention_ready = no }
+                ZAU = { TC_convention_ready = no }
+            }
+        }
+        clr_global_flag = TC_review_union
+        PLT = { TC_reopen_constitution = yes }
+        ZAU = { TC_reopen_constitution = yes }
+    }
+}
+TC_refresh_pair = {
+    TC_check_continuity = yes
+    # Six months to settle the grievance, including two months after priority expires.
+    if = {
+        limit = {
+            NOT = { has_global_flag = TC_claim_window }
+            OR = { ZAU = { TC_clean = no } PLT = { TC_clean = no } }
+        }
+        ZAU = { clr_country_flag = TC_aggrieved clr_country_flag = TC_breached }
+        PLT = { clr_country_flag = TC_aggrieved clr_country_flag = TC_breached clr_country_flag = TC_P_claim_paid }
+    }
+    if = { limit = { NOT = { has_global_flag = TC_scheduled } TC_accord = yes } set_global_flag = TC_scheduled }
+    else_if = { limit = { has_global_flag = TC_scheduled TC_accord = no } clr_global_flag = TC_scheduled }
+    if = {
+        limit = {
+            has_global_flag = TC_union
+            OR = { TC_convention_base = no PLT = { NOT = { is_in_faction_with = ZAU } } }
+        }
+        TC_dissolve = yes
+    }
+    if = {
+        limit = {
+            has_global_flag = TC_dependency
+            OR = {
+                TC_binding = no
+                PLT = { OR = { has_country_flag = TC_mobilized NOT = { is_in_faction_with = ZAU } } }
+                ZAU = { has_country_flag = TC_mobilized }
+            }
+        }
+        TC_dissolve = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = TC_dependency }
+            OR = { has_global_flag = TC_independence PLT = { has_country_flag = TC_sign_independence } ZAU = { has_country_flag = TC_sign_independence } }
+            TC_concordat_base = no
+        }
+        TC_reset_stage = yes
+    }
+    if = {
+        limit = {
+            has_global_flag = TC_independence
+            OR = { PLT = { has_country_flag = TC_quay_terms } ZAU = { has_country_flag = TC_quay_terms } }
+            TC_shared_quays = no
+        }
+        PLT = { clr_country_flag = TC_quay_terms }
+        ZAU = { clr_country_flag = TC_quay_terms }
+    }
+    if = { limit = { has_global_flag = TC_deliveries } TC_review_contract = yes }
+    if = {
+        limit = {
+            NOT = { has_global_flag = TC_dependency }
+            OR = { PLT = { has_country_flag = TC_sign_concordat } ZAU = { has_country_flag = TC_sign_concordat } }
+            TC_peak_ready = no
+        }
+        PLT = { clr_country_flag = TC_sign_concordat }
+        ZAU = { clr_country_flag = TC_sign_concordat }
+    }
+    if = {
+        limit = { PLT = { has_country_flag = TC_delegation } TC_convention = yes }
+        TC_match_grants = yes
+    }
+    else_if = {
+        limit = {
+            NOT = { has_global_flag = TC_union }
+            NOT = { PLT = { has_country_flag = TC_unified_state } }
+            OR = { PLT = { OR = { has_idea = TC_pool has_idea = TC_scholarships } } ZAU = { OR = { has_idea = TC_pool has_idea = TC_scholarships } } }
+        }
+        PLT = { remove_ideas = TC_pool remove_ideas = TC_scholarships }
+        ZAU = { remove_ideas = TC_pool remove_ideas = TC_scholarships }
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = TC_union }
+            OR = { PLT = { has_country_flag = TC_ratified } ZAU = { has_country_flag = TC_ratified } }
+            OR = {
+                TC_convention = no
+                PLT = { has_country_flag = TC_ratified TC_vote_ready = no }
+                ZAU = { has_country_flag = TC_ratified TC_vote_ready = no }
+            }
+        }
+        PLT = { clr_country_flag = TC_ratified clr_country_flag = TC_sign_constitution } ZAU = { clr_country_flag = TC_ratified clr_country_flag = TC_sign_constitution }
+    }
+    if = {
+        limit = { NOT = { has_global_flag = TC_dependency } has_global_flag = TC_deliveries TC_plans_ready = no }
+        PLT = { clr_country_flag = TC_escrow clr_country_flag = TC_sign_concordat } ZAU = { clr_country_flag = TC_escrow clr_country_flag = TC_sign_concordat }
+    }
+    if = { limit = { country_exists = PLT } PLT = { TC_manage_freight = yes } }
+    if = { limit = { country_exists = ZAU } ZAU = { TC_manage_freight = yes } }
+}

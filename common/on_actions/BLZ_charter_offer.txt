@@ -1,0 +1,8 @@
+on_actions = { on_daily_BLZ = { effect = {
+ if = { limit = { OR = { has_country_flag = BLZ_charter_pending has_country_flag = BLZ_charter_counter_pending } OR = { NOT = { BLZ_charter_participants_valid = yes } NOT = { BLZ_charter_recorded_authority_valid = yes } } } clr_country_flag = BLZ_charter_pending clr_country_flag = BLZ_charter_counter_pending clr_country_flag = BLZ_charter_window add_political_power = 25 }
+ else_if = { limit = { OR = { has_country_flag = BLZ_charter_pending has_country_flag = BLZ_charter_counter_pending } NOT = { has_country_flag = BLZ_charter_window } } clr_country_flag = BLZ_charter_pending clr_country_flag = BLZ_charter_counter_pending set_country_flag = BLZ_charter_expired }
+} }
+ # Record an observed government change for either party, even if it is reversed before the daily callback.
+ on_government_change = { effect = { if = { limit = { OR = { tag = BLZ tag = NOX } BLZ = { exists = yes OR = { has_country_flag = BLZ_charter_pending has_country_flag = BLZ_charter_counter_pending } } } BLZ = { set_country_flag = BLZ_charter_authority_interrupted } } } }
+ on_ruling_party_change = { effect = { if = { limit = { OR = { tag = BLZ tag = NOX } BLZ = { exists = yes OR = { has_country_flag = BLZ_charter_pending has_country_flag = BLZ_charter_counter_pending } } } BLZ = { set_country_flag = BLZ_charter_authority_interrupted } } } }
+}

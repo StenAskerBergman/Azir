@@ -1,0 +1,4 @@
+on_actions = { on_daily_NOX = { effect = {
+ if = { limit = { OR = { has_country_flag = NOX_charter_payroll_paid NOT = { NOX_charter_payroll_authority = yes } } } if = { limit = { has_idea = NOX_charter_payroll_standoff } remove_ideas = NOX_charter_payroll_standoff } if = { limit = { has_idea = NOX_charter_payroll_arrears } remove_ideas = NOX_charter_payroll_arrears } }
+ else_if = { limit = { has_country_flag = NOX_charter_payroll_deferred NOT = { has_country_flag = NOX_charter_payroll_paid } } if = { limit = { has_country_flag = NOX_charter_payroll_window } if = { limit = { NOT = { has_idea = NOX_charter_payroll_standoff } } add_ideas = NOX_charter_payroll_standoff } } else = { if = { limit = { has_idea = NOX_charter_payroll_standoff } remove_ideas = NOX_charter_payroll_standoff } if = { limit = { NOT = { has_idea = NOX_charter_payroll_arrears } } add_ideas = NOX_charter_payroll_arrears } } }
+} } }

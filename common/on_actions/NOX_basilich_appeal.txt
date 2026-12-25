@@ -1,0 +1,10 @@
+on_actions = {
+ on_daily_NOX = { effect = {
+  if = { limit = { has_country_flag = NOX_basilich_appeal_waiting NOT = { has_country_flag = NOX_basilich_appeal_delay } has_country_flag = NOX_basilich_levy_coercive 202 = { is_owned_and_controlled_by = ROOT } }
+   clr_country_flag = NOX_basilich_appeal_waiting set_country_flag = NOX_basilich_appeal_open
+  }
+ } }
+ on_state_control_changed = { effect = {
+  if = { limit = { FROM.FROM = { state = 202 } NOX = { exists = yes has_country_flag = NOX_basilich_strike_hearing_active } } NOX = { set_country_flag = NOX_basilich_strike_hearing_interrupted } }
+ } }
+}

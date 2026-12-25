@@ -1,0 +1,425 @@
+TC_diplomacy = {
+    TC_dip_intent = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { has_country_flag = TC_Z164_done has_country_flag = TC_P149_done } }
+        available = { always = yes }
+        cost = 15
+        days_re_enable = 30
+        complete_effect = { country_event = { id = tcdip.1 } }
+        ai_will_do = { factor = 1 modifier = { factor = 0 TC_reconsider_intent = no } }
+    }
+    TC_dip_open = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { has_country_flag = TC_reserved has_country_flag = TC_lapsed } }
+        available = { TC_clean = yes TC_accord = no NOT = { has_idea = TC_capacity } }
+        cost = 10
+        days_re_enable = 30
+        complete_effect = { TC_open_register = yes }
+        ai_will_do = {
+            factor = 2
+            modifier = { factor = 0 NOT = { has_country_flag = TC_common } }
+            modifier = {
+                factor = 0
+                has_country_flag = TC_open
+                OR = { NOT = { PLT = { has_country_flag = TC_P153_done } } NOT = { ZAU = { has_country_flag = TC_Z167_done } } }
+            }
+        }
+    }
+    TC_dip_close = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_country_flag = TC_open }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { TC_reserve_register = yes }
+        ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { has_country_flag = TC_aggrieved } } }
+    }
+    TC_dip_pay = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_country_flag = TC_breached }
+        available = { TC_cities_at_peace = yes }
+        cost = 50
+        days_re_enable = 7
+        complete_effect = { if = { limit = { tag = PLT } ZAU = { add_political_power = 30 } } else = { PLT = { add_political_power = 30 } } clr_global_flag = TC_claim_window PLT = { clr_country_flag = TC_P_claim_paid clr_country_flag = TC_aggrieved clr_country_flag = TC_breached set_country_flag = TC_restitution remove_ideas = TC_priority remove_ideas = TC_disrupted } ZAU = { clr_country_flag = TC_aggrieved clr_country_flag = TC_breached set_country_flag = TC_restitution remove_ideas = TC_priority remove_ideas = TC_disrupted } TC_refresh_pair = yes }
+        ai_will_do = { factor = 1 }
+    }
+    TC_dip_waive = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_country_flag = TC_aggrieved }
+        available = { NOT = { has_idea = TC_disrupted } }
+        cost = 15
+        days_re_enable = 7
+        complete_effect = { clr_global_flag = TC_claim_window PLT = { clr_country_flag = TC_P_claim_paid clr_country_flag = TC_aggrieved clr_country_flag = TC_breached remove_ideas = TC_priority } ZAU = { clr_country_flag = TC_aggrieved clr_country_flag = TC_breached remove_ideas = TC_priority } TC_refresh_pair = yes }
+        ai_will_do = { factor = 1 }
+    }
+    TC_dip_standdown = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_country_flag = TC_mobilized }
+        available = { always = yes }
+        cost = 10
+        days_re_enable = 7
+        complete_effect = { clr_country_flag = TC_mobilized remove_ideas = TC_wall remove_ideas = TC_promenade_defence TC_refresh_pair = yes }
+        ai_will_do = { factor = 1 }
+    }
+    TC_dip_suspend = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_country_flag = TC_alone }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 7
+        complete_effect = { clr_country_flag = TC_alone remove_ideas = TC_alone }
+        ai_will_do = { factor = 1 modifier = { factor = 0 TC_separate = yes } }
+    }
+    TC_dip_form = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { ZAU = { has_country_flag = TC_Z194_done } TC_convention = yes }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 7
+        complete_effect = { country_event = { id = tcdip.2 } }
+        ai_will_do = { factor = 1 modifier = { factor = 0 TC_agreed_form = yes } }
+    }
+    TC_dip_redraft = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_country_flag = TC_redraft }
+        available = { TC_convention = yes TC_agreed_form = yes }
+        cost = 35
+        complete_effect = { clr_country_flag = TC_redraft set_country_flag = TC_joint_reserves }
+        ai_will_do = { factor = 4 }
+    }
+    TC_dip_vote = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { has_country_flag = TC_Z197_done has_country_flag = TC_P199_done } NOT = { has_country_flag = TC_ratified } }
+        available = { TC_convention = yes TC_vote_ready = yes }
+        cost = 10
+        days_re_enable = 7
+        complete_effect = { set_country_flag = TC_ratified }
+        ai_will_do = { factor = 1 }
+    }
+    TC_dip_unvote = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_country_flag = TC_ratified NOT = { has_global_flag = TC_union } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 7
+        complete_effect = { clr_country_flag = TC_ratified PLT = { clr_country_flag = TC_sign_constitution } ZAU = { clr_country_flag = TC_sign_constitution } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_offer_independence = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { has_country_flag = TC_Z200_done has_country_flag = TC_P202_done } TC_conference = yes NOT = { has_global_flag = TC_independence } NOT = { has_country_flag = TC_sign_independence } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { TC_sign_independence = yes }
+        ai_will_do = { factor = 1 }
+    }
+    TC_dip_withdraw_independence = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_country_flag = TC_sign_independence NOT = { has_country_flag = TC_unified_state } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { clr_country_flag = TC_sign_independence }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_decline_independence = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { AND = { tag = PLT ZAU = { has_country_flag = TC_sign_independence } } AND = { tag = ZAU PLT = { has_country_flag = TC_sign_independence } } } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { PLT = { clr_country_flag = TC_sign_independence } ZAU = { clr_country_flag = TC_sign_independence } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_quays = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_global_flag = TC_independence TC_shared_quays = yes NOT = { has_country_flag = TC_quay_terms } }
+        available = { TC_cities_at_peace = yes }
+        cost = 15
+        days_re_enable = 1
+        complete_effect = { set_country_flag = TC_quay_terms TC_refresh_pair = yes }
+        ai_will_do = { factor = 3 }
+    }
+    TC_dip_offer_markets = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { has_country_flag = TC_Z201_done has_country_flag = TC_P203_done } TC_markets_ready = yes NOT = { has_global_flag = TC_markets } NOT = { has_country_flag = TC_sign_markets } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { TC_sign_markets = yes }
+        ai_will_do = { factor = 1 }
+    }
+    TC_dip_withdraw_markets = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_country_flag = TC_sign_markets NOT = { has_country_flag = TC_unified_state } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { clr_country_flag = TC_sign_markets }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_decline_markets = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { AND = { tag = PLT ZAU = { has_country_flag = TC_sign_markets } } AND = { tag = ZAU PLT = { has_country_flag = TC_sign_markets } } } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { PLT = { clr_country_flag = TC_sign_markets } ZAU = { clr_country_flag = TC_sign_markets } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_offer_deliveries = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { has_country_flag = TC_Z202_done has_country_flag = TC_P204_done } TC_stage_two = yes NOT = { has_global_flag = TC_deliveries } NOT = { has_country_flag = TC_sign_deliveries } }
+        available = { TC_cargo = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { custom_effect_tooltip = TC_shipment_tt TC_sign_deliveries = yes }
+        ai_will_do = { factor = 1 }
+    }
+    TC_dip_withdraw_deliveries = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_country_flag = TC_sign_deliveries NOT = { has_country_flag = TC_unified_state } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { clr_country_flag = TC_sign_deliveries }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_decline_deliveries = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { AND = { tag = PLT ZAU = { has_country_flag = TC_sign_deliveries } } AND = { tag = ZAU PLT = { has_country_flag = TC_sign_deliveries } } } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { PLT = { clr_country_flag = TC_sign_deliveries } ZAU = { clr_country_flag = TC_sign_deliveries } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_offer_concordat = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { has_country_flag = TC_Z206_done has_country_flag = TC_P208_done } TC_peak_ready = yes NOT = { has_global_flag = TC_dependency } NOT = { has_country_flag = TC_sign_concordat } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { TC_sign_concordat = yes }
+        ai_will_do = { factor = 1 }
+    }
+    TC_dip_withdraw_concordat = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_country_flag = TC_sign_concordat NOT = { has_country_flag = TC_unified_state } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { clr_country_flag = TC_sign_concordat }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_decline_concordat = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { AND = { tag = PLT ZAU = { has_country_flag = TC_sign_concordat } } AND = { tag = ZAU PLT = { has_country_flag = TC_sign_concordat } } } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { PLT = { clr_country_flag = TC_sign_concordat } ZAU = { clr_country_flag = TC_sign_concordat } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_offer_constitution = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { has_country_flag = TC_Z198_done has_country_flag = TC_P200_done } TC_convention = yes TC_signing_ready = yes NOT = { has_global_flag = TC_union } NOT = { has_country_flag = TC_sign_constitution } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { TC_sign_constitution = yes }
+        ai_will_do = { factor = 1 }
+    }
+    TC_dip_withdraw_constitution = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_country_flag = TC_sign_constitution NOT = { has_country_flag = TC_unified_state } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { clr_country_flag = TC_sign_constitution }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_decline_constitution = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { AND = { tag = PLT ZAU = { has_country_flag = TC_sign_constitution } } AND = { tag = ZAU PLT = { has_country_flag = TC_sign_constitution } } } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { PLT = { clr_country_flag = TC_sign_constitution } ZAU = { clr_country_flag = TC_sign_constitution } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_offer_merger = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { has_country_flag = TC_Z198_done has_country_flag = TC_P200_done } has_global_flag = TC_union has_country_flag = TC_central TC_cities_at_peace = yes PLT = { has_war = no } ZAU = { has_war = no } NOT = { has_country_flag = TC_unified_state } NOT = { has_country_flag = TC_sign_merger } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { TC_sign_merger = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_withdraw_merger = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_country_flag = TC_sign_merger NOT = { has_country_flag = TC_unified_state } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { clr_country_flag = TC_sign_merger }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_decline_merger = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { AND = { tag = PLT ZAU = { has_country_flag = TC_sign_merger } } AND = { tag = ZAU PLT = { has_country_flag = TC_sign_merger } } } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { PLT = { clr_country_flag = TC_sign_merger } ZAU = { clr_country_flag = TC_sign_merger } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_exit = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { has_global_flag = TC_union has_global_flag = TC_dependency has_global_flag = TC_independence } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 1
+        complete_effect = { TC_dissolve = yes TC_refresh_pair = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_rebuild = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_country_flag = TC_rebuilding OR = { has_country_flag = TC_Z216_done has_country_flag = TC_P218_done } }
+        available = { TC_replacements_ready = yes }
+        cost = 0
+        days_re_enable = 7
+        complete_effect = { TC_restore_reserves = yes }
+        ai_will_do = { factor = 1 }
+    }
+    TC_dip_audit = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { has_country_flag = TC_Z199_done has_country_flag = TC_P201_done } NOT = { has_country_flag = TC_audited } }
+        available = { TC_free_command = yes has_country_flag = TC_primary OR = { AND = { tag = ZAU TC_Z_audit = yes } AND = { tag = PLT TC_P_audit = yes } } }
+        cost = 25
+        days_re_enable = 7
+        complete_effect = { set_country_flag = TC_audited }
+        ai_will_do = { factor = 1 }
+    }
+    TC_dip_orders = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = {
+            OR = { has_country_flag = TC_Z203_done has_country_flag = TC_P205_done }
+            has_global_flag = TC_deliveries NOT = { has_country_flag = TC_orders }
+        }
+        available = { TC_stage_three = yes }
+        cost = 15
+        days_re_enable = 7
+        complete_effect = { set_country_flag = TC_orders TC_refresh_pair = yes }
+        ai_will_do = { factor = 1 }
+    }
+    TC_dip_plan = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = {
+            OR = { has_country_flag = TC_Z204_done has_country_flag = TC_P206_done }
+            has_country_flag = TC_orders NOT = { has_country_flag = TC_plan }
+        }
+        available = { TC_stage_three = yes has_army_experience > 9 }
+        cost = 15
+        days_re_enable = 7
+        complete_effect = { army_experience = -10 set_country_flag = TC_plan }
+        ai_will_do = { factor = 1 }
+    }
+    TC_dip_escrow = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { has_country_flag = TC_Z205_done has_country_flag = TC_P207_done } NOT = { has_country_flag = TC_escrow } }
+        available = { TC_plans_ready = yes }
+        cost = 10
+        days_re_enable = 7
+        complete_effect = { set_country_flag = TC_escrow }
+        ai_will_do = { factor = 1 }
+    }
+    TC_dip_rescinds = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_country_flag = TC_escrow NOT = { has_global_flag = TC_dependency } }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 7
+        complete_effect = { clr_country_flag = TC_escrow PLT = { clr_country_flag = TC_sign_concordat } ZAU = { clr_country_flag = TC_sign_concordat } }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_project = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { has_global_flag = TC_union }
+        available = { NOT = { has_global_flag = TC_project_year } NOT = { has_idea = TC_project } }
+        cost = 40
+        days_re_enable = 365
+        complete_effect = { set_global_flag = { flag = TC_project_year days = 365 } PLT = { add_timed_idea = { idea = TC_project days = 120 } } ZAU = { add_timed_idea = { idea = TC_project days = 120 } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_dip_emergency = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { tag = PLT has_country_flag = TC_P205_done NOT = { has_global_flag = TC_supplies_used } }
+        available = { OR = { has_global_flag = TC_deliveries has_country_flag = TC_concordat_failed } }
+        cost = 10
+        days_re_enable = 365
+        complete_effect = { set_global_flag = TC_supplies_used PLT = { add_timed_idea = { idea = TC_relief days = 120 } } ZAU = { add_timed_idea = { idea = TC_relief days = 120 } } }
+        ai_will_do = { factor = 1 }
+    }
+    TC_dip_balance = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { has_country_flag = TC_Z214_done has_country_flag = TC_P216_done } NOT = { has_country_flag = TC_alone } }
+        available = { TC_free_command = yes is_subject = no }
+        cost = 25
+        days_re_enable = 7
+        complete_effect = { set_country_flag = TC_alone add_ideas = TC_alone TC_refresh_pair = yes }
+        ai_will_do = { factor = 0 }
+    }
+    TC_dip_rapid = {
+        icon = generic_construction
+        allowed = { OR = { tag = PLT tag = ZAU } }
+        visible = { OR = { has_country_flag = TC_Z170_done has_country_flag = TC_P215_done } NOT = { has_country_flag = TC_mobilized } }
+        available = { NOT = { has_global_flag = TC_dependency } }
+        cost = 35
+        days_re_enable = 90
+        complete_effect = { set_country_flag = TC_mobilized if = { limit = { tag = PLT } add_ideas = TC_wall } else = { add_ideas = TC_promenade_defence } TC_refresh_pair = yes }
+        ai_will_do = { factor = 0 }
+    }
+}

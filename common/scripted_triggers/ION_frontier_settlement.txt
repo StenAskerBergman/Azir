@@ -8,6 +8,11 @@ NIO_charter_subject_eligible = {
 
 NIO_charter_war_eligible = {
 	NIO_charter_subject_eligible = yes
+	# Both the recorded chair and legacy spirit-only commissions are defensive.
+	NOX = { NOT = { has_country_flag = NOX_emergency_chair_active } NOT = { has_idea = NOX_baseline_emergency_council } }
+	NIO = { NOT = { has_country_flag = NIO_first_commission_garrison_reserved } NOT = { has_country_flag = NIO_return_stores_active } NOT = { has_country_flag = NIO_joint_petitions_closed } }
+	NOX = { NOT = { AND = { NOX_charter_payroll_authority = yes has_country_flag = NOX_charter_payroll_deferred NOT = { has_country_flag = NOX_charter_payroll_paid } } } }
+	NOX = { OR = { NOT = { NOX_charter_chamber_governs = yes } NOX_charter_invasion_consent_ready = yes } }
 	ION_coast_colony_dialogue = yes
 	NOX = { is_subject = no can_declare_war_on = ION NOT = { has_wargoal_against = ION } }
 }
@@ -33,12 +38,12 @@ ION_coast_border_transfer_eligible = {
 
 ION_coast_faelor_transfer_eligible = {
 	ION_coast_colony_dialogue = yes
-	68 = { is_owned_and_controlled_by = ION }
-	70 = { is_owned_and_controlled_by = ION }
+	OR = { 68 = { is_owned_and_controlled_by = ION } NIO = { has_country_flag = NIO_faelor_post_68_accepted NIO_faelor_post_68_record_valid = yes } }
+	OR = { 70 = { is_owned_and_controlled_by = ION } NIO = { has_country_flag = NIO_faelor_post_70_accepted NIO_faelor_post_70_record_valid = yes } }
 	69 = { is_owned_and_controlled_by = NIO }
 	ION = { has_war = no }
 	NIO = { is_subject = no has_war = no }
-	NIO = { has_country_flag = NIO_reunification_first_transfer }
+	NIO = { OR = { has_country_flag = NIO_reunification_first_transfer has_country_flag = NIO_registry_talks_accepted has_country_flag = NIO_sought_reunification } }
 }
 
 ION_coast_anti_imperial_eligible = {

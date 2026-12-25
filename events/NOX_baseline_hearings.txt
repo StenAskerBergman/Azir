@@ -1,0 +1,294 @@
+﻿add_namespace = nox_baseline
+
+country_event = {
+ id = nox_baseline.1
+ title = nox_baseline.1.t
+ desc = nox_baseline.1.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.1.a add_political_power = 25 set_country_flag = NOX_baseline_public_record NOX_vote_public_record = yes ai_chance = { factor = 70 } }
+ option = { name = nox_baseline.1.b army_experience = 10 set_country_flag = NOX_baseline_service_record NOX_vote_public_record = yes ai_chance = { factor = 30 } }
+}
+country_event = {
+ id = nox_baseline.2
+ title = nox_baseline.2.t
+ desc = nox_baseline.2.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.2.a add_stability = 0.02 set_country_flag = NOX_baseline_public_warrants ai_chance = { factor = 70 } }
+ option = { name = nox_baseline.2.b add_political_power = 20 set_country_flag = NOX_baseline_sealed_warrants ai_chance = { factor = 30 } }
+}
+
+country_event = {
+ id = nox_baseline.3
+ title = nox_baseline.3.t
+ desc = nox_baseline.3.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nox_baseline.3.a
+  trigger = { exists = DEL NOT = { has_war_with = DEL } }
+  set_country_flag = NOX_baseline_del_offer_pending
+  country_event = { id = nox_baseline.20 days = 30 }
+  DEL = { country_event = { id = nox_baseline.4 days = 1 } }
+  ai_chance = { factor = 60 }
+ }
+ option = { name = nox_baseline.3.b add_political_power = 25 ai_chance = { factor = 40 } }
+}
+country_event = {
+ id = nox_baseline.4
+ title = nox_baseline.4.t
+ desc = nox_baseline.4.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.4.a trigger = { exists = NOX NOT = { has_war_with = NOX } NOX = { has_country_flag = NOX_baseline_del_offer_pending } } add_political_power = 15 if = { limit = { exists = NOX } NOX = { clr_country_flag = NOX_baseline_del_offer_pending country_event = { id = nox_baseline.5 days = 1 } } } ai_chance = { factor = 60 } }
+ option = { name = nox_baseline.4.b trigger = { exists = NOX NOX = { has_country_flag = NOX_baseline_del_offer_pending } } if = { limit = { exists = NOX } NOX = { clr_country_flag = NOX_baseline_del_offer_pending country_event = { id = nox_baseline.6 days = 1 } } } ai_chance = { factor = 40 } }
+ option = { name = nox_baseline.4.c trigger = { OR = { NOT = { exists = NOX } has_war_with = NOX NOX = { NOT = { has_country_flag = NOX_baseline_del_offer_pending } } } } }
+}
+country_event = {
+ id = nox_baseline.5
+ title = nox_baseline.5.t
+ desc = nox_baseline.5.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.5.a add_political_power = 25 }
+}
+country_event = {
+ id = nox_baseline.6
+ title = nox_baseline.6.t
+ desc = nox_baseline.6.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.6.a add_political_power = 25 }
+}
+
+country_event = {
+ id = nox_baseline.10
+ title = nox_baseline.vote.t
+ desc = nox_baseline.vote.0.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.vote.a }
+}
+
+country_event = {
+ id = nox_baseline.11
+ title = nox_baseline.vote.t
+ desc = nox_baseline.vote.1.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.vote.a }
+}
+
+country_event = {
+ id = nox_baseline.12
+ title = nox_baseline.vote.t
+ desc = nox_baseline.vote.2.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.vote.a }
+}
+
+country_event = {
+ id = nox_baseline.13
+ title = nox_baseline.vote.t
+ desc = nox_baseline.vote.3.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.vote.a }
+}
+
+country_event = {
+ id = nox_baseline.14
+ title = nox_baseline.vote.t
+ desc = nox_baseline.vote.4.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.vote.a }
+}
+
+country_event = {
+ id = nox_baseline.15
+ title = nox_baseline.vote.t
+ desc = nox_baseline.vote.5.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.vote.a }
+}
+
+country_event = {
+ id = nox_baseline.16
+ title = nox_baseline.vote.t
+ desc = nox_baseline.vote.6.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.vote.a }
+}
+
+country_event = {
+ id = nox_baseline.17
+ title = nox_baseline.vote.t
+ desc = nox_baseline.vote.7.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.vote.a }
+}
+
+country_event = {
+ id = nox_baseline.18
+ title = nox_baseline.emergency.t
+ desc = nox_baseline.18.d
+ desc = { trigger = { has_country_flag = NOX_emergency_might_yes } text = nox_emergency.might.yes }
+ desc = { trigger = { has_country_flag = NOX_emergency_might_no } text = nox_emergency.might.no }
+ desc = { trigger = { has_country_flag = NOX_emergency_vision_yes } text = nox_emergency.vision.yes }
+ desc = { trigger = { has_country_flag = NOX_emergency_vision_no } text = nox_emergency.vision.no }
+ desc = { trigger = { has_country_flag = NOX_emergency_guile_yes } text = nox_emergency.guile.yes }
+ desc = { trigger = { has_country_flag = NOX_emergency_guile_no } text = nox_emergency.guile.no }
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.vote.a }
+}
+
+country_event = {
+ id = nox_baseline.19
+ title = nox_baseline.emergency.t
+ desc = nox_baseline.19.d
+ desc = { trigger = { has_country_flag = NOX_emergency_might_yes } text = nox_emergency.might.yes }
+ desc = { trigger = { has_country_flag = NOX_emergency_might_no } text = nox_emergency.might.no }
+ desc = { trigger = { has_country_flag = NOX_emergency_vision_yes } text = nox_emergency.vision.yes }
+ desc = { trigger = { has_country_flag = NOX_emergency_vision_no } text = nox_emergency.vision.no }
+ desc = { trigger = { has_country_flag = NOX_emergency_guile_yes } text = nox_emergency.guile.yes }
+ desc = { trigger = { has_country_flag = NOX_emergency_guile_no } text = nox_emergency.guile.no }
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.vote.a }
+}
+
+country_event = { id = nox_baseline.20 title = nox_baseline.20.t desc = nox_baseline.20.d picture = GFX_report_event_generic_parliament is_triggered_only = yes trigger = { has_country_flag = NOX_baseline_del_offer_pending } immediate = { clr_country_flag = NOX_baseline_del_offer_pending } option = { name = nox_baseline.20.a add_political_power = 25 } }
+
+country_event = { id = nox_baseline.21 title = nox_baseline.21.t desc = nox_baseline.21.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = {
+ id = nox_baseline.30
+ title = nox_baseline.delegate.t
+ desc = nox_baseline.delegate.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.delegate.a trigger = { exists = NOX is_subject_of = NOX NOT = { has_war_with = NOX } NOX = { has_country_flag = NOX_baseline_delegates_pending NOT = { has_country_flag = NOX_baseline_del_replied } } } NOX = { set_country_flag = NOX_baseline_del_replied set_country_flag = NOX_baseline_del_delegate } ai_chance = { factor = 60 } }
+ option = { name = nox_baseline.delegate.b trigger = { exists = NOX NOX = { has_country_flag = NOX_baseline_delegates_pending NOT = { has_country_flag = NOX_baseline_del_replied } } } NOX = { set_country_flag = NOX_baseline_del_replied } ai_chance = { factor = 40 } }
+ option = { name = nox_baseline.delegate.c trigger = { OR = { NOT = { exists = NOX } NOT = { is_subject_of = NOX } has_war_with = NOX NOX = { OR = { NOT = { has_country_flag = NOX_baseline_delegates_pending } has_country_flag = NOX_baseline_del_replied } } } } }
+}
+
+country_event = {
+ id = nox_baseline.31
+ title = nox_baseline.delegate.t
+ desc = nox_baseline.delegate.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.delegate.a trigger = { exists = NOX is_subject_of = NOX NOT = { has_war_with = NOX } NOX = { has_country_flag = NOX_baseline_delegates_pending NOT = { has_country_flag = NOX_baseline_war_replied } } } NOX = { set_country_flag = NOX_baseline_war_replied set_country_flag = NOX_baseline_war_delegate } ai_chance = { factor = 60 } }
+ option = { name = nox_baseline.delegate.b trigger = { exists = NOX NOX = { has_country_flag = NOX_baseline_delegates_pending NOT = { has_country_flag = NOX_baseline_war_replied } } } NOX = { set_country_flag = NOX_baseline_war_replied } ai_chance = { factor = 40 } }
+ option = { name = nox_baseline.delegate.c trigger = { OR = { NOT = { exists = NOX } NOT = { is_subject_of = NOX } has_war_with = NOX NOX = { OR = { NOT = { has_country_flag = NOX_baseline_delegates_pending } has_country_flag = NOX_baseline_war_replied } } } } }
+}
+
+country_event = { id = nox_baseline.32 title = nox_baseline.delegate.close.t desc = nox_baseline.delegate.close.d picture = GFX_report_event_generic_parliament is_triggered_only = yes trigger = { has_country_flag = NOX_baseline_delegates_pending } immediate = { clr_country_flag = NOX_baseline_delegates_pending } option = { name = nox_baseline.vote.a } }
+country_event = { id = nox_baseline.33 title = nox_baseline.charter.t desc = nox_baseline.charter.pass.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+country_event = { id = nox_baseline.34 title = nox_baseline.charter.t desc = nox_baseline.charter.fail.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = { id = nox_baseline.40 title = nox_baseline.40.t desc = nox_baseline.40.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.hearing.public add_stability = 0.02 ai_chance = { factor = 60 } } option = { name = nox_baseline.hearing.sealed add_political_power = 15 ai_chance = { factor = 40 } } }
+
+country_event = { id = nox_baseline.41 title = nox_baseline.41.t desc = nox_baseline.41.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.hearing.public add_stability = 0.02 ai_chance = { factor = 60 } } option = { name = nox_baseline.hearing.sealed add_political_power = 15 ai_chance = { factor = 40 } } }
+
+country_event = { id = nox_baseline.42 title = nox_baseline.42.t desc = nox_baseline.42.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.hearing.public add_stability = 0.02 ai_chance = { factor = 60 } } option = { name = nox_baseline.hearing.sealed add_political_power = 15 ai_chance = { factor = 40 } } }
+
+country_event = {
+ id = nox_baseline.60
+ title = nox_baseline.60.t
+ desc = nox_baseline.60.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.60.a add_stability = 0.02 ai_chance = { factor = 60 } }
+ option = { name = nox_baseline.60.b add_political_power = 15 ai_chance = { factor = 40 } }
+}
+country_event = {
+ id = nox_baseline.61
+ title = nox_baseline.61.t
+ desc = nox_baseline.61.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.61.a trigger = { has_idea = NOX_baseline_sealed_cabinet } remove_ideas = NOX_baseline_sealed_cabinet add_stability = 0.03 ai_chance = { factor = 60 } }
+ option = { name = nox_baseline.61.b trigger = { has_idea = NOX_baseline_sealed_cabinet } add_political_power = 20 ai_chance = { factor = 40 } }
+ option = { name = nox_baseline.61.c trigger = { NOT = { has_idea = NOX_baseline_sealed_cabinet } } }
+}
+
+country_event = { id = nox_baseline.70 title = nox_baseline.cabinet.vote.t desc = nox_baseline.cabinet.vote.0.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = { id = nox_baseline.71 title = nox_baseline.cabinet.vote.t desc = nox_baseline.cabinet.vote.1.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = { id = nox_baseline.72 title = nox_baseline.cabinet.vote.t desc = nox_baseline.cabinet.vote.2.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = { id = nox_baseline.73 title = nox_baseline.cabinet.vote.t desc = nox_baseline.cabinet.vote.3.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = { id = nox_baseline.74 title = nox_baseline.cabinet.vote.t desc = nox_baseline.cabinet.vote.4.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = { id = nox_baseline.75 title = nox_baseline.cabinet.vote.t desc = nox_baseline.cabinet.vote.5.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = { id = nox_baseline.76 title = nox_baseline.cabinet.vote.t desc = nox_baseline.cabinet.vote.6.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = { id = nox_baseline.77 title = nox_baseline.cabinet.vote.t desc = nox_baseline.cabinet.vote.7.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = {
+ id = nox_baseline.90
+ title = nox_baseline.rose.terms.t
+ desc = nox_baseline.rose.terms.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.rose.terms.accept trigger = { has_character = leblanc has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes has_country_flag = NOX_baseline_rose_backers_ready NOT = { has_idea = NOX_baseline_rose_arrangement } NOT = { has_idea = NOX_baseline_crimson_arrangement } } add_timed_idea = { idea = NOX_baseline_rose_arrangement days = 180 } ai_chance = { factor = 50 } }
+ option = { name = nox_baseline.rose.terms.decline add_political_power = 15 ai_chance = { factor = 50 } }
+}
+
+country_event = { id = nox_baseline.100 title = nox_baseline.rose.support.t desc = nox_baseline.rose.support.0.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = { id = nox_baseline.101 title = nox_baseline.rose.support.t desc = nox_baseline.rose.support.1.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = { id = nox_baseline.102 title = nox_baseline.rose.support.t desc = nox_baseline.rose.support.2.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = { id = nox_baseline.103 title = nox_baseline.rose.support.t desc = nox_baseline.rose.support.3.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = {
+ id = nox_baseline.91
+ title = nox_baseline.crimson.terms.t
+ desc = nox_baseline.crimson.terms.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.crimson.terms.accept trigger = { has_character = vladimir has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes has_country_flag = NOX_baseline_crimson_backers_ready NOT = { has_idea = NOX_baseline_rose_arrangement } NOT = { has_idea = NOX_baseline_crimson_arrangement } } add_timed_idea = { idea = NOX_baseline_crimson_arrangement days = 180 } ai_chance = { factor = 50 } }
+ option = { name = nox_baseline.crimson.terms.decline add_political_power = 15 ai_chance = { factor = 50 } }
+}
+
+country_event = { id = nox_baseline.104 title = nox_baseline.crimson.support.t desc = nox_baseline.crimson.support.0.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = { id = nox_baseline.105 title = nox_baseline.crimson.support.t desc = nox_baseline.crimson.support.1.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = { id = nox_baseline.106 title = nox_baseline.crimson.support.t desc = nox_baseline.crimson.support.2.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = { id = nox_baseline.107 title = nox_baseline.crimson.support.t desc = nox_baseline.crimson.support.3.d picture = GFX_report_event_generic_parliament is_triggered_only = yes option = { name = nox_baseline.vote.a } }
+
+country_event = {
+ id = nox_baseline.110
+ title = nox_baseline.110.t
+ desc = nox_baseline.110.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.110.a trigger = { has_idea = NOX_baseline_rose_arrangement has_character = leblanc has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes } add_stability = 0.02 ai_chance = { factor = 60 } }
+ option = { name = nox_baseline.110.b trigger = { has_idea = NOX_baseline_rose_arrangement has_character = leblanc has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes } add_political_power = 15 ai_chance = { factor = 40 } }
+ option = { name = nox_baseline.110.c trigger = { OR = { NOT = { has_idea = NOX_baseline_rose_arrangement } NOT = { has_character = leblanc } NOT = { has_country_leader = { character = swainn ruling_only = yes } } NOT = { NOX_trifarix_mechanic_active = yes } } } }
+}
+country_event = {
+ id = nox_baseline.111
+ title = nox_baseline.111.t
+ desc = nox_baseline.111.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nox_baseline.111.a trigger = { has_idea = NOX_baseline_crimson_arrangement has_character = vladimir has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes NOT = { has_political_power < 25 } } add_political_power = -25 remove_ideas = NOX_baseline_crimson_arrangement add_stability = 0.02 ai_chance = { factor = 60 } }
+ option = { name = nox_baseline.111.b trigger = { has_idea = NOX_baseline_crimson_arrangement has_character = vladimir has_country_leader = { character = swainn ruling_only = yes } NOX_trifarix_mechanic_active = yes } add_political_power = 10 ai_chance = { factor = 40 } }
+ option = { name = nox_baseline.111.c trigger = { OR = { NOT = { has_idea = NOX_baseline_crimson_arrangement } NOT = { has_character = vladimir } NOT = { has_country_leader = { character = swainn ruling_only = yes } } NOT = { NOX_trifarix_mechanic_active = yes } } } }
+}

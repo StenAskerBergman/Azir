@@ -23,9 +23,7 @@ TAR_balance_of_power_category = { # BOPs
                 side = TAR_solari_side
             }
         }
-        fire_only_once = no
-        days_remove = 60
-        days_re_enable = 30
+        fire_only_once = yes
         cost = 50
 
         complete_effect = {
@@ -34,30 +32,11 @@ TAR_balance_of_power_category = { # BOPs
                 value = -0.05  # Swings power 5% toward Solari
                 tooltip_side = TAR_solari_side
             }
-            every_country = {
-                limit = {
-                    original_tag = ROOT
-                    has_power_balance = {
-                        id = TAR_balance_of_power
-                    }
-                }
-                add_popularity = {
-                    ideology = theocracy
-                    popularity = 0.05
-                }
-                hidden_effect = {
-                    if = {
-                        limit = {
-                            NOT = {
-                                tag = ROOT
-                            }
-                        }
-                        country_event = {
-                            id = generic.1
-                        }
-                    }
-                }
+            add_popularity = {
+                ideology = theocracy
+                popularity = 0.05
             }
+            add_stability = 0.02
         }
 
         ai_will_do = {
@@ -65,13 +44,12 @@ TAR_balance_of_power_category = { # BOPs
         }
     }
 
-    ### LUNARI SINGLE USE INFLUENCE DECISION
+    # The same families can return once public worship is protected.
     TAR_bop_influence_lunari = {
         icon = generic_decision
         visible = {
-            has_power_balance = {
-                id = TAR_balance_of_power
-            }
+            has_power_balance = { id = TAR_balance_of_power }
+            NOT = { TAR_lunari_public_worship = yes }
         }
         available = {
             is_power_balance_side_active = {
@@ -79,46 +57,51 @@ TAR_balance_of_power_category = { # BOPs
                 side = TAR_lunari_side
             }
         }
-        fire_only_once = no
-        days_remove = 60
-        days_re_enable = 30
+        fire_only_once = yes
         cost = 50
-
         complete_effect = {
             add_power_balance_value = {
                 id = TAR_balance_of_power
-                value = 0.05  # Swings power 5% toward Lunari
+                value = 0.05
                 tooltip_side = TAR_lunari_side
             }
-            every_country = {
-                limit = {
-                    original_tag = ROOT
-                    has_power_balance = {
-                        id = TAR_balance_of_power
-                    }
-                }
-                add_popularity = {
-                    ideology = oligarchy
-                    popularity = 0.05
-                }
-                hidden_effect = {
-                    if = {
-                        limit = {
-                            NOT = {
-                                tag = ROOT
-                            }
-                        }
-                        country_event = {
-                            id = generic.1
-                        }
-                    }
-                }
+            add_popularity = { ideology = oligarchy popularity = 0.05 }
+            set_country_flag = TAR_lunari_families_sheltered
+            if = {
+                limit = { has_decision = TAR_daily_influence_solari }
+                TAR_check_shelter_patrol = yes
             }
         }
+        ai_will_do = { factor = 1 }
+    }
 
-        ai_will_do = {
-            factor = 1
+    TAR_bop_return_lunari = {
+        icon = generic_decision
+        visible = {
+            has_power_balance = { id = TAR_balance_of_power }
+            has_country_flag = TAR_lunari_families_sheltered
+            NOT = { has_country_flag = TAR_lunari_families_imprisoned }
+            TAR_lunari_public_worship = yes
         }
+        available = {
+            is_power_balance_side_active = {
+                id = TAR_balance_of_power
+                side = TAR_lunari_side
+            }
+        }
+        fire_only_once = yes
+        cost = 50
+        complete_effect = {
+            set_country_flag = TAR_lunari_families_home
+            add_power_balance_value = {
+                id = TAR_balance_of_power
+                value = 0.05
+                tooltip_side = TAR_lunari_side
+            }
+            add_popularity = { ideology = oligarchy popularity = 0.05 }
+            add_stability = 0.03
+        }
+        ai_will_do = { factor = 1 }
     }
 
     ### SOLARI DAILY INFLUENCE DECISION
@@ -141,6 +124,7 @@ TAR_balance_of_power_category = { # BOPs
         cost = 50
 
         complete_effect = {
+            TAR_check_shelter_patrol = yes
             every_other_country = {
                 limit = {
                     original_tag = ROOT
@@ -203,6 +187,18 @@ TAR_balance_of_power_category = { # BOPs
         cost = 50
 
         complete_effect = {
+            # Remember which campaign was purchased even if tolerance changes.
+            if = {
+                limit = {
+                    tag = TAR
+                    NOR = {
+                        TAR_lunari_public_worship = yes
+                        has_global_flag = TAR_eclipse_started
+                        has_country_flag = TAR_sanctuaries_linked
+                    }
+                }
+                set_country_flag = TAR_linking_sanctuaries
+            }
             every_other_country = {
                 limit = {
                     original_tag = ROOT
@@ -227,6 +223,15 @@ TAR_balance_of_power_category = { # BOPs
         }
 
         remove_effect = {
+            if = {
+                limit = {
+                    tag = TAR
+                    has_country_flag = TAR_linking_sanctuaries
+                    NOT = { has_global_flag = TAR_eclipse_started }
+                }
+                set_country_flag = TAR_sanctuaries_linked
+            }
+            clr_country_flag = TAR_linking_sanctuaries
             every_other_country = {
                 limit = {
                     original_tag = ROOT
@@ -523,6 +528,7 @@ TAR_main_cat = { # Normal decisions
  	# Decisions to influence the balance of power between Solari and Lunari
 
     TAR_activate_rakkor_tenacity = {
+        available = { TAR_can_hire_rakkor_smiths = yes }
         icon = generic_military
         visible = { OR = { has_completed_focus = TAR_path_of_mending has_completed_focus = TAR_strengthen_the_solari has_completed_focus = TAR_strengthen_the_lunari } }
         allowed = {

@@ -1,0 +1,20 @@
+NOX_trifarix_category = {
+ NOX_charter_basilich_port_proposal = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { NOX_charter_chamber_governs = yes }
+  available = { has_capitulated = no capital_scope = { is_controlled_by = ROOT } 202 = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = NOX_basilich_levy_coercive } NOT = { has_country_flag = NOX_charter_district_cooldown } NOT = { has_country_flag = NOX_charter_district_pending } }
+  cost = 35
+  fire_only_once = no
+  complete_effect = {
+   if = { limit = { NOX_charter_chamber_governs = yes has_capitulated = no capital_scope = { is_controlled_by = ROOT } 202 = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = NOX_basilich_levy_coercive } NOT = { has_country_flag = NOX_charter_district_pending } }
+    set_country_flag = NOX_charter_district_pending
+    set_country_flag = NOX_charter_basilich_port_pending
+    set_country_flag = { flag = NOX_charter_district_reply_window days = 21 }
+    set_country_flag = { flag = NOX_charter_district_cooldown days = 120 }
+    country_event = { id = nox_charter_district.1 }
+   } else = { add_political_power = 35 }
+  }
+  ai_will_do = { factor = 1 }
+ }
+}

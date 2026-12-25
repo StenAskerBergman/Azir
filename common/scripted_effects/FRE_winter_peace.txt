@@ -1,0 +1,88 @@
+# One acceptance per pair of campaign branches. Only the original proposer
+# receives the old half-year award, even when both trees choose peace.
+FRE_winter_peace_sign = {
+    # Recall a party already sent against AVA, even if both parties later
+    # agree to release one another before the 14-day expedition returns.
+    if = {
+        limit = { AVA = { has_country_flag = WIN_raid_warned } }
+        AVA = { clr_country_flag = WIN_raid_warned }
+    }
+    set_global_flag = FRE_winter_peace_signed
+    set_global_flag = FRE_winter_peace_in_force
+    AVA = {
+        clr_country_flag = AVA_peace_pending
+        clr_country_flag = AVA_peace_refused
+        set_country_flag = AVA_peace_accepted
+        add_opinion_modifier = { target = WIN modifier = FRE_hard_won_peace }
+        activate_mission = FRE_winter_peace_trial
+    }
+    WIN = {
+        clr_country_flag = WIN_peace_pending
+        clr_country_flag = WIN_peace_refused
+        set_country_flag = WIN_peace_accepted
+        add_opinion_modifier = { target = AVA modifier = FRE_hard_won_peace }
+        activate_mission = FRE_winter_peace_trial
+    }
+}
+
+FRE_winter_peace_mature = {
+    if = {
+        limit = {
+            FRE_winter_peace_active = yes
+            NOT = { has_global_flag = FRE_winter_peace_proven }
+        }
+        set_global_flag = FRE_winter_peace_proven
+        AVA = { set_country_flag = AVA_peace_kept }
+        WIN = { set_country_flag = WIN_peace_kept }
+        add_stability = 0.05
+        add_political_power = 50
+    }
+}
+
+# Leave the signed marker so neither tree can reopen a spent campaign reward.
+FRE_winter_peace_end = {
+    clr_global_flag = FRE_winter_peace_in_force
+    clr_global_flag = FRE_winter_peace_proven
+    clr_global_flag = FRE_winter_peace_notice
+    clr_global_flag = FRE_winter_peace_exit_request
+    AVA = {
+        clr_country_flag = AVA_peace_accepted
+        clr_country_flag = AVA_peace_kept
+        remove_opinion_modifier = { target = WIN modifier = FRE_hard_won_peace }
+    }
+    WIN = {
+        clr_country_flag = WIN_peace_accepted
+        clr_country_flag = WIN_peace_kept
+        remove_opinion_modifier = { target = AVA modifier = FRE_hard_won_peace }
+    }
+}
+
+FRE_winter_peace_release = {
+    FRE_winter_peace_end = yes
+    AVA = { country_event = fre_winter_peace.2 }
+    WIN = { country_event = fre_winter_peace.2 }
+}
+
+# The attacker alone loses PP, stability and (for WIN) its restraint pledge.
+FRE_winter_peace_betray = {
+    if = {
+        limit = { has_global_flag = FRE_winter_peace_in_force }
+        FRE_winter_peace_end = yes
+        add_political_power = -50
+        add_stability = -0.05
+        if = {
+            limit = { tag = WIN }
+            WIN_break_restraint = yes
+            AVA = {
+                add_opinion_modifier = { target = WIN modifier = FRE_winter_peace_betrayal }
+                country_event = fre_winter_peace.3
+            }
+        }
+        else = {
+            WIN = {
+                add_opinion_modifier = { target = AVA modifier = FRE_winter_peace_betrayal }
+                country_event = fre_winter_peace.3
+            }
+        }
+    }
+}

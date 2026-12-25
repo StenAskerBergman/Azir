@@ -1,0 +1,71 @@
+NIO_settlement_administration = {
+ NIO_first_commission_garrison = {
+  icon = generic_political_discourse
+  cost = 15
+  fire_only_once = no
+  visible = { has_completed_focus = NIO_audit_the_settlements NOT = { has_country_flag = NIO_audit_choice_pending } NOT = { has_country_flag = NIO_first_commission_resolved } }
+  available = { NOT = { has_country_flag = NIO_audit_choice_pending } OR = { has_country_flag = NIO_audit_garrison_return NOT = { has_political_power < 25 } } has_capitulated = no NOT = { has_country_flag = NIO_first_commission_active } NOT = { has_country_flag = NIO_charter_war_pending } NOT = { NOX = { has_wargoal_against = ION } } NOT = { AND = { NOT = { has_completed_focus = NIO_assemble_expeditionary_command } focus_progress = { focus = NIO_assemble_expeditionary_command progress > 0 } } } capital_scope = { is_owned_and_controlled_by = ROOT } }
+  days_remove = 35
+  complete_effect = {
+   set_country_flag = NIO_first_commission_active set_country_flag = NIO_first_commission_garrison_reserved
+   clr_country_flag = NIO_first_commission_interrupted
+   if = { limit = { has_country_flag = NIO_audit_garrison_return } set_country_flag = NIO_first_commission_discounted } else = { add_political_power = -10 }
+   capital_scope = { save_global_event_target_as = NIO_first_commission_capital set_state_flag = NIO_first_commission_site }
+  }
+  cancel_trigger = { OR = { has_capitulated = yes has_country_flag = NIO_first_commission_interrupted has_country_flag = NIO_first_commission_resolved NOT = { capital_scope = { has_state_flag = NIO_first_commission_site is_owned_and_controlled_by = ROOT } } } }
+  cancel_effect = { NIO_first_commission_cancel = yes }
+  remove_effect = {
+   if = { limit = { has_country_flag = NIO_first_commission_active NOT = { has_country_flag = NIO_first_commission_interrupted } NOT = { has_country_flag = NIO_first_commission_resolved } has_capitulated = no capital_scope = { has_state_flag = NIO_first_commission_site is_owned_and_controlled_by = ROOT } }
+    set_country_flag = NIO_first_commission_resolved army_experience = 10 NIO_first_commission_clear = yes
+   }
+   else = { NIO_first_commission_cancel = yes }
+  }
+  ai_will_do = { factor = 1 }
+ }
+ NIO_first_commission_households = {
+  icon = generic_political_discourse
+  cost = 15
+  fire_only_once = no
+  visible = { has_completed_focus = NIO_audit_the_settlements NOT = { has_country_flag = NIO_audit_choice_pending } NOT = { has_country_flag = NIO_first_commission_resolved } NOT = { has_country_flag = NIO_household_registration_recorded } NOT = { has_country_flag = NIO_household_registration_active } }
+  available = { NOT = { has_country_flag = NIO_audit_choice_pending } OR = { has_country_flag = NIO_audit_household_return NOT = { has_political_power < 25 } } has_capitulated = no NOT = { has_country_flag = NIO_first_commission_active } capital_scope = { is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = NIO_household_registration_recorded } NOT = { has_country_flag = NIO_household_registration_active } }
+  days_remove = 35
+  complete_effect = {
+   set_country_flag = NIO_first_commission_active set_country_flag = NIO_first_commission_households_active
+   clr_country_flag = NIO_first_commission_interrupted
+   if = { limit = { has_country_flag = NIO_audit_household_return } set_country_flag = NIO_first_commission_discounted } else = { add_political_power = -10 }
+   capital_scope = { save_global_event_target_as = NIO_first_commission_capital set_state_flag = NIO_first_commission_site }
+  }
+  cancel_trigger = { OR = { has_capitulated = yes has_country_flag = NIO_first_commission_interrupted has_country_flag = NIO_first_commission_resolved NOT = { capital_scope = { has_state_flag = NIO_first_commission_site is_owned_and_controlled_by = ROOT } } has_country_flag = NIO_household_registration_recorded } }
+  cancel_effect = { NIO_first_commission_cancel = yes }
+  remove_effect = {
+   if = { limit = { has_country_flag = NIO_first_commission_active NOT = { has_country_flag = NIO_first_commission_interrupted } NOT = { has_country_flag = NIO_first_commission_resolved } has_capitulated = no capital_scope = { has_state_flag = NIO_first_commission_site is_owned_and_controlled_by = ROOT } NOT = { has_country_flag = NIO_household_registration_recorded } NOT = { has_country_flag = NIO_household_registration_active } }
+    set_country_flag = NIO_first_commission_resolved set_country_flag = NIO_household_registration_recorded add_stability = 0.02 NIO_first_commission_clear = yes
+   }
+   else = { NIO_first_commission_cancel = yes }
+  }
+  ai_will_do = { factor = 1 }
+ }
+ NIO_first_commission_warehouses = {
+  icon = generic_political_discourse
+  cost = 15
+  fire_only_once = no
+  visible = { has_completed_focus = NIO_audit_the_settlements NOT = { has_country_flag = NIO_audit_choice_pending } NOT = { has_country_flag = NIO_first_commission_resolved } NOT = { AND = { has_tech = support_weaponry has_tech = logistics_company_tech_1 } } }
+  available = { NOT = { has_country_flag = NIO_audit_choice_pending } OR = { has_country_flag = NIO_audit_warehouse_return NOT = { has_political_power < 25 } } has_capitulated = no NOT = { has_country_flag = NIO_first_commission_active } capital_scope = { is_owned_and_controlled_by = ROOT } NOT = { AND = { has_tech = support_weaponry has_tech = logistics_company_tech_1 } } }
+  days_remove = 35
+  complete_effect = {
+   set_country_flag = NIO_first_commission_active
+   clr_country_flag = NIO_first_commission_interrupted
+   if = { limit = { has_country_flag = NIO_audit_warehouse_return } set_country_flag = NIO_first_commission_discounted } else = { add_political_power = -10 }
+   capital_scope = { save_global_event_target_as = NIO_first_commission_capital set_state_flag = NIO_first_commission_site }
+  }
+  cancel_trigger = { OR = { AND = { has_tech = support_weaponry has_tech = logistics_company_tech_1 } has_capitulated = yes has_country_flag = NIO_first_commission_interrupted has_country_flag = NIO_first_commission_resolved NOT = { capital_scope = { has_state_flag = NIO_first_commission_site is_owned_and_controlled_by = ROOT } } } }
+  cancel_effect = { NIO_first_commission_cancel = yes }
+  remove_effect = {
+   if = { limit = { has_country_flag = NIO_first_commission_active NOT = { has_country_flag = NIO_first_commission_interrupted } NOT = { has_country_flag = NIO_first_commission_resolved } has_capitulated = no NOT = { AND = { has_tech = support_weaponry has_tech = logistics_company_tech_1 } } capital_scope = { has_state_flag = NIO_first_commission_site is_owned_and_controlled_by = ROOT } }
+    set_country_flag = NIO_first_commission_resolved add_tech_bonus = { name = NIO_warehouse_inventory_bonus bonus = 0.25 uses = 1 technology = support_weaponry technology = logistics_company_tech_1 } NIO_first_commission_clear = yes
+   }
+   else = { NIO_first_commission_cancel = yes }
+  }
+  ai_will_do = { factor = 1 }
+ }
+}

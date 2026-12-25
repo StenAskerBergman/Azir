@@ -1,0 +1,151 @@
+add_namespace = WIN_local
+
+country_event = {
+    id = WIN_local.1
+    title = WIN_local.1.t
+    desc = WIN_local.1.d
+    picture = GFX_rt_lor_winter_claw_raid
+    is_triggered_only = yes
+    timeout_days = 7
+    option = {
+        name = WIN_local.1.a
+        ai_chance = { base = 1 }
+        if = {
+            limit = { has_country_flag = WIN_raid_confirming }
+            clr_country_flag = WIN_raid_confirming
+            add_political_power = 25
+            WIN_review_restraint = yes
+        }
+    }
+    option = {
+        name = WIN_local.1.b
+        ai_chance = { base = 0 }
+        custom_effect_tooltip = WIN_break_word_tt
+        hidden_effect = {
+            if = {
+                limit = { has_country_flag = WIN_raid_confirming }
+                clr_country_flag = WIN_raid_confirming
+                WIN_depart_local_raid = yes
+            }
+        }
+    }
+}
+
+# Non-response leaves the stores exposed. The deadline precedes resolution.
+country_event = {
+    id = WIN_local.2
+    title = WIN_local.2.t
+    desc = WIN_local.2.d
+    picture = GFX_report_event_finnish_soldiers_snow
+    is_triggered_only = yes
+    timeout_days = 12
+    option = {
+        name = WIN_local.2.a
+        ai_chance = { base = 4 }
+    }
+    option = {
+        name = WIN_local.2.b
+        trigger = { has_country_flag = WIN_raid_warned has_political_power > 14 }
+        ai_chance = { base = 3 }
+        if = {
+            limit = { has_country_flag = WIN_raid_warned has_political_power > 14 }
+            add_political_power = -15
+            set_country_flag = { flag = WIN_raid_guarded days = 15 value = 1 }
+        }
+    }
+    option = {
+        name = WIN_local.2.c
+        trigger = { has_country_flag = WIN_raid_warned has_political_power > 9 }
+        ai_chance = { base = 3 }
+        if = {
+            limit = { has_country_flag = WIN_raid_warned has_political_power > 9 }
+            add_political_power = -10
+            set_country_flag = { flag = WIN_raid_evacuated days = 15 value = 1 }
+        }
+    }
+}
+
+country_event = {
+    id = WIN_local.3
+    is_triggered_only = yes
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { has_country_flag = WIN_raid_active }
+            WIN_resolve_local_raid = yes
+        }
+    }
+}
+
+# Let completion register before reading has_completed_focus.
+country_event = {
+    id = WIN_local.9
+    is_triggered_only = yes
+    hidden = yes
+    immediate = { WIN_review_restraint = yes }
+}
+
+country_event = {
+    id = WIN_local.4
+    title = WIN_local.4.t
+    desc = { text = WIN_local.4.success trigger = { check_variable = { WIN_raid_losses < 26 } } }
+    desc = { text = WIN_local.4.withdraw trigger = { check_variable = { WIN_raid_losses > 25 } check_variable = { WIN_raid_losses < 150 } } }
+    desc = { text = WIN_local.4.ambush trigger = { check_variable = { WIN_raid_losses > 75 } } }
+    picture = GFX_rt_lor_winter_claw_raid
+    is_triggered_only = yes
+    option = { name = WIN_local.4.a }
+}
+
+country_event = {
+    id = WIN_local.5
+    title = WIN_local.5.t
+    desc = WIN_local.5.d
+    picture = GFX_rt_lor_winter_claw_raid
+    is_triggered_only = yes
+    option = { name = WIN_local.5.a }
+}
+
+country_event = {
+    id = WIN_local.6
+    title = WIN_local.6.t
+    desc = WIN_local.6.d
+    picture = GFX_rt_lor_winter_claw_raid
+    is_triggered_only = yes
+    option = { name = WIN_local.6.a }
+}
+
+country_event = {
+    id = WIN_local.7
+    title = WIN_local.7.t
+    desc = WIN_local.7.d
+    picture = GFX_rt_lor_winter_claw_raid
+    is_triggered_only = yes
+    option = { name = WIN_local.7.a }
+}
+
+country_event = {
+    id = WIN_local.8
+    title = WIN_local.8.t
+    desc = WIN_local.8.d
+    picture = GFX_rt_lor_winter_claw_raid
+    is_triggered_only = yes
+    option = { name = WIN_local.8.a }
+}
+
+country_event = {
+    id = WIN_local.10
+    title = WIN_local.10.t
+    desc = WIN_local.10.d
+    picture = GFX_rt_lor_winter_claw_raid
+    is_triggered_only = yes
+    option = { name = WIN_local.10.a }
+}
+
+country_event = {
+    id = WIN_local.11
+    title = WIN_local.11.t
+    desc = WIN_local.11.d
+    picture = GFX_rt_lor_winter_claw_raid
+    is_triggered_only = yes
+    option = { name = WIN_local.11.a }
+}

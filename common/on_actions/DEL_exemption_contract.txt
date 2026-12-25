@@ -1,0 +1,9 @@
+on_actions = { on_daily_DEL = { effect = {
+ if = { limit = { OR = { has_country_flag = DEL_exemption_pending has_country_flag = DEL_exemption_counter_pending has_country_flag = DEL_exemption_signed } NOT = { DEL_exemption_participants_valid = yes } } clr_country_flag = DEL_exemption_pending clr_country_flag = DEL_exemption_counter_pending clr_country_flag = DEL_exemption_window clr_country_flag = DEL_exemption_signed add_political_power = 25 }
+ else_if = { limit = { OR = { has_country_flag = DEL_exemption_pending has_country_flag = DEL_exemption_counter_pending } NOT = { has_country_flag = DEL_exemption_window } } clr_country_flag = DEL_exemption_pending clr_country_flag = DEL_exemption_counter_pending set_country_flag = DEL_exemption_expired }
+ if = { limit = { has_country_flag = DEL_exemption_contract_active NOT = { DEL_exemption_participants_valid = yes } } clr_country_flag = DEL_exemption_contract_active remove_ideas = DEL_exemption_roads NOX = { if = { limit = { exists = yes has_country_flag = DEL_exemption_contract_active } clr_country_flag = DEL_exemption_contract_active remove_ideas = DEL_exemption_roads } } }
+} }
+ on_daily_NOX = { effect = {
+  if = { limit = { has_country_flag = DEL_exemption_contract_active NOT = { DEL_exemption_participants_valid = yes } } clr_country_flag = DEL_exemption_contract_active remove_ideas = DEL_exemption_roads if = { limit = { DEL = { exists = yes } } DEL = { clr_country_flag = DEL_exemption_contract_active remove_ideas = DEL_exemption_roads } } }
+ } }
+}

@@ -1,0 +1,17 @@
+on_actions = {
+ on_daily_NOX = { effect = {
+  if = { limit = { has_country_flag = NOX_charter_del_waiver_signed OR = { has_capitulated = yes NOT = { capital_scope = { is_controlled_by = NOX } } NOT = { DEL = { exists = yes is_subject_of = NOX has_capitulated = no capital_scope = { is_controlled_by = DEL } } } has_war_with = DEL } } clr_country_flag = NOX_charter_del_waiver_signed }
+  if = { limit = { has_country_flag = NOX_charter_war_waiver_signed OR = { has_capitulated = yes NOT = { capital_scope = { is_controlled_by = NOX } } NOT = { WAR = { exists = yes is_subject_of = NOX has_capitulated = no capital_scope = { is_controlled_by = WAR } } } has_war_with = WAR } } clr_country_flag = NOX_charter_war_waiver_signed }
+  # Failed promotion may retry only while its original reservation is valid.
+  if = {
+   limit = {
+    OR = { has_country_flag = NOX_charter_ready has_country_flag = NOX_charter_reserved }
+    OR = { NOT = { NOX_charter_context = yes } AND = { has_country_flag = NOX_charter_reserved NOT = { NOX_charter_reservation_valid = yes } } }
+    NOT = { NOX_charter_retry_valid = yes }
+   }
+   NOX_charter_close = yes
+   clr_country_flag = NOX_charter_handover_retry
+   clr_country_flag = NOX_charter_retry_refusal
+  }
+ } }
+}

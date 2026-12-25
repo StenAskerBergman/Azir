@@ -1,0 +1,6 @@
+on_actions = {
+ # An in-progress review from the earlier unmarked draft keeps its timer.
+ on_daily_NIO = { effect = { if = { limit = { has_country_flag = NIO_officer_review_active NOT = { has_country_flag = NIO_officer_review_site_recorded } capital_scope = { is_owned_and_controlled_by = ROOT } } set_country_flag = NIO_officer_review_site_recorded capital_scope = { save_global_event_target_as = NIO_officer_review_capital set_state_flag = NIO_officer_review_site } } } }
+ on_war = { effect = { if = { limit = { tag = NIO has_country_flag = NIO_officer_review_active } set_country_flag = NIO_officer_review_interrupted } } }
+ on_state_control_changed = { effect = { if = { limit = { FROM.FROM = { has_state_flag = NIO_officer_review_site } NIO = { exists = yes has_country_flag = NIO_officer_review_active } } NIO = { set_country_flag = NIO_officer_review_interrupted } } } }
+}

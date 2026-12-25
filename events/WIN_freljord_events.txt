@@ -8,7 +8,7 @@ country_event = {
 	id = win_freljord.1
 	title = win_freljord.1.t
 	desc = win_freljord.1.d
-	picture = GFX_report_event_finnish_soldiers_snow
+	picture = GFX_fre_promise
 	is_triggered_only = yes
 	option = {
 		name = win_freljord.1.a
@@ -36,7 +36,8 @@ country_event = {
 		}
 	}
 	option = {
-		name = win_freljord.1.d
+		name = WIN_restraint_choice
+		custom_effect_tooltip = WIN_restraint_terms_tt
 		set_country_flag = WIN_pledge_restraint
 		add_ideas = WIN_pledge_restraint
 		ai_chance = {
@@ -98,6 +99,7 @@ country_event = {
 		FROM = {
 			clr_country_flag = WIN_relief_pending
 			set_country_flag = WIN_relief_received
+			hidden_effect = { country_event = { id = WIN_local.9 days = 1 } }
 			add_opinion_modifier = { target = ROOT modifier = FRE_relief_given }
 			add_timed_idea = { idea = WIN_avarosan_relief days = 120 }
 			country_event = WIN_winter.11
@@ -156,7 +158,7 @@ country_event = {
 	id = win_freljord.3
 	title = win_freljord.3.t
 	desc = win_freljord.3.d
-	picture = GFX_report_event_finnish_soldiers_snow
+	picture = GFX_fre_olaf
 	is_triggered_only = yes
 	option = {
 		name = win_freljord.3.a
@@ -186,7 +188,7 @@ country_event = {
 	id = win_freljord.4
 	title = win_freljord.4.t
 	desc = win_freljord.4.d
-	picture = GFX_report_event_generic_rally
+	picture = GFX_fre_wild
 	is_triggered_only = yes
 	option = {
 		name = win_freljord.4.a
@@ -365,7 +367,7 @@ country_event = {
 	id = WIN_winter.36
 	title = WIN_winter.36.t
 	desc = WIN_winter.36.d
-	picture = GFX_report_event_generic_rally
+	picture = GFX_fre_oath
 	is_triggered_only = yes
 	option = {
 		name = WIN_winter.36.a
@@ -688,6 +690,7 @@ country_event = {
 		}
 		custom_effect_tooltip = WIN_loan_returns_tt
 		set_country_flag = WIN_cauldron_success
+		hidden_effect = { country_event = { id = WIN_local.9 days = 1 } }
 		set_country_flag = WIN_cauldron_resolved
 		add_timed_idea = { idea = WIN_borrowed_cauldron days = 180 }
 		URS = { country_event = WIN_winter.26 }
@@ -799,14 +802,13 @@ country_event = {
 	}
 	option = {
 		name = win_freljord.8.c
-		custom_effect_tooltip = WIN_peace_offer_tt
 		set_country_flag = WIN_route_peace
 		if = {
 			limit = {
-				country_exists = AVA
-				NOT = { has_war_with = AVA }
+				FRE_winter_peace_can_offer = yes
 				has_political_power > 29
 			}
+			custom_effect_tooltip = WIN_peace_offer_tt
 			add_political_power = -30
 			set_country_flag = WIN_peace_pending
 			AVA = { country_event = WIN_winter.50 }
@@ -814,6 +816,11 @@ country_event = {
 				country_event = { id = WIN_winter.59 days = 21 }
 			}
 		}
+		else_if = {
+			limit = { OR = { FRE_winter_peace_active = yes AVA = { has_country_flag = AVA_peace_pending } } }
+			custom_effect_tooltip = FRE_winter_peace_existing_tt
+		}
+		else = { custom_effect_tooltip = FRE_winter_peace_home_tt }
 		ai_chance = {
 			base = 2
 			modifier = { factor = 0 is_historical_focus_on = yes }
@@ -827,22 +834,40 @@ country_event = {
 	desc = WIN_winter.50.d
 	picture = GFX_report_event_generic_sign_treaty1
 	is_triggered_only = yes
-	option = {
-		name = WIN_winter.50.a
-		add_opinion_modifier = { target = FROM modifier = FRE_hard_won_peace }
-		FROM = {
-			clr_country_flag = WIN_peace_pending
-			set_country_flag = WIN_peace_accepted
-			add_opinion_modifier = { target = ROOT modifier = FRE_hard_won_peace }
-			country_event = WIN_winter.51
-			country_event = { id = WIN_winter.53 days = 180 }
-		}
-		ai_chance = { base = 8 }
-	}
+	timeout_days = 22
 	option = {
 		name = WIN_winter.50.b
-		FROM = { clr_country_flag = WIN_peace_pending set_country_flag = WIN_peace_refused country_event = WIN_winter.52 }
+		if = {
+			limit = { WIN = { has_country_flag = WIN_peace_pending } }
+			WIN = {
+				clr_country_flag = WIN_peace_pending
+				set_country_flag = WIN_peace_refused
+				country_event = WIN_winter.52
+			}
+		}
 		ai_chance = { base = 2 }
+	}
+	option = {
+		name = WIN_winter.50.a
+		trigger = {
+			FRE_winter_peace_parties_ready = yes
+			WIN = { has_country_flag = WIN_peace_pending }
+		}
+		custom_effect_tooltip = FRE_winter_peace_accept_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					FRE_winter_peace_parties_ready = yes
+					WIN = { has_country_flag = WIN_peace_pending }
+				}
+				FRE_winter_peace_sign = yes
+				WIN = {
+					country_event = WIN_winter.51
+					country_event = { id = WIN_winter.53 days = 180 }
+				}
+			}
+		}
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -878,27 +903,12 @@ country_event = {
 	desc = WIN_winter.53.d
 	picture = GFX_report_event_generic_sign_treaty3
 	is_triggered_only = yes
+	trigger = { FRE_winter_peace_active = yes NOT = { has_global_flag = FRE_winter_peace_proven } }
+	immediate = { FRE_winter_peace_mature = yes }
 	option = {
 		name = WIN_winter.53.a
-		trigger = {
-			country_exists = AVA
-			NOT = { has_war_with = AVA }
-		}
+		custom_effect_tooltip = FRE_winter_peace_reward_tt
 		custom_effect_tooltip = AVA_sisters_coda_tt
-		set_country_flag = WIN_peace_kept
-		add_stability = 0.05
-		add_political_power = 50
-		ai_chance = { base = 10 }
-	}
-	option = {
-		name = WIN_winter.53.b
-		trigger = {
-			OR = {
-				NOT = { country_exists = AVA }
-				has_war_with = AVA
-			}
-		}
-		add_war_support = 0.03
 		ai_chance = { base = 10 }
 	}
 }
@@ -907,14 +917,13 @@ country_event = {
 	id = WIN_winter.59
 	hidden = yes
 	is_triggered_only = yes
-	option = {
+	immediate = {
 		if = {
 			limit = { has_country_flag = WIN_peace_pending }
 			clr_country_flag = WIN_peace_pending
 			set_country_flag = WIN_peace_refused
 			country_event = WIN_winter.52
 		}
-		ai_chance = { base = 10 }
 	}
 }
 
@@ -1038,6 +1047,7 @@ country_event = {
 		name = win_freljord.10.a
 		set_country_flag = WIN_policy_raid
 		unlock_decision_tooltip = WIN_launch_winter_raid
+		custom_effect_tooltip = WIN_local_policy_tt
 		ai_chance = { base = 10 }
 	}
 	option = {

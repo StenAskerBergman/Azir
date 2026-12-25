@@ -1,0 +1,23 @@
+NOX_trifarix_category = {
+ NOX_emergency_public_loss_hearing = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_emergency_chair_active NOT = { has_country_flag = NOX_emergency_losses_heard } }
+  available = { NOX_emergency_managed_chair_serving = yes NOT = { has_country_flag = NOX_emergency_losses_active } }
+  cost = 15 fire_only_once = no days_remove = 14
+  complete_effect = { if = { limit = { NOX_emergency_managed_chair_serving = yes NOT = { has_country_flag = NOX_emergency_losses_heard } NOT = { has_country_flag = NOX_emergency_losses_active } } set_country_flag = NOX_emergency_losses_active } else = { add_political_power = 15 } }
+  cancel_trigger = { NOT = { NOX_emergency_managed_chair_serving = yes } }
+  cancel_effect = { if = { limit = { has_country_flag = NOX_emergency_losses_active } clr_country_flag = NOX_emergency_losses_active add_political_power = 15 } }
+  remove_effect = { if = { limit = { has_country_flag = NOX_emergency_losses_active NOX_emergency_managed_chair_serving = yes NOT = { has_country_flag = NOX_emergency_losses_heard } } clr_country_flag = NOX_emergency_losses_active set_country_flag = NOX_emergency_losses_heard } else = { if = { limit = { has_country_flag = NOX_emergency_losses_active } clr_country_flag = NOX_emergency_losses_active add_political_power = 15 } } }
+  ai_will_do = { factor = 1 }
+ }
+ NOX_emergency_pay_home_garrison = {
+  icon = generic_political_discourse
+  allowed = { original_tag = NOX }
+  visible = { has_country_flag = NOX_baseline_commission_was_approved NOT = { has_country_flag = NOX_emergency_home_payroll_paid } }
+  available = { NOX_emergency_managed_payroll_authority = yes }
+  cost = 35 fire_only_once = no
+  complete_effect = { if = { limit = { NOX_emergency_managed_payroll_authority = yes NOT = { has_country_flag = NOX_emergency_home_payroll_paid } } set_country_flag = NOX_emergency_home_payroll_paid } else = { add_political_power = 35 } }
+  ai_will_do = { factor = 1 }
+ }
+}

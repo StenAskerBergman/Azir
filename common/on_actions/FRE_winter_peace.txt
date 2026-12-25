@@ -1,0 +1,31 @@
+on_actions = {
+    # ROOT is the attacking side. A short war still ends the agreement.
+    on_war_relation_added = {
+        effect = {
+            if = {
+                limit = {
+                    OR = {
+                        AND = { tag = WIN FROM = { tag = AVA } }
+                        AND = { tag = AVA FROM = { tag = WIN } }
+                    }
+                }
+                AVA = { clr_country_flag = AVA_peace_pending }
+                WIN = { clr_country_flag = WIN_peace_pending }
+                FRE_winter_peace_betray = yes
+            }
+        }
+    }
+    on_annex = {
+        effect = {
+            if = {
+                limit = { FROM = { OR = { tag = WIN tag = AVA } } }
+                AVA = { clr_country_flag = AVA_peace_pending }
+                WIN = { clr_country_flag = WIN_peace_pending }
+                if = {
+                    limit = { has_global_flag = FRE_winter_peace_in_force }
+                    FRE_winter_peace_end = yes
+                }
+            }
+        }
+    }
+}

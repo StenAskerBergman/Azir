@@ -1,6 +1,6 @@
 # Twin Cities asset accounting
 
-**18 of the 20 milestone art slots remain in the development checkout.** Two installed scenes cover the other slots, and Caitlyn’s separate portrait export is complete locally. The original full 990 plan budgets 546 graphical deliverables, including those two scenes. The development balance is 544 under that scope, with 88 for the existing-content finish and 456 for the proposed roster and route expansion.
+**10 of the 20 milestone art slots remain in the development checkout.** Two installed scenes, all six Twin Cities capstone icons and two Piltover advisor portraits cover the other slots, and Caitlyn’s separate portrait export is complete locally. The original full 990 plan budgets 546 graphical deliverables, including those two scenes. The development balance is 536 under that scope, with 80 for the existing-content finish and 456 for the proposed roster and route expansion.
 
 The 24 November baseline used the shared Azir checkout at `d821677` with working-tree changes, Quarior `3297129305`, Runeterra `3032467701` and the installed base game. The 26 November reconciliation updates the three completed development rows. The **64 installed city files** in that scoped inventory include exports and material maps and count physical files. Native rendering, asset provenance and release rights remain open wherever the source record does not establish them. See the [graphical binding inventory](Twin%20Cities%20Graphical%20Binding%20Inventory.md) and [existing route designs](Twin%20Cities%20Institutions%20and%20Bramble%20Crawler.md).
 
@@ -10,7 +10,7 @@ The 24 November baseline used the shared Azir checkout at `d821677` with working
 | --- | --- | --- |
 | Focus tree | 18 focuses per city. Bramble Crawler and Sumpworks Recovery have custom art. The other 34 use generic goals. | Six institutional capstone icons are the first differentiated set. Use the other 28 in a fully bespoke pass. Four currently use `GFX_goal_generic_construction2`, which has competing loose bindings. Check the effective icon in-game. |
 | Events and quests | The baseline covered 66 event blocks with 57 explicit picture uses. `GFX_PIL_tikras_jungle` now resolves locally for five events and `GFX_ZAU_excavator_works` resolves for one. | Both scenes are covered in development. The frozen RC13 package omits their event script, sprite registrations and images. Inspect event blocks using default presentation before budgeting additional artwork. |
-| Leaders and advisors | The Council and Vander use inherited large art. Renata has a local leader portrait. Quarior defines and recruits Caitlyn as a corps commander. Both large and small portrait sizes resolve in development. Four domestic delegations use generic small portraits. | Supply the existing small export when packaging Caitlyn. Frozen RC13 includes the binding and large portrait, with the small texture absent. Four office portraits remain in the milestone. |
+| Leaders and advisors | The Council and Vander use inherited large art. Renata has a local leader portrait. Quarior defines and recruits Caitlyn as a corps commander. Both large and small portrait sizes resolve in development. Two Zaun delegations use generic small portraits. Academy and Ferros Delegations use their approved portraits. | Supply the existing small export when packaging Caitlyn. Frozen RC13 includes the binding and large portrait, with the small texture absent. Two office portraits remain in the milestone. |
 | Unique units and equipment | Four local types. Piltover has the Warden Caliver company and Bramble Crawler battalion. Zaun has Sump Raiders and the Sumpworks Recovery company. The two vehicles have local meshes, material companions, sprites and trial scenes. Existing map counters reuse native art. | Two infantry-team visual packages and four counter masters. The two infantry equipment families use native equipment artwork. Budget four bespoke plates for their two versions each. Static vehicle entities show no named bespoke animation states. |
 | Technology and special projects | The two vehicle researches use their equipment images. Two facility projects per city share that city's category art. | Four project icons for Caliver, cube-battery upgrade, carbine and reusable filters. Preserve the two vehicle research/equipment plates as reuse. |
 | Companies and industry | Institution advisors, contracts and trial factories exist. No city-owned military industrial organization definition was found in the inspected Azir and installed dependency directories. A Shuriman definition references PLT as a foreign tag. | Existing policy art belongs to the finish pass. Company logos, panels, trait trees, availability and ownership belong to a separately designed industry expansion. |
@@ -24,7 +24,7 @@ An illustration, icon master, model with its material set, 2D loop, or 3D clip i
 
 | Existing content finish | Count | Derivation |
 | --- | ---: | --- |
-| Focus icons | 34 | Six reviewed capstones and 28 remaining generic focuses |
+| Focus icons | 34 | Six installed capstones and 28 remaining generic focuses |
 | Event scenes | 2 | Tikras expedition and excavator works, both covered in development |
 | Advisor portrait masters | 4 | Academy, Ferros, ward engineers, Glasc purchasing |
 | Equipment plates | 4 | Two Caliver and two carbine loadouts |
@@ -37,7 +37,7 @@ An illustration, icon master, model with its material set, 2D loop, or 3D clip i
 | 2D milestone loops | 4 | Two per city across major choices or outcomes |
 | **Subtotal** | **90** | 72 stills, 2 model packages, 12 unit clips, 4 loops |
 
-**First milestone remaining.** Six capstone icons, four advisor portraits, four equipment plates and four special-project icons, for **18 remaining**. The two scenes count as covered and Caitlyn’s separate export sits outside the twenty slots.
+**First milestone remaining.** Two advisor portraits, four equipment plates and four special-project icons, for **10 remaining**. All six capstone icons are approved and installed in development. The two scenes count as covered and Caitlyn’s separate export sits outside the twenty slots.
 
 ### Milestone progress, 24 November 2026
 
@@ -51,7 +51,41 @@ The registered standalone **Shurima and Targon Sprint RC13** package and its SHA
 
 The current candidate builder inventories physical `gfx/` files, including ignored DDS files, and its input filter admits all three local textures. A Git-only export would omit Caitlyn's crop. In a future package that includes these features, verify the portrait path and its hash in the emitted manifest. Include the two event textures with their matching scripts and bindings only if the candidate includes the Tikras feature. This was a package readback and builder-input check. [Builder](../tools/build_sprint_candidate.py) · [RC13 receipt](<E:/Local Repo/Runeterra-sprint-candidates/2026-11-24-RC13/build-receipt.json>)
 
-`PIL_public_warrant_council` is the first capstone under review. The proposed composition is a brass-bound public warrant, a single blue seal and one folded engineering drawing. The approved gameplay reference is the civilian study unlocked by completion, with licensing and a working research network required. Focus rendering and installation await exact-icon approval.
+The author approved the Public Warrant Council preview. The brass-bound warrant is installed locally as GFX_goal_PIL_public_warrant_council. The focus still unlocks the civilian study. Native display remains open.
+
+The author approved the freight crate and permit stamp for Council Prerogative. The icon is installed locally as GFX_goal_PIL_council_prerogative. The focus still unlocks the reserve equipment draw. Native display remains open.
+
+The author approved the magnifier and ledger slips for Independent Inspectorate. The icon is installed locally as GFX_goal_PIL_independent_inspectorate. The focus still unlocks Caitlyn’s 60-day Public Procurement Audit. Native display remains open.
+
+The author approved the filter canister and wrench for Ward Services Charter. The icon is installed locally as GFX_goal_ZAU_ward_services_charter. The focus still unlocks Local Purchasing in the cooperative range. Native display remains open.
+
+The author approved the green decanter and brass-clasped invoice for the Glasc Directorate capstone. The icon is installed locally as GFX_goal_ZAU_contract_directorate. The focus still opens the path to Exclusive Purchasing. Native display remains open.
+
+The author approved the three repair lanterns on a hoist chain for Firelight Emergency Federation. The icon is installed locally as GFX_goal_ZAU_firelight_emergency_federation for Hear the Firelight Delegation. The focus still unlocks the temporary emergency mandate. All six capstone bindings and 89 × 81 DXT5 files passed static checks. Native display and release packaging remain unverified.
+
+The author approved the Academy Delegation civic engineer portrait. Its 65 × 67 DDS and dedicated sprite are installed locally. The Public Licensing gate and advisor role are preserved. Native display remains open.
+
+The author approved the neutral Ferros Delegation portrait. Its 65 × 67 DDS and dedicated sprite are installed locally. Exclusive Procurement remains the advisor gate. Native display remains open.
+
+### Live milestone checklist
+
+The active development stack is local Azir with Workshop Runeterra and integrated Quarior. RC13 is historical. Ten of twenty slots passed live source and loose-texture readback. The ten remaining slots have working consumer definitions and currently use generic or shared artwork.
+
+A separate readback of the locally downloaded Workshop Azir copy (item 3274473271) found all eleven completed development DDS paths absent, including Caitlyn's separate crop. The copy also lacks the six capstone and two advisor sprite files, `interface/PIL_tikras.gfx`, `events/PIL_tikras.txt`, `events/IXT_yun_tal.txt`, `common/characters/PLT.txt` and `interface/runeterra-characters.gfx`. These are local-copy findings. Check the release thread's eventual manifest against live paths before release.
+
+| Remaining slot | Live consumer | Resume point |
+| --- | --- | --- |
+| Ward Engineer portrait | `ZAU_ward_engineer_delegation` | Neutral-expression comparison shown. Awaiting approval of this portrait. |
+| Glasc Purchasing Office portrait | `ZAU_glasc_purchasing_office` | Next portrait comparison after Ward Engineer review. |
+| Caliver equipment plates, two slots | `azir_plt_caliver_equipment_1`, `azir_plt_caliver_equipment_2` | Industrial anti-tank archetype artwork in use. The upgrade inherits its parent equipment. |
+| Hex Carbine equipment plates, two slots | `azir_zau_carbine_equipment_1`, `azir_zau_carbine_equipment_2` | Infantry archetype artwork in use. The upgrade inherits its parent equipment. |
+| Four project icons | `azir_sp_plt_hexlyene_caliver`, `azir_sp_plt_cube_battery`, `azir_sp_zau_hex_carbine`, `azir_sp_zau_reusable_esophilters` | Each project has an explicit city category sprite. Each icon can receive its own sprite after approval. |
+
+Both equipment families currently use visual level 0 for both versions. The existing Bramble Crawler and Sumpworks registrations provide examples of archetype and model-specific medium sprites. For the four plates, verify the approved texture against each exact equipment version in the production interface. A registered model sprite by itself leaves open which image the engine selects when the archetype supplies an explicit picture. [Equipment definitions](../common/units/equipment/azir_twin_cities_equipment.txt) · [Crawler bindings](../interface/PIL_bramble_crawler.gfx) · [Sumpworks bindings](../interface/ZAU_sumpworks_recovery.gfx)
+
+The shared city category textures used by the four facility projects are 52 × 40 pixels. The installed base game's dedicated project icons checked here are 161 × 98 pixels. Use that canvas for the four new dedicated previews and check their native presentation in the facility roster and detail views. [Project definitions](../common/special_projects/projects/azir_twin_cities.txt)
+
+Release package readback must cover all six capstone DDS files and registrations, the two installed advisor DDS files and registrations, and each approved addition. Both event DDS files, the Tikras sprite and event scripts, the excavator decision and scripted helpers, and the linked crawler resources must travel together. The jungle image also serves `IXT_yun_tal.8`. Caitlyn's ignored small DDS must travel with the character and sprite definitions that reference it. All eleven existing DDS paths, including Caitlyn's separate export, resolve locally and are Git-ignored. Their presence in a future release manifest, distribution clearance and native rendering remain separate checks. [Tikras runtime paths](Piltover%20Hextech%20Excavators%20and%20Tikras.md)
 
 | Full roster and route expansion | Count | Derivation |
 | --- | ---: | --- |

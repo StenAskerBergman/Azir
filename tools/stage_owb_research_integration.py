@@ -22,6 +22,21 @@ TECH_DATE = re.compile(r'(\b(?:start_year\s*=|date\s*[<>=]+)\s*"?)(2[23]\d{2})(?
 CAMPAIGN_DEFINE = re.compile(r'(?m)^NDefines\.NGame\.(?:START_DATE|END_DATE)\s*=.*\n')
 
 
+def place_rider_logistics(content):
+    # OWB lays out supply and railway research horizontally. Keep both rows below mounted warfare on Riders.
+    for row, x, expected in (("caravan", 11, 7), ("roads", 13, 4)):
+        placement = (rf"name = fallout_vehicle_folder(\s+position = \{{ x = )"
+                     rf"@Row_{row} y = @Col_(\d+)(?=\s*\}})")
+        content, count = re.subn(
+            placement,
+            lambda m: f"name = rt_riders_folder{m[1]}{x} y = {8 + 3 * (int(m[2]) - 1)}",
+            content,
+        )
+        if count != expected:
+            raise ValueError(f"Expected {expected} vehicle placements in @Row_{row}, found {count}")
+    return content
+
+
 def stage(preview):
     bookmark = "common/bookmarks/990.txt"
     source_year = int(START_YEAR.search((preview / bookmark).read_text("utf-8-sig"))[1])
@@ -43,6 +58,8 @@ def stage(preview):
             content, count = TECH_DATE.subn(
                 lambda match: match[1] + str(int(match[2]) + offset), data.decode("utf-8")
             )
+            if relative == "common/technologies/owb_tech_vehicle.txt":
+                content = place_rider_logistics(content)
             changed_dates += count
             data = content.encode("utf-8")
         outputs[relative] = data

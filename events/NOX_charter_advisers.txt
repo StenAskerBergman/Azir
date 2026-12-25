@@ -1,0 +1,30 @@
+add_namespace = nox_charter_advisers
+country_event = {
+ id = nox_charter_advisers.1 title = nox_charter_advisers.swain.t desc = nox_charter_advisers.swain.d picture = GFX_report_event_generic_parliament is_triggered_only = yes
+ option = {
+  name = nox_charter_advisers.accept
+  trigger = { has_country_flag = NOX_charter_adviser_invitation_pending NOX_charter_adviser_context = yes has_character = swainn }
+  add_political_power = -50
+  set_country_flag = NOX_charter_adviser_activation
+  activate_advisor = swainn
+  if = { limit = { NOT = { any_character = { is_character = swainn is_army_chief = yes } } } add_political_power = 50 }
+  clr_country_flag = NOX_charter_adviser_activation
+  clr_country_flag = NOX_charter_adviser_invitation_pending
+ }
+ option = { name = nox_charter_advisers.refuse clr_country_flag = NOX_charter_adviser_invitation_pending }
+}
+country_event = {
+ id = nox_charter_advisers.2 title = nox_charter_advisers.darius.t desc = nox_charter_advisers.darius.d picture = GFX_report_event_generic_parliament is_triggered_only = yes
+ option = {
+  name = nox_charter_advisers.accept
+  trigger = { has_country_flag = NOX_charter_adviser_invitation_pending NOX_charter_adviser_context = yes has_character = darius }
+  add_political_power = -50
+  set_country_flag = NOX_charter_adviser_activation
+  NOX_charter_prepare_darius_adviser = yes
+  activate_advisor = darius
+  if = { limit = { NOT = { any_character = { is_character = darius is_army_chief = yes } } } add_political_power = 50 }
+  clr_country_flag = NOX_charter_adviser_activation
+  clr_country_flag = NOX_charter_adviser_invitation_pending
+ }
+ option = { name = nox_charter_advisers.refuse clr_country_flag = NOX_charter_adviser_invitation_pending }
+}

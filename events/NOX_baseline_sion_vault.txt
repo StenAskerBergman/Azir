@@ -1,0 +1,29 @@
+add_namespace = nox_sion_vault
+
+country_event = {
+ id = nox_sion_vault.1
+ title = nox_sion_vault.1.t
+ desc = nox_sion_vault.1.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nox_sion_vault.1.shut
+  add_stability = 0.03
+  ai_chance = { factor = 70 }
+ }
+ option = {
+  name = nox_sion_vault.1.authorize
+  trigger = {
+   has_war = yes
+   190 = { is_owned_and_controlled_by = ROOT }
+   has_character = faris
+   has_character = dresslanger
+   NOT = { has_political_power < 35 }
+  }
+  add_political_power = -35
+  add_stability = -0.03
+  set_country_flag = { flag = NOX_sion_commission_active days = 365 }
+  add_timed_idea = { idea = NOX_undead_juggernaut days = 365 }
+  ai_chance = { factor = 30 }
+ }
+}

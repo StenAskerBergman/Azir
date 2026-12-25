@@ -1,0 +1,15 @@
+# Country scope: only award a tier while at least one of the three ports is held.
+NIO_port_ledger_open = {
+ if = { limit = { NIO_port_ledger_has_port = yes } add_ideas = NIO_port_ledger_1 }
+}
+NIO_port_ledger_storm = {
+ if = { limit = { NIO_port_ledger_has_port = yes }
+  remove_ideas = NIO_port_ledger_1
+  if = { limit = { has_country_flag = NIO_port_ledger_third_queued } clr_country_flag = NIO_port_ledger_third_queued add_ideas = NIO_port_ledger_3 }
+  else = { add_ideas = NIO_port_ledger_2 }
+ }
+}
+NIO_port_ledger_rotation = {
+ if = { limit = { has_idea = NIO_port_ledger_2 NIO_port_ledger_has_port = yes } remove_ideas = NIO_port_ledger_2 add_ideas = NIO_port_ledger_3 }
+ else = { set_country_flag = NIO_port_ledger_third_queued }
+}

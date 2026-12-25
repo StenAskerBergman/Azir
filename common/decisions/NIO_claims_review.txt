@@ -1,0 +1,16 @@
+# A surviving military or patron administration can conclude claims after a real transfer.
+NIO_settlement_administration = {
+ NIO_conclude_registered_claims = {
+  icon = generic_political_discourse
+  cost = 20
+  fire_only_once = no
+  visible = { has_country_flag = NIO_reunification_first_transfer OR = { has_country_flag = NIO_military_directorate has_country_flag = NIO_rose_directorate } NOT = { has_country_flag = NIO_claims_settled } NOT = { has_completed_focus = NIO_settle_disputed_claims } }
+  available = { country_exists = ION NOT = { has_war_with = ION } has_capitulated = no NIO_civilian_registry_admissible = yes NOT = { has_country_flag = NIO_claims_review_active } NOT = { AND = { NOT = { has_completed_focus = NIO_settle_disputed_claims } focus_progress = { focus = NIO_settle_disputed_claims progress > 0 } } } }
+  days_remove = 35
+  complete_effect = { set_country_flag = NIO_claims_review_active }
+  cancel_trigger = { OR = { NOT = { country_exists = ION } has_war_with = ION has_capitulated = yes NOT = { NIO_civilian_registry_admissible = yes } has_completed_focus = NIO_settle_disputed_claims } }
+  cancel_effect = { if = { limit = { has_country_flag = NIO_claims_review_active } clr_country_flag = NIO_claims_review_active add_political_power = 20 } }
+  remove_effect = { if = { limit = { has_country_flag = NIO_claims_review_active country_exists = ION NOT = { has_war_with = ION } has_capitulated = no NIO_civilian_registry_admissible = yes NOT = { has_completed_focus = NIO_settle_disputed_claims } NOT = { has_country_flag = NIO_claims_settled } } clr_country_flag = NIO_claims_review_active set_country_flag = NIO_claims_settled add_stability = 0.04 } else = { if = { limit = { has_country_flag = NIO_claims_review_active } clr_country_flag = NIO_claims_review_active add_political_power = 20 } } }
+  ai_will_do = { factor = 1 }
+ }
+}

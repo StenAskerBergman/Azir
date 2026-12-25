@@ -1,0 +1,17 @@
+WAR_survey_offer_participants_valid = {
+ WAR = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = WAR } }
+ NOX = { exists = yes has_capitulated = no capital_scope = { is_controlled_by = NOX } NOT = { has_war_with = WAR } }
+}
+WAR_survey_offer_live = {
+ WAR_survey_offer_participants_valid = yes
+ WAR = { has_country_flag = WAR_survey_offer_pending has_country_flag = WAR_survey_offer_window }
+ NOX = { NOT = { has_country_flag = NOX_baseline_survey_pending } }
+ NOX = { NOT = { has_idea = NOX_baseline_survey_contract } }
+ WAR = { NOT = { has_idea = NOX_baseline_survey_contract } }
+ NOT = { NOX_warmason_contract_valid = yes }
+}
+WAR_survey_accepted_valid = {
+ WAR_survey_offer_participants_valid = yes
+ WAR = { has_country_flag = WAR_survey_offer_accepted NOT = { has_idea = NOX_baseline_survey_contract } }
+ NOX = { NOT = { has_country_flag = NOX_baseline_survey_pending } NOT = { has_idea = NOX_baseline_survey_contract } }
+}

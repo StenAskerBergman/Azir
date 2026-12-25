@@ -1,0 +1,43 @@
+add_namespace = ava_frost_inquiry
+country_event = {
+ id = ava_frost_inquiry.1
+ title = ava_frost_inquiry.1.t
+ desc = ava_frost_inquiry.1.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = { name = ava_frost_inquiry.1.a set_country_flag = AVA_frost_inquiry_open }
+}
+country_event = {
+ id = ava_frost_inquiry.2
+ title = ava_frost_inquiry.2.t
+ desc = ava_frost_inquiry.2.d
+ picture = GFX_report_event_generic_rally
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = ava_frost_inquiry.2.field
+  trigger = { has_political_power > 19 any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT } }
+  add_political_power = -20
+  set_country_flag = AVA_frost_fieldwork
+  set_country_flag = AVA_frost_evidence
+  country_event = ava_frost_inquiry.3
+  ai_chance = { base = 3 }
+ }
+ option = {
+  name = ava_frost_inquiry.2.home
+  set_country_flag = AVA_frost_evidence
+  country_event = ava_frost_inquiry.3
+  ai_chance = { base = 2 }
+ }
+}
+country_event = {
+ id = ava_frost_inquiry.3
+ title = ava_frost_inquiry.3.t
+ desc = ava_frost_inquiry.3.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = { name = ava_frost_inquiry.3.publish set_country_flag = AVA_frost_evidence_public ai_chance = { base = 3 } }
+ option = { name = ava_frost_inquiry.3.archive set_country_flag = AVA_frost_evidence_archived ai_chance = { base = 2 } }
+}

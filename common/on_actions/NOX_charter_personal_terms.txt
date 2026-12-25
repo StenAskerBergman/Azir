@@ -1,0 +1,14 @@
+on_actions = {
+ on_daily_NOX = { effect = {
+  if = { limit = { NOT = { NOX_charter_personal_terms_context = yes } }
+   clr_country_flag = NOX_charter_swain_withdrawal_terms
+   clr_country_flag = NOX_charter_darius_service_terms
+   clr_country_flag = NOX_charter_darius_refusal_terms
+  }
+  else = {
+   if = { limit = { NOT = { NOX_charter_vision_live = yes } } clr_country_flag = NOX_charter_swain_withdrawal_terms }
+   if = { limit = { OR = { NOT = { has_country_flag = NOX_charter_payroll_paid } NOT = { NOX_charter_waiver_valid = yes } } } clr_country_flag = NOX_charter_darius_service_terms }
+   if = { limit = { OR = { has_country_flag = NOX_charter_payroll_paid NOT = { has_country_flag = NOX_charter_payroll_deferred } has_country_flag = NOX_charter_payroll_window NOT = { NOX_charter_waiver_valid = yes } } } clr_country_flag = NOX_charter_darius_refusal_terms }
+  }
+ } }
+}
