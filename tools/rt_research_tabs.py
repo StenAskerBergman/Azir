@@ -63,6 +63,8 @@ def normalize_layout(data: str) -> str:
         if 'name = "rt_riders_folder_tab"' in data:
             positions.update({f'{folder}_tab': tab_position(live_end_slot(folder), False)
                               for folder in LIVE_END})
+            # Army Methods and the imported command page share a slot. Only one can be available.
+            positions['rt_land_doctrine_folder_tab'] = tab_position(5, False)
             # Disabled legacy buttons must remain distinct from the other legacy tabs.
             for index, folder in enumerate(('rt_robotics_research_folder', 'rt_ranged_arms_folder',
                                             'rt_mythic_relics_folder', 'rt_earned_powers_folder')):

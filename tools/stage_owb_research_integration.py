@@ -24,7 +24,7 @@ CAMPAIGN_DEFINE = re.compile(r'(?m)^NDefines\.NGame\.(?:START_DATE|END_DATE)\s*=
 
 def place_rider_logistics(content):
     # OWB lays out supply and railway research horizontally. Keep both rows below mounted warfare on Riders.
-    for row, x, expected in (("caravan", 11, 7), ("roads", 13, 4)):
+    for row, x, expected in (("caravan", 16, 7), ("roads", 18, 4)):
         placement = (rf"name = fallout_vehicle_folder(\s+position = \{{ x = )"
                      rf"@Row_{row} y = @Col_(\d+)(?=\s*\}})")
         content, count = re.subn(

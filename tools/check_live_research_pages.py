@@ -67,7 +67,7 @@ def verify_live_pages(gui):
         if folder == 'rt_riders_folder':
             assert set(names) == {'rt_creature_mounted_infantry', 'rt_creature_brackern_resonance',
                                   'rt_creature_spirit_guided_hunts', 'basic_supply_transport_tech',
-                                  'rt_mounted_scouts', 'rt_mounted_maneuvers'}, names
+                                  'rt_mounted_scouts', 'rt_mounted_maneuvers', 'rt_fuel_depots'}, names
             # LEFT uses x for the row and y for the column. Explicit grid widths
             # centre the tree a second time and displace it from the tier panels.
             for name in names:
@@ -77,10 +77,17 @@ def verify_live_pages(gui):
                 assert 'position={x=0y=150}' in compact and 'slotsize={width=70height=70}' in compact and 'format="LEFT"' in compact, name
             assert len(set(rider_cells.values())) == len(rider_cells), rider_cells
             for key, (row, column) in rider_cells.items():
-                assert row in (0, 2, 4, 6, 9, 11, 13) and column in (8, 11, 14, 17, 20, 23, 26, 29, 32, 36), (key, row, column)
+                assert row in range(0, 20, 2) and column in (8, 11, 14, 17, 20, 22, 23, 25, 28, 31, 34, 38, 48), (key, row, column)
             for key, cell in [('rt_mounted_scouts', (0, 8)), ('rt_creature_outrider_screens', (0, 14)),
-                              ('rt_creature_light_cavalry', (0, 20)), ('basic_supply_transport_tech', (11, 8)),
-                              ('railways_construction_tech', (13, 8))]:
+                              ('rt_creature_light_cavalry', (0, 20)), ('basic_supply_transport_tech', (16, 8)),
+                              ('railways_construction_tech', (18, 8)),
+                              ('rt_fuel_depots', (12, 22)), ('motorisation_vehicle_tech', (12, 25)),
+                              ('light_motorized_equipment_vehicle_tech_1', (10, 28)),
+                              ('heavy_motorized_equipment_vehicle_tech_1', (12, 28)),
+                              ('sp_armored_motorized_military_police_tech', (10, 31)),
+                              ('light_motorized_equipment_vehicle_tech_2', (12, 31)),
+                              ('armored_car1', (10, 34)), ('tank_equipment_vehicle_tech_1', (14, 34)),
+                              ('heavy_motorized_equipment_vehicle_tech_3', (12, 38))]:
                 assert rider_cells.get(key) == cell, (key, rider_cells.get(key))
             small = named_block(gui, 'containerWindowType', 'techtree_rt_riders_folder_small_item')
             assert 'GFX_technology_rt_riders_folder_small_unavailable_item_bg' in ART.findall(small)

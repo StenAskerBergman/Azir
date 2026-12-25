@@ -31,11 +31,12 @@ technologies = {
 
 		enable_equipments = {
 			supply_equipment_1
+			motorized_equipment_1
 		}
 
 		folder = {
 			name = rt_riders_folder
-			position = { x = 11 y = 8 }
+			position = { x = 16 y = 8 }
 		}
 		path = {
 			leads_to_tech = railways_construction_tech
@@ -73,7 +74,7 @@ technologies = {
 
 		folder = {
 			name = rt_riders_folder
-			position = { x = 11 y = 11 }
+			position = { x = 16 y = 11 }
 		}
 		path = {
 			leads_to_tech = armored_supply_transport_tech
@@ -102,7 +103,7 @@ technologies = {
 		}
 		folder = {
 			name = rt_riders_folder
-			position = { x = 11 y = 14 }
+			position = { x = 16 y = 14 }
 		}
 		path = {
 			leads_to_tech = basic_supply_upgrade_tech_2
@@ -140,7 +141,7 @@ technologies = {
 
 		folder = {
 			name = rt_riders_folder
-			position = { x = 11 y = 17 }
+			position = { x = 16 y = 17 }
 		}
 		path = {
 			leads_to_tech = trains_supply_transport_tech
@@ -169,7 +170,7 @@ technologies = {
 		}
 		folder = {
 			name = rt_riders_folder
-			position = { x = 11 y = 20 }
+			position = { x = 16 y = 20 }
 		}
 		path = {
 			leads_to_tech = basic_supply_upgrade_tech_3
@@ -206,7 +207,7 @@ technologies = {
 		}
 		folder = {
 			name = rt_riders_folder
-			position = { x = 11 y = 23 }
+			position = { x = 16 y = 23 }
 		}
 		path = {
 			leads_to_tech = basic_supply_upgrade_tech_4
@@ -234,7 +235,7 @@ technologies = {
 		}
 		folder = {
 			name = rt_riders_folder
-			position = { x = 11 y = 26 }
+			position = { x = 16 y = 38 }
 		}
 		categories = {
 			vehicle_tech_category
@@ -256,7 +257,7 @@ technologies = {
 		}
 		folder = {
 			name = rt_riders_folder
-			position = { x = 13 y = 8 }
+			position = { x = 18 y = 8 }
 		}
 		path = {
 			leads_to_tech = railways_upgrade_tech_1
@@ -284,7 +285,7 @@ technologies = {
 		}
 		folder = {
 			name = rt_riders_folder
-			position = { x = 13 y = 14 }
+			position = { x = 18 y = 14 }
 		}
 		path = {
 			leads_to_tech = railways_upgrade_tech_2
@@ -312,7 +313,7 @@ technologies = {
 		}
 		folder = {
 			name = rt_riders_folder
-			position = { x = 13 y = 20 }
+			position = { x = 18 y = 20 }
 		}
 		path = {
 			leads_to_tech = railways_upgrade_tech_3
@@ -342,7 +343,7 @@ technologies = {
 		}
 		folder = {
 			name = rt_riders_folder
-			position = { x = 13 y = 26 }
+			position = { x = 18 y = 38 }
 		}
 		categories = {
 			vehicle_tech_category
@@ -355,6 +356,7 @@ technologies = {
 	}
 
 	bike_tech_1 = {
+		allow_branch = { has_tech = bike_tech_1 }
 		enable_equipments = {
 			bike_equipment_1
 		}
@@ -599,15 +601,46 @@ technologies = {
 		}
 	}
 
+	# Storage for powered freight. Pack animals and horse wagons need none of it.
+	rt_fuel_depots = {
+		enable_building = {
+			building = fuel_silo
+			level = 3
+		}
+
+		path = {
+			leads_to_tech = motorisation_vehicle_tech
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			vehicles_tech_level_settler = 1
+		}
+
+		research_cost = 1.25
+		start_year = 993
+
+		folder = {
+			name = rt_riders_folder
+			position = { x = 12 y = 22 }
+		}
+
+		categories = {
+			vehicle_tech_category
+			supply_tech_category
+			civilized_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
 	motorisation_vehicle_tech = {
 
 		category_vehicles = {
 			breakthrough = 0.04
 			reliability = 0.02
-		}
-
-		enable_subunits = {
-			motorized_heavy_infantry
 		}
 
 		path = {
@@ -628,14 +661,14 @@ technologies = {
 		}
 
 		dependencies = {
-			vehicles_tech_level_settler = 1
+			vehicles_tech_level_advanced = 1
 		}
 
 		research_cost = 1.25
 		start_year = 991
 		folder = {
-			name = fallout_vehicle_folder
-			position = { x = @Row_3 y = @Col_2 }
+			name = rt_riders_folder
+			position = { x = 12 y = 25 }
 		}
 
 		categories = {
@@ -684,22 +717,24 @@ technologies = {
 			motorbike_equipment_1
 		}
 
-		XOR = { heavy_motorized_equipment_vehicle_tech_1 }
-
 		path = {
 			leads_to_tech = mobile_weapons_vehicle_tech
 			research_cost_coeff = 1
 		}
 
 		dependencies = {
-			vehicles_tech_level_settler = 1
+			vehicles_tech_level_advanced = 1
 		}
 
+		path = {
+			leads_to_tech = sp_armored_motorized_military_police_tech
+			research_cost_coeff = 1
+		}
 		research_cost = 1.75
 		start_year = 992
 		folder = {
-			name = fallout_vehicle_folder
-			position = { x = @Row_2 y = @Col_3 }
+			name = rt_riders_folder
+			position = { x = 10 y = 28 }
 		}
 
 		categories = {
@@ -759,7 +794,18 @@ technologies = {
 			heavy_motorized_equipment_1
 		}
 
-		XOR = { light_motorized_equipment_vehicle_tech_1 }
+		enable_subunits = {
+			owb_motorized
+			motorized_heavy_infantry
+		}
+
+		on_research_complete = {
+			if = {
+				limit = { NOT = { has_template_containing_unit = owb_motorized } }
+				hidden_effect = { load_oob = "unlock_motorized" }
+				custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
+			}
+		}
 
 		path = {
 			leads_to_tech = mobile_weapons_vehicle_tech
@@ -767,14 +813,22 @@ technologies = {
 		}
 
 		dependencies = {
-			vehicles_tech_level_settler = 1
+			vehicles_tech_level_advanced = 1
 		}
 
+		path = {
+			leads_to_tech = light_motorized_equipment_vehicle_tech_2
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tank_equipment_vehicle_tech_1
+			research_cost_coeff = 1
+		}
 		research_cost = 1.75
 		start_year = 992
 		folder = {
-			name = fallout_vehicle_folder
-			position = { x = @Row_4 y = @Col_3 }
+			name = rt_riders_folder
+			position = { x = 12 y = 28 }
 		}
 
 		categories = {
@@ -928,14 +982,22 @@ technologies = {
 		}
 
 		dependencies = {
-			vehicles_tech_level_settler = 1
+			vehicles_tech_level_advanced = 1
 		}
 
+		path = {
+			leads_to_tech = armored_car1
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = heavy_motorized_equipment_vehicle_tech_3
+			research_cost_coeff = 1
+		}
 		research_cost = 1.75
 		start_year = 994
 		folder = {
-			name = fallout_vehicle_folder
-			position = { x = @Row_2 y = @Col_5 }
+			name = rt_riders_folder
+			position = { x = 12 y = 31 }
 		}
 
 		categories = {
@@ -1383,8 +1445,8 @@ technologies = {
 		research_cost = 1.75
 		start_year = 997
 		folder = {
-			name = fallout_vehicle_folder
-			position = { x = @Row_4 y = @Col_7 }
+			name = rt_riders_folder
+			position = { x = 12 y = 38 }
 		}
 
 		categories = {
@@ -2060,16 +2122,22 @@ technologies = {
 
 		# The armour page owns the chassis, module and battalion unlocks.
 		dependencies = {
-			vehicles_tech_level_settler = 1
+			vehicles_tech_level_advanced = 1
 		}
 		allow = {
 			if = {
 				limit = { has_dlc = "No Step Back" }
-				has_tech = gwtank_chassis
+				OR = {
+					has_tech = gwtank_chassis
+					has_tech = heavy_motorized_equipment_vehicle_tech_1
+				}
 				NOT = { is_researching_technology = basic_light_tank_chassis }
 			}
 			else = {
-				has_tech = gwtank
+				OR = {
+					has_tech = gwtank
+					has_tech = heavy_motorized_equipment_vehicle_tech_1
+				}
 				NOT = { is_researching_technology = basic_light_tank }
 			}
 		}
@@ -2101,8 +2169,8 @@ technologies = {
 		research_cost = 1.75
 		start_year = 992
 		folder = {
-			name = fallout_vehicle_folder
-			position = { x = @Row_tank y = @Col_3 }
+			name = rt_riders_folder
+			position = { x = 14 y = 34 }
 		}
 
 		categories = {

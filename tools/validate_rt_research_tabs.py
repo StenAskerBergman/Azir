@@ -58,11 +58,24 @@ def main() -> None:
         registered = {name for name, body in folder_rules.items()
                       if not re.search(r'(?m)^\s*doctrine\s*=\s*yes\b', body)}
         assert registered == folders | set(campaign), registered ^ (folders | set(campaign))
-        visible = {'rt_air_combat_folder', 'rt_beasts_research_folder'}
+        visible = {'rt_air_combat_folder', 'rt_beasts_research_folder', 'rt_ranged_arms_folder'}
+        imported = ('OR = { has_tech = automated_warfare has_tech = elite_army has_tech = grand_army '
+                    'has_tech = terror_tactics has_tech = outsider_warfare_doctrine }')
         conditional = {
             'rt_chemical_research_folder': 'OR = { has_country_flag = rt_doctrine_show_chemtech has_country_flag = rt_doctrine_show_shimmer }',
             'rt_hextech_research_folder': 'has_country_flag = rt_doctrine_show_hextech',
             'fallout_air_folder': 'has_tech = air_tech_level_tribal',
+            # Complementary rules let these two share one tab position.
+            'fallout_land_doctrine_folder': imported,
+            'rt_land_doctrine_folder': f'NOT = {{ {imported} }}',
+            'rt_arcane_magic_folder': 'OR = { has_country_flag = rt_magic_practice_access has_tech = rt_arcane_cadres tag = MRE }',
+            'rt_robotics_research_folder': 'has_country_flag = rt_doctrine_show_robotics',
+            # These imported pages stay closed. Later Runeterra tabs occupy their positions.
+            'fallout_tech_implant_folder': 'always = no',
+            'fallout_perks_doctrine_folder': 'always = no',
+            'fallout_naval_doctrine_folder': 'always = no',
+            'fallout_air_doctrine_folder': 'always = no',
+            'fallout_focus_tree_folder': 'always = no',
         }
         for folder in visible:
             assert 'available' not in dict(direct_blocks(folder_rules[folder])), folder
@@ -135,22 +148,24 @@ def main() -> None:
         assert boxes['fallout_naval_folder_tab'][2] == boxes['fallout_naval_modules_folder_tab'][0]
         assert boxes['fallout_industry_folder_tab'][0] - boxes['fallout_naval_modules_folder_tab'][2] == FRAME_SIZE[0]
     allowed={frozenset(folder+'_tab' for folder in group) for group in ORIGINAL_COLUMNS if len(group)>1}
+    if campaign:
+        closed = {f + '_tab' for f, body in folder_rules.items() if re.search(r'\bavailable\s*=\s*\{\s*always\s*=\s*no\b', body)}
+        exclusive = {'rt_land_doctrine_folder_tab', 'fallout_land_doctrine_folder_tab'}
     pairs=list(boxes.items())
     for i,(left,a) in enumerate(pairs):
         for right,b in pairs[i+1:]:
             overlaps=a[0]<b[2] and b[0]<a[2] and a[1]<b[3] and b[1]<a[3]
-            if (left.removesuffix('_tab') in campaign) != (right.removesuffix('_tab') in campaign):
-                continue  # Disabled legacy strip occupies the same columns.
+            if campaign and (closed & {left, right} or {left, right} == exclusive):
+                continue  # The two tabs can never be shown together.
             if overlaps:
                 assert frozenset((left,right)) in allowed, (left,right,'overlapping hitboxes')
     if campaign:
-        active = set(campaign) | set(LIVE_END)
-        ordered = [f for f in folder_rules if f in active]
-        assert ordered[-2:] == ['fallout_tech_level_folder', 'fallout_focus_tree_folder']
+        ordered = [f for f in folder_rules if f + '_tab' in boxes and f + '_tab' not in closed]
+        assert ordered[-1] == 'fallout_tech_level_folder', ordered
         bounds = [boxes[f + '_tab'] for f in ordered]
-        assert all(a[2] <= b[0] for a, b in zip(bounds, bounds[1:])), 'Active tabs overlap or cycle out of order'
-        assert bounds[-2][0] - bounds[-3][2] == FRAME_SIZE[0]
-        assert bounds[-2][2] == bounds[-1][0] and bounds[-1][2] == strip_end
+        assert all(a[2] <= b[0] or {f + '_tab', g + '_tab'} == exclusive
+                   for f, g, a, b in zip(ordered, ordered[1:], bounds, bounds[1:])), 'Active tabs overlap or cycle out of order'
+        assert bounds[-1][0] - bounds[-2][2] == FRAME_SIZE[0]
     else:
         assert boxes['rt_earned_powers_folder_tab'][2] == strip_end
     assert 'quadTextureSprite = "GFX_land_doctrine_folder_tab"' in next(b for b in buttons if 'name = "rt_land_doctrine_folder_tab"' in b)

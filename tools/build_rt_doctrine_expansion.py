@@ -120,7 +120,7 @@ warfare|Siege Warfare|max_planning = 0.05; supply_consumption_factor = 0.05|A si
 survey_the_walls|Survey the Walls|recon_factor = 0.05|Engineers study approaches and identify a practicable breach.
 sapper_teams|Sapper Teams|category_support_battalions = { breakthrough = 0.05 }|Small teams clear obstacles so the infantry can reach the wall.
 breach_signals|Breach Signals|planning_speed = 0.05|Signals time the assault to the moment the gap is opened.
-siege_batteries|Siege Batteries|category_artillery = { soft_attack = 0.05 }|Fielded guns concentrate on a defended sector when the country can equip them.
+siege_batteries|Siege Batteries|category_artillery = { soft_attack = 0.05 }|Fielded engines concentrate on a defended sector when the country can equip them.
 measured_barrage|Measured Barrage|enable_tactic = tactic_barrage|Measured fire keeps defenders pinned as the assault closes.
 investment_lines|Investment Lines|max_dig_in = 1|Encircling works protect supplies and restrict the garrison's movement.
 assault_parties|Assault Parties|category_front_line = { breakthrough = 0.05 }|Selected troops exploit a breach before it can be sealed.
@@ -182,6 +182,8 @@ def render_tech(root: str, index: int, nodes: list[tuple[str, str, str, str]]) -
     x, y = SLOTS[index]
     lines = [f"    {ident} = {{"]
     if index == 0:
+        lines += ["        dependencies = { infantry_tech_level_tribal = 1 }",
+                  "        allow = { rt_follows_imported_command = no }"]
         others = [*OLD_ROOTS, *(f"rt_{key}_{parse_nodes(value['nodes'])[0][0]}" for key, value in ROOTS.items())]
         lines.append("        XOR = { " + " ".join(item for item in others if item != ident) + " }")
     if index in XOR:

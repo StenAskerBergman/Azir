@@ -71,7 +71,7 @@ ALL_CREATURE_ARCHETYPES = [
 # optional sub-label). Existing trees are listed with their unchanged roots.
 # ---------------------------------------------------------------------------
 LANES = [
-    ("Animal Husbandry", "Breeding, fodder and handlers. Pack beasts do the work of trucks.",
+    ("Animal Husbandry", "Breeding, fodder and handlers. Pack beasts carry the army's stores.",
      [("rt_creature_domestication", 0, None)]),
     ("Riding Beasts", "Raise mounts for scouts and mounted infantry.",
      [("rt_creature_riding_beasts", 0, None)]),
@@ -94,7 +94,7 @@ NODES = [
          paths=["rt_creature_selective_breeding", "rt_creature_pack_trains"],
          equip=["rt_pack_beast_equipment_1"],
          name="Beast Domestication",
-         desc="Herders, drovers and stable hands are organised for war. Pack beasts carry what trucks carry elsewhere: they need no fuel, but they eat, tire and keep to a walking pace."),
+         desc="Herders, drovers and stable hands are organised for war. Pack beasts carry the army's stores. They need no fuel, but they eat, tire and keep to a walking pace."),
     dict(id="rt_creature_selective_breeding", x=0, y=2, kind="improve", year=992, cost=1.5, icon="Ivern:R",
          paths=["rt_creature_hardy_pack_strains"],
          bonus={"rt_eq_selective_breeding": "reliability = 0.05 build_cost_ic = -0.10"},
@@ -169,7 +169,7 @@ NODES = [
          paths=["rt_creature_plated_mounts", "rt_creature_howdah_carriers"],
          equip=["rt_protected_mount_equipment_1"], units=["rt_barded_beast_riders"],
          name="Barded Mounts",
-         desc="Mail and boiled-leather barding protect both rider and mount. Barded Beast Riders screen and scout like armoured cars: they are fast and can withstand light weapons, but they cannot hold a line."),
+         desc="Mail and boiled-leather barding protect both rider and mount. Barded Beast Riders screen and scout ahead of the line. They are fast and can withstand light weapons, but they cannot hold a line."),
     dict(id="rt_creature_plated_mounts", x=0, y=2, kind="unlock", year=995, cost=2.0, icon="Sejuani:P",
          paths=["rt_creature_lamellar_mounts"], equip=["rt_protected_mount_equipment_2"],
          name="Plated Mounts",
@@ -225,7 +225,7 @@ NODES = [
     dict(id="rt_creature_colossal_beasts", x=2, y=4, kind="unlock", year=998, cost=2.75, icon="Volibear:R",
          paths=["rt_creature_elder_colossi"], equip=["rt_colossal_beast_equipment_1"], units=["rt_colossal_beast_battalion"],
          name="Colossal Beasts",
-         desc="Creatures the size of a siege tower take the place of heavy tanks. Each eats as much as a company of men, cannot cross soft ground quickly and is very dangerous once it reaches the enemy."),
+         desc="Creatures the size of a siege tower take the place of heavy engines. Each eats as much as a company of men, cannot cross soft ground quickly and is very dangerous once it reaches the enemy."),
     dict(id="rt_creature_frenzy_handling", x=4, y=4, kind="capability", year=997, cost=2.0, icon="Volibear:W",
          effects=["rt_war_beast_battalion = { breakthrough = 0.10 soft_attack = 0.05 }",
                   "rt_colossal_beast_battalion = { breakthrough = 0.10 }"],
@@ -251,7 +251,7 @@ NODES = [
          allow_branch=BRACKERN,  equip=["rt_brackern_equipment_2"],
          name="Brackern Elders",
          desc="Older Brackern with thicker crystal growth join the pact."),
-    dict(id="rt_creature_brackern_resonance", folder="rt_riders_folder", x=9, y=36, kind="capability", year=999, cost=2.5, icon="Skarner:R",
+    dict(id="rt_creature_brackern_resonance", folder="rt_riders_folder", x=8, y=48, kind="capability", year=999, cost=2.5, icon="Skarner:R",
          deps=["rt_creature_brackern_elders", "rt_creature_mounted_infantry"], allow_branch=BRACKERN,
          effects=["rt_brackern_crystal_riders = { max_organisation = 5 mountain = { attack = 0.10 } hills = { attack = 0.10 } }"],
          name="Crystal Resonance",
@@ -265,7 +265,7 @@ NODES = [
                   "rt_mounted_infantry = { forest = { attack = 0.10 } jungle = { attack = 0.10 } }"],
          name="Spirit Beast Pacts",
          desc="Ionian riders honour the spirits of the animals that carry them. The pact steadies mounted troops and guides them through the forests of the First Lands."),
-    dict(id="rt_creature_spirit_guided_hunts", folder="rt_riders_folder", x=6, y=36, kind="capability", year=995, cost=2.0, icon="Udyr:E",
+    dict(id="rt_creature_spirit_guided_hunts", folder="rt_riders_folder", x=6, y=48, kind="capability", year=995, cost=2.0, icon="Udyr:E",
          deps=["rt_creature_spirit_beast_pacts", "rt_creature_mounted_infantry"], allow_branch=SPIRIT,
          effects=["recon_factor = 0.10", "category_rt_creatures = { defense = 0.05 }"],
          name="Spirit-Guided Hunts",
@@ -277,7 +277,7 @@ NODES = [
 # ---------------------------------------------------------------------------
 EQUIPMENT = [
     dict(id="rt_pack_beast_equipment", name="Pack Beasts", supply_truck=True,
-         desc="Pack animals that carry an army's supplies. They take the place of trucks: no fuel, a slower pace and an appetite of their own.",
+         desc="Pack animals that carry an army's supplies. They need no fuel but keep a slower pace and an appetite of their own.",
          base="maximum_speed = 6\n\t\treliability = 0.8\n\t\tbreakthrough = 2\n\t\thardness = 0.05\n\t\tbuild_cost_ic = 1.2",
          resources="", models=[
              ("Pack Beasts", "Pack Beasts", "rt_creature_domestication", 990, "", "Mules, oxen and their local equivalents carry the army's loads."),
@@ -301,7 +301,7 @@ EQUIPMENT = [
              ("Lamellar War Mounts", "Lamellar", "rt_creature_lamellar_mounts", 999, "maximum_speed = 8\n\t\tdefense = 6\n\t\tbreakthrough = 16\n\t\thardness = 0.45\n\t\tarmor_value = 12\n\t\tsoft_attack = 12\n\t\thard_attack = 3\n\t\tap_attack = 5\n\t\tbuild_cost_ic = 6", "Fitted lamellar armour covering the whole mount."),
          ]),
     dict(id="rt_carrier_beast_equipment", name="Carrier Beasts",
-         desc="Large beasts that carry a protected infantry section. They take the place of half-tracks and armoured carriers.",
+         desc="Large beasts that carry a protected infantry section. They bring soldiers across exposed ground.",
          base="maximum_speed = 5.5\n\t\treliability = 0.8\n\t\tdefense = 18\n\t\tbreakthrough = 4\n\t\thardness = 0.5\n\t\tarmor_value = 8\n\t\tap_attack = 4\n\t\tbuild_cost_ic = 6",
          resources="steel = 1", models=[
              ("Howdah Carriers", "Howdah", "rt_creature_howdah_carriers", 993, "", "A big beast with an open, padded howdah."),
@@ -317,7 +317,7 @@ EQUIPMENT = [
              ("Apex War Beasts", "Apex Beasts", "rt_creature_war_beast_strains_3", 1000, "maximum_speed = 5.5\n\t\treliability = 0.8\n\t\tdefense = 10\n\t\tbreakthrough = 38\n\t\thardness = 0.75\n\t\tarmor_value = 25\n\t\tsoft_attack = 24\n\t\thard_attack = 10\n\t\tap_attack = 18\n\t\tbuild_cost_ic = 13", "The largest and steadiest of the war herds."),
          ]),
     dict(id="rt_colossal_beast_equipment", name="Colossal Beasts",
-         desc="Creatures the size of siege towers. They do the work of heavy tanks at a crawl and a great cost in food.",
+         desc="Creatures the size of siege towers. They break fortified lines at a crawl and a great cost in food.",
          base="maximum_speed = 4\n\t\treliability = 0.65\n\t\tdefense = 10\n\t\tbreakthrough = 44\n\t\thardness = 0.85\n\t\tarmor_value = 32\n\t\tsoft_attack = 24\n\t\thard_attack = 12\n\t\tap_attack = 18\n\t\tbuild_cost_ic = 18",
          resources="steel = 2\n\t\t\tchromium = 1", models=[
              ("Colossal Beasts", "Colossi", "rt_creature_colossal_beasts", 998, "", "Huge beasts led by teams of handlers."),
@@ -361,7 +361,7 @@ UNITS_DEF = [
          same="recon",
          icons=("unit_recon_icon.dds", "onmap_unit_recon_icon.dds", "gfx/texticons/unit_recon_icon_small.dds"),
          name="Mounted Scout Company",
-         desc="Riders who scout ahead of the division. Cheap reconnaissance for armies without motorcycles or armoured cars."),
+         desc="Riders who scout ahead of the division. Cheap reconnaissance for armies that keep riding beasts."),
     dict(id="rt_mounted_infantry", abbr="MINF", sprite="cavalry", icon_cat="infantry", group="mobile",
          type="infantry", cats="category_front_line\n\t\t\tcategory_all_infantry\n\t\t\tcategory_army\n\t\t\tcategory_cavalry\n\t\t\tcategory_rt_creatures\n\t\t\tcategory_rt_mounted",
          stats="combat_width = 2\n\t\tmax_strength = 25\n\t\tmax_organisation = 55\n\t\tdefault_morale = 0.3\n\t\tmanpower = 1000\n\t\ttraining_time = 120\n\t\tsuppression = 1.5\n\t\tweight = 0.7\n\t\tsupply_consumption = 0.08\n\t\tcan_be_parachuted = no",
@@ -373,7 +373,7 @@ UNITS_DEF = [
                   "desert": "movement = 0.1", "amphibious": "attack = -0.3"},
          icons=("unit_camelry_icon.dds", "onmap_unit_camelry_icon.dds", "gfx/texticons/unit_camelry_icon_small.dds"),
          name="Mounted Infantry",
-         desc="Infantry who ride to battle and fight on foot: the fuel-free counterpart of motorised infantry. Fast on open ground, slowed by forest, jungle, marsh and mountains, and hungrier than foot troops."),
+         desc="Infantry who ride to battle and fight on foot: fast troops who need no fuel. Fast on open ground, slowed by forest, jungle, marsh and mountains, and hungrier than foot troops."),
     dict(id="rt_light_cavalry", abbr="LCAV", sprite="cavalry", icon_cat="other", group="mobile", cavalry=True,
          type="infantry", cats="category_front_line\n\t\t\tcategory_army\n\t\t\tcategory_cavalry\n\t\t\tcategory_rt_mounted",
          stats="combat_width = 2\n\t\tmax_strength = 25\n\t\tmax_organisation = 65\n\t\tmaximum_speed = 0.142857\n\t\tbreakthrough = 0.35\n\t\trecon = 0.5\n\t\tdefault_morale = 0.3\n\t\tmanpower = 1000\n\t\ttraining_time = 120\n\t\tsuppression = 2\n\t\tweight = 0.6\n\t\tsupply_consumption = 0.08\n\t\tcan_be_parachuted = no",
@@ -395,7 +395,7 @@ UNITS_DEF = [
                   "desert": "movement = 0.1", "plains": "attack = 0.05", "amphibious": "attack = -0.4"},
          icons=("unit_cavalry_icon.dds", "onmap_unit_cavalry_icon.dds", "gfx/texticons/unit_cavalry_icon_small.dds"),
          name="Barded Beast Riders",
-         desc="Armoured cavalry on protected mounts, filling the armoured car's role. Fast, hard for light weapons to hurt and good at exploiting a gap, but they have little staying power."),
+         desc="Armoured cavalry on protected mounts who screen the army. Fast, hard for light weapons to hurt and good at exploiting a gap, but they have little staying power."),
     dict(id="rt_beastborne_infantry", abbr="BBI", sprite="cavalry", icon_cat="infantry", group="mobile",
          type="infantry", cats="category_front_line\n\t\t\tcategory_all_infantry\n\t\t\tcategory_army\n\t\t\tcategory_rt_creatures\n\t\t\tcategory_rt_armored_beasts",
          stats="combat_width = 2\n\t\tmax_strength = 28\n\t\tmax_organisation = 55\n\t\tdefault_morale = 0.3\n\t\tmanpower = 1100\n\t\ttraining_time = 150\n\t\tsuppression = 2\n\t\tweight = 1\n\t\tsupply_consumption = 0.12\n\t\tcan_be_parachuted = no",
@@ -417,7 +417,7 @@ UNITS_DEF = [
                   "plains": "attack = 0.05", "amphibious": "attack = -0.5"},
          icons=("unit_medium_tank_icon.dds", "onmap_unit_medium_tank_icon.dds", "gfx/texticons/unit_medium_armor_icon_small.dds"),
          name="War Beast Battalion",
-         desc="Armoured predators that smash through enemy lines. Breakthrough and protection like a tank battalion, but slow, hungry, unreliable and poor in towns and on soft ground."),
+         desc="Armoured predators that smash through enemy lines. Strong and well protected, but slow, hungry, unreliable and poor in towns and on soft ground."),
     dict(id="rt_colossal_beast_battalion", abbr="COLS", sprite="cavalry", icon_cat="armored", group="armor",
          type="infantry", cats="category_front_line\n\t\t\tcategory_army\n\t\t\tcategory_rt_creatures\n\t\t\tcategory_rt_monstrous",
          stats="combat_width = 2\n\t\tmax_strength = 3\n\t\tmax_organisation = 10\n\t\tdefault_morale = 0.3\n\t\tmanpower = 300\n\t\ttraining_time = 240\n\t\tsuppression = 1\n\t\tweight = 1.5\n\t\tsupply_consumption = 0.35\n\t\tcan_be_parachuted = no",
@@ -428,7 +428,7 @@ UNITS_DEF = [
                   "plains": "attack = 0.1", "amphibious": "attack = -0.6"},
          icons=("unit_heavy_armor_icon.dds", "onmap_unit_heavy_armor_icon.dds", "gfx/texticons/unit_heavy_armor_icon_small.dds"),
          name="Colossal Beast Battalion",
-         desc="A few enormous creatures that do the work of heavy tanks. Unmatched in a breakthrough, but they crawl, eat enormous amounts and are nearly useless on soft ground or across rivers."),
+         desc="A few enormous creatures that break fortified lines. Unmatched in a breakthrough, but they crawl, eat enormous amounts and are nearly useless on soft ground or across rivers."),
     dict(id="rt_brackern_crystal_riders", abbr="BRAK", sprite="cavalry", icon_cat="armored", group="armor",
          type="infantry", cats="category_front_line\n\t\t\tcategory_army\n\t\t\tcategory_rt_creatures\n\t\t\tcategory_rt_magical_creatures",
          stats="combat_width = 2\n\t\tmax_strength = 4\n\t\tmax_organisation = 25\n\t\tdefault_morale = 0.35\n\t\tmanpower = 200\n\t\ttraining_time = 240\n\t\tsuppression = 1\n\t\tweight = 1.2\n\t\tsupply_consumption = 0.25\n\t\tcan_be_parachuted = no",
@@ -779,7 +779,7 @@ def check() -> list[str]:
         cells[key] = node["id"]
         # LEFT grids use x for the row and y for the column.
         if node.get("folder") == "rt_riders_folder":
-            valid = 0 <= node["x"] <= 13 and 8 <= node["y"] <= 36
+            valid = 0 <= node["x"] <= 13 and 8 <= node["y"] <= 48
         else:
             valid = 0 <= node["x"] < LANE_WIDTH // SLOT
         if not valid:

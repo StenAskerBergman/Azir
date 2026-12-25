@@ -294,10 +294,35 @@ technology_folders = {
 		ledger = army
 	}
 	fallout_tech_creatures_folder = {
+		available = { has_tech = creatures_tech_level_tribal }
 		ledger = army
 	}
+	# Kept for campaigns which already follow an imported command. Fresh starts use Army Methods.
 	fallout_land_doctrine_folder = {
 		ledger = army
+		available = {
+			OR = {
+				has_tech = automated_warfare
+				has_tech = elite_army
+				has_tech = grand_army
+				has_tech = terror_tactics
+				has_tech = outsider_warfare_doctrine
+			}
+		}
+	}
+	rt_land_doctrine_folder = {
+		ledger = army
+		available = {
+			NOT = {
+				OR = {
+					has_tech = automated_warfare
+					has_tech = elite_army
+					has_tech = grand_army
+					has_tech = terror_tactics
+					has_tech = outsider_warfare_doctrine
+				}
+			}
+		}
 	}
 	fallout_air_folder = {
 		available = { has_tech = air_tech_level_tribal }
@@ -316,20 +341,20 @@ technology_folders = {
 		ledger = civilian
 	}
 	fallout_tech_implant_folder = {
-		available = { always = yes }
 		ledger = army
+		available = { always = no }
 	}
 	fallout_perks_doctrine_folder = {
 		ledger = hidden 
+		available = { always = no }
 	}
 	fallout_naval_doctrine_folder = {
 		ledger = hidden 
+		available = { always = no }
 	}
 	fallout_air_doctrine_folder = {
 		ledger = hidden 
-	}
-	fallout_tech_tribal_folder = {
-		ledger = army
+		available = { always = no }
 	}
 	infantry_folder = {
 		ledger = army
@@ -402,15 +427,26 @@ technology_folders = {
 	
 		available = { always = no }
 	}
-	rt_land_doctrine_folder = {
-		ledger = army
-	
-		available = { always = no }
-	}
 	rt_arcane_magic_folder = {
 		ledger = army
-	
-		available = { always = no }
+		available = {
+			OR = {
+				has_country_flag = rt_magic_practice_access
+				has_tech = rt_arcane_cadres
+				tag = MRE
+			}
+		}
+	}
+	rt_robotics_research_folder = {
+		ledger = army
+		available = { has_country_flag = rt_doctrine_show_robotics }
+	}
+	rt_ranged_arms_folder = {
+		ledger = army
+	}
+	fallout_tech_tribal_folder = {
+		available = { has_tech = tribal_tech_access_tech }
+		ledger = army
 	}
 	rt_chemical_research_folder = {
 		ledger = army
@@ -425,21 +461,11 @@ technology_folders = {
 		ledger = army
 		available = { has_country_flag = rt_doctrine_show_hextech }
 	}
-	rt_robotics_research_folder = {
-		ledger = army
-	
-		available = { always = no }
-	}
 	rt_beasts_research_folder = {
 		ledger = army
 	}
 	rt_air_combat_folder = {
 		ledger = air
-	}
-	rt_ranged_arms_folder = {
-		ledger = army
-	
-		available = { always = no }
 	}
 	rt_mythic_relics_folder = {
 		ledger = army
@@ -456,6 +482,7 @@ technology_folders = {
 	}
 	fallout_focus_tree_folder = {
 		ledger = civilian
+		available = { always = no }
 	}
 	land_doctrine_folder = {
 		ledger = army

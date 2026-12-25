@@ -81,8 +81,8 @@ def verify_finish_pages(gui: str, categories: str) -> None:
     loc = loc_path.read_text(encoding="utf-8-sig")
     assert loc_path.read_bytes().startswith(b"\xef\xbb\xbf")
     folder_tabs = [gui.index(f'name = "{folder}_tab"') for folder in pages.CUSTOM_TABS]
-    folder_defs = [categories.index(f"{folder} = {{") for folder in pages.CUSTOM_TABS]
-    assert folder_tabs == sorted(folder_tabs) and folder_defs == sorted(folder_defs)
+    assert folder_tabs == sorted(folder_tabs)  # validate_rt_research_tabs.py checks the folder cycle order.
+    assert all(f"{folder} = {{" in categories for folder in pages.CUSTOM_TABS)
     assert pages.move_tabs(gui) == gui
     for folder in pages.CUSTOM_TABS:
         assert re.search(rf'name = "{folder}"\s+position = \{{ x=0 y={PAGE_Y} \}}', gui), folder

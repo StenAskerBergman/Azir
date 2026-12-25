@@ -53,8 +53,8 @@ rt_chemical_warfare|Chemical Warfare|Zaunite devices increase the effect and sup
 rt_chemical_containment|Chemical Containment|Better handling reduces losses from dangerous field mixtures.|attrition = -0.05|2|3|rt_chemical_warfare|Singed:R
 rt_shimmer_assault|Shimmer Technology|Dosed assault troops push harder but require a supply of augmentation.|category_light_infantry = { breakthrough = 0.05 }; supply_consumption_factor = 0.03|-2|5||Renata:W
 rt_shimmer_recovery|Shimmer Recovery|Organized dosing helps enhanced assault formations return to action.|land_reinforce_rate = 0.01|-2|7|rt_shimmer_assault|Renata:R
-rt_robotic_support|Robotic Technology|Piltover-derived machines help support formations maintain their equipment.|category_support_battalions = { reliability = 0.05 }|2|5||Orianna:P
-rt_robotic_fieldwork|Robotic Fieldwork|Mechanical assistants help engineers work while the army moves.|dig_in_speed_factor = 0.10|2|7|rt_robotic_support|Orianna:Q
+rt_robotic_support|Construct Support|Piltover-derived machines help support formations maintain their equipment.|category_support_battalions = { reliability = 0.05 }|2|5||Orianna:P
+rt_robotic_fieldwork|Construct Fieldwork|Mechanical assistants help engineers work while the army moves.|dig_in_speed_factor = 0.10|2|7|rt_robotic_support|Orianna:Q
 rt_void_hybridization|Void Hybridization|Icathian Resistance volunteers take a dangerous path to face the Void.|category_special_forces = { breakthrough = 0.05 }; supply_consumption_factor = 0.03|-2|9||Kassadin:P
 rt_void_hybrid_control|Hybrid Control|Training limits the disruption that a hybrid unit brings to its allies.|category_special_forces = { max_organisation = 5 }|-2|11|rt_void_hybridization|Kassadin:W
 """
@@ -66,7 +66,7 @@ rt_ops_levy_assault|Levy Assault|Raise and direct many ordinary troops without a
 rt_ops_reserve_waves|Reserve Waves|Fresh formations enter a long engagement before the first line fails.|land_reinforce_rate = 0.02|-1|3|rt_ops_levy_assault|Azir:R
 rt_ops_mobile_campaigns|Mobile Campaigns|A campaign built around tempo values movement over fixed positions.|army_speed_factor = 0.03|1|1||Sivir:P
 rt_ops_march_tempo|March Tempo|Units conserve cohesion while following a moving front.|org_loss_when_moving = -0.05|1|3|rt_ops_mobile_campaigns|Sivir:R
-rt_ops_concentrated_fire|Concentrated Fire|Fielded guns focus on a chosen sector; the armory still has to supply them.|category_artillery = { soft_attack = 0.05 }; supply_consumption_factor = 0.02|3|1||Gangplank:R
+rt_ops_concentrated_fire|Concentrated Fire|Fielded engines focus on a chosen sector; the armory still has to supply them.|category_artillery = { soft_attack = 0.05 }; supply_consumption_factor = 0.02|3|1||Gangplank:R
 rt_ops_fire_control|Fire Control|Scouts and gunners coordinate targets before the assault.|category_artillery = { breakthrough = 0.03 }|3|3|rt_ops_concentrated_fire|Gangplank:E
 """
 
@@ -106,6 +106,10 @@ PAGE_FOLDERS = {
 EXTERNAL_PATHS = {
     "rt_hextech_industrial": ["PIL_bramble_crawler_design"],
 }
+
+# Basic knowledge which opens each independent track.
+ENTRY_LEVELS = {"rt_guard_selection": "special_forces_tech_level_tribal",
+                "rt_robotic_support": "robotics_tech_level_tribal"}
 
 
 def rows(raw: str) -> list[tuple[str, str, str, str, int, int, str, str]]:
@@ -224,6 +228,8 @@ def build() -> None:
                 }[ident]
             if access:
                 lines.append(f"        allow_branch = {{ {access} }}")
+            if ident in ENTRY_LEVELS:
+                lines.append(f"        dependencies = {{ {ENTRY_LEVELS[ident]} = 1 }}")
             if ident == "rt_mounted_scouts":
                 lines.append("        dependencies = { rt_creature_riding_beasts = 1 }")
             if ident == "rt_mounted_maneuvers":

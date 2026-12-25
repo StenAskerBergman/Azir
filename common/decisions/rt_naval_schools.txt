@@ -10,10 +10,7 @@ rt_naval_schools = {
             amount_research_slots > 0
             capital_scope = { is_owned_and_controlled_by = ROOT }
             rt_naval_school_coast = yes
-            NOT = { has_decision = rt_naval_school_local }
-            NOT = { has_decision = rt_naval_school_network }
-            NOT = { has_decision = rt_naval_school_college }
-            NOT = { has_decision = rt_naval_school_college_small }
+            rt_school_in_session = no
         }
         cancel_trigger = {
             OR = {
@@ -45,10 +42,7 @@ rt_naval_schools = {
             rt_naval_school_yard = yes
             has_tech = naval_tech_level_tribal
             rt_naval_school_one_project = yes
-            NOT = { has_decision = rt_naval_school_local }
-            NOT = { has_decision = rt_naval_school_network }
-            NOT = { has_decision = rt_naval_school_college }
-            NOT = { has_decision = rt_naval_school_college_small }
+            rt_school_in_session = no
         }
         cancel_trigger = {
             OR = {
@@ -82,10 +76,7 @@ rt_naval_schools = {
             rt_naval_school_three_projects = yes
             rt_naval_school_network_project = yes
             amount_research_slots > 1
-            NOT = { has_decision = rt_naval_school_local }
-            NOT = { has_decision = rt_naval_school_network }
-            NOT = { has_decision = rt_naval_school_college }
-            NOT = { has_decision = rt_naval_school_college_small }
+            rt_school_in_session = no
         }
         cancel_trigger = {
             OR = {
@@ -98,6 +89,7 @@ rt_naval_schools = {
         remove_effect = {
             if = {
                 limit = { NOT = { has_tech = naval_tech_level_scientific } rt_naval_school_yard = yes capital_scope = { is_owned_and_controlled_by = ROOT } }
+                set_technology = { naval_tech_level_advanced = 1 popup = no }
                 set_technology = { naval_tech_level_scientific = 1 popup = no }
             }
             else = { add_political_power = 75 }
@@ -119,10 +111,7 @@ rt_naval_schools = {
             rt_naval_school_three_projects = yes
             rt_naval_school_network_project = yes
             amount_research_slots = 1
-            NOT = { has_decision = rt_naval_school_local }
-            NOT = { has_decision = rt_naval_school_network }
-            NOT = { has_decision = rt_naval_school_college }
-            NOT = { has_decision = rt_naval_school_college_small }
+            rt_school_in_session = no
         }
         cancel_trigger = {
             OR = {
@@ -135,6 +124,7 @@ rt_naval_schools = {
         remove_effect = {
             if = {
                 limit = { NOT = { has_tech = naval_tech_level_scientific } rt_naval_school_yard = yes capital_scope = { is_owned_and_controlled_by = ROOT } }
+                set_technology = { naval_tech_level_advanced = 1 popup = no }
                 set_technology = { naval_tech_level_scientific = 1 popup = no }
             }
             else = { add_political_power = 100 }

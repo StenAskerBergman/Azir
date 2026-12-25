@@ -39,13 +39,15 @@ def main():
     assert not any(field(body, 'parent') == 'light_motorized_equipment_1' for body in equipment.values())
     for unit in ('owb_motorized', 'owb_hq_motorized'):
         assert field(dict(direct_blocks(units[unit]))['need'], 'owb_motorized_equipment') == '12'
-    assert field(dict(direct_blocks(tech[vehicle]))['dependencies'], 'vehicles_tech_level_settler') == '1'
+    assert field(dict(direct_blocks(tech[vehicle]))['dependencies'], 'vehicles_tech_level_advanced') == '1'
     assert field(tech[vehicle], 'start_year') == '992'
     assert 'leads_to_tech = ' + vehicle in tech['motorisation_vehicle_tech']
     assert 'leads_to_tech = mobile_weapons_vehicle_tech' in tech[vehicle]
     assert 'leads_to_tech = light_motorized_equipment_vehicle_tech_2' in tech['mobile_weapons_vehicle_tech']
     assert ['light_motorized_equipment_2'] in grants(tech['light_motorized_equipment_vehicle_tech_2'], 'enable_equipments')
-    assert 'heavy_motorized_equipment_vehicle_tech_1' in dict(direct_blocks(tech[vehicle]))['XOR']
+    # Cycles and freight wagons serve different formations, so a country may study both.
+    assert 'XOR' not in dict(direct_blocks(tech[vehicle]))
+    assert 'leads_to_tech = ' + police in tech[vehicle]
     assert field(tech[police], 'start_year') == '992'
     assert field(tech[police], 'is_special_project_tech') == 'yes'
     assert field(tech[police], 'show_equipment_icon') == 'no'

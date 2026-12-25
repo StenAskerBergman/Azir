@@ -6,6 +6,10 @@
 
 **Twin Cities · 19 December 2026.** The [990 implementation and acceptance record](<documentation/Twin Cities 990 focus trees.md>) covers 216 Undercity and Zaun focuses, 218 Piltover focuses, both institutional balances, bilateral settlements and the custom icon set. Focused static validation passed. Native and multiplayer checks remain open.
 
+**990 research and generic units · 25 December 2026.** Static work is complete for the open pages and 52 of 54 listed units. The [checklist](<documentation/990 Research and Units Checklist.md>) names each blocker. In-game testing is outstanding.
+
+**Research schools and armies · 25 December 2026.** The [design record](<documentation/990 Research Schools and Army Designs.md>) covers nine research school fields, opening levels, 78 division designs and army sizes for 62 countries. Static checks pass; in-game testing is outstanding.
+
 ---
 
 ## Executive Summary

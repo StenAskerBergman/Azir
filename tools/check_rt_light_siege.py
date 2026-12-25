@@ -18,7 +18,8 @@ def main():
     vehicle = technologies[vehicle_id]
     assert 'enable_equipments' not in dict(direct_blocks(vehicle))
     assert 'enable_subunits' not in dict(direct_blocks(vehicle))
-    assert field(block(vehicle, 'dependencies'), 'vehicles_tech_level_settler') == '1'
+    assert field(block(vehicle, 'dependencies'), 'vehicles_tech_level_advanced') == '1'
+    assert 'has_tech = heavy_motorized_equipment_vehicle_tech_1' in block(vehicle, 'allow')
     assert 'has_dlc = "No Step Back"' in block(vehicle, 'allow')
     assert 'rt_issue_light_siege_engine = yes' in block(vehicle, 'on_research_complete')
     for suffix, model in [('_chassis', 'light_tank_chassis_1'), ('', 'light_tank_equipment_1')]:
@@ -47,7 +48,7 @@ def main():
     assert fitted['engine_type_slot'] == 'rt_compact_steam_engine'
     assert fitted.keys() == required, (fitted, required)
     unlocked = set()
-    for key in ('gwtank_chassis', 'basic_light_tank_chassis'):
+    for key in ('basic_light_tank_chassis',):  # The wagon route has no earlier tank chassis.
         unlocked.update(block(technologies[key], 'enable_equipment_modules').split())
     for key, module in fitted.items():
         assert module in unlocked, module
