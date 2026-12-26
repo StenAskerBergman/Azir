@@ -1,3 +1,19 @@
+# Startup places Zilean with ICA. Bring him back before the split unless ICA is in play.
+VOI_recall_zilean = {
+    if = {
+        limit = { NOT = { has_character = VOI_Zilean } }
+        every_possible_country = {
+            limit = {
+                exists = no
+                OR = { original_tag = VOI original_tag = ICA }
+                has_character = VOI_Zilean
+                VOI_Zilean = { NOT = { has_character_flag = dead } }
+            }
+            VOI_Zilean = { set_nationality = ROOT }
+        }
+    }
+}
+
 VOI_transfer_void_command = {
     if = {
         limit = { has_character = VOI_Malzahar VOI_Malzahar = { NOT = { has_character_flag = dead } } }
@@ -82,6 +98,11 @@ VOI_prepare_resistance_side = {
     if = {
         limit = { has_character = VOI_Jax VOI_Jax = { NOT = { has_character_flag = dead } } }
         promote_character = VOI_Jax
+    }
+    # Zilean leads when he is alive and present. Jax, promoted first, is the fallback.
+    if = {
+        limit = { has_character = VOI_Zilean VOI_Zilean = { NOT = { has_character_flag = dead } } }
+        promote_character = VOI_Zilean
     }
     mark_focus_tree_layout_dirty = yes
     country_event = { id = icathia.5 }

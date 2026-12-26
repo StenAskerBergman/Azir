@@ -167,9 +167,9 @@ The Army Designs category shows the player these figures. They are advice and im
 
 Eastern Sai (GES) gets two divisions, Western Sai (GWS) one and the Jungle Approach (JKL) one. They previously started with none. Placement uses each country's victory point.
 
-## Open decision: headcount
+## Headcount: kept small
 
-A line infantry battalion has 1,000 people. Imported heavy infantry has 25 and specialists have 20. Designs using them look half empty and take almost no manpower losses. [Armies and Husbandry](<990 Armies and Husbandry.md>) proposes a ×40 correction with new unit IDs for fresh games. Nothing here changes unit headcounts.
+A line infantry battalion has 1,000 people. Imported heavy infantry has 25 and specialists have 20. Designs using them look half empty and take almost no manpower losses. [Armies and Husbandry](<990 Armies and Husbandry.md>) proposed a ×40 correction for fresh games. Sten declined it on 26 December 2026, so headcounts stay as they are.
 
 ## Specialist armies for the AI
 

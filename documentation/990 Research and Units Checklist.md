@@ -116,7 +116,7 @@ The imported Land Doctrine page opens only for a country which already owns one 
 
 ## Decisions for Sten
 
-1. Should imported elite battalions get realistic headcounts in new games? Nothing was changed.
+1. Decided 26 December 2026: imported elite battalions keep their small headcounts.
 2. Are the small opening armies right for GES (2 divisions), GWS (1) and JKL (1)? The size is inferred. The recruitment record describes an armed body for each. If an empty start is intended, remove the `oob` line from the three country files.
 3. Pairs 32 to 36, as above.
 4. Which country gets chariots, if any?

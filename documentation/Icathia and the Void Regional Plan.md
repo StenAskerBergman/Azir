@@ -6,10 +6,10 @@ The author chose conventional human cultists alongside broods that grow from bio
 
 | Side | States | Reinforcements |
 |---|---|---|
-| Resist · Jax | 92, **93 Icathia**, 95, 98 | Seven divisions of three infantry battalions |
+| Resist · Zilean (Jax if Zilean is dead or ICA holds him) | 92, **93 Icathia**, 95, 98 | Seven divisions of three infantry battalions |
 | Embrace · Malzahar | **91 Rupture**, 94, 96, 97 | Three divisions of three cultist infantry battalions and four divisions of three Voidling battalions |
 
-The Guard, cultists, human-led formations and specialist support companies still need equipment and supplies. Pure [Voidlings](../common/units/VOI_voidlings.txt), Remora, Bel’Veth, Kog’Maw, Cho’Gath, Kha’Zix, Rek’Sai assault troops and Rift Herald use fixed combat stats, biomass and training time. Their battalions require zero manpower and zero direct supply. The four-division limit applies to the opening Rupture Brood template. Voidborn Soldiers grants the larger ten-battalion template. Zilean stays with ICA until a valid transfer. Kai’Sa stays retired unless commissioned.
+The Guard, cultists, human-led formations and specialist support companies still need equipment and supplies. Pure [Voidlings](../common/units/VOI_voidlings.txt), Remora, Bel’Veth, Kog’Maw, Cho’Gath, Kha’Zix, Rek’Sai assault troops and Rift Herald use fixed combat stats, biomass and training time. Their battalions require zero manpower and zero direct supply. The four-division limit applies to the opening Rupture Brood template. Voidborn Soldiers grants the larger ten-battalion template. Zilean starts with ICA and returns to VOI when the guard splits, unless ICA exists. Kai’Sa stays retired unless commissioned.
 
 **Native checks pending.** Start fresh as VOI and save before The Void’s Influence resolves. Choose each side from that checkpoint. Check the capitals, commanders, divided Guard and reinforcements after 35 days or the day 120 fallback, whichever comes first. Reload during the war and verify no second reinforcement wave. Compare the logistics and strength of a cultist division and a pure brood during movement, combat, reinforcement and training. Check that the Resistance victory still starts the 180-day settlement. Verify zero-manpower deployment, strength and reinforcement after combat. Check that the reserve grows only while the host controls the Rupture.
 
